@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postroom: the open-source email API you run yourself</title>
+<meta name="description" content="Postroom is a self-hosted, open-source email API. Send over HTTP, read every SMTP reply, keep your data in your own Postgres.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b6648'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='5' width='6' height='3.5' opacity='.45'/%3E%3Crect x='13' y='5' width='6' height='3.5'/%3E%3Crect x='5' y='10.25' width='6' height='3.5' opacity='.45'/%3E%3Crect x='13' y='10.25' width='6' height='3.5' opacity='.45'/%3E%3Crect x='5' y='15.5' width='6' height='3.5' opacity='.45'/%3E%3Crect x='13' y='15.5' width='6' height='3.5' opacity='.45'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600&family=Familjen+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!--
+  Sample content: Postroom, its customers, addresses, message IDs and figures are fictional.
+
+  Layout reference: visible column rules and command-row calls to action, studied from
+  Payload's split hero (github.com/payloadcms/website @ b84732f), MIT. No code or assets copied.
+
+  The "list drives a tool window" section is adapted from React Email
+  (github.com/resend/react-email @ 1952515), MIT, Copyright 2024 Plus Five Five, Inc.
+  Rewritten in plain HTML/JS for a fictional product.
+
+  Type: Familjen Grotesk for headlines (blunt, slightly odd grotesque, like printed post-office forms);
+  Atkinson Hyperlegible Next and Mono for text and logs (0/O and 1/l stay distinct in addresses and IDs).
+  Accent: the green of the CN22 customs label stuck on outgoing parcels; it also means "delivered" here.
+-->
+<style>
+:root{
+  --paper:#f3f5f2; --sheet:#ffffff; --ink:#111a16; --muted:#4f5c56; --rule:#d5dbd6;
+  --green:#0b6648; --green-ink:#ffffff; --green-text:#0b6648;
+  --screen:#111815; --screen-2:#19221e; --screen-rule:#2b3732; --screen-ink:#edf3ef; --screen-muted:#a3b2aa;
+  --ok:#6fd3a4; --wait:#e8c36a; --bad:#ff9d8a;
+  --r:10px;
+  --display:"Familjen Grotesk",ui-sans-serif,sans-serif;
+  --text:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,monospace;
+  --gutter:40px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0c110f; --sheet:#141b18; --ink:#ecf2ee; --muted:#a3b2aa; --rule:#26302c;
+    --green:#79d6ab; --green-ink:#08130e; --green-text:#79d6ab;
+    --screen:#151d1a; --screen-2:#1d2723; --screen-rule:#303d37;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+svg{display:block;flex:none}
+
+.wrap{width:min(1280px,100% - 2*var(--gutter));margin:0 auto}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance}
+h1{font-size:72px;line-height:72px;letter-spacing:-.035em}
+h2{font-size:40px;line-height:44px;letter-spacing:-.025em}
+.lede{color:var(--muted);font-size:18px;line-height:28px;text-wrap:pretty}
+
+/* two column rules frame the page; the product screen and code sit flush between them */
+.ruled{position:relative;isolation:isolate}
+.ruled::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:min(1280px,100% - 2*var(--gutter));transform:translateX(-50%);
+  border-inline:1px solid var(--rule)}
+
+/* nav */
+header{border-bottom:1px solid var(--rule)}
+.nav{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.02em;justify-self:start}
+.links{display:flex;gap:32px}
+.links a,.login{color:var(--muted)}
+.links a:hover,.login:hover,footer a:hover{color:var(--ink)}
+.nav-end{display:flex;gap:24px;align-items:center;justify-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:var(--r);background:var(--green);color:var(--green-ink);font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+
+/* hero */
+.hero-head{display:grid;grid-template-columns:repeat(4,1fr);padding:40px 0 32px;align-items:end}
+.hero-head h1{grid-column:1/3;padding:0 24px 0 24px}
+.hero-side{grid-column:3/5;padding:0 24px;max-width:520px}
+.rows{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px;margin-top:20px}
+.row-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;height:48px;padding:0 16px;border-radius:var(--r);border:1px solid var(--rule);background:var(--sheet);white-space:nowrap}
+.row-btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.row-btn.primary code{font-family:var(--mono);font-size:16px}
+.row-btn:hover{border-color:var(--ink)}
+
+/* media band: one product screen */
+.screen{background:var(--screen);color:var(--screen-ink);border-radius:var(--r);overflow:hidden;border:1px solid var(--screen-rule)}
+.screen-bar{display:flex;align-items:center;gap:24px;padding:0 24px;height:52px;border-bottom:1px solid var(--screen-rule);font-size:16px}
+.screen-bar strong{font-weight:600}
+.screen-bar span{color:var(--screen-muted)}
+.screen-bar .domain{margin-left:auto;font-family:var(--mono);font-size:14px}
+.screen-body{display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.log{list-style:none;padding:8px}
+.log li{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1fr) 64px;gap:16px;align-items:center;height:54px;padding:0 16px;border-radius:var(--r)}
+.log li.sel{background:var(--screen-2)}
+.log .to{font-family:var(--mono);font-size:14px}
+.log .sub,.log time{color:var(--screen-muted);font-size:16px}
+.log span,.log time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log time{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.st svg{width:16px;height:16px}
+.ok{color:var(--ok)} .wait{color:var(--wait)} .bad{color:var(--bad)}
+.detail{border-left:1px solid var(--screen-rule);padding:24px}
+.detail .title{font-family:var(--display);font-size:24px;line-height:28px;font-weight:600;color:var(--screen-ink);margin:0}
+.detail > p:not(.title){color:var(--screen-muted);font-family:var(--mono);font-size:14px;margin-top:4px}
+.trail{list-style:none;margin-top:24px;display:grid;gap:16px}
+.trail li{display:grid;grid-template-columns:72px 1fr;gap:12px;font-size:16px}
+.trail time{font-family:var(--mono);font-size:14px;color:var(--screen-muted)}
+.trail code{display:block;font-family:var(--mono);font-size:14px;color:var(--ok)}
+
+/* proof */
+.proof{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 24px 32px;color:var(--muted)}
+.proof p{font-size:16px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em}
+
+/* sections */
+.section{border-top:1px solid var(--rule);padding:112px 0}
+.head{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:48px;align-items:end}
+.head h2{grid-column:1/3;padding:0 24px}
+.head p{grid-column:3/5;padding:0 24px;max-width:520px}
+
+.send{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--sheet)}
+.code{background:var(--screen);color:var(--screen-ink);padding:32px;font-family:var(--mono);font-size:14px;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .k{color:var(--ok)} .code .s{color:var(--wait)} .code .c{color:var(--screen-muted)}
+.code .m{display:none}
+.mail{padding:32px 48px}
+.mail dl{display:grid;grid-template-columns:72px 1fr;row-gap:4px;font-size:16px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.mail dt{color:var(--muted)}
+.mail dd{overflow-wrap:anywhere}
+.mail .title{font-family:var(--display);font-size:24px;line-height:32px;margin-top:32px;font-weight:600}
+.mail > p:not(.title){margin-top:12px;max-width:42ch}
+.mail .fake-btn{display:inline-block;margin-top:24px;padding:10px 20px;border-radius:var(--r);background:var(--ink);color:var(--sheet);font-weight:600;font-size:16px}
+
+/* list drives window */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:stretch}
+.picker{position:relative;display:flex;flex-direction:column;gap:8px}
+.pill{position:absolute;left:0;right:0;top:0;border-radius:var(--r);background:var(--sheet);border:1px solid var(--rule);transition:transform .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1)}
+.item{position:relative;padding:16px 24px;border-radius:var(--r)}
+.item button{display:block;width:100%;min-height:44px;font-family:var(--display);font-size:24px;line-height:28px;font-weight:600}
+.item button::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.item button:focus-visible{outline:0}
+.item button:focus-visible::after{outline:2px solid var(--green)}
+.item p{color:var(--muted)}
+.panels{display:grid}
+.panel{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s;display:flex;flex-direction:column;min-width:0}
+.panel.on{visibility:visible;opacity:1}
+.panel-body{padding:32px;flex:1;min-height:312px}
+.smtp{font-family:var(--mono);font-size:14px;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere}
+.smtp .c{color:var(--screen-muted)} .smtp .b{color:var(--bad)}
+.verdict{margin-top:24px;padding-top:20px;border-top:1px solid var(--screen-rule);font-size:18px;line-height:28px}
+.dns{width:100%;border-collapse:collapse;table-layout:fixed}
+.dns td{padding:20px 0;border-bottom:1px solid var(--screen-rule);vertical-align:top;font-size:16px}
+.dns td:first-child{width:96px;font-weight:600;font-size:18px}
+.dns td:nth-child(2){font-family:var(--mono);font-size:14px;color:var(--screen-muted);overflow-wrap:anywhere;padding-right:16px}
+.dns td:last-child{width:112px}
+.dns tr:last-child td{border-bottom:0}
+
+/* self-host: the jump in scale */
+.cmd{font-family:var(--display);font-weight:600;font-size:min(8.8vw,128px);line-height:1;letter-spacing:-.045em;padding:8px 24px;white-space:nowrap}
+.cmd i{font-style:normal;color:var(--green-text);margin-right:.22em}
+.cmd .br{display:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.facts h2{grid-column:1/3;padding:0 24px;align-self:start;max-width:560px}
+.facts ul{grid-column:3/5;list-style:none;padding:0 24px}
+.facts li{padding:20px 0;border-top:1px solid var(--rule);font-size:18px;line-height:28px}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts li b{display:block;font-weight:600}
+.facts li span{color:var(--muted)}
+.facts .row-btn{margin-top:12px;display:inline-flex}
+
+/* footer */
+footer{border-top:1px solid var(--rule)}
+.foot{display:grid;grid-template-columns:repeat(4,1fr);padding:56px 0 64px;row-gap:32px}
+.foot > div{padding:0 24px}
+.foot h3{font-size:16px;font-weight:600;margin-bottom:12px}
+.foot ul{list-style:none}
+.foot li a{display:inline-block;padding:4px 0;color:var(--muted)}
+.foot small{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+
+@media (max-width:1100px){
+  .hero-head h1,.hero-side{grid-column:1/-1}
+  .hero-side{margin-top:20px}
+  .screen-body{grid-template-columns:minmax(0,1fr)}
+  .detail{display:none}
+  .head h2,.head p,.facts h2,.facts ul{grid-column:1/-1}
+  .head p{margin-top:16px}
+  .facts ul{margin-top:32px}
+  .send,.tool{grid-template-columns:minmax(0,1fr)}
+  .links{display:none}
+  .proof{justify-content:flex-start;gap:16px 28px}
+  .proof p{width:100%}
+  .nav{grid-template-columns:1fr auto}
+}
+@media (max-width:640px){
+  :root{--gutter:16px}
+  .ruled::before{display:none}
+  .login{display:none}
+  h1{font-size:44px;line-height:46px}
+  h2{font-size:32px;line-height:36px}
+  .hero-head{padding:32px 0 24px}
+  .hero-head h1,.hero-side,.head h2,.head p,.facts h2,.facts ul{padding:0}
+  .rows{grid-template-columns:minmax(0,1fr)}
+  .screen-bar{padding:0 16px;gap:16px}
+  .screen-bar .domain,.screen-bar .opt{display:none}
+  .log li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"to st" "sub time";height:auto;padding:12px;gap:4px 12px}
+  .log .to{grid-area:to} .log .st{grid-area:st;justify-self:end} .log .sub{grid-area:sub} .log time{grid-area:time}
+  .log li:nth-child(n+5){display:none}
+  .section{padding:72px 0}
+  .head{margin-bottom:32px}
+  .code,.panel-body{padding:20px}
+  .code,.smtp{line-height:26px}
+  .lede,.facts li,.verdict,.logo,.dns td:first-child{font-size:16px}
+  .btn{height:44px}
+  .brand{min-height:44px}
+  .foot li a{display:flex;align-items:center;min-height:44px;padding:0}
+  .code .m{display:inline}
+  .code{padding-inline:12px}
+  .mail{padding:24px 20px}
+  .dns tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--screen-rule);gap:6px}
+  .dns tr:last-child{border-bottom:0}
+  .dns td,.dns td:first-child,.dns td:last-child{width:auto;padding:0;border:0}
+  .dns td:nth-child(2){grid-row:2;grid-column:1/-1;padding:0}
+  .cmd{white-space:normal;padding-inline:0;font-size:17vw}
+  .cmd .br{display:block}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div{padding:0}
+  .proof{gap:16px 20px;padding-inline:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pill,.panel{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wait" viewBox="0 0 16 16"><path d="M8 4v4.4l2.8 1.8M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-bad" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</svg>
+
+<header class="ruled">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--green)"><path d="M2 2h9v5.5H2zM2 9.25h9v5.5H2zM13 9.25h9v5.5h-9zM2 16.5h9V22H2zM13 16.5h9V22h-9z" opacity=".35"/><path d="M13 2h9v5.5h-9z"/></g></svg>
+      Postroom
+    </a>
+    <div class="links">
+      <a href="#send">API</a>
+      <a href="#debug">Debugging</a>
+      <a href="#docs">Docs</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#github">GitHub 11.4k</a>
+    </div>
+    <div class="nav-end">
+      <a class="login" href="#login">Log in</a>
+      <a class="btn" href="#self-host">Self-host it</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<div class="ruled">
+  <section class="wrap">
+    <div class="hero-head">
+      <h1>The email API you run yourself</h1>
+      <div class="hero-side">
+        <p class="lede">Open source. Send over HTTP or SMTP, see what every inbox replied, and keep it all in your own Postgres.</p>
+        <div class="rows">
+          <button class="row-btn primary" type="button" data-copy="npx create-postroom" aria-label="Copy install command: npx create-postroom">
+            <code aria-live="polite">npx create-postroom</code>
+            <svg width="16" height="16"><use href="#i-copy"/></svg>
+          </button>
+          <a class="row-btn" href="#docs">Read the quickstart <svg width="16" height="16"><use href="#i-out"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="screen" role="img" aria-label="Postroom message log: recent emails with their delivery status, and the delivery trail of a password reset accepted by the recipient's server.">
+      <div class="screen-bar">
+        <strong>Messages</strong><span class="opt">Templates</span><span class="opt">Domains</span><span class="opt">API keys</span>
+        <span class="domain">mail.fernhill.dev</span>
+      </div>
+      <div class="screen-body">
+        <ul class="log">
+          <li class="sel"><span class="st ok"><svg><use href="#i-ok"/></svg>Delivered</span><span class="to">maya.okafor@hey.com</span><span class="sub">Reset your password</span><time>14:32</time></li>
+          <li><span class="st ok"><svg><use href="#i-ok"/></svg>Delivered</span><span class="to">j.lindqvist@proton.me</span><span class="sub">Your November invoice</span><time>14:31</time></li>
+          <li><span class="st wait"><svg><use href="#i-wait"/></svg>Retrying</span><span class="to">ops@brightwater.co</span><span class="sub">Build #2291 failed</span><time>14:29</time></li>
+          <li><span class="st ok"><svg><use href="#i-ok"/></svg>Delivered</span><span class="to">priya.raman@gmail.com</span><span class="sub">Ana invited you to Fernhill</span><time>14:27</time></li>
+          <li><span class="st bad"><svg><use href="#i-bad"/></svg>Bounced</span><span class="to">t.becker@kontor-hb.de</span><span class="sub">Your November invoice</span><time>14:24</time></li>
+          <li><span class="st ok"><svg><use href="#i-ok"/></svg>Delivered</span><span class="to">sam@oyelaran.studio</span><span class="sub">Your export is ready</span><time>14:22</time></li>
+        </ul>
+        <div class="detail">
+          <p class="title">Reset your password</p>
+          <p>msg_8Fq2LkR0</p>
+          <ol class="trail">
+            <li><time>14:32:07</time><div>Accepted from API</div></li>
+            <li><time>14:32:07</time><div>Signed with DKIM</div></li>
+            <li><time>14:32:08</time><div>Sent to mx.hey.com over TLS 1.3</div></li>
+            <li><time>14:32:09</time><div>Delivered<code>250 2.0.0 OK queued</code></div></li>
+          </ol>
+        </div>
+      </div>
+    </figure>
+
+    <div class="proof">
+      <p>Sending for 400+ teams</p>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2c5 3 6 8 0 16C4 10 5 5 10 2Z"/></svg>Fernhill</span>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><circle cx="10" cy="10" r="6.5"/></svg>Ostrom</span>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M3 3h6v14H3zM11 9h6v8h-6z"/></svg>Brightwater</span>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l8 8-8 8-8-8z"/></svg>Kontor</span>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 14q4-10 8-4t8-4"/></svg>Quillbase</span>
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2 17L10 3l8 14z"/></svg>Tallyhaus</span>
+    </div>
+  </section>
+</div>
+
+<section class="section ruled" id="send">
+  <div class="wrap">
+    <div class="head">
+      <h2>One request sends it</h2>
+      <p class="lede">Post JSON, get an ID back. Templates are plain HTML or React, versioned with your code.</p>
+    </div>
+    <div class="send">
+<pre class="code"><span class="c"># your server, your hostname</span>
+curl <span class="m">\
+  </span>https://mail.fernhill.dev/v1/send \
+  -H <span class="s">"Authorization: Bearer $KEY"</span> \
+  -d <span class="s">'{
+    <span class="k">"from"</span>: "hello@fernhill.dev",
+    <span class="k">"to"</span>: "maya.okafor@hey.com",
+    <span class="k">"template"</span>: "password-reset",
+    <span class="k">"data"</span>: { "name": "Maya" }
+  }'</span>
+
+<span class="c"># 202 Accepted</span>
+{ <span class="k">"id"</span>: <span class="s">"msg_8Fq2LkR0"</span> }</pre>
+      <div class="mail">
+        <dl>
+          <dt>From</dt><dd>Fernhill &lt;hello@fernhill.dev&gt;</dd>
+          <dt>To</dt><dd>maya.okafor@hey.com</dd>
+          <dt>Subject</dt><dd>Reset your password</dd>
+        </dl>
+        <p class="title">Hi Maya, pick a new password</p>
+        <p>Someone asked to reset the password for your Fernhill account. This link works for 30 minutes.</p>
+        <span class="fake-btn">Choose a password</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ruled" id="debug">
+  <div class="wrap">
+    <div class="head">
+      <h2>Find out why it didn't arrive</h2>
+      <p class="lede">Every reply from the receiving server is stored word for word. No guessing from a grey “sent”.</p>
+    </div>
+    <div class="tool">
+      <div class="picker" role="tablist" aria-label="Debugging tools" aria-orientation="vertical">
+        <i class="pill" aria-hidden="true"></i>
+        <div class="item" role="presentation"><button role="tab" id="t0" aria-controls="p0" aria-describedby="d0" aria-selected="true">Bounces</button><p id="d0">The exact SMTP conversation.</p></div>
+        <div class="item" role="presentation"><button role="tab" id="t1" aria-controls="p1" aria-describedby="d1" aria-selected="false" tabindex="-1">DNS check</button><p id="d1">SPF, DKIM and DMARC, verified hourly.</p></div>
+        <div class="item" role="presentation"><button role="tab" id="t2" aria-controls="p2" aria-describedby="d2" aria-selected="false" tabindex="-1">Webhooks</button><p id="d2">Signed events, retried until you answer.</p></div>
+      </div>
+      <div class="panels">
+        <div class="screen panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+          <div class="screen-bar"><strong>t.becker@kontor-hb.de</strong><span class="domain">msg_8Fq1Vd7M</span></div>
+          <div class="panel-body">
+<pre class="smtp"><span class="c">←</span> 220 mx.kontor-hb.de ESMTP
+<span class="c">→</span> MAIL FROM:&lt;bounce@fernhill.dev&gt;
+<span class="c">←</span> 250 2.1.0 OK
+<span class="c">→</span> RCPT TO:&lt;t.becker@kontor-hb.de&gt;
+<span class="c">←</span> <span class="b">550 5.1.1 User unknown</span>
+<span class="c">→</span> QUIT
+<span class="c">←</span> 221 2.0.0 Bye</pre>
+            <p class="verdict">Hard bounce. The address is now suppressed, so you won't hurt your reputation by retrying it.</p>
+          </div>
+        </div>
+        <div class="screen panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="screen-bar"><strong>fernhill.dev</strong><span class="domain">checked 6 min ago</span></div>
+          <div class="panel-body">
+            <table class="dns">
+              <tbody>
+                <tr><td>SPF</td><td>v=spf1 ip4:203.0.113.24 -all</td><td><span class="st ok"><svg><use href="#i-ok"/></svg>Passing</span></td></tr>
+                <tr><td>DKIM</td><td>pr1._domainkey TXT v=DKIM1; k=rsa; p=MIIBIjANBgkq…</td><td><span class="st ok"><svg><use href="#i-ok"/></svg>Passing</span></td></tr>
+                <tr><td>DMARC</td><td>v=DMARC1; p=none</td><td><span class="st wait"><svg><use href="#i-wait"/></svg>Weak</span></td></tr>
+              </tbody>
+            </table>
+            <p class="verdict">Set <code style="font-family:var(--mono)">p=quarantine</code> once a week of reports comes back clean.</p>
+          </div>
+        </div>
+        <div class="screen panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <div class="screen-bar"><strong>POST /hooks/email</strong><span class="domain">200 in 84 ms</span></div>
+          <div class="panel-body">
+<pre class="smtp">{
+  "type": "message.bounced",
+  "id": "msg_8Fq1Vd7M",
+  "to": "t.becker@kontor-hb.de",
+  "smtp_code": "550 5.1.1",
+  "permanent": true,
+  "at": "2026-12-08T14:24:41Z"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ruled" id="self-host">
+  <div class="wrap">
+    <p class="cmd"><i>$</i>docker <span class="br"></span>compose <span class="br"></span>up -d</p>
+    <div class="facts">
+      <h2>Then the whole mail service is yours</h2>
+      <ul>
+        <li><b>One app, one Postgres</b><span>Runs comfortably on a small VPS.</span></li>
+        <li><b>Send direct, or relay</b><span>Warm up your own IP, or hand delivery to SES or any SMTP host.</span></li>
+        <li><b>AGPL-3.0, no per-email fee</b><span>Every feature is in the repository.</span></li>
+        <li id="docs"><a class="row-btn" href="#docs">Read the self-hosting guide <svg width="16" height="16"><use href="#i-out"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ruled">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#">Postroom</a>
+      <small>Made by people who have read too many bounce logs.</small>
+    </div>
+    <div>
+      <h3>Product</h3>
+      <ul><li><a href="#send">API reference</a></li><li><a href="#debug">Debugging</a></li><li><a href="#changelog">Changelog</a></li></ul>
+    </div>
+    <div>
+      <h3>Run it</h3>
+      <ul><li><a href="#self-host">Self-hosting</a></li><li><a href="#upgrade">Upgrade notes</a></li><li><a href="#warmup">IP warm-up guide</a></li></ul>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <ul><li><a href="#github">GitHub</a></li><li><a href="#discord">Discord</a></li><li><a href="#security">Security policy</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Copy the install command
+document.querySelector('[data-copy]').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, label = btn.querySelector('code'), cmd = btn.dataset.copy;
+  try { await navigator.clipboard.writeText(cmd); label.textContent = 'Copied to clipboard'; }
+  catch { label.textContent = 'Select and copy'; getSelection().selectAllChildren(label); }
+  setTimeout(() => { label.textContent = cmd; }, 1400);
+});
+
+// List drives the window (adapted from React Email's tool section, MIT)
+const picker = document.querySelector('.picker');
+const tabs = [...picker.querySelectorAll('[role=tab]')];
+const pill = picker.querySelector('.pill');
+const place = () => {
+  const t = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
+  pill.style.height = t.parentElement.offsetHeight + 'px';
+  pill.style.transform = `translateY(${t.parentElement.offsetTop}px)`;
+};
+const select = (i) => {
+  tabs.forEach((b, n) => {
+    b.setAttribute('aria-selected', n === i);
+    b.tabIndex = n === i ? 0 : -1;
+    document.getElementById('p' + n).classList.toggle('on', n === i);
+  });
+  place();
+};
+tabs.forEach((b, i) => {
+  b.addEventListener('click', () => select(i));
+  b.addEventListener('keydown', (e) => {
+    const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const n = (next + tabs.length) % tabs.length;
+    select(n); tabs[n].focus();
+  });
+});
+new ResizeObserver(place).observe(picker);
+</script>
+</body>
+</html>

@@ -144,6 +144,7 @@ function auditSection(
     "page.on('pageerror', (e) => consoleErrors.push(String(e)));",
     "for (const [w, h] of [[1440, 900], [820, 1180], [390, 844]]) for (const scheme of ['light', 'dark']) {",
     "  await page.setViewportSize({ width: w, height: h }); await page.emulateMedia({ colorScheme: scheme });",
+    "  for (let y = 700; y < 9800; y += 700) { await page.evaluate((y) => scrollTo({ top: y > 9e3 ? 0 : y, behavior: 'instant' }), y); await page.waitForTimeout(80); } // fire scroll reveals, end at top",
     "  audits.push(await page.evaluate(script));",
     "}",
     "```",

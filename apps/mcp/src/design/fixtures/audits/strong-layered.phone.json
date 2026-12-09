@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-layered.html",
   "title": "Projects — strong layered",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [14, "New project"],
       [14, "Twelve active surveys across four regions. Two are waiting o"],
       [14, "Region: all"]
-    ]
+    ],
+    "page": {
+      "sizes": [[14, 695], [13, 33], [12, 19], [20, 8]],
+      "bodyPx": 14,
+      "small": 0,
+      "chars": 755
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 1,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -69,13 +81,19 @@
     "shadows": 1,
     "distinctShadows": 1,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -85,12 +103,21 @@
     "topRadiusShare": 636.4,
     "roles": { "controls": [[6, 7]], "containers": [[8, 1]], "ctl": [7, 0], "box": [1, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "6": [
+        "header.top > button.secondary [226,12 32×32]",
+        "header.top > button.primary [270,12 104×32]"
+      ],
+      "8": ["main > section.summary [16,72 358×255]", "div#sort-menu [154,387 220×106]"]
+    }
   },
   "spacing": {
     "values": [[12, 62], [8, 11], [4, 7], [16, 6], [24, 4], [20, 3]],
     "distinct": 6,
-    "off4": 0
+    "off4": 0,
+    "off4Examples": [],
+    "page": { "distinct": 6, "off4": 0 }
   },
   "frames": {
     "n": 3,
@@ -121,21 +148,36 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 9, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 9,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 5, "tabular": 5, "mixedCols": 0 },
-  "contrast": { "checked": 42, "fails": 0, "greyOnTint": 2, "worst": [] },
+  "contrast": { "checked": 42, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 9, "under24": 0, "under44": 9, "examples": [] },
-  "focus": { "tested": 9, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 9,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": [
-      "Notifications, 3 unread",
-      "New project",
       "Region: all",
       "Sort: due date",
       "Due date",
       "Last updated",
       "Project name",
-      "Previous"
+      "Notifications, 3 unread",
+      "New project",
+      "Previous",
+      "Next"
     ],
     "filled": 6,
     "headings": ["Projects"],
@@ -150,6 +192,23 @@
     "svgIcons": 1,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 1,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 2
   },
   "layout": {
     "overflowX": false,
@@ -194,13 +253,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 42, "contrastChecked": 42 },
+  "craft": {
+    "hero": [20, 600, "Inter Tight", 1.4, 0, 1],
+    "heroWords": 20,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 39,
+    "sections": [[20, 1, "Projects"], [0, 0, ""]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 425, "blank": 408.3 },
+    "sections": [
+      [72, 255, 1, 461.5, 16, 0, 0.02, 0, "Projects", 308, 213, 0, 20],
+      [419, 290, 1, 1000, 16, 0, 0, 0, "", 357, 288, 0, 0]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rota Coffee</title>
+<!-- Calibration screen: a fixed, see-through header whose links wrap to two rows on a phone and
+     sit on the first line of the headline. Only the top line is covered, so a share-of-points rule
+     misses it; check_design must fail `overlap` at phone width. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 "Helvetica Neue",Arial,sans-serif;color:#1d1a16;background:#f6f3ee}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 24px;background:rgba(246,243,238,.2);backdrop-filter:blur(10px)}
+header a{color:#1d1a16;font-weight:600;text-decoration:none;font-size:18px;min-height:24px}
+main{padding-top:56px}
+.hero{padding:0 24px 48px;max-width:1120px;margin:0 auto}
+h1{font-family:Georgia,serif;font-size:96px;line-height:1.05;font-weight:400;max-width:12ch}
+.lede{font-size:20px;max-width:34em;margin-top:24px;color:#4d463e}
+.hero img{display:block;width:100%;height:360px;object-fit:cover;margin-top:40px;border-radius:4px;background:#c9b8a3}
+section{padding:80px 24px;max-width:1120px;margin:0 auto;border-top:1px solid #ddd3c6}
+h2{font-family:Georgia,serif;font-size:40px;font-weight:400}
+section p{max-width:36em;margin-top:16px;color:#4d463e}
+@media (max-width:760px){h1{font-size:48px}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header><a href="#">Rota Coffee</a><a href="#roasters">Roasters</a><a href="#gift">Gift a bag</a><a href="#journal">Journal</a><a href="#login">Log in</a><a href="#sub">Subscribe now</a></header>
+<main>
+  <div class="hero">
+    <h1>A different roaster every month, posted to you.</h1>
+    <p class="lede">Fresh beans from one small independent roaster, picked by us and posted through your letterbox the day after roasting.</p>
+  </div>
+  <section id="roasters"><h2>This month: Tallow &amp; Finch</h2><p>A two-person roastery in Hebden Bridge. December's bag is a washed Ethiopian with a long, sweet finish.</p></section>
+  <section id="journal"><h2>How the bag reaches you</h2><p>Roasted on Monday, packed on Tuesday, through your letterbox by Thursday. The bag fits a standard letterbox up to 500 g.</p></section>
+</main>
+</body>
+</html>

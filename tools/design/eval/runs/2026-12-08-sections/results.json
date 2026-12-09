@@ -1,0 +1,96 @@
+[
+  {
+    "brief": "landing",
+    "arm": "baseline",
+    "fail": 5,
+    "warn": 5,
+    "fails": [
+      "button-label",
+      "dots",
+      "type-scale",
+      "targets",
+      "tabular-nums"
+    ],
+    "warns": [
+      "text-economy",
+      "shape-system",
+      "spacing-scale",
+      "contrast",
+      "headings"
+    ]
+  },
+  {
+    "brief": "landing",
+    "arm": "kesai",
+    "fail": 1,
+    "warn": 0,
+    "fails": [
+      "button-label"
+    ],
+    "warns": []
+  },
+  {
+    "brief": "landing-devtool",
+    "arm": "baseline",
+    "fail": 2,
+    "warn": 7,
+    "fails": [
+      "fake-specificity",
+      "targets"
+    ],
+    "warns": [
+      "subtitle-stack",
+      "text-economy",
+      "dots",
+      "shape-system",
+      "spacing-scale",
+      "type-scale",
+      "contrast"
+    ]
+  },
+  {
+    "brief": "landing-devtool",
+    "arm": "kesai",
+    "fail": 0,
+    "warn": 2,
+    "fails": [],
+    "warns": [
+      "min-text-size",
+      "contrast"
+    ]
+  },
+  {
+    "brief": "landing-health",
+    "arm": "baseline",
+    "fail": 4,
+    "warn": 8,
+    "fails": [
+      "button-label",
+      "accent-stripe",
+      "type-scale",
+      "targets"
+    ],
+    "warns": [
+      "subtitle-stack",
+      "uniform-shape",
+      "spacing-scale",
+      "accent-count",
+      "contrast",
+      "clipping",
+      "headings",
+      "polish-cramped"
+    ]
+  },
+  {
+    "brief": "landing-health",
+    "arm": "kesai",
+    "fail": 1,
+    "warn": 1,
+    "fails": [
+      "button-label"
+    ],
+    "warns": [
+      "contrast"
+    ]
+  }
+]

@@ -1,0 +1,311 @@
+{
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
+  "url": "slop-photo-floats.html",
+  "title": "Stride — cards on a photo",
+  "vp": { "w": 390, "h": 844 },
+  "page": { "h": 1222 },
+  "theme": "light",
+  "elements": 23,
+  "truncated": false,
+  "textChars": 385,
+  "type": {
+    "sizes": [[17, 274], [14, 56], [36, 37], [25.5, 18]],
+    "weights": [[400, 303], [700, 61], [600, 21]],
+    "families": [["system-ui", 385]],
+    "bodyPx": 17,
+    "h1Px": 36,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 89.6,
+    "titleCase": 0,
+    "largest": [
+      [36, "Physio bookings that fill themselves."],
+      [25.5, "Why clinics switch"],
+      [17, "Stride"],
+      [17, "Book a demo"],
+      [17, "Patients rebook from a text message, and your diary fills th"]
+    ],
+    "page": {
+      "sizes": [[17, 274], [14, 56], [36, 37], [25.5, 18]],
+      "bodyPx": 17,
+      "small": 0,
+      "chars": 385
+    },
+    "mock": { "chars": 0, "minPx": null }
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 2,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "itemIndices": 0,
+    "subStacks": 1,
+    "subExamples": ["h2 \"Why clinics switch\""],
+    "echoes": 0,
+    "explainers": 1,
+    "explainerExamples": ["h2 \"Why clinics switch\""],
+    "paragraphs": 0,
+    "longLines": 0,
+    "longLineExamples": [],
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 67
+  },
+  "color": {
+    "families": [
+      { "f": "orange", "uses": 2, "area": 23.2, "text": 0 },
+      { "f": "indigo", "uses": 1, "area": 13.2, "text": 0 }
+    ]
+  },
+  "gradients": { "n": 0, "area": 0, "text": 0, "purple": false, "families": [] },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 4,
+    "distinctShadows": 2,
+    "glows": 1,
+    "glowExamples": ["main > section.panel > a.glow [44,1106 143×44]"],
+    "glass": 3,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 0,
+    "heroEntrance": 0,
+    "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 7,
+    "pills": 0,
+    "radius": [[12, 4], [8, 3]],
+    "topRadiusShare": 571.4,
+    "roles": { "controls": [[8, 3]], "containers": [[12, 1]], "ctl": [3, 0], "box": [1, 0] },
+    "offCorner": 0,
+    "cornerEx": [],
+    "radiusExamples": {
+      "8": [
+        "nav > a.btn [231,12 139×44]",
+        "main > div.hero > div:nth-of-type(1) > a.btn [20,262 112×44]"
+      ],
+      "12": [
+        "main > div.hero > div.stage > div.chip [44,382 147×42]",
+        "main > div.hero > div.stage > div.chip [158,693 184×42]"
+      ]
+    }
+  },
+  "spacing": {
+    "values": [[24, 9], [18, 7], [10, 6], [14, 6], [20, 5], [48, 3], [8, 3], [12, 2], [21, 2]],
+    "distinct": 9,
+    "off4": 488.4,
+    "off4Examples": [
+      "nav > a.btn [231,12 139×44] paddingRight=18px",
+      "nav > a.btn [231,12 139×44] paddingLeft=18px",
+      "main > div.hero > div:nth-of-type(1) > h1 [20,92 350×76] marginBottom=18px"
+    ],
+    "page": { "distinct": 9, "off4": 488.4 }
+  },
+  "frames": {
+    "n": 0,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 0,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
+  "grids": [],
+  "deadBand": { "share": 0, "px": 0 },
+  "buttons": {
+    "n": 3,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 2,
+    "page": { "maxWords": 3, "long": [] }
+  },
+  "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
+  "contrast": {
+    "checked": 13,
+    "fails": 3,
+    "greyOnTint": 3,
+    "worst": [
+      { "t": "Every reminder is sent in yo", "r": 4, "px": 17 },
+      { "t": "Every rebooking lands straig", "r": 4, "px": 17 },
+      { "t": "There is no double entry and", "r": 4, "px": 17 }
+    ]
+  },
+  "targets": { "n": 4, "under24": 0, "under44": 0, "examples": [] },
+  "focus": {
+    "tested": 4,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
+  "fold": {
+    "buttons": ["Start free", "Book a demo"],
+    "filled": 2,
+    "headings": ["Physio bookings that fill themselves.", "Why clinics switch"],
+    "firstControlY": 262,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": false,
+    "bigImages": 1,
+    "lucide": 0,
+    "svgIcons": 0,
+    "landingTemplate": 1,
+    "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 1,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 1,
+    "photoFloats": 3,
+    "photoFloatExamples": [
+      "main > div.hero > div.stage > div.chip [44,382 147×42] on main > div.hero > div.stage > img [20,354 350×420]",
+      "main > div.hero > div.stage > div.chip [158,693 184×42] on main > div.hero > div.stage > img [20,354 350×420]",
+      "main > div.hero > div.stage > div.chip [28,547 143×42] on main > div.hero > div.stage > img [20,354 350×420]"
+    ],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 1
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 54,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": { "unmarked": 0, "same": 0, "colours": 0, "examples": [] },
+  "truncation": { "n": 0, "identity": 0, "examples": [] },
+  "prices": [],
+  "resources": { "failed": 0, "examples": [] },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "crampedExamples": [],
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "coverage": { "textElements": 13, "contrastChecked": 13 },
+  "craft": {
+    "hero": [36, 700, "system-ui", 1.05, 0, 1],
+    "heroWords": 22,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 69,
+    "sections": [[34, 1, "Physio bookings that fill themse"], [35, 0, "Why clinics switch"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "detected",
+      "declared": 0,
+      "hero": [0, 0, 0, 314.6],
+      "recur": [],
+      "examples": [],
+      "heroEx": ["main > div.hero > div.stage > img [20,354 350×420]"]
+    },
+    "first": { "h1": 1, "visual": 458.3, "blank": 314.6 },
+    "sections": [
+      [68, 730, 1, 604.7, 48, 0, 0, 0, "Physio bookings that fill themse", 350, 682, 0, 34],
+      [798, 376, 0, 0, 32, 0, 0.08, 0, "Why clinics switch", 302, 307, 0, 35]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
+}

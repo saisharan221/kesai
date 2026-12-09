@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plinth: bookings and exercise plans for solo physios</title>
+<meta name="description" content="Plinth runs the diary for independent physiotherapists and sends patients their exercise plans.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd23f'/%3E%3Cpath d='M6 15h20M9 16v8M23 16v8' stroke='%2317201d' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='9.5' r='2.6' fill='%2317201d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Familjen+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  Layouts and code studied or adapted (all MIT), found via Kesai:
+  - Hero arrangement: adapted from Radix (github.com/radix-ui/website @ 402e749), MIT.
+  - Input beside live output: adapted from React Email (github.com/resend/react-email @ 1952515), MIT.
+  - Rolling Number Stepper from microkit by henriquegpb, MIT, https://microkit.co (ported to plain JS below).
+  Plinth, its people and its prices are sample content.
+-->
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f5f7f6;
+  --white:#fff;
+  --ink:#17201d;
+  --muted:#4f5c57;
+  --line:#dde3e0;
+  --band:#ffd23f;
+  --band-soft:#fff1bd;
+  --red:#d9534a;
+  --green:#23895a;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --text:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --gutter:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(44px,5.6vw,80px)}
+h2{font-size:clamp(36px,4.4vw,56px)}
+p{text-wrap:pretty}
+svg{display:block;flex:none}
+:focus-visible{outline:3px solid #2457d6;outline-offset:3px}
+.wrap{max-width:1312px;margin:0 auto;padding-inline:var(--gutter);width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 32px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .15s}
+.btn:hover{background:#2f403a}
+.btn.small{min-height:44px;padding:0 24px;font-size:14px}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-flex;align-items:center;min-height:44px}
+
+/* nav */
+header{position:relative;z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding-inline:var(--gutter)}
+.logo{display:flex;align-items:center;gap:12px;font:700 28px/1 var(--display);letter-spacing:-.03em;min-height:44px}
+.nav-links{display:flex;gap:32px;align-items:center;margin-left:auto}
+.nav-links a{min-height:44px;display:flex;align-items:center}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,40%) minmax(0,60%);min-height:max(640px,calc(100svh - 80px));max-height:900px}
+.hero-copy{padding:0 24px 64px var(--gutter);align-self:center;max-width:620px}
+.hero-copy p{font-size:20px;color:var(--muted);margin:24px 0 32px;max-width:25em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.hero-stage{background:var(--band);border-radius:48px 0 0 0;overflow:hidden;position:relative;min-width:0}
+.stage-inner{position:absolute;inset:0;display:flex;gap:24px;align-items:flex-start;padding:64px 24px 0 48px}
+
+.diary{background:var(--white);border-radius:20px;flex:0 1 456px;min-width:0;padding:24px 24px 12px;box-shadow:0 20px 40px -24px rgba(0,0,0,.32)}
+.diary-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 8px 16px}
+.diary-head strong{font:700 28px/1.1 var(--display);letter-spacing:-.02em}
+.diary-head span{color:var(--muted);font-size:14px}
+.slots{list-style:none}
+.slot{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:16px 8px;border-top:1px solid var(--line)}
+.slot time{font-weight:700;font-variant-numeric:tabular-nums}
+.slot b{display:block;font-size:20px;line-height:1.25}
+.slot small{display:block;font-size:14px;color:var(--muted)}
+.slot.now{background:var(--ink);color:#fff;border-radius:14px;border-top-color:transparent}
+.slot.now small{color:#cdd8d3}
+.slot.now + .slot{border-top-color:transparent}
+.slot.open b{color:var(--muted);font-weight:400}
+
+.phone{width:312px;flex:none;background:var(--ink);border-radius:48px;padding:8px;box-shadow:0 24px 48px -24px rgba(0,0,0,.36)}
+.screen{background:var(--white);border-radius:40px;padding:24px 24px 32px;min-height:600px}
+.speaker{width:84px;height:24px;border-radius:999px;background:var(--ink);margin:-8px auto 24px}
+.screen-title{font:700 28px/1.1 var(--display);letter-spacing:-.02em}
+.screen .from{color:var(--muted);font-size:14px;margin-top:4px}
+.hero-stage .phone{margin-top:64px}
+.big-move{margin-top:24px;border-radius:20px;background:var(--band-soft);padding:16px}
+.big-move svg{width:100%;height:auto}
+.big-move b{display:block;font-size:20px;line-height:1.25;margin-top:12px}
+.big-move span{display:block;font-size:14px}
+.next-move{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.next-move svg{width:76px;height:48px}
+.next-move b{display:block;line-height:1.25}
+.next-move span{display:block;font-size:14px;color:var(--muted)}
+
+/* plan builder */
+section{scroll-margin-top:16px}
+.builder{background:var(--ink);color:#fff;padding:128px 0 96px}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(48px,7vw,104px);align-items:start}
+.lede{font-size:20px;margin-top:24px;max-width:27em;color:var(--muted)}
+.builder .lede{color:#c3cfca}
+.library{list-style:none;margin-top:48px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;border-top:1px solid #34423d;padding:12px 0}
+.ex label{display:flex;align-items:center;gap:16px;cursor:pointer;min-height:56px;min-width:0}
+.ex input{appearance:none;width:28px;height:28px;border-radius:999px;border:2px solid #8b9b94;flex:none;cursor:pointer;display:grid;place-content:center}
+.ex input:checked{background:var(--band);border-color:var(--band)}
+.ex input:checked::after{content:"";width:12px;height:7px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-2px) rotate(-45deg)}
+.ex b{display:block;font-size:20px;line-height:1.3}
+.ex small{display:flex;align-items:center;gap:8px;font-size:14px;color:#c3cfca}
+.band-dot{width:22px;height:8px;border-radius:999px;flex:none}
+.stepper{display:flex;align-items:center;border-radius:999px;background:#26332e;padding:2px}
+.stepper button{width:44px;height:44px;border-radius:999px;color:#fff;font-size:20px;line-height:1}
+.stepper button:hover:not(:disabled){background:#394a43}
+.stepper button:disabled{opacity:.35;cursor:default}
+.count{display:inline-grid;justify-items:center;min-width:76px;font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
+.count .roll{display:inline-grid;overflow:hidden;height:1.55em}
+.count .roll>span{grid-area:1/1}
+.stepper .unit{font-weight:400;font-size:14px;color:#c3cfca}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;border-top:1px solid #34423d;padding-top:32px}
+.builder .btn{background:var(--band);color:var(--ink)}
+.builder .btn:hover:not(:disabled){background:#ffdd6b}
+.builder .btn:disabled{background:#34423d;color:#a9b8b1;cursor:default}
+.status{color:#c3cfca;min-height:1.55em}
+.builder .phone{width:400px;max-width:100%;background:#050807;box-shadow:none;position:sticky;top:32px}
+.builder .screen{color:var(--ink);min-height:680px}
+.plan{list-style:none;margin-top:12px}
+.plan li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:0}
+.plan svg{width:112px;height:70px;background:var(--band-soft);border-radius:14px}
+.plan b{display:block;font-size:20px;line-height:1.2}
+.plan span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.empty{margin-top:24px;min-height:420px;display:grid;place-content:center;text-align:center;border-radius:20px;background:var(--paper);padding:32px;color:var(--muted)}
+
+/* bookings */
+.bookings{padding:128px 0}
+.bookings-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,96px);align-items:center}
+.thread{list-style:none;display:flex;flex-direction:column;gap:16px}
+.msg{font-size:clamp(20px,2.7vw,36px);line-height:1.3;padding:24px 32px;border-radius:20px;max-width:88%;width:fit-content}
+.msg.them{background:var(--white);border-bottom-left-radius:0}
+.msg.me{background:var(--band);align-self:flex-end;border-bottom-right-radius:0;font-weight:700}
+.stamp{font-size:14px;color:var(--muted);align-self:center}
+
+/* records */
+.records{background:var(--white);padding:96px 0}
+.records-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+dl>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:32px 0;border-top:1px solid var(--line)}
+dl>div:first-child{border-top:0;padding-top:4px}
+dt{font:700 28px/1.15 var(--display);letter-spacing:-.015em}
+dd{font-size:20px;color:var(--muted)}
+
+/* price */
+.price{background:var(--band);padding:128px 0 128px}
+.price-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.figure{display:flex;align-items:flex-end;gap:24px;font-family:var(--display);font-weight:700}
+.figure strong{font-size:clamp(120px,24vw,320px);line-height:.78;letter-spacing:-.055em}
+.figure span{font-size:28px;line-height:1.1;padding-bottom:4px}
+.price h2{margin-bottom:24px}
+.price p{font-size:20px;margin-bottom:32px;max-width:23em}
+
+footer{background:var(--ink);color:#c3cfca;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-block:48px}
+footer .logo{color:#fff}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:32px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:#fff}
+
+@media (min-width:1600px){
+  .stage-inner{zoom:1.25;justify-content:center}
+}
+@media (max-width:1180px){
+  :root{--gutter:32px}
+  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
+  .hero-copy{max-width:760px;padding:32px var(--gutter) 48px}
+  .hero-stage{border-radius:48px 48px 0 0;height:620px}
+  .stage-inner{justify-content:center;padding:48px 24px 0}
+  h1{font-size:clamp(42px,7.4vw,76px)}
+}
+@media (max-width:900px){
+  .builder-grid,.bookings-grid,.records-grid,.price-grid{grid-template-columns:minmax(0,1fr)}
+  .builder{padding:96px 0}
+  .builder .phone{position:static;justify-self:center}
+  .builder .screen{min-height:560px}
+  .bookings,.records,.price{padding:96px 0}
+}
+@media (max-width:720px){
+  .nav-links{display:none}
+  h1{font-size:clamp(40px,10.8vw,60px)}
+  .hero-stage{height:560px}
+  .stage-inner{padding:24px 16px 0}
+  .stage-inner .diary{display:none}
+  .hero-stage .phone{margin-top:0}
+}
+@media (max-width:560px){
+  :root{--gutter:16px}
+  .hero-copy{padding-top:12px;padding-bottom:32px}
+  .hero-copy p{font-size:16px;margin:16px 0 24px}
+  .hero-actions .btn{width:100%}
+  .hero-actions .link{display:none}
+  .ex{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ex .stepper{justify-self:start;margin-left:44px}
+  .builder .screen{padding-inline:16px}
+  .plan svg{width:88px;height:55px}
+  .msg{padding:16px 24px;max-width:94%}
+  dl>div{grid-template-columns:1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Exercise drawings: grey is the start position, black is where to move to. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="x-slr" viewBox="0 0 160 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 90H152" stroke="#17201d" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M78 80L142 82" stroke="#17201d" stroke-opacity=".22" stroke-width="8"/>
+        <path d="M78 80L98 56L110 84" stroke="#6b7671" stroke-width="7"/>
+        <path d="M40 80H78L136 49L141 40" stroke="#17201d" stroke-width="8"/>
+        <path d="M44 83H68" stroke="#17201d" stroke-width="5"/>
+        <path d="M148 72Q151 60 147 50M142 55L147 49L152 56" stroke="#17201d" stroke-width="2.5"/>
+      </g>
+      <circle cx="24" cy="76" r="10" fill="#17201d"/>
+    </symbol>
+    <symbol id="x-bridge" viewBox="0 0 160 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 90H152" stroke="#17201d" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M40 80H80L100 62L114 84" stroke="#17201d" stroke-opacity=".22" stroke-width="8"/>
+        <path d="M40 80L78 55L108 48L116 84H126" stroke="#17201d" stroke-width="8"/>
+        <path d="M42 84H72" stroke="#17201d" stroke-width="5"/>
+        <path d="M76 38V20M69 27L76 19L83 27" stroke="#17201d" stroke-width="2.5"/>
+      </g>
+      <circle cx="24" cy="77" r="10" fill="#17201d"/>
+    </symbol>
+    <symbol id="x-clam" viewBox="0 0 160 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 92H152" stroke="#17201d" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M76 82L118 84L94 87" stroke="#6b7671" stroke-width="7"/>
+        <path d="M40 80L76 81L110 49L95 85" stroke="#17201d" stroke-width="8"/>
+        <path d="M42 84L16 87" stroke="#17201d" stroke-width="5"/>
+        <path d="M45 75L60 66L74 76" stroke="#17201d" stroke-width="5"/>
+        <path d="M105 53C122 55 126 78 114 83C102 80 98 61 105 53Z" stroke="#d9534a" stroke-width="4"/>
+        <path d="M134 68Q138 52 127 40M127 49L126 39L136 40" stroke="#17201d" stroke-width="2.5"/>
+      </g>
+      <circle cx="25" cy="73" r="10" fill="#17201d"/>
+    </symbol>
+    <symbol id="x-sit" viewBox="0 0 160 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 92H152" stroke="#17201d" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M46 30V90M46 64H78V90" stroke="#17201d" stroke-opacity=".45" stroke-width="4"/>
+        <path d="M104 30L103 58L106 88" stroke="#17201d" stroke-opacity=".22" stroke-width="8"/>
+        <path d="M78 32L66 58L98 59L100 88H110" stroke="#17201d" stroke-width="8"/>
+        <path d="M77 36L99 46" stroke="#17201d" stroke-width="5"/>
+        <path d="M122 54V28M115 35L122 27L129 35" stroke="#17201d" stroke-width="2.5"/>
+      </g>
+      <circle cx="83" cy="19" r="10" fill="#17201d"/>
+      <circle cx="104" cy="16" r="10" fill="#17201d" fill-opacity=".22"/>
+    </symbol>
+    <symbol id="x-heel" viewBox="0 0 160 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 92H152" stroke="#17201d" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M112 10V92" stroke="#17201d" stroke-opacity=".45" stroke-width="4"/>
+        <path d="M76 88H92" stroke="#17201d" stroke-opacity=".22" stroke-width="8"/>
+        <path d="M80 26V52L79 78L91 89" stroke="#17201d" stroke-width="8"/>
+        <path d="M81 30L96 42L108 34" stroke="#17201d" stroke-width="5"/>
+        <path d="M60 88V68M53 75L60 67L67 75" stroke="#17201d" stroke-width="2.5"/>
+      </g>
+      <circle cx="80" cy="13" r="10" fill="#17201d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffd23f"/><path d="M6 15h20M9 16v8M23 16v8" stroke="#17201d" stroke-width="3.4" stroke-linecap="round"/><circle cx="9" cy="9.5" r="2.6" fill="#17201d"/></svg>
+      Plinth
+    </a>
+    <div class="nav-links">
+      <a href="#plans">Exercise plans</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#price">Price</a>
+    </div>
+    <a class="btn small" href="#price">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Bookings and exercise plans for solo physios</h1>
+      <p>Patients book the times you leave open. After each session, their exercises land on their phone, with drawings and reps.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#price">Start 30 days free</a>
+        <a class="link" href="#plans">Build a sample plan</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" role="img" aria-label="Sample of Plinth: a physio's diary for Tuesday 8 December beside the knee exercise plan a patient receives on their phone">
+      <div class="stage-inner" aria-hidden="true">
+        <div class="diary">
+          <div class="diary-head"><strong>Tuesday 8 Dec</strong><span>Mill Road room</span></div>
+          <ol class="slots">
+            <li class="slot"><time>09:00</time><div><b>Margaret Okafor</b><small>New knee, week 6. Plan sent</small></div></li>
+            <li class="slot now"><time>10:00</time><div><b>Dan Whitlock</b><small>Achilles, third visit</small></div></li>
+            <li class="slot open"><time>11:15</time><div><b>Cancelled</b><small>Offered to 3 on your waiting list</small></div></li>
+            <li class="slot"><time>12:00</time><div><b>Priya Raman</b><small>Shoulder, first assessment</small></div></li>
+            <li class="slot"><time>14:30</time><div><b>Tom Ellery</b><small>Lower back, home visit</small></div></li>
+            <li class="slot"><time>16:00</time><div><b>Aisha Bello</b><small>Ankle sprain, week 2</small></div></li>
+          </ol>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="speaker"></div>
+            <div class="screen-title">Your knee plan</div>
+            <div class="from">From Sam Reid, your physio</div>
+            <div class="big-move">
+              <svg viewBox="0 0 160 100"><use href="#x-slr"/></svg>
+              <b>Straight leg raise</b>
+              <span>3 sets of 10, once a day</span>
+            </div>
+            <div class="next-move">
+              <svg viewBox="0 0 160 100"><use href="#x-bridge"/></svg>
+              <div><b>Glute bridge</b><span>3 sets of 12</span></div>
+            </div>
+            <div class="next-move">
+              <svg viewBox="0 0 160 100"><use href="#x-sit"/></svg>
+              <div><b>Sit to stand</b><span>2 sets of 8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder" id="plans" aria-labelledby="plans-title">
+    <div class="wrap builder-grid">
+      <div>
+        <h2 id="plans-title">Write the plan while they lace up</h2>
+        <p class="lede">Tick the exercises and set the reps. The phone shows exactly what Margaret gets.</p>
+        <ul class="library" id="library"></ul>
+        <div class="send-row">
+          <button class="btn" id="send" type="button">Send to Margaret</button>
+          <span class="status" id="status" role="status">Sample patient. Nothing is sent.</span>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="speaker" aria-hidden="true"></div>
+          <div class="screen-title">Your knee plan</div>
+          <div class="from">From Sam Reid, your physio</div>
+          <ul class="plan" id="plan" aria-label="Plan preview"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bookings" id="bookings" aria-labelledby="bookings-title">
+    <div class="wrap bookings-grid">
+      <div>
+        <h2 id="bookings-title">A cancelled slot offers itself round</h2>
+        <p class="lede">Plinth texts your waiting list, books the first yes and sends reminders the day before. You stay with the patient in front of you.</p>
+      </div>
+      <ol class="thread" aria-label="Sample text conversation">
+        <li class="stamp">Tuesday, 10:42</li>
+        <li class="msg them">Hi Jo, Sam has a space tomorrow at 15:30. Reply YES to take it.</li>
+        <li class="msg me">Yes please!</li>
+        <li class="msg them">Booked. Wednesday 9 December, 15:30, Mill Road.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="records" aria-labelledby="records-title">
+    <div class="wrap records-grid">
+      <h2 id="records-title">It’s your practice, and your records</h2>
+      <dl>
+        <div><dt>Stored in the UK</dt><dd>Notes and plans are encrypted, and only you can open them.</dd></div>
+        <div><dt>Leave any day</dt><dd>Download every patient record as PDF or CSV. No exit fee, no email to support.</dd></div>
+        <div><dt>No patient app</dt><dd>Plans open from a text message. Nothing to install and no password to forget.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap price-grid">
+      <div class="figure"><strong>£19</strong><span>a month</span></div>
+      <div>
+        <h2 id="price-title">One physio, one price</h2>
+        <p>Unlimited patients, plans and text reminders. Free for 30 days, no card needed.</p>
+        <a class="btn" href="mailto:hello@plinth.example?subject=Start%20my%2030%20days">Start 30 days free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Plinth</a>
+    <ul>
+      <li><a href="mailto:hello@plinth.example">hello@plinth.example</a></li>
+      <li><a href="#plans">Exercise plans</a></li>
+      <li><a href="#bookings">Bookings</a></li>
+    </ul>
+    <span>Sample product, people and prices</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const BANDS = { none: null, yellow: ["#ffd23f", "Yellow band"], red: ["#d9534a", "Red band"], green: ["#23895a", "Green band"] };
+  const EXERCISES = [
+    { id: "slr", name: "Straight leg raise", cue: "Lock the knee, lift slowly", band: "none", sets: 3, reps: 10, on: true },
+    { id: "bridge", name: "Glute bridge", cue: "Squeeze, hold for 3 seconds", band: "none", sets: 3, reps: 12, on: true },
+    { id: "sit", name: "Sit to stand", cue: "No hands if you can", band: "none", sets: 2, reps: 8, on: true },
+    { id: "clam", name: "Clamshell", cue: "Keep your heels together", band: "red", sets: 2, reps: 15, on: false },
+    { id: "heel", name: "Heel raise", cue: "Fingertips on the wall", band: "none", sets: 3, reps: 10, on: false },
+  ];
+  const library = document.getElementById("library");
+  const plan = document.getElementById("plan");
+  const send = document.getElementById("send");
+  const status = document.getElementById("status");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  library.innerHTML = EXERCISES.map((x) => {
+    const band = BANDS[x.band];
+    return `<li class="ex" data-id="${x.id}">
+      <label><input type="checkbox" ${x.on ? "checked" : ""}>
+        <span><b>${x.name}</b><small>${band ? `<i class="band-dot" style="background:${band[0]}"></i>${band[1]}` : "No band"}</small></span>
+      </label>
+      <div class="stepper" role="group" aria-label="Reps for ${x.name}">
+        <button type="button" data-step="-1" aria-label="Fewer reps of ${x.name}">−</button>
+        <span class="count"><span class="roll"><span>${x.reps}</span></span></span>
+        <button type="button" data-step="1" aria-label="More reps of ${x.name}">+</button>
+      </div>
+    </li>`;
+  }).join("");
+
+  // Rolling digits, ported from microkit's Rolling Number Stepper (MIT).
+  function roll(box, value, direction) {
+    box.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    const old = box.lastElementChild;
+    const next = document.createElement("span");
+    next.textContent = value;
+    box.replaceChildren(old, next);
+    const timing = { duration: reduce.matches ? 0 : 350, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" };
+    old.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${direction * -100}%)`, opacity: 0 }], timing);
+    next.animate([{ transform: `translateY(${direction * 100}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], timing)
+      .finished.then(() => old.remove()).catch(() => {});
+  }
+
+  function render() {
+    const chosen = EXERCISES.filter((x) => x.on);
+    plan.innerHTML = chosen.length
+      ? chosen.map((x) => `<li><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#x-${x.id}"/></svg>
+          <div><b>${x.name}</b><span>${x.sets} sets of ${x.reps}. ${x.cue}.</span></div></li>`).join("")
+      : "";
+    plan.hidden = !chosen.length;
+    let empty = plan.parentElement.querySelector(".empty");
+    if (!chosen.length && !empty) {
+      empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Tick an exercise to start Margaret’s plan.";
+      plan.after(empty);
+    } else if (chosen.length && empty) empty.remove();
+    send.disabled = !chosen.length;
+    EXERCISES.forEach((x) => {
+      const row = library.querySelector(`[data-id="${x.id}"]`);
+      const [less, more] = row.querySelectorAll("[data-step]");
+      less.disabled = x.reps <= 1;
+      more.disabled = x.reps >= 30;
+    });
+  }
+
+  function changed() {
+    send.textContent = "Send to Margaret";
+    status.textContent = "Sample patient. Nothing is sent.";
+    render();
+  }
+
+  library.addEventListener("change", (e) => {
+    EXERCISES.find((x) => x.id === e.target.closest(".ex").dataset.id).on = e.target.checked;
+    changed();
+  });
+  library.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-step]");
+    if (!button) return;
+    const row = button.closest(".ex");
+    const x = EXERCISES.find((item) => item.id === row.dataset.id);
+    const direction = Number(button.dataset.step);
+    x.reps = Math.min(30, Math.max(1, x.reps + direction));
+    roll(row.querySelector(".roll"), x.reps, direction);
+    // Changing reps means the physio wants it in the plan.
+    x.on = true;
+    row.querySelector("input").checked = true;
+    changed();
+  });
+  send.addEventListener("click", () => {
+    send.textContent = "Sent";
+    status.textContent = "In the real app, Margaret now has a text with this plan.";
+  });
+  render();
+})();
+</script>
+</body>
+</html>

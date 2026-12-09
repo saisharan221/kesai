@@ -29,7 +29,7 @@ if (!tool) {
 
 const env = {
   DATABASE_URL: process.env.DATABASE_URL,
-  SITE_URL: "https://kesai.dev",
+  SITE_URL: process.env.SITE_URL ?? "https://kesai.dev",
   PREVIEW_ORIGIN: process.env.PREVIEW_ORIGIN ?? "https://previews.kesai.dev",
 };
 const app = createApp();

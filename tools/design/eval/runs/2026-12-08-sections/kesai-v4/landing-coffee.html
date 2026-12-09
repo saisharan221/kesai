@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota · A different coffee roaster every month</title>
+<meta name="description" content="Beans from one small independent roaster each month, roasted on Monday and posted to you on Tuesday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b22b1b'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='11' fill='%23fff7ec'/%3E%3Cpath d='M17 5c-6 7 4 14-2 22' stroke='%23b22b1b' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<!--
+  Photography: Unsplash (Unsplash License, free for commercial use). Source files:
+  images.unsplash.com/photo-1511537190424-bbbab87ac5eb (hero, roasting drum)
+  photo-1508766917616-d22f3f1eea14, 1445116572660-236099ec97a0,
+  1497935586351-b67a49e012bf, 1453614512568-c4024d13c247, 1514066558159-fc8c737ef259,
+  1559496417-e7f25cb247f3, 1521017432531-fbd92d768814, 1516743619420-154b70a65fea,
+  1495474472287-4d71bcdd2085, 1525193612562-0ec53b0e5d7c, 1442512595331-e89e73853f31 (month by month),
+  photo-1524350876685-274059332603 (sack), 1580933073521-dc49ac0d4e6a
+  All roasters, people, prices and figures on this page are sample content.
+
+  Hero layout adapted from Payload's split hero (github.com/payloadcms/website @ b84732f), MIT.
+  Timeline scrubber: ruler-driven image wipe with odometer readout, adapted from
+  Republic UI (github.com/rm-sjent/republic-ui @ 0ce86e9), MIT.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#fffdf9;
+  --ink:#21140f;
+  --soft:#66544b;
+  --rule:rgba(33,20,15,.16);
+  --cherry:#b22b1b;      /* ripe coffee cherry, the fruit the bean comes out of */
+  --cherry-deep:#8e1f12;
+  --cream:#fff3e2;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --text:"Libre Franklin",system-ui,sans-serif;
+  --gutter:56px;
+  --pad:128px;
+  /* type roles: note, body, title, section, headline, shout */
+  --t1:14px;--t2:17px;--t3:36px;--t4:72px;--t5:112px;--t6:164px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 var(--t2)/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:var(--t5);line-height:.9}
+h2{font-size:var(--t4);line-height:.96}
+.skip{position:absolute;left:var(--gutter);width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;left:12px;top:12px;z-index:9;background:var(--paper);padding:12px 16px}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:32px;height:72px;padding:0 var(--gutter);border-bottom:1px solid var(--rule)}
+.logo{font:800 var(--t3)/1 var(--display);text-decoration:none;color:var(--cherry);display:flex;align-items:center;gap:8px}
+.logo svg{width:20px;height:28px}
+.nav ul{display:flex;gap:32px;list-style:none;margin-left:24px}
+.nav ul a,.login{display:inline-block;padding:8px 0;font-size:var(--t2);text-decoration:none}
+.nav ul a:hover,.login:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:24px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 20px;background:var(--cherry);color:var(--cream);border:1.5px solid var(--cherry);font:700 var(--t2)/1 var(--text);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--cherry-deep);border-color:var(--cherry-deep)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.menu{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:max(580px,calc(100svh - 72px - 104px));border-bottom:1px solid var(--rule)}
+.rail{display:flex;flex-direction:column;border-right:1px solid var(--rule)}
+.rail .copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px var(--gutter) 32px}
+.rail p{margin-top:24px;max-width:25em;color:var(--soft)}
+.ctas{border-top:1px solid var(--rule)}
+.ctas a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding:0 var(--gutter);font-weight:700;text-decoration:none}
+.ctas a:first-child{background:var(--cherry);color:var(--cream)}
+.ctas a:first-child:hover{background:var(--cherry-deep)}
+.ctas a + a{border-top:1px solid var(--rule)}
+.ctas a + a:hover{background:var(--cream)}
+.ctas svg{width:22px;height:12px;flex:none}
+.shot{position:relative;overflow:hidden;background:#241a14;min-height:420px}
+.shot > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 55%}
+.tag{position:absolute;right:0;bottom:0;width:min(330px,60%);background:#1e4a38;color:#f4ecd8;padding:24px 28px}
+.tag .month{font-size:var(--t1);font-weight:700;display:flex;justify-content:space-between}
+.tag .name{font:400 var(--t3)/1 "Libre Caslon Display",serif;margin:16px 0 4px}
+.tag .town{font-size:var(--t1);opacity:.85}
+.tag dl{margin-top:16px;border-top:1px solid rgba(244,236,216,.4);padding-top:12px;font-size:var(--t2);display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.tag dt{opacity:.7}
+
+/* proof */
+.proof{display:flex;align-items:center;gap:32px;min-height:104px;padding:20px var(--gutter);border-bottom:1px solid var(--rule)}
+.proof p{font-size:var(--t2);color:var(--soft);max-width:15em;line-height:1.4}
+.marks{flex:1;display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;color:#4a3a32;white-space:nowrap}
+.marks li{font-size:var(--t3);line-height:1.2}
+.m1{font-family:"Libre Caslon Display",serif}
+.m2{font-family:var(--display);font-weight:800;text-transform:uppercase}
+.marks .m3{font:700 var(--t2) var(--text)}
+.m4{font-family:var(--display);font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+
+section{scroll-margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
+.head p{max-width:21em;color:var(--soft)}
+.wrap{padding:var(--pad) var(--gutter)}
+.inner{max-width:1328px;margin:0 auto}
+
+/* year */
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);height:clamp(440px,44vw,580px)}
+.pic{position:relative;overflow:hidden;background:#241a14;color:#fff}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img.in{animation:wipe-r .9s cubic-bezier(.42,0,0,1) both}
+.pic img.in.back{animation-name:wipe-l}
+@keyframes wipe-r{from{clip-path:inset(0 0 0 100%);transform:scale(1.06)}to{clip-path:inset(0);transform:scale(1)}}
+@keyframes wipe-l{from{clip-path:inset(0 100% 0 0);transform:scale(1.06)}to{clip-path:inset(0);transform:scale(1)}}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,5,2,.78),rgba(10,5,2,0) 45%);z-index:1}
+.read{position:absolute;z-index:2;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.read .where{font:800 var(--t4)/.95 var(--display)}
+.alt{text-align:right}
+.alt .num{display:flex;justify-content:flex-end;align-items:flex-start;font:800 var(--t4)/1 var(--display);font-variant-numeric:tabular-nums;height:1em;overflow:hidden}
+.digit{display:block;width:.46em;text-align:center;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.digit span{display:block;height:1em}
+.alt small{display:block;font-size:var(--t1);margin-top:8px}
+.label{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:32px;background:var(--bg);color:var(--fg);transition:background-color .5s,color .5s}
+.label .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:var(--t1)}
+.label .top svg{width:44px;height:44px}
+.label .roaster{font-size:var(--t4);line-height:1;text-wrap:balance}
+.s0{font-family:"Libre Caslon Display",serif;font-weight:400}
+.s1{font-family:var(--display);font-weight:800;text-transform:uppercase}
+.label .s2{font:700 var(--t3)/1.1 var(--text)}
+.s3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:var(--t2);border-top:1.5px solid currentColor;padding-top:16px}
+.label dt{opacity:.72}
+.label dd{font-weight:700}
+
+.ruler{position:relative;height:84px;margin:8px 2px 0}
+.ticks{position:absolute;left:0;right:0;top:20px;height:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.ticks i{width:1px;height:9px;background:rgba(33,20,15,.25)}
+.ticks i:nth-child(4n+1){height:22px;background:rgba(33,20,15,.55)}
+.handle{position:absolute;top:12px;width:4px;height:38px;margin-left:-2px;background:var(--cherry);left:100%;transition:left .5s cubic-bezier(.16,1,.3,1)}
+.months{position:absolute;left:0;right:0;top:54px;height:24px;font-size:var(--t2);color:var(--soft)}
+.months span{position:absolute;transform:translateX(-50%)}
+.months span:first-child{transform:none}
+.months span:last-child{transform:translateX(-100%)}
+.months span.on{color:var(--cherry);font-weight:700}
+.ruler input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;appearance:none;-webkit-appearance:none;touch-action:pan-y}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:84px}
+.ruler input::-moz-range-thumb{width:4px;height:84px;border:0}
+.ruler:has(input:focus-visible){outline:3px solid var(--cherry);outline-offset:4px}
+
+/* post */
+.post{background:var(--cherry);color:var(--cream);overflow:hidden}
+.post .inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+.post h2{font-size:var(--t6);line-height:.9}
+.post p{margin-top:32px;max-width:23em}
+.parcel{position:relative;background:var(--paper);color:var(--ink);padding:28px 32px 24px;max-width:480px;width:100%;justify-self:end;box-shadow:0 30px 50px -24px rgba(40,5,0,.65);transform:rotate(2deg)}
+.parcel .from{font-size:var(--t1);line-height:1.5;color:var(--soft);padding-right:168px;min-height:104px}
+.parcel .to{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 0;font:800 var(--t3)/1 var(--display)}
+.parcel ol{list-style:none}
+.parcel li{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.parcel li b{font:800 var(--t3)/1 var(--display)}
+.parcel li span{font-size:var(--t1);color:var(--soft)}
+.postmark{position:absolute;right:10px;top:12px;width:170px;height:auto;color:var(--cherry);transform:rotate(-12deg)}
+.bars{margin-top:20px;height:46px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 8px,transparent 8px 11px,var(--ink) 11px 12px,transparent 12px 17px)}
+
+/* money */
+.money .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:96px;align-items:stretch}
+.money figure.hands{position:relative;min-height:420px}
+.money figure.hands img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+.money .intro{margin:20px 0 36px;max-width:27em;color:var(--soft)}
+.split{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.split th,.split td{padding:16px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
+.split td{text-align:right;font:800 var(--t3)/1 var(--display);font-variant-numeric:tabular-nums}
+.split tr:first-child th{font:800 var(--t3)/1 var(--display);color:var(--cherry)}
+.split tr:first-child td{font-size:var(--t4);color:var(--cherry)}
+blockquote{margin-top:44px}
+blockquote p{font:800 var(--t3)/1.1 var(--display);max-width:17em}
+blockquote footer{margin-top:16px;font-size:var(--t1);color:var(--soft)}
+
+/* plans */
+.plans{border-top:1px solid var(--rule)}
+.shelf{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.shelf li{display:flex;flex-direction:column;text-align:center}
+.stand{height:380px;display:flex;align-items:flex-end;justify-content:center;border-bottom:10px solid var(--ink)}
+.stand svg{display:block;height:var(--h);width:auto;margin-bottom:-1px}
+.price{font:800 var(--t4)/1 var(--display);margin-top:24px}
+.shelf .what{color:var(--soft);margin:4px 12px 20px}
+.shelf .btn{align-self:center;justify-content:center;min-width:190px}
+.terms{text-align:center;margin-top:40px;color:var(--soft)}
+
+/* footer */
+.foot{background:var(--ink);color:var(--cream);padding:72px var(--gutter) 28px}
+.foot .inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot .big{font:800 var(--t6)/.8 var(--display);color:var(--cream)}
+.foot h3{font-size:var(--t2);margin-bottom:12px}
+.foot ul{list-style:none}
+.foot li a{display:inline-block;padding:4px 0;text-decoration:none;color:#d9c8b8}
+.foot li a:hover{text-decoration:underline}
+.fine{max-width:1328px;margin:56px auto 0;padding-top:20px;border-top:1px solid rgba(255,243,226,.2);font-size:var(--t1);color:#bba99b}
+
+@media (max-width:1280px){
+  :root{--t5:96px;--t6:144px}
+}
+@media (max-width:1100px){
+  :root{--gutter:32px;--pad:96px;--t6:120px}
+  .nav ul,.login{display:none}
+  .label .roaster{font-size:var(--t3)}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;font-weight:700;font-size:var(--t1);min-height:44px;display:flex;align-items:center;padding:0 8px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu div{position:absolute;right:0;top:52px;z-index:5;background:var(--paper);border:1.5px solid var(--ink);min-width:220px}
+  .menu a{display:block;padding:12px 18px;text-decoration:none}
+  .marks{flex-wrap:wrap;justify-content:flex-start;gap:12px 32px}
+}
+@media (max-width:900px){
+  :root{--t6:136px}
+  .post .inner,.money .inner{gap:48px}
+  .hero,.stage,.post .inner,.money .inner{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0}
+  .rail{border-right:0}
+  .shot{height:520px}
+  .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .stage{height:auto}
+  .pic{aspect-ratio:4/3}
+  .label .roaster{margin:12px 0;font-size:var(--t4)}
+  .parcel{justify-self:center;margin-top:40px}
+  .money figure.hands{order:2;min-height:360px}
+  .shelf{grid-template-columns:1fr}
+  .shelf li{display:grid;grid-template-columns:132px 1fr;column-gap:20px;text-align:left;border-bottom:6px solid var(--ink);padding-top:28px;align-items:end}
+  .stand{grid-row:1/span 3;height:auto;border:0;align-self:end}
+  .stand svg{height:calc(var(--h) * .58)}
+  .price{margin:0}
+  .shelf .what{margin:2px 0 12px}
+  .shelf .btn{align-self:start;justify-self:start;min-width:0;margin-bottom:20px}
+  .foot .inner{grid-template-columns:1fr 1fr 1fr}
+  .foot .big{grid-column:1/-1}
+}
+@media (max-width:600px){
+  :root{--gutter:20px;--pad:72px;--t3:28px;--t4:52px;--t5:80px;--t6:76px}
+  .nav{gap:12px;height:64px}
+  .nav .right{gap:8px}
+  .nav .right .btn{padding:0 16px}
+  .rail .copy{padding-top:40px}
+  .shot{height:600px}
+  .shot > img{height:340px;object-position:38% 50%}
+  .tag{left:0;width:100%;height:260px;padding:20px var(--gutter)}
+  .tag .name{margin-top:12px}
+  .tag dl{margin-top:12px;padding-top:12px}
+  .proof{flex-direction:column;align-items:flex-start;gap:16px;padding-block:28px}
+  .proof p{max-width:none}
+  .marks{gap:12px 24px}
+  .foot li a{padding:12px 0;min-height:44px}
+  .pic{aspect-ratio:1}
+  .read{left:20px;right:20px;flex-direction:column;align-items:flex-start}
+  .alt{text-align:left}
+  .alt .num{justify-content:flex-start}
+  .months span:nth-child(even){display:none}
+  .months span:last-child{display:inline}
+  .months span:nth-child(11){display:none}
+  .parcel{padding:24px 20px}
+  .postmark{width:132px;right:6px;top:10px}
+  .parcel .from{padding-right:104px}
+  .parcel li{grid-template-columns:72px 1fr}
+  .parcel li span{grid-column:2}
+  .foot .inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:360px){
+  :root{--t4:44px;--t5:68px;--t6:64px}
+  .shelf li{grid-template-columns:108px 1fr;column-gap:16px}
+  .stand svg{height:calc(var(--h) * .46)}
+  .nav .right .btn{padding:0 12px}
+  .logo svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="#main" aria-label="Rota home">
+    <svg viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="14" rx="10" ry="14" fill="currentColor"/><path d="M11 0C3 9 17 18 9 28" stroke="#fffdf9" stroke-width="2.6" fill="none"/></svg>
+    Rota
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#roasters">Roasters</a></li>
+      <li><a href="#post">How it ships</a></li>
+      <li><a href="#price">What roasters earn</a></li>
+      <li><a href="#plans">Gifts</a></li>
+    </ul>
+  </nav>
+  <div class="right">
+    <a class="login" href="#plans">Log in</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div>
+        <a href="#roasters">Roasters</a>
+        <a href="#post">How it ships</a>
+        <a href="#price">What roasters earn</a>
+        <a href="#plans">Gifts</a>
+        <a href="#plans">Log in</a>
+      </div>
+    </details>
+    <a class="btn" href="#plans">Subscribe</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="rail">
+      <div class="copy">
+        <h1>A different roaster every month.</h1>
+        <p>Fresh beans from one small independent roaster, picked by us and posted through your letterbox the day after roasting.</p>
+      </div>
+      <div class="ctas">
+        <a href="#plans">Get December’s bag, £11.50 <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+        <a href="#roasters">Meet this year’s roasters <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1600&q=78" alt="A roaster tipping freshly roasted beans from the drum into the cooling tray" fetchpriority="high">
+      <div class="tag">
+        <p class="month"><span>On the rota</span><span>December</span></p>
+        <p class="name">Wrenhouse</p>
+        <p class="town">Aberystwyth, Wales</p>
+        <dl>
+          <dt>Coffee</dt><dd>Sidama, Ethiopia</dd>
+          <dt>Tastes of</dt><dd>Apricot, bergamot</dd>
+          <dt>Roasted</dt><dd>Mondays</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof">
+    <p>In 4,300 kitchens. A few of our 31 roasters so far:</p>
+    <ul class="marks">
+      <li class="m1">Fogline</li>
+      <li class="m2">Anvil Yard</li>
+      <li class="m3">pennywell</li>
+      <li class="m4">Low Tide</li>
+      <li class="m1">Two Herons</li>
+      <li class="m2">Tallow</li>
+    </ul>
+  </div>
+
+  <section id="roasters" class="wrap">
+    <div class="inner">
+      <div class="head">
+        <h2>Twelve months, twelve towns.</h2>
+        <p>Drag through 2026. Every bag came from somewhere new.</p>
+      </div>
+
+      <div class="stage">
+        <div class="pic" id="pic">
+          <img id="img" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=75" alt="Pour-over coffee being brewed at a roastery counter">
+          <div class="read">
+            <p class="where" id="where">Aberystwyth</p>
+            <div class="alt">
+              <div class="num" id="num" role="img" aria-label="2,100 metres"></div>
+              <small>Farm altitude, metres</small>
+            </div>
+          </div>
+        </div>
+        <article class="label" id="label" style="--bg:#1e4a38;--fg:#f4ecd8" aria-live="polite">
+          <div class="top"><span id="when">December 2026</span><svg id="mark" viewBox="0 0 44 44" aria-hidden="true"></svg></div>
+          <p class="roaster s0" id="roaster">Wrenhouse</p>
+          <dl>
+            <dt>Origin</dt><dd id="origin">Sidama, Ethiopia</dd>
+            <dt>Process</dt><dd id="process">Washed</dd>
+            <dt>Tastes of</dt><dd id="notes">Apricot, bergamot</dd>
+          </dl>
+        </article>
+      </div>
+
+      <div class="ruler">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <div class="handle" id="handle" aria-hidden="true"></div>
+        <div class="months" id="months" aria-hidden="true"></div>
+        <input type="range" id="range" min="0" max="11" step="1" value="11" aria-label="Month of 2026" aria-valuetext="December, Wrenhouse">
+      </div>
+    </div>
+  </section>
+
+  <section id="post" class="post wrap">
+    <div class="inner">
+      <div>
+        <h2>Four days, <br>drum to door.</h2>
+        <p>Your roaster posts straight to you. No warehouse, no shelf, no mystery roast date.</p>
+      </div>
+      <div class="parcel" role="img" aria-label="Parcel label: roasted Monday 7 December, posted Tuesday 8 December, with you by Friday 11 December">
+        <svg class="postmark" viewBox="0 0 190 120" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="62" cy="60" r="55"/><circle cx="62" cy="60" r="38"/>
+            <path d="M118 38q9-7 18 0t18 0t18 0t16 0M120 56q9-7 18 0t18 0t18 0t16 0M120 74q9-7 18 0t18 0t18 0t16 0M118 92q9-7 18 0t18 0t18 0t16 0"/>
+          </g>
+          <path id="arc-t" d="M17 60a45 45 0 0 1 90 0" fill="none"/>
+          <path id="arc-b" d="M13 60a49 49 0 0 0 98 0" fill="none"/>
+          <g fill="currentColor" font-family="Libre Franklin, sans-serif" font-weight="700" font-size="11.5" letter-spacing="1" text-anchor="middle">
+            <text><textPath href="#arc-t" startOffset="50%">ABERYSTWYTH</textPath></text>
+            <text><textPath href="#arc-b" startOffset="50%">CEREDIGION</textPath></text>
+            <text x="62" y="58" font-size="19">8 DEC</text><text x="62" y="79">2026</text>
+          </g>
+        </svg>
+        <p class="from">From<br>Wrenhouse Coffee<br>Unit 4, Glanyrafon<br>Aberystwyth SY23</p>
+        <p class="to">To you, through the letterbox</p>
+        <ol>
+          <li><b>Mon 7</b>Roasted<span>to order</span></li>
+          <li><b>Tue 8</b>Posted<span>tracked 48</span></li>
+          <li><b>Fri 11</b>With you<span>at the latest</span></li>
+        </ol>
+        <div class="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="money wrap">
+    <div class="inner">
+      <figure class="hands">
+        <img src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=1100&q=75" alt="A jute sack full of roasted coffee beans" loading="lazy">
+      </figure>
+      <div>
+        <h2>The roaster names the price.</h2>
+        <p class="intro">We pay it for the whole batch before a single bag ships. Here is December’s £11.50.</p>
+        <table class="split">
+          <caption class="skip">Where £11.50 goes for one 250 g bag</caption>
+          <tbody>
+            <tr><th scope="row">Wrenhouse</th><td>£6.80</td></tr>
+            <tr><th scope="row">Postage</th><td>£2.20</td></tr>
+            <tr><th scope="row">Bag and mailer</th><td>£0.60</td></tr>
+            <tr><th scope="row">Rota</th><td>£1.90</td></tr>
+          </tbody>
+        </table>
+        <blockquote>
+          <p>“One month on the rota paid for our new grinder. About a hundred of them still order from us.”</p>
+          <footer>Maud Ellery, Fogline Coffee, Whitby (January)</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="plans wrap">
+    <div class="inner">
+      <div class="head">
+        <h2>How much do you drink?</h2>
+        <p>Order by Sunday 13 December and Wrenhouse roasts yours on Monday.</p>
+      </div>
+      <ul class="shelf">
+        <li>
+          <div class="stand"><svg style="--h:220px" viewBox="0 0 160 240" role="img" aria-label="250 gram bag of Wrenhouse coffee"><use href="#bag"/><text x="80" y="188" class="wt">250 g</text></svg></div>
+          <p class="price">£11.50</p>
+          <p class="what">About 15 cups a month</p>
+          <a class="btn line" href="#plans">Choose 250 g</a>
+        </li>
+        <li>
+          <div class="stand"><svg style="--h:290px" viewBox="0 0 160 240" role="img" aria-label="500 gram bag of Wrenhouse coffee"><use href="#bag"/><text x="80" y="188" class="wt">500 g</text></svg></div>
+          <p class="price">£19</p>
+          <p class="what">About 30 cups a month</p>
+          <a class="btn" href="#plans">Choose 500 g</a>
+        </li>
+        <li>
+          <div class="stand"><svg style="--h:360px" viewBox="0 0 160 240" role="img" aria-label="1 kilogram bag of Wrenhouse coffee"><use href="#bag"/><text x="80" y="188" class="wt">1 kg</text></svg></div>
+          <p class="price">£34</p>
+          <p class="what">About 60 cups a month</p>
+          <a class="btn line" href="#plans">Choose 1 kg</a>
+        </li>
+      </ul>
+      <p class="terms">Whole bean or ground. Postage included. Skip or cancel any month.</p>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="bag" viewBox="0 0 160 240">
+        <path d="M14 6h132l-2 22 10 206c0 3-2 6-6 6H12c-4 0-6-3-6-6L16 28z" fill="#bd9466"/>
+        <path d="M14 6h132l-2 22H16z" fill="#a87f53"/>
+        <path d="M16 13h128M16 19h128" stroke="#8d673f" stroke-width="1"/>
+        <path d="M16 28 30 240H12c-4 0-6-3-6-6z" fill="#000" opacity=".09"/>
+        <path d="M144 28 132 240h16c4 0 6-3 6-6z" fill="#fff" opacity=".14"/>
+        <circle cx="80" cy="46" r="6" fill="#8d673f"/>
+        <rect x="30" y="76" width="100" height="128" fill="#1e4a38"/>
+        <g fill="#f4ecd8" text-anchor="middle">
+          <path d="M67 99c4-9 17-11 22-3l8-3-6 8c-1 11-17 14-24 4l-9 1z"/>
+          <text x="80" y="134" font-family="Libre Caslon Display, serif" font-size="20">Wrenhouse</text>
+          <text x="80" y="150" font-family="Libre Franklin, sans-serif" font-size="8">Sidama, Ethiopia</text>
+          <path d="M42 166h76" stroke="#f4ecd8" stroke-width=".8"/>
+        </g>
+      </symbol>
+    </svg>
+    <style>.wt{fill:#f4ecd8;text-anchor:middle;font:700 11px "Libre Franklin",sans-serif}</style>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p class="big">Rota</p>
+    <div>
+      <h3>Coffee</h3>
+      <ul><li><a href="#plans">Subscribe</a></li><li><a href="#plans">Gift three months</a></li><li><a href="#roasters">Past roasters</a></li></ul>
+    </div>
+    <div>
+      <h3>Roasters</h3>
+      <ul><li><a href="#price">Join the rota</a></li><li><a href="#price">What we pay</a></li><li><a href="#post">Shipping days</a></li></ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul><li><a href="#plans">Skip a month</a></li><li><a href="#post">Where’s my bag?</a></li><li><a href="mailto:hello@rota.example">hello@rota.example</a></li></ul>
+    </div>
+  </div>
+  <p class="fine">© 2026 Rota Coffee. Sample site: the roasters, people and figures shown are illustrative.</p>
+</footer>
+
+<script>
+(() => {
+  // roaster, town, origin, process, notes, altitude, label bg, label ink, type style, mark, photo
+  const Y = [
+    ["Fogline","Whitby","Huila, Colombia","Washed","Red apple, panela",1750,"#c9d8dc","#17303a",0,0,"1508766917616-d22f3f1eea14","Baristas working behind a busy espresso counter"],
+    ["Two Herons","Norwich","Guji, Ethiopia","Natural","Strawberry, cocoa",2050,"#f0c4b8","#4a1420",0,1,"1445116572660-236099ec97a0","A French press on a table by a tall window"],
+    ["Anvil Yard","Sheffield","Mogiana, Brazil","Pulped natural","Hazelnut, toffee",1100,"#2b2b2e","#f2b441",1,4,"1580933073521-dc49ac0d4e6a","Freshly roasted coffee beans, close up"],
+    ["Salt Marsh","Margate","Nyeri, Kenya","Washed","Blackcurrant, grapefruit",1800,"#23408e","#f7efe0",2,3,"1497935586351-b67a49e012bf","Whole beans, grounds and a flat white laid out on boards"],
+    ["pennywell","Bristol","Huehuetenango, Guatemala","Washed","Plum, milk chocolate",1900,"#e8a81c","#2a1a05",2,0,"1453614512568-c4024d13c247","A small coffee shop counter with hanging lamps"],
+    ["Kestrel & Co","Hereford","Nyamasheke, Rwanda","Washed","Orange, black tea",1650,"#7a3b22","#ffe9cf",0,1,"1514066558159-fc8c737ef259","Milk being poured into a glass of coffee held in one hand"],
+    ["Low Tide","Falmouth","Cajamarca, Peru","Honey","Peach, honey",1850,"#9fd0bf","#0e3a33",3,3,"1559496417-e7f25cb247f3","A glass of coffee in morning light with leaf shadows"],
+    ["Cobbler’s Lane","Hebden Bridge","Marcala, Honduras","Natural","Fig, dark sugar",1500,"#4b2b4f","#f5dcc6",0,2,"1521017432531-fbd92d768814","A bright café with long wooden tables"],
+    ["Northbank","Dundee","Kayanza, Burundi","Washed","Redcurrant, lemon",1950,"#e4572e","#1d0d06",1,0,"1516743619420-154b70a65fea","A barista pouring latte art"],
+    ["Mill Race","Frome","Apaneca, El Salvador","Honey","Caramel, red grape",1400,"#dfe0b8","#33391a",3,1,"1495474472287-4d71bcdd2085","Hands bringing coffee cups together over a table"],
+    ["Tallow","Leeds","Gayo, Sumatra","Wet hulled","Cedar, molasses",1550,"#14100e","#e9d9c0",1,3,"1525193612562-0ec53b0e5d7c","A dim roastery café with a long counter"],
+    ["Wrenhouse","Aberystwyth","Sidama, Ethiopia","Washed","Apricot, bergamot",2100,"#1e4a38","#f4ecd8",0,2,"1442512595331-e89e73853f31","Pour-over coffee being brewed at a roastery counter"]
+  ];
+  const NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const MARKS = [
+    '<circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 25q8-8 16 0t16 0M9 32q7-6 13 0t13 0" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+    '<path d="M22 3l19 19-19 19L3 22z" fill="currentColor"/><circle cx="22" cy="22" r="6" fill="var(--bg)"/>',
+    '<path d="M4 30C8 14 28 10 36 18l6-3-4 8c-3 14-24 17-30 5z" fill="currentColor"/>',
+    '<path d="M3 39V5h12v34zm14 0V16h10v23zm12 0V27h12v12z" fill="currentColor"/>',
+    '<path d="M2 12h30l10-4v5q-3 7-14 8v8l7 8v3H9v-3l7-8v-8Q6 20 2 12z" fill="currentColor"/>'
+  ];
+  const $ = id => document.getElementById(id);
+  const url = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=75`;
+  const pos = i => (i / 11 * 100) + "%";
+
+  $("ticks").innerHTML = "<i></i>".repeat(45);
+  $("months").innerHTML = NAMES.map((n, i) => `<span style="left:${pos(i)}">${n.slice(0,3)}</span>`).join("");
+  $("num").innerHTML = Array.from({length: 4}, () =>
+    `<span class="digit" aria-hidden="true">${[..."0123456789"].map(d => `<span>${d}</span>`).join("")}</span>`).join("");
+  const digits = [...$("num").children];
+
+  let current = -1;
+  function show(i){
+    if (i === current) return;
+    const first = current < 0, back = i < current;
+    current = i;
+    const [name, town, origin, process, notes, alt, bg, fg, style, mark, photo, altText] = Y[i];
+    if (!first) {
+      const img = new Image();
+      img.src = url(photo); img.alt = altText;
+      img.className = "in" + (back ? " back" : "");
+      const drop = () => { while (img.previousElementSibling?.tagName === "IMG") img.previousElementSibling.remove(); };
+      img.addEventListener("animationend", drop);
+      const add = () => {
+        if (current !== i) return;
+        $("pic").insertBefore(img, $("pic").querySelector(".read"));
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) drop();
+      };
+      img.decode().then(add, add);
+    }
+    $("label").style.setProperty("--bg", bg);
+    $("label").style.setProperty("--fg", fg);
+    $("roaster").textContent = name;
+    $("roaster").className = "roaster s" + style;
+    $("when").textContent = NAMES[i] + " 2026";
+    $("mark").innerHTML = MARKS[mark];
+    $("where").textContent = town;
+    $("origin").textContent = origin;
+    $("process").textContent = process;
+    $("notes").textContent = notes;
+    [...String(alt)].forEach((d, k) => digits[k].style.transform = `translateY(-${d}em)`);
+    $("num").setAttribute("aria-label", alt.toLocaleString("en-GB") + " metres");
+    $("handle").style.left = pos(i);
+    [...$("months").children].forEach((s, k) => s.classList.toggle("on", k === i));
+    $("range").setAttribute("aria-valuetext", NAMES[i] + ", " + name);
+  }
+  show(11);
+  $("range").addEventListener("input", e => show(+e.target.value));
+
+  // warm the other months once the visitor gets close
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { Y.forEach(r => new Image().src = url(r[10])); o.disconnect(); }
+  }, {rootMargin: "600px"}).observe($("roasters"));
+
+  document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));
+})();
+</script>
+</body>
+</html>

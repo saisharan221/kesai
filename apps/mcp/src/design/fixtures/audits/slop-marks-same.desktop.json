@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-marks-same.html",
   "title": "Quillmark accounts at risk (same marks)",
   "vp": { "w": 1440, "h": 900 },
@@ -32,7 +33,14 @@
       [17, "Escalations per day"],
       [15, "Hartmann Logistik"],
       [15, "Email"]
-    ]
+    ],
+    "page": {
+      "sizes": [[15, 130], [17, 51], [13, 18], [28, 16], [12, 12]],
+      "bodyPx": 15,
+      "small": 0,
+      "chars": 227
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 3,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -80,12 +98,24 @@
     "topRadiusShare": 1000,
     "roles": { "controls": [], "containers": [[8, 2]], "ctl": [0, 0], "box": [2, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "8": [
+        "main > section:nth-of-type(1) [192,90 619×386]",
+        "tr:nth-of-type(1) > td:nth-of-type(1) > span.who > span.mk [213,192 28×28]"
+      ]
+    }
   },
   "spacing": {
     "values": [[10, 54], [20, 48], [6, 12], [32, 3], [16, 3], [24, 2], [8, 2], [80, 1]],
     "distinct": 8,
-    "off4": 528
+    "off4": 528,
+    "off4Examples": [
+      "table > thead > tr > th:nth-of-type(1) [193,141 333×41] paddingTop=10px",
+      "table > thead > tr > th:nth-of-type(1) [193,141 333×41] paddingBottom=10px",
+      "table > thead > tr > th:nth-of-type(2) [526,141 163×41] paddingTop=10px"
+    ],
+    "page": { "distinct": 8, "off4": 528 }
   },
   "frames": {
     "n": 2,
@@ -116,11 +146,25 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 0, "maxWords": 0, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 0,
+    "maxWords": 0,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 0, "long": [] }
+  },
   "tables": { "numeric": 6, "tabular": 6, "mixedCols": 0 },
   "contrast": { "checked": 30, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 0, "under24": 0, "under44": 0, "examples": [] },
-  "focus": { "tested": 0, "none": 0, "fv": false, "examples": [] },
+  "focus": {
+    "tested": 0,
+    "none": 0,
+    "fv": false,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": [],
     "filled": 0,
@@ -136,6 +180,23 @@
     "svgIcons": 6,
     "landingTemplate": 0,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 1,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 1,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 2
   },
   "layout": {
     "overflowX": false,
@@ -180,13 +241,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 24, "contrastChecked": 30 },
+  "craft": {
+    "hero": [28, 650, "ui-sans-serif", 1.2, 0, 1],
+    "heroWords": 3,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 11,
+    "sections": [[5, 0, "Accounts with an open escalation"], [3, 0, "Escalations per day"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 210.4, "blank": 727.8 },
+    "sections": [
+      [90, 386, 1, 875, 16, 0, 0.03, 0, "Accounts with an open escalation", 617, 384, 0, 5],
+      [90, 248, 1, 641.7, 16, 0, 0.03, 0, "Escalations per day", 411, 246, 0, 3]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

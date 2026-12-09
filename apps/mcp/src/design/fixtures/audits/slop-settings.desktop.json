@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-settings.html",
   "title": "Settings — slop",
   "vp": { "w": 1440, "h": 900 },
@@ -15,7 +16,16 @@
     "bodyPx": 11,
     "h1Px": 28,
     "small": 369.4,
-    "smallExamples": ["11px \"Verified\"", "11px \"Your full name as it app\"", "11px \"Primary\""],
+    "smallExamples": [
+      "11px \"Verified\"",
+      "11px \"Your full name as it app\"",
+      "11px \"Primary\"",
+      "11px \"The email address associ\"",
+      "11px \"New\"",
+      "11px \"Your company name.\"",
+      "11px \"Beta\"",
+      "11px \"Your role in the company\""
+    ],
     "upper": 0,
     "mono": 0,
     "serifHeadings": 0,
@@ -32,7 +42,14 @@
       [16, "Full name"],
       [16, "Email"],
       [16, "Company"]
-    ]
+    ],
+    "page": {
+      "sizes": [[11, 157], [14, 112], [13, 78], [16, 70], [28, 8]],
+      "bodyPx": 11,
+      "small": 369.4,
+      "chars": 425
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 117.6,
@@ -41,8 +58,11 @@
     "arrowLinks": 0,
     "heroPill": "Verified",
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 1,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 1,
     "subExamples": ["h1 \"Settings\"", "h3 \"Full name Verified\""],
     "echoes": 1,
@@ -50,6 +70,7 @@
     "explainerExamples": ["h3 \"Full name Verified\"", "h3 \"Email Primary\"", "h3 \"Role Beta\""],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": ["your company", "company name"],
     "emDash": 0,
@@ -72,13 +93,19 @@
     "shadows": 4,
     "distinctShadows": 1,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -88,12 +115,23 @@
     "topRadiusShare": 400,
     "roles": { "controls": [[10, 1]], "containers": [[16, 4]], "ctl": [1, 0], "box": [4, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "10": ["button [32,793 350×36]"],
+      "12": ["div.card > input [53,229 760×37]", "div.card > input [53,372 760×37]"],
+      "16": ["div.card [32,160 802×127]", "div.card [32,303 802×127]"]
+    }
   },
   "spacing": {
     "values": [[10, 18], [20, 16], [16, 8], [2, 8], [8, 8], [12, 8], [4, 6], [24, 1]],
     "distinct": 8,
-    "off4": 246.6
+    "off4": 246.6,
+    "off4Examples": [
+      "div.card > input [53,229 760×37] paddingTop=10px",
+      "div.card > input [53,229 760×37] paddingRight=10px",
+      "div.card > input [53,229 760×37] paddingBottom=10px"
+    ],
+    "page": { "distinct": 8, "off4": 246.6 }
   },
   "frames": {
     "n": 4,
@@ -126,7 +164,12 @@
     "hues": 4,
     "inRows": 0,
     "hype": 2,
-    "examples": ["span.tag \"Verified\"", "span.tag \"Primary\"", "span.tag \"New\""]
+    "examples": [
+      "span.tag \"Verified\"",
+      "span.tag \"Primary\"",
+      "span.tag \"New\"",
+      "span.tag \"Beta\""
+    ]
   },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
@@ -135,13 +178,14 @@
     "maxWords": 10,
     "long": ["Save all of my changes to the account settings now"],
     "unnamed": 0,
-    "genericCtas": 0
+    "genericCtas": 0,
+    "page": { "maxWords": 10, "long": ["Save all of my changes to the account settings now"] }
   },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
   "contrast": {
     "checked": 20,
     "fails": 5,
-    "greyOnTint": 4,
+    "greyOnTint": 0,
     "worst": [
       { "t": "Update your profile, notific", "r": 2.4, "px": 14 },
       { "t": "Your full name as it appears", "r": 2.5, "px": 11 },
@@ -150,7 +194,14 @@
     ]
   },
   "targets": { "n": 5, "under24": 0, "under44": 5, "examples": [] },
-  "focus": { "tested": 5, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 5,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["Save all of my changes to the account settings now"],
     "filled": 1,
@@ -166,6 +217,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 0,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": false,
@@ -210,13 +278,51 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 1, "rhythm": 0, "stragglers": 0 },
+  "headings": {
+    "skipped": 1,
+    "rhythm": 0,
+    "stragglers": 0,
+    "examples": ["div.card > h3 [53,181 760×19] skipped H1→H3"]
+  },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 20, "contrastChecked": 20 },
+  "craft": {
+    "hero": [28, 700, "Inter", 1.2, 0, 0],
+    "heroWords": 1,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 44,
+    "sections": []
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 606.3 },
+    "sections": [],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

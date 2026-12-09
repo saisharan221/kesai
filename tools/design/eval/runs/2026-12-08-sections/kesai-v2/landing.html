@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunwell: invoice follow-ups for small agencies</title>
+<meta name="description" content="Dunwell follows up on your agency's overdue invoices in your name, and stops when a client pays or replies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf33'/%3E%3Cpath d='M8 7h8a9 9 0 0 1 0 18H8z' fill='%2317213b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  Layout and mechanisms adapted, rewritten in plain HTML/CSS/JS:
+  - Split hero with stacked CTA rows and staggered product frames, adapted from Payload (github.com/payloadcms/website @ b84732f), MIT.
+  - Timeline scrubber: ruler as the control with rolling digits, adapted from Republic UI (github.com/rm-sjent/republic-ui @ 0ce86e9), MIT.
+  All names, companies and figures on this page are sample content.
+-->
+<style>
+:root{
+  --ink:#17213b;
+  --muted:#4c566e;
+  --paper:#ffffff;
+  --on-ink:#f5f7ff;
+  --desk:#f1f2ee;
+  --yellow:#ffcf33;
+  --rule:#d6d8de;
+  --paid:#0f6b43;
+  --display:"Besley", "Iowan Old Style", Georgia, serif;
+  --text:"Public Sans", system-ui, sans-serif;
+  --pad:80px;
+  --giant:clamp(120px, 21vw, 304px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(56px, 5.9vw, 88px);line-height:1.02}
+h2{font-size:56px;line-height:1.08}
+.lede{font-size:18px;line-height:1.5;color:var(--muted);max-width:30em}
+
+/* nav */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);height:80px}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px/1 var(--display);text-decoration:none;min-height:44px}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:clamp(640px, calc(100svh - 80px), 824px)}
+.rail{display:flex;flex-direction:column;justify-content:center;padding:32px 0 48px var(--pad)}
+.rail h1{width:108%;position:relative;z-index:2}
+.rail .lede{margin:24px 48px 40px 0}
+.starts{list-style:none;margin-right:48px;max-width:460px}
+.starts a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 16px;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:700;transition:background-color .15s,padding .15s}
+.starts a:hover{background:var(--desk);padding-left:24px}
+.starts li:first-child a{background:var(--ink);color:var(--on-ink);border-bottom-color:var(--ink)}
+.starts li:first-child a:hover{background:#26345a}
+.starts svg{width:20px;height:20px;flex:none}
+.note{margin-top:16px;font-size:15px;color:var(--muted)}
+
+.stage{background:var(--yellow);display:flex;flex-direction:column;justify-content:center;padding:40px 0;min-width:0}
+.sheet{position:relative;background:var(--paper);box-shadow:0 4px 16px rgba(0,0,0,.1);animation:rise .9s cubic-bezier(0,.2,.2,1) backwards}
+.ledger{margin:0 6% 0 13%;padding:32px 40px 48px;animation-delay:.1s}
+.total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.total strong{font:800 56px/1 var(--display);letter-spacing:-.03em}
+.total span{color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 110px 140px;gap:12px;align-items:center;min-height:64px;border-bottom:1px solid var(--rule)}
+.row b{font-weight:700}
+.row .amt{text-align:right}
+.row .late{text-align:right;color:var(--muted)}
+.row .ok{color:var(--paid);font-weight:700}
+.mail{margin:-24px 0 0 6%;width:min(500px, 82%);padding:24px 32px 28px;animation-delay:.45s}
+.mail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.mail dt{color:var(--muted)}
+.mail .subject{font:800 24px/1.25 var(--display);margin:16px 0 8px}
+.mail .send{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-size:15px;font-weight:700}
+.mail .send i{font-style:normal;background:var(--ink);color:var(--on-ink);padding:12px 16px;border-radius:2px}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+/* chase schedule */
+.chase{background:var(--ink);color:var(--on-ink);padding:clamp(72px, 9vw, 128px) var(--pad)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;margin-bottom:56px}
+.chase .lede{color:#c4d0f8}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
+.day{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.counter{display:flex;font:800 var(--giant)/1 var(--display);height:1em;overflow:hidden;color:var(--yellow);letter-spacing:-.04em}
+.col{display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.col span{display:block;height:1em;text-align:center}
+.slot{overflow:hidden;width:.64em;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.slot.gone{width:0}
+.unit{font:800 32px/1.2 var(--display)}
+.rule-note{color:#c4d0f8;margin-top:8px;min-height:3.1em;max-width:22em}
+.letter{background:var(--paper);color:var(--ink);padding:clamp(24px, 3.4vw, 48px);min-height:440px;display:flex;flex-direction:column}
+.letter.fwd{animation:wipe-fwd .55s cubic-bezier(.42,0,0,1)}
+.letter.back{animation:wipe-back .55s cubic-bezier(.42,0,0,1)}
+@keyframes wipe-fwd{from{clip-path:inset(0 0 0 70%)}to{clip-path:inset(0)}}
+@keyframes wipe-back{from{clip-path:inset(0 70% 0 0)}to{clip-path:inset(0)}}
+.letter .to{font-size:15px;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.letter h3{font:800 32px/1.2 var(--display);letter-spacing:-.015em;margin:24px 0 16px;text-wrap:balance}
+.letter .text{font-size:24px;line-height:1.55;max-width:28em}
+.letter .sign{display:block;margin-top:16px}
+.letter .status{margin-top:auto;padding-top:32px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.letter .status svg{width:20px;height:20px;flex:none}
+
+.ruler{margin-top:56px}
+.track{position:relative;height:56px;margin:0 24px;cursor:pointer;touch-action:none}
+.ticks{position:absolute;inset:16px 0 12px;display:flex;justify-content:space-between;align-items:flex-end}
+.ticks i{width:1px;height:12px;background:rgba(255,255,255,.28)}
+.ticks i.big{height:28px;background:rgba(255,255,255,.65)}
+.handle{position:absolute;top:0;bottom:4px;width:6px;margin-left:-3px;background:var(--yellow);transition:left .6s cubic-bezier(.16,1,.3,1)}
+.track.dragging .handle{transition:none}
+.track:focus-visible{outline-color:var(--yellow)}
+.stops{position:relative;height:52px;margin:0 24px}
+.stops button{position:absolute;top:0;transform:translateX(-50%);min-width:48px;min-height:48px;padding:4px 2px;background:none;border:0;color:#a9b8ea;font:400 15px var(--text);cursor:pointer;white-space:nowrap}
+.stops button:hover{color:var(--on-ink)}
+.stops button[aria-pressed="true"]{color:var(--yellow);font-weight:700}
+.stops button:focus-visible{outline-color:var(--yellow)}
+
+/* replies */
+.replies{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 64px;padding:clamp(80px, 10vw, 144px) var(--pad);align-items:center}
+.replies .lede{margin-top:20px}
+.thread{list-style:none}
+.thread li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--rule)}
+.thread li:last-child{border-bottom:1px solid var(--rule)}
+.thread time{font-size:15px;color:var(--muted);padding-top:2px}
+.thread .who{font-size:15px;font-weight:700;margin-bottom:8px}
+.thread q{font:800 32px/1.3 var(--display);display:block}
+.thread .done .act{color:var(--paid);font-weight:700}
+
+/* price */
+.price{background:var(--yellow);padding:clamp(72px, 9vw, 128px) var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;align-items:end}
+.price h2{position:relative;z-index:1}
+.price .figure{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px;margin-top:40px}
+.price .figure strong{font:800 var(--giant)/1.05 var(--display);letter-spacing:-.05em}
+.price .figure span{font:800 32px var(--display)}
+.price .per{margin-bottom:24px;max-width:26em}
+.price .starts{margin:0;max-width:none;width:100%}
+.price .starts a{border-bottom-color:rgba(23,33,59,.35)}
+.price .starts a:hover{background:rgba(255,255,255,.55)}
+.price .starts li:first-child a:hover{background:#26345a}
+.price .note{color:var(--ink)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:32px var(--pad);font-size:15px;color:var(--muted)}
+footer nav a{color:var(--ink)}
+
+@media (min-width:1081px) and (max-height:820px){
+  .row{min-height:52px}
+  .ledger{padding-top:22px}
+}
+@media (max-width:1080px){
+  :root{--pad:40px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .rail{padding:24px var(--pad) 48px}
+  .rail h1{width:auto;max-width:11em}
+  .rail .lede,.starts{margin-right:0}
+  .stage{padding:40px var(--pad)}
+  .ledger{margin:0 40px 0 0}
+  .mail{margin:-24px 0 0 auto}
+  .head,.board,.replies,.price{grid-template-columns:1fr}
+  .board{gap:32px}
+  .day{flex-direction:row;align-items:center;justify-content:flex-start;gap:32px}
+  .rule-note{min-height:4.7em}
+}
+@media (max-width:640px){
+  :root{--pad:20px}
+  h2{font-size:32px}
+  .total strong{font-size:32px}
+  .unit,.thread q,.price .figure span,.letter h3{font-size:24px}
+  .letter .text{font-size:18px}
+  nav .wide{display:none}
+  h1{font-size:44px}
+  .rail{padding-top:12px;padding-bottom:28px}
+  .rail .lede{margin:16px 0 24px}
+  .stage{padding:24px 16px 28px}
+  .ledger{margin:0;padding:20px 16px 12px}
+  .mail{width:auto;margin:16px 0 0;padding:20px 16px}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"n a" "l l";gap:0 8px;padding:8px 0}
+  .row b{grid-area:n}
+  .row .amt{grid-area:a}
+  .row .late{grid-area:l;text-align:left;font-size:15px}
+  .head{margin-bottom:36px}
+  .day{flex-direction:column;align-items:flex-start;gap:12px}
+  .rule-note{min-height:3.2em}
+  .letter{min-height:440px}
+  .ruler{position:relative;margin-top:28px}
+  .track,.stops{margin:0 16px}
+  .thread li{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:360px){
+  header nav a{padding:0 8px;font-size:15px}
+  header{gap:8px;padding:0 12px}
+  nav{gap:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ffcf33"/><path d="M8 7h8a9 9 0 0 1 0 18H8z" fill="#17213b"/></svg>
+    Dunwell
+  </a>
+  <nav aria-label="Main">
+    <a class="wide" href="#chase">What clients get</a>
+    <a href="#price">Pricing</a>
+    <a href="#signin">Sign in</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="rail">
+    <h1>Get paid without being the bad guy.</h1>
+    <p class="lede">Dunwell follows up on your agency’s overdue invoices, from your own email address, and stops when a client pays or replies.</p>
+    <ul class="starts">
+      <li><a href="#connect-xero">Connect Xero <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+      <li><a href="#connect-quickbooks">Connect QuickBooks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+    </ul>
+    <p class="note">Free for 14 days. Nothing sends until you say so.</p>
+  </div>
+
+  <div class="stage" role="img" aria-label="Sample screen: $20,380 overdue across three clients, and a follow-up email to Halvorsen Foods ready to send at 9:40.">
+    <div class="sheet ledger" aria-hidden="true">
+      <div class="total"><strong>$20,380</strong><span>overdue this morning</span></div>
+      <div class="row"><b>Pike &amp; Lumen</b><span class="amt">$9,850</span><span class="late">24 days late</span></div>
+      <div class="row"><b>Halvorsen Foods</b><span class="amt">$6,400</span><span class="late">11 days late</span></div>
+      <div class="row"><b>Orchard Dental</b><span class="amt">$4,130</span><span class="late">4 days late</span></div>
+      <div class="row"><b>Marlow Cycles</b><span class="amt">$2,800</span><span class="late ok">Paid today</span></div>
+    </div>
+    <div class="sheet mail" aria-hidden="true">
+      <dl><dt>From</dt><dd>Maya at Northbound Studio</dd><dt>To</dt><dd>Tom Reyes, Halvorsen Foods</dd></dl>
+      <div class="subject">Following up on invoice 2041</div>
+      <p>Hi Tom, is there a PO number or an approver I should send this to? Happy to make it easy.</p>
+      <div class="send"><span>Sends today, 9:40</span><i>Send now</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="chase" id="chase">
+  <div class="head">
+    <h2>Read every word before your client does.</h2>
+    <p class="lede">Drag along the month to see what goes out. Rewrite any of it once, and Dunwell keeps your version.</p>
+  </div>
+
+  <div class="board">
+    <div class="day">
+      <div class="counter" id="counter" aria-hidden="true"></div>
+      <div>
+        <div class="unit" id="unit">days overdue</div>
+        <p class="rule-note" id="rulenote">Asks the question that usually unsticks it.</p>
+      </div>
+    </div>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <div class="to" id="to">To Tom Reyes</div>
+      <h3 id="subject">Following up on invoice 2041</h3>
+      <div class="text"><span id="body">Hi Tom, 2041 ($6,400, the autumn campaign) is now 10 days over. Is there a PO number or an approver I should be sending this to?</span><span class="sign">Thanks, Maya</span></div>
+      <div class="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11.5 21 4l-6 17-3.5-7z"/></svg>
+        <span id="status">Sends on its own</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="ruler">
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="Day in the follow-up schedule" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" aria-valuetext="10 days overdue">
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <div class="handle" id="handle"></div>
+    </div>
+    <div class="stops" id="stops"></div>
+  </div>
+</section>
+
+<section class="replies">
+  <div>
+    <h2>It knows when to stop.</h2>
+    <p class="lede">A reply pauses the schedule and hands the conversation back to you. A promised date is checked against your books.</p>
+  </div>
+  <ol class="thread">
+    <li>
+      <time datetime="2026-12-08">Tue 8 Dec</time>
+      <div><div class="who">Tom Reyes replied</div><q>Sorry, missed this. It’s in Friday’s payment run.</q></div>
+    </li>
+    <li>
+      <time datetime="2026-12-08">Same minute</time>
+      <div><div class="who">Dunwell</div><p class="act">Paused follow-ups and noted Friday 11 December.</p></div>
+    </li>
+    <li class="done">
+      <time datetime="2026-12-11">Fri 11 Dec</time>
+      <div><div class="who">Dunwell</div><p class="act">$6,400 landed. Invoice 2041 closed.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="price" id="price">
+  <div>
+    <h2>One price for the whole agency.</h2>
+    <p class="figure"><strong>$39</strong> <span>a month</span></p>
+  </div>
+  <div>
+    <p class="per">Unlimited invoices and teammates, no cut of what you collect, cancel any time.</p>
+    <ul class="starts">
+      <li><a href="#connect-xero">Connect Xero <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+      <li><a href="#connect-quickbooks">Connect QuickBooks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+    </ul>
+    <p class="note">Set a client to “ask me first” or “never chase” before anything goes out.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Dunwell. Names and figures shown are sample data.</span>
+  <nav aria-label="Footer">
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+    <a href="mailto:hello@dunwell.example">Contact</a>
+  </nav>
+</footer>
+
+<script>
+(() => {
+  const STOPS = [
+    { day:-3, label:"Day −3", to:"To Tom Reyes", subject:"Invoice 2041 is due Friday", body:"Hi Tom, a quick heads-up that 2041 ($6,400, the autumn campaign) is due on Friday. The pay link is below if that’s handy.", note:"A heads-up while there’s still nothing to chase.", status:"Sends on its own" },
+    { day:3, label:"Day 3", to:"To Tom Reyes", subject:"Did 2041 slip through?", body:"Hi Tom, 2041 was due last Friday and I can’t see it yet. If it’s already in a payment run, just tell me the date.", note:"Assumes it slipped, because it usually did.", status:"Sends on its own" },
+    { day:10, label:"Day 10", to:"To Tom Reyes", subject:"Following up on invoice 2041", body:"Hi Tom, 2041 ($6,400, the autumn campaign) is now 10 days over. Is there a PO number or an approver I should be sending this to?", note:"Asks the question that usually unsticks it.", status:"Sends on its own" },
+    { day:21, label:"Day 21", to:"To Tom Reyes, copying Halvorsen accounts", subject:"2041 is three weeks overdue", body:"Hi Tom, could you confirm a payment date by Thursday? If it helps, I’m happy to split the $6,400 into two payments.", note:"Brings in accounts and offers a way through.", status:"Sends on its own" },
+    { day:30, label:"Day 30", to:"To Tom Reyes", subject:"Before we start January’s work", body:"Tom, I want to keep January on schedule. We’ll need 2041 settled before we begin. Can we get it paid this week?", note:"The one that could cost a client, so it’s yours to send.", status:"Waits for your OK" }
+  ];
+  const MIN = -3, MAX = 30;
+  const pct = d => (d - MIN) / (MAX - MIN) * 100;
+  const $ = id => document.getElementById(id);
+  const track = $("track"), handle = $("handle"), letter = $("letter"), counter = $("counter");
+
+  // one tick per day; the stops are tall
+  for (let d = MIN; d <= MAX; d++) {
+    const t = document.createElement("i");
+    if (STOPS.some(s => s.day === d)) t.className = "big";
+    $("ticks").append(t);
+  }
+
+  // rolling digits: two columns of 0-9
+  const slots = [0, 1].map(() => {
+    const slot = document.createElement("span"); slot.className = "slot";
+    const col = document.createElement("span"); col.className = "col";
+    for (let n = 0; n < 10; n++) { const c = document.createElement("span"); c.textContent = n; col.append(c); }
+    slot.append(col); counter.append(slot);
+    return { slot, col };
+  });
+  const roll = n => {
+    const s = String(Math.abs(n)).padStart(2, " ");
+    slots.forEach((o, i) => {
+      o.slot.classList.toggle("gone", s[i] === " ");
+      if (s[i] !== " ") o.col.style.transform = `translateY(${-Number(s[i])}em)`;
+    });
+  };
+
+  let current = -1;
+  const buttons = STOPS.map((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = s.label; b.style.left = pct(s.day) + "%";
+    b.setAttribute("aria-label", s.day < 0 ? "3 days before due" : s.day + " days overdue");
+    b.addEventListener("click", () => show(i));
+    $("stops").append(b);
+    return b;
+  });
+
+  function show(i, animate = true) {
+    if (i === current) { handle.style.left = pct(STOPS[i].day) + "%"; return; }
+    const dir = i > current ? "fwd" : "back", s = STOPS[i];
+    current = i;
+    roll(s.day);
+    $("unit").textContent = s.day < 0 ? "days before it’s due" : "days overdue";
+    $("rulenote").textContent = s.note;
+    $("to").textContent = s.to;
+    $("subject").textContent = s.subject;
+    $("body").textContent = s.body;
+    $("status").textContent = s.status;
+    handle.style.left = pct(s.day) + "%";
+    buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    track.setAttribute("aria-valuenow", i + 1);
+    track.setAttribute("aria-valuetext", s.day < 0 ? "3 days before due" : s.day + " days overdue");
+    if (animate) { letter.classList.remove("fwd", "back"); void letter.offsetWidth; letter.classList.add(dir); }
+  }
+
+  const nearest = d => STOPS.reduce((best, s, i) => Math.abs(s.day - d) < Math.abs(STOPS[best].day - d) ? i : best, 0);
+  const move = e => {
+    const r = track.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    show(nearest(MIN + p * (MAX - MIN)));
+    handle.style.left = p * 100 + "%";
+  };
+  const drop = () => {
+    track.classList.remove("dragging");
+    handle.style.left = pct(STOPS[current].day) + "%";
+  };
+  track.addEventListener("pointerdown", e => { track.setPointerCapture(e.pointerId); track.classList.add("dragging"); move(e); });
+  track.addEventListener("pointermove", e => { if (track.classList.contains("dragging")) move(e); });
+  track.addEventListener("pointerup", drop);
+  track.addEventListener("pointercancel", drop);
+  track.addEventListener("keydown", e => {
+    const to = { ArrowLeft: current - 1, ArrowDown: current - 1, ArrowRight: current + 1, ArrowUp: current + 1, Home: 0, End: STOPS.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    show(Math.min(STOPS.length - 1, Math.max(0, to)));
+  });
+
+  show(2, false);
+})();
+</script>
+</body>
+</html>

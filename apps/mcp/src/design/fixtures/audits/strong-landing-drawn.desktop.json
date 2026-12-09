@@ -1,0 +1,308 @@
+{
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
+  "url": "strong-landing-drawn.html",
+  "title": "Postmark Co — drawn visuals",
+  "vp": { "w": 1440, "h": 900 },
+  "page": { "h": 1192 },
+  "theme": "light",
+  "elements": 40,
+  "truncated": false,
+  "textChars": 465,
+  "type": {
+    "sizes": [[17, 355], [32, 54], [50, 33], [20, 23]],
+    "weights": [[400, 307], [650, 87], [600, 37], [700, 34]],
+    "families": [["Söhne", 465]],
+    "bodyPx": 17,
+    "h1Px": 50,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 117.8,
+    "titleCase": 0,
+    "largest": [
+      [50, "Real letters, sent from your app."],
+      [32, "Tracked from print to door"],
+      [32, "Postage at cost, no contract"],
+      [20, "Second class"],
+      [20, "First class"]
+    ],
+    "page": {
+      "sizes": [[17, 355], [32, 54], [50, 33], [20, 23]],
+      "bodyPx": 17,
+      "small": 0,
+      "chars": 465
+    },
+    "mock": { "chars": 0, "minPx": null }
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 3,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "itemIndices": 0,
+    "subStacks": 0,
+    "subExamples": [],
+    "echoes": 0,
+    "explainers": 2,
+    "explainerExamples": [
+      "h2 \"Tracked from print to door\"",
+      "h2 \"Postage at cost, no contract\""
+    ],
+    "paragraphs": 0,
+    "longLines": 0,
+    "longLineExamples": [],
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 87
+  },
+  "color": {
+    "families": [
+      { "f": "red", "uses": 5, "area": 266.3, "text": 21.5 },
+      { "f": "orange", "uses": 5, "area": 66.1, "text": 0 }
+    ]
+  },
+  "gradients": { "n": 0, "area": 0, "text": 0, "purple": false, "families": [] },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 3,
+    "distinctShadows": 2,
+    "glows": 0,
+    "glowExamples": [],
+    "glass": 0,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 0,
+    "heroEntrance": 0,
+    "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 10,
+    "pills": 1,
+    "radius": [[4, 6], [0, 3]],
+    "topRadiusShare": 666.7,
+    "roles": { "controls": [[4, 3]], "containers": [[4, 3], [0, 1]], "ctl": [3, 0], "box": [4, 0] },
+    "offCorner": 0,
+    "cornerEx": [],
+    "radiusExamples": {
+      "4": [
+        "nav > a.btn [1251,18 141×44]",
+        "main > div.hero > div:nth-of-type(1) > a.btn [48,377 155×44]"
+      ]
+    }
+  },
+  "spacing": {
+    "values": [
+      [48, 9],
+      [22, 9],
+      [20, 6],
+      [56, 6],
+      [12, 6],
+      [80, 5],
+      [18, 3],
+      [24, 2],
+      [2, 2],
+      [26, 1]
+    ],
+    "distinct": 10,
+    "off4": 265.3,
+    "off4Examples": [
+      "nav [0,0 1440×80] paddingTop=18px",
+      "nav [0,0 1440×80] paddingBottom=18px",
+      "main > div.hero > div:nth-of-type(1) > h1 [48,175 585×106] marginBottom=18px"
+    ],
+    "page": { "distinct": 10, "off4": 265.3 }
+  },
+  "frames": {
+    "n": 3,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 188.1,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
+  "grids": [],
+  "deadBand": { "share": 0, "px": 0 },
+  "buttons": {
+    "n": 3,
+    "maxWords": 4,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 4, "long": [] }
+  },
+  "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
+  "contrast": { "checked": 16, "fails": 0, "greyOnTint": 1, "worst": [] },
+  "targets": { "n": 6, "under24": 0, "under44": 0, "examples": [] },
+  "focus": {
+    "tested": 6,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
+  "fold": {
+    "buttons": ["Get an API key", "Send a letter"],
+    "filled": 2,
+    "headings": ["Real letters, sent from your app.", "Tracked from print to door"],
+    "firstControlY": 377,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": true,
+    "bigImages": 0,
+    "lucide": 0,
+    "svgIcons": 0,
+    "landingTemplate": 1,
+    "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 1,
+    "mediumImages": 0,
+    "composed": 1,
+    "mocks": 0,
+    "mediaCount": 2,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 1
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 57,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": { "unmarked": 0, "same": 0, "colours": 0, "examples": [] },
+  "truncation": { "n": 0, "identity": 0, "examples": [] },
+  "prices": [],
+  "resources": { "failed": 0, "examples": [] },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "crampedExamples": [],
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "coverage": { "textElements": 16, "contrastChecked": 16 },
+  "craft": {
+    "hero": [50, 650, "Söhne", 1.06, 0, 1],
+    "heroWords": 26,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 80,
+    "sections": [[22, 0, "Tracked from print to door"], [32, 0, "Postage at cost, no contract"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 262.5, "blank": 636.1 },
+    "sections": [
+      [548, 341, 0, 406.3, 0, 0, 0, 0, "Tracked from print to door", 1344, 180, 0, 22],
+      [889, 303, 0, 0, 16, 0, 0.65, 1, "Postage at cost, no contract", 1344, 143, 0, 32]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 1,
+    "groundExamples": ["main > section.band [0,889 1440×303] ground 0.12"],
+    "bleeds": 1,
+    "bleedExamples": ["main > section.band [0,889 1440×303]"]
+  },
+  "shadowRoots": 0
+}

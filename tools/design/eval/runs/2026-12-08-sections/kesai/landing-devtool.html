@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postroom: the email API you run on your own server</title>
+<meta name="description" content="Open-source email API. One container and Postgres. Send over HTTP or SMTP and read every reply the receiving server gave.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232139c9'/%3E%3Cpath d='M7 10h18v12H7z' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M7 11l9 7 9-7' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  Section mechanisms studied through Kesai and rebuilt from scratch in plain HTML/CSS/JS (all MIT):
+  flightcn route-explorer hero (github.com/ridemountainpig/flightcn @ 5428a36)
+  React Email code/preview split and tool-window list (github.com/resend/react-email @ 1952515)
+  Payload Components pinout diagram (github.com/Ducksss/payload-components @ fba1bcf)
+  Postroom, its addresses and every figure on this page are sample content.
+-->
+<style>
+:root{
+  --bg:#ffffff; --tint:#eef1fb; --surface:#ffffff; --ink:#10142e; --muted:#37458a; --line:#d6dbef;
+  --blue:#2139c9; --blue-text:#2139c9; --field:#2139c9; --on-field:#ffffff; --on-field-soft:#d5dcff;
+  --code-bg:#f5f6fd; --hl:#e0e5ff;
+  --ok:#0b6b41; --warn:#8a5200; --err:#ad1f2a;
+  --sans:"Schibsted Grotesk",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c0f20; --tint:#12162c; --surface:#171c36; --ink:#eef0fb; --muted:#a9b6f5; --line:#2c335a;
+    --blue:#4a63ee; --blue-text:#a3b2ff; --field:#1a2a8f; --on-field:#ffffff; --on-field-soft:#cdd5ff;
+    --code-bg:#111530; --hl:#26307a;
+    --ok:#5fd39b; --warn:#f0b65a; --err:#ff8d93;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{max-width:1248px;margin:0 auto;padding-inline:40px}
+:focus-visible{outline:3px solid var(--blue-text);outline-offset:2px}
+.field :focus-visible,header :focus-visible{outline-color:#fff}
+.field .console :focus-visible{outline-color:var(--blue-text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:40px;line-height:1.1;letter-spacing:-.02em}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.01em}
+section{scroll-margin-top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:var(--r);font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-white{background:#fff;color:#16249a}
+.btn-white:hover{background:#e4e9ff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+
+/* nav + hero on one flat field */
+.field{background:var(--field);color:var(--on-field)}
+header .wrap{display:flex;align-items:center;gap:40px;height:80px}
+.logo{min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:24px;margin-left:auto;font-size:16px;font-weight:500}
+nav a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center;padding-top:24px;padding-bottom:64px}
+.hero p.lede{margin-top:24px;color:var(--on-field-soft);max-width:31em}
+.cmd{display:flex;align-items:center;gap:16px;margin-top:40px;padding:8px 8px 8px 16px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r)}
+.cmd code{font-size:14px;line-height:1.6;flex:1;min-width:0;overflow-wrap:anywhere}
+.fine{margin-top:8px;font-size:16px;color:var(--on-field-soft)}
+.fine a{display:inline-block;padding:10px 0;color:#fff;text-underline-offset:3px;font-weight:500}
+
+.console{background:var(--surface);color:var(--ink);border-radius:var(--r);overflow:hidden}
+.rcpts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.rcpts label{display:block;padding:16px 16px 14px;cursor:pointer;min-width:0;position:relative}
+.rcpts label+label{border-left:1px solid var(--line)}
+.rcpts input{position:absolute;opacity:0;pointer-events:none}
+.rcpts label:has(input:checked){background:var(--hl)}
+.rcpts label:has(input:focus-visible){outline:3px solid var(--blue-text);outline-offset:-3px}
+.rcpts b{display:block;font-size:16px}
+.rcpts span{display:block;font:400 14px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.reply{display:flex;align-items:center;gap:24px;padding:24px 24px 16px;min-height:112px}
+.reply .code{font:500 64px/1 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.reply strong{display:block;font-size:18px;line-height:1.35}
+.reply small{display:block;font-size:16px;color:var(--muted);line-height:1.45}
+.tone-ok{color:var(--ok)} .tone-warn{color:var(--warn)} .tone-err{color:var(--err)} .tone-wait{color:var(--muted)}
+.trace{list-style:none;padding:0 24px 16px;font:400 14px/1.5 var(--mono);height:248px;overflow:auto}
+.trace li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:2px 0}
+.trace time{color:var(--muted);white-space:nowrap}
+.trace span{overflow-wrap:anywhere}
+.trace .them{font-weight:500}
+.runbar{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 24px;background:var(--code-bg)}
+.runbar code{font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere;color:var(--muted)}
+
+/* send */
+.send{padding-top:112px;padding-bottom:112px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:40px}
+.head p{color:var(--muted);max-width:32em}
+.window{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.pane-code{background:var(--code-bg);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tabs [role=tab]{background:none;border:0;border-radius:var(--r);min-height:44px;padding:0 14px;font-size:16px;font-weight:500;color:var(--muted);cursor:pointer}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs .copy{margin-left:auto}
+.textbtn{background:none;border:0;min-height:44px;padding:0 12px;border-radius:var(--r);font-size:16px;font-weight:700;color:var(--blue-text);cursor:pointer;white-space:nowrap}
+.textbtn:hover{background:var(--hl)}
+pre{font-size:14px;line-height:1.8;padding:24px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre .s{color:var(--blue-text)} pre .c{color:var(--muted)}
+[data-k]{border-radius:3px;transition:background-color .15s}
+.window [data-k].lit{background:var(--hl);box-shadow:0 0 0 4px var(--hl)}
+.pane-mail{padding:24px 32px 32px;min-width:0;background:var(--surface)}
+.envelope{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 8px;font-size:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.envelope dt{color:var(--muted)} .envelope dd{overflow-wrap:anywhere}
+.mail{padding-top:24px;font-size:16px}
+.mail .from-mark{width:40px;height:40px;margin-bottom:16px;display:block}
+.mail h3{margin-bottom:8px}
+.mail table{width:100%;border-collapse:collapse;margin:24px 0}
+.mail td{padding:10px 0;border-bottom:1px solid var(--line)}
+.mail td:last-child{text-align:right;white-space:nowrap}
+.mail tr:last-child td{font-weight:700;border-bottom:0}
+.mail .fake-btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:10px 16px;font-weight:700}
+
+/* deliverability */
+.tint{background:var(--tint)}
+.deliver{padding-top:112px;padding-bottom:112px}
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:64px;align-items:start}
+.topics{display:flex;flex-direction:column;gap:8px;margin-top:40px}
+.topics [role=tab]{text-align:left;background:none;border:0;border-radius:var(--r);min-height:56px;padding:0 20px;font-size:24px;font-weight:700;color:var(--muted);cursor:pointer}
+.topics [role=tab]:hover{color:var(--ink)}
+.topics [role=tab][aria-selected=true]{background:var(--surface);color:var(--blue-text)}
+.panel{background:var(--surface);border-radius:var(--r);min-height:440px;padding:32px;min-width:0}
+.panel h3{margin-bottom:4px}
+.panel>[role=tabpanel]>p{font-size:16px;color:var(--muted);margin-bottom:24px}
+.rows{list-style:none;font-size:16px}
+.rows li{display:grid;gap:4px 16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.dns li{grid-template-columns:72px minmax(0,1fr) 128px}
+.dns code{font-size:14px;overflow-wrap:anywhere}
+.status{font-weight:700;text-align:right}
+.retry li{grid-template-columns:96px minmax(0,1fr) 56px}
+.retry .mono,.supp .mono{font-size:14px}
+.supp li{grid-template-columns:minmax(0,1fr) 160px 88px}
+.supp li>*{min-width:0;overflow-wrap:anywhere}
+.panel pre{background:var(--code-bg);border-radius:var(--r)}
+
+/* anatomy */
+.anatomy{padding-top:112px;padding-bottom:112px}
+.wiring{list-style:none}
+.wiring li{display:grid;grid-template-columns:minmax(0,1fr) 56px 320px 56px minmax(0,1fr);align-items:stretch}
+.wiring .end{padding:16px 0;align-self:center;font-size:16px;line-height:1.45}
+.wiring .end b{display:block;font-size:18px}
+.wiring .end span{color:var(--muted)}
+.wiring .in{text-align:right}
+.wiring .wire{position:relative}
+.wiring .wire::before{content:"";position:absolute;left:12px;right:0;top:50%;border-top:2px solid var(--blue-text)}
+.wiring .wire::after{content:"";position:absolute;left:8px;top:calc(50% - 4px);width:10px;height:10px;background:var(--blue-text);border-radius:2px}
+.wiring .wire.r::before{left:0;right:12px}
+.wiring .wire.r::after{left:auto;right:8px}
+.wiring .chip{background:#2139c9;color:#fff;border-radius:var(--r);margin:4px 0;padding:16px 24px;display:flex;flex-direction:column;justify-content:center;min-height:96px}
+.chip b{font-size:18px}
+.chip code{font-size:14px;color:#dbe1ff}
+.wiring:has(li:hover) li:not(:hover) :is(.end,.wire){opacity:.45}
+.wiring :is(.end,.wire){transition:opacity .15s}
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:112px;align-items:start}
+.box>div>p{color:var(--muted);margin-top:16px;max-width:31em}
+.file{background:var(--code-bg);border-radius:var(--r);min-width:0}
+.file .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 24px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
+.needs{margin-top:24px;list-style:none;font-size:16px}
+.needs li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+
+/* questions */
+.faq{padding-top:112px;padding-bottom:112px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 48px 24px 0;color:var(--muted);max-width:36em}
+
+footer{padding-top:80px;padding-bottom:40px}
+.close{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;align-items:end}
+.close .cmd{margin-top:0}
+.releases{margin-top:80px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;border-top:1px solid rgba(255,255,255,.3);padding-top:40px}
+.releases ul{list-style:none;font-size:16px}
+.releases li{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:16px;padding:6px 0}
+.releases li code{font-size:14px;line-height:23px}
+.releases li span:last-child{text-align:right;color:var(--on-field-soft)}
+.links{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;align-content:start;gap:0 48px;font-size:16px}
+.links a{text-decoration:none;padding:10px 0;min-width:44px}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.sample{margin-top:40px;max-width:68ch;font-size:14px;color:var(--on-field-soft)}
+
+@media (max-width:1060px){
+  .wrap{padding-inline:32px}
+  .hero,.split,.head,.close,.releases{grid-template-columns:minmax(0,1fr);gap:40px}
+  .head{gap:16px}
+  .hero{padding-top:16px}
+  .box{grid-template-columns:minmax(0,1fr);gap:40px}
+  .window{grid-template-columns:minmax(0,1fr)}
+  .pane-code{border-right:0;border-bottom:1px solid var(--line)}
+  .topics{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:0}
+  .wiring li{grid-template-columns:minmax(0,1fr) 32px 220px 32px minmax(0,1fr)}
+  .wiring .chip{padding:16px}
+}
+@media (max-width:640px){
+  .wrap{padding-inline:20px}
+  h1{font-size:40px}
+  h2{font-size:32px;line-height:1.15}
+  body{font-size:16px}
+  nav a:not(.gh){display:none}
+  header .wrap{gap:16px;height:72px}
+  .send,.deliver,.anatomy,.faq{padding-top:72px;padding-bottom:72px}
+  .cmd{flex-direction:column;align-items:stretch;gap:12px;padding:16px;margin-top:32px}
+  .rcpts{grid-template-columns:minmax(0,1fr)}
+  .rcpts label+label{border-left:0;border-top:1px solid var(--line)}
+  .rcpts label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding:12px 16px}
+  .reply{padding:20px 16px 12px;gap:16px}
+  .reply .code{font-size:40px}
+  .trace{padding:0 16px 16px;height:auto;min-height:432px}
+  .rcpts br{display:none}
+  .trace li{grid-template-columns:62px minmax(0,1fr);gap:8px;padding:4px 0}
+  .runbar{flex-direction:column;align-items:stretch;padding:16px;gap:8px}
+  .tabs{flex-wrap:wrap}
+  .pane-mail{padding:20px}
+  pre{padding:16px}
+  .topics{grid-template-columns:1fr 1fr}
+  .topics [role=tab]{font-size:18px;min-height:48px;padding:0 12px}
+  .panel{padding:20px;min-height:0}
+  .dns li{grid-template-columns:minmax(0,1fr) auto}
+  .dns li code{grid-column:1/-1;grid-row:2}
+  .retry li{grid-template-columns:minmax(0,1fr) auto}
+  .retry li span:nth-child(2){grid-column:1/-1;grid-row:2}
+  .supp li{grid-template-columns:minmax(0,1fr)}
+  .supp .status{text-align:left}
+  .wiring li{display:block;background:var(--tint);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+  .wiring .wire{display:none}
+  .wiring .end{padding:12px 16px;text-align:left}
+  .wiring .end b{font-size:16px}
+  .wiring li .chip{margin:0;min-height:0;padding:12px 16px}
+  .box{margin-top:72px}
+  .needs li{grid-template-columns:minmax(0,1fr);gap:0}
+  details p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="field">
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M7 10h18v12H7zM7 11l9 7 9-7" fill="none" stroke="#2139c9" stroke-width="2.4"/></svg>
+        Postroom
+      </a>
+      <nav aria-label="Main">
+        <a href="#send">API</a>
+        <a href="#delivery">Deliverability</a>
+        <a href="#self-host">Self-hosting</a>
+        <a class="gh" href="#repo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>The email API you run on your own server</h1>
+      <p class="lede">Send with one POST or plain SMTP. Postroom queues, signs and retries each one, and logs exactly what the receiving server answered.</p>
+      <div class="cmd">
+        <code id="install">docker run -p 3000:3000 ghcr.io/postroom/postroom</code>
+        <button class="btn btn-white" data-copy="#install">Copy command</button>
+      </div>
+      <p class="fine">Free under AGPL-3.0. Or <a href="#self-host">see the Compose file with Postgres</a>.</p>
+    </div>
+
+    <div class="console" id="console">
+      <div class="rcpts" role="radiogroup" aria-label="Send a sample message to">
+        <label><input type="radio" name="rcpt" value="ok" checked><b>Accepted</b><span>maya<br>@lindqvist.example</span></label>
+        <label><input type="radio" name="rcpt" value="grey"><b>Greylisted</b><span>desk<br>@harbour.example</span></label>
+        <label><input type="radio" name="rcpt" value="bounce"><b>No such user</b><span>j.okafor<br>@oldco.example</span></label>
+      </div>
+      <div class="reply" aria-live="polite">
+        <div class="code tone-ok" id="rcode">250</div>
+        <div><strong id="rtitle">Delivered in 712 ms</strong><small id="rsub">mx1.lindqvist.example accepted the message over TLS 1.3.</small></div>
+      </div>
+      <ol class="trace" id="trace" aria-label="Delivery log"></ol>
+      <div class="runbar">
+        <code id="runcmd"></code>
+        <button class="btn btn-blue" id="replay">Send again</button>
+      </div>
+    </div>
+  </div>
+  </main>
+</div>
+
+<section class="send wrap" id="send">
+  <div class="head">
+    <h2>One request in, a normal email out</h2>
+    <p>The request body is the whole message. Point at a line to find where it lands in the inbox.</p>
+  </div>
+  <div class="window" id="window">
+    <div class="pane-code">
+      <div class="tabs" role="tablist" aria-label="Language">
+        <button role="tab" id="t-curl" aria-controls="code" aria-selected="true">curl</button>
+        <button role="tab" id="t-node" aria-controls="code" aria-selected="false" tabindex="-1">Node</button>
+        <button role="tab" id="t-py" aria-controls="code" aria-selected="false" tabindex="-1">Python</button>
+        <button role="tab" id="t-smtp" aria-controls="code" aria-selected="false" tabindex="-1">SMTP</button>
+        <button class="textbtn copy" data-copy="#code">Copy</button>
+      </div>
+      <pre id="code" role="tabpanel" aria-labelledby="t-curl" tabindex="0"></pre>
+    </div>
+    <div class="pane-mail" aria-label="The email Maya receives">
+      <dl class="envelope">
+        <dt>From</dt><dd><span data-k="from">Northwind Billing &lt;billing@northwind.example&gt;</span></dd>
+        <dt>To</dt><dd><span data-k="to">maya@lindqvist.example</span></dd>
+        <dt>Subject</dt><dd><span data-k="subject"><b>Your November invoice</b></span></dd>
+      </dl>
+      <div class="mail" data-k="html">
+        <svg class="from-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0d5c63"/><path d="M13 28V12l14 16V12" fill="none" stroke="#fff" stroke-width="3"/></svg>
+        <h3>Invoice NW-2291</h3>
+        <p>Hi Maya, here is what Lindqvist Studio used in November.</p>
+        <table>
+          <tbody>
+            <tr><td>Team plan, 6 seats</td><td>€90.00</td></tr>
+            <tr><td>Extra storage, 40 GB</td><td>€8.00</td></tr>
+            <tr><td>Total, charged 3 December</td><td>€98.00</td></tr>
+          </tbody>
+        </table>
+        <span class="fake-btn">Download PDF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="delivery">
+  <div class="wrap deliver split">
+    <div>
+      <h2>When mail doesn't arrive, you can see why</h2>
+      <div class="topics" role="tablist" aria-label="Deliverability tools">
+        <button role="tab" id="d-dns" aria-controls="p-dns" aria-selected="true">DNS check</button>
+        <button role="tab" id="d-retry" aria-controls="p-retry" aria-selected="false" tabindex="-1">Retries</button>
+        <button role="tab" id="d-supp" aria-controls="p-supp" aria-selected="false" tabindex="-1">Suppressions</button>
+        <button role="tab" id="d-hook" aria-controls="p-hook" aria-selected="false" tabindex="-1">Webhooks</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div role="tabpanel" id="p-dns" aria-labelledby="d-dns">
+        <h3>northwind.example</h3>
+        <p>Tested against your live zone. Three of four records pass, so add the DMARC one.</p>
+        <ul class="rows dns">
+          <li><b>SPF</b><code>TXT @ "v=spf1 ip4:203.0.113.24 -all"</code><span class="status tone-ok">Passes</span></li>
+          <li><b>DKIM</b><code>TXT pr1._domainkey "v=DKIM1; k=rsa; p=MIIBIjANBgkq…"</code><span class="status tone-ok">Passes</span></li>
+          <li><b>PTR</b><code>203.0.113.24 resolves to mail.northwind.example</code><span class="status tone-ok">Passes</span></li>
+          <li><b>DMARC</b><code id="dmarc">TXT _dmarc "v=DMARC1; p=quarantine; rua=mailto:dmarc@northwind.example"</code><span class="status"><button class="textbtn" data-copy="#dmarc">Copy record</button></span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-retry" aria-labelledby="d-retry" hidden>
+        <h3>Invite to desk@harbour.example</h3>
+        <p>Greylisting servers refuse a first attempt on purpose. The second one went through.</p>
+        <ul class="rows retry">
+          <li><span class="mono">14:02:11</span><span>Attempt 1: <span class="mono">451 4.7.1 Greylisted, try again later</span></span><span class="status tone-warn">451</span></li>
+          <li><span class="mono">14:07:12</span><span>Attempt 2: <span class="mono">250 2.0.0 Ok: queued as 9C1F2</span></span><span class="status tone-ok">250</span></li>
+        </ul>
+        <ul class="rows retry">
+          <li><b>Schedule</b><span>5 min, 15 min, 1 h, 4 h, 12 h, then daily until 72 h. Change it in <span class="mono">postroom.toml</span>.</span><span></span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-supp" aria-labelledby="d-supp" hidden>
+        <h3>Suppression list</h3>
+        <p>Sends to these addresses return <span class="mono">422 suppressed</span> without touching your IP reputation.</p>
+        <ul class="rows supp">
+          <li><span class="mono">j.okafor@oldco.example</span><span>Hard bounce, 550</span><span class="status">8 Dec</span></li>
+          <li><span class="mono">pfeiffer@kettle-and-co.example</span><span>Marked as spam</span><span class="status">5 Dec</span></li>
+          <li><span class="mono">newsletter-test@lindqvist.example</span><span>Unsubscribed</span><span class="status">29 Nov</span></li>
+          <li><span class="mono">annabelle.vanderwesthuizen@fieldnotes.example</span><span>Hard bounce, 550</span><span class="status">21 Nov</span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-hook" aria-labelledby="d-hook" hidden>
+        <h3>email.bounced</h3>
+        <p>Each delivery is signed with HMAC-SHA256 and retried until your endpoint answers 2xx.</p>
+<pre>POST https://app.northwind.example/hooks/mail
+postroom-signature: t=1796738531,v1=6f1c9a…
+
+{
+  <span class="s">"type"</span>: <span class="s">"email.bounced"</span>,
+  <span class="s">"id"</span>: <span class="s">"em_01JF8Q4M7Z"</span>,
+  <span class="s">"to"</span>: <span class="s">"j.okafor@oldco.example"</span>,
+  <span class="s">"smtp"</span>: { <span class="s">"code"</span>: 550, <span class="s">"enhanced"</span>: <span class="s">"5.1.1"</span> },
+  <span class="s">"reply"</span>: <span class="s">"No such user here"</span>,
+  <span class="s">"suppressed"</span>: true
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="anatomy wrap" id="self-host">
+  <div class="head">
+    <h2>What runs on your server</h2>
+    <p>One process with five jobs, and Postgres beside it. No Redis and no separate worker to babysit.</p>
+  </div>
+  <ul class="wiring">
+    <li>
+      <div class="end in"><b>Your app</b><span>JSON over HTTP</span></div><div class="wire"></div>
+      <div class="chip"><b>HTTP API</b><code>:3000/v1/emails</code></div>
+      <div class="wire r"></div><div class="end"><b>API keys</b><span>Scoped per domain</span></div>
+    </li>
+    <li>
+      <div class="end in"><b>Older software</b><span>WordPress, cron jobs, printers</span></div><div class="wire"></div>
+      <div class="chip"><b>SMTP relay</b><code>:587 STARTTLS</code></div>
+      <div class="wire r"></div><div class="end"><b>Same log</b><span>Identical events to the API</span></div>
+    </li>
+    <li>
+      <div class="end in"><b>Postgres 15+</b><span>Yours, backed up your way</span></div><div class="wire"></div>
+      <div class="chip"><b>Queue</b><code>SKIP LOCKED</code></div>
+      <div class="wire r"></div><div class="end"><b>Retention</b><span>Bodies dropped after 30 days by default</span></div>
+    </li>
+    <li>
+      <div class="end in"><b>Your DNS zone</b><span>SPF, DKIM, DMARC</span></div><div class="wire"></div>
+      <div class="chip"><b>Signer and sender</b><code>:25 outbound</code></div>
+      <div class="wire r"></div><div class="end"><b>Their mail server</b><span>Or a relay you pick</span></div>
+    </li>
+    <li>
+      <div class="end in"><b>Bounces and complaints</b><span>Feedback loop reports</span></div><div class="wire"></div>
+      <div class="chip"><b>Events</b><code>signed webhooks</code></div>
+      <div class="wire r"></div><div class="end"><b>Your endpoint</b><span>delivered, deferred, bounced</span></div>
+    </li>
+  </ul>
+
+  <div class="box">
+    <div>
+      <h3>Check your host before you start</h3>
+      <p>Self-hosting mail has real prerequisites. If your provider blocks port 25, set a relay and keep the rest.</p>
+      <ul class="needs">
+        <li><b>Port 25 out</b><span>Many cloud hosts block it until you ask support to open it.</span></li>
+        <li><b>Static IP</b><span>With reverse DNS you can edit.</span></li>
+        <li><b>Machine</b><span>1 vCPU and 1 GB of RAM is a comfortable start.</span></li>
+        <li><b>New IP</b><span>Warm it up. Postroom can cap daily volume and raise it over four weeks.</span></li>
+      </ul>
+    </div>
+    <div class="file">
+      <div class="bar"><span>compose.yaml</span><button class="textbtn" data-copy="#compose">Copy</button></div>
+<pre id="compose">services:
+  postroom:
+    image: <span class="s">ghcr.io/postroom/postroom:2.8</span>
+    ports: [<span class="s">"3000:3000"</span>, <span class="s">"587:587"</span>]
+    environment:
+      DATABASE_URL: <span class="s">postgres://postroom:${DB_PASSWORD}@db</span>
+      POSTROOM_HOSTNAME: <span class="s">mail.northwind.example</span>
+      <span class="c"># uncomment if port 25 is blocked</span>
+      <span class="c"># RELAY_URL: smtp://user:pass@relay.example:587</span>
+    depends_on: [db]
+
+  db:
+    image: <span class="s">postgres:17</span>
+    environment:
+      POSTGRES_USER: <span class="s">postroom</span>
+      POSTGRES_PASSWORD: <span class="s">${DB_PASSWORD}</span>
+    volumes: [<span class="s">"pg:/var/lib/postgresql/data"</span>]
+
+volumes:
+  pg:</pre>
+    </div>
+  </div>
+</section>
+
+<section class="tint" aria-labelledby="faq-h">
+  <div class="wrap faq split">
+    <h2 id="faq-h">Questions people ask before switching</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<div class="field" id="repo">
+  <footer class="wrap">
+    <div class="close">
+      <h2>Send your first message from your own box</h2>
+      <div class="cmd">
+        <code>docker run -p 3000:3000 ghcr.io/postroom/postroom</code>
+        <button class="btn btn-white" data-copy="#install">Copy command</button>
+      </div>
+    </div>
+    <div class="releases">
+      <div class="links">
+        <a href="#repo">Source code</a><a href="#send">API reference</a>
+        <a href="#repo">Issues</a><a href="#self-host">Install guide</a>
+        <a href="#repo">AGPL-3.0 licence</a><a href="#delivery">Deliverability guide</a>
+        <a href="#repo">Security policy</a><a href="#repo">Changelog</a>
+      </div>
+      <div>
+        <ul aria-label="Recent releases">
+          <li><code>2.8.1</code><span>Fix DKIM signing for headers folded past 998 characters</span><span>2 Dec</span></li>
+          <li><code>2.8.0</code><span>Per-domain warm-up limits</span><span>19 Nov</span></li>
+          <li><code>2.7.3</code><span>Honour <span class="mono">Retry-After</span> text in 421 replies</span><span>4 Nov</span></li>
+          <li><code>2.7.0</code><span>SMTP relay accepts API keys as passwords</span><span>14 Oct</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sample">Demonstration page. Postroom, its releases, addresses and delivery logs are sample content, and the console simulates sends in your browser.</p>
+  </footer>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* hero console: [seconds, text, from-their-server] */
+const runs = {
+  ok: {
+    to: "maya@lindqvist.example", code: "250", tone: "ok", title: "Delivered in 712 ms",
+    sub: "mx1.lindqvist.example accepted the message over TLS 1.3.",
+    log: [
+      ["0.000", "POST /v1/emails, 202 em_01JF8Q2K9A"],
+      ["0.009", "DKIM signed, d=northwind.example s=pr1"],
+      ["0.041", "MX lookup: mx1.lindqvist.example"],
+      ["0.190", "220 mx1.lindqvist.example ESMTP", 1],
+      ["0.262", "EHLO mail.northwind.example"],
+      ["0.338", "250-STARTTLS", 1],
+      ["0.497", "MAIL FROM:<billing@northwind.example>"],
+      ["0.561", "RCPT TO:<maya@lindqvist.example>"],
+      ["0.712", "250 2.0.0 Ok: queued as 4F9AB", 1, "ok"]
+    ]
+  },
+  grey: {
+    to: "desk@harbour.example", code: "451", tone: "warn", title: "Deferred, retrying in 5 minutes",
+    sub: "The server is greylisting new senders. Nothing for you to do.",
+    log: [
+      ["0.000", "POST /v1/emails, 202 em_01JF8Q3HVD"],
+      ["0.008", "DKIM signed, d=northwind.example s=pr1"],
+      ["0.052", "MX lookup: in.harbour.example"],
+      ["0.231", "220 in.harbour.example ESMTP", 1],
+      ["0.305", "EHLO mail.northwind.example"],
+      ["0.410", "250-STARTTLS", 1],
+      ["0.588", "RCPT TO:<desk@harbour.example>"],
+      ["0.671", "451 4.7.1 Greylisted, try again later", 1, "warn"],
+      ["0.673", "queued for attempt 2 at 14:07:12"]
+    ]
+  },
+  bounce: {
+    to: "j.okafor@oldco.example", code: "550", tone: "err", title: "Bounced and suppressed",
+    sub: "The mailbox doesn't exist. Your app got an email.bounced webhook.",
+    log: [
+      ["0.000", "POST /v1/emails, 202 em_01JF8Q4M7Z"],
+      ["0.011", "DKIM signed, d=northwind.example s=pr1"],
+      ["0.047", "MX lookup: mail.oldco.example"],
+      ["0.204", "220 mail.oldco.example ESMTP", 1],
+      ["0.280", "EHLO mail.northwind.example"],
+      ["0.519", "RCPT TO:<j.okafor@oldco.example>"],
+      ["0.603", "550 5.1.1 No such user here", 1, "err"],
+      ["0.605", "added to suppression list"],
+      ["0.641", "webhook email.bounced, 200 OK"]
+    ]
+  }
+};
+let timers = [];
+function run(key, animate) {
+  const r = runs[key], trace = $("#trace"), code = $("#rcode");
+  timers.forEach(clearTimeout); timers = [];
+  trace.textContent = "";
+  trace.scrollTop = 0;
+  $("#runcmd").textContent = `curl :3000/v1/emails -d '{"to":"${r.to}", …}'`;
+  const line = ([t, text, them, tone]) => {
+    const li = document.createElement("li");
+    const time = document.createElement("time");
+    const span = document.createElement("span");
+    time.textContent = t + " s";
+    span.textContent = (them ? "← " : "") + text;
+    if (them) span.className = "them";
+    if (tone) span.classList.add("tone-" + tone);
+    li.append(time, span);
+    trace.append(li);
+  };
+  const done = () => {
+    code.textContent = r.code;
+    code.className = "code tone-" + r.tone;
+    $("#rtitle").textContent = r.title;
+    $("#rsub").textContent = r.sub;
+  };
+  if (!animate || reduced.matches) { r.log.forEach(line); done(); return; }
+  code.textContent = "···";
+  code.className = "code tone-wait";
+  $("#rtitle").textContent = "Sending";
+  $("#rsub").textContent = "Talking to the receiving server.";
+  r.log.forEach((row, i) => timers.push(setTimeout(() => {
+    line(row);
+    trace.scrollTop = trace.scrollHeight;
+    if (i === r.log.length - 1) done();
+  }, 160 * (i + 1))));
+}
+const picked = () => $("input[name=rcpt]:checked").value;
+$$("input[name=rcpt]").forEach(i => i.addEventListener("change", () => run(i.value, true)));
+$("#replay").addEventListener("click", () => run(picked(), true));
+run(picked(), false);
+
+/* request samples; k() ties a line to the part of the email it produces */
+const k = (key, text) => `<span data-k="${key}">${text}</span>`;
+const s = t => `<span class="s">${t}</span>`;
+const c = t => `<span class="c">${t}</span>`;
+const samples = {
+  curl:
+`curl https://mail.northwind.example/v1/emails \\
+  -H ${s('"Authorization: Bearer $POSTROOM_KEY"')} \\
+  -H ${s('"Idempotency-Key: invoice-NW-2291"')} \\
+  -d ${s("'{")}
+    ${k("from", `"from": ${s('"Northwind Billing &lt;billing@northwind.example&gt;"')},`)}
+    ${k("to", `"to": ${s('"maya@lindqvist.example"')},`)}
+    ${k("subject", `"subject": ${s('"Your November invoice"')},`)}
+    ${k("html", `"html": ${s('"&lt;h1&gt;Invoice NW-2291&lt;/h1&gt;…"')}`)}
+  ${s("}'")}
+
+${c("# 202 Accepted")}
+${c('# {"id":"em_01JF8Q2K9A","status":"queued"}')}`,
+  node:
+`import { Postroom } from ${s('"postroom"')};
+import { invoiceHtml } from ${s('"./emails/invoice"')};
+
+const mail = new Postroom({
+  url: ${s('"https://mail.northwind.example"')},
+  key: process.env.POSTROOM_KEY,
+});
+
+const { id } = await mail.emails.send({
+  ${k("from", `from: ${s('"Northwind Billing &lt;billing@northwind.example&gt;"')},`)}
+  ${k("to", `to: ${s('"maya@lindqvist.example"')},`)}
+  ${k("subject", `subject: ${s('"Your November invoice"')},`)}
+  ${k("html", "html: invoiceHtml(invoice),")}
+}, { idempotencyKey: ${s('"invoice-NW-2291"')} });`,
+  py:
+`import os
+from postroom import Postroom
+
+mail = Postroom(
+    url=${s('"https://mail.northwind.example"')},
+    key=os.environ[${s('"POSTROOM_KEY"')}],
+)
+
+email = mail.emails.send(
+    ${k("from", `from_=${s('"Northwind Billing &lt;billing@northwind.example&gt;"')},`)}
+    ${k("to", `to=${s('"maya@lindqvist.example"')},`)}
+    ${k("subject", `subject=${s('"Your November invoice"')},`)}
+    ${k("html", "html=render_invoice(invoice),")}
+    idempotency_key=${s('"invoice-NW-2291"')},
+)`,
+  smtp:
+`${c("# no SDK: point any SMTP client at your server")}
+SMTP_HOST=mail.northwind.example
+SMTP_PORT=587
+SMTP_USER=postroom
+SMTP_PASS=$POSTROOM_KEY
+
+${c("# the message your client already builds")}
+${k("from", "From: Northwind Billing &lt;billing@northwind.example&gt;")}
+${k("to", "To: maya@lindqvist.example")}
+${k("subject", "Subject: Your November invoice")}
+Content-Type: text/html
+
+${k("html", "&lt;h1&gt;Invoice NW-2291&lt;/h1&gt;…")}`
+};
+const win = $("#window");
+const light = key => $$("[data-k]", win).forEach(el => el.classList.toggle("lit", el.dataset.k === key));
+win.addEventListener("pointerover", e => light(e.target.closest("[data-k]")?.dataset.k));
+win.addEventListener("pointerleave", () => light());
+const show = id => {
+  const key = id.slice(2);
+  $("#code").innerHTML = samples[key];
+  $("#code").setAttribute("aria-labelledby", id);
+};
+show("t-curl");
+
+/* tab lists: arrows move, selection follows focus */
+$$("[role=tablist]").forEach(list => {
+  const tabs = $$("[role=tab]", list);
+  const select = tab => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = $("#" + t.getAttribute("aria-controls"));
+      if (panel.id !== "code") panel.hidden = !on;
+    });
+    if (tab.getAttribute("aria-controls") === "code") show(tab.id);
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
+});
+
+const faqs = [
+  ["Will my mail land in spam?", "It depends mostly on your IP and domain history, which no software can fix for you. Postroom passes SPF, DKIM and DMARC once the records are in, caps volume while a new IP warms up, and shows you each refusal. If you inherit a bad IP, use a relay."],
+  ["Can I move over from a hosted email API?", "The send request uses the field names most hosted APIs use: from, to, subject, html, text, headers and attachments. Switching is usually a new base URL and key, then rewriting your webhook handler."],
+  ["What do I give up compared with a hosted service?", "Shared IP pools with an existing reputation, someone else watching the queue at 3 a.m., and marketing tools. Postroom sends transactional mail. It has no campaign editor."],
+  ["Does AGPL affect my application?", "Calling Postroom over HTTP or SMTP doesn't put your app under the AGPL. If you modify Postroom and let others use it over a network, you publish those changes."],
+  ["How do upgrades work?", "Pull the new tag and restart. Database migrations run on boot, and queued messages stay in Postgres while the container is down."]
+];
+$("#faq").innerHTML = faqs.map(([q, a], i) =>
+  `<details${i ? "" : " open"}><summary>${q}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2"/></svg></summary><p>${a}</p></details>`).join("");
+
+document.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const source = $(btn.dataset.copy);
+  btn.dataset.label ||= btn.textContent;
+  try {
+    await navigator.clipboard.writeText(source.innerText.trim());
+    btn.textContent = "Copied";
+  } catch {
+    getSelection().selectAllChildren(source);
+    btn.textContent = "Selected, press copy";
+  }
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => btn.textContent = btn.dataset.label, 1800);
+});
+</script>
+</body>
+</html>

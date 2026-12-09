@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reso: support tickets that resolve themselves</title>
+<meta name="description" content="Reso is an AI agent that closes SaaS support tickets end to end: it reads your docs and past tickets, then issues the refund or changes the plan, inside limits you set.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171717'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=Funnel+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  Built with Kesai references (study, re-implemented, nothing pasted):
+  - Lead: OpenStatus "live status hero" (AGPL-3.0, github.com/openstatusHQ/openstatus @ ba75f3f): single narrow text column,
+    then the product itself, caught on a real situation, as the only large object; colour only inside the demo.
+  - Mechanism: Midday "how it works stepper" (AGPL-3.0, github.com/midday-ai/midday @ 5158731): square-marker rail,
+    one open description, coded product canvas that assembles itself and auto-advances.
+  - Cells: Better Auth "numbered feature cells" (MIT): one hairline box, mono index, one-line live strip that wakes on hover.
+  All companies, people, amounts and figures on this page are fictional sample content.
+-->
+<style>
+:root{
+  --bg:#fff; --bg2:#fafafa; --bg3:#f3f3f3;
+  --ink:#171717; --mute:#666; --faint:#6f6f6f;
+  --line:rgb(0 0 0 / .08); --line2:rgb(0 0 0 / .14);
+  --accent:#d4451a;
+  --ring:0 0 0 1px rgb(0 0 0 / .06),0 1px 2px rgb(0 0 0 / .04),0 12px 32px -12px rgb(0 0 0 / .10);
+  --ring-hover:0 0 0 1px rgb(0 0 0 / .08),0 2px 6px rgb(0 0 0 / .05),0 18px 40px -14px rgb(0 0 0 / .16);
+  --r:10px;--btn:var(--ink);--btn-ink:var(--bg);
+  --sec:clamp(80px,10vw,144px);
+  --display:"Funnel Display","Funnel Sans",system-ui,sans-serif;
+  --text:"Funnel Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:hsl(0 0% 3.5%); --bg2:hsl(0 0% 6.5%); --bg3:hsl(0 0% 9.5%);
+    --ink:#ededed; --mute:hsl(0 0% 64%); --faint:hsl(0 0% 52%);
+    --line:rgb(255 255 255 / .08); --line2:rgb(255 255 255 / .15);
+    --accent:#e0502a;
+    --btn:var(--accent);--btn-ink:#0a0a0a;
+    --ring:0 0 0 1px rgb(255 255 255 / .08),0 12px 32px -12px rgb(0 0 0 / .6);
+    --ring-hover:0 0 0 1px rgb(255 255 255 / .14),0 18px 40px -14px rgb(0 0 0 / .8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+
+/* one recurring mark: a square, a mono index, a hairline */
+.mark{display:flex;align-items:center;gap:12px;margin-bottom:56px;font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--mute)}
+.mark i{width:8px;height:8px;background:var(--ink);flex:none}
+.mark::after{content:"";flex:1;height:1px;background:var(--line2)}
+
+section{padding-block:var(--sec)}
+h2{font:500 clamp(30px,3.6vw,44px)/1.08 var(--display);max-width:16em;text-wrap:balance}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);font:500 16px/1 var(--text);white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s}
+.btn:active{transform:scale(.99)}
+.btn-primary{background:var(--btn);color:var(--btn-ink)}
+.btn-primary:hover{background:color-mix(in srgb,var(--btn) 84%,var(--bg))}
+.btn-ghost{box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-ghost:hover{background:var(--bg2);box-shadow:inset 0 0 0 1px rgb(127 127 127 / .45)}
+.btn svg{transition:transform .15s}
+.btn:hover svg{transform:translateX(2px)}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.logo{display:flex;align-items:center;gap:8px;font:500 20px/1 var(--display)}
+.logo svg{display:block}
+.nav ul{display:flex;gap:28px;margin-left:12px;font-size:14px;color:var(--mute)}
+.nav ul a{display:block;padding:8px 0;transition:color .12s}
+.nav ul a:hover{color:var(--ink)}
+.nav .sp{flex:1}
+.nav .login{display:block;padding:8px;font-size:14px;color:var(--mute);transition:color .12s}
+.nav .login:hover{color:var(--ink)}
+.nav .btn{height:36px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding-top:clamp(48px,6vw,72px);padding-bottom:0}
+.hero-copy{max-width:672px}
+h1{font:500 clamp(38px,5.4vw,60px)/1.04 var(--display);text-wrap:balance}
+h1 .l1,h1 .l2{display:block}
+h1 .l2{color:var(--mute);margin-top:16px;font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:500}
+.w{display:inline-block;opacity:0;transform:translateY(20px);filter:blur(12px);animation:word .3s var(--ease) forwards;animation-delay:calc(var(--i) * 50ms)}
+@keyframes word{to{opacity:1;transform:none;filter:blur(0)}}
+.lede{margin-top:28px;font-size:20px;line-height:1.5;color:var(--mute);max-width:30em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.ap{animation:appear .6s ease-out both}
+.ap-1{animation-delay:.1s}.ap-2{animation-delay:.3s}.ap-3{animation-delay:.7s}
+
+/* hero product: two layers that drift on scroll */
+.stage{--shift:0px;margin-top:clamp(48px,6vw,72px);margin-bottom:96px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.win{background:var(--bg);border-radius:var(--r);box-shadow:var(--ring);overflow:hidden}
+.win-h{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border-bottom:1px solid var(--line);font-size:14px}
+.layer-back{transform:translate3d(0,calc(var(--shift) * .07),0);will-change:transform}
+.layer-front{transform:translate3d(0,calc(var(--shift) * -.08),0);will-change:transform}
+.q-title{font-weight:500}
+.q-count{margin-left:auto;font:400 12px/1 var(--text);color:var(--faint)}
+.q-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px;border-bottom:1px solid var(--line);transition:background-color .15s}
+.q-row:last-child{border-bottom:0}
+.q-row:hover{background:var(--bg2)}
+.q-row .m{width:8px;height:8px;margin-top:6px;background:var(--ink)}
+.q-row .m.open{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.q-row b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.q-row span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:4px}
+.q-row .id{font:400 11px/1 var(--mono);color:var(--faint);margin-top:4px}
+.q-row.cur{background:var(--bg2)}
+.t-id{font:500 12px/1 var(--mono)}
+.t-who{color:var(--mute)}
+.t-state{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase}
+.t-state i{width:8px;height:8px;background:var(--ink)}
+.t-state.review i{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.t-state.work i{background:var(--faint)}
+.msg{padding:24px 16px 16px;min-height:112px;font-size:16px;line-height:1.5}
+.msg .who{display:block;font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.caret{display:inline-block;width:1px;height:1em;margin-left:1px;background:var(--ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.steps{border-top:1px solid var(--line);min-height:210px}
+.step{display:grid;grid-template-columns:8px 64px minmax(0,1fr) 36px;gap:12px;align-items:center;min-height:42px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.step .m{width:8px;height:8px;background:var(--line2)}
+.step.act .m{background:var(--accent)}
+.step .k{font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.step.act .k{color:var(--ink)}
+.step .t{font:400 11px/1 var(--mono);color:var(--faint);text-align:right}
+.step.new{animation:rowin .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.working{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border-bottom:1px solid var(--line);font:400 14px/1.3 var(--text);color:var(--mute)}
+.working .spin{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--ink);animation:spin .8s linear infinite;flex:none}
+.shim{background:linear-gradient(90deg,var(--mute) 0 35%,var(--ink) 50%,var(--mute) 65% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.4s linear infinite}
+@keyframes shim{to{background-position:-150% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reply{padding:16px;min-height:112px;font-size:14px;line-height:1.5;color:var(--ink);transition:opacity .4s}
+.reply .who{display:block;font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.foot{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font:400 12px/1.3 var(--text);color:var(--mute)}
+.foot b{font-weight:500;color:var(--ink)}
+.js .ticket .fade{transition:opacity .5s}
+.js .ticket.out .fade{opacity:.08}
+
+/* proof row */
+.proof{padding-block:0 var(--sec)}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;align-items:center;padding-top:40px;border-top:1px solid var(--line)}
+.logos li{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:20px;line-height:1;white-space:nowrap}
+.logos svg{flex:none}
+.lg1{font-family:var(--display);font-weight:500}
+.lg2{font-family:var(--mono);font-size:16px!important}
+.lg3{font-weight:600;letter-spacing:.14em;font-size:14px!important;text-transform:uppercase}
+.lg4{font-family:var(--display);font-weight:500}
+.lg5{font-weight:400}
+.lg6{font-weight:600;font-size:16px!important}
+
+/* 01 how it works */
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.how h2{margin-bottom:56px}
+.stp{position:relative;padding:0 0 28px 28px}
+.stp::before{content:"";position:absolute;left:3.5px;top:22px;bottom:-4px;width:1px;background:var(--line2)}
+.stp:last-child::before{display:none}
+.stp .m{position:absolute;left:0;top:10px;width:8px;height:8px;background:var(--line2);transition:background-color .2s,transform .2s}
+.stp[aria-current="true"] .m{background:var(--ink);transform:scale(1.2)}
+.stp button{display:block;text-align:left;width:100%;min-height:32px}
+.stp .tt{display:block;font:500 20px/1.3 var(--display);color:var(--faint);transition:color .2s}
+.stp button:hover .tt{color:var(--mute)}
+.stp[aria-current="true"] .tt{color:var(--ink)}
+.stp .d{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--ease),visibility 0s .35s}
+.stp .d p{overflow:hidden;font-size:16px;line-height:1.55;color:var(--mute);max-width:26em}
+.stp[aria-current="true"] .d{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s var(--ease)}
+.stp[aria-current="true"] .d p{padding-top:8px}
+.canvas{display:grid;min-height:400px;background:var(--bg);border-radius:var(--r);box-shadow:var(--ring);overflow:hidden}
+.pane{grid-area:1/1;display:flex;flex-direction:column}
+.pane:not(.on){display:none}
+.js .pane:not(.on){display:flex;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.js .pane.on{transition:opacity .3s}
+.pane .win-h{flex:none}
+.pane .win-h span:last-child{margin-left:auto;font:400 12px/1 var(--text);color:var(--faint)}
+.row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.row .meta{font:400 11px/1 var(--mono);color:var(--faint);text-align:right}
+.row .src{font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.row.src3{grid-template-columns:52px minmax(0,1fr) 72px 40px}
+.row .bar{height:4px;background:var(--bg3);position:relative;overflow:hidden}
+.row .bar i{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--v));transform-origin:left}
+.row .num{font:400 11px/1 var(--mono);color:var(--mute);text-align:right}
+.mk{position:relative;width:16px;height:16px}
+.mk .sp,.mk .ck{position:absolute;inset:0;display:grid;place-items:center}
+.mk .sp::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--ink);animation:spin .8s linear infinite}
+.mk .sp{opacity:0}
+.mk .ck{opacity:1;color:var(--ink)}
+.row.act .mk .ck{color:var(--accent)}
+.verdict{padding:16px 20px;font:500 16px/1.4 var(--display);display:flex;align-items:center;gap:8px}
+.verdict i{width:8px;height:8px;background:var(--ink);flex:none}
+.quote{margin:16px 20px 20px;padding:16px;border-radius:var(--r);background:var(--bg2);font-size:14px;line-height:1.55;color:var(--mute)}
+.quote b{display:block;margin-bottom:8px;font:500 11px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.js .pane.on .row{animation:rowin .36s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 85ms + 250ms)}
+.js .pane.on .quote,.js .pane.on .verdict{animation:rowin .36s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 85ms + 250ms)}
+.js .pane.on .bar i{animation:grow .8s var(--ease) both;animation-delay:calc(var(--i) * 85ms + 450ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.js .pane.on .mk .sp{animation:spLife 1s steps(1,end) both;animation-duration:var(--d)}
+.js .pane.on .mk .ck{animation:ckIn .01s both;animation-delay:var(--d)}
+@keyframes spLife{from{opacity:1}to{opacity:0}}
+@keyframes ckIn{from{opacity:0}to{opacity:1}}
+
+/* 02 capabilities: one hairline box, numbered cells */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2);margin-top:64px}
+.cell{position:relative;display:flex;flex-direction:column;min-height:260px;padding:28px 28px 24px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transition:transform .2s ease-out,background-color .2s ease-out}
+.cell:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ink) 2%,var(--bg))}
+.cell::before{content:attr(data-ix);font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--faint)}
+.cell h3{margin-top:24px;font:500 20px/1.25 var(--display)}
+.cell p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--mute);max-width:20em}
+.strip{margin-top:auto;padding-top:28px}
+.strip>div{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font:400 14px/1 var(--text);color:var(--mute);white-space:nowrap;overflow:hidden}
+.strip b{font-weight:500;color:var(--ink)}
+.strip .sq{width:8px;height:8px;background:var(--accent);flex:none}
+.strip .push{margin-left:auto}
+.s-plan .from{text-decoration:line-through;text-decoration-color:var(--faint)}
+.s-bar .bar{flex:1;height:4px;background:var(--line2);position:relative;overflow:hidden;min-width:40px}
+.s-bar .bar i{position:absolute;inset:0;background:var(--ink);transform:scaleX(.92);transform-origin:left}
+.s-docs .hl{position:relative;padding:4px 8px;color:var(--ink)}
+.s-docs .hl::before{content:"";position:absolute;inset:0;background:var(--line2);transform-origin:left;z-index:-1}
+.s-docs .hl{z-index:0;isolation:isolate}
+.s-hand .av{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 10px/1 var(--text);flex:none}
+.cell.play .s-plan .from{animation:fromOut .5s .3s both}
+.cell.play .s-plan .to{animation:toIn .5s .3s both}
+@keyframes fromOut{from{opacity:1}to{opacity:.45}}
+@keyframes toIn{from{opacity:.3}to{opacity:1}}
+.cell.play .s-bar .bar i{animation:grow .8s var(--ease) both}
+.cell.play .s-docs .hl::before{animation:sweep .6s var(--ease) both}
+@keyframes sweep{from{transform:scaleX(0)}}
+.cell.play .s-hand .av{animation:bounce .4s ease-out}
+@keyframes bounce{0%{transform:none}40%{transform:translateY(-4px)}70%{transform:translateY(1px)}100%{transform:none}}
+
+/* 03 guardrails */
+.guard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.rules{margin-top:40px;border-top:1px solid var(--line);max-width:26em}
+.rules li{padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45}
+.tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;height:32px;padding:0 12px;border-radius:var(--r);font:400 12px/1 var(--mono);color:var(--faint);transition:color .12s,background-color .12s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);background:var(--bg3)}
+.tab-stack{display:grid}
+.tab-panel{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.tab-panel.on{opacity:1;visibility:visible;transition:opacity .3s}
+pre{margin:0;padding:24px;font:400 14px/1.8 var(--mono);color:var(--mute);overflow-x:auto;min-height:344px}
+pre .k{color:var(--ink)}
+pre .n{color:var(--accent)}
+.log li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:68px;padding:12px 24px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.log li:last-child{border-bottom:0}
+.log .tm{font:400 11px/1 var(--mono);color:var(--faint)}
+.log b{display:block;font:500 12px/1.4 var(--mono);color:var(--ink)}
+.log span{color:var(--mute)}
+.log .undo{font:400 11px/1 var(--mono);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line2);padding:8px 12px;border-radius:var(--r);white-space:nowrap}
+.log li.esc b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.log li.did b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--accent)}
+
+/* 04 results */
+.results{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end}
+.big{font:500 clamp(104px,15vw,196px)/.9 var(--display);font-variant-numeric:tabular-nums;margin-top:8px}
+.big sup{font-size:.38em;vertical-align:top;position:relative;top:.12em;margin-left:.04em;color:var(--mute)}
+.big-cap{margin-top:20px;font-size:20px;line-height:1.45;max-width:17em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font:500 28px/1.1 var(--display)}
+.facts span{display:block;margin-top:8px;font-size:16px;line-height:1.4;color:var(--mute)}
+.chart{padding:24px 24px 16px}
+.chart-h{display:flex;justify-content:space-between;font:400 12px/1 var(--text);color:var(--faint);margin-bottom:20px}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;align-items:end;height:240px;border-bottom:1px solid var(--line2);position:relative;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 50%}
+.bars i{display:block;height:var(--h);background:color-mix(in srgb,var(--ink) 82%,var(--bg));transform-origin:bottom}
+.bars i:last-child{background:var(--accent)}
+.js .bars i{transform:scaleY(0);transition:transform .8s var(--ease);transition-delay:calc(var(--n) * 40ms)}
+.js .bars.in i{transform:none}
+.axis{display:flex;justify-content:space-between;margin-top:8px;font:400 12px/1 var(--text);color:var(--faint)}
+blockquote{margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line);font:500 clamp(22px,2.4vw,28px)/1.3 var(--display);max-width:24em;text-wrap:balance}
+blockquote footer{margin-top:16px;font:400 16px/1.4 var(--text);color:var(--mute)}
+
+/* 05 start */
+.end{text-align:left}
+.end h2{font-size:clamp(38px,5.4vw,60px);max-width:12em}
+.end p.note{margin-top:20px;font-size:20px;line-height:1.5;color:var(--mute);max-width:28em}
+.end .cta-row{margin-top:36px}
+
+footer.site{border-top:1px solid var(--line);padding:56px 0 48px;font-size:16px;color:var(--mute)}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:40px}
+.f-grid h3{margin:0 0 16px;font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.f-grid li+li{margin-top:4px}
+.f-grid a{display:inline-block;padding:4px 0;transition:color .12s}
+.f-grid a:hover{color:var(--ink)}
+.fine{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--faint)}
+
+/* reveal once */
+.js .rv{opacity:0;transition:opacity 1000ms ease-out}
+.js .rv.in{opacity:1}
+
+@media (max-width:1020px){
+  .nav ul{display:none}
+  .how,.guard,.results{grid-template-columns:1fr;gap:48px}
+  .results{align-items:start}
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .stage{grid-template-columns:1fr}
+  .layer-back{display:none}
+  .layer-front{transform:none}
+}
+@media (max-width:640px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .nav .wrap{gap:16px}
+  .nav .login{display:none}
+  .nav .sp{flex:1}
+  .mark{margin-bottom:40px}
+  .cells{grid-template-columns:1fr;margin-top:48px}
+  .cell{min-height:0}
+  .msg{min-height:150px}
+  .steps{min-height:330px}
+  .step{grid-template-columns:8px minmax(0,1fr) 32px;row-gap:2px}
+  .step .k{grid-column:2;grid-row:1}
+  .step .m{grid-row:1/3;align-self:start;margin-top:3px}
+  .step .v{grid-column:2;grid-row:2}
+  .step .t{grid-column:3;grid-row:1}
+  .reply{min-height:150px}
+  .foot{flex-direction:column;gap:6px}
+  .canvas{min-height:520px}
+  .row.src3{grid-template-columns:44px minmax(0,1fr) 36px}
+  .row.src3 .bar{display:none}
+  .log li{grid-template-columns:minmax(0,1fr) auto}
+  .log .tm{grid-column:1/-1}
+  .chart{padding:20px 16px 16px}
+  .bars{gap:4px;height:200px}
+  .facts{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+  pre{font-size:12px;padding:16px 16px 24px}
+  .logos li{white-space:normal;flex-wrap:wrap;font-size:16px}
+}
+@media (max-width:640px){
+  .stp button{min-height:44px}
+  .tabs button{height:44px}
+  .f-grid a{padding:12px 0}
+  .nav .btn{height:44px}
+  .btn{height:48px}
+  .nav .login{display:none}
+}
+@media (hover:none){.cell:hover{transform:none;background:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .w,.ap{animation:none!important;opacity:1;transform:none;filter:none}
+  .js .rv{opacity:1;transition:none}
+  .layer-back,.layer-front{transform:none!important}
+  .js .pane.on .row,.js .pane.on .quote,.js .pane.on .verdict,.js .pane.on .bar i,.js .pane.on .mk .sp,.js .pane.on .mk .ck{animation:none!important}
+  .js .bars i{transform:none;transition:none}
+  .caret,.shim,.working .spin{animation:none}
+  .shim{color:var(--mute);background:none;-webkit-background-clip:border-box}
+  .stp .d,.pane,.tab-panel{transition:none}
+  .cell.play *{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Reso home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--bg)" stroke-width="3"/></svg>
+      Reso
+    </a>
+    <ul>
+      <li><a href="#how">Product</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#guardrails">Guardrails</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#pricing">Docs</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="login" href="#top">Log in</a>
+    <a class="btn btn-primary" href="#pricing">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="h1"><span class="l1">Support tickets that resolve themselves.</span> <span class="l2">Reads your docs and past tickets, then refunds.</span></h1>
+      <p class="lede ap ap-1">Reso closes SaaS tickets end to end and hands you only what it should not decide.</p>
+      <div class="cta-row ap ap-2">
+        <a class="btn btn-primary" href="#pricing">Book a 20-minute demo</a>
+        <a class="btn btn-ghost" href="#how">See a ticket close
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <figure class="stage ap ap-3" id="stage" data-mock aria-label="Sample: Reso resolving three Halyard support tickets">
+      <div class="layer-back win queue" aria-hidden="true">
+        <div class="win-h"><span class="q-title">Inbox</span><span class="q-count">5 of 212 today</span></div>
+        <div class="q-row cur" id="q-cur"><i class="m"></i><div><b id="q-name">Dana Okafor</b><span id="q-sub">Charged twice, and we need Starter</span></div><span class="id" id="q-id">#48213</span></div>
+        <div class="q-row"><i class="m"></i><div><b>Mei Lin</b><span>SSO redirect loops on login</span></div><span class="id">#48212</span></div>
+        <div class="q-row"><i class="m open"></i><div><b>Josh Peretz</b><span>CSV export times out at 50k rows</span></div><span class="id">#48211</span></div>
+        <div class="q-row"><i class="m"></i><div><b>Aroha Tane</b><span>Add our VAT ID to invoices</span></div><span class="id">#48210</span></div>
+        <div class="q-row"><i class="m"></i><div><b>Luca Bianchi</b><span>Cancel before the renewal date?</span></div><span class="id">#48209</span></div>
+        <div class="q-row"><i class="m open"></i><div><b>Sam Ito</b><span>Webhook retries are not firing</span></div><span class="id">#48208</span></div>
+      </div>
+
+      <div class="layer-front win ticket" id="ticket">
+        <div class="win-h"><span class="t-id" id="t-id">#48213</span><span class="t-who" id="t-who">Dana Okafor, Halyard Team plan</span><span class="t-state" id="t-state"><i></i><span id="t-state-l">Resolved</span></span></div>
+        <div class="fade">
+          <div class="msg"><span class="who">Customer</span><span id="t-msg">Hi, I was charged twice for the Team plan today, and we are down to three people now. Can you refund the extra charge and move us to Starter?</span></div>
+          <div class="steps" id="t-steps">
+            <div class="step"><i class="m"></i><span class="k">Read</span><span class="v">Billing, Refunds: 14-day window, owners only</span><span class="t">0.3s</span></div>
+            <div class="step"><i class="m"></i><span class="k">Match</span><span class="v">#41877 and #44102: duplicate charge, refunded in full</span><span class="t">0.8s</span></div>
+            <div class="step"><i class="m"></i><span class="k">Check</span><span class="v">2 charges of $79.00, four minutes apart, same card</span><span class="t">0.5s</span></div>
+            <div class="step act"><i class="m"></i><span class="k">Refund</span><span class="v">$79.00 to Visa ····3017</span><span class="t">1.1s</span></div>
+            <div class="step act"><i class="m"></i><span class="k">Plan</span><span class="v">Team to Starter, effective Jan 8</span><span class="t">0.9s</span></div>
+          </div>
+          <div class="reply" id="t-reply"><span class="who" id="t-reply-l">Reply sent</span><span id="t-reply-txt">Hi Dana, you were charged twice on Dec 9, so I have refunded $79.00 to your Visa ending 3017. It lands in 3 to 5 days. Your plan moves to Starter on Jan 8.</span></div>
+          <div class="foot"><span id="t-time"><b>Resolved in 38 s</b></span><span id="t-human">No human touch</span></div>
+        </div>
+      </div>
+      <figcaption class="sr">A sample ticket from a customer of Halyard, a fictional SaaS company. The agent reads the billing docs and two similar past tickets, checks the charges, refunds $79.00, moves the plan from Team to Starter and replies, in 38 seconds.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <ul class="logos" aria-label="Support teams running Reso (sample names)">
+      <li class="lg1"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 18L11 3l8 15z" fill="currentColor"/></svg>Halyard</li>
+      <li class="lg2"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" fill="currentColor"/><rect x="11" y="2" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" fill="currentColor"/></svg>tessera</li>
+      <li class="lg3"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14l7-9 7 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pinecrest</li>
+      <li class="lg4"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>loomwork</li>
+      <li class="lg5">Kestrel<span aria-hidden="true" style="color:var(--faint)">/</span>Cloud</li>
+      <li class="lg6"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l8 8-8 8-8-8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Ormolu</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 01 -->
+<section id="how">
+  <div class="wrap">
+    <div class="mark rv"><i></i><span>01</span></div>
+    <div class="how rv">
+      <div>
+        <h2>From first message to refund in one pass.</h2>
+        <ol id="stepper">
+          <li class="stp" aria-current="true"><i class="m"></i><button type="button" data-i="0"><span class="tt">Reads</span></button><span class="d"><p>Your docs and every past ticket that looks like this one.</p></span></li>
+          <li class="stp"><i class="m"></i><button type="button" data-i="1"><span class="tt">Decides</span></button><span class="d"><p>Checks the answer against your refund windows, limits and who is asking.</p></span></li>
+          <li class="stp"><i class="m"></i><button type="button" data-i="2"><span class="tt">Acts</span></button><span class="d"><p>Refunds, plan changes and seat edits in Stripe, then a reply in your voice.</p></span></li>
+        </ol>
+      </div>
+      <figure class="canvas" id="canvas" data-mock aria-label="Sample: the three stages of ticket #48213">
+        <div class="pane on" style="--n:0">
+          <div class="win-h"><span>Sources for #48213</span><span>4 of 1,208 matched</span></div>
+          <div class="row src3 act0" style="--i:0"><span class="src">Doc</span><span>billing/refunds: refunds within 14 days of the charge</span><span class="bar" style="--v:.94"><i style="--i:0"></i></span><span class="num">0.94</span></div>
+          <div class="row src3" style="--i:1"><span class="src">Doc</span><span>billing/plans: mid-cycle downgrades start at renewal</span><span class="bar" style="--v:.88"><i style="--i:1"></i></span><span class="num">0.88</span></div>
+          <div class="row src3" style="--i:2"><span class="src">Ticket</span><span>#41877: duplicate charge, refunded in full</span><span class="bar" style="--v:.92"><i style="--i:2"></i></span><span class="num">0.92</span></div>
+          <div class="row src3" style="--i:3"><span class="src">Ticket</span><span>#44102: Team to Starter, confirmed in writing</span><span class="bar" style="--v:.81"><i style="--i:3"></i></span><span class="num">0.81</span></div>
+        </div>
+        <div class="pane" style="--n:1" inert>
+          <div class="win-h"><span>Policy check</span><span>refund.auto_up_to $150</span></div>
+          <div class="row" style="--i:0;--d:1.2s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5L5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>Two charges of $79.00, four minutes apart</span><span class="meta">duplicate</span></div>
+          <div class="row" style="--i:1;--d:1.9s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5L5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>Charge is on day 1 of a 14-day window</span><span class="meta">in window</span></div>
+          <div class="row" style="--i:2;--d:2.6s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5L5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>$79.00 is under the $150 auto-approve limit</span><span class="meta">$150 cap</span></div>
+          <div class="row" style="--i:3;--d:3.3s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5L5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>Dana Okafor is the workspace owner</span><span class="meta">SSO verified</span></div>
+          <div class="verdict" style="--i:12"><i></i>Within policy. Acting.</div>
+        </div>
+        <div class="pane" style="--n:2" inert>
+          <div class="win-h"><span>Actions on #48213</span><span>Stripe, email</span></div>
+          <div class="row act" style="--i:0;--d:1.1s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="3" y="3" width="8" height="8" fill="currentColor"/></svg></span></span><span>Refund $79.00 to Visa ····3017</span><span class="meta">re_3Pq9xK</span></div>
+          <div class="row act" style="--i:1;--d:1.95s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="3" y="3" width="8" height="8" fill="currentColor"/></svg></span></span><span>Plan Team to Starter, effective Jan 8</span><span class="meta">sub_1Rt4Lm</span></div>
+          <div class="row" style="--i:2;--d:2.8s"><span class="mk"><span class="sp"></span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5L5.5 11 12 3.5" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>Reply sent to dana@okaforstudio.example</span><span class="meta">email</span></div>
+          <div class="quote" style="--i:9"><b>Reply</b>Hi Dana, you were charged twice on Dec 9, so I have refunded $79.00 to your Visa ending 3017. It lands in 3 to 5 days. Your plan moves to Starter on Jan 8.</div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="product">
+  <div class="wrap">
+    <div class="mark rv"><i></i><span>02</span></div>
+    <div class="rv">
+      <h2>What it can do inside your stack.</h2>
+      <div class="cells" id="cells">
+        <div class="cell" data-ix="01">
+          <div class="hd"><h3>Refunds</h3><p>Full or partial, inside your limits.</p></div>
+          <div class="strip" data-mock><div class="s-refund"><i class="sq"></i><span>re_3Pq9xK</span><b class="push" data-count="79">$79.00</b></div></div>
+        </div>
+        <div class="cell" data-ix="02">
+          <div class="hd"><h3>Plan changes</h3><p>Upgrades, downgrades and seats, prorated.</p></div>
+          <div class="strip" data-mock><div class="s-plan"><span class="from">Team $79</span><span>to</span><b class="to">Starter $29</b></div></div>
+        </div>
+        <div class="cell" data-ix="03">
+          <div class="hd"><h3>Docs answers</h3><p>Cites the article it used.</p></div>
+          <div class="strip" data-mock><div class="s-docs"><span>refunds.md</span><span class="hl">L14 to L22</span></div></div>
+        </div>
+        <div class="cell" data-ix="04">
+          <div class="hd"><h3>Past tickets</h3><p>Learns from how your team replied.</p></div>
+          <div class="strip" data-mock><div class="s-bar"><span>#41877</span><span class="bar"><i></i></span><b>92%</b></div></div>
+        </div>
+        <div class="cell" data-ix="05">
+          <div class="hd"><h3>Handoffs</h3><p>Anything risky goes to a person, with a summary.</p></div>
+          <div class="strip" data-mock><div class="s-hand"><span class="av">MR</span><span>Maya R., summary attached</span></div></div>
+        </div>
+        <div class="cell" data-ix="06">
+          <div class="hd"><h3>Tone</h3><p>Writes like your best agent, signs as your team.</p></div>
+          <div class="strip" data-mock><div class="s-type"><span id="type-line" data-text="Hi Dana, sorted. Refund sent.">Hi Dana, sorted. Refund sent.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="guardrails">
+  <div class="wrap">
+    <div class="mark rv"><i></i><span>03</span></div>
+    <div class="guard rv">
+      <div>
+        <h2>Limits you set, checked before every action.</h2>
+        <ul class="rules">
+          <li>Refunds above your cap wait for a person.</li>
+          <li>Every action is logged and can be undone.</li>
+          <li>It never promises roadmap or deletes accounts.</li>
+        </ul>
+      </div>
+      <figure class="win" id="guard-win" data-mock aria-label="Sample policy file and audit log">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-t="0">policy.yml</button>
+          <button type="button" role="tab" aria-selected="false" data-t="1">Audit log</button>
+        </div>
+        <div class="tab-stack">
+          <div class="tab-panel on" data-p="0" role="tabpanel"><pre><span class="k">refunds:</span>
+  auto_up_to: <span class="n">150</span> USD
+  window_days: <span class="n">14</span>
+<span class="k">plan_changes:</span>
+  allow: [downgrade, seats]
+  review: [cancel, enterprise]
+<span class="k">never:</span>
+  - delete_account
+  - promise_roadmap
+<span class="k">escalate_to:</span> maya@halyard.example</pre></div>
+          <div class="tab-panel" data-p="1" role="tabpanel" inert>
+            <ol class="log">
+              <li class="did"><span class="tm">14:02:11</span><div><b>refund.create $79.00</b><span>#48213, re_3Pq9xK to Visa ····3017</span></div><span class="undo">Undo, 30 days</span></li>
+              <li class="did"><span class="tm">14:02:12</span><div><b>subscription.update</b><span>#48213, Team to Starter on Jan 8</span></div><span class="undo">Undo, 30 days</span></li>
+              <li><span class="tm">14:02:13</span><div><b>reply.send</b><span>#48213, email to dana@okaforstudio.example</span></div><span class="undo">Sent</span></li>
+              <li class="esc"><span class="tm">14:07:40</span><div><b>escalate to Maya R.</b><span>#48215, $4,000 credit is over the $150 limit</span></div><span class="undo">Waiting</span></li>
+            </ol>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="results">
+  <div class="wrap">
+    <div class="mark rv"><i></i><span>04</span></div>
+    <div class="rv">
+      <h2>Two weeks in, 71% of tickets never reach a person.</h2>
+      <div class="results-wrap" style="margin-top:64px"><div class="results">
+        <div>
+          <div class="big" id="big" aria-label="71 percent"><span id="big-n">71</span><sup>%</sup></div>
+          <p class="big-cap">of Halyard tickets closed with no human touch.</p>
+          <div class="facts">
+            <div><b>38 s</b><span>median time to resolution, down from 5 h 12 m</span></div>
+            <div><b>4.8</b><span>CSAT on tickets Reso closed</span></div>
+          </div>
+        </div>
+        <figure class="win chart" data-mock aria-label="Sample: share of tickets resolved without a human, last 14 days">
+          <div class="chart-h"><span>Resolved with no human touch, by day</span><span>sample data</span></div>
+          <div class="bars" id="bars">
+            <i style="--h:34%;--n:0"></i><i style="--h:39%;--n:1"></i><i style="--h:42%;--n:2"></i><i style="--h:41%;--n:3"></i><i style="--h:48%;--n:4"></i><i style="--h:52%;--n:5"></i><i style="--h:50%;--n:6"></i><i style="--h:57%;--n:7"></i><i style="--h:61%;--n:8"></i><i style="--h:63%;--n:9"></i><i style="--h:60%;--n:10"></i><i style="--h:66%;--n:11"></i><i style="--h:69%;--n:12"></i><i style="--h:71%;--n:13"></i>
+          </div>
+          <div class="axis"><span>Nov 25</span><span>Dec 8</span></div>
+        </figure>
+      </div>
+      <blockquote>We paused tier-one hiring the week it went live.
+        <footer>Tomás Reyes, Head of Support, Halyard</footer>
+      </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="pricing" class="end">
+  <div class="wrap">
+    <div class="mark rv"><i></i><span>05</span></div>
+    <div class="rv">
+      <h2>Support tickets that resolve themselves.</h2>
+      <p class="note">$0.90 per resolved ticket. Handoffs to your team are free.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:demo@reso.example">Book a 20-minute demo</a>
+        <a class="btn btn-ghost" href="#guardrails">Read the security overview</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#top" style="color:var(--ink)" aria-label="Reso home">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--bg)" stroke-width="3"/></svg>Reso
+        </a>
+      </div>
+      <div><h3>Product</h3><ul><li><a href="#how">How it works</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Contact</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li><li><a href="#top">Security</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Reso Labs</span><span>Companies, people and figures on this page are fictional samples.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||d).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+
+  /* h1: per-word blur, once */
+  if(!reduce){
+    var i=0;
+    $$('#h1 .l1, #h1 .l2').forEach(function(line){
+      var words=line.textContent.trim().split(/\s+/);
+      line.textContent='';
+      words.forEach(function(w,k){
+        var s=d.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;
+        line.appendChild(s);
+        if(k<words.length-1)line.appendChild(d.createTextNode(' '));
+      });
+    });
+  }
+
+  /* section reveal: opacity, once */
+  var rvs=$$('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{rootMargin:'0px 0px -12% 0px'});
+    rvs.forEach(function(el){io.observe(el)});
+  }else rvs.forEach(function(el){el.classList.add('in')});
+
+  /* scroll-depth: two layers drift */
+  var stage=$('#stage'),tick=false;
+  if(!reduce){
+    var setShift=function(){tick=false;stage.style.setProperty('--shift',Math.min(Math.max(scrollY,0),1200)+'px')};
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(setShift)}},{passive:true});
+    setShift();
+  }
+
+  /* ---- loop scheduler: only the most visible loop runs, and only while on screen ---- */
+  var loops=[];
+  function visibleArea(el){
+    var r=el.getBoundingClientRect(),vh=innerHeight;
+    var h=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+    return {px:h,frac:r.height?h/r.height:0};
+  }
+  var sched=false;
+  function schedule(){
+    if(sched)return;sched=true;
+    requestAnimationFrame(function(){
+      sched=false;
+      var best=null,bestPx=0;
+      loops.forEach(function(l){var v=visibleArea(l.el);l.v=v;if(v.frac>=.45&&v.px>bestPx&&!d.hidden){best=l;bestPx=v.px}});
+      loops.forEach(function(l){
+        if(l===best){if(!l.on){l.on=true;l.start()}}
+        else if(l.on){l.on=false;l.stop()}
+      });
+    });
+  }
+  if(!reduce){
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    d.addEventListener('visibilitychange',schedule);
+  }
+
+  /* ---- hero: live product loop ---- */
+  var SC=[
+    {id:'#48213',who:'Dana Okafor, Halyard Team plan',q:'Charged twice, and we need Starter',name:'Dana Okafor',
+     msg:'Hi, I was charged twice for the Team plan today, and we are down to three people now. Can you refund the extra charge and move us to Starter?',
+     work:'Reading billing docs and 2 similar tickets',
+     steps:[['Read','Billing, Refunds: 14-day window, owners only','0.3s'],['Match','#41877 and #44102: duplicate charge, refunded in full','0.8s'],['Check','2 charges of $79.00, four minutes apart, same card','0.5s'],['Refund','$79.00 to Visa ····3017','1.1s',1],['Plan','Team to Starter, effective Jan 8','0.9s',1]],
+     reply:'Hi Dana, you were charged twice on Dec 9, so I have refunded $79.00 to your Visa ending 3017. It lands in 3 to 5 days. Your plan moves to Starter on Jan 8.',
+     time:'Resolved in 38 s',human:'No human touch',state:'Resolved',open:false},
+    {id:'#48214',who:'Tomás Reyes, Halyard Team plan',q:'Need 15 seats before Friday',name:'Tomás Reyes',
+     msg:'We are onboarding six more designers on Friday. Can you raise us to 15 seats before then?',
+     work:'Reading seat pricing and 1 similar ticket',
+     steps:[['Read','Plans, Seats: add or remove any time, prorated','0.3s'],['Match','#43390: seat increase from the same owner','0.6s'],['Check','5 of 5 seats used, owner verified by SSO','0.4s'],['Seats','5 to 15 seats, $164.00 prorated','1.2s',1],['Invoice','inv_0824 sent to the billing contact','0.7s',1]],
+     reply:'Hi Tomás, you now have 15 seats. The prorated $164.00 is on today’s invoice, and your six designers can be invited from Settings, Members.',
+     time:'Resolved in 52 s',human:'No human touch',state:'Resolved',open:false},
+    {id:'#48215',who:'Ines Varga, Halyard Team plan',q:'Wants a $4,000 outage credit',name:'Ines Varga',
+     msg:'The 9 am outage cost us a client call. I would like a $4,000 credit.',
+     work:'Reading credit policy and incident INC-212',
+     steps:[['Read','Credits: auto-approve up to $150','0.3s'],['Match','INC-212, 09:02 to 09:41 UTC, confirmed','0.7s'],['Check','$4,000 requested, over the $150 limit','0.4s'],['Handoff','Assigned to Maya R. with a 4-line summary','0.9s',1]],
+     reply:'Hi Ines, I am sorry about this morning. I have passed your request to Maya on our support team with the incident details. She will reply within the hour.',
+     time:'Escalated in 14 s',human:'Needs a person',state:'Needs review',open:true}
+  ];
+  var el={ticket:$('#ticket'),id:$('#t-id'),who:$('#t-who'),state:$('#t-state'),stl:$('#t-state-l'),msg:$('#t-msg'),steps:$('#t-steps'),reply:$('#t-reply'),rtxt:$('#t-reply-txt'),rl:$('#t-reply-l'),time:$('#t-time'),human:$('#t-human'),
+    qn:$('#q-name'),qs:$('#q-sub'),qi:$('#q-id'),qm:$('#q-cur .m')};
+  var heroTok=0,heroIdx=0;
+  function sleep(ms,tok){return new Promise(function(res){setTimeout(function(){res(tok===heroTok)},ms)})}
+  function row(s){
+    var r=d.createElement('div');r.className='step new'+(s[3]?' act':'');
+    r.innerHTML='<i class="m"></i><span class="k"></span><span class="v"></span><span class="t"></span>';
+    r.children[1].textContent=s[0];r.children[2].textContent=s[1];r.children[3].textContent=s[2];return r;
+  }
+  function setHead(sc,state){
+    el.id.textContent=sc.id;el.who.textContent=sc.who;
+    el.qi.textContent=sc.id;el.qn.textContent=sc.name;el.qs.textContent=sc.q;
+    el.state.className='t-state'+(state==='work'?' work':(sc.open&&state==='done'?' review':''));
+    el.stl.textContent=state==='work'?'Working':(state==='new'?'New':sc.state);
+    el.qm.className='m'+(sc.open&&state==='done'?' open':'');
+  }
+  async function scenario(sc,tok){
+    el.ticket.classList.add('out');
+    if(!await sleep(500,tok))return false;
+    el.steps.innerHTML='';el.rtxt.textContent='';el.time.innerHTML='&nbsp;';el.human.textContent='';
+    el.rl.textContent='Reply drafting';el.msg.textContent='';setHead(sc,'new');
+    el.ticket.classList.remove('out');
+    if(!await sleep(1000,tok))return false;
+    /* type the customer message at 22ms per character */
+    el.msg.innerHTML='<span id="tt"></span><span class="caret"></span>';
+    var tt=$('#tt');
+    for(var c=1;c<=sc.msg.length;c++){tt.textContent=sc.msg.slice(0,c);if(!await sleep(22,tok))return false}
+    if(!await sleep(300,tok))return false;
+    el.msg.textContent=sc.msg;
+    /* working state, 1600ms with a shimmer */
+    setHead(sc,'work');
+    var w=d.createElement('div');w.className='working';w.innerHTML='<i class="spin"></i><span class="shim"></span>';w.lastChild.textContent=sc.work+'…';
+    el.steps.appendChild(w);
+    if(!await sleep(1600,tok))return false;
+    el.steps.removeChild(w);
+    for(var s=0;s<sc.steps.length;s++){
+      el.steps.appendChild(row(sc.steps[s]));
+      if(!await sleep(850,tok))return false;
+    }
+    el.rtxt.textContent=sc.reply;el.rl.textContent='Reply sent';
+    el.time.innerHTML='<b></b>';el.time.firstChild.textContent=sc.time;el.human.textContent=sc.human;
+    setHead(sc,'done');
+    return await sleep(2200,tok);
+  }
+  async function heroRun(tok){
+    while(tok===heroTok){
+      var ok=await scenario(SC[heroIdx%SC.length],tok);
+      if(!ok)return;
+      heroIdx++;
+    }
+  }
+  if(!reduce){
+    loops.push({el:stage,on:false,
+      start:function(){heroTok++;heroRun(heroTok)},
+      stop:function(){heroTok++}});
+  }
+
+  /* ---- 01 stepper: three stages, auto-advance, crossfade in one grid cell ---- */
+  var stBtns=$$('#stepper button'),stLis=$$('#stepper .stp'),panes=$$('#canvas .pane'),cur=0,stTimer=null;
+  function setStep(n){
+    cur=n;
+    stLis.forEach(function(li,j){li.setAttribute('aria-current',j===n?'true':'false')});
+    panes.forEach(function(p,j){
+      var on=j===n;p.classList.toggle('on',on);
+      if(on)p.removeAttribute('inert');else p.setAttribute('inert','');
+    });
+  }
+  stBtns.forEach(function(b){b.addEventListener('click',function(){
+    setStep(+b.dataset.i);
+    if(stOn){clearTimeout(stTimer);stTimer=setTimeout(adv,7000)}
+  })});
+  var stOn=false;
+  function adv(){setStep((cur+1)%3);stTimer=setTimeout(adv,7000)}
+  if(!reduce){
+    loops.push({el:$('#canvas'),on:false,
+      start:function(){stOn=true;setStep(cur);clearTimeout(stTimer);stTimer=setTimeout(adv,7000)},
+      stop:function(){stOn=false;clearTimeout(stTimer)}});
+  }
+  /* reduced motion: static finished states, step 3 is the result */
+  if(reduce)setStep(2);
+
+  /* ---- 02 cells: one-line strips wake on hover, focus, or once in view ---- */
+  var typeEl=$('#type-line'),typeText=typeEl.dataset.text;
+  function countTo(node,goal,ms){
+    var t0=performance.now(),v=0;
+    (function f(t){
+      var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);
+      node.textContent='$'+(goal*e).toFixed(2);
+      if(p<1)requestAnimationFrame(f);
+    })(t0);
+  }
+  function typeIn(){
+    var n=0,tok=++typeTok;
+    (function f(){
+      if(tok!==typeTok)return;
+      typeEl.textContent=typeText.slice(0,++n);
+      if(n<typeText.length)setTimeout(f,22);
+    })();
+  }
+  var typeTok=0,cells=$$('.cell'),lastWake=new WeakMap();
+  function wake(cell){
+    if(reduce)return;
+    var now=performance.now();if(now-(lastWake.get(cell)||0)<900)return;lastWake.set(cell,now);
+    cell.classList.remove('play');void cell.offsetWidth;cell.classList.add('play');
+    var cn=$('[data-count]',cell);if(cn)countTo(cn,+cn.dataset.count,700);
+    if($('#type-line',cell))typeIn();
+  }
+  cells.forEach(function(c){
+    c.addEventListener('mouseenter',function(){wake(c)});
+    c.addEventListener('focus',function(){wake(c)});
+  });
+  if('IntersectionObserver' in window && !reduce){
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(e,k){if(e.isIntersecting){setTimeout(function(){wake(e.target)},k*120);cio.unobserve(e.target)}});
+    },{rootMargin:'0px 0px -20% 0px'});
+    cells.forEach(function(c){cio.observe(c)});
+  }
+
+  /* ---- 03 tabs ---- */
+  var tabBtns=$$('.tabs button'),tabPanels=$$('.tab-panel');
+  tabBtns.forEach(function(b){b.addEventListener('click',function(){
+    var n=+b.dataset.t;
+    tabBtns.forEach(function(x,j){x.setAttribute('aria-selected',j===n?'true':'false')});
+    tabPanels.forEach(function(p,j){p.classList.toggle('on',j===n);if(j===n)p.removeAttribute('inert');else p.setAttribute('inert','')});
+  })});
+
+  /* ---- 04 live number + bars, once in view ---- */
+  var bigN=$('#big-n'),bars=$('#bars'),goal=71;
+  function liveNumber(){
+    var v=0,last=performance.now();
+    (function f(t){
+      var dt=Math.min(64,t-last);last=t;
+      v+=(goal-v)*(1-Math.exp(-dt/360*4));
+      bigN.textContent=Math.round(v);
+      if(Math.abs(goal-v)>.05)requestAnimationFrame(f);else bigN.textContent=goal;
+    })(last);
+  }
+  if('IntersectionObserver' in window && !reduce){
+    var rio=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){
+        if(e.target===bigN.parentNode){bigN.textContent='0';liveNumber();}else e.target.classList.add('in');
+        rio.unobserve(e.target);
+      }});
+    },{rootMargin:'0px 0px -15% 0px'});
+    rio.observe(bigN.parentNode);rio.observe(bars);
+  }else bars.classList.add('in');
+
+  if(!reduce)schedule();
+})();
+</script>
+</body>
+</html>

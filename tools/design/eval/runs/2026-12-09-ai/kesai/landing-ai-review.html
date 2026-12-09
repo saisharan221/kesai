@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin: AI code review for every pull request</title>
+<meta name="description" content="Margin reads every pull request, catches bugs before merge, and learns your team's conventions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Hero stage, scroll-depth and reveal mechanics adapted from Polar (polarsource/polar @ d4ec8af), Apache-2.0.
+   Step list with auto-advancing product canvas re-implemented from the pattern in Midday (AGPL-3.0, not copied). */
+:root{
+  --bg:#fff; --bg2:#fafafa; --bg3:#f4f4f4; --fg:#171717; --muted:#595959; --faint:#6b6b6b;
+  --line:rgb(0 0 0 / .08); --line2:rgb(0 0 0 / .14);
+  --accent:#b03a08; --accent-soft:rgb(194 65 12 / .09);
+  --add:rgb(22 163 74 / .09); --del:rgb(220 38 38 / .07); --ok:#15803d; --bad:#b91c1c;
+  --ring:0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .04), 0 14px 32px -10px rgb(0 0 0 / .10), 0 40px 80px -28px rgb(0 0 0 / .12);
+  --ease:cubic-bezier(.23,1,.32,1);
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:10px; --r-s:6px;
+  --btn:#171717; --btn-fg:#fff;
+  --pad:clamp(80px,11vw,144px);
+  --gut:clamp(16px,4vw,32px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:hsl(0 0% 3.5%); --bg2:hsl(0 0% 6.5%); --bg3:hsl(0 0% 9.5%); --fg:#ededed; --muted:hsl(0 0% 70%); --faint:hsl(0 0% 58%);
+    --line:rgb(255 255 255 / .08); --line2:rgb(255 255 255 / .14);
+    --accent:#fb923c; --accent-soft:rgb(251 146 60 / .12);
+    --add:rgb(74 222 128 / .09); --del:rgb(248 113 113 / .09); --ok:#4ade80; --bad:#f87171;
+    --btn:#fb923c; --btn-fg:#171717;
+    --ring:0 0 0 1px rgb(255 255 255 / .08), 0 14px 32px -10px rgb(0 0 0 / .6), 0 40px 80px -28px rgb(0 0 0 / .7);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono)}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:32px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.05em}
+.brand svg{display:block}
+.nav-links{display:flex;gap:4px;margin-left:12px}
+.nav-links a{font-size:16px;color:var(--muted);padding:8px 12px;border-radius:6px;transition:color 120ms,background-color 120ms}
+.nav-links a:hover{color:var(--fg);background:var(--bg3)}
+.nav-end{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background-color 150ms,box-shadow 150ms,transform 150ms,color 150ms}
+.btn:active{transform:scale(.99)}
+.btn-p{background:var(--btn);color:var(--btn-fg)}
+.btn-p:hover{background:color-mix(in srgb,var(--btn) 84%,var(--bg))}
+.btn-s{box-shadow:0 0 0 1px var(--line2)}
+.btn-s:hover{background:var(--bg2);box-shadow:0 0 0 1px var(--faint)}
+.btn-g{height:44px;padding:0 12px;color:var(--muted);font-size:16px;border-radius:6px}
+.btn-g:hover{color:var(--fg);background:var(--bg3)}
+.btn .arr{transition:transform 150ms var(--ease)}
+.btn:hover .arr{transform:translateX(2px)}
+.btn-sm{height:40px;padding:0 16px}
+
+/* hero */
+.hero{padding-top:clamp(48px,6vw,80px)}
+.hero-copy{max-width:900px}
+h1{font-size:clamp(36px,4.4vw,56px);line-height:1.08;text-wrap:initial}
+h1 .l1,h1 .l2{display:block}
+h1 .l2{color:var(--faint)}
+.lede{margin-top:24px;font-size:18px;color:var(--muted);max-width:640px;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes wordin{from{opacity:0;transform:translateY(20px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+.js .w{display:inline-block;opacity:0;animation:wordin .3s ease-out both;animation-delay:calc(var(--i) * .05s)}
+.js .ap{animation:appear .6s ease-out both;animation-delay:var(--d,0s)}
+
+.stage-wrap{margin-top:clamp(40px,5vw,64px)}
+.stage{position:relative;--shift:0px}
+.panel{background:var(--bg);border-radius:10px;box-shadow:var(--ring);overflow:hidden;text-align:left}
+.panel .ph{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.panel .ph b{font-weight:500;color:var(--fg)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 8px;border-radius:var(--r-s);font:500 14px/1 var(--sans);background:var(--bg3);color:var(--muted);white-space:nowrap}
+.pill.bad{background:var(--accent-soft);color:var(--accent)}
+.pill.ok{color:var(--ok)}
+.ic{width:14px;height:14px;flex:none}.ic.bad{color:var(--accent)}.ic.ok{color:var(--ok)}.ic.wait{color:var(--faint)}
+.spin{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--fg);animation:rot .8s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.shim{color:var(--muted);animation:shim 1.4s ease-in-out infinite}
+@keyframes shim{0%,100%{color:var(--muted)}50%{color:var(--fg)}}
+.chk{width:14px;height:14px;flex:none;color:var(--ok)}
+
+.stage .back,.stage .mid,.stage .front{position:relative}
+.stage .back,.stage .front{display:none}
+.stage .mid{width:100%}
+@media (min-width:1040px){
+  .stage{aspect-ratio:8/4.5}
+  .stage .panel{position:absolute}
+  .stage .back{display:block;left:0;width:19%;top:11%;height:68%;translate:0 calc(var(--shift) * .07)}
+  .stage .mid{left:20.5%;width:58%;top:3%;height:auto}
+  .stage .front{display:block;left:79.9%;width:20.1%;top:9%;height:60%;translate:0 calc(var(--shift) * -.08)}
+  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,transparent,var(--bg) 92%);pointer-events:none;z-index:5}
+}
+/* PR list (back) */
+.prl{list-style:none;padding:8px}
+.prl li{display:grid;grid-template-columns:16px 1fr;gap:4px 8px;padding:8px 12px;border-radius:6px;font-size:14px;line-height:1.35}
+.prl li.cur{background:var(--bg3)}
+.prl .t{font-weight:500;letter-spacing:-.01em;font-size:14px}
+.prl .m{grid-column:2;color:var(--faint);font:400 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.prl .ic,.prl .spin{margin-top:2px}
+/* diff (mid) */
+.pr-h{padding:16px 16px 12px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pr-h .tt{font-weight:500;font-size:16px;letter-spacing:-.02em;line-height:1.3}
+.pr-h p{font-size:14px;color:var(--muted);margin-top:2px}
+.file-h{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg2);border-bottom:1px solid var(--line);font:400 14px/1.4 var(--sans)}
+code{font-family:var(--mono)}
+.file-h span{margin-left:auto;font-weight:400;color:var(--muted)}
+.diff{display:block;font:400 12px/24px var(--mono);padding:8px 0}
+.dl{display:grid;grid-template-columns:44px 20px 1fr;white-space:pre;position:relative}
+.dl .n{text-align:right;padding-right:10px;color:var(--faint);user-select:none}
+.dl .s{color:var(--faint);user-select:none}
+.dl.a{background:var(--add);--t:color-mix(in srgb,var(--ok) 55%,var(--fg))}.dl.d{background:var(--del);--t:color-mix(in srgb,var(--bad) 55%,var(--fg))}
+.dl.a .n,.dl.a .s,.dl.a .k,.dl.a .s2,.dl.a .nn,.dl.d .n,.dl.d .s,.dl.d .k,.dl.d .s2,.dl.d .nn{color:var(--t)}
+.dl.anchor{box-shadow:inset 0 -1px 0 var(--line)}
+.diff.in .dl{animation:appear 360ms var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+.k{font-style:normal;color:var(--faint)}.s2{font-style:normal;color:var(--muted)}.nn{font-style:normal;color:var(--muted)}
+.slot{font-family:var(--sans);display:grid;padding:8px 16px 8px 64px;min-height:136px}
+.slot>*{grid-area:1/1}
+.working{display:flex;align-items:center;gap:8px;font:400 14px/1 var(--sans);height:32px;opacity:0;transition:opacity 300ms}
+.working.on{opacity:1}
+.cmt{background:var(--bg2);border-radius:var(--r);padding:12px 16px;opacity:0;transform:translateY(4px);transition:opacity 300ms,transform 300ms var(--ease);align-self:start}
+.cmt.on{opacity:1;transform:none}
+.cmt-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin-bottom:8px}
+.cmt-h .mk{width:20px;height:20px;border-radius:6px;background:var(--fg);display:grid;place-items:center;flex:none}
+.cmt-h .pill{margin-left:auto}
+.typed{display:grid;font-size:14px;line-height:1.5;letter-spacing:-.005em}
+.typed>*{grid-area:1/1}
+.typed .ghost{visibility:hidden}
+.cmt-a{display:flex;gap:8px;margin-top:12px}
+.mini{height:28px;padding:0 12px;display:inline-flex;align-items:center;border-radius:6px;font-size:14px;font-weight:500;background:var(--bg3)}
+.mini.f{background:var(--fg);color:var(--bg)}
+.diff-wrap{transition:opacity 500ms}
+.diff-wrap.out{opacity:0}
+/* summary (front) */
+.sum{padding:16px}
+.sum .big{font-size:18px;font-weight:500;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;min-height:28px}
+.sum .sub{font-size:14px;color:var(--muted);margin-top:4px;min-height:20px}
+.cl{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:14px;color:var(--muted);min-height:92px;align-content:start}
+.cl li{display:flex;gap:8px;align-items:flex-start;line-height:1.35;animation:appear 360ms var(--ease) both}
+
+/* customers */
+.cust{margin-top:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;color:var(--faint)}
+.cust .lab{font:400 16px/1.4 var(--sans);width:100%}
+.cust .it{display:flex;align-items:center;gap:8px;font-size:18px;color:var(--muted);opacity:.9}
+.cust svg{width:20px;height:20px;flex:none}
+.cust .a{font-weight:600;letter-spacing:-.04em}.cust .b{font-weight:400;letter-spacing:.02em}.cust .c{font-weight:500;letter-spacing:-.05em}.cust .d{font-weight:600;letter-spacing:.14em;font-size:14px;text-transform:uppercase}.cust .e{font-weight:500;font-style:normal;letter-spacing:-.02em}
+
+/* sections */
+.sec{padding-block:var(--pad) 0}
+.sec:last-of-type{padding-bottom:0}
+.mark{display:flex;align-items:center;gap:12px;height:8px;margin-bottom:clamp(48px,5vw,64px)}
+.mark::before{content:"";width:8px;height:8px;background:var(--fg);flex:none}
+.mark::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;max-width:640px}
+h2 em{font-style:normal;color:var(--faint);display:block}
+.sub-l{color:var(--muted);font-size:18px;max-width:440px;margin-top:16px;letter-spacing:-.01em}
+.js .reveal{opacity:0;transition:opacity 1000ms ease-out}
+.js .reveal.seen{opacity:1}
+
+/* how it works */
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);margin-top:clamp(32px,4vw,40px);align-items:start}
+.steps{position:relative;display:grid;gap:0}
+.step{display:grid;grid-template-columns:8px 1fr;gap:24px;text-align:left;padding-bottom:32px;position:relative;width:100%}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:3px;top:14px;bottom:-2px;width:1px;background:var(--line2)}
+.step:last-child::before{display:none}
+.step .sq{width:8px;height:8px;background:var(--line2);margin-top:8px;transition:background-color 200ms,transform 200ms}
+.step.on .sq{background:var(--fg);transform:scale(1.25)}
+.st-b{text-align:left;display:block}
+.step h3{font-size:24px;letter-spacing:-.03em;color:var(--muted);transition:color 200ms;line-height:1.4}
+.step.on h3,.step:hover h3{color:var(--fg)}
+.step p{font-size:16px;color:var(--muted);max-width:360px;margin-top:8px;display:none}
+.step.on p{display:block;animation:fadeblur 350ms ease-out both}
+@keyframes fadeblur{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.canvas{border-radius:10px;box-shadow:var(--ring);background:var(--bg);display:grid;min-height:420px;overflow:hidden}
+.cv{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 300ms,visibility 0s 300ms;padding:0}
+.cv.on{opacity:1;visibility:visible;transition:opacity 300ms}
+.cv .ph{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);justify-content:space-between}.cv .ph b{font-weight:500;color:var(--fg)}
+.rows{padding:8px;display:grid;gap:2px;align-content:start}
+.row{display:grid;grid-template-columns:64px 16px 1fr;gap:8px;align-items:start;padding:8px 12px;border-radius:6px;font:400 14px/1.5 var(--sans);color:var(--muted);animation:appear 360ms cubic-bezier(.2,.8,.2,1) both}
+.row .tm{color:var(--faint);font:400 14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.row .st{display:grid;place-items:center;height:18px}
+.row b{font-weight:500;color:var(--fg)}
+.row .x{display:block;color:var(--faint);font-size:14px}
+.row.hot{background:var(--accent-soft)}
+.row.hot b,.row.hot .x,.row.hot .tm{color:color-mix(in srgb,var(--accent) 80%,var(--fg))}
+
+/* catches */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);margin-top:clamp(32px,4vw,40px)}
+.cell{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:8px;transition:background-color 200ms,transform 200ms var(--ease);position:relative}
+.cell:hover{background:var(--bg2)}
+.cell h3{font-size:18px;letter-spacing:-.03em;margin-bottom:8px}
+.strip{margin-top:16px;border-radius:6px;background:var(--bg2);box-shadow:0 0 0 1px var(--line);padding:12px;font:400 12px/1.5 var(--sans);display:grid;gap:4px;transition:background-color 200ms}
+.cell:hover .strip{background:var(--bg)}
+.strip .cd{font:400 12px/1.5 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden}
+.strip .fd{display:flex;align-items:center;gap:8px;font:500 16px/1.4 var(--sans);color:var(--accent);opacity:0;transform:translateY(4px);transition:opacity 360ms,transform 360ms var(--ease)}
+.cell.seen .strip .fd{opacity:1;transform:none;transition-delay:calc(var(--i) * 90ms + 400ms)}
+.cell:hover .strip .fd .ic{animation:bounce .4s ease-out}
+.cell:hover .strip .fd{animation:appear 360ms var(--ease) both}
+@keyframes bounce{0%{transform:none}40%{transform:translateY(-4px)}70%{transform:translateY(1px)}100%{transform:none}}
+
+/* conventions */
+.conv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ledger{border-radius:10px;box-shadow:var(--ring);background:var(--bg);overflow:hidden}
+.thread{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:16px;min-height:144px;align-content:start}
+.msg{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px;line-height:1.5}
+.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 10px var(--mono);background:var(--bg3);color:var(--muted);flex:none}
+.av.m{border-radius:6px;background:var(--fg)}
+.msg b{font-weight:500;font-size:16px;display:block;margin-bottom:1px}
+.msg .tx{display:grid}.msg .tx>*{grid-area:1/1}
+.msg .ghost{visibility:hidden}
+.msg{transition:opacity 300ms,transform 300ms var(--ease)}
+.msg.off{opacity:0;transform:translateY(4px)}
+.rules{list-style:none;padding:8px}
+.rules li{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px;border-radius:6px;font-size:16px;letter-spacing:-.01em;transition:background-color 120ms}
+.rules li .rl{display:flex;align-items:center;gap:12px}
+.rules li:hover{background:var(--bg2)}
+.rules li .ct{font:400 14px var(--sans);color:var(--faint);white-space:nowrap}
+.rules li.new{background:var(--accent-soft)}
+.rules li.new .ct{color:var(--accent)}
+.rules li.ins{animation:appear 360ms var(--ease) both}
+.l-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px;font:500 14px/1 var(--sans);color:var(--faint)}
+.l-h button{font:500 14px var(--sans);color:var(--muted);padding:8px;border-radius:6px;transition:background-color 120ms,color 120ms}
+.l-h button:hover{background:var(--bg3);color:var(--fg)}
+
+/* proof */
+.proof{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:end}
+.num{font-size:clamp(96px,17vw,216px);font-weight:500;letter-spacing:-.07em;line-height:.9;font-variant-numeric:tabular-nums}
+.num small{font-size:.38em;letter-spacing:-.04em;color:var(--faint);margin-left:.05em}
+.num-l{margin-top:16px;color:var(--muted);font-size:16px;max-width:360px;letter-spacing:-.01em}
+blockquote{font-size:24px;line-height:1.35;letter-spacing:-.03em;font-weight:400;max-width:520px;text-wrap:pretty}
+.who{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:16px}
+.who span{color:var(--muted);display:block}
+.facts{margin-top:32px;border-top:1px solid var(--line)}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+.fact b{font-size:24px;font-weight:500;letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* end */
+.end{text-align:left}
+.end h2{font-size:clamp(36px,4.4vw,56px);max-width:760px}
+.fin{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.chkrow{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r);box-shadow:0 0 0 1px var(--line2);padding:12px 16px;font:400 14px/1.4 var(--sans);color:var(--muted);background:var(--bg2)}
+.chkrow b{font-weight:500;color:var(--fg)}
+footer{margin-top:var(--pad);border-top:1px solid var(--line);padding-block:40px 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.fl{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px;color:var(--muted)}
+.fl a{display:inline-block;padding:4px 0}
+.fl a:hover{color:var(--fg)}
+.legal{width:100%;font-size:16px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:959px){
+  .nav-links{display:none}
+}
+@media (max-width:1039px){
+  .how,.conv,.proof{grid-template-columns:1fr}
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:719px){
+  .nav-links{display:none}
+  .nav .wrap{gap:12px}
+  .cells{grid-template-columns:1fr}
+  .cell{padding:24px 20px}
+  .btn-sm{height:44px}
+  .fl a{padding:12px 0}
+  .st-b{padding:8px 0;min-height:44px}
+  .l-h button{padding:14px 8px}
+  .brand{min-height:44px}
+  .diff{font-size:12px}
+  .dl{grid-template-columns:30px 14px 1fr}
+  .slot{padding-left:44px;padding-right:12px;min-height:160px}
+  .diff-scroll{overflow-x:auto}
+  .canvas{min-height:380px}
+  .row{grid-template-columns:64px 14px 1fr;gap:8px;padding:8px}
+  .lede{font-size:18px}
+  .nav-end .btn-g{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .w,.js .ap,.js .reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .strip .fd{opacity:1!important;transform:none!important}
+  .shim{color:var(--muted)}
+  .stage{--shift:0px!important}
+}
+.diff-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Margin home">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M7 1.5v17" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 7h4M10.5 10h4M10.5 13h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      margin
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#catches">What it catches</a>
+      <a href="#conventions">Conventions</a>
+      <a href="#proof">Customers</a>
+      <a href="#start">Pricing</a>
+    </nav>
+    <div class="nav-end">
+      <a class="btn btn-g" href="#start">Log in</a>
+      <a class="btn btn-p btn-sm" href="#start">Install on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="h1"><span class="l1">Margin reviews every pull request</span><span class="l2">and catches bugs before you merge.</span></h1>
+      <p class="lede ap" style="--d:.1s">Reads the whole change, comments where it matters, learns your conventions.</p>
+      <div class="cta ap" style="--d:.3s">
+        <a class="btn btn-p" href="#start">Install on GitHub <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-s" href="#how">See a sample review</a>
+      </div>
+    </div>
+
+    <div class="stage-wrap ap" style="--d:.7s">
+      <div class="stage" id="stage">
+        <figure class="panel back" data-mock aria-label="Open pull requests">
+          <div class="ph"><b>Pull requests</b></div>
+          <ul class="prl" id="prl"></ul>
+        </figure>
+
+        <figure class="panel mid" data-mock aria-label="Margin reviewing pull request 2231">
+          <div class="pr-h">
+            <div><div class="tt" id="prT"></div><p id="prM"></p></div>
+            <span class="pill" id="prS"></span>
+          </div>
+          <div class="file-h"><code id="fN"></code><span id="fS"></span></div>
+          <div class="diff-wrap" id="dw">
+            <div class="diff-scroll"><code class="diff" id="diff"></code></div>
+          </div>
+        </figure>
+
+        <figure class="panel front" data-mock aria-label="Review summary">
+          <div class="ph"><b>Review</b></div>
+          <div class="sum">
+            <div class="big" id="sB"></div>
+            <div class="sub" id="sS"></div>
+            <ul class="cl" id="cl"></ul>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cust" aria-label="Teams that use Margin">
+      <span class="lab">Reviewing pull requests at</span>
+      <span class="it a"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/></svg>Lumen Freight</span>
+      <span class="it b"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16c0-7 4-12 7-12s7 5 7 12"/><path d="M7 16c0-4 1.5-7 3-7s3 3 3 7"/></svg>Oakline</span>
+      <span class="it c"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1" opacity=".45"/><rect x="2" y="11" width="7" height="7" rx="1" opacity=".45"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg>tessera</span>
+      <span class="it d"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6"/></svg>Ferrule</span>
+      <span class="it e"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17V9a7 7 0 0 1 14 0v8M7 17v-7a3 3 0 0 1 6 0v7"/></svg>Northgate</span>
+      <span class="it a"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 16 16 4M9 4h7v7"/></svg>Quillon</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="how">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"></div>
+    <h2>From push to review in under a minute.</h2>
+    <div class="how">
+      <div class="steps" id="steps" role="tablist" aria-label="How a review runs">
+        <div class="step on" data-i="0"><span class="sq"></span><div><button class="st-b" role="tab" aria-selected="true"><h3>Opens</h3></button><p>It opens with every pull request. A webhook is all it needs: no config, no new CI job.</p></div></div>
+        <div class="step" data-i="1"><span class="sq"></span><div><button class="st-b" role="tab" aria-selected="false"><h3>Reads</h3></button><p>It reads the code around the diff: callers, tests and the history of the files you touched.</p></div></div>
+        <div class="step" data-i="2"><span class="sq"></span><div><button class="st-b" role="tab" aria-selected="false"><h3>Comments</h3></button><p>It comments where it matters. Bugs block the merge; nits your linter catches stay unposted.</p></div></div>
+      </div>
+      <figure class="canvas" data-mock id="canvas" aria-live="off">
+        <div class="cv on" data-i="0"><div class="ph"><b>lumen/payments</b><span>webhook</span></div><div class="rows"></div></div>
+        <div class="cv" data-i="1" inert><div class="ph"><b>Context for #2231</b><span>14 files</span></div><div class="rows"></div></div>
+        <div class="cv" data-i="2" inert><div class="ph"><b>Review posted</b><span>14:02:41</span></div><div class="rows"></div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="catches">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"></div>
+    <h2>What it catches that a skim misses.</h2>
+    <div class="cells" id="cells">
+      <article class="cell" style="--i:0"><h3>Races and retries</h3><div class="strip"><code class="cd">await refund(order.id)</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>charge() still in flight</span></div></article>
+      <article class="cell" style="--i:1"><h3>Missing auth checks</h3><div class="strip"><code class="cd">db.invoices.findMany({ where: { id } })</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>no teamId scope</span></div></article>
+      <article class="cell" style="--i:2"><h3>Unsafe migrations</h3><div class="strip"><code class="cd">ALTER TABLE events ADD COLUMN src</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>locks 41M rows</span></div></article>
+      <article class="cell" style="--i:3"><h3>Off-by-ones</h3><div class="strip"><code class="cd">rows.slice(0, page * size - 1)</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>drops the last row</span></div></article>
+      <article class="cell" style="--i:4"><h3>Breaking changes</h3><div class="strip"><code class="cd">- total: number</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>read by 7 callers</span></div></article>
+      <article class="cell" style="--i:5"><h3>Leaked secrets</h3><div class="strip"><code class="cd">console.log(req.headers)</code><span class="fd"><svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>logs a bearer token</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="conventions">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="conv">
+      <div>
+        <h2>Reply once and it remembers.</h2>
+        <p class="sub-l">A correction in a review becomes a team rule, enforced on the next pull request.</p>
+      </div>
+      <figure class="ledger" data-mock id="ledger">
+        <div class="thread" id="thread">
+          <div class="msg" id="m1"><span class="av">DO</span><div><b>Dana Okafor</b><span class="tx"><span class="ghost">We don't use default exports in this repo.</span><span class="live"></span></span></div></div>
+          <div class="msg" id="m2"><span class="av m"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3.5" stroke="var(--bg)" stroke-width="2"/><path d="M7 2v16" stroke="var(--bg)" stroke-width="2"/></svg></span><div><b>margin</b><span class="tx"><span class="ghost">Noted. I'll flag default exports on every pull request from now on.</span><span class="live"></span></span></div></div>
+        </div>
+        <div class="l-h"><span id="rc">TEAM RULES 4</span><button id="replay" type="button">REPLAY</button></div>
+        <ul class="rules" id="rules">
+          <li><span class="rl"><svg class="ic wait" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v7M10 6.2c-.4-.5-1.1-.8-2-.8s-2 .5-2 1.4 1 1.3 2 1.4 2 .5 2 1.4-1 1.4-2 1.4-1.7-.3-2-.8"/></svg>Money calls go through idempotent()</span><span class="ct">9 reviews</span></li>
+          <li><span class="rl"><svg class="ic wait" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5 14 13H2z"/><path d="M8 7v2.8M8 11.5v.1"/></svg>Throw AppError, never Error</span><span class="ct">6 reviews</span></li>
+          <li><span class="rl"><svg class="ic wait" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>Migrations ship with a down()</span><span class="ct">4 reviews</span></li>
+          <li><span class="rl"><svg class="ic wait" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3M6.5 9l1.2 1.2L10 8"/></svg>Tests sit next to the source file</span><span class="ct">3 reviews</span></li>
+        </ul>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="proof">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="proof">
+      <div>
+        <div class="num"><span id="n38">38</span><small>s</small></div>
+        <p class="num-l">median time to first review across 9,412 pull requests</p>
+      </div>
+      <div>
+        <blockquote>“It flagged a refund race on day one that two of us had already approved. Now it reads the pull request before we do.”</blockquote>
+        <div class="who"><span class="av" style="width:36px;height:36px;font-size:12px">PN</span><div>Priya Nair<span>Staff engineer, Lumen Freight</span></div></div>
+        <div class="facts">
+          <div class="fact"><span>bugs caught in the first 30 days</span><b data-to="214">214</b></div>
+          <div class="fact"><span>comments acted on, not dismissed</span><b data-to="91" data-suf="%">91%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal end" id="start">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"></div>
+    <h2>Merge with a second pair of eyes on every pull request.</h2>
+    <div class="fin">
+      <a class="btn btn-p" href="https://github.com/apps" rel="noopener">Install on GitHub <span class="arr" aria-hidden="true">→</span></a>
+      <figure class="chkrow" data-mock><svg class="chk" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.4 2.4 4.6-5"/></svg><span><b>margin / review</b> 1 blocking comment, resolved in 3 minutes</span></figure>
+    </div>
+    <p class="sub-l" style="margin-top:20px">Free for public repos. 14 days on private ones.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Margin home">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M7 1.5v17" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 7h4M10.5 10h4M10.5 13h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      margin
+    </a>
+    <nav class="fl" aria-label="Footer"><a href="#">Docs</a><a href="#">Changelog</a><a href="#">Security</a><a href="#">Status</a><a href="#">Privacy</a></nav>
+    <div class="legal"><span>© 2026 Margin Labs, Inc.</span><span>Customer names, quotes and figures on this page are sample data.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---- visibility gate: loops only run while their element is on screen ---- */
+function gate(el) {
+  let vis = false, waiters = [];
+  new IntersectionObserver(es => {
+    vis = es[0].isIntersecting;
+    if (vis) waiters.splice(0).forEach(r => r());
+  }, { threshold: 0.2 }).observe(el);
+  return {
+    async sleep(ms) { await delay(ms); while (!vis) await new Promise(r => waiters.push(r)); },
+    get vis() { return vis; }
+  };
+}
+
+/* ---- h1 per-word blur, once ---- */
+(() => {
+  let i = 0;
+  $$('#h1 > span').forEach(line => {
+    const words = line.textContent.trim().split(/\s+/);
+    line.setAttribute('aria-label', line.textContent);
+    line.innerHTML = words.map(w => `<span class="w" aria-hidden="true" style="--i:${i++}">${esc(w)}</span>`).join(' ');
+  });
+})();
+
+/* ---- section reveal, once ---- */
+(() => {
+  const els = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('seen')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ---- scroll-depth hero panels (Polar pattern) ---- */
+(() => {
+  if (reduce) return;
+  const stage = $('#stage'); let raf = 0;
+  const set = () => { raf = 0; stage.style.setProperty('--shift', Math.min(Math.max(scrollY, 0), 1200) + 'px'); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+})();
+
+/* ---- tiny syntax highlighter (monochrome) ---- */
+const KW = /\b(export|async|function|const|let|await|try|catch|throw|return|import|from|default|if|new)\b/g;
+const hl = s => esc(s).replace(/('[^']*')/g, '<i class="s2">$1</i>').replace(KW, '<i class="k">$1</i>').replace(/\b(\d[\d_]*)\b/g, '<i class="nn">$1</i>');
+
+/* ---- hero live review loop ---- */
+const PRS = [
+  { n: 2236, t: 'Add CSV export for invoices', by: 'Tomás Ruiz' },
+  { n: 2231, t: 'Refund orders on settle timeout', by: 'Priya Nair' },
+  { n: 2229, t: 'Backfill team slugs', by: 'Jon Eke' },
+  { n: 2227, t: 'Bump pg to 8.13', by: 'Mei Tan' },
+  { n: 2224, t: 'Fix timezone in weekly digest', by: 'Ana Costa' }
+];
+const SC = [
+  {
+    pr: 2231, title: 'Refund orders when settlement times out', meta: 'priya-nair wants to merge 2 commits into main',
+    file: 'src/billing/settle.ts', stat: '+3 −1', anchor: 7,
+    lines: [
+      [' ', 11, 'export async function settle(order: Order) {'],
+      [' ', 12, '  const ledger = await openLedger(order.id)'],
+      [' ', 13, '  try {'],
+      ['-', 14, '    await charge(order, ledger)'],
+      ['+', 14, '    await withTimeout(charge(order, ledger), 8_000)'],
+      ['+', 15, '    await markPaid(order.id)'],
+      ['+', 17, '    await refund(order.id)'],
+      [' ', 18, '  } catch (err) {'],
+      [' ', 19, '    throw err'],
+      [' ', 20, '  }'],
+      [' ', 21, '}']
+    ],
+    work: 'Reading settle.ts and 3 callers',
+    kind: 'Bug, blocking', bad: true,
+    text: 'withTimeout rejects at 8s but charge() keeps running. If it captures after this refund, the customer pays for an order we cancelled.',
+    checks: ['Read 14 files', 'Traced 3 callers of settle()', 'Checked 6 past reviews'],
+    big: '1 blocking', sub: 'Merge blocked until resolved', status: '1 blocking', row: '1 blocking'
+  },
+  {
+    pr: 2236, title: 'Add CSV export for invoices', meta: 'tomas-ruiz wants to merge 1 commit into main',
+    file: 'src/exports/invoices.ts', stat: '+8 −0', anchor: 5,
+    lines: [
+      [' ', 1, "import { stringify } from 'csv-stringify/sync'"],
+      [' ', 2, "import { db } from '../db'"],
+      [' ', 3, ''],
+      ['+', 4, 'export async function exportInvoices(teamId: string) {'],
+      ['+', 5, '  const rows = await db.invoices.where({ teamId })'],
+      ['+', 6, "  if (!rows.length) throw new Error('No invoices')"],
+      ['+', 7, '  return stringify(rows, { header: true })'],
+      ['+', 8, '}']
+    ],
+    work: 'Reading exports/ and 4 error handlers',
+    kind: 'Convention', bad: false,
+    text: 'This repo throws AppError, so the API can map it to a 404. A plain Error returns a 500. Learned from 6 earlier reviews.',
+    checks: ['Read 9 files', 'Matched 2 team rules', 'Checked 6 past reviews'],
+    big: 'No blockers', sub: '1 note for the author', status: '1 note', row: 'approved'
+  }
+];
+const CHECK = '<svg class="chk" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.4 2.4 4.6-5"/></svg>';
+const MK = '<svg width="11" height="11" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3.5" stroke="var(--bg)" stroke-width="2.2"/><path d="M7 2v16" stroke="var(--bg)" stroke-width="2.2"/></svg>';
+
+const el = { prl: $('#prl'), prT: $('#prT'), prM: $('#prM'), prS: $('#prS'), fN: $('#fN'), fS: $('#fS'), diff: $('#diff'), dw: $('#dw'), sB: $('#sB'), sS: $('#sS'), cl: $('#cl') };
+
+const IC = {
+  ok: '<svg class="ic ok" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5.5"/><path d="m4.7 7.2 1.7 1.7 3-3.4"/></svg>',
+  bad: '<svg class="ic bad" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.4M7 9.6v.1"/></svg>',
+  wait: '<svg class="ic wait" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5.5"/></svg>'
+};
+function drawList(cur, state, label) {
+  el.prl.innerHTML = PRS.map(p => {
+    const on = p.n === cur;
+    let icon = IC.wait, m = p.by;
+    if (on) { m = state === 'run' ? 'reviewing' : label; icon = state === 'run' ? '<i class="spin"></i>' : (state === 'bad' ? IC.bad : IC.ok); }
+    else if (p.n === 2229 || p.n === 2227 || p.n === 2224) { icon = IC.ok; m = 'approved'; }
+    return `<li class="${on ? 'cur' : ''}">${icon}<span class="t">${esc(p.t)}</span><span class="m">#${p.n} ${esc(m)}</span></li>`;
+  }).join('');
+}
+function drawDiff(s, animate) {
+  el.prT.textContent = s.title; el.prM.textContent = s.meta;
+  el.fN.textContent = s.file; el.fS.textContent = s.stat;
+  const rows = s.lines.map((l, i) => {
+    const cls = l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : '';
+    const sign = l[0] === ' ' ? '' : (l[0] === '-' ? '−' : '+');
+    return `<div class="dl ${cls}" style="--i:${i}"><span class="n">${l[1]}</span><span class="s">${sign}</span><span>${hl(l[2])}</span></div>`;
+  });
+  const before = rows.slice(0, s.anchor).join('');
+  const after = rows.slice(s.anchor).join('');
+  const slot = `<div class="slot"><div class="working" id="wk"><i class="spin"></i><span class="shim">${esc(s.work)}</span></div><div class="cmt" id="cm"><div class="cmt-h"><span class="mk">${MK}</span>margin<span class="pill ${s.bad ? 'bad' : ''}">${esc(s.kind)}</span></div><div class="typed"><span class="ghost">${esc(s.text)}</span><span class="live" id="ty"></span></div><div class="cmt-a"><span class="mini f">${s.bad ? 'Apply fix' : 'Apply'}</span><span class="mini">Dismiss</span></div></div></div>`;
+  el.diff.innerHTML = before + slot + after;
+  el.diff.classList.toggle('in', !!animate);
+}
+function setStatus(s, mode) {
+  if (mode === 'run') {
+    el.prS.className = 'pill'; el.prS.innerHTML = '<i class="spin"></i>Reviewing';
+    el.sB.innerHTML = '<i class="spin"></i><span class="shim">Reviewing</span>'; el.sS.textContent = '';
+    drawList(s.pr, 'run');
+  } else {
+    el.prS.className = 'pill' + (s.bad ? ' bad' : ' ok'); el.prS.textContent = s.status;
+    el.sB.innerHTML = `${s.bad ? IC.bad : IC.ok}${esc(s.big)}`; el.sS.textContent = s.sub;
+    drawList(s.pr, s.bad ? 'bad' : 'ok', s.row);
+  }
+}
+function finishedHero(s) {
+  drawDiff(s, false); setStatus(s, 'done');
+  $('#cm').classList.add('on'); $('#ty').textContent = s.text;
+  el.cl.innerHTML = s.checks.map(c => `<li>${CHECK}<span>${esc(c)}</span></li>`).join('');
+}
+async function heroLoop() {
+  const g = gate($('#stage'));
+  await g.sleep(5000);                                    // the finished review is what a visitor sees first
+  el.dw.classList.add('out');
+  await g.sleep(500);
+  let i = 1;
+  for (;;) {
+    const s = SC[i++ % SC.length];
+    el.dw.classList.remove('out');
+    drawDiff(s, true); setStatus(s, 'run'); el.cl.innerHTML = '';
+    await g.sleep(1000);                                  // enter
+    $('#wk').classList.add('on');                         // working state, 1600ms
+    for (let k = 0; k < s.checks.length; k++) {
+      el.cl.insertAdjacentHTML('beforeend', `<li>${CHECK}<span>${esc(s.checks[k])}</span></li>`);
+      await g.sleep(Math.round(1600 / s.checks.length));
+    }
+    $('#wk').classList.remove('on');
+    await g.sleep(150);
+    $('#cm').classList.add('on');                         // type at 22ms per character
+    const ty = $('#ty');
+    for (let c = 1; c <= s.text.length; c++) {
+      ty.textContent = s.text.slice(0, c);
+      await g.sleep(22);
+    }
+    await g.sleep(300);
+    setStatus(s, 'done');                                 // result held 2200ms
+    await g.sleep(2200);
+    el.dw.classList.add('out');                           // fade out 500ms
+    await g.sleep(500);
+  }
+}
+finishedHero(SC[0]);
+if (!reduce) { el.diff.classList.add('in'); heroLoop(); }
+
+/* ---- how it works: step pipeline (850ms per row, hold 2600ms) ---- */
+const STEPS = [
+  [
+    ['14:02:07', 'pull_request.opened', '#2231 Refund orders when settlement times out'],
+    ['14:02:07', 'margin', 'review queued, 2 files changed'],
+    ['14:02:08', 'margin', 'no .margin.yml found, using defaults'],
+    ['14:02:08', 'check_run.created', 'margin / review: in progress']
+  ],
+  [
+    ['', 'settle.ts', 'changed, line 14 now wrapped in withTimeout'],
+    ['', 'checkout/confirm.ts', 'calls settle() inside a request handler'],
+    ['', 'jobs/retry-job.ts', 'calls settle() again on failure'],
+    ['', 'settle.test.ts', 'no test covers the timeout path'],
+    ['', 'git log refund()', '3 earlier fixes for double refunds']
+  ],
+  [
+    ['14:02:41', '<b>Bug, blocking</b>', 'settle.ts:17 the refund races the charge', 'hot'],
+    ['14:02:41', '<b>Suggestion</b>', 'settle.test.ts add a timeout case'],
+    ['14:02:41', 'skipped', '4 style nits your linter already catches']
+  ]
+];
+(() => {
+  const steps = $$('.step'), btns = $$('.st-b'), cvs = $$('.cv'), sec = $('#how');
+  const g = gate($('#canvas'));
+  let gen = 0, cur = 0;
+  const tick = async (ms, my) => { await g.sleep(ms); if (my !== gen) throw 0; };
+  const rowHTML = (r, spin) => `<div class="row ${r[3] || ''}"><span class="tm">${r[0]}</span><span class="st">${spin ? '<i class="spin"></i>' : CHECK}</span><span><b style="font-weight:500;color:var(--fg)">${r[1].replace(/<\/?b>/g, '')}</b> <span class="x">${r[2]}</span></span></div>`;
+  function show(i) {
+    cur = i;
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); btns[k].setAttribute('aria-selected', k === i); });
+    cvs.forEach((c, k) => { c.classList.toggle('on', k === i); k === i ? c.removeAttribute('inert') : c.setAttribute('inert', ''); });
+  }
+  function fill(i) {  // finished state
+    $('.rows', cvs[i]).innerHTML = STEPS[i].map(r => rowHTML(r, false)).join('');
+  }
+  async function run(i, my) {
+    show(i);
+    const box = $('.rows', cvs[i]); box.innerHTML = '';
+    const data = STEPS[i];
+    for (let k = 0; k < data.length; k++) {
+      box.insertAdjacentHTML('beforeend', rowHTML(data[k], true));
+      const row = box.lastElementChild;
+      await tick(850, my);
+      row.querySelector('.st').innerHTML = CHECK;
+    }
+    await tick(2600, my);
+  }
+  async function loop() {
+    for (;;) {
+      const my = ++gen;
+      try { await run(cur, my); cur = (cur + 1) % 3; } catch (e) { /* jumped */ }
+    }
+  }
+  btns.forEach((b, k) => b.addEventListener('click', () => { cur = k; gen++; if (reduce) { show(k); fill(k); } }));
+  STEPS.forEach((_, k) => fill(k));
+  if (reduce) { show(0); } else { loop(); }
+})();
+
+/* ---- catches: wake once in view ---- */
+(() => {
+  const cells = $$('.cell');
+  if (reduce) { cells.forEach(c => c.classList.add('seen')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  cells.forEach(c => io.observe(c));
+})();
+
+/* ---- conventions: teach once, replay on request ---- */
+(() => {
+  const m1 = $('#m1'), m2 = $('#m2'), rules = $('#rules'), rc = $('#rc'), btn = $('#replay');
+  const T1 = m1.querySelector('.ghost').textContent, T2 = m2.querySelector('.ghost').textContent;
+  const NEW = '<li class="new ins"><span class="rl"><svg class="ic wait" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3M6 9h4M6 11.5h2.5"/></svg>Named exports only</span><span class="ct">learned just now</span></li>';
+  let run = 0;
+  const done = () => { m1.classList.remove('off'); m2.classList.remove('off'); m1.querySelector('.live').textContent = T1; m2.querySelector('.live').textContent = T2; if (!rules.querySelector('.new')) { rules.insertAdjacentHTML('afterbegin', NEW.replace(' ins', '')); } rc.textContent = 'TEAM RULES 5'; };
+  async function play() {
+    const my = ++run;
+    m1.classList.add('off'); m2.classList.add('off');
+    m1.querySelector('.live').textContent = ''; m2.querySelector('.live').textContent = '';
+    rules.querySelector('.new')?.remove(); rc.textContent = 'TEAM RULES 4';
+    const ok = () => my === run;
+    await delay(500); if (!ok()) return;
+    m1.classList.remove('off');
+    for (let c = 1; c <= T1.length; c++) { m1.querySelector('.live').textContent = T1.slice(0, c); await delay(22); if (!ok()) return; }
+    await delay(700); if (!ok()) return;
+    m2.classList.remove('off');
+    await delay(500); if (!ok()) return;
+    for (let c = 1; c <= T2.length; c++) { m2.querySelector('.live').textContent = T2.slice(0, c); await delay(18); if (!ok()) return; }
+    await delay(350); if (!ok()) return;
+    rules.insertAdjacentHTML('afterbegin', NEW); rc.textContent = 'TEAM RULES 5';
+  }
+  btn.addEventListener('click', () => reduce ? done() : play());
+  if (reduce) { done(); return; }
+  let started = false;
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting && !started) { started = true; play(); io.disconnect(); } }, { threshold: 0.5 }).observe($('#ledger'));
+})();
+
+/* ---- live numbers: spring once in view ---- */
+(() => {
+  const nums = [['#n38', 38, ''], ...$$('.fact b').map(b => [b, +b.dataset.to, b.dataset.suf || ''])];
+  const targets = nums.map(([s, to, suf]) => ({ el: typeof s === 'string' ? $(s) : s, to, suf }));
+  if (reduce) return;
+  targets.forEach(t => { t.el.textContent = '0' + t.suf; });
+  const io = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    let v = targets.map(() => 0), last = performance.now();
+    const step = now => {
+      const dt = Math.min(now - last, 64); last = now;
+      let fin = true;
+      targets.forEach((t, k) => { v[k] += (t.to - v[k]) * (1 - Math.exp(-dt / 360 * 4)); const r = Math.abs(t.to - v[k]) < .5 ? t.to : Math.round(v[k]); if (r !== t.to) fin = false; t.el.textContent = r + t.suf; });
+      if (!fin) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe($('#proof'));
+})();
+})();
+</script>
+</body>
+</html>

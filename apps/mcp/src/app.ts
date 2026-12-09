@@ -1,6 +1,7 @@
 // Kesai MCP on Cloudflare Workers (app factory; index.ts is the Worker entry): a stateless Streamable HTTP endpoint at `/mcp`.
 // Every POST builds a fresh McpServer + transport, answers in JSON (no SSE) and closes both, so
 // no state is ever shared between requests or isolates.
+import type { RecentLooksStore } from "@cc/core/landing-craft";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { Hono, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -68,6 +69,8 @@ export interface AppOptions {
   feedback?: (env: Env) => FeedbackProvider;
   /** Ephemeral design audit & session state factory (defaults to Postgres). */
   designState?: (env: Env) => DesignStateProvider;
+  /** Where start_build remembers recent landing looks (defaults to recent-looks.ts). */
+  recentLooks?: RecentLooksStore;
   /** `fetch` used for source bundles on the preview origin (tests). */
   fetch?: typeof fetch;
   /** `fetch` used for Clerk JWKS / OAuth verification calls (tests). */
@@ -713,6 +716,7 @@ export function createApp(options: AppOptions = {}) {
         sites: makeSites(c.env),
         feedback: makeFeedback(c.env),
         designState: makeDesignState(c.env),
+        recentLooks: options.recentLooks,
         principalId: principal?.userId,
         clientId: principal?.clientId,
         userAgent: meta.userAgent,

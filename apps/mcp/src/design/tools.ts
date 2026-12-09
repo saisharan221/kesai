@@ -11,6 +11,8 @@ import {
   PATTERNS,
   PLAYBOOK_VERSION,
 } from "@cc/core/design-playbook";
+import { CALIBER_CHECKS, TYPE_VOICES } from "@cc/core/landing-craft";
+import { getSection } from "@cc/core/sections";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -104,6 +106,52 @@ export async function resolveReferences(
     });
   }
   return { resolved, unknown, exactPatternCount, totalRefCount: all.length };
+}
+
+/** The curated section slug a `references` entry names (`slug`, `sections/slug` or its URL). */
+export function sectionSlugOf(raw: string): string | null {
+  const key = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/[^/]+/, "")
+    .replace(/^\/?(?:sections?[/:]\s*)/, "")
+    .replace(/[/?#].*$/, "");
+  return getSection(key) ? key : null;
+}
+
+/**
+ * Landing mode: a landing page is built from curated sections (find_sections / get_section), and
+ * find_references has few or no landing screens, so the sections the builder used count as its
+ * references. On when `pattern` is `landing`, or when no pattern is set and a reference names a
+ * section. Section slugs resolve here; everything else still goes to find_references.
+ */
+export function splitLandingReferences(
+  names: readonly string[],
+  pattern: string | undefined,
+  siteUrl: string,
+): { landing: boolean; sections: ResolvedRef[]; rest: string[] } {
+  const landing =
+    pattern === "landing" || (!pattern && names.some((n) => sectionSlugOf(n) !== null));
+  if (!landing) return { landing, sections: [], rest: [...names] };
+  const base = siteUrl.replace(/\/+$/, "");
+  const sections: ResolvedRef[] = [];
+  const rest: string[] = [];
+  for (const raw of names) {
+    const slug = sectionSlugOf(raw);
+    const s = slug ? getSection(slug) : undefined;
+    if (!s) {
+      rest.push(raw);
+      continue;
+    }
+    if (sections.some((r) => r.id === `sections/${s.slug}`)) continue;
+    sections.push({
+      id: `sections/${s.slug}`,
+      name: `${s.site.name} ${s.name}`,
+      url: `${base}/sections/${encodeURIComponent(s.slug)}`,
+      specs: null,
+    });
+  }
+  return { landing, sections, rest };
 }
 
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
@@ -217,9 +265,27 @@ const protectedBrandSchema = z
     "Existing brand tokens to preserve during bold/overhaul redesigns so real palette, imagery, warmth, or radius are not stripped.",
   );
 
+const typeVoiceSchema = z
+  .object({
+    id: z
+      .string()
+      .min(3)
+      .max(40)
+      .describe(
+        `The headline voice from the landing plan: ${TYPE_VOICES.map((v) => v.id).join(", ")}.`,
+      ),
+    reason: z
+      .string()
+      .max(300)
+      .optional()
+      .describe("Why this voice. Required (3+ words) for calm-sans to keep a hero under 72px."),
+  })
+  .describe("Landing pages: the type voice the plan picked; hero-scale reads it.");
+
 const specsSchema = z
   .object({
     character: characterSchema.optional(),
+    typeVoice: typeVoiceSchema.optional(),
     shape: shapeSchema.optional(),
     composition: compositionSchema.optional(),
     protectedBrand: protectedBrandSchema.optional(),
@@ -465,10 +531,10 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           ),
         references: z
           .array(z.string().min(1).max(120))
-          .max(4)
+          .max(8)
           .optional()
           .describe(
-            "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
+            'find_references results you used, as `site/screen` (e.g. `grafana/dashboard`). For a landing page (`pattern: "landing"`), the curated section slugs you used from find_sections / get_section (e.g. `supabase-story-columns`).',
           ),
         states: z
           .union([
@@ -495,7 +561,9 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .array(z.string().min(1).max(300))
           .max(MAX_EXCEPTIONS)
           .optional()
-          .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
+          .describe(
+            `Deliberate keeps as \`check-id: reason\` (reason ≥3 words). Not for the landing caliber checks (${CALIBER_CHECKS.join(", ")}): those exceptions are dropped; fix the page until they pass.`,
+          ),
         approvedBy: z
           .enum(["user", "none"])
           .optional()
@@ -563,6 +631,19 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
+      }
+      // The caliber checks are the landing gate: an exception never waives one. Drop them here so
+      // they are not stored in the session either, and say so in the result.
+      const droppedCaliber: string[] = [];
+      if (input.exceptions?.length) {
+        input.exceptions = input.exceptions.filter((e) => {
+          const id = /^\s*([a-z0-9-]+)\s*:/i.exec(e)?.[1]?.toLowerCase() ?? "";
+          if ((CALIBER_CHECKS as readonly string[]).includes(id)) {
+            droppedCaliber.push(id);
+            return false;
+          }
+          return true;
+        });
       }
 
       const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
@@ -676,14 +757,14 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         verbose: input.verbose,
       };
 
+      const landingRefs = splitLandingReferences(
+        mergedInput.references ?? [],
+        mergedInput.pattern,
+        siteUrl,
+      );
       let refs: Awaited<ReturnType<typeof resolveReferences>> = { resolved: [], unknown: [] };
       try {
-        refs = await resolveReferences(
-          deps.sites,
-          mergedInput.references ?? [],
-          siteUrl,
-          mergedInput.pattern,
-        );
+        refs = await resolveReferences(deps.sites, landingRefs.rest, siteUrl, mergedInput.pattern);
       } catch {
         // References are optional context: a database hiccup must not block the check.
       }
@@ -696,11 +777,17 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           : undefined;
       const out = checkDesign({
         ...mergedInput,
-        resolvedRefs: refs.resolved,
+        ...(landingRefs.landing ? { landing: true } : {}),
+        resolvedRefs: [...landingRefs.sections, ...refs.resolved],
         unknownRefs: refs.unknown,
         ...(sparsePatternRefs !== undefined ? { sparsePatternRefs } : {}),
       });
 
+      if (droppedCaliber.length)
+        out.notes = [
+          `Exceptions dropped for caliber checks (${[...new Set(droppedCaliber)].join(", ")}): they are the landing gate and can't be waived. Fix the page and run check_design again until they pass.`,
+          ...(out.notes ?? []),
+        ];
       if (extraMissing.length) {
         out.missing = [...extraMissing, ...out.missing];
         if (out.verdict === "pass") out.verdict = "incomplete";

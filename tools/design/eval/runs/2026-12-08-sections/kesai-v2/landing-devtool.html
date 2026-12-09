@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postroom: open-source email API you can self-host</title>
+<meta name="description" content="Postroom is an open-source email API and SMTP relay. Run it with Docker and keep every message in your own Postgres.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317181c'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23ffc61a'/%3E%3Cpath d='M9 17h14v7H9z' fill='%23fff'/%3E%3Cpath d='M9 17l7 4.5 7-4.5' fill='none' stroke='%2317181c' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Archivo (wide, signage-like) for headlines; Public Sans (a civic, forms-and-post-office face) for text; IBM Plex Mono for wire output. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..800&family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --post:#ffc61a;
+  --ink:#17181c;
+  --page:#ffffff;
+  --text:#17181c;
+  --muted:#53565f;
+  --line:#e3e4e8;
+  --soft:#f3f4f6;
+  --ok:#08743a;
+  --wait:#8f5300;
+  --bad:#bb2a1d;
+  --gutter:20px;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--page:#101115;--text:#f1f1ee;--muted:#a9acb5;--line:#2a2c33;--soft:#1a1c22;--ok:#4fd089;--wait:#f2ae45;--bad:#ff7d6e}
+}
+@media (min-width:600px){:root{--gutter:40px}}
+@media (min-width:1200px){:root{--gutter:72px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-family:var(--display);font-stretch:112%;text-wrap:balance}
+h1{font-size:68px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+h2{font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--gutter)}
+
+/* ---------- yellow field: nav + hero ---------- */
+.field{background:var(--post);color:var(--ink)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font:700 24px/1 var(--display);font-stretch:118%;letter-spacing:-.01em;text-decoration:none;min-height:44px}
+.brand svg{width:32px;height:32px}
+.links{display:flex;gap:clamp(14px,2.4vw,32px);font-weight:600;font-size:16px}
+.links a{text-decoration:none;display:flex;align-items:center;min-height:44px}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.hero{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:clamp(32px,3.6vw,56px);align-items:center;
+  padding:24px 0 80px max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));min-height:min(760px,calc(100svh - 84px))}
+.copy p{font-size:19px;line-height:1.55;max-width:29em;margin-top:24px}
+.actions{margin-top:36px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;border:0;
+  font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;background:var(--ink);color:#fff}
+.btn:hover{background:#000}
+.cmd{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 4px 4px 24px;min-height:52px;max-width:100%}
+.cmd code{font:600 13px/1.4 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd code i{font-style:normal;color:#5f626a;margin-right:8px}
+
+/* Copy button states (idle / done / error, blur-scale swap) adapted from
+   "Copy Button" by ncdai, MIT, https://chanhdai.com/components (found via Kesai). */
+.copy-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:0;background:#f1f2f4;color:var(--ink);cursor:pointer}
+.copy-btn:hover{background:#e4e5e9}
+.copy-btn svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  opacity:0;transform:scale(.25);filter:blur(4px);transition:opacity .3s,transform .3s,filter .3s}
+.copy-btn[data-state="idle"] .i-idle,.copy-btn[data-state="done"] .i-done,.copy-btn[data-state="error"] .i-error{opacity:1;transform:none;filter:none}
+
+/* ---------- hero window: request, received email, delivery trace ----------
+   Right-bleeding code card adapted from Nuxt's hero (github.com/nuxt/nuxt.com @ c9e07cd, MIT).
+   Source beside rendered email adapted from React Email (github.com/resend/react-email @ 1952515, MIT). */
+.window{background:var(--ink);color:#eceae4;border-radius:24px 0 0 24px;padding:12px 0 0 12px;min-width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 20px 16px 12px}
+.file{font:400 13px var(--mono);color:#b9bbc3}
+.send{height:44px;padding:0 24px;background:var(--post);color:var(--ink)}
+.send:hover{background:#ffd354}
+.send[disabled]{cursor:default;background:#3a3c44;color:#d5d6da}
+.panes{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+pre{font:400 13px/1.9 var(--mono);white-space:pre;overflow:hidden}
+pre code{font:inherit}
+.request{padding:8px 16px 24px 12px}
+.k{color:#ffc61a}.s{color:#9fd8b4}.c{color:#a5a8b2}
+
+.inbox{background:#fff;color:var(--ink);border-radius:16px 0 0 16px;padding:28px 36px 28px 28px;display:flex;flex-direction:column;min-width:0}
+.from{display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.4}
+.avatar{flex:none;width:40px;height:40px;border-radius:999px;background:#1f4bd8;color:#fff;display:grid;place-items:center;font:700 16px var(--display)}
+.from b{display:block;font-weight:600}
+.from span{color:#5a5d66;display:block;overflow-wrap:anywhere}
+.subject{font:700 24px/1.25 var(--display);font-stretch:100%;margin-top:24px}
+.mail-body{margin-top:12px;font-size:16px;line-height:1.55;color:#34363d;max-width:30em}
+.amount{font:700 48px/1 var(--display);font-stretch:112%;margin-top:24px;letter-spacing:-.02em}
+.mail-btn{align-self:flex-start;margin-top:20px;border-radius:999px;background:#1f4bd8;color:#fff;font:600 13px/1 var(--body);padding:12px 20px}
+.mail{transition:opacity .35s,transform .35s;display:flex;flex-direction:column}
+.waiting{display:none;margin:auto;font:500 13px var(--mono);color:#5a5d66}
+.window.is-sending .mail{opacity:0;transform:translateY(8px);height:0;overflow:hidden}
+.window.is-sending .waiting{display:block}
+.window.is-sending .inbox{min-height:340px}
+
+.trace{list-style:none;padding:16px 20px 24px 12px;font:400 13px/1.5 var(--mono)}
+.trace li{display:grid;grid-template-columns:108px 150px minmax(0,1fr);gap:16px;padding:4px 0;transition:opacity .25s}
+.trace time{color:#9a9da7}
+.trace b{font-weight:600}
+.trace span{color:#b9bbc3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trace li:last-child b{color:#63dd98}
+.trace li.pending{opacity:0}
+
+/* ---------- sections ---------- */
+section.block{padding-block:clamp(80px,10vw,144px)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head p{color:var(--muted);font-size:19px;max-width:28em}
+
+.replies{list-style:none}
+.reply{display:grid;grid-template-columns:minmax(0,6.2fr) minmax(0,5fr);gap:24px 64px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.code{display:flex;align-items:baseline;gap:24px}
+.num{font:700 clamp(88px,15vw,216px)/.86 var(--display);font-stretch:118%;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.state{font:700 24px/1.2 var(--display);font-stretch:110%}
+.ok{color:var(--ok)}.wait{color:var(--wait)}.bad{color:var(--bad)}
+.wire{font:600 16px/1.7 var(--body);overflow-wrap:anywhere}
+.wire code{display:block;font:600 16px/1.7 var(--mono)}
+.wire span{display:block;color:var(--muted);font-weight:400}
+.then{margin-top:12px;font-size:19px}
+
+.dns{width:100%;border-collapse:separate;border-spacing:0;background:var(--soft);border-radius:24px;padding:12px 28px;font:400 16px/1.6 var(--mono)}
+.dns code{font:inherit}
+.dns th{font:600 16px var(--body);text-align:left;color:var(--muted);padding:12px 12px 12px 0}
+.dns td{padding:16px 16px 16px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.dns td:first-child{font-weight:600;width:90px}
+.dns td:nth-child(2){width:27%}
+.dns td:last-child{font:600 16px/1.6 var(--body);width:168px;padding-right:0}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:56px}
+.split h3{font:700 24px/1.2 var(--display);font-stretch:110%;margin-bottom:12px}
+.split ul{list-style:none}
+.split li{padding:8px 0;font-size:19px}
+
+.run{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 64px;align-items:center}
+.run p{color:var(--muted);font-size:19px;margin-top:20px;max-width:26em}
+.run h3{font:700 24px/1.2 var(--display);font-stretch:110%;margin-top:48px}
+.smtp{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;font:400 16px/1.7 var(--mono)}
+.smtp code{font:inherit}
+.smtp dt{color:var(--muted)}
+.smtp dd{font-weight:600;overflow-wrap:anywhere}
+.compose{background:var(--ink);color:#eceae4;border-radius:24px;padding:24px 32px 32px;min-width:0}
+@media (prefers-color-scheme:dark){.compose{background:var(--soft)}}
+.compose .file{display:block;margin-bottom:16px}
+.compose pre{font-size:13px;line-height:1.85}
+
+.close{padding-block:clamp(80px,10vw,136px) 40px}
+.close h2{font-size:68px;line-height:1.02;letter-spacing:-.025em;max-width:11em}
+.close .actions{flex-direction:row;flex-wrap:wrap;align-items:center}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;margin-top:clamp(72px,9vw,128px);padding-top:24px;border-top:1px solid rgba(23,24,28,.28);font-size:16px}
+footer .links{font-size:16px;flex-wrap:wrap}
+footer p{align-self:center}
+
+/* very wide: stop bleeding and sit on the page grid */
+@media (min-width:2000px){
+  .hero{padding-right:calc((100% - 1440px)/2 + var(--gutter))}
+  .window{border-radius:24px;padding:12px}
+  .inbox{border-radius:16px}
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1280px) and (min-width:1101px){
+  h1{font-size:56px}
+  .hero{grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:32px}
+  pre{font-size:12px}
+  .trace li{grid-template-columns:100px 140px minmax(0,1fr)}
+}
+@media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:24px var(--gutter) 64px;row-gap:48px;min-height:0}
+  .copy{max-width:620px}
+  .window{border-radius:24px;padding:12px}
+  .inbox{border-radius:14px;padding:24px}
+  .head,.reply,.run{grid-template-columns:minmax(0,1fr)}
+  .close h2{font-size:48px}
+}
+@media (max-width:720px){
+  nav .links a.opt{display:none}
+  h1,.close h2{font-size:48px}
+  h2{font-size:36px}
+  .panes{grid-template-columns:minmax(0,1fr)}
+  .request{padding:4px 4px 16px}
+  pre,.compose pre{font-size:11.5px}
+  .bar{padding:4px 4px 12px}
+  .trace{padding:16px 4px 8px}
+  .trace li{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0}
+  .trace time{display:none}
+  .trace span{white-space:normal}
+  .compose{padding:20px 16px 24px}
+  .cmd{padding-left:16px;gap:8px}
+  .cmd code{font-size:12px}
+  .cmd code i{margin-right:6px}
+  .wire code{font-size:13px}
+  .dns,.smtp{font-size:13px}
+  .split{grid-template-columns:1fr}
+  .dns,.dns tbody,.dns tr,.dns td{display:block;width:auto!important}
+  .dns{padding:4px 20px}
+  .dns thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .dns tr{padding:16px 0;border-top:1px solid var(--line)}
+  .dns tr:first-child{border-top:0}
+  .dns td{border:0;padding:2px 0}
+  .code{gap:16px}
+}
+@media (max-width:360px){
+  h1,.close h2{font-size:36px}
+  h2{font-size:24px}
+  pre,.compose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  .cmd code{white-space:normal}
+  .code{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="field">
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17181c"/><rect x="7" y="9" width="18" height="4" rx="2" fill="#ffc61a"/><path d="M9 17h14v7H9z" fill="#fff"/><path d="M9 17l7 4.5 7-4.5" fill="none" stroke="#17181c" stroke-width="1.6"/></svg>
+        Postroom
+      </a>
+      <div class="links">
+        <a href="#replies">Delivery logs</a>
+        <a class="opt" href="#dns">Deliverability</a>
+        <a class="opt" href="#run">Install</a>
+        <a class="opt" href="https://github.com/">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="copy">
+      <h1>Send email from a server you own.</h1>
+      <p>Postroom is an open-source email API and SMTP relay. Run it with Docker and keep every message in your own Postgres.</p>
+      <div class="actions">
+        <a class="btn" href="#run">Self-host Postroom</a>
+        <div class="cmd">
+          <code id="cmd-hero"><i aria-hidden="true">$</i>curl -O postroom.dev/compose.yml</code>
+          <button class="copy-btn" type="button" data-state="idle" data-copy="curl -O https://postroom.dev/compose.yml" aria-label="Copy install command"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="demo">
+      <div class="bar">
+        <span class="file">send-receipt.ts</span>
+        <button class="btn send" type="button" id="send">Send this email</button>
+      </div>
+      <div class="panes">
+<div class="request"><pre><code><span class="k">import</span> { Postroom } <span class="k">from</span> <span class="s">"postroom"</span>;
+
+<span class="k">const</span> mail = <span class="k">new</span> Postroom({
+  <span class="c">// your server, not ours</span>
+  url: <span class="s">"https://mail.ledgerline.dev"</span>,
+  key: process.env.POSTROOM_KEY,
+});
+
+<span class="k">await</span> mail.send({
+  from: <span class="s">"receipts@ledgerline.dev"</span>,
+  to: <span class="s">"maya@kestrel.studio"</span>,
+  subject: <span class="s">"Receipt for invoice 2041"</span>,
+  react: Receipt({ total: <span class="s">"€48.00"</span> }),
+});</code></pre></div>
+        <div class="inbox" aria-label="The email as Maya receives it">
+          <p class="waiting">waiting for delivery…</p>
+          <div class="mail">
+            <div class="from">
+              <div class="avatar" aria-hidden="true">L</div>
+              <div><b>Ledgerline</b><span>to maya@kestrel.studio</span></div>
+            </div>
+            <div class="subject">Receipt for invoice 2041</div>
+            <div class="amount">€48.00</div>
+            <p class="mail-body">Thanks, Maya. Your Studio plan is paid through 8 January.</p>
+            <span class="mail-btn">Download invoice</span>
+          </div>
+        </div>
+      </div>
+      <ol class="trace" id="trace" aria-live="polite" aria-label="Delivery trace">
+        <li><time>14:02:11.012</time><b>queued</b><span>POST /v1/emails returned 202</span></li>
+        <li><time>14:02:11.031</time><b>signed</b><span>DKIM d=ledgerline.dev s=pr1</span></li>
+        <li><time>14:02:11.188</time><b>connected</b><span>mx.kestrel.studio over TLS 1.3</span></li>
+        <li><time>14:02:11.424</time><b>250 delivered</b><span>2.0.0 OK, accepted in 412 ms</span></li>
+      </ol>
+    </div>
+  </main>
+</div>
+
+<section class="block wrap" id="replies">
+  <div class="head">
+    <h2>Every bounce comes with a reason.</h2>
+    <p>Postroom stores the receiving server’s exact reply and acts on it, so “did it arrive?” has an answer.</p>
+  </div>
+  <ul class="replies">
+    <li class="reply">
+      <div class="code ok"><span class="num">250</span><span class="state">Delivered</span></div>
+      <div>
+        <p class="wire"><span>maya@kestrel.studio</span><code>250 2.0.0 OK queued as 4F9A1C2</code></p>
+        <p class="then">Your webhook hears about it.</p>
+      </div>
+    </li>
+    <li class="reply">
+      <div class="code wait"><span class="num">451</span><span class="state">Deferred</span></div>
+      <div>
+        <p class="wire"><span>ops@brightfold.co</span><code>451 4.7.1 Greylisted, try again later</code></p>
+        <p class="then">Retries in 5 minutes, then backs off.</p>
+      </div>
+    </li>
+    <li class="reply">
+      <div class="code bad"><span class="num">550</span><span class="state">Bounced</span></div>
+      <div>
+        <p class="wire"><span>j.okafor@marlow.example</span><code>550 5.1.1 No such user here</code></p>
+        <p class="then">Address suppressed before it hurts you again.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="block wrap" id="dns" style="padding-top:0">
+  <div class="head">
+    <h2>Deliverability is the hard part.</h2>
+    <p>Postroom writes your DNS records and checks them. Your server’s reputation is still yours to earn.</p>
+  </div>
+  <table class="dns">
+    <thead><tr><th scope="col">Type</th><th scope="col">Host</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>TXT</td><td><code>pr1._domainkey</code></td><td><code>v=DKIM1; k=rsa; p=MIIBIjANBgkq…IDAQAB</code></td><td class="ok">Verified</td></tr>
+      <tr><td>TXT</td><td><code>@</code></td><td><code>v=spf1 ip4:203.0.113.24 -all</code></td><td class="ok">Verified</td></tr>
+      <tr><td>TXT</td><td><code>_dmarc</code></td><td><code>v=DMARC1; p=quarantine; rua=mailto:dmarc@ledgerline.dev</code></td><td class="ok">Verified</td></tr>
+      <tr><td>PTR</td><td><code>203.0.113.24</code></td><td><code>mail.ledgerline.dev</code></td><td class="wait">Set at your host</td></tr>
+    </tbody>
+  </table>
+  <div class="split">
+    <div>
+      <h3>Postroom does</h3>
+      <ul>
+        <li>Signs with DKIM and rotates keys</li>
+        <li>Retries, backs off and suppresses</li>
+        <li>Warms up a new IP gradually</li>
+      </ul>
+    </div>
+    <div>
+      <h3>You do</h3>
+      <ul>
+        <li>Pick a host that opens port 25</li>
+        <li>Set reverse DNS on your IP</li>
+        <li>Send mail people asked for</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" id="run" style="padding-top:0">
+  <div class="run">
+    <div>
+      <h2>One file runs the whole thing.</h2>
+      <p>An app and a Postgres. There is nothing else to operate.</p>
+      <h3>Already on SMTP? Keep your code.</h3>
+      <dl class="smtp">
+        <dt>host</dt><dd><code>mail.ledgerline.dev</code></dd>
+        <dt>port</dt><dd><code>587</code></dd>
+        <dt>user</dt><dd><code>postroom</code></dd>
+        <dt>password</dt><dd><code>your API key</code></dd>
+      </dl>
+    </div>
+    <div class="compose">
+      <span class="file">compose.yml</span>
+<pre><code><span class="k">services</span>:
+  <span class="k">postroom</span>:
+    image: <span class="s">postroom/postroom:1.8</span>
+    ports: [<span class="s">"443:8443"</span>, <span class="s">"587:587"</span>]
+    environment:
+      DOMAIN: <span class="s">mail.ledgerline.dev</span>
+      DATABASE_URL: <span class="s">postgres://db/postroom</span>
+    depends_on: [db]
+  <span class="k">db</span>:
+    image: <span class="s">postgres:17</span>
+    volumes: [<span class="s">"mail:/var/lib/postgresql/data"</span>]
+<span class="k">volumes</span>:
+  mail:</code></pre>
+    </div>
+  </div>
+</section>
+
+<div class="field">
+  <div class="wrap close">
+    <h2>Your mail can live on your box.</h2>
+    <div class="actions">
+      <div class="cmd">
+        <code><i aria-hidden="true">$</i>docker compose up -d</code>
+        <button class="copy-btn" type="button" data-state="idle" data-copy="docker compose up -d" aria-label="Copy start command"></button>
+      </div>
+      <a class="btn" href="https://github.com/">Read the install guide</a>
+    </div>
+    <footer>
+      <p>Apache-2.0. Names, addresses and logs shown are sample data.</p>
+      <div class="links">
+        <a href="https://github.com/">Source</a>
+        <a href="#">API reference</a>
+        <a href="#">Changelog</a>
+        <a href="#">Security policy</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Copy buttons: idle -> done | error -> idle
+  const icons =
+    '<svg class="i-idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15a2 2 0 0 1-1-1.7V6a2 2 0 0 1 2-2h7.300A2 2 0 0 1 15 5"/></svg>' +
+    '<svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' +
+    '<svg class="i-error" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  document.querySelectorAll(".copy-btn").forEach((button) => {
+    button.innerHTML = icons;
+    const label = button.getAttribute("aria-label");
+    let timer;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.dataset.state = "done";
+        button.setAttribute("aria-label", "Copied");
+      } catch {
+        button.dataset.state = "error";
+        button.setAttribute("aria-label", "Copy failed, select the command instead");
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.dataset.state = "idle";
+        button.setAttribute("aria-label", label);
+      }, 1500);
+    });
+  });
+
+  // The one interactive piece: replay a send and watch the trace arrive.
+  const demo = document.getElementById("demo");
+  const send = document.getElementById("send");
+  const steps = [...document.querySelectorAll("#trace li")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  send.addEventListener("click", () => {
+    const start = new Date();
+    const stamp = (ms) => {
+      const d = new Date(start.getTime() + ms);
+      const p = (n, w = 2) => String(n).padStart(w, "0");
+      return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+    };
+    [0, 19, 176, 412].forEach((ms, i) => (steps[i].querySelector("time").textContent = stamp(ms)));
+    if (reduced.matches) {
+      send.textContent = "Sent again";
+      return;
+    }
+    send.disabled = true;
+    send.textContent = "Sending…";
+    demo.classList.add("is-sending");
+    steps.forEach((li) => li.classList.add("pending"));
+    steps.forEach((li, i) => setTimeout(() => li.classList.remove("pending"), 250 + i * 420));
+    setTimeout(() => {
+      demo.classList.remove("is-sending");
+      send.disabled = false;
+      send.textContent = "Send it again";
+    }, 250 + steps.length * 420);
+  });
+})();
+</script>
+</body>
+</html>

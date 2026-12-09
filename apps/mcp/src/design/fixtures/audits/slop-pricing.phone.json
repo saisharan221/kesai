@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-pricing.html",
   "title": "Pricing — benchmark misses",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [48, "$120"],
       [40, "Pay for how often we check"],
       [24, "Compare plans"]
-    ]
+    ],
+    "page": {
+      "sizes": [[16, 562], [13, 63], [40, 26], [24, 13], [48, 9]],
+      "bodyPx": 16,
+      "small": 0,
+      "chars": 673
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 4,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 1,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -80,7 +98,17 @@
     "topRadiusShare": 500,
     "roles": { "controls": [[6, 3]], "containers": [[8, 3]], "ctl": [3, 0], "box": [3, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "6": [
+        "main.wrap > div.plans > section.plan > button [49,731 292×44]",
+        "main.wrap > div.plans > section.plan > button [49,397 292×44]"
+      ],
+      "8": [
+        "main.wrap > div.plans > section.plan [24,602 342×302]",
+        "main.wrap > div.plans > section.plan [24,252 342×334]"
+      ]
+    }
   },
   "spacing": {
     "values": [
@@ -96,7 +124,13 @@
       [64, 1]
     ],
     "distinct": 10,
-    "off4": 50.4
+    "off4": 50.4,
+    "off4Examples": [
+      "main.wrap > div.plans > section.plan > button [49,731 292×44] paddingRight=6px",
+      "main.wrap > div.plans > section.plan > button [49,731 292×44] paddingLeft=6px",
+      "main.wrap > div.plans > section.plan > button [49,397 292×44] paddingRight=6px"
+    ],
+    "page": { "distinct": 10, "off4": 50.4 }
   },
   "frames": {
     "n": 3,
@@ -127,11 +161,25 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 3, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 3,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 3, "tabular": 3, "mixedCols": 0 },
-  "contrast": { "checked": 46, "fails": 0, "greyOnTint": 1, "worst": [] },
+  "contrast": { "checked": 46, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 3, "under24": 0, "under44": 0, "examples": [] },
-  "focus": { "tested": 3, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 3,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["Create account", "Start 14-day trial"],
     "filled": 0,
@@ -147,6 +195,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 3,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": false,
@@ -197,13 +262,53 @@
     [49, 985, 48, "Business $120 St"]
   ],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 2,
+    "crampedExamples": [
+      "main.wrap > div.plans > section.plan > button [49,397 292×44] pad=6px h=44px",
+      "main.wrap > div.plans > section.plan > button [49,1049 292×44] pad=6px h=44px"
+    ],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 46, "contrastChecked": 46 },
+  "craft": {
+    "hero": [40, 600, "ui-sans-serif", 1.1, 0, 1],
+    "heroWords": 6,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 77,
+    "sections": [[14, 0, "Free"], [18, 0, "Team"], [16, 0, "Business"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 225 },
+    "sections": [
+      [602, 302, 0, 0, 32, 0, 0.02, 0, "Free", 292, 252, 0, 14],
+      [252, 334, 1, 0, 32, 0, 0.86, 0, "Team", 292, 252, 0, 18],
+      [920, 302, 0, 0, 32, 0, 0.02, 0, "Business", 292, 252, 0, 16]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 1,
+    "groundExamples": ["main.wrap > div.plans > section.plan [24,252 342×334] ground 0.01"],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

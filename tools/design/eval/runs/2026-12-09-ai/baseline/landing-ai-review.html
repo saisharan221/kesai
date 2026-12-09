@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia — code review that reads the whole diff</title>
+<meta name="description" content="Marginalia reviews every pull request the minute it opens, catches bugs before merge, and learns how your team writes code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317160F'/%3E%3Crect x='9' y='8' width='9' height='2.4' rx='1.2' fill='%23F3F0E8'/%3E%3Crect x='9' y='14.8' width='9' height='2.4' rx='1.2' fill='%23F3F0E8'/%3E%3Crect x='9' y='21.6' width='9' height='2.4' rx='1.2' fill='%23F3F0E8'/%3E%3Ccircle cx='23.5' cy='16' r='2.6' fill='%23FF6A3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0E8;
+  --card:#FBFAF5;
+  --ink:#17160F;
+  --muted:#6A665A;
+  --faint:#8F8B7E;
+  --line:rgba(23,22,15,.13);
+  --line-strong:rgba(23,22,15,.28);
+  --accent:#D6401B;
+  --accent-soft:#F8E1D8;
+  --add-bg:#E4EFD9; --add-fg:#2C6A1B;
+  --del-bg:#F6DDD5; --del-fg:#A0301A;
+  --sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+code,.mono{font-family:var(--mono)}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.brand svg{display:block}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:10px;font-weight:550;font-size:16px;text-decoration:none;transition:transform .15s, background .15s, box-shadow .15s;white-space:nowrap}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#2c2a1f;transform:translateY(-1px)}
+.btn-ghost{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-sm{height:38px;padding:0 16px;font-size:14.5px;border-radius:8px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding:76px 0 112px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.02em;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+h1{font-weight:600;font-size:clamp(44px,7.6vw,100px);line-height:.97;letter-spacing:-.045em;max-width:12.5em}
+h1 u{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 92%/100% .075em no-repeat;padding-bottom:.02em}
+.hero-sub{margin-top:34px;max-width:36em;font-size:clamp(18px,2vw,21px);line-height:1.5;color:#3d3a30}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
+.cta-note{font:400 13px/1.4 var(--mono);color:var(--muted);margin-top:22px}
+
+/* diff */
+.pr{margin-top:84px}
+.pr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px;font-size:15px}
+.pr-head b{font-weight:600}
+.pr-head .mono{font-size:13px;color:var(--muted)}
+.pr-head .status{margin-left:auto;font:500 12.5px/1 var(--mono);color:var(--muted);display:flex;align-items:center;gap:8px}
+.pr-head .status i{width:7px;height:7px;border-radius:50%;background:#3f8a2a;display:block}
+.diff{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(23,22,15,.04),0 30px 60px -34px rgba(23,22,15,.28)}
+.diff-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font:500 13px/1.2 var(--mono);color:var(--muted);background:rgba(23,22,15,.025)}
+.diff-bar .stat b{font-weight:500}
+.diff-bar .stat .a{color:var(--add-fg)} .diff-bar .stat .d{color:var(--del-fg)}
+.code{overflow-x:auto}
+.ln{display:grid;grid-template-columns:46px 46px 22px 1fr;font:400 13.5px/1.75 var(--mono);min-width:640px}
+.ln .n{color:var(--faint);text-align:right;padding-right:12px;user-select:none;font-size:12px}
+.ln .s{color:var(--faint);user-select:none;text-align:center}
+.ln code{white-space:pre;padding-right:20px}
+.ln.add{background:var(--add-bg)} .ln.add .s{color:var(--add-fg)}
+.ln.del{background:var(--del-bg)} .ln.del .s{color:var(--del-fg)}
+.ln.flag{box-shadow:inset 3px 0 0 var(--accent)}
+.k{color:#8a3a20}.f{color:#1f4d86}.t{color:#6b4aa0}.c{color:var(--faint)}.str{color:#2c6a1b}.num{color:#9a5b00}
+
+.note{margin:6px 18px 18px 94px;min-width:520px;max-width:760px;background:#fff;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 14px 30px -18px rgba(23,22,15,.35);animation:rise .6s .35s both cubic-bezier(.2,.7,.2,1);position:relative}
+.note::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--accent);border-radius:3px;transform:translateX(-1px)}
+.note-top{display:flex;align-items:center;gap:10px;padding:14px 18px 0;font-size:14px}
+.av{width:24px;height:24px;border-radius:7px;background:var(--ink);display:grid;place-items:center;flex:none}
+.tag{font:500 11.5px/1 var(--mono);padding:5px 8px;border-radius:5px;background:var(--accent-soft);color:#a62e10;letter-spacing:.02em}
+.note-top .when{margin-left:auto;font:400 12px/1 var(--mono);color:var(--faint)}
+.note-body{padding:12px 18px 4px;font-size:15.5px;line-height:1.55}
+.note-body p+p{margin-top:10px}
+.note-body code{font-size:13px;background:rgba(23,22,15,.07);padding:2px 5px;border-radius:4px}
+.sug{margin:14px 18px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sug .ln{grid-template-columns:22px 1fr;min-width:0;font-size:12.5px;line-height:1.7}
+.sug .ln code{padding-right:14px}
+.sug-label{font:500 11.5px/1 var(--mono);color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(23,22,15,.025)}
+.note-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 18px 16px}
+.note-foot .read{margin-left:auto;font:400 12px/1.3 var(--mono);color:var(--faint)}
+.mini{height:34px;padding:0 14px;border-radius:7px;font-size:14px;font-weight:550}
+.mini.p{background:var(--ink);color:var(--paper)} .mini.p:hover{background:#2c2a1f}
+.mini.g{box-shadow:inset 0 0 0 1px var(--line-strong)} .mini.g:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.note.applied::before{background:#3f8a2a}
+.note.applied .tag{background:var(--add-bg);color:var(--add-fg)}
+.note.dismissed .note-body,.note.dismissed .sug,.note.dismissed .note-foot .read{display:none}
+.note.dismissed .note-foot{padding-top:10px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 48px;padding:116px 0}
+.label{font:500 13px/1.3 var(--mono);color:var(--muted);position:sticky;top:28px;align-self:start;padding-top:10px}
+.label b{color:var(--accent);font-weight:500;margin-right:10px}
+h2{font-weight:600;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.038em;max-width:16em}
+.lede{margin-top:22px;max-width:34em;color:#3d3a30;font-size:18px}
+
+/* timeline */
+.tl{list-style:none;margin-top:64px;position:relative}
+.tl::before{content:"";position:absolute;left:111px;top:12px;bottom:12px;width:1px;background:var(--line-strong)}
+.tl li{display:grid;grid-template-columns:100px 24px 1fr;gap:0 0;padding:0 0 38px;align-items:start}
+.tl li:last-child{padding-bottom:0}
+.tl time{font:500 13.5px/1.9 var(--mono);color:var(--muted);text-align:right;padding-right:0}
+.tl .dot{width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);margin:9px 0 0 6px;position:relative;z-index:1}
+.tl li.bot .dot{background:var(--accent);border-color:var(--accent)}
+.tl li.ok .dot{background:#3f8a2a;border-color:#3f8a2a}
+.tl .tx{padding-left:22px;max-width:40em}
+.tl .tx b{font-weight:600}
+.tl .tx small{display:block;font:400 13px/1.5 var(--mono);color:var(--muted);margin-top:4px}
+
+/* conventions */
+.rules{margin-top:60px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.rules-head{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);font:500 13px/1.3 var(--mono);color:var(--muted);background:rgba(23,22,15,.025)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:24px 22px;border-top:1px solid var(--line)}
+.rules-head+.rule{border-top:0}
+.rule p{font-size:16.5px;line-height:1.45;max-width:34em}
+.rule p code{font-size:13.5px;background:rgba(23,22,15,.07);padding:2px 6px;border-radius:4px}
+.rule .ev{font:400 12.5px/1.4 var(--mono);color:var(--muted);margin-top:8px}
+.seg{display:inline-flex;padding:3px;border-radius:9px;background:rgba(23,22,15,.07);font-size:13.5px;font-weight:550}
+.seg button{padding:7px 13px;border-radius:6px;color:var(--muted);transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rule.proposed{background:linear-gradient(90deg,var(--accent-soft),transparent 70%)}
+.rule.proposed .tag{display:inline-block;margin-bottom:9px}
+.rule .acts{display:flex;gap:8px}
+.rule.gone{display:none}
+
+/* numbers */
+.dl{margin-top:60px;border-top:1px solid var(--line-strong)}
+.dl div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.dl dt{font-weight:600;font-size:clamp(46px,6vw,76px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.dl dt span{font-size:.42em;letter-spacing:-.02em;margin-left:4px;color:var(--muted);font-weight:500}
+.dl dd{font-size:17px;max-width:30em;color:#3d3a30}
+.dl dd b{color:var(--ink);font-weight:600}
+.fine{margin-top:24px;font:400 12.5px/1.6 var(--mono);color:var(--muted);max-width:56em}
+.fine a{text-decoration-color:var(--line-strong);text-underline-offset:3px}
+
+/* quote */
+.quote{font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.12;letter-spacing:-.03em;max-width:21em}
+.quote::before{content:"“";color:var(--accent);margin-right:2px}
+.who{display:flex;align-items:center;gap:14px;margin-top:38px}
+.who .pic{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:600;font-size:15px;letter-spacing:.02em}
+.who b{display:block;font-weight:600;line-height:1.3}
+.who span{font-size:14.5px;color:var(--muted)}
+
+/* pricing */
+.plans{margin-top:56px;border-top:1px solid var(--line-strong)}
+.plan{display:grid;grid-template-columns:200px minmax(0,1fr) 200px 170px;gap:12px 32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.plan h3{font-weight:600;font-size:24px;letter-spacing:-.02em}
+.plan p{color:#3d3a30;font-size:16px;max-width:30em}
+.price{font-weight:600;font-size:34px;letter-spacing:-.035em;line-height:1}
+.price small{display:block;font:400 12.5px/1.4 var(--mono);letter-spacing:0;color:var(--muted);margin-top:8px}
+.plan.hot{background:var(--card);margin:0 -24px;padding-left:24px;padding-right:24px;border-radius:12px;border-bottom-color:transparent;box-shadow:0 0 0 1px var(--line)}
+.plan.hot h3::after{content:"most teams";font:500 11px/1 var(--mono);letter-spacing:.02em;margin-left:10px;padding:5px 7px;border-radius:5px;background:var(--accent-soft);color:#a62e10;vertical-align:middle}
+
+/* faq */
+.faq{margin-top:52px;border-top:1px solid var(--line-strong)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-weight:550;font-size:20px;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--mono);color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq .a{padding:0 0 28px;max-width:40em;color:#3d3a30}
+
+/* final */
+.final{background:var(--ink);color:var(--paper);border-top:0}
+.final .inner{padding:120px 0 128px}
+.final h2{color:var(--paper);max-width:12em;font-size:clamp(38px,6vw,80px);line-height:.98;letter-spacing:-.045em}
+.final p{margin-top:26px;color:#c9c5b6;max-width:30em;font-size:18px}
+.final .cta{margin-top:40px}
+.final .btn-primary{background:var(--paper);color:var(--ink)}
+.final .btn-primary:hover{background:#fff}
+.final .btn-ghost{box-shadow:inset 0 0 0 1px rgba(243,240,232,.35)}
+.final .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--paper)}
+
+footer{background:var(--ink);color:#a7a392;border-top:1px solid rgba(243,240,232,.12);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;padding-top:34px;padding-bottom:40px}
+footer .brand{color:var(--paper);font-size:17px}
+footer nav{height:auto;gap:26px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+
+/* responsive */
+@media (max-width:960px){
+  .sec{grid-template-columns:1fr;gap:26px;padding:84px 0}
+  .label{position:static;padding-top:0}
+  .plan{grid-template-columns:1fr auto;gap:10px 20px}
+  .plan p{grid-column:1/-1;order:3}
+  .plan .price{text-align:right}
+  .plan .btn{grid-column:1/-1;order:4;justify-self:start}
+  .plan.hot{margin:0 -16px;padding-left:16px;padding-right:16px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav-links a:not(.btn){display:none}
+  nav{height:68px}
+  .hero{padding:44px 0 80px}
+  .pr{margin-top:56px}
+  .note{margin:6px 12px 14px 12px;min-width:0;width:calc(100% - 24px);max-width:none}
+  .note-foot .read{margin-left:0;width:100%}
+  .diff-bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:24px 1fr;gap:0}
+  .tl time{grid-column:2;text-align:left;line-height:1.4;padding-left:22px;font-size:12.5px}
+  .tl .dot{grid-row:1/3;grid-column:1;margin:4px 0 0 2px}
+  .tl .tx{grid-column:2;padding-left:22px}
+  .rule{grid-template-columns:1fr}
+  .rules-head span:last-child{display:none}
+  .dl div{grid-template-columns:1fr}
+  .final .inner{padding:84px 0 92px}
+  .sec{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .note{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="Marginalia home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17160F"/><rect x="9" y="8" width="9" height="2.4" rx="1.2" fill="#F3F0E8"/><rect x="9" y="14.8" width="9" height="2.4" rx="1.2" fill="#F3F0E8"/><rect x="9" y="21.6" width="9" height="2.4" rx="1.2" fill="#F3F0E8"/><circle cx="23.5" cy="16" r="2.6" fill="#FF6A3D"/></svg>
+      Marginalia
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#conventions">Conventions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="eyebrow"><i></i>Now reviewing 9,000+ pull requests a quarter</div>
+  <h1>Every pull request gets a reviewer who <u>read the whole diff.</u></h1>
+  <p class="hero-sub">Marginalia reviews each PR the minute it opens, flags the bugs your team would otherwise find in production, and learns how you write code so its comments sound like a colleague, not a linter.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#install" id="install-top">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      Install on GitHub
+    </a>
+    <a class="btn btn-ghost" href="#how">See how a review goes</a>
+  </div>
+  <p class="cta-note">Free for public repos · GitHub and GitLab · No card for the 14-day trial</p>
+
+  <div class="pr" aria-label="Example review">
+    <div class="pr-head">
+      <b>#4127 Retry failed charge jobs</b>
+      <span class="mono">halden/payments-api · lena/retry-charges → main</span>
+      <span class="status"><i></i>Review posted · 38s</span>
+    </div>
+    <div class="diff">
+      <div class="diff-bar"><span>src/billing/retry.ts</span><span class="stat"><b class="a">+9</b> <b class="d">−1</b></span></div>
+      <div class="code">
+        <div class="ln"><span class="n">40</span><span class="n">40</span><span class="s"></span><code><span class="k">import</span> { processor } <span class="k">from</span> <span class="str">"../lib/processor"</span></code></div>
+        <div class="ln"><span class="n">41</span><span class="n">41</span><span class="s"></span><code><span class="k">import</span> { sleep } <span class="k">from</span> <span class="str">"../lib/time"</span></code></div>
+        <div class="ln"><span class="n">42</span><span class="n">42</span><span class="s"></span><code> </code></div>
+        <div class="ln"><span class="n">43</span><span class="n">43</span><span class="s"></span><code><span class="k">export async function</span> <span class="f">retryCharge</span>(job: <span class="t">ChargeJob</span>) {</code></div>
+        <div class="ln del"><span class="n">44</span><span class="n"></span><span class="s">−</span><code>  <span class="k">return</span> processor.<span class="f">charge</span>(job.params)</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">44</span><span class="s">+</span><code>  <span class="k">for</span> (<span class="k">let</span> attempt = <span class="num">0</span>; attempt &lt; <span class="num">5</span>; attempt++) {</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">45</span><span class="s">+</span><code>    <span class="k">try</span> {</code></div>
+        <div class="ln add flag"><span class="n"></span><span class="n">46</span><span class="s">+</span><code>      <span class="k">return await</span> processor.<span class="f">charge</span>(job.params)</code></div>
+
+        <div class="note" id="note">
+          <div class="note-top">
+            <span class="av" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32"><rect x="6" y="6" width="12" height="3.4" rx="1.7" fill="#F3F0E8"/><rect x="6" y="14.3" width="12" height="3.4" rx="1.7" fill="#F3F0E8"/><rect x="6" y="22.6" width="12" height="3.4" rx="1.7" fill="#F3F0E8"/><circle cx="25" cy="16" r="3.4" fill="#FF6A3D"/></svg></span>
+            <b>Marginalia</b>
+            <span class="tag" id="tag">BLOCKING</span>
+            <span class="when">38s after open</span>
+          </div>
+          <div class="note-body">
+            <p><b>This retries a non-idempotent call.</b> If an attempt succeeds at the processor but the response times out, the loop charges the customer again, up to five times. <code>job.params</code> carries no idempotency key.</p>
+            <p>The same pattern shipped in <code>refunds.ts</code> and was fixed in #3188.</p>
+          </div>
+          <div class="sug">
+            <div class="sug-label">Suggested change</div>
+            <div class="ln del"><span class="s">−</span><code>      <span class="k">return await</span> processor.<span class="f">charge</span>(job.params)</code></div>
+            <div class="ln add"><span class="s">+</span><code>      <span class="k">return await</span> processor.<span class="f">charge</span>(job.params, {</code></div>
+            <div class="ln add"><span class="s">+</span><code>        idempotencyKey: <span class="str">`charge:${job.id}`</span>,</code></div>
+            <div class="ln add"><span class="s">+</span><code>      })</code></div>
+          </div>
+          <div class="note-foot">
+            <button class="mini p" id="apply">Apply suggestion</button>
+            <button class="mini g" id="dismiss">Dismiss</button>
+            <span class="read">Read 6 files · 4 callers · 2 related PRs</span>
+          </div>
+        </div>
+
+        <div class="ln add"><span class="n"></span><span class="n">47</span><span class="s">+</span><code>    } <span class="k">catch</span> (err) {</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">48</span><span class="s">+</span><code>      <span class="k">await</span> <span class="f">sleep</span>(<span class="num">2</span> ** attempt * <span class="num">200</span>)</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">49</span><span class="s">+</span><code>    }</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">50</span><span class="s">+</span><code>  }</code></div>
+        <div class="ln add"><span class="n"></span><span class="n">51</span><span class="s">+</span><code>  <span class="k">throw new</span> <span class="f">ChargeFailed</span>(job.id)</code></div>
+        <div class="ln"><span class="n">45</span><span class="n">52</span><span class="s"></span><code>}</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap sec">
+    <div class="label"><b>01</b>How it works</div>
+    <div>
+      <h2>Opened to approved in eleven minutes.</h2>
+      <p class="lede">Marginalia reads the diff, the code that calls it, and the last forty PRs that touched the same files. Then it writes comments you would be glad to get from a senior teammate.</p>
+      <ol class="tl">
+        <li><time>0:00</time><span class="dot"></span><div class="tx"><b>Lena opens #4127.</b> 412 changed lines across 6 files.</div></li>
+        <li class="bot"><time>0:06</time><span class="dot"></span><div class="tx"><b>Marginalia starts reading.</b> The diff, 4 callers of <code>retryCharge</code>, and your conventions file.<small>No checkout of the full repo is stored.</small></div></li>
+        <li class="bot"><time>0:38</time><span class="dot"></span><div class="tx"><b>Three comments land.</b> One blocking: a double-charge on retry. Two nits against rules your team already wrote down.</div></li>
+        <li><time>4:12</time><span class="dot"></span><div class="tx"><b>Lena pushes a fix</b> with an idempotency key.</div></li>
+        <li class="bot"><time>4:13</time><span class="dot"></span><div class="tx"><b>Only the new lines are re-reviewed.</b> The blocking thread resolves itself.</div></li>
+        <li class="ok"><time>11:20</time><span class="dot"></span><div class="tx"><b>Tomás approves and merges.</b> A human signs off on every PR. Marginalia can't approve.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CONVENTIONS -->
+<section id="conventions">
+  <div class="wrap sec">
+    <div class="label"><b>02</b>Conventions</div>
+    <div>
+      <h2>It learns how your team writes code.</h2>
+      <p class="lede">Marginalia reads your merged history and the comments your reviewers keep leaving, then proposes rules. Nothing is enforced until someone on your team approves it.</p>
+
+      <div class="rules" id="rules">
+        <div class="rules-head"><span>halden / payments-api · learned from 1,842 merged PRs</span><span>Behaviour</span></div>
+
+        <div class="rule proposed" data-rule="proposed">
+          <div>
+            <span class="tag">NEW PROPOSAL</span>
+            <p>Return <code>Result&lt;T&gt;</code> from anything in <code>/domain</code> instead of throwing.</p>
+            <div class="ev">Seen in 9 review comments · Priya, Tomás · last 6 weeks</div>
+          </div>
+          <div class="acts"><button class="mini p" data-act="approve">Approve</button><button class="mini g" data-act="reject">Reject</button></div>
+        </div>
+
+        <div class="rule" data-rule="tx">
+          <div>
+            <p>Wrap database writes in <code>withTransaction()</code>. Don't call <code>db.insert</code> from handlers.</p>
+            <div class="ev">Seen in 23 review comments · Priya, Tomás, Ife</div>
+          </div>
+          <div class="seg" role="group" aria-label="Behaviour"><button aria-pressed="true">Enforce</button><button aria-pressed="false">Suggest</button><button aria-pressed="false">Off</button></div>
+        </div>
+
+        <div class="rule" data-rule="cents">
+          <div>
+            <p>Money is integer cents. Flag float arithmetic on anything named <code>amount</code> or <code>price</code>.</p>
+            <div class="ev">Seen in 11 review comments · Ife</div>
+          </div>
+          <div class="seg" role="group" aria-label="Behaviour"><button aria-pressed="true">Enforce</button><button aria-pressed="false">Suggest</button><button aria-pressed="false">Off</button></div>
+        </div>
+
+        <div class="rule" data-rule="api">
+          <div>
+            <p>New endpoints need an entry in <code>openapi.yaml</code> and a rate-limit tier.</p>
+            <div class="ev">Seen in 17 review comments · Tomás, Wen</div>
+          </div>
+          <div class="seg" role="group" aria-label="Behaviour"><button aria-pressed="false">Enforce</button><button aria-pressed="true">Suggest</button><button aria-pressed="false">Off</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap sec">
+    <div class="label"><b>03</b>Results</div>
+    <div>
+      <h2>Fourteen teams, 9,318 pull requests, one quarter.</h2>
+      <dl class="dl">
+        <div><dt>1,204</dt><dd><b>Bugs caught before merge.</b> Counted only when the author changed the code in response.</dd></div>
+        <div><dt>71<span>%</span></dt><dd><b>Of comments led to a commit.</b> The rest were discussed, deferred or dismissed.</dd></div>
+        <div><dt>38<span>s</span></dt><dd><b>Median time to first review,</b> measured from PR open to comment posted.</dd></div>
+        <div><dt>6<span>%</span></dt><dd><b>Dismissed as wrong.</b> Each one feeds back into the team's rules.</dd></div>
+      </dl>
+      <p class="fine">Design-partner teams, Sept 1 – Nov 30, 2026. Counts are comments resolved by a commit versus dismissed by a human. <a href="#">Read the method →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section>
+  <div class="wrap sec">
+    <div class="label"><b>04</b>In practice</div>
+    <div>
+      <p class="quote">It found a double-charge in a PR three of us had already approved. After that, nobody argued about turning it on.</p>
+      <div class="who"><span class="pic">TB</span><div><b>Tomás Beaumont</b><span>Staff Engineer, Halden Payments</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap sec">
+    <div class="label"><b>05</b>Pricing</div>
+    <div>
+      <h2>Priced per developer who opens PRs.</h2>
+      <p class="lede">Reviewers, bots and read-only seats are free. Cancel from the dashboard any time.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Open source</h3>
+          <p>Full reviews on every public repository. Community support on Discord.</p>
+          <div class="price">Free<small>forever</small></div>
+          <a class="btn btn-ghost" href="#install">Install</a>
+        </div>
+        <div class="plan hot">
+          <h3>Team</h3>
+          <p>Private repos, learned conventions, Slack and Linear links, and review history search.</p>
+          <div class="price">$18<small>per developer / month</small></div>
+          <a class="btn btn-primary" href="#install">Start 14-day trial</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <p>SSO and SCIM, runners inside your VPC, bring-your-own model keys, audit log, custom retention.</p>
+          <div class="price">Talk to us<small>annual contract</small></div>
+          <a class="btn btn-ghost" href="#install">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap sec">
+    <div class="label"><b>06</b>Questions</div>
+    <div>
+      <h2>Things people ask before installing.</h2>
+      <div class="faq">
+        <details><summary>Is my code used to train models?</summary><div class="a">No. Code is read during a review and discarded afterwards. Only your approved conventions and comment metadata are kept. Model providers are used under zero-retention terms, and our SOC 2 Type II report is available under NDA.</div></details>
+        <details><summary>Will it block my merges?</summary><div class="a">Not unless you ask it to. By default Marginalia only comments. You can make it a required check for blocking findings on specific repos or paths.</div></details>
+        <details><summary>How is this different from a linter?</summary><div class="a">Linters check rules about syntax. Marginalia checks intent: whether the change does what the PR says, and what it breaks in code it never touched. Keep your linter. They don't overlap much.</div></details>
+        <details><summary>Which languages does it handle?</summary><div class="a">Deepest on TypeScript, Python, Go, Java, Rust and Ruby. Other languages are reviewed too, with less context about frameworks and idioms.</div></details>
+        <details><summary>Can it run in our own infrastructure?</summary><div class="a">On Enterprise, yes. Runners deploy into your VPC and call a model endpoint you control, so source never leaves your network.</div></details>
+        <details><summary>Do you support GitLab or Bitbucket?</summary><div class="a">GitHub and GitLab today, including self-managed instances. Bitbucket is planned for the first half of 2027.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="install">
+  <div class="wrap inner">
+    <h2>Try it on your next pull request.</h2>
+    <p>Install on one repository. The next PR your team opens gets a review before anyone has finished their coffee.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Install on GitHub</a>
+      <a class="btn btn-ghost" href="#">Book a demo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#F3F0E8"/><rect x="9" y="8" width="9" height="2.4" rx="1.2" fill="#17160F"/><rect x="9" y="14.8" width="9" height="2.4" rx="1.2" fill="#17160F"/><rect x="9" y="21.6" width="9" height="2.4" rx="1.2" fill="#17160F"/><circle cx="23.5" cy="16" r="2.6" fill="#FF6A3D"/></svg>
+      Marginalia
+    </a>
+    <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Changelog</a><a href="#">Security</a><a href="#">Privacy</a><a href="#">Status</a></nav>
+    <span>© 2026 Marginalia Labs, Inc.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Suggestion actions on the hero review
+  var note=document.getElementById('note'),tag=document.getElementById('tag');
+  var apply=document.getElementById('apply'),dismiss=document.getElementById('dismiss');
+  if(apply) apply.addEventListener('click',function(){
+    note.classList.add('applied');note.classList.remove('dismissed');
+    tag.textContent='RESOLVED';
+    apply.textContent='Applied in 3f9a1c2';apply.disabled=true;apply.style.opacity='.7';apply.style.cursor='default';
+    dismiss.style.display='none';
+  });
+  if(dismiss) dismiss.addEventListener('click',function(){
+    var d=note.classList.toggle('dismissed');
+    dismiss.textContent=d?'Show comment':'Dismiss';
+    tag.textContent=d?'DISMISSED':'BLOCKING';
+    apply.style.display=d?'none':'';
+  });
+
+  // Convention behaviour toggles
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    });
+  });
+
+  // Proposed rule approve / reject
+  var p=document.querySelector('.rule.proposed');
+  if(p) p.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b)return;
+    if(b.dataset.act==='reject'){p.classList.add('gone');return}
+    p.classList.remove('proposed');
+    p.querySelector('.tag').remove();
+    p.querySelector('.ev').textContent='Approved just now by you · applies to the next PR';
+    var acts=p.querySelector('.acts');
+    var seg=document.createElement('div');seg.className='seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','Behaviour');
+    seg.innerHTML='<button aria-pressed="false">Enforce</button><button aria-pressed="true">Suggest</button><button aria-pressed="false">Off</button>';
+    seg.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;seg.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')})});
+    acts.replaceWith(seg);
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,9 @@ import {
   findSections,
   getSection,
   getSectionSource,
+  isOverusedSection,
+  OVERUSED_FONTS,
+  OVERUSED_SECTION_SLUGS,
   resolveSectionKind,
   SECTION_KINDS,
   SECTIONS,
@@ -39,6 +42,14 @@ describe("sections catalogue", () => {
     expect(heroes.every((h) => h.kind === "hero")).toBe(true);
   });
 
+  test("a kind with a brief query ranks but never empties, and different briefs differ", () => {
+    const all = findSections({ kind: "hero", limit: 30 }).length;
+    const physio = findSections({ kind: "hero", query: "physiotherapist bookings", limit: 30 });
+    const email = findSections({ kind: "hero", query: "self-hosted email api", limit: 30 });
+    expect(physio).toHaveLength(all);
+    expect(physio.slice(0, 4).map((s) => s.slug)).not.toEqual(email.slice(0, 4).map((s) => s.slug));
+  });
+
   test("free text ranks title matches first", () => {
     const [top] = findSections({ query: "terminal ascii" });
     expect(top?.slug).toBe("ghostty-terminal-hero");
@@ -51,5 +62,28 @@ describe("sections catalogue", () => {
       ),
     ).toBe(true);
     expect(getSection("supabase-story-columns")?.extracted).toBe("story-column-accordion");
+  });
+
+  test("overused lists name real sections and common fonts", () => {
+    for (const slug of OVERUSED_SECTION_SLUGS) expect(getSection(slug)).toBeDefined();
+    expect(OVERUSED_FONTS).toContain("Inter");
+    expect(isOverusedSection("payload-split-hero")).toBe(true);
+    expect(isOverusedSection("supabase-story-columns")).toBe(false);
+  });
+
+  test("with a query, overused sections sink unless the brief clearly asks for them", () => {
+    const slugs = (kind: "hero" | "showcase", query?: string) =>
+      findSections({ kind, query, limit: 30 }).map((s) => s.slug);
+    const heroes = slugs("hero", "coffee subscription");
+    // Last, or past the 30-result cap once there are more than 30 heroes.
+    expect(heroes.slice(0, -1)).not.toContain("payload-split-hero");
+    const showcases = slugs("showcase", "coffee subscription");
+    expect(showcases.indexOf("republic-ui-timeline-scrubber")).toBe(showcases.length - 1);
+    // A brief that names the mechanism still gets it first.
+    expect(slugs("showcase", "timeline scrubber ruler odometer")[0]).toBe(
+      "republic-ui-timeline-scrubber",
+    );
+    // Browsing a kind without a query keeps the curated order.
+    expect(slugs("hero")).toContain("payload-split-hero");
   });
 });

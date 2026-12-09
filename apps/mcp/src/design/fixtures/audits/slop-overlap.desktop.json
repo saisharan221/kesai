@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-overlap.html",
   "title": "Release notes — overlap and clipping",
   "vp": { "w": 1440, "h": 900 },
@@ -32,7 +33,14 @@
       [17, "Faster photo upload"],
       [17, "Shared checklists"],
       [17, "Tide windows"]
-    ]
+    ],
+    "page": {
+      "sizes": [[15, 685], [17, 89], [28, 13], [13, 3]],
+      "bodyPx": 15,
+      "small": 0,
+      "chars": 790
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 6,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": ["h2 \"Tide windows\"", "h2 \"Export to council format\""],
     "echoes": 2,
@@ -50,10 +61,12 @@
     "explainerExamples": [
       "h2 \"Offline map tiles\"",
       "h2 \"Faster photo upload\"",
-      "h2 \"Shared checklists\""
+      "h2 \"Shared checklists\"",
+      "h2 \"Export to council format\""
     ],
     "paragraphs": 2,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -68,13 +81,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -84,12 +103,26 @@
     "topRadiusShare": 666.7,
     "roles": { "controls": [[6, 1]], "containers": [[8, 6]], "ctl": [1, 0], "box": [6, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "4": ["main > div.grid > section.card > span.new [289,152 44×24]"],
+      "6": ["main > div.grid > section.card > button [749,448 131×36]"],
+      "8": [
+        "main > div.grid > section.card [264,129 448×117]",
+        "main > div.grid > section.card [728,129 448×117]"
+      ]
+    }
   },
   "spacing": {
     "values": [[20, 24], [24, 5], [6, 5], [16, 3], [8, 3], [2, 2], [14, 2], [48, 1]],
     "distinct": 8,
-    "off4": 155.6
+    "off4": 155.6,
+    "off4Examples": [
+      "main > div.grid > section.card > h2 [285,150 406×24] marginBottom=6px",
+      "main > div.grid > section.card > h2 [749,150 406×24] marginBottom=6px",
+      "main > div.grid > section.card > h2 [325,243 366×24] marginBottom=6px"
+    ],
+    "page": { "distinct": 8, "off4": 155.6 }
   },
   "frames": {
     "n": 6,
@@ -120,11 +153,25 @@
   "badges": { "n": 1, "hues": 1, "inRows": 0, "hype": 1, "examples": ["span.new \"New\""] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 1, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 1,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 17, "fails": 0, "greyOnTint": 2, "worst": [] },
+  "contrast": { "checked": 17, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 1, "under24": 0, "under44": 1, "examples": [] },
-  "focus": { "tested": 1, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 1,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["Read the guide"],
     "filled": 1,
@@ -140,6 +187,23 @@
     "svgIcons": 0,
     "landingTemplate": 0,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 1,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 1
   },
   "layout": {
     "overflowX": false,
@@ -194,13 +258,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 17, "contrastChecked": 17 },
+  "craft": {
+    "hero": [28, 600, "ui-sans-serif", 1.286, 0, 0],
+    "heroWords": 137,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 137,
+    "sections": [[15, 0, ""], [16, 0, "Export to council format"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 38.9, "blank": 663.9 },
+    "sections": [
+      [374, 219, 1, 636.4, 16, 0, 0.02, 0, "", 406, 177, 0, 15],
+      [374, 219, 1, 0, 15, 0, 0.02, 0, "Export to council format", 406, 89, 0, 16]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

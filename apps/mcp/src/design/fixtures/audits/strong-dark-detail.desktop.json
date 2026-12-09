@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-dark-detail.html",
   "title": "Payment detail — strong dark",
   "vp": { "w": 1440, "h": 900 },
@@ -32,7 +33,14 @@
       [15, "Activity"],
       [14, "← Payments"],
       [14, "Succeeded"]
-    ]
+    ],
+    "page": {
+      "sizes": [[14, 239], [13, 69], [15, 15], [28, 9]],
+      "bodyPx": 14,
+      "small": 0,
+      "chars": 332
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 3,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -80,12 +98,24 @@
     "topRadiusShare": 1000,
     "roles": { "controls": [[6, 2]], "containers": [], "ctl": [2, 0], "box": [0, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "6": [
+        "main > header > button:nth-of-type(1) [1024,64 77×36]",
+        "main > header > button.primary [1113,64 115×36]"
+      ]
+    }
   },
   "spacing": {
     "values": [[16, 5], [12, 4], [14, 4], [20, 4], [24, 3], [32, 2], [40, 2], [8, 1], [10, 1]],
     "distinct": 9,
-    "off4": 192.3
+    "off4": 192.3,
+    "off4Examples": [
+      "main > header > button:nth-of-type(1) [1024,64 77×36] paddingRight=14px",
+      "main > header > button:nth-of-type(1) [1024,64 77×36] paddingLeft=14px",
+      "main > header > button.primary [1113,64 115×36] paddingRight=14px"
+    ],
+    "page": { "distinct": 9, "off4": 192.3 }
   },
   "frames": {
     "n": 0,
@@ -116,11 +146,25 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 2, "maxWords": 2, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 2,
+    "maxWords": 2,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 2, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
   "contrast": { "checked": 27, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 3, "under24": 0, "under44": 3, "examples": [] },
-  "focus": { "tested": 3, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 3,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["Refund", "Send receipt"],
     "filled": 1,
@@ -136,6 +180,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": false,
@@ -180,13 +241,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [[212, 64, 28, "€2,480.00 Succee"]],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 27, "contrastChecked": 27 },
+  "craft": {
+    "hero": [28, 600, "Geist", 1.286, 0, 0],
+    "heroWords": 7,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 57,
+    "sections": [[25, 0, "Details"], [31, 0, "Activity"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 949.3 },
+    "sections": [
+      [124, 261, 1, 0, 49, 0, 0, 0, "Details", 586, 211, 0, 25],
+      [124, 261, 1, 0, 33, 0, 0, 0, "Activity", 390, 261, 0, 31]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "dark",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

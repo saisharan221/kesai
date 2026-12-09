@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-dashboard.html",
   "title": "Dashboard — slop",
   "vp": { "w": 1440, "h": 900 },
@@ -25,7 +26,12 @@
     "bodyPx": 13,
     "h1Px": 30,
     "small": 48.3,
-    "smallExamples": ["11px \"Revenue\"", "11px \"Users\"", "11px \"Orders\""],
+    "smallExamples": [
+      "11px \"Revenue\"",
+      "11px \"Users\"",
+      "11px \"Orders\"",
+      "11px \"Conversion\""
+    ],
     "upper": 48.3,
     "mono": 0,
     "serifHeadings": 0,
@@ -42,7 +48,24 @@
       [28, "2,847"],
       [28, "1,429"],
       [28, "3.24%"]
-    ]
+    ],
+    "page": {
+      "sizes": [
+        [13, 162],
+        [14, 125],
+        [16, 110],
+        [12, 47],
+        [13.3, 46],
+        [11, 28],
+        [30, 25],
+        [28, 22],
+        [18, 15]
+      ],
+      "bodyPx": 13,
+      "small": 48.3,
+      "chars": 580
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 79.3,
@@ -51,12 +74,16 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 4,
+    "sectionEyebrows": 4,
+    "sectionHeadings": 2,
     "eyebrowExamples": [
       "div.eyebrow \"REVENUE\"",
       "div.eyebrow \"USERS\"",
-      "div.eyebrow \"ORDERS\""
+      "div.eyebrow \"ORDERS\"",
+      "div.eyebrow \"CONVERSION\""
     ],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -64,6 +91,7 @@
     "explainerExamples": ["h2 \"Recent activity\""],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": ["unlock", "supercharge", "seamless"],
     "fake": ["john doe", "jane doe", "acme", "welcome back"],
     "emDash": 0,
@@ -91,13 +119,23 @@
     "shadows": 5,
     "distinctShadows": 2,
     "glows": 5,
+    "glowExamples": [
+      "div.layout > main > div.hello [272,32 1136×145]",
+      "div.layout > main > div.kpis > div.card [272,201 269×170]",
+      "div.layout > main > div.kpis > div.card [561,201 269×170]"
+    ],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -112,7 +150,19 @@
       "box": [8, 0]
     },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "8": ["div.layout > main > div.panel > div.tip [293,656 1094×47]"],
+      "12": [
+        "main > div.kpis > div.card > div.tile [293,222 44×44]",
+        "main > div.kpis > div.card > div.tile [582,222 44×44]"
+      ],
+      "16": [
+        "div.layout > main > div.kpis > div.card [272,201 269×170]",
+        "div.layout > main > div.kpis > div.card [561,201 269×170]"
+      ],
+      "20": ["div.layout > main > div.hello [272,32 1136×145]"]
+    }
   },
   "spacing": {
     "values": [
@@ -129,7 +179,13 @@
       [18, 2]
     ],
     "distinct": 11,
-    "off4": 394.2
+    "off4": 394.2,
+    "off4Examples": [
+      "div.layout > aside > div.upgrade > button [36,334 95×26] paddingTop=6px",
+      "div.layout > aside > div.upgrade > button [36,334 95×26] paddingBottom=6px",
+      "table > tbody > tr:nth-of-type(1) > td:nth-of-type(1) [296,479 340×37] paddingTop=10px"
+    ],
+    "page": { "distinct": 11, "off4": 394.2 }
   },
   "frames": {
     "n": 6,
@@ -145,7 +201,7 @@
     "sepDots": 2,
     "statusDots": 4,
     "bareDots": 0,
-    "dotExamples": ["td \"Acme Inc\"", "td \"Jane Doe\"", "td \"Globex\""],
+    "dotExamples": ["td \"Acme Inc\"", "td \"Jane Doe\"", "td \"Globex\"", "td \"Initech\""],
     "stripes": 1,
     "stripeExamples": ["div.tip \"💡 Tip: AI insights are generated ev\""],
     "hairlines": 0,
@@ -153,14 +209,26 @@
     "tileExamples": [
       "div.card \"REVENUE $48,294 ↑ 12.5%\"",
       "div.card \"USERS 2,847 ↑ 8.2%\"",
-      "div.card \"ORDERS 1,429 ↓ 3.1%\""
+      "div.card \"ORDERS 1,429 ↓ 3.1%\"",
+      "div.card \"CONVERSION 3.24% ↑ 0.4%\""
     ],
     "bulletIcons": 0,
     "steppers": 0,
     "bareDeltas": 4,
-    "deltaExamples": ["span.up \"↑ 12.5%\"", "span.up \"↑ 8.2%\"", "span.down \"↓ 3.1%\""],
+    "deltaExamples": [
+      "span.up \"↑ 12.5%\"",
+      "span.up \"↑ 8.2%\"",
+      "span.down \"↓ 3.1%\"",
+      "span.up \"↑ 0.4%\""
+    ],
     "emoji": 5,
-    "emojiExamples": ["a \"🏠 Dashboard\"", "a \"📊 Analytics\"", "a \"👥 Customers\""],
+    "emojiExamples": [
+      "a \"🏠 Dashboard\"",
+      "a \"📊 Analytics\"",
+      "a \"👥 Customers\"",
+      "a \"⚙️ Settings\"",
+      "h1 \"Welcome back, John Doe 👋\""
+    ],
     "sparkles": 1
   },
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
@@ -171,13 +239,14 @@
     "maxWords": 9,
     "long": ["Click here to view all of your recent activity"],
     "unnamed": 0,
-    "genericCtas": 0
+    "genericCtas": 0,
+    "page": { "maxWords": 9, "long": ["Click here to view all of your recent activity"] }
   },
   "tables": { "numeric": 4, "tabular": 0, "mixedCols": 1 },
   "contrast": {
     "checked": 34,
     "fails": 22,
-    "greyOnTint": 1,
+    "greyOnTint": 0,
     "worst": [
       { "t": "Updated 2m ago · Live · Auto", "r": 2.6, "px": 12 },
       { "t": "Acme Inc", "r": 2.6, "px": 13 },
@@ -186,9 +255,16 @@
     ]
   },
   "targets": { "n": 6, "under24": 0, "under44": 6, "examples": [] },
-  "focus": { "tested": 6, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 6,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
-    "buttons": ["Upgrade now", "Click here to view all of your recent activity"],
+    "buttons": ["Click here to view all of your recent activity", "Upgrade now"],
     "filled": 2,
     "headings": ["Welcome back, John Doe 👋", "Recent activity"],
     "firstControlY": 719,
@@ -202,6 +278,23 @@
     "svgIcons": 4,
     "landingTemplate": 2,
     "dashboardTemplate": 7
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 1
   },
   "layout": {
     "overflowX": false,
@@ -246,13 +339,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [[293, 295, 28, "REVENUE $48,294 "]],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 38, "contrastChecked": 34 },
+  "craft": {
+    "hero": [30, 700, "Inter", 1.2, 0, 1],
+    "heroWords": 20,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 74,
+    "sections": [[16, 0, ""], [24, 0, "Recent activity"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 291.7, "blank": 233.3 },
+    "sections": [
+      [201, 170, 1, 0, 0, 0, 0, 0, "", 1136, 170, 0, 16],
+      [395, 380, 1, 476.2, 16, 0, 0.02, 0, "Recent activity", 1094, 338, 0, 24]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

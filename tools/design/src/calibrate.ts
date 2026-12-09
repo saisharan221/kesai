@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { checkDesign } from "../../../apps/mcp/src/design/checks.ts";
+import { CALIBER_CHECKS } from "../../../packages/core/src/landing-craft.ts";
 import { capture } from "./render.ts";
 
 const root = resolve(import.meta.dir, "..");
@@ -18,6 +19,8 @@ const cases = JSON.parse(readFileSync(resolve(fixtures, "calibration.json"), "ut
     mustWarn?: string[];
     exceptions?: string[];
     specs?: Record<string, unknown>;
+    /** Why a strong hygiene fixture is expected to fail the landing caliber gate. */
+    caliber?: string;
   }
 >;
 mkdirSync(resolve(fixtures, "audits"), { recursive: true });
@@ -50,7 +53,13 @@ for (const [name, c] of Object.entries(cases)) {
     ...(c.mustFail ?? []).filter((id) => !fails.includes(id)),
     ...(c.mustWarn ?? []).filter((id) => !fails.includes(id) && !warns.includes(id)),
   ];
-  const ok = c.mustFail || c.mustWarn ? missed.length === 0 : fails.length === 0;
+  const isCal = (id: string) => (CALIBER_CHECKS as readonly string[]).includes(id);
+  const ok =
+    c.mustFail || c.mustWarn
+      ? missed.length === 0
+      : c.caliber
+        ? fails.some(isCal) && fails.every(isCal)
+        : fails.length === 0;
   if (!ok) bad++;
   console.log(
     `${ok ? "ok  " : "BAD "} ${name.padEnd(20)} fail: ${fails.join(", ") || "none"} | warn: ${warns.join(", ") || "none"}${missed.length ? ` | MISSED: ${missed.join(", ")}` : ""}`,

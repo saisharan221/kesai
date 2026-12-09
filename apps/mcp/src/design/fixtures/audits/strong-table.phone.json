@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-table.html",
   "title": "Invoices — strong table",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [14, "Export"],
       [14, "New invoice"],
       [14, "Overdue"]
-    ]
+    ],
+    "page": {
+      "sizes": [[14, 466], [13, 41], [12, 14], [20, 8]],
+      "bodyPx": 14,
+      "small": 0,
+      "chars": 529
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 1,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -70,13 +82,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -86,9 +104,25 @@
     "topRadiusShare": 937.5,
     "roles": { "controls": [[6, 7]], "containers": [], "ctl": [7, 0], "box": [0, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "6": [
+        "div.app > main > header > button.secondary [190,16 68×32]",
+        "div.app > main > header > button.primary [271,16 103×32]"
+      ],
+      "8": ["div.app > main > div.table-frame > div.table-wrap [16,148 358×322]"]
+    }
   },
-  "spacing": { "values": [[12, 114], [16, 5], [8, 4], [10, 2]], "distinct": 4, "off4": 16 },
+  "spacing": {
+    "values": [[12, 114], [16, 5], [8, 4], [10, 2]],
+    "distinct": 4,
+    "off4": 16,
+    "off4Examples": [
+      "div.app > main > div.filters > input [16,64 358×32] paddingRight=10px",
+      "div.app > main > div.filters > input [16,64 358×32] paddingLeft=10px"
+    ],
+    "page": { "distinct": 4, "off4": 16 }
+  },
   "frames": {
     "n": 1,
     "nested": 0,
@@ -118,13 +152,27 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 7, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 7,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 14, "tabular": 14, "mixedCols": 0 },
-  "contrast": { "checked": 65, "fails": 0, "greyOnTint": 2, "worst": [] },
+  "contrast": { "checked": 65, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 8, "under24": 0, "under44": 8, "examples": [] },
-  "focus": { "tested": 8, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 8,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
-    "buttons": ["Export", "New invoice", "Overdue", "Due this week", "EUR", "Previous", "Next"],
+    "buttons": ["Overdue", "Due this week", "EUR", "Export", "New invoice", "Previous", "Next"],
     "filled": 6,
     "headings": ["Invoices"],
     "firstControlY": 64,
@@ -138,6 +186,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 1,
+    "mediaSections": 1
   },
   "layout": {
     "overflowX": false,
@@ -182,13 +247,46 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 58, "contrastChecked": 65 },
+  "craft": {
+    "hero": [20, 600, "Inter Tight", 1.4, 0, 0],
+    "heroWords": 6,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 5,
+    "sections": [[0, 0, ""]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 383.3, "blank": 554.9 },
+    "sections": [[148, 322, 1, 1000, 16, 0, 0, 0, "", 357, 320, 0, 0]],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

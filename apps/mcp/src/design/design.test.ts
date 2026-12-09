@@ -11,6 +11,7 @@ import {
   PLAYBOOK_VERSION,
   TELLS,
 } from "@cc/core/design-playbook";
+import { CALIBER_CHECKS } from "@cc/core/landing-craft";
 import { AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import {
   type Audit,
@@ -32,6 +33,8 @@ const calibration = JSON.parse(readFileSync(join(FIX, "calibration.json"), "utf8
     mustWarn?: string[];
     exceptions?: string[];
     specs?: CheckInput["specs"];
+    /** Why a strong hygiene fixture is expected to fail the landing caliber gate. */
+    caliber?: string;
   }
 >;
 const audit = (name: string, vp: "desktop" | "phone") =>
@@ -50,6 +53,9 @@ const run = (name: string, extra: Partial<CheckInput> = {}) => {
 };
 const ids = (r: ReturnType<typeof checkDesign>, s: "fail" | "warn") =>
   r.findings.filter((f) => f.status === s).map((f) => f.id);
+/** Failures outside the landing caliber gate (craft fixtures fail the gate by design). */
+const hygieneFails = (r: ReturnType<typeof checkDesign>) =>
+  ids(r, "fail").filter((id) => !(CALIBER_CHECKS as readonly string[]).includes(id));
 
 /** A clean desktop audit to mutate in unit tests. */
 const base = (over: Audit = {}): string =>
@@ -119,7 +125,12 @@ describe("calibration: strong screens are not flagged", () => {
   for (const name of Object.keys(calibration).filter((n) => n.startsWith("strong"))) {
     test(name, () => {
       const r = run(name);
-      expect(ids(r, "fail")).toEqual([]);
+      const caliber = calibration[name]?.caliber;
+      const isCal = (id: string) => (CALIBER_CHECKS as readonly string[]).includes(id);
+      // Craft fixtures (one section, no recurring signature) fail the landing caliber gate by
+      // design; every other check must stay quiet on them.
+      if (caliber) expect(ids(r, "fail").some(isCal)).toBe(true);
+      expect(ids(r, "fail").filter((id) => !caliber || !isCal(id))).toEqual([]);
       // Only advisory phone tap-target warnings are tolerated on strong screens.
       expect(ids(r, "warn").filter((id) => id !== "targets")).toEqual([]);
     });
@@ -545,7 +556,8 @@ describe("playbook content", () => {
     for (const p of PATTERNS) {
       const text = renderPlaybook({ pattern: p, auditUrl: "https://mcp.test/design/audit.js" });
       // ~4K tokens: v3 added Character, v3.2 Shape, v3.4 Composition; keep new text in sections, not the default view.
-      expect(text.length).toBeLessThan(16_000);
+      // +200 (Dec 2026): the Playwright snippet scrolls once so scroll reveals fire before the audit.
+      expect(text.length).toBeLessThan(16_200);
       expect(text).toContain(`find_references({ pattern: "${PATTERN_GUIDES[p].refs.pattern ?? p}"`);
       expect(text).toContain("get_site");
       expect(text).toContain("https://mcp.test/design/audit.js");
@@ -572,8 +584,9 @@ describe("playbook content", () => {
     expect(AUDIT_SCRIPT).not.toContain("__name");
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
     // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
-    // v3.6 added region scoping, data-kesai-ignore, wider scroll cues and false-positive guards.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    // v3.6 added region scoping, data-kesai-ignore, wider scroll cues and false-positive guards;
+    // drawn figures and cards floating on photos, then the landing craft block, added the rest.
+    expect(AUDIT_SCRIPT.length).toBeLessThan(110_000);
   });
 });
 
@@ -927,8 +940,8 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
   };
 
   test("version and count invariants stay in sync", () => {
-    expect(CHECK_COUNT).toBe(66);
-    expect(CHECK_IDS.length).toBe(66);
+    expect(CHECK_COUNT).toBe(77);
+    expect(CHECK_IDS.length).toBe(77);
     expect(AUDIT_VERSION).toBe("kesai-audit/8");
     expect(PLAYBOOK_VERSION).toBe("2026-12-07.v3.10");
     expect(TELLS.length).toBe(30);
@@ -1387,7 +1400,7 @@ describe("Wave A.1: truthful selfReport, bounded shares, and check IDs", () => {
 
     expect(AUDIT_SCRIPT).toContain("Math.min(1000");
     expect(AUDIT_SCRIPT).toContain('shareUnit:"permille"');
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(110_000);
   });
 
   test("renderCheckResult prints finding titles beside check IDs and default playbook surfaces tell check IDs", () => {
@@ -1483,7 +1496,7 @@ describe("Wave A.2: focus-visible, settle coverage, DOM edge cases, and selector
   });
 
   test("audit script stays under 70k cap, parses cleanly, and includes Wave A.2 guards", () => {
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(110_000);
     expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
     expect(AUDIT_SCRIPT).toContain("focusVisible");
     expect(AUDIT_SCRIPT).toContain("getAnimations");
@@ -1630,7 +1643,7 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
   });
 
   test("audit.js prioritizes non-chrome fold buttons (up to 24), ignores masked bullet runs in sepDots, and checks.ts honors session auditedScreens", () => {
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(110_000);
     expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
     expect(AUDIT_SCRIPT).toContain("foldBtnLabels");
     expect(AUDIT_SCRIPT).toContain("slice(0,24)");
@@ -1649,7 +1662,7 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
 
   test("text-economy surfaces long-line CSS selectors and section:checks states spacing/target thresholds", () => {
     expect(AUDIT_SCRIPT).toContain("longLineExamples");
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(110_000);
 
     const a = JSON.parse(audit("strong-landing", "desktop"));
     a.text = {
@@ -1702,5 +1715,514 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     });
     expect(r.findings.find((f) => f.id === "shape-system")).toBeUndefined();
     expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
+  });
+});
+
+describe("landing false positives and photo floats", () => {
+  const website = (visuals: Partial<NonNullable<Audit["visuals"]>>, over: Audit = {}) =>
+    base({
+      textChars: 900,
+      visuals: {
+        canvases: 0,
+        canvasArea: 0,
+        videos: 0,
+        largeSvgs: 0,
+        mediaCount: 0,
+        marqueeTracks: 0,
+        reducedMotionSafe: null,
+        totalSections: 3,
+        mediaSections: 0,
+        ...visuals,
+      },
+      ...over,
+    } as Audit);
+  const finding = (a: string, id: string) =>
+    checkDesign({ audits: [a], mode: "website", verbose: true }).findings.find((f) => f.id === id);
+
+  test("a figure drawn in HTML/CSS counts as a visual", () => {
+    expect(finding(website({}), "visual-appeal")?.status).toBe("warn");
+    const drawn = finding(website({ composed: 1, mediaCount: 1 }), "visual-appeal");
+    expect(drawn?.status).toBe("pass");
+    expect(drawn?.measured).toContain("1 drawn figure");
+  });
+
+  test("one small card on a photo warns, two or more fail, platform screens skip it", () => {
+    expect(finding(website({ photoFloats: 0 }), "photo-floats")?.status).toBe("pass");
+    expect(finding(website({ photoFloats: 1 }), "photo-floats")?.status).toBe("warn");
+    const two = finding(
+      website({ photoFloats: 2, photoFloatExamples: ["div.chip on img"] }),
+      "photo-floats",
+    );
+    expect(two?.status).toBe("fail");
+    expect(two?.evidence).toEqual(["div.chip on img"]);
+    const platform = checkDesign({
+      audits: [website({ photoFloats: 3 })],
+      mode: "platform",
+      verbose: true,
+    });
+    expect(platform.findings.find((f) => f.id === "photo-floats")).toBeUndefined();
+  });
+
+  test("recorded pages: drawn visuals, white on brand, tilt and tinted shadows pass; floats fail", () => {
+    const drawn = run("strong-landing-drawn", { verbose: true });
+    expect(hygieneFails(drawn)).toEqual([]);
+    const by = Object.fromEntries(drawn.findings.map((f) => [f.id, f.status]));
+    expect(by.glow).toBe("pass");
+    expect(by.overlap).toBe("pass");
+    expect(by.contrast).toBe("pass");
+    expect(by["visual-appeal"]).toBe("pass");
+    const desktop = JSON.parse(audit("strong-landing-drawn", "desktop")) as Audit;
+    expect(desktop.visuals?.composed).toBeGreaterThanOrEqual(1);
+    expect(desktop.contrast?.greyOnTint ?? 0).toBeLessThan(3);
+
+    const floats = run("slop-photo-floats");
+    expect(ids(floats, "fail")).toContain("photo-floats");
+    // A real coloured glow and real grey-on-tint are still caught.
+    expect([...ids(floats, "fail"), ...ids(floats, "warn")]).toContain("glow");
+    const slop = JSON.parse(audit("slop-photo-floats", "desktop")) as Audit;
+    expect(slop.contrast?.greyOnTint).toBeGreaterThanOrEqual(3);
+    expect(slop.visuals?.photoFloats).toBe(3);
+  });
+
+  test("the audit script reads the individual rotate property", () => {
+    expect(AUDIT_SCRIPT).toContain("st(n).rotate");
+  });
+});
+
+describe("landing craft checks (core landing-craft.ts)", () => {
+  // biome-ignore lint/suspicious/noExplicitAny: unit tests mutate individual audit fields
+  const craft = (over: Record<string, any>, vp: "desktop" | "phone" = "desktop") => {
+    const a = JSON.parse(audit("strong-landing-drawn", vp));
+    a.craft = { ...a.craft, ...over };
+    return JSON.stringify(a);
+  };
+  const find = (audits: string[], id: string, pattern: CheckInput["pattern"] = "landing") =>
+    checkDesign({ audits, pattern, mode: "website", verbose: true }).findings.find(
+      (f) => f.id === id,
+    );
+
+  test("the recorded fixture carries the craft block", () => {
+    const a = JSON.parse(audit("strong-landing-drawn", "desktop")) as Audit;
+    expect(a.craft?.hero?.[0]).toBeGreaterThan(0);
+    expect(a.craft?.words).toBeGreaterThan(0);
+  });
+
+  test("craft checks only run on landing pages", () => {
+    const loud = craft({ loose: 2, words: 900, hero: [64, 700, "Inter", 1.05, 0, 0] });
+    for (const id of ["hero-default", "display-leading", "word-budget"]) {
+      expect(find([loud], id)?.status).toBe("warn");
+      expect(find([loud], id, "dashboard")).toBeUndefined();
+    }
+  });
+
+  test("hero-default: the 56–72px bold common sans with nothing beside it", () => {
+    expect(find([craft({ hero: [64, 700, "Inter", 1.05, 0, 0] })], "hero-default")?.status).toBe(
+      "warn",
+    );
+    // A real visual in the first screen, a modest or expressive size, a face with character,
+    // or a lighter weight each take it out of the middle.
+    for (const hero of [
+      [64, 700, "Inter", 1.05, 0, 1],
+      [48, 700, "Inter", 1.1, 0, 0],
+      [96, 800, "Inter", 0.95, -0.03, 0],
+      [64, 700, "Familjen Grotesk", 1, -0.03, 0],
+      [64, 500, "Inter", 1.05, 0, 0],
+    ])
+      expect(find([craft({ hero })], "hero-default")?.status).toBe("pass");
+    // Desktop only: phones shrink every hero into the middle.
+    expect(
+      find([craft({ hero: [64, 700, "Inter", 1.05, 0, 0] }, "phone")], "hero-default"),
+    ).toBeUndefined();
+  });
+
+  test("display-leading reports the loose lines", () => {
+    const f = find(
+      [craft({ loose: 1, looseExamples: ["main > h1 [48,120 900×160] 72px lh 1.3"] })],
+      "display-leading",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.evidence?.[0]).toContain("72px lh 1.3");
+  });
+
+  test("word-budget warns on the hero, each long section and the page", () => {
+    const f = find(
+      [
+        craft({
+          heroWords: 60,
+          words: 520,
+          sections: [
+            [40, 1, "Hero"],
+            [130, 0, "How it works"],
+            [50, 0, "Pricing"],
+          ],
+        }),
+      ],
+      "word-budget",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.evidence?.join(" ")).toContain("hero 60 words");
+    expect(f?.evidence?.join(" ")).toContain('section "How it works" 130 words');
+    expect(f?.evidence?.join(" ")).toContain("page 520 words");
+    // Fewer than 3 sections means the page wasn't split into sections the audit can see.
+    const one = find([craft({ words: 300, sections: [[262, 1, "Find a time"]] })], "word-budget");
+    expect(one?.status).toBe("pass");
+    expect(find([craft({ words: 900 }, "phone")], "word-budget")).toBeUndefined();
+  });
+});
+
+describe("product landing plan vs check_design (2026-12-08 eval, kesai-v6)", () => {
+  // A clean desktop audit with selected sections replaced, scored as a landing page or as another
+  // pattern so each rule shows it is narrowed to landing pages only.
+  const landing = JSON.parse(audit("strong-product-landing", "desktop"));
+  const score = (over: Record<string, unknown>, pattern: CheckInput["pattern"] = "landing") =>
+    checkDesign({
+      audits: [JSON.stringify({ ...landing, ...over })],
+      pattern,
+      mode: "website",
+      verbose: true,
+    });
+  const get = (r: ReturnType<typeof checkDesign>, id: string) =>
+    r.findings.find((f) => f.id === id);
+  const text = (t: Record<string, unknown>) => ({ text: { ...landing.text, ...t } });
+
+  test("the product-direction calibration screen passes clean", () => {
+    const r = run("strong-product-landing");
+    expect(hygieneFails(r)).toEqual([]);
+    expect(ids(r, "warn")).toEqual([]);
+    // It uses what the plan recommends, and the audit sees each one.
+    expect(landing.text.itemIndices).toBe(3);
+    expect(landing.text.sectionEyebrows).toBe(0);
+    expect(landing.effects.heroEntrance).toBeGreaterThanOrEqual(4);
+    expect(landing.effects.reveals).toBeGreaterThanOrEqual(4);
+    expect(landing.visuals.mocks).toBeGreaterThanOrEqual(1);
+    expect(landing.type.mock.minPx).toBe(13);
+  });
+
+  test("eyebrow: indices and mono labels on cells, tabs and mocks pass; a kicker over every section fails", () => {
+    const cells = text({
+      eyebrows: 6,
+      sectionEyebrows: 0,
+      indices: 6,
+      itemIndices: 6,
+      sectionHeadings: 5,
+    });
+    expect(get(score(cells), "eyebrow")?.status).toBe("pass");
+    // Other patterns keep the old count.
+    expect(get(score(cells, "dashboard"), "eyebrow")?.status).toBe("fail");
+    // The template tell: every section heading carries a kicker, even on a two-section page.
+    const every = text({
+      eyebrows: 2,
+      sectionEyebrows: 2,
+      indices: 2,
+      itemIndices: 0,
+      sectionHeadings: 2,
+    });
+    expect(get(score(every), "eyebrow")?.status).toBe("fail");
+    const three = text({
+      eyebrows: 3,
+      sectionEyebrows: 3,
+      indices: 0,
+      itemIndices: 0,
+      sectionHeadings: 7,
+    });
+    expect(get(score(three), "eyebrow")?.status).toBe("fail");
+    const one = text({
+      eyebrows: 4,
+      sectionEyebrows: 1,
+      indices: 0,
+      itemIndices: 0,
+      sectionHeadings: 6,
+    });
+    expect(get(score(one), "eyebrow")?.status).toBe("pass");
+  });
+
+  test("a declared signature visual passes; undeclared it is decoration; purple fails either way", () => {
+    const sig = JSON.parse(audit("strong-signature-landing", "desktop"));
+    expect(sig.visuals.signatures).toBe(2);
+    expect(sig.visuals.canvases).toBeGreaterThanOrEqual(1);
+    const strong = run("strong-signature-landing", { verbose: true });
+    expect(hygieneFails(strong)).toEqual([]);
+    for (const id of ["glow", "pattern-bg", "decorative-fold", "glass", "shape-system"])
+      expect(strong.findings.find((f) => f.id === id)?.status).toBe("pass");
+    expect(strong.findings.find((f) => f.id === "visual-appeal")?.measured).toContain(
+      "2 signature visuals",
+    );
+    // The same layers without data-signature are glow and a decorative loop.
+    const bare = run("slop-signature-undeclared");
+    expect([...ids(bare, "fail"), ...ids(bare, "warn")]).toEqual(
+      expect.arrayContaining(["glow", "pattern-bg"]),
+    );
+    // Declaring the stock purple look doesn't rescue it.
+    expect(ids(run("slop-signature-purple"), "fail")).toContain("purple-gradient");
+    // A wrapper around real content can't claim the exemption.
+    expect(AUDIT_SCRIPT).toContain("[data-signature]");
+    expect(AUDIT_SCRIPT).toMatch(/innerText,\s?60\)\.length\s?<\s?40\)\.slice\(0,\s?2\)/);
+  });
+
+  test("eyebrow: time stamps over rows are data, not kickers (audit source)", () => {
+    expect(AUDIT_SCRIPT).toContain("\\d{1,2}:\\d{2}\\b/.test(t)");
+    expect(AUDIT_SCRIPT).toContain("if (!itemish(el,next)) secBrows++");
+  });
+
+  test("motion: once-only reveals pass after the scroll pass; hidden content still fails; missing fallbacks warn", () => {
+    const fx = (e: Record<string, unknown>) => ({ effects: { ...landing.effects, ...e } });
+    expect(get(score(fx({ reveals: 5, revealHidden: 0 })), "motion")?.status).toBe("pass");
+    expect(get(score(fx({ revealHidden: 3 })), "motion")?.status).toBe("fail");
+    const noRm = get(score(fx({ reveals: 5, revealNoRm: true })), "motion");
+    expect(noRm?.status).toBe("warn");
+    expect(noRm?.measured).toContain("prefers-reduced-motion");
+    const noJs = get(score(fx({ reveals: 2, revealNoJs: true })), "motion");
+    expect(noJs?.measured).toContain("no-JS fallback");
+    // Hero word blur and appear stagger are counted apart; grouped entrances elsewhere still warn.
+    expect(get(score(fx({ heroEntrance: 18, entrance: 1 })), "motion")?.status).toBe("pass");
+    expect(get(score(fx({ entrance: 9 })), "motion")?.status).toBe("warn");
+  });
+
+  test("the eval renderer scrolls before auditing, without smooth scrolling", async () => {
+    const { PREPARE_SCRIPT } = await import("./audit.ts");
+    expect(() => new Function(`return ${PREPARE_SCRIPT}`)).not.toThrow();
+    expect(PREPARE_SCRIPT).toContain("behavior: 'instant'");
+    expect(
+      renderPlaybook({ pattern: "landing", auditUrl: "https://mcp.test/design/audit.js" }),
+    ).toContain("fire scroll reveals");
+  });
+
+  test("min-text-size, type-scale and spacing-scale judge product-mock text and spacing apart on landing pages", () => {
+    const type = {
+      type: {
+        ...landing.type,
+        bodyPx: 13,
+        sizes: [
+          [13, 900],
+          [16, 600],
+          [11.5, 80],
+          [14, 70],
+          [15, 60],
+          [12, 40],
+          [40, 60],
+          [56, 40],
+          [96, 30],
+          [20, 50],
+        ],
+        page: {
+          sizes: [
+            [16, 600],
+            [40, 60],
+            [56, 40],
+            [96, 30],
+            [20, 50],
+          ],
+          bodyPx: 16,
+          small: 0,
+          chars: 780,
+        },
+        mock: { chars: 1150, minPx: 11.5 },
+      },
+      textChars: 1930,
+    };
+    expect(get(score(type), "min-text-size")?.status).toBe("pass");
+    expect(get(score(type, "detail"), "min-text-size")?.status).not.toBe("pass");
+    expect(get(score(type), "type-scale")?.status).toBe("pass");
+    expect(get(score(type, "detail"), "type-scale")?.status).not.toBe("pass");
+    // Unreadable mock text still warns.
+    const tiny = { type: { ...type.type, mock: { chars: 1150, minPx: 9 } }, textChars: 1930 };
+    expect(get(score(tiny), "min-text-size")?.measured).toContain("product mock at 9px");
+    const sp = {
+      spacing: { ...landing.spacing, distinct: 22, off4: 0, page: { distinct: 12, off4: 0 } },
+    };
+    expect(get(score(sp), "spacing-scale")?.status).toBe("pass");
+    expect(get(score(sp, "detail"), "spacing-scale")?.status).toBe("warn");
+  });
+
+  test("button-label: FAQ disclosures and composite rows are skipped; mock buttons count only off landing pages", () => {
+    expect(AUDIT_SCRIPT).toContain('b.closest("summary") ||(b.hasAttribute("aria-expanded")');
+    const btn = {
+      buttons: {
+        n: 12,
+        maxWords: 5,
+        long: ["Sent to Amara at 09:58"],
+        unnamed: 0,
+        genericCtas: 0,
+        page: { maxWords: 3, long: [] },
+      },
+    };
+    expect(get(score(btn), "button-label")?.status).toBe("pass");
+    expect(get(score(btn, "detail"), "button-label")?.status).toBe("fail");
+  });
+
+  test("visual-appeal counts drawn product windows, and skips docs and pricing", () => {
+    const flat = {
+      visuals: { ...landing.visuals, mocks: 0, mediaSections: 0, totalSections: 5 },
+      color: { families: [] },
+    };
+    expect(get(score(flat), "visual-appeal")?.status).toBe("warn");
+    const mocked = { ...flat, visuals: { ...flat.visuals, mocks: 2, mediaSections: 2 } };
+    expect(get(score(mocked), "visual-appeal")?.status).toBe("pass");
+    expect(get(score(flat, "docs"), "visual-appeal")).toBeUndefined();
+  });
+
+  test("overlap: a see-through fixed nav on the first line of the phone headline fails", () => {
+    const r = run("slop-nav-over-h1");
+    const f = r.findings.find((x) => x.id === "overlap");
+    expect(f?.status).toBe("fail");
+    expect(f?.evidence?.join(" ")).toContain("h1");
+    expect(f?.where?.join(" ")).toContain("phone");
+  });
+});
+
+describe("landing caliber gate", () => {
+  const landing = (over: Record<string, unknown>, phone = false) => {
+    const a = JSON.parse(audit("strong-signature-landing", phone ? "phone" : "desktop"));
+    a.craft = { ...a.craft, hero: [96, 400, "Newsreader", 1, -0.01, 1] };
+    a.caliber = {
+      sig: {
+        kind: "declared",
+        declared: 3,
+        hero: [180, 120, 0.3, 500],
+        recur: [
+          [400, 300, 0.4],
+          [300, 200, 0.3],
+        ],
+        examples: [],
+        heroEx: [],
+      },
+      first: { h1: 1, visual: 520, blank: 200 },
+      sections: [
+        [0, 900, 1, 800, 0, 0, 0, 0, "Hero", 1440, 900, 1, 30],
+        [900, 800, 0, 520, 48, 0, 0.9, 1, "Product", 1200, 700, 0, 40],
+        [1700, 800, 0, 610, 32, 0, 0, 0, "Proof", 1200, 700, 0, 45],
+      ],
+      walls: 0,
+      wallMax: 0,
+      wallExamples: [],
+      collapsed: 0,
+      collapsedExamples: [],
+      page: "light",
+      grounds: 1,
+      groundExamples: [],
+      bleeds: 1,
+      bleedExamples: [],
+      ...over,
+    };
+    return JSON.stringify(a);
+  };
+  const cal = (audits: string[], extra: Partial<CheckInput> = {}) =>
+    checkDesign({ audits, pattern: "landing", mode: "website", verbose: true, ...extra });
+  const failed = (r: ReturnType<typeof checkDesign>) =>
+    ids(r, "fail").filter((id) => (CALIBER_CHECKS as readonly string[]).includes(id));
+
+  test("a page at caliber passes every caliber check", () => {
+    expect(failed(cal([landing({})]))).toEqual([]);
+  });
+
+  test("each shortfall fails its own check", () => {
+    const k = (over: Record<string, unknown>) => failed(cal([landing(over)]));
+    expect(k({ sig: { kind: "none", declared: 0, hero: [0, 0, 0, 0], recur: [] } })).toContain(
+      "signature-presence",
+    );
+    // A faint glow: declared, but it tints almost none of the first screen.
+    expect(
+      k({ sig: { kind: "declared", declared: 3, hero: [26, 4, 0.03, 460], recur: [] } }),
+    ).toContain("signature-presence");
+    expect(k({ first: { h1: 1, visual: 200, blank: 300 } })).toContain("first-screen");
+    expect(k({ first: { h1: 1, visual: 400, blank: 700 } })).toContain("first-screen");
+    expect(k({ sections: [[900, 800, 0, 120, 48, 0, 0, 0, "Thin", 1200, 700, 0, 40]] })).toContain(
+      "visual-density",
+    );
+    expect(
+      k({ sections: [[900, 800, 0, 500, 420, 0, 0, 0, "Blank band", 1200, 700, 0, 40]] }),
+    ).toContain("section-integrity");
+    expect(k({ collapsed: 1, collapsedExamples: ["article.sc"] })).toContain("section-integrity");
+    expect(k({ walls: 1, wallMax: 84, wallExamples: ["p 84 words"] })).toContain("wall-of-text");
+    expect(k({ grounds: 0 })).toContain("rhythm");
+    expect(k({ bleeds: 0 })).toContain("rhythm");
+  });
+
+  test("hero-scale wants 72px+ unless a calm-sans voice is declared with a reason", () => {
+    const small = JSON.parse(landing({}));
+    small.craft.hero = [60, 600, "Geist", 1, -0.03, 1];
+    const s = JSON.stringify(small);
+    expect(failed(cal([s]))).toContain("hero-scale");
+    const calm = cal([s], {
+      specs: { typeVoice: { id: "calm-sans", reason: "a quiet finance tool for accountants" } },
+    });
+    expect(failed(calm)).not.toContain("hero-scale");
+    const lazy = cal([s], { specs: { typeVoice: { id: "calm-sans" } } });
+    expect(failed(lazy)).toContain("hero-scale");
+  });
+
+  test("exceptions never waive a caliber check", () => {
+    const r = cal([landing({ grounds: 0 })], {
+      exceptions: ["rhythm: the brand is one calm ground everywhere"],
+    });
+    expect(failed(r)).toContain("rhythm");
+    expect(r.notes?.join(" ")).toContain("Exceptions ignored for caliber checks (rhythm)");
+  });
+
+  test("the gate is landing-only and desktop-only", () => {
+    const thin = landing({ grounds: 0, bleeds: 0 });
+    expect(failed(checkDesign({ audits: [thin], pattern: "dashboard", verbose: true }))).toEqual(
+      [],
+    );
+    expect(failed(cal([landing({ grounds: 0 }, true)]))).toEqual([]);
+  });
+
+  test("the kesai-v5 builds: only true page bugs fail", () => {
+    // Recorded caliber data (tools/design/eval/runs/2026-12-09-ai/kesai-v5) at 1440×900.
+    const parley = landing({
+      sig: {
+        kind: "declared",
+        declared: 4,
+        hero: [26, 4, 0.03, 464],
+        recur: [
+          [525, 193, 0.19],
+          [475, 154, 0.15],
+        ],
+        examples: [],
+        heroEx: [],
+      },
+    });
+    expect(failed(cal([parley]))).toEqual(["signature-presence"]);
+    const plumb = landing({
+      sig: {
+        kind: "declared",
+        declared: 5,
+        hero: [47, 46, 0, 503],
+        recur: [
+          [0, 0, 0],
+          [163, 120, 0.57],
+          [467, 300, 0.79],
+        ],
+        examples: [],
+        heroEx: [],
+      },
+      collapsed: 1,
+      collapsedExamples: ["div#stories > article.sc sized only by flex-grow"],
+    });
+    // Its lime plates tint under 5% of the first screen with a p90 of 0: a signature you can't see.
+    expect(failed(cal([plumb]))).toEqual(["signature-presence", "section-integrity"]);
+  });
+
+  test("the kesai-v6 builds: a faint glow fails, visible signatures pass", () => {
+    // Recorded first-screen cover (per-mille tinted ≥12%) and p90 tint, 2026-12-09-ai/kesai-v6 and v3.
+    const sig = (c12: number, p90: number) =>
+      landing({
+        sig: {
+          kind: "declared",
+          declared: 4,
+          hero: [c12 + 40, c12, p90, 480],
+          recur: [
+            [300, 160, 0.2],
+            [280, 140, 0.18],
+          ],
+          examples: [],
+          heroEx: [],
+        },
+      });
+    expect(failed(cal([sig(60, 0.1)]))).toEqual(["signature-presence"]); // Plover: dark ground, faint glow
+    expect(failed(cal([sig(100, 0.3)]))).toEqual([]); // Margin
+    expect(failed(cal([sig(350, 0.2)]))).toEqual([]); // the notetaker
+    expect(failed(cal([sig(80, 0.2)]))).toEqual([]); // v3 review, at the edge
+    expect(failed(cal([sig(120, 0.12)]))).toEqual(["signature-presence"]); // wide but too faint
   });
 });

@@ -38,5 +38,35 @@
     "pattern": "search",
     "mode": "platform",
     "prompt": "Build the search results page for an internal knowledge base used by a 200-person engineering org, with filters by team, type and date. Make it not look AI-generated."
+  },
+  "landing-devtool": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for an open-source, self-hostable email API for developers. Make it not look AI-generated."
+  },
+  "landing-health": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for an app that helps independent physiotherapists manage bookings and send patients their exercise plans. Make it not look AI-generated."
+  },
+  "landing-coffee": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for a coffee subscription that ships beans from small independent roasters, a different roaster every month. Make it not look AI-generated."
+  },
+  "landing-ai-agent": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for a new AI startup: an AI agent that resolves customer-support tickets end to end for SaaS companies, reading the docs and past tickets and taking actions like refunds and plan changes. Make it not look AI-generated."
+  },
+  "landing-ai-review": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for a new AI startup: an AI code-review agent that reviews every pull request, catches bugs before merge and learns the team's conventions. Make it not look AI-generated."
+  },
+  "landing-ai-notes": {
+    "pattern": "landing",
+    "mode": "website",
+    "prompt": "Build the landing page for a new AI startup: an AI meeting notetaker that joins calls, writes notes and updates the CRM. Make it not look AI-generated."
   }
 }

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plinth: bookings and exercise plans for independent physios</title>
+<meta name="description" content="Patients book and pay online. You send their exercises by text and see who has done them before the next visit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e4f9c'/%3E%3Cpath d='M6 13h20v5H6zM9 18h3v8H9zM20 18h3v8h-3z' fill='white'/%3E%3C/svg%3E">
+<!-- Young Serif: sturdy, bookish headlines, like a good clinic leaflet. Atkinson Hyperlegible Next: drawn for low vision, so doses stay readable on a phone lying on the floor. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<!--
+  Photography (Pexels licence, free for commercial use, https://www.pexels.com/license/):
+  - Hero: https://www.pexels.com/photo/5793713/ by Yan Krukau
+  - Exercise still: https://www.pexels.com/photo/30483061/ by Cansu Hangül
+  Layout studied via Kesai: Radix hero (github.com/radix-ui/website, MIT) and
+  Republic UI testimonial layout (github.com/rm-sjent/republic-ui, MIT). No code, copy or assets taken from either.
+-->
+<style>
+  :root{
+    --bg:#ffffff; --surface:#eef2f5; --panel:#ffffff; --ink:#17212b; --muted:#4a5a69; --line:#dfe5ea;
+    /* accent: the blue resistance band hanging on the clinic door */
+    --idle:#697785; --accent:#1e4f9c; --accent-hover:#173f7e; --on-accent:#ffffff; --soft:#e3ecf9;
+    --band-green:#2f8a5a; --band-yellow:#d9a514;
+    --display:'Young Serif', Georgia, serif;
+    --text:'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --r:20px; --pad:40px; --max:1280px; --section:112px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#10161d; --surface:#18212b; --panel:#1f2a36; --ink:#eef2f6; --muted:#a6b6c6; --line:#2e3b49;
+      --idle:#8595a6; --accent:#9cc0ff; --accent-hover:#bbd3ff; --on-accent:#0d1b33; --soft:#25344d; --band-green:#5fbf8b; --band-yellow:#eec14a; color-scheme:dark}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  h1,h2,.tab,.dose,.pain,.big,.stat strong,.top strong{font-variant-numeric:lining-nums}
+  h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+  h2{font-size:36px;line-height:1.15}
+  .wrap{width:100%;max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
+  section[id]{scroll-margin-top:24px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap;border:1px solid transparent;transition:background-color .15s}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-quiet{border-color:var(--line)}
+  .btn-quiet:hover{background:var(--surface)}
+
+  /* nav */
+  .nav{display:flex;align-items:center;gap:40px;height:80px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:24px;min-height:44px}
+  .logo svg{width:30px;height:30px;color:var(--accent)}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a,.login{display:inline-flex;align-items:center;min-height:44px}
+  .nav ul a:hover,.login:hover{color:var(--accent)}
+  .nav-end{margin-left:auto;display:flex;align-items:center;gap:20px}
+
+  /* hero */
+  .hero-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding-top:28px;padding-bottom:32px}
+  h1{grid-column:1/9;font-size:56px;line-height:1.08}
+  .hero-side{grid-column:9/13}
+  .hero-side .btn{padding-inline:20px}
+  .hero-side p{font-size:18px;color:var(--muted);margin-bottom:20px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .band{height:clamp(360px,calc(100svh - 408px),620px);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+  .band img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+  .proof{display:flex;align-items:center;justify-content:space-between;gap:24px 32px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;color:var(--muted)}
+  .proof p{font-size:15px}
+  .marks{display:contents;list-style:none}
+  .marks li{display:inline-flex;align-items:center;gap:8px;font-size:18px;line-height:1.3;white-space:nowrap}
+  .marks svg{width:20px;height:20px;flex:none}
+  .m1{font-family:var(--display)}
+  .m2{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px!important}
+  .m3{font-family:var(--display)}
+  .m4{font-weight:700;letter-spacing:-.02em}
+  .m5{font-weight:500}
+
+  /* week: list that drives the screen */
+  .week{padding-top:var(--section);padding-bottom:var(--section);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+  .week-side{grid-column:1/6}
+  .week-side h2{font-size:18px;font-family:var(--text);font-weight:400;color:var(--muted);letter-spacing:0;margin-bottom:28px}
+  .tabs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .tab{appearance:none;background:none;border:0;cursor:pointer;text-align:left;font:400 36px/1.15 var(--display);color:var(--idle);padding:10px 0;min-height:56px;transition:color .4s}
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .tab:hover{color:var(--ink)}
+  .stage{grid-column:6/13;display:grid;background:var(--surface);border-radius:var(--r);padding:40px;overflow:hidden}
+  .screen{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
+  .screen.on{visibility:visible;opacity:1}
+  /* two layers travel different distances, in the direction of the list */
+  .layer{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .screen.before .top{transform:translateY(-48px)} .screen.before .bottom{transform:translateY(-28px)}
+  .screen.after .top{transform:translateY(48px)} .screen.after .bottom{transform:translateY(28px)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:0 8px 20px}
+  .top strong{font:400 24px/1.2 var(--display)}
+  .top span{color:var(--muted)}
+  .bottom{flex:1;background:var(--panel);border-radius:14px;padding:8px 24px;display:flex;flex-direction:column;justify-content:center}
+  .row{display:grid;align-items:center;gap:16px;min-height:76px;border-top:1px solid var(--line);list-style:none}
+  .row:first-child{border-top:0}
+  .row b{display:block;font-weight:700;font-size:18px;line-height:1.3}
+  .row small{display:block;color:var(--muted);font-size:15px}
+  .diary .row{grid-template-columns:52px minmax(0,1fr) auto}
+  .time{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .state{font-size:15px;color:var(--muted);text-align:right}
+  .state.new{color:var(--accent);font-weight:700}
+  .free b{color:var(--accent)}
+  .plan .row{grid-template-columns:minmax(0,1fr) auto}
+  .dose{font:700 24px/1 var(--text);white-space:nowrap}
+  .sw{display:inline-block;width:22px;height:9px;border-radius:9px;margin-right:8px}
+  .green{background:var(--band-green)} .yellow{background:var(--band-yellow)}
+  .send{margin:12px 0 16px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}
+  .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;list-style:none;padding:24px 0}
+  .days li{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+  .tick{width:100%;max-width:48px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+  .tick svg{width:45%;height:45%}
+  .tick.no{background:none;border:2px dashed var(--line)}
+  .pain{font:700 24px/1 var(--text);color:var(--ink)}
+  .legend{font-size:15px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .note{padding:20px 0;font-size:18px;line-height:1.4}
+  .note small{display:block;font-size:15px;color:var(--muted);margin-top:6px}
+
+  /* at home: the jump in scale */
+  .home{background:var(--surface);padding-block:var(--section)}
+  .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:56px}
+  .intro h2{grid-column:1/7}
+  .intro p{grid-column:8/13;color:var(--muted)}
+  .exercise{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .still{grid-column:1/8;position:relative;min-height:520px;border-radius:var(--r);overflow:hidden}
+  .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+  .rx{grid-column:8/13;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-left:24px}
+  .rx h3{font-size:24px;font-weight:700;line-height:1.2}
+  .rx header p{color:var(--muted)}
+  .big{font:700 clamp(112px,13vw,190px)/.9 var(--text);color:var(--accent);letter-spacing:-.04em;white-space:nowrap}
+  .big i{font-style:normal;font-weight:400;font-size:.55em;padding:0 .08em;vertical-align:.12em}
+  .big-note{font-size:24px;margin-top:20px}
+  .progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .progress i{height:8px;border-radius:8px;background:var(--line)}
+  .progress i.done{background:var(--accent)}
+  .sets p{color:var(--muted);margin-bottom:20px}
+  .tickoff{display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:24px}
+
+  /* story */
+  .story{padding-top:var(--section);padding-bottom:var(--section);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .story figure{grid-column:1/9;display:flex;flex-direction:column;gap:32px}
+  .story blockquote{font:400 36px/1.35 var(--display);letter-spacing:-.01em;text-indent:-.4em;padding-left:.4em}
+  .who{display:flex;align-items:center;gap:14px}
+  .mono{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+  .who small{display:block;color:var(--muted);font-size:15px}
+  .stat{grid-column:10/13;align-self:end}
+  .stat strong{display:block;font:700 56px/1 var(--text);letter-spacing:-.02em;margin-bottom:8px}
+  .stat span{color:var(--muted)}
+
+  /* price */
+  .price::before{content:"";grid-column:1/-1;height:1px;background:var(--line);margin-bottom:var(--section)}
+  .price{padding-bottom:var(--section);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .price > div:first-child{grid-column:1/7}
+  .price p{color:var(--muted);margin-top:20px;max-width:46ch}
+  .price .go{grid-column:9/13}
+  .price .go .btn{width:100%;min-height:60px}
+  .price .go p{font-size:15px;margin-top:14px;text-align:center}
+
+  footer{background:var(--surface);padding-block:56px 40px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px 40px;align-items:center}
+  .foot ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none}
+  .foot ul a{display:inline-flex;align-items:center;min-height:44px}
+  .fine{margin-top:32px;font-size:15px;color:var(--muted);max-width:68ch}
+
+  @media (max-width:1080px){
+    :root{--pad:28px;--section:88px}
+    .nav ul{display:none}
+    h1{grid-column:1/-1;font-size:44px;margin-bottom:20px}
+    .hero-side{grid-column:1/9}
+    .band{height:480px}
+    .week-side{grid-column:1/-1;margin-bottom:32px}
+    .stage{grid-column:1/-1}
+    .intro h2,.intro p{grid-column:1/-1}
+    .intro p{margin-top:16px;max-width:52ch}
+    .still{grid-column:1/-1;min-height:440px}
+    .rx{grid-column:1/-1;padding:32px 0 0}
+    .story figure,.stat{grid-column:1/-1}
+    .stat{margin-top:40px}
+    .price > div:first-child,.price .go{grid-column:1/-1}
+    .price .go{margin-top:32px;max-width:420px}
+    .proof p{flex-basis:100%}
+    .marks{display:flex;flex-wrap:wrap;gap:16px 22px}
+    .marks li{font-size:15px}
+  }
+  @media (max-width:600px){
+    :root{--pad:20px;--section:72px}
+    .nav{height:68px;gap:12px}
+    .logo{font-size:24px;gap:8px}
+    .logo svg{width:26px;height:26px}
+    .nav-end{gap:12px}
+    .nav-end .btn{min-height:44px;padding:0 16px;font-size:15px}
+    .login{font-size:15px}
+    .hero-head{padding-top:16px;padding-bottom:24px}
+    h1,h2{font-size:36px}
+    h1{margin-bottom:16px}
+    .hero-side{grid-column:1/-1}
+    .actions .btn{flex:1 1 100%}
+    .band{height:300px}
+    .band img{object-position:62% 20%}
+    .marks{gap:14px 24px}
+    .tab{font-size:24px;min-height:48px;padding:8px 0}
+    .stage{padding:20px 12px 12px}
+    .bottom{padding:4px 14px}
+    .top strong{font-size:22px}
+    .diary .row{grid-template-columns:52px minmax(0,1fr);column-gap:10px;padding:10px 0}
+    .diary .state{grid-column:2;text-align:left;margin-top:-8px}
+    .days{gap:4px}
+    .still{min-height:300px}
+    .big-note{font-size:18px}
+    .story blockquote{font-size:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+    .screen .layer{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Plinth home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="28" height="8" rx="4" fill="currentColor"/><path d="M8 17v11M24 17v11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+      Plinth
+    </a>
+    <ul>
+      <li><a href="#week">Bookings</a></li>
+      <li><a href="#plans">Exercise plans</a></li>
+      <li><a href="#story">From a physio</a></li>
+      <li><a href="#price">Pricing</a></li>
+    </ul>
+    <div class="nav-end">
+      <a class="login" href="#login">Log in</a>
+      <a class="btn btn-primary" href="#start">Start free trial</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1>Bookings and exercise plans for independent physios</h1>
+      <div class="hero-side">
+        <p>Patients book and pay online. You send their exercises before they reach the car, and see who’s done them.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#start">Start free trial</a>
+          <a class="btn btn-quiet" href="#plans">See a plan</a>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <img src="https://images.pexels.com/photos/5793713/pexels-photo-5793713.jpeg?auto=compress&cs=tinysrgb&w=2400" width="2400" height="1600" fetchpriority="high" alt="A physiotherapist guides a patient’s outstretched arm in a bright treatment room">
+    </div>
+    <div class="proof">
+      <p>Used by 640 independent physios</p>
+      <ul class="marks" aria-label="Some of the practices using Plinth">
+        <li class="m1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1c6 4 6 11 0 18C4 12 4 5 10 1z" fill="currentColor"/></svg>Ashgrove Physio</li>
+        <li class="m2"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Kelham Movement</li>
+        <li class="m3">Hartley &amp; Bell</li>
+        <li class="m4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17V3l16 14V3" fill="none" stroke="currentColor" stroke-width="2.8"/></svg>northfold</li>
+        <li class="m5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V8a7 7 0 0 1 14 0v10z" fill="currentColor"/></svg>The Back Room</li>
+      </ul>
+    </div>
+  </div>
+
+  <!--
+    Hover-driven list with a two-layer directional swap, adapted from Payload
+    (github.com/payloadcms/website @ b84732f, src/components/blocks/HoverHighlights), MIT.
+    Copyright (c) 2023 Payload. Rewritten in plain HTML/CSS/JS with tab semantics; found via Kesai.
+  -->
+  <section class="wrap week" id="week">
+    <div class="week-side">
+      <h2>One patient, from booking to follow-up</h2>
+      <div class="tabs" role="tablist" aria-label="What Plinth does" aria-orientation="vertical">
+        <button class="tab" role="tab" id="t1" aria-controls="s1" aria-selected="true">Patients book themselves</button>
+        <button class="tab" role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">You send the plan</button>
+        <button class="tab" role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">See who did it</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="screen diary on" role="tabpanel" id="s1" aria-labelledby="t1">
+        <div class="layer top"><strong>Tuesday 8 December</strong><span>Your diary</span></div>
+        <ul class="layer bottom">
+          <li class="row"><span class="time">08:30</span><span><b>Gareth Pryce</b><small>Knee, six weeks after surgery</small></span><span class="state">Paid £55</span></li>
+          <li class="row"><span class="time">09:30</span><span><b>Nia Okonjo</b><small>Frozen shoulder</small></span><span class="state">Paid £55</span></li>
+          <li class="row free"><span class="time">11:00</span><span><b>Free</b><small>Showing on your booking page</small></span><span class="state"></span></li>
+          <li class="row"><span class="time">12:00</span><span><b>Tom Haslam</b><small>Ankle sprain, first visit</small></span><span class="state new">Booked online</span></li>
+          <li class="row"><span class="time">14:15</span><span><b>Wendy Carr</b><small>Lower back</small></span><span class="state">Pays at visit</span></li>
+        </ul>
+      </div>
+
+      <div class="screen plan after" role="tabpanel" id="s2" aria-labelledby="t2">
+        <div class="layer top"><strong>Gareth’s plan</strong><span>Knee, week 6</span></div>
+        <div class="layer bottom">
+          <ul>
+            <li class="row"><span><b>Straight leg raise</b><small>Hold for 3 seconds</small></span><span class="dose">3 × 10</span></li>
+            <li class="row"><span><b>Sit to stand</b><small>From a kitchen chair</small></span><span class="dose">3 × 8</span></li>
+            <li class="row"><span><b>Knee extension</b><small><i class="sw green"></i>Green band</small></span><span class="dose">3 × 12</span></li>
+            <li class="row"><span><b>Side steps</b><small><i class="sw yellow"></i>Yellow band</small></span><span class="dose">2 × 10</span></li>
+          </ul>
+          <span class="send">Text it to Gareth</span>
+        </div>
+      </div>
+
+      <div class="screen follow after" role="tabpanel" id="s3" aria-labelledby="t3">
+        <div class="layer top"><strong>Gareth’s last week</strong><span>Before today’s 08:30</span></div>
+        <div class="layer bottom">
+          <ul class="days">
+            <li>Tue<span class="tick"><svg viewBox="0 0 16 16" aria-label="done"><path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pain">6</span></li>
+            <li>Wed<span class="tick"><svg viewBox="0 0 16 16" aria-label="done"><path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pain">6</span></li>
+            <li>Thu<span class="tick no" role="img" aria-label="missed"></span><span class="pain">–</span></li>
+            <li>Fri<span class="tick"><svg viewBox="0 0 16 16" aria-label="done"><path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pain">5</span></li>
+            <li>Sat<span class="tick"><svg viewBox="0 0 16 16" aria-label="done"><path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pain">4</span></li>
+            <li>Sun<span class="tick no" role="img" aria-label="missed"></span><span class="pain">–</span></li>
+            <li>Mon<span class="tick"><svg viewBox="0 0 16 16" aria-label="done"><path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pain">3</span></li>
+          </ul>
+          <p class="legend">Numbers are Gareth’s pain score out of 10</p>
+          <p class="note">“Stairs are easier. Sore after the last set of extensions.”<small>Gareth, Monday evening</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home" id="plans">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Easy to read from the living room floor</h2>
+        <p>Your patient taps a link in a text, with no app to install. Each exercise gets a short video, the dose and one big button to tick off each set.</p>
+      </div>
+      <div class="exercise">
+        <div class="still">
+          <img src="https://images.pexels.com/photos/30483061/pexels-photo-30483061.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1500&h=1100" width="1500" height="1100" loading="lazy" alt="A foot turning outwards against a green resistance band">
+        </div>
+        <div class="rx">
+          <header>
+            <h3>Ankle turn-out</h3>
+            <p>Exercise 2 of 4 for a sprained ankle</p>
+          </header>
+          <div>
+            <p class="big" aria-label="3 sets of 15">3<i>×</i>15</p>
+            <p class="big-note"><i class="sw green"></i>Green band, twice a day</p>
+          </div>
+          <div class="sets">
+            <div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i></i></div>
+            <p>2 of 3 sets done</p>
+            <span class="tickoff">Tick off set 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap story" id="story" aria-label="From a physio">
+    <figure>
+      <blockquote>“I used to draw stick figures between patients. Now the plan is on their phone before they’ve got their shoes back on.”</blockquote>
+      <figcaption class="who">
+        <span class="mono" aria-hidden="true">HR</span>
+        <span>Hannah Reyes<small>Sole practitioner, Sheffield</small></span>
+      </figcaption>
+    </figure>
+    <p class="stat"><strong>4 hrs</strong><span>of admin she no longer does each week</span></p>
+  </section>
+
+  <section class="wrap price" id="price">
+    <div>
+      <h2>£24 a month for one physio</h2>
+      <p>Every feature and any number of patients, with texts included. Leave whenever you like and take your notes with you.</p>
+    </div>
+    <div class="go" id="start">
+      <a class="btn btn-primary" href="#start">Start free trial</a>
+      <p>30 days, no card needed</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="28" height="8" rx="4" fill="currentColor"/><path d="M8 17v11M24 17v11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        Plinth
+      </a>
+      <ul id="login">
+        <li><a href="#week">Bookings</a></li>
+        <li><a href="#plans">Exercise plans</a></li>
+        <li><a href="#price">Pricing</a></li>
+        <li><a href="mailto:hello@plinth.example">hello@plinth.example</a></li>
+      </ul>
+    </div>
+    <p class="fine">Plinth is a concept: its customers, people and figures are sample content. Photos by Yan Krukau and Cansu Hangül on Pexels.</p>
+  </div>
+</footer>
+
+<script>
+  // One active index; every screen is before, on or after it, which sets the direction its layers travel.
+  (() => {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const screens = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    const select = i => {
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+      screens.forEach((s, n) => {
+        s.classList.toggle('on', n === i);
+        s.classList.toggle('before', n < i);
+        s.classList.toggle('after', n > i);
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('focus', () => select(i));
+      t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(i); });
+      t.addEventListener('keydown', e => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        tabs[(i + step + tabs.length) % tabs.length].focus();
+      });
+    });
+  })();
+</script>
+</body>
+</html>

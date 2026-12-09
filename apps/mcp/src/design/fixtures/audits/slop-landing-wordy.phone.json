@@ -1,0 +1,356 @@
+{
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
+  "url": "slop-landing-wordy.html",
+  "title": "Dunwell: overdue invoices, chased for small agencies",
+  "vp": { "w": 390, "h": 844 },
+  "page": { "h": 7227 },
+  "theme": "light",
+  "elements": 350,
+  "truncated": false,
+  "textChars": 3570,
+  "type": {
+    "sizes": [[16, 1526], [20, 967], [14, 828], [30, 198], [40, 39], [36, 9], [96, 2], [88, 1]],
+    "weights": [[400, 2432], [700, 663], [800, 274], [500, 201]],
+    "families": [["Schibsted Grotesk", 3570]],
+    "bodyPx": 16,
+    "h1Px": 40,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 139.3,
+    "titleCase": 0,
+    "largest": [
+      [96, "19"],
+      [40, "Stop writing “just checking in” emails."],
+      [36, "£19"],
+      [36, "£45"],
+      [36, "£95"]
+    ],
+    "page": {
+      "sizes": [[16, 1526], [20, 967], [14, 828], [30, 198], [40, 39], [36, 9], [96, 2], [88, 1]],
+      "bodyPx": 16,
+      "small": 0,
+      "chars": 3570
+    },
+    "mock": { "chars": 0, "minPx": null }
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 6,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "itemIndices": 0,
+    "subStacks": 0,
+    "subExamples": [],
+    "echoes": 0,
+    "explainers": 5,
+    "explainerExamples": [
+      "h2#h-replies \"When a client writes back, the chasi\"",
+      "h2#h-monday \"Monday takes five minutes, not a mor\"",
+      "h2#h-pricing \"Priced by how many invoices are open\"",
+      "h2#h-faq \"Asked before connecting the books\"",
+      "h2#h-start \"Find out who owes you, and for how l\""
+    ],
+    "paragraphs": 3,
+    "longLines": 0,
+    "longLineExamples": [],
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 624
+  },
+  "color": {
+    "families": [
+      { "f": "blue", "uses": 99, "area": 110.2, "text": 487.7 },
+      { "f": "yellow", "uses": 3, "area": 1.2, "text": 0.6 },
+      { "f": "green", "uses": 2, "area": 0.4, "text": 1.1 },
+      { "f": "red", "uses": 1, "area": 0, "text": 2.2 },
+      { "f": "pink", "uses": 1, "area": 0.4, "text": 0 },
+      { "f": "teal", "uses": 1, "area": 0.4, "text": 0 }
+    ]
+  },
+  "gradients": { "n": 0, "area": 0, "text": 0, "purple": false, "families": [] },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 0,
+    "distinctShadows": 0,
+    "glows": 0,
+    "glowExamples": [],
+    "glass": 0,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 2,
+    "heroEntrance": 1,
+    "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 31,
+    "pills": 0,
+    "radius": [[10, 26], [0, 4], [2, 1]],
+    "topRadiusShare": 838.7,
+    "roles": { "controls": [[10, 11]], "containers": [[10, 2]], "ctl": [11, 0], "box": [2, 0] },
+    "offCorner": 0,
+    "cornerEx": [],
+    "radiusExamples": {
+      "2": ["button#inv-0 > span.sum [25,531 80×31]"],
+      "10": [
+        "header.wrap > a.btn [252,16 122×44]",
+        "div.hero-copy > div > div.cta-row > a.btn [16,370 160×48]"
+      ]
+    }
+  },
+  "spacing": {
+    "values": [
+      [12, 86],
+      [16, 75],
+      [4, 41],
+      [8, 26],
+      [20, 19],
+      [32, 15],
+      [24, 15],
+      [6, 10],
+      [2, 9],
+      [28, 7],
+      [96, 6],
+      [48, 5],
+      [72, 4],
+      [14, 1]
+    ],
+    "distinct": 15,
+    "off4": 34.4,
+    "off4Examples": [
+      "button#inv-0 > span.sum [25,531 80×31] paddingRight=6px",
+      "button#inv-0 > span.sum [25,531 80×31] paddingLeft=6px",
+      "div.stage > div.readout > div.day > p.day-unit [92,828 176×50] paddingBottom=14px"
+    ],
+    "page": { "distinct": 15, "off4": 34.4 }
+  },
+  "frames": {
+    "n": 2,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 73,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
+  "grids": [],
+  "deadBand": { "share": 0, "px": 0 },
+  "buttons": {
+    "n": 19,
+    "maxWords": 12,
+    "long": [
+      "“We’ll pay on Friday.” Waits, then checks.",
+      "“Can you add our PO number?” Holds until the invoice is fixe",
+      "“We’re not happy with the work.” Stops completely.",
+      "“We’ve paid half.” Chases only the balance."
+    ],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": {
+      "maxWords": 12,
+      "long": [
+        "“We’ll pay on Friday.” Waits, then checks.",
+        "“Can you add our PO number?” Holds until the invoice is fixe",
+        "“We’re not happy with the work.” Stops completely.",
+        "“We’ve paid half.” Chases only the balance."
+      ]
+    }
+  },
+  "tables": { "numeric": 13, "tabular": 13, "mixedCols": 0 },
+  "contrast": { "checked": 147, "fails": 0, "greyOnTint": 0, "worst": [] },
+  "targets": { "n": 26, "under24": 0, "under44": 1, "examples": [] },
+  "focus": {
+    "tested": 26,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
+  "fold": {
+    "buttons": [
+      "Start free trial",
+      "Halberd & Co £4,860",
+      "Pinefold Studios £860",
+      "Marrow & Finch £12,400",
+      "Mark £4,860 as paid"
+    ],
+    "filled": 2,
+    "headings": ["Stop writing “just checking in” emails."],
+    "firstControlY": 0,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": false,
+    "bigImages": 0,
+    "lucide": 0,
+    "svgIcons": 1,
+    "landingTemplate": 1,
+    "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 1,
+    "mocks": 0,
+    "mediaCount": 1,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 7,
+    "mediaSections": 2
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 540,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": { "unmarked": 0, "same": 0, "colours": 6, "examples": [] },
+  "truncation": { "n": 0, "identity": 0, "examples": [] },
+  "prices": [
+    [316, 5011, 36, "Pair Up to 15 op"],
+    [309, 5208, 36, "Studio Up to 60 "],
+    [309, 5430, 36, "Agency No invoic"]
+  ],
+  "resources": { "failed": 0, "examples": [] },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "crampedExamples": [],
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "coverage": { "textElements": 146, "contrastChecked": 147 },
+  "craft": {
+    "hero": [40, 800, "Schibsted Grotesk", 0.98, -0.038, 1],
+    "heroWords": 36,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 522,
+    "sections": [
+      [139, 1, "Stop writing “just checking in” "],
+      [128, 0, "When a client writes back, the c"],
+      [23, 0, "Monday takes five minutes, not a"],
+      [41, 0, ""],
+      [85, 0, "Priced by how many invoices are "],
+      [67, 0, "Asked before connecting the book"],
+      [36, 0, "Find out who owes you, and for h"]
+    ]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 183.3, "blank": 372.2 },
+    "sections": [
+      [76, 1334, 1, 144.6, 48, 0, 0, 0, "Stop writing “just checking in” ", 358, 1334, 0, 139],
+      [1410, 1327, 0, 0, 80, 0, 0, 0, "When a client writes back, the c", 358, 1231, 0, 128],
+      [2737, 1273, 0, 797.3, 64, 0, 0, 0, "Monday takes five minutes, not a", 358, 1177, 0, 23],
+      [4106, 547, 0, 0, 32, 0, 0.86, 1, "", 358, 403, 0, 41],
+      [4653, 1035, 0, 0, 80, 0, 0, 0, "Priced by how many invoices are ", 358, 939, 0, 85],
+      [5688, 690, 0, 0, 48, 0, 0, 0, "Asked before connecting the book", 358, 594, 0, 67],
+      [6474, 516, 0, 0, 81, 0, 0.05, 0, "Find out who owes you, and for h", 358, 372, 0, 36]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 1,
+    "groundExamples": ["main#main > section.quote [0,4106 390×547] ground 0.01"],
+    "bleeds": 1,
+    "bleedExamples": ["main#main > section.quote [0,4106 390×547]"]
+  },
+  "shadowRoots": 0
+}

@@ -1,4 +1,4 @@
-// Generated from the Kesai sections research (pilot + batch 2). Edit the source notes, not this file.
+// Generated from the Kesai sections research (pilot, batches 2–3 and the product-homepage deep dive). Edit the source notes, not this file.
 import type { SectionRecord } from "./sections.ts";
 
 export const SECTIONS_DATA: readonly SectionRecord[] = [
@@ -97,6 +97,73 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/astryx-theme-reel-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 634,
+    extracted: null,
+  },
+  {
+    slug: "betterauth-sticky-readme-hero",
+    kind: "hero",
+    name: "Sticky 40% title rail beside a scrolling README column",
+    site: {
+      name: "Better Auth",
+      repo: "better-auth/better-auth",
+      url: "https://better-auth.com",
+      sha: "c619e44",
+      licence: "MIT",
+    },
+    technique:
+      "At lg the page splits in two. The left rail is `lg:w-[40%] lg:h-dvh lg:sticky lg:top-0`, with a hairline right border at foreground/6%. The right column scrolls like a repository README: a README label, a one-paragraph pitch with bold phrases, a CLI / Prompt / MCP / Skills tab with `npx auth init`, a trusted-by row, then numbered features. The rail holds a small announcement pill, a 24→30→36px headline and two square-cornered buttons. Behind them is a raw WebGL line field: 120 vertical hairline stripes, dashed every 32px to match the brand grid, drifting sideways at `u_time * 0.08`, with one 'signal bead' travelling down one gap per 7s cycle. A two-piece 3D logo snaps together on load and pulls apart on hover. (Headless Chromium draws the shader as flat grey, which is what the crop shows.)",
+    whyItWorks:
+      "It treats a developer library's homepage like its README, which is exactly how the audience evaluates it. The sticky rail keeps the brand and the call to action on screen through the whole page, so the right column can be dense without losing it. The background moves, but one bead at a time, so it reads as a calm signal rather than noise.",
+    specs: {
+      layout:
+        "lg: 40/60 split. Left rail sticky h-dvh, px-5 → 7, border-r foreground/[0.06]. The right column has its own nav tabs (README, DOCS, PRODUCTS, ENTERPRISE, RESOURCES) as full-width bordered cells.",
+      type: "Geist Sans, Geist Mono and Geist Pixel. h1 text-2xl md:text-3xl xl:text-4xl (24/30/36px), tracking-tight, leading-tight, text-balance, neutral-800. Mono uppercase for nav and labels.",
+      colour:
+        "Neutral only: a neutral-900 button with neutral-100 text (inverted in dark), hairlines at foreground/6–8%. The shader is monochrome and inverted for light mode (`invert opacity-60 dark:invert-0 dark:opacity-70`).",
+      motion:
+        "Hero title: framer-motion opacity 0 → 1, y 12 → 0, 0.5s easeOut. Logo halves: `logo-snap-left/right 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both`, each half from translateX ±12px and rotate ±5deg to rest, while the logo container fades 0 → 0.4 opacity over 0.4s ease-out after 0.3s; on hover the halves part again by ±12px (`translate-x-3`) and ±5deg over 300ms ease-out. Shader: one requestAnimationFrame loop, stripes drift at `u_time * 0.08`, the bead takes 7s per gap, DPR capped at 2. The line field has no reduced-motion branch, so add one that stops the loop.",
+    },
+    files: [
+      {
+        path: "docs/app/page.tsx",
+        lines: "1-80",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/app/page.tsx#L1-L80",
+      },
+      {
+        path: "docs/components/landing/hero-title.tsx",
+        lines: "1-97",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-title.tsx#L1-L97",
+      },
+      {
+        path: "docs/components/landing/line-field-bg.tsx",
+        lines: "1-221",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/line-field-bg.tsx#L1-L221",
+      },
+      {
+        path: "docs/app/globals.css",
+        lines: "43-82",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/app/globals.css#L43-L82",
+      },
+      {
+        path: "docs/lib/fonts.ts",
+        lines: "1-30",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/lib/fonts.ts#L1-L30",
+      },
+    ],
+    deps: ["next", "framer-motion", "WebGL (raw, no library)", "geist (font)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT. The sticky split and README column are simple Tailwind. The shader is self-contained (about 220 lines) but needs a reduced-motion pause. The 3D logo halves are brand renders.",
+    strip: [
+      "Better Auth 3D logo WebPs and wordmark",
+      "'Better Auth is joining Vercel' announcement",
+      "Headline and README copy",
+      "Trusted-by logos",
+    ],
+    image: "/sections/betterauth-sticky-readme-hero.webp",
+    card: "/sections/betterauth-sticky-readme-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
     extracted: null,
   },
   {
@@ -428,6 +495,73 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "firefox-kit-purple-hero",
+    kind: "hero",
+    name: "Purple hero sheet with a feathered lavender fade, 128px rounded bottom corners and a sticky scroll pill",
+    site: {
+      name: "Firefox",
+      repo: "mozmeao/springfield",
+      url: "https://www.firefox.com",
+      sha: "86edd0b",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "The top of the page is one dark-purple panel (`.fl-split-page-upper`, rgb(33,3,64)) whose bottom corners take `--fl-theme-main-border-radius`: 48px by default and 128px from the md breakpoint up. It sits on a body of the same dark purple, so the page reads as a sheet lifted off the background. The hero section's own background runs dark purple to purple over 240px, holds purple, then switches to soft purple for a final band exactly the height of the corner radius, so the anti-aliased rounded corners show no rim of another colour. Behind the illustration, a `::before` layer with `inset-inline: -50vw` and `inset-block: -120px 0` (clipped by the panel) carries an 8-stop purple → #40147a → #4f2197 → #6333c0 → light purple → #a888ee → #dccef9 → soft purple fade plus a #fff1f8 radial highlight capped at `min(2000px, 100%)`. A 'Scroll to see more' pill sits in a zero-height `position: sticky` wrapper, so it rides the viewport bottom and then settles onto the hero edge; it only pins from the sm breakpoint up on screens at least 700px tall.",
+    whyItWorks:
+      "The interface stays in one purple hue and the only warm colours on screen are the illustration and the yellow CTA, so the eye goes from the headline to the button to the art. The many-stop fade reads as light rather than a visible gradient edge, and the 128px corners make the whole upper page feel like one object.",
+    specs: {
+      layout:
+        "Centred copy column over a media block capped at 1170px (10 of 12 columns on a 1440 layout); section padding 40px mobile, 64px from md; sheet bottom radius 48px, then 128px from md; buttons → art gap shortened to 32px",
+      type: "Condensed variable headline (font-stretch 75%, line-height 0.9, weight 600) at 80px/72px on desktop, 40px on mobile; small uppercase eyebrow; sub-copy 16px/1.4; scroll pill one step smaller than body",
+      colour:
+        "Dark purple rgb(33,3,64), purple rgb(58,15,110), light purple rgb(117,67,227), soft purple rgb(241,231,248), intermediate stops #40147a #4f2197 #6333c0 #a888ee #dccef9, highlight #fff1f8; scroll pill rgba(97,50,188,0.8); primary CTA a yellow → orange pill",
+      motion:
+        "No animation in the hero; the pill moves only through sticky positioning (no JS). Transition tokens 0.15/0.2/0.3s ease and a global prefers-reduced-motion kill switch",
+    },
+    files: [
+      {
+        path: "media/css/cms/pages/flare-homepage.css",
+        lines: "70-223",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/pages/flare-homepage.css#L70-L223",
+      },
+      {
+        path: "media/css/cms/flare-template.css",
+        lines: "26-53",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/flare-template.css#L26-L53",
+      },
+      {
+        path: "media/css/cms/flare-theme.css",
+        lines: "237-249",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/flare-theme.css#L237-L249",
+      },
+      {
+        path: "media/css/cms/variables/flare-tokens.css",
+        lines: "30-47",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/variables/flare-tokens.css#L30-L47",
+      },
+      {
+        path: "springfield/cms/templates/cms/blocks/kit-intro.html",
+        lines: "13-52",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/springfield/cms/templates/cms/blocks/kit-intro.html#L13-L52",
+      },
+    ],
+    deps: ["postcss-custom-media (for the --viewport-* custom media queries)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The fade, rim fix and sticky pill are plain CSS, but the files are MPL-2.0 (copied files keep their licence and must stay open), the markup is a Wagtail block whose copy and art live in the CMS rather than git, and the look depends on mascot art and brand fonts you must replace.",
+    strip: [
+      "Kit the fox illustration and the browser-window composite it sits on",
+      "Firefox logo, wordmark and product name",
+      "Mozilla Headline and Mozilla Text fonts",
+      "Hero copy ('Built to protect you, not track you', 'Try Firefox')",
+    ],
+    image: "/sections/firefox-kit-purple-hero.webp",
+    card: "/sections/firefox-kit-purple-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 646,
+    extracted: null,
+  },
+  {
     slug: "flightcn-route-map-hero",
     kind: "hero",
     name: "Split hero with a live route-explorer map that prints its own JSX",
@@ -670,6 +804,149 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "gleam-lucy-hero",
+    kind: "hero",
+    name: "Mascot hero with a hover pose swap and a two-layer wave edge",
+    site: {
+      name: "Gleam",
+      repo: "gleam-lang/website",
+      url: "https://gleam.run",
+      sha: "1c924f4",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A flex row centres a 280x268 mascot <img> (10px padding, overflow hidden so its corners survive rotation) 60px from a 36px Lexend statement with the key words in <b> at weight 700, plus one pill button. On hover, the mascot's container swaps the img's content to a second pose SVG with content: url(...) and rotates it 23deg over a 0.2s ease. The same rule covers the nav and footer logos. The hero reserves padding-bottom: 100px for waves.svg, a 2-path SVG whose back path sits at fill-opacity 0.28, stretched with preserveAspectRatio=\"none\". The waves are absolutely positioned 5px below the hero's bottom edge so they overlap the next dark band with no seam. They keep at least 1200px of width and shift left by 20% of any shortfall, so on narrow screens they crop instead of squashing. The mascot is hidden below 960px (.wide-only), and clicking it toggles a pride-wall background, which main.js also switches on automatically every June.",
+    whyItWorks:
+      "One character and one soft shape carry the whole brand, so the type can stay at 36px. The only motion is a hover reward on the mascot, and the waves make the hero's edge part of the drawing.",
+    specs: {
+      layout:
+        "960px content column; flex row centred, 60px gap; mascot box 280x268 with margin 0 50px 20px; text max-width 600px; hero padding 40px top, 100px bottom for the waves; 590px tall at 1440 including the nav",
+      type: "Lexend 400 with 700 for the bold words, statement 36px; button 24px; nav 18px; all Lexend",
+      colour:
+        "#fffbe8 band, #151515 text, button #584355 with #fefefc text, waves #292d3e at 100% and 28% opacity",
+      motion: "hover only: content swap plus rotate(23deg), 0.2s ease; no autoplay",
+    },
+    files: [
+      {
+        path: "src/website/site.gleam",
+        lines: "255-315",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/src/website/site.gleam#L255-L315",
+      },
+      {
+        path: "src/website/site.gleam",
+        lines: "1756-1777",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/src/website/site.gleam#L1756-L1777",
+      },
+      {
+        path: "priv/styles/main.css",
+        lines: "219-338",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/styles/main.css#L219-L338",
+      },
+      {
+        path: "priv/styles/main.css",
+        lines: "492-508",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/styles/main.css#L492-L508",
+      },
+      {
+        path: "priv/images/waves.svg",
+        lines: null,
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/images/waves.svg",
+      },
+      {
+        path: "priv/javascript/main.js",
+        lines: "1-13",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/javascript/main.js#L1-L13",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0, and it is plain HTML, CSS and one wave SVG; you only need your own mascot in two poses.",
+    strip: [
+      "Lucy the star mascot (lucy.svg, lucyhappy.svg) and the pride-wall art",
+      "Gleam wordmark and nav logo",
+      "statement copy and the Try Gleam CTA",
+      "faff-pink and aubergine brand palette",
+    ],
+    image: "/sections/gleam-lucy-hero.webp",
+    card: "/sections/gleam-lucy-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 492,
+    extracted: null,
+  },
+  {
+    slug: "godot-community-hero",
+    kind: "hero",
+    name: "Hero over a random community-made game screenshot, with a credit and parallax",
+    site: {
+      name: "Godot Engine",
+      repo: "godotengine/godot-website",
+      url: "https://godotengine.org",
+      sha: "e458c00",
+      licence: "MIT",
+    },
+    technique:
+      "On DOMContentLoaded, inline JS builds an array from the Jekyll showcase entries flagged featured_in_home (plus one fixed entry) and picks one with Math.random(). It sets that entry's first gallery image as the background of .background-image and writes the game title and author into a credit link at the bottom right. The image layer is absolutely positioned, background-size: cover, at opacity 0.6 over the #333f67 section, with a rgba(51,63,103,.4) background colour and blend mode darken to tint the art toward the brand blue. Copy sits in a 1200px wrapper with 180px top and 100px bottom padding, and a frosted transparent nav (blur 4px, rgba(134,144,154,.15)) floats over the art. On scroll, a requestAnimationFrame handler translates the image by pageYOffset x 0.4 for parallax. The handler is skipped under prefers-reduced-motion and resets to none at 768px or narrower.",
+    whyItWorks:
+      "The background is proof as well as decoration: every load shows something real users built with the product, and the visible credit turns the borrowed art into attribution. The tint and text-shadow keep white type readable over any screenshot.",
+    specs: {
+      layout:
+        "full-bleed section, 620px tall at 1440; copy left-aligned in a 1200px wrapper, padding 180px 20px 100px; CTAs 12px apart, 48px below the subtitle; credit chip 14px from the bottom, 30px from the right; centred below 900px",
+      type: "h1 Montserrat 800 60px (40px below 900px) with text-shadow 0 0 28px #00000080; subtitle 20px/1.5 system sans; buttons 18px bold; hint 15px weight 300",
+      colour:
+        "section #333f67, art at 60% opacity under a rgba(51,63,103,.4) tint; white text; download button white with a hsl(206,58%,52%) version slot; secondary button #818181a8; credit chip #1a1a1a7a at 60% opacity; 12px button radius",
+      motion:
+        "parallax translateY(scrollY x 0.4) via rAF on scroll and resize; off at 768px or narrower and under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "pages/home.html",
+        lines: "27-59",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/pages/home.html#L27-L59",
+      },
+      {
+        path: "pages/home.html",
+        lines: "277-331",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/pages/home.html#L277-L331",
+      },
+      {
+        path: "assets/css/main.scss",
+        lines: "1005-1087",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/assets/css/main.scss#L1005-L1087",
+      },
+      {
+        path: "assets/css/main.scss",
+        lines: "616-640",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/assets/css/main.scss#L616-L640",
+      },
+      {
+        path: "assets/css/home.css",
+        lines: "1-75",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/assets/css/home.css#L1-L75",
+      },
+      {
+        path: "assets/css/transparent-nav.css",
+        lines: "1-8",
+        url: "https://github.com/godotengine/godot-website/blob/e458c00/assets/css/transparent-nav.css#L1-L8",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT, with vanilla JS and CSS; the only real work is a gallery of user-made images you have permission to show.",
+    strip: [
+      "community game screenshots and their titles and authors (third-party art)",
+      "Godot logo and wordmark",
+      "headline and subtitle copy",
+      "download links and version numbers",
+    ],
+    image: "/sections/godot-community-hero.webp",
+    card: "/sections/godot-community-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 517,
+    extracted: null,
+  },
+  {
     slug: "hextaui-live-block-hero",
     kind: "hero",
     name: "Centered hero over an ink-to-orange radial gradient, with a tabbed live-block stage",
@@ -899,6 +1176,73 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "immich-photo-product-hero",
+    kind: "hero",
+    name: "Centred hero with a photo-filled product screenshot over a blurred-logo glow",
+    site: {
+      name: "Immich",
+      repo: "immich-app/static-pages",
+      url: "https://immich.app",
+      sha: "39ab11e",
+      licence: "MIT",
+    },
+    technique:
+      'Inside a `Container size="large"` a `VStack gap={8}` centres the logo lockup, an extra-bold h1 whose middle phrase is wrapped in `text-primary`, a large sub, Download and Open Demo buttons with a ghost Discord link beneath, then the product image. The image wrapper is `relative -z-10`; behind it an absolute layer at `top-[-55%]`, `h-[200%]`, full width renders the multicolour logo at `size-full opacity-20 blur-3xl`, then covers it with `bg-immich-bg/90 backdrop-blur-xl` (transparent in dark mode). The result is a soft glow in the logo\'s colours rising behind the screenshot and up under the buttons. The screenshot is a desktop timeline plus two phones filled with real photos, and its `src` follows `themeManager.value` so dark-mode visitors get the dark app. Hand-placed `<br class="hidden lg:block">` tags fix the desktop line breaks of the h1 and sub.',
+    whyItWorks:
+      "The colour behind the product comes from the brand mark itself, so the glow matches the logo without a separate gradient. The photos inside the screenshot (dinner, fireworks, a park) show what the app holds, which a blank UI would not.",
+    specs: {
+      layout:
+        "Root font-size 17px, so Container large = max-width 64rem = 1088px; PageContent p-8 at lg; mt-16 at lg; VStack gap 2rem (34px); screenshot full container width with the glow layer at top -55%, height 200%",
+      type: "Google Sans variable; h1 text-6xl at md = 63.75px, leading-none, tracking-tight (-1.59px), extra-bold 800; sub Text size large; buttons size large",
+      colour:
+        "White ground; ink near-black; primary rgb(66 80 175) #4250AF on the highlighted phrase and the Download button; Open Demo dark grey; glow = logo pink/yellow/green/blue at 20% opacity under a 90% white veil",
+      motion: "None",
+    },
+    files: [
+      {
+        path: "apps/root.immich.app/src/routes/(shell)/+page.svelte",
+        lines: "37-79",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/routes/(shell)/%2Bpage.svelte#L37-L79",
+      },
+      {
+        path: "apps/root.immich.app/src/lib/components/PageContent.svelte",
+        lines: "1-17",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/lib/components/PageContent.svelte#L1-L17",
+      },
+      {
+        path: "packages/ui/src/lib/components/Heading/Heading.svelte",
+        lines: "23-44",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/packages/ui/src/lib/components/Heading/Heading.svelte#L23-L44",
+      },
+      {
+        path: "common/theme/theme.css",
+        lines: "1-50",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/common/theme/theme.css#L1-L50",
+      },
+    ],
+    deps: [
+      "@immich/ui (workspace package: Logo, Heading, Text, Button, Container, VStack, themeManager)",
+      "tailwind-variants",
+      "@mdi/js",
+      "simple-icons",
+    ],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT, and the pattern is about 40 lines of markup with a three-element glow; the @immich/ui pieces are thin wrappers that map to plain Tailwind, and you supply your own logo and screenshot.",
+    strip: [
+      "Immich logo and the 'Powered by FUTO' stacked lockup (also the source of the glow)",
+      "common/img/screenshot-light.webp and screenshot-dark.webp: Immich UI and the personal photos inside it",
+      "Discord link and icon",
+      "Immich copy",
+      "Google Sans font file bundled in common/theme/fonts (Google's typeface; check its licence before reuse)",
+    ],
+    image: "/sections/immich-photo-product-hero.webp",
+    card: "/sections/immich-photo-product-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1084,
+    extracted: null,
+  },
+  {
     slug: "interior-plank-floor-hero",
     kind: "hero",
     name: "Centred hero on a perspective plank floor",
@@ -1038,6 +1382,141 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "langfuse-corner-box-hero",
+    kind: "hero",
+    name: "Highlighter-marked headline in a stack of corner-bracket boxes",
+    site: {
+      name: "Langfuse",
+      repo: "langfuse/langfuse-docs",
+      url: "https://langfuse.com",
+      sha: "2d787b4",
+      licence: "MIT",
+    },
+    technique:
+      "The hero is three `CornerBox` cells stacked with `-mt-px`/`-mb-px` so they share borders: a stats strip (three bold figures separated by dots), the headline block, and a 6×2 customer logo grid. Every CornerBox has a 1px `#cfcfc9` border and a single `::before` pseudo-element at inset -1px, filled with `--line-cta` (#404039) and masked by four inline 8×8 SVG data-URI masks (one per corner, `mask-position: top left, bottom left, bottom right, top right`), which draws Figma-style corner brackets over the border with no extra DOM; setting a corner's custom property to `none` hides it. The h1 is three `TextHighlight` spans, one per line, each with an absolutely positioned `#FBFF7A` bar `h-[0.76em]` at `top-1/2 -translate-y-[52%]` and `mix-blend-multiply`, so the bar sits behind the x-height and caps and stops above the descenders. Under the headline are a 15px paragraph and three buttons, two of which carry keyboard-shortcut chips (S, D). The page background is a preloaded raster pattern, `hero-bg.png`, which supplies the diagonal hatch patches in the gutters.",
+    whyItWorks:
+      "Two cheap marks, a highlighter bar and corner brackets, give the hero an engineering-spec look without any illustration, and both repeat through the rest of the page. The highlighter covers the whole headline, so it acts as the hero's colour block while the rest of the page stays warm grey.",
+    specs: {
+      layout:
+        "Section column md:max-w-[680px] xl:max-w-[840px], between a left docs rail and a right 'On this page' rail at 1440; hero pt-[60px] at md; headline cell px-8 py-10 with gap-10, items centred; paragraph max-w-xl. Measured height at 1440: 693px.",
+      type: "h1 F37 Analog Medium (commercial) at 35/44/54/68px (≤390/base/md/xl), leading 105%, `[leading-trim:both] [text-edge:cap]`, dlig on, ordinal numerals; body Inter 15px, leading 150%, tracking -0.075px, #6b6b66; stats strip Inter 14px weight 430, tracking -0.26px; Geist Mono for small labels.",
+      colour:
+        "Warm neutrals: surface-bg #f6f6f3, surface-1 #edede8, surface-2 #e5e5e1, line-structure #cfcfc9, line-cta #404039, text #222220 / #3d3d38 / #6b6b66. One accent, highlighter #FBFF7A (multiplied over the background). Primary button near-black.",
+      motion:
+        "Each HomeSection reveals once via IntersectionObserver (rootMargin 0 0 -40px 0, then disconnect): opacity 0→1 and translateY 16px→0 over 700ms, cubic-bezier(0.25,0.1,0.25,1).",
+    },
+    files: [
+      {
+        path: "components/home/Hero.tsx",
+        lines: "11-67",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/Hero.tsx#L11-L67",
+      },
+      {
+        path: "components/ui/text-highlight.tsx",
+        lines: "17-35",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/ui/text-highlight.tsx#L17-L35",
+      },
+      {
+        path: "components/ui/corner-box.tsx",
+        lines: "1-127",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/ui/corner-box.tsx#L1-L127",
+      },
+      {
+        path: "style.css",
+        lines: "851-900",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/style.css#L851-L900",
+      },
+      {
+        path: "components/ui/heading.tsx",
+        lines: "14-33",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/ui/heading.tsx#L14-L33",
+      },
+      {
+        path: "components/home/HomeSection.tsx",
+        lines: "13-44",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/HomeSection.tsx#L13-L44",
+      },
+    ],
+    deps: ["framer-motion (stats strip only)", "Inter and Geist Mono (OFL)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT; CornerBox is CSS masks plus a 127-line component and TextHighlight is under 20 lines, so the only thing you cannot take is the F37 Analog font, which needs an OFL substitute.",
+    strip: [
+      "F37 Analog font file (commercial licence)",
+      "Langfuse headline, description and stats copy",
+      "customer wordmarks in the logo grid (Ramp, Canva, Expedia, Intuit, Cisco and others)",
+      "hero-bg.png pattern image (redraw the hatching as CSS)",
+      "'Onboard with AI' button",
+    ],
+    image: "/sections/langfuse-corner-box-hero.webp",
+    card: "/sections/langfuse-corner-box-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 578,
+    extracted: null,
+  },
+  {
+    slug: "launchui-appear-glow-hero",
+    kind: "hero",
+    name: "CSS-only staggered appear with one warm radial glow under a tilted mockup",
+    site: {
+      name: "Launch UI",
+      repo: "launch-ui/launch-ui",
+      url: "https://www.launchuicomponents.com",
+      sha: "9387bec",
+      licence: "MIT",
+    },
+    technique:
+      "Every hero element uses one CSS keyframe, `appear`: opacity 0 → 1, translateY 1rem → 0, and blur 0.5rem → 0, with the blur already clear at 50%. It runs 0.6s ease-out `forwards`. Elements start at `opacity-0` and stagger with plain Tailwind delays: badge and headline 0ms, lede 100ms, buttons 300ms, mockup 700ms. Under the mockup, a Glow component stacks two `bg-radial` ellipses in the brand orange (256 → 512px tall at 60% width and scale 2.5, plus a 128 → 256px inner one at 40% width and scale 2), from 10% to 60%, at 20% opacity in light mode and 100% in dark. The glow arrives last with `appear-zoom` (scale 0.5 → 1) at 1000ms. The mockup is a tilted product composite. In dark mode the headline is a foreground → muted-foreground clip-text gradient, at 36 → 60 → 96px semibold.",
+    whyItWorks:
+      "It is the minimum viable 'alive' hero: one keyframe, a handful of delays, no JavaScript. The glow is a single warm hue tied to the brand token, not a purple-blue blob, and it sits under the product to light it rather than floating behind the headline.",
+    specs: {
+      layout:
+        "Left-aligned on the live site (centred in the template), lede max-w 740px; the mockup runs full width below with pt-12 and a bottom fade.",
+      type: "Inter. h1 text-4xl → sm:text-6xl → md:text-8xl (36/60/96px), leading-tight, font-semibold, text-balance; lede 16 → 20px medium, muted.",
+      colour:
+        "--brand oklch(66.5% 0.1804 47.04), --brand-foreground oklch(75.77% 0.159 55.91); foreground oklch(0.141 0.005 285.823) (zinc-950); radius 0.625rem.",
+      motion:
+        "`appear` 0.6s ease-out forwards: 0% opacity 0, translateY(1rem), blur(0.5rem); 50% blur(0); 100% opacity 1, translateY(0). Delays: badge 0, h1 0, lede 100ms, buttons 300ms, mockup 700ms. Glow: `appear-zoom` 0.6s ease-out forwards (opacity 0 → 1, scale 0.5 → 1) at 1000ms. The template has no reduced-motion override, so add `motion-reduce:animate-none motion-reduce:opacity-100`.",
+    },
+    files: [
+      {
+        path: "components/sections/hero/default.tsx",
+        lines: "40-129",
+        url: "https://github.com/launch-ui/launch-ui/blob/9387bec/components/sections/hero/default.tsx#L40-L129",
+      },
+      {
+        path: "components/ui/glow.tsx",
+        lines: "1-48",
+        url: "https://github.com/launch-ui/launch-ui/blob/9387bec/components/ui/glow.tsx#L1-L48",
+      },
+      {
+        path: "app/globals.css",
+        lines: "68-118",
+        url: "https://github.com/launch-ui/launch-ui/blob/9387bec/app/globals.css#L68-L118",
+      },
+      {
+        path: "app/globals.css",
+        lines: "118-175",
+        url: "https://github.com/launch-ui/launch-ui/blob/9387bec/app/globals.css#L118-L175",
+      },
+    ],
+    deps: ["react", "tailwindcss 4", "class-variance-authority"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. Pure CSS keyframes plus a 48-line Glow component; bring your own product mockup.",
+    strip: [
+      "Launch UI mockup images",
+      "'Launch UI v2 is out' badge",
+      "Headline copy and the avatar proof row",
+      "Theme-shuffle toolbar (site-only, hidden in the crop)",
+    ],
+    image: "/sections/launchui-appear-glow-hero.webp",
+    card: "/sections/launchui-appear-glow-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 934,
+    extracted: null,
+  },
+  {
     slug: "liquid-glass-slide-hero",
     kind: "hero",
     name: "Minimal hero with WebGL glass slide-to-confirm that turns the page",
@@ -1111,6 +1590,70 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/liquid-glass-slide-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 720,
+    extracted: null,
+  },
+  {
+    slug: "midday-hero-video-dashboard",
+    kind: "hero",
+    name: "Centred serif headline above a dashboard drawing laid over a looping video band",
+    site: {
+      name: "Midday",
+      repo: "midday-ai/midday",
+      url: "https://midday.ai",
+      sha: "5158731",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'A centred text block (pill link, Hedvig Letters Serif h1, 18px sans sub, one inverse CTA, a 14-day-trial note and a row of six 18px MCP-client icons at 40% opacity) sits on `lg:pt-48`. One word of the h1 is wrapped in `<em className="not-italic text-muted-foreground/80">`, so the emphasis is a grey word rather than a gradient or italic. Below it, a `<video autoPlay loop muted playsInline preload="none">` band (`lg:h-[800px] xl:h-[900px]`, object-cover) plays a monochrome grain-gradient clip, with a JPG poster layer on top that fades out (opacity, 1000ms) once the video fires `canplay` or `loadeddata`. A 1600×1200 exported SVG of the dashboard is centred over the video at `lg:max-w-[85%]`; its inline style moves it from `blur(20px) scale(1.02)` to `blur(0px) drop-shadow(0 30px 60px rgba(0,0,0,0.6)) scale(1)` when `onLoad` fires, and the poster image does the same from `blur(12px) scale(1.05)`. The class list also declares `lg:[transform:rotate(-2deg)_skewY(1deg)]`, but the inline `transform: scale(1)` overrides it, so the dashboard renders flat, as the crop shows.',
+    whyItWorks:
+      "The product drawing is the hero image, and the dark grain video behind it gives the flat white UI contrast and depth without a gradient blob or device mockup. The neutral palette and grey emphasis word keep all attention on the headline and the drawing.",
+    specs: {
+      layout:
+        "Text column max-w-3xl centred inside max-w-[1400px], lg:pt-48 (192px), space-y-8 between groups; video band 900px tall at xl, which renders 1248px wide at a 1440 viewport (96px side gutters); dashboard SVG max-w-[85%] (75% at 2xl), centred over the band. Measured section height at 1440: 1756px including the 36px announcement bar and the nav.",
+      type: "h1 Hedvig Letters Serif 400 at 30/36/60/72px (sm/md/lg/xl), 96px at 3xl, leading-[1.1], tracking-tight; sub Hedvig Letters Sans 16→18px, leading-relaxed, max-w-xl, muted-foreground; pill and trial note 12px.",
+      colour:
+        "Neutrals only: background white, foreground hsl(0 0% 7%), muted-foreground hsl(0 0% 38%) (the emphasis word at 80% of that), warm-grey border hsl(45 5% 85%); the video is black-to-grey grain; the CTA is an inverse black button.",
+      motion:
+        "Poster image blur(12px)→0 and scale 1.05→1 over 1000ms ease-in-out on load; poster layer opacity→0 over 1000ms when the video can play; dashboard SVG blur(20px)→0 and scale 1.02→1 over 700ms ease-out on load. The video loops continuously.",
+    },
+    files: [
+      {
+        path: "apps/website/src/components/startpage.tsx",
+        lines: "259-530",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/components/startpage.tsx#L259-L530",
+      },
+      {
+        path: "apps/website/src/components/startpage.tsx",
+        lines: "131-163",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/components/startpage.tsx#L131-L163",
+      },
+      {
+        path: "apps/website/src/app/layout.tsx",
+        lines: "6-31",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/app/layout.tsx#L6-L31",
+      },
+      {
+        path: "apps/website/public/images/dashboard-light.svg",
+        lines: null,
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/public/images/dashboard-light.svg",
+      },
+    ],
+    deps: ["next/image", "next/font/google (Hedvig Letters Serif and Sans, OFL)"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; the layout is simple, but everything that makes it work (the 861KB dashboard SVG, the CDN video and poster) is Midday's own material and must be replaced with your own product drawing and footage.",
+    strip: [
+      "Midday dashboard SVG drawings (dashboard-light.svg, dashboard-dark.svg)",
+      "cdn.midday.ai login-video.mp4 and video-poster-v2.jpg",
+      "Midday sun logo, 'Midday is joining Ramp' pill and announcement bar",
+      "MCP client logos (Claude, ChatGPT, Perplexity, Raycast, Cursor, Manus)",
+      "headline and sub copy",
+      "track() analytics calls",
+    ],
+    image: "/sections/midday-hero-video-dashboard.webp",
+    card: "/sections/midday-hero-video-dashboard.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1464,
     extracted: null,
   },
   {
@@ -1271,6 +1814,81 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/opaline-glass-lens-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 958,
+    extracted: null,
+  },
+  {
+    slug: "openstatus-live-status-hero",
+    kind: "hero",
+    name: "Small monospace headline above a working status-page demo caught mid-incident",
+    site: {
+      name: "OpenStatus",
+      repo: "openstatusHQ/openstatus",
+      url: "https://www.openstatus.dev",
+      sha: "ba75f3f",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "The hero has no art. The landing page renders a `<Prose>` column: an 'Ask' row of AI-assistant buttons with a copy-prompt action, a 20px h1 taken from the MDX front-matter, a one-paragraph description, two buttons ('Get started free' filled, the GitHub link ghost), a muted pricing note, and then `<Demo type=\"status-page\" />`. That demo assembles a full public status page from the product's own `@openstatus/ui` blocks (header with Status / Events / Monitors nav and a 'Get updates' button, a 'Degraded Performance' banner, grouped components with uptime percentages, footer) for a fictional company. `getStatusBarData` builds 45 days of bars ending today from `new Date()`; degraded days are drawn as a 75% green / 25% amber bar so a sub-hour incident stays visible at 45-day scale, and the page sets `revalidate = 3600` so the banner time and dates keep moving. An `<SrOnly>` paragraph describes the demo for screen readers.",
+    whyItWorks:
+      "The first thing below the headline is the product working on a bad day, which is the situation a status-page buyer cares about. The small mono type reads like documentation, so the live demo is the only large element on screen.",
+    specs: {
+      layout:
+        "Single column max-w-5xl (1024px), main px-3 py-3; h1 mb-6; buttons in a row; demo full column width with a 1px border, inner status page padded px-4 with groups gap-5. Measured section at 1440: 872px from the Ask row to the end of the demo.",
+      type: "Commit Mono throughout. h1 20px (text-xl) semibold, tracking-tight, text-balance; first paragraph 16px, leading-6, foreground at 90%; pricing note muted; demo labels 13–15px mono.",
+      colour:
+        "White page, oklch(0.145 0 0) text, black primary button. Colour appears only inside the demo as status: warning oklch(0.77 0.16 70) for the banner (on a pale amber fill), degraded labels and bar segments; success oklch(0.72 0.19 150) for uptime bars and 'Operational'.",
+      motion: "None. The demo's dates change on each hourly revalidation, not by animation.",
+    },
+    files: [
+      {
+        path: "apps/web/src/app/(landing)/page.tsx",
+        lines: "20-47",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/app/(landing)/page.tsx#L20-L47",
+      },
+      {
+        path: "apps/web/src/content/pages/home.mdx",
+        lines: "1-37",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/pages/home.mdx#L1-L37",
+      },
+      {
+        path: "apps/web/src/content/mdx-components/demo/status-page.tsx",
+        lines: "52-147",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/mdx-components/demo/status-page.tsx#L52-L147",
+      },
+      {
+        path: "apps/web/src/data/demo-data.ts",
+        lines: "559-609",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/data/demo-data.ts#L559-L609",
+      },
+      {
+        path: "apps/web/src/styles/globals.css",
+        lines: "210-220",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/styles/globals.css#L210-L220",
+      },
+      {
+        path: "apps/web/src/components/content/site/shell.tsx",
+        lines: "1-33",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/components/content/site/shell.tsx#L1-L33",
+      },
+    ],
+    deps: [
+      "@openstatus/ui status blocks (workspace package)",
+      "@tailwindcss/typography",
+      "Commit Mono (OFL)",
+    ],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; the text part is trivial, and the demo depends on the internal @openstatus/ui status blocks and demo data, so the pattern is really 'embed your own product's live UI with dated sample data'.",
+    strip: [
+      "Pied Piper logo, name and status.piedpiper.dev domain",
+      "openstatus headline, description and pricing copy",
+      "'powered by openstatus' footer and GitHub 9k+ button",
+      "Ask-AI row (Claude, ChatGPT and other assistant icons)",
+    ],
+    image: "/sections/openstatus-live-status-hero.webp",
+    card: "/sections/openstatus-live-status-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 727,
     extracted: null,
   },
   {
@@ -1457,6 +2075,79 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "polar-parallax-panel-hero",
+    kind: "hero",
+    name: "Two-line hero over a dashboard split into three drifting glass panels",
+    site: {
+      name: "Polar",
+      repo: "polarsource/polar",
+      url: "https://polar.sh",
+      sha: "d4ec8af",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The headline is two lines at 30px rising to 36px, weight 400: the product name in the foreground colour, and the claim in muted grey on the line below. There is no gradient text and no italic word. Under it, the real dashboard is cut into three WebP panels (meter list, meter chart, meter details) placed absolutely in a 16:9 stage. A scroll hook throttled to one requestAnimationFrame writes `--shift` (window.scrollY clamped to 0–1200px) onto the stage. The back panel uses `translate: 0 calc(var(--shift, 0px) * 0.07)` and the front panel `* -0.08`, so the layers separate as you scroll while the middle one stays put. The middle panel gets a 1px frame from `p-px` on a grey wrapper, and inside that gap a conic-gradient 'glint' (a 14-degree white sliver at 28% alpha) rotates once every 16s. A 125-degree linear gradient at 3% white fakes glass glare. The stage is cut short with `overflow-y-clip`, and a 60%-height gradient to the page colour sinks the panels into the page.",
+    whyItWorks:
+      "The product is the hero and it moves, but only in response to the reader's own scroll, so it feels alive without asking for attention. Splitting one screenshot into depth layers gives a 3D feel without WebGL. The only loop is a 16s glint that is almost invisible, which is the right volume for a hero that already shows a lot of UI.",
+    specs: {
+      layout:
+        "Left-aligned copy block (items-start), row gap 3xl/4xl. Stage aspect 8/5 (80/42 at md). Panels sit in a 16:9 frame at left 0 / 15.4% / 79.9%, widths 21.3% / 66.3% / 20.1%, top 11% / 4% / 9%.",
+      type: "h1 `heading-m`: PP Neue Montreal (Inter fallback), 30px → 36px at md, line-height 1.25, weight 400, tracking 0. The subtitle is the same size in text-secondary. Body 16px.",
+      colour:
+        "Achromatic. Page hsl(0 0% 3.5%) in dark, white in light. Panel frame bg-gray-200 / polar-800 hsl(0 0% 9.5%), panel shadow-2xl shadow-black/60. The only hues are the product's own blue chart bars and a green +7.6% delta.",
+      motion:
+        "Scroll parallax: `--shift = clamp(scrollY, 0, 1200)px`, written in one requestAnimationFrame per scroll burst from a passive listener. Depth factors: back panel ×0.07, front panel ×-0.08, middle 0. The hook listens to the prefers-reduced-motion media query and removes `--shift` and the listener when it matches. Glint: `@keyframes glint { to { rotate: 360deg } }`, 16s linear infinite, gradient `conic-gradient(from -82deg, transparent 0 338deg, rgba(255,255,255,0.28) 352deg, transparent 360deg)` on a 150%-wide square, `motion-reduce:hidden`. The section fades in once with the page Reveal: opacity 0 → 1, 1000ms ease-out, IntersectionObserver rootMargin `0px 0px -12% 0px`, disconnected after the first hit.",
+    },
+    files: [
+      {
+        path: "clients/apps/web/src/components/Landing/home/Hero.tsx",
+        lines: "1-33",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/Hero.tsx#L1-L33",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/HeroPanels.tsx",
+        lines: "1-98",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/HeroPanels.tsx#L1-L98",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/useScrollShift.ts",
+        lines: "1-45",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/useScrollShift.ts#L1-L45",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/Reveal.tsx",
+        lines: "1-40",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/Reveal.tsx#L1-L40",
+      },
+      {
+        path: "clients/apps/web/src/styles/globals.css",
+        lines: "254-258",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/styles/globals.css#L254-L258",
+      },
+      {
+        path: "clients/packages/orbit/src/tokens/semantics.stylex.ts",
+        lines: "109-115",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/packages/orbit/src/tokens/semantics.stylex.ts#L109-L115",
+      },
+    ],
+    deps: ["react", "tailwindcss 4", "next/image (or <img>)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "About 140 lines across four files, with no animation library: the scroll hook and the glint are a CSS variable and one keyframe. Apache-2.0, so the code can be reused with the licence notice kept. You must supply three panels of your own product; the effect only works with real UI cut into layers.",
+    strip: [
+      "Polar dashboard panel images (agent-runs-*.webp)",
+      "'Meet Polar / Billing for the intelligence era' copy",
+      "Integrate-with logos (Anthropic, OpenAI and others)",
+      "Polar wordmark and the announcement bar",
+      "PP Neue Montreal (a licensed font)",
+    ],
+    image: "/sections/polar-parallax-panel-hero.webp",
+    card: "/sections/polar-parallax-panel-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 942,
+    extracted: null,
+  },
+  {
     slug: "radix-theme-curtain-hero",
     kind: "hero",
     name: "Serif-headline hero beside a scaled live app dashboard, with a diagonal clip-path 'curtain' between six themes",
@@ -1633,6 +2324,139 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "svelte-machine-hero-definition",
+    kind: "hero",
+    name: "Serif hero over a full-width 3D render, followed by a dictionary-entry definition and tilted proof screenshots",
+    site: {
+      name: "Svelte",
+      repo: "sveltejs/svelte.dev",
+      url: "https://svelte.dev",
+      sha: "2f9ffe4",
+      licence: "MIT",
+    },
+    technique:
+      "The hero is a fixed-height box (`calc(20rem + 20vw)` above 50em, with a 62.5% root so 1rem = 10px) whose `::before` paints `radial-gradient(circle at 40% 30%, rgb(235,243,249), rgb(214,222,228))` under a fade to the page background, starting `top: -8rem` so overscroll never shows a cut. A 3795×993 render, served through enhanced-img at 1200/2000/2800/4400 widths in AVIF/WebP/PNG with a separate 2208×936 mobile crop, is absolutely positioned at 100% width. Above 50em the copy is absolute at the page's left content edge, `top: calc(8vw - 2rem)`; the h1 is capped at `max-width: 9em` so it breaks into two lines, and the CTA is uppercase 20px accent text with an arrow, no button. The next block reads like a dictionary entry: a pronunciation SVG sized to the h1 height and sunk `-0.3em` to sit on the baseline, a dark 'adjective' tag whose label is CSS `::after` content ('adj.' below 50em), and a one-line definition. At 60em it becomes a 2-column grid of blurb and screenshots; the two chart screenshots overlap at −1° and −0.7° (the second at 80% width, 22% left, 32% down), sit in greyscale, and on hover regain colour, scale to 1.05 and deepen their drop-shadow over 0.2s.",
+    whyItWorks:
+      "Seven words, a serif voice and one memorable illustration make it read as editorial rather than SaaS. The definition turns the name into the tagline, and the proof is real third-party charts with small unequal tilts that look placed by hand.",
+    specs: {
+      layout:
+        "Container max 1200px with 16/32/48px side padding; hero height calc(20rem + 20vw) (488px at 1440), copy column clamp(600px, 50vw, 800px); definition block 2 columns from 60em with a 40px column gap and 40px row gap; screenshots in a 16:10 box raised 7em from 71.25em",
+      type: "Hero h1 DM Serif Display 500 at 54px/64.8px (36px below 50em); body Georgia 18px/27px; CTA Fira Sans 20px uppercase; definition Fira Sans 16px, tag 13px uppercase",
+      colour:
+        "Accent hsl(12 93% 43%) for the CTA (the pronunciation SVG is drawn in the same orange); ink hsl(0 0% 8%/15%/40%/50%); backgrounds hsl(0 0% 100%) to 95%; hero sweep rgb(235,243,249) → rgb(214,222,228) fading to white",
+      motion:
+        "Hover only, gated by @media not (hover: none): screenshots scale 1.05, drop-shadow grows from 1.6rem to 2.4rem blur, grayscale(1) → grayscale(0), all 0.2s",
+    },
+    files: [
+      {
+        path: "apps/svelte.dev/src/routes/_home/Hero.svelte",
+        lines: "1-162",
+        url: "https://github.com/sveltejs/svelte.dev/blob/2f9ffe4/apps/svelte.dev/src/routes/_home/Hero.svelte#L1-L162",
+      },
+      {
+        path: "apps/svelte.dev/src/routes/_home/Testimonials.svelte",
+        lines: "1-214",
+        url: "https://github.com/sveltejs/svelte.dev/blob/2f9ffe4/apps/svelte.dev/src/routes/_home/Testimonials.svelte#L1-L214",
+      },
+      {
+        path: "apps/svelte.dev/src/routes/+page.svelte",
+        lines: "20-58",
+        url: "https://github.com/sveltejs/svelte.dev/blob/2f9ffe4/apps/svelte.dev/src/routes/+page.svelte#L20-L58",
+      },
+      {
+        path: "packages/site-kit/src/lib/styles/tokens/typography.css",
+        lines: "1-65",
+        url: "https://github.com/sveltejs/svelte.dev/blob/2f9ffe4/packages/site-kit/src/lib/styles/tokens/typography.css#L1-L65",
+      },
+      {
+        path: "packages/site-kit/src/lib/styles/tokens/colours.css",
+        lines: "8-29",
+        url: "https://github.com/sveltejs/svelte.dev/blob/2f9ffe4/packages/site-kit/src/lib/styles/tokens/colours.css#L8-L29",
+      },
+    ],
+    deps: ["@sveltejs/enhanced-img"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Two small MIT-licensed Svelte components with scoped CSS; the structure works with any wide image, and only the render, pronunciation art and chart screenshots are brand material.",
+    strip: [
+      "Svelte 3D machine render",
+      "Svelte logo and product name",
+      "Pronunciation SVG and definition copy",
+      "Stack Overflow and State of JS chart screenshots",
+      "'web development for the rest of us' copy",
+    ],
+    image: "/sections/svelte-machine-hero-definition.webp",
+    card: "/sections/svelte-machine-hero-definition.card.webp",
+    imageWidth: 1200,
+    imageHeight: 885,
+    extracted: null,
+  },
+  {
+    slug: "thunderbird-chevron-hero",
+    kind: "hero",
+    name: "Black hero with a one-word gradient headline, bottom-anchored product render and a chevron divider",
+    site: {
+      name: "Thunderbird",
+      repo: "thunderbird/thunderbird-website",
+      url: "https://www.thunderbird.net",
+      sha: "7743bee",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "The page header is a grid with `min-height: 80vh` and two background layers: the product render through `image-set()` (AVIF, WebP, PNG) sized `auto 80vh` and anchored bottom centre, over `linear-gradient(to top, ink-90 #1a1838, black 80%)`. The copy container uses `padding-block: 25vh 40vh`, so the text sits in the upper third and the render fills the bottom. Only the first word of the tagline is wrapped in `.txt-gradient` (blue #2493ef → purple #a855f7 with `background-clip: text`), and the tagline and sub-copy use `text-wrap: balance`. The hero ends on an inline SVG mask (`M0 0L960 56.7241L1920 0V75H0V0Z`, viewBox 1920×75) absolutely positioned at the bottom, filled with `currentColor` set to the next section's background, with `filter: drop-shadow(0 -2px 0 var(--separator-color))` drawing a 2px hairline along the V.",
+    whyItWorks:
+      "One gradient word gives the headline its colour and sets up a pattern the rest of the page repeats in every section heading. The shallow V notch closes the dark hero, points down the page and costs one 3-line SVG.",
+    specs: {
+      layout:
+        "Header min-height 80vh, grid place-items center; container padding-block 25vh 40vh, gap 20px; copy max-inline-size 50.5rem (808px), sub-copy 30rem (480px); chevron mask 75px tall, full width, at the bottom",
+      type: "Tagline in Metropolis, 6rem base with a clamp(44px, 7.5vw, 80px) token (98px measured at 1440), line-height 1, balanced; sub-copy 22.4px/1.4 at weight 300 with strong at 500; body Inter var",
+      colour:
+        "Black → ink-90 #1a1838 background, gray-20 #e4e4e7 text, gradient word #2493ef → #a855f7, chevron filled with the next section's white and edged with gray-20",
+      motion: "None",
+    },
+    files: [
+      {
+        path: "sites/www.thunderbird.net/index.html",
+        lines: "21-43",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/sites/www.thunderbird.net/index.html#L21-L43",
+      },
+      {
+        path: "assets/less/pages/home.less",
+        lines: "1-53",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/pages/home.less#L1-L53",
+      },
+      {
+        path: "assets/less/new/layout.less",
+        lines: "361-434",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/layout.less#L361-L434",
+      },
+      {
+        path: "media/svg/mask.svg",
+        lines: "1-3",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/media/svg/mask.svg#L1-L3",
+      },
+      {
+        path: "assets/less/new/sizing.less",
+        lines: "14-19",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/sizing.less#L14-L19",
+      },
+    ],
+    deps: ["less (or translate the few rules to CSS)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "A handful of Less rules and a 3-line SVG; the template carries an MPL-2.0 header (there is no root LICENSE), so copied files stay MPL-2.0, and the token sizes disagree with what renders, so take the measured values.",
+    strip: [
+      "Thunderbird app render (banner-high-res)",
+      "Thunderbird logo, wordmark and product name",
+      "'Free Your Inbox' copy",
+    ],
+    image: "/sections/thunderbird-chevron-hero.webp",
+    card: "/sections/thunderbird-chevron-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 875,
+    extracted: null,
+  },
+  {
     slug: "turborepo-speed-gauge-hero",
     kind: "hero",
     name: "Split hero with a spring-driven SVG speed gauge",
@@ -1681,6 +2505,149 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/turborepo-speed-gauge-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 562,
+    extracted: null,
+  },
+  {
+    slug: "twenty-hero-app",
+    kind: "hero",
+    name: "Centred serif/sans hero over a halftone photo, with a life-size app window",
+    site: {
+      name: "Twenty",
+      repo: "twentyhq/twenty",
+      url: "https://twenty.com",
+      sha: "1f02081",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "The headline is one translatable string, 'Build your Enterprise CRM *at AI Speed*'. parseHeadingNotation splits it on asterisks, and the starred span switches from the light Aleo serif (-0.02em tracking) to Host Grotesk (-0.04em), with text-wrap: balance instead of manual line breaks. Behind it, HeroBackdrop mounts a WebGL halftone of a bridge photo (hero-bridge.webp). Dashes grow from the photo's dark areas (applyToDarkAreas, scale 12, width 0.34) in brand blue, and a pointer light (radius 0.14, intensity 0.8) lifts the dashes under the cursor while the copy block opts out via [data-halftone-exclude]. The mount bleeds 40px past every edge (inset: -40px, size calc(100% + 80px)) and sits at opacity 0 until onFirstFrame fires, then fades in over 600ms, so an empty canvas never shows. A radial glow, radial-gradient(ellipse 80% 60% at 50% 40%, rgba(245,243,240,.6), transparent 70%), sits under the copy. Below it, the product renders as a live React AppPreview in a stage fixed at 1040x676. The stage is centred with margin-left: max(0px, calc((100% - 1040px) / 2)), so on narrow screens it anchors at the gutter and bleeds off the right instead of shrinking.",
+    whyItWorks:
+      "The art and the proof are split cleanly: one-ink halftone dashes set the mood at the edges, and the real app at true size carries the claim in the centre. The two-family headline adds voice with no extra decoration.",
+    specs: {
+      layout:
+        "centred stack with 32px gaps; heading measure 672px, body measure 591px; CTAs 12px apart; 68px from CTAs to the 1040x676 app stage; hero rhythm 48px top and bottom; section 1109px tall at 1440",
+      type: "h1 headingLg 60/66px desktop, 40/46 mobile, Aleo 300 with Host Grotesk accent span; body 16px/1.55, muted; buttons Azeret Mono uppercase",
+      colour:
+        "muted surface #f4f4f4, ink #1c1c1c, halftone dashes #4a38f5, glow rgba(245,243,240,.6); app window shadow 0 10px 64px rgba(0,0,0,.2), 20px radius",
+      motion:
+        "backdrop opacity 0 to 1 over 600ms after its first rendered frame; pointer light on the dash field (follow 0.38, damping 0.82, fade-in 18, fade-out 7); no wave animation",
+    },
+    files: [
+      {
+        path: "packages/twenty-website/src/sections/home-hero/HomeHero.tsx",
+        lines: "15-113",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/home-hero/HomeHero.tsx#L15-L113",
+      },
+      {
+        path: "packages/twenty-website/src/sections/home-hero/HeroBackdrop.tsx",
+        lines: "11-42",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/home-hero/HeroBackdrop.tsx#L11-L42",
+      },
+      {
+        path: "packages/twenty-website/src/sections/home-hero/hero-backdrop-config.ts",
+        lines: "48-95",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/home-hero/hero-backdrop-config.ts#L48-L95",
+      },
+      {
+        path: "packages/twenty-website/src/ui/heading-notation.ts",
+        lines: "6-35",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/ui/heading-notation.ts#L6-L35",
+      },
+      {
+        path: "packages/twenty-website/src/ui/Heading.tsx",
+        lines: "13-80",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/ui/Heading.tsx#L13-L80",
+      },
+      {
+        path: "packages/twenty-website/src/platform/visuals/halftone/halftone-pass-shader.ts",
+        lines: "40-150",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/platform/visuals/halftone/halftone-pass-shader.ts#L40-L150",
+      },
+    ],
+    deps: ["three", "@linaria/react", "@lingui/core"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it. The backdrop also depends on Twenty's own three.js halftone runtime, although a pre-rendered halftone image would get close.",
+    strip: [
+      "Twenty app mock, its sample data and the customer and founder names in it",
+      "bridge photo (hero-bridge.webp)",
+      "Twenty logo and wordmark",
+      "headline and body copy",
+      "brand blue #4a38f5 as the dash ink",
+    ],
+    image: "/sections/twenty-hero-app.webp",
+    card: "/sections/twenty-hero-app.card.webp",
+    imageWidth: 1200,
+    imageHeight: 978,
+    extracted: null,
+  },
+  {
+    slug: "zen-painted-product-hero",
+    kind: "hero",
+    name: "Centred serif headline over a product recording set on a classical painting",
+    site: {
+      name: "Zen Browser",
+      repo: "zen-browser/www",
+      url: "https://zen-browser.app",
+      sha: "9769d7c",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "A centred `<header>` (`py-16 lg:py-32`, `gap-6 lg:gap-12`) stacks a two-line Junicode h1, a two-line sub, two buttons and a row of social icons, then a full-container `<video>` (`rounded-xl`). The h1 is built from an i18n array: each word is a `<b class=\"font-normal\">` and the highlighted one also gets `text-coral italic`, which global.css remaps to a separate 5 KB `Junicode-Italic` subset with `font-style: normal` and `font-feature-settings: 'swsh' 0`, so the italic is a different cut rather than a synthetic slant and has no swashes. The visual is a screen recording of the browser floating over a Baroque ceiling fresco, served by a 19-line `Video.astro` as `preload=\"none\"` with `poster.webp`, then `video.webm` and `video.mp4` sources, `autoplay loop muted playsinline`. Every element starts inline at `opacity:0.001; translateY(20px); blur(4px)` so nothing flashes before JS, and anime.js `animate()` brings them in over 300ms with a 150ms stagger and `cubicBezier(0.25,0.1,0.25,1)`, autoplayed by `onScroll({ target: '#header' })`; the icon row stops at opacity 0.8.",
+    whyItWorks:
+      "The headline is a 128px book serif on a paper-coloured ground, and the product recording sits on an old painting, so type and image share one period look while the browser window stays the subject. Coral is used for one word only, which makes the italic the single accent in the hero.",
+    specs: {
+      layout:
+        "Centred column; header py-16 lg:py-32 (128px) with gap-12 between copy and video; container max-width 1280px at >=80rem with 2rem gutters, so the video is 1216px wide at 1440; video rounded-xl (12px); buttons in a row with gap-6",
+      type: "h1 Junicode (variable, subset woff2) 128px/128px at lg (text-5xl md:text-7xl lg:text-9xl), words weight 400, text-balance; highlighted word Junicode-Italic 400 with swsh off; sub Bricolage Grotesque 16/24 weight 500; buttons rounded-xl px-6 py-4",
+      colour:
+        "Paper #f2f0e3 page, ink #2e2e2e, coral #f76f53 on the italic word only; primary button bg #2e2e2e with paper text and shadow-lg, secondary button rgba(0,0,0,.05); every other colour comes from the painting in the video",
+      motion:
+        "anime.js v4: opacity 0.001->1 (icons ->0.8), translateY 20->0, blur 4px->0, 300ms, stagger 150ms, cubicBezier(0.25,0.1,0.25,1), started by onScroll on #header; buttons hover:scale-[1.02] active:scale-[0.98] over 150ms; the video loops",
+    },
+    files: [
+      {
+        path: "src/components/Hero.astro",
+        lines: "20-107",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Hero.astro#L20-L107",
+      },
+      {
+        path: "src/components/Video.astro",
+        lines: "1-19",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Video.astro#L1-L19",
+      },
+      {
+        path: "src/components/Title.astro",
+        lines: "1-10",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Title.astro#L1-L10",
+      },
+      {
+        path: "src/styles/global.css",
+        lines: "39-115",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/styles/global.css#L39-L115",
+      },
+      {
+        path: "src/components/Button.astro",
+        lines: "19-35",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Button.astro#L19-L35",
+      },
+    ],
+    deps: [
+      "animejs",
+      "@fontsource/bricolage-grotesque",
+      "Junicode (OFL, self-hosted subset woff2)",
+    ],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The markup, CSS and animation are about 120 lines and easy to port, but the hero depends on a product screen recording, which you must make yourself; copied files stay under MPL-2.0's file-level copyleft.",
+    strip: [
+      "public/media/hero-video recording (video.webm, video.mp4, poster.webp): Zen's own capture of its UI over the painting, including a third-party site (Alcove) shown in the window",
+      "Zen copy ('welcome to a calmer internet', 'Beta is now available!', 'Support Us')",
+      "social icon links",
+    ],
+    image: "/sections/zen-painted-product-hero.webp",
+    card: "/sections/zen-painted-product-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1311,
     extracted: null,
   },
   {
@@ -1763,6 +2730,77 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/astryx-live-preview-bento.card.webp",
     imageWidth: 1200,
     imageHeight: 637,
+    extracted: null,
+  },
+  {
+    slug: "betterauth-numbered-feature-cells",
+    kind: "bento",
+    name: "Nine numbered hairline cells, each with a tiny working UI strip",
+    site: {
+      name: "Better Auth",
+      repo: "better-auth/better-auth",
+      url: "https://better-auth.com",
+      sha: "c619e44",
+      licence: "MIT",
+    },
+    technique:
+      "A 3×3 grid inside one `border-foreground/[0.08]` box. Cells are divided with border-b / border-r computed from the index so lines never double, and small '+' crosshairs mark the inner intersections. Each cell has a mono index (01–09), a 14px medium headline ending in a full stop, two lines of muted copy, and a one-row strip in the product's own vocabulary: framework logos that bounce in sequence on hover, an email + password field pair, social sign-in buttons, an avatar stack with role chips, an SSO connector chain, method chips on a marquee, a terminal line `$ agent.auth() → sk-····· ✓` with a blinking caret, blocked / challenged / allowed status pills, and an activity log ('John created a session 10:48 AM') on a 20s marquee. Hovering a cell lifts it 2px and tints it to foreground/2%.",
+    whyItWorks:
+      "This is the 'bento with live demos' done with restraint: every cell is the same size, the demos are one line high and use real product nouns, and most motion only fires on hover. The numbering and crosshairs give a technical, spec-sheet feel without any gradient or glow.",
+    specs: {
+      layout:
+        "grid-cols-1 sm:2 md:3 with one outer border and internal borders by index; cell p-4 lg:p-5, min-h 100px; '+' marks absolutely positioned at the grid crossings.",
+      type: "Index Geist Mono 11px at foreground/40; headline 14px medium; body 14px muted, 10–14 words; strips use 10–11px mono chips with 1px borders.",
+      colour:
+        "Monochrome. The status pills are the only colour (red / amber / green at low alpha, each with a text label); brand-coloured framework logos sit at 90% opacity.",
+      motion:
+        "Cell hover: framer-motion `whileHover={{ y: -2 }}`, 0.2s easeOut, plus bg foreground/[0.02]. Logo bounce: `@keyframes icon-bounce` 0 → -4px at 40% → 1px at 70% → 0, 0.4s ease-out on `group-hover/card` only, delays 0 / 50 / 100 / 150 / 200 / 250 / 300ms across the seven marks. Log strip: `marquee 20s linear infinite` on a doubled track (translateX to -50%); method chips use the 15s `animate-marquee`. Caret: `blink 1s step-end infinite`. The cells use transition-all; prefer named properties.",
+    },
+    files: [
+      {
+        path: "docs/components/landing/hero-readme.tsx",
+        lines: "1195-1300",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-readme.tsx#L1195-L1300",
+      },
+      {
+        path: "docs/components/landing/hero-readme.tsx",
+        lines: "1340-1420",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-readme.tsx#L1340-L1420",
+      },
+      {
+        path: "docs/components/landing/hero-readme.tsx",
+        lines: "1720-1790",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-readme.tsx#L1720-L1790",
+      },
+      {
+        path: "docs/app/globals.css",
+        lines: "83-95",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/app/globals.css#L83-L95",
+      },
+      {
+        path: "docs/app/globals.css",
+        lines: "189-203",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/app/globals.css#L189-L203",
+      },
+      {
+        path: "docs/app/globals.css",
+        lines: "315-326",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/app/globals.css#L315-L326",
+      },
+    ],
+    deps: ["react", "framer-motion", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT. The grid and border logic lift out in about 80 lines. Each mini strip is bespoke and lives inside a 2,300-line file, so rebuild the strips for your own feature nouns rather than copy them.",
+    strip: [
+      "Framework and provider logos",
+      "Better Auth feature copy",
+      "Sample user names in the log strip",
+    ],
+    image: "/sections/betterauth-numbered-feature-cells.webp",
+    card: "/sections/betterauth-numbered-feature-cells.card.webp",
+    imageWidth: 1200,
+    imageHeight: 795,
     extracted: null,
   },
   {
@@ -1852,6 +2890,73 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/ericwu-glass-bento.card.webp",
     imageWidth: 1200,
     imageHeight: 1140,
+    extracted: null,
+  },
+  {
+    slug: "firefox-mascot-bento",
+    kind: "bento",
+    name: "Three-card bento with 128px radii: tall lavender product card, dark mascot card and a yellow pill callout",
+    site: {
+      name: "Firefox",
+      repo: "mozmeao/springfield",
+      url: "https://www.firefox.com",
+      sha: "86edd0b",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "From the md breakpoint, `.fl-card-gallery-grid` is a two-column grid with areas 'main secondary' / 'main callout', so a tall main card spans both rows on the left. The main card (soft purple) has a text block over a fixed-height figure row (338px at md, 546px at lg) where a product screenshot is `object-fit: cover` from the top left, has no right padding and is sized at 103% height so it bleeds off the card's edge. The secondary card is forced into the dark theme (rgb(21,2,38)) and its figure row (225px, then 324px) holds the mascot with `object-fit: contain` anchored to the bottom. The callout card is a yellow gradient pill with `border-radius: 150px` and `max-inline-size: max(450px, 80%)` (570px cap at lg), centred, with balanced text. Card headings put a 36px white circular icon chip beside the title, and card radius steps 48px → 80px (md) → 128px (lg) while padding steps 32px → 48px → 80px.",
+    whyItWorks:
+      "The radii are big enough that the cards read as soft shapes rather than boxes, and three different fills (lavender, near-black purple, yellow) give rhythm without leaving one palette. The callout's pill shape and smaller width make it read as an aside to the two main cards.",
+    specs: {
+      layout:
+        "Grid 1fr 1fr, areas 'main secondary' / 'main callout', gap 16px; card padding 32px → 48px (md) → 80px (lg); card radius 48px → 80px → 128px; callout radius 150px, max width max(450px, 80%) capped at 570px; main image row 338px (md) / 546px (lg), secondary image row 225px / 324px",
+      type: "Section heading in the condensed headline face at about 56px; card headings 32px with a 36px icon chip (18px icon); 12px uppercase superheading; body 16px",
+      colour:
+        "Main card soft purple rgb(241,231,248) with purple bullets; secondary card rgb(21,2,38) with white text; callout linear-gradient(180deg, #fff04f 0%, #ffba4a 84%) with dark text; page white",
+      motion: "None",
+    },
+    files: [
+      {
+        path: "springfield/cms/templates/components/card-gallery.html",
+        lines: "10-50",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/springfield/cms/templates/components/card-gallery.html#L10-L50",
+      },
+      {
+        path: "springfield/cms/templates/cms/blocks/sections/card-gallery.html",
+        lines: "11-85",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/springfield/cms/templates/cms/blocks/sections/card-gallery.html#L11-L85",
+      },
+      {
+        path: "media/css/cms/components/flare-card-gallery.css",
+        lines: "11-223",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/components/flare-card-gallery.css#L11-L223",
+      },
+      {
+        path: "media/css/cms/flare-theme.css",
+        lines: "237-279",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/flare-theme.css#L237-L279",
+      },
+      {
+        path: "media/css/cms/variables/flare-light-theme.css",
+        lines: "54-75",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/variables/flare-light-theme.css#L54-L75",
+      },
+    ],
+    deps: ["postcss-custom-media (for the --viewport-* custom media queries)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The grid and card CSS is self-contained, but it is MPL-2.0 (copied files stay under that licence), the markup is a Jinja/Wagtail block with CMS-held copy and images, and both card images are brand art you need to replace.",
+    strip: [
+      "Kit the fox meditating on clouds",
+      "Firefox browser screenshot in the main card",
+      "Firefox logo and product name",
+      "Mozilla Headline and Mozilla Text fonts",
+      "Card copy ('Built to benefit billions, not billionaires' and the card text)",
+    ],
+    image: "/sections/firefox-mascot-bento.webp",
+    card: "/sections/firefox-mascot-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1016,
     extracted: null,
   },
   {
@@ -1993,6 +3098,78 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/hextaui-live-demo-bento.card.webp",
     imageWidth: 1200,
     imageHeight: 1408,
+    extracted: null,
+  },
+  {
+    slug: "langfuse-all-the-tools",
+    kind: "bento",
+    name: "Tool bento of hairline cards with axonometric line drawings and hover corner brackets",
+    site: {
+      name: "Langfuse",
+      repo: "langfuse/langfuse-docs",
+      url: "https://langfuse.com",
+      sha: "2d787b4",
+      licence: "MIT",
+    },
+    technique:
+      "The section stacks three rows of `ChipCard` links 8px apart (`gap-2`): one full-width card for the newest tool with a two-column inner grid (text left, a 220px-tall visual right), then a row of three (`xl:grid-cols-3`), then a row of four (`grid-cols-2 xl:grid-cols-4`), followed by a customer-story strip. Each card is a 1px `#cfcfc9` border, 2px radius, `#f6f6f3` fill, with a 15px title and a 14px description at the top (`relative z-10`) and an illustration pulled up underneath with `-mt-[20%]`, so the drawing tucks behind the text. The illustrations are axonometric line drawings of product UI in grey with small colour accents: seven are PNGs in `img/tools/`, and the gateway visual is an inline SVG that projects a flat layout with `matrix(0.866 -0.4 0.5 0.69 40 270)`. On hover a card fills with the 315° hatch, four 8px corner brackets fade in (`corner-box-corners--hover`, opacity 0→1 over 0.2s), and a 'Read more' tooltip, rendered in a portal, follows the pointer at a 12px offset.",
+    whyItWorks:
+      "All eight drawings share one projection and one stroke style, so they read as a set and the grid looks calm despite eight different features. The brackets and hatch appear only on hover, so the resting grid is just hairlines and the hover state is clearly 'this is a link'.",
+    specs: {
+      layout:
+        "Section pt-[120px] in the 840px column; heading block mb-10, intro max-w-[46ch]; rows: 1 full-width card, 3 cards (max-h 337px at xl), 4 cards (min-h and max-h 277px at xl); 8px gaps; card text p-4 with gap-1; images object-contain, w-full. Measured height at 1440 including the customer strip: 1155px.",
+      type: "Heading F37 Analog Medium 32px, leading 115%, with 'one integrated platform.' highlighted; intro Inter 15px/150%; card titles Inter 15px medium #3d3d38; descriptions 14px, leading 150%, tracking -0.07px, #6b6b66; drawings use mono labels; 'NEW' tag Geist Mono 10px uppercase on #fbff81.",
+      colour:
+        "Warm neutrals (#f6f6f3 cards, #cfcfc9 borders, #404039 brackets); drawings are grey linework with small orange cost figures and green status dots; highlighter #FBFF7A on the heading.",
+      motion:
+        "Hover hatch (repeating-linear-gradient 315deg, 2px/4px, rgba(108,103,96,0.1)) with transition-[background] 180ms ease-out declared; corner brackets opacity 0→1 over 0.2s ease; cursor-following tooltip; section reveal once on scroll, 700ms.",
+    },
+    files: [
+      {
+        path: "components/home/AllTheTools.tsx",
+        lines: "17-221",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/AllTheTools.tsx#L17-L221",
+      },
+      {
+        path: "components/ui/chip-card.tsx",
+        lines: "19-125",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/ui/chip-card.tsx#L19-L125",
+      },
+      {
+        path: "components/home/AiGatewayVisual.tsx",
+        lines: "1-30",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/AiGatewayVisual.tsx#L1-L30",
+      },
+      {
+        path: "style.css",
+        lines: "633-650",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/style.css#L633-L650",
+      },
+      {
+        path: "style.css",
+        lines: "851-900",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/style.css#L851-L900",
+      },
+      {
+        path: "components/home/img/tools/observability.png",
+        lines: null,
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/img/tools/observability.png",
+      },
+    ],
+    deps: ["next/image", "react-dom (createPortal for the tooltip)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT; ChipCard and the grid are plain React and CSS, but the eight axonometric drawings are Langfuse's own artwork, so you need to draw your own set in a single projection for it to hold together.",
+    strip: [
+      "the seven tool PNG drawings and the AI Gateway SVG visual",
+      "tool names and descriptions",
+      "customer-story strip (Canva and other logos, quote)",
+      "F37 Analog heading font",
+    ],
+    image: "/sections/langfuse-all-the-tools.webp",
+    card: "/sections/langfuse-all-the-tools.card.webp",
+    imageWidth: 1200,
+    imageHeight: 963,
     extracted: null,
   },
   {
@@ -2595,6 +3772,66 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: "agent-loop-pipeline",
   },
   {
+    slug: "immich-alternating-feature-bands",
+    kind: "features",
+    name: "Equal-height feature bands that alternate tint and image side",
+    site: {
+      name: "Immich",
+      repo: "immich-app/static-pages",
+      url: "https://immich.app",
+      sha: "39ab11e",
+      licence: "MIT",
+    },
+    technique:
+      "Each feature is a `FeatureHighlight` with two Svelte snippets, `label` (h3, text, optional extras) and `media`. A single `reverse` prop does two jobs: it passes `color='secondary'` instead of `'primary'` to `FeatureContainer`, which switches the full-bleed band from `bg-primary-50` to `bg-light`, and it adds `lg:order-2` to the text column so the image moves to the left. `FeatureContainer` wraps a `PageContent` band (`p-4 md:p-6 lg:p-8`) around a centred large `Container` whose inner div is fixed at `lg:h-112` with `my-8 lg:my-0`, so every band is the same height whatever image it holds. Inside, the layout is `flex flex-col gap-12 lg:grid lg:grid-cols-2`, the text column is `my-auto`, and the media column centres an `object-scale-down` image. The page uses it three times (normal, reverse, normal), giving tinted, white, tinted.",
+    whyItWorks:
+      "One boolean gives both the zig-zag and the colour rhythm, so the bands cannot drift out of step, and the fixed height keeps tall phone shots and a wide photo on the same cadence. The face-recognition band uses a real event photo with face tags, which explains the feature faster than a description.",
+    specs: {
+      layout:
+        "Full-bleed bands; content max-width 64rem (1088px at the 17px root); lg:p-8 (34px) band padding; inner height lg:h-112 = 28rem (476px); lg:grid-cols-2 with gap-12; text my-auto",
+      type: "Google Sans; h3 Heading size large = text-4xl at md (38.25px) leading-none tracking-tight bold, mb-2; body Text size large; 25-35 words per band",
+      colour:
+        "Bands alternate bg-primary-50 (measured rgb(238 242 254)) and white; ink near-black; no other accent",
+      motion: "None",
+    },
+    files: [
+      {
+        path: "apps/root.immich.app/src/lib/components/FeatureHighlight.svelte",
+        lines: "1-22",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/lib/components/FeatureHighlight.svelte#L1-L22",
+      },
+      {
+        path: "apps/root.immich.app/src/lib/components/FeatureContainer.svelte",
+        lines: "1-23",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/lib/components/FeatureContainer.svelte#L1-L23",
+      },
+      {
+        path: "apps/root.immich.app/src/lib/components/PageContent.svelte",
+        lines: "1-17",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/lib/components/PageContent.svelte#L1-L17",
+      },
+      {
+        path: "apps/root.immich.app/src/routes/(shell)/+page.svelte",
+        lines: "81-136",
+        url: "https://github.com/immich-app/static-pages/blob/39ab11e/apps/root.immich.app/src/routes/(shell)/%2Bpage.svelte#L81-L136",
+      },
+    ],
+    deps: ["@immich/ui (Container, Heading, Text)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT, and it is three small components (22, 23 and 17 lines) whose only dependency is a Container that maps to max-w-screen-lg mx-auto.",
+    strip: [
+      "feature-mobile.webp, feature-sharing.webp, feature-facial-recognition.webp (Immich UI; the last is a photo of real people at a FUTO event)",
+      "Google Play and App Store badges and the app QR code",
+      "Immich copy",
+    ],
+    image: "/sections/immich-alternating-feature-bands.webp",
+    card: "/sections/immich-alternating-feature-bands.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1358,
+    extracted: null,
+  },
+  {
     slug: "keyframery-motion-picker",
     kind: "features",
     name: "Motion style picker that retimes the whole page",
@@ -2654,6 +3891,78 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/keyframery-motion-picker.card.webp",
     imageWidth: 1200,
     imageHeight: 775,
+    extracted: null,
+  },
+  {
+    slug: "langfuse-platform-diagram",
+    kind: "features",
+    name: "Architecture diagram drawn with HTML boxes, 1px connector lines and 8px arrowheads",
+    site: {
+      name: "Langfuse",
+      repo: "langfuse/langfuse-docs",
+      url: "https://langfuse.com",
+      sha: "2d787b4",
+      licence: "MIT",
+    },
+    technique:
+      "Under a 32px heading ('Every AI call.' highlighted) the diagram is a five-column CSS grid, `grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)_44px_minmax(0,1.2fr)]`: a sources node (three use cases with 24px integration-icon tiles), a split connector, a middle column of two stacked nodes (SDKs / OpenTelemetry and the AI Gateway) in `grid-rows-2 gap-4`, a merge connector, and a destination node listing the product's features as bordered chips. The 44px connector columns are not SVG: they are absolutely positioned 1px `<span>`s placed with `calc()` (rows at `25% - 4.5px` and `75%`, midpoint at `50% - 0.5px`) so they land on the centres of the stacked nodes, a 5px square junction, and 8px arrowheads that are drawn as separate paths per direction rather than a rotated triangle, which keeps the tips crisp. Every node is a CornerBox with `hoverStripes`, so hovering fills it with the 315° hatch. Between md and xl the 840px layout is scaled with CSS `zoom: calc(680/840)`, which also shrinks the layout box; below md a separate stacked version uses vertical arrows, and an `sr-only` figcaption describes the whole flow in a sentence.",
+    whyItWorks:
+      "It explains where the product sits in a system with the same boxes, lines and type as the rest of the page, so it reads as part of the document rather than an inserted graphic. Because it is HTML, every node is a real link and the text stays sharp and searchable.",
+    specs: {
+      layout:
+        "Section pt-[120px] in the 840px column; heading block mb-10 with gap-4; diagram grid 1fr / 44px / 1fr / 44px / 1.2fr; nodes p-3 sm:p-4 (sources and destination p-4 with divide-y rules); feature chips gap-1.5; access row grid-cols-4. Measured height at 1440: 690px.",
+      type: "Heading F37 Analog Medium 32px, leading 115%; intro Inter 15px/150%, max-w-[60ch]; node titles 15px medium #222220; details 13px leading-snug tracking -0.2px #6b6b66; eyebrows ('observe', 'manage', 'evaluate') Geist Mono 10px; feature chips 13px; access chips mono 12px on #333333.",
+      colour:
+        "Warm neutrals as in the rest of the page; connectors and arrowheads #404039; highlighter #FBFF7A on the heading phrase and as the fill of the 'new' tag and the agent icon tile; dark #333333 access chips are the only dark fills.",
+      motion:
+        "Hover: nodes and chips switch to a repeating-linear-gradient(315deg) hatch (2px base, line at 4px, rgba(108,103,96,0.1)), with `transition-[background] duration-180 ease-out` declared. Section reveal on scroll: 700ms opacity and 16px rise, once.",
+    },
+    files: [
+      {
+        path: "components/home/PlatformOverview.tsx",
+        lines: "455-481",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/PlatformOverview.tsx#L455-L481",
+      },
+      {
+        path: "components/home/PlatformOverview.tsx",
+        lines: "159-319",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/PlatformOverview.tsx#L159-L319",
+      },
+      {
+        path: "components/home/PlatformOverview.tsx",
+        lines: "321-418",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/PlatformOverview.tsx#L321-L418",
+      },
+      {
+        path: "components/home/diagram-arrows.tsx",
+        lines: "1-90",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/home/diagram-arrows.tsx#L1-L90",
+      },
+      {
+        path: "components/ui/corner-box.tsx",
+        lines: "80-127",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/components/ui/corner-box.tsx#L80-L127",
+      },
+      {
+        path: "style.css",
+        lines: "633-650",
+        url: "https://github.com/langfuse/langfuse-docs/blob/2d787b4/style.css#L633-L650",
+      },
+    ],
+    deps: ["lucide-react", "next/image"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and pure HTML/CSS with no diagram library; rewrite the node contents for your own system and keep the connector and arrowhead primitives as they are.",
+    strip: [
+      "Langfuse by ClickHouse wordmarks",
+      "third-party integration icons (Claude, OpenAI, Cursor and others)",
+      "feature names, the 'Halo' agent and all node copy",
+      "F37 Analog heading font",
+    ],
+    image: "/sections/langfuse-platform-diagram.webp",
+    card: "/sections/langfuse-platform-diagram.card.webp",
+    imageWidth: 1200,
+    imageHeight: 575,
     extracted: null,
   },
   {
@@ -2801,6 +4110,132 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: "hover-highlight-list",
   },
   {
+    slug: "polar-pricing-as-code",
+    kind: "features",
+    name: "Three dark plates that turn an abstract feature into stacked paper-like objects",
+    site: {
+      name: "Polar",
+      repo: "polarsource/polar",
+      url: "https://polar.sh",
+      sha: "d4ec8af",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Three equal cards, in one row at xl and two at md. Each card's top is a near-black square plate holding a monochrome render of the idea: a stack of config sheets with a one-line diff (`+ fixed().amount(usd(39))`), a fanned stack of version rows numbered 1–12, and three overlapping version cards with huge numerals. Below each plate is a 20px title in the foreground colour and two lines of muted body. The heading follows the site pattern (claim on line one, muted clarifier on line two), with a single right-aligned text link and arrow.",
+    whyItWorks:
+      "It explains an abstract developer feature (versioned pricing) with objects, not icons or gradients. Everything is in one grey ramp, so the plates read as a set and the page stays calm between the busier live demos. It is a good 'rest' section to place between animated ones.",
+    specs: {
+      layout:
+        "Section py-20 md:py-36. Heading row with the title block left and the link right. Grid of 1 / 2 / 3 columns, gap 2xl. Plates are square, rounded-md.",
+      type: "Title 30→36px weight 400 plus a muted subtitle; card title 20px; body 16px muted, about 20–25 words per card.",
+      colour:
+        "Plates hsl(0 0% 6.5%) on page hsl(0 0% 3.5%); renders in greys only; text white and hsl(0 0% 46%).",
+      motion:
+        "Deliberately none inside the plates. The section fades in once with the page Reveal (opacity 0 → 1, 1000ms ease-out, rootMargin -12% at the bottom). The link arrow nudges on hover.",
+    },
+    files: [
+      {
+        path: "clients/apps/web/src/components/Landing/home/Versioning.tsx",
+        lines: "1-60",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/Versioning.tsx#L1-L60",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/Plate.tsx",
+        lines: "1-70",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/Plate.tsx#L1-L70",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/kit.tsx",
+        lines: "11-110",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/kit.tsx#L11-L110",
+      },
+    ],
+    deps: ["react", "tailwindcss 4", "image renders"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The layout is trivial and Apache-2.0. The renders are Polar's own illustration assets and must be remade for each product.",
+    strip: [
+      "Plate renders (config sheets, version stacks, version cards)",
+      "polar.config.ts code",
+      "'Pricing as code' copy",
+    ],
+    image: "/sections/polar-pricing-as-code.webp",
+    card: "/sections/polar-pricing-as-code.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1010,
+    extracted: null,
+  },
+  {
+    slug: "rallly-how-it-works-cursors",
+    kind: "features",
+    name: "Three step cards whose wireframes are played by one fake cursor",
+    site: {
+      name: "Rallly",
+      repo: "lukevella/rallly",
+      url: "https://rallly.co",
+      sha: "0477ddc",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A three-column `<dl>` of step cards (`rounded-2xl border bg-white p-1`, `grid-rows-subgrid` so titles line up) each holds a grey well with a mono 'STEP 01' label and a 256px `StepStage`, then the title and one sentence. A `StepCue` wrapper records `performance.now()` when the section enters view (`useInView` with a -15% bottom margin), and each `StepStage` starts its decorative wireframe demo after `STEP_STARTS = [0, 2000, 2900]` ms minus time already elapsed, once half of its own stage is visible; it resets only when fully off-screen. The demos share `DemoCursor`: cursor stops are element refs measured against the overlay with a ResizeObserver, so the pointer lands on real pixels at any card width, enters 32px off the left edge at the height the previous step's cursor left, dips to scale 0.85 on each click (0.14s), holds 0.12s and exits right over 0.35s. Every demo uses one motion vocabulary from motion.ts, and under reduced motion playback is `\"done\"`, which renders the finished state with no movement. Below lg the cards become a snap-x horizontal scroller (`grid-cols-[repeat(3,min(75vw,20rem))]`) that bleeds past the gutters.",
+    whyItWorks:
+      "The three timings are set so each cursor enters as the previous one leaves, which reads as one person creating, sharing and deciding on a poll in about four seconds. The wireframes reuse the hero's indigo-violet gradient only on primary actions, so they look like the same product.",
+    specs: {
+      layout:
+        "Section py-16; heading space-y-3 then mt-12; lg:grid-cols-3 gap-x-4; card rounded-2xl border p-1; inner well rounded-xl border bg-gray-100 p-4 space-y-4; stage h-64 (256px) with demo max-w-64; caption p-3",
+      type: "h2 Archivo 36px leading-tight weight 500 tracking-tight; description Inter 18px grey-500; step label font-mono 12px uppercase tracking-wide grey-400; card title Inter medium grey-900; card body 14/20 grey-500",
+      colour:
+        "Off-white section; white cards with hairline borders; grey-100 wells; wireframe primary actions use indigo-500->violet-500 (ACCENT) and 30% of it for edges (ACCENT_EDGE); vote marks green / amber / grey",
+      motion:
+        "motion/react: EASE_OUT [0.23,1,0.32,1]; STAGGER 0.06s; EXIT 0.18s; press 0.09s down then spring 0.44s bounce 0.42; cursor click dip to 0.85 over 0.14s, hold 0.12s, exit 0.35s; steps start at 0 / 2000 / 2900ms",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/home/how-it-works/how-it-works.tsx",
+        lines: "83-154",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/how-it-works/how-it-works.tsx#L83-L154",
+      },
+      {
+        path: "apps/landing/src/components/home/how-it-works/step-stage.tsx",
+        lines: "22-121",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/how-it-works/step-stage.tsx#L22-L121",
+      },
+      {
+        path: "apps/landing/src/components/home/how-it-works/demo-cursor.tsx",
+        lines: "1-186",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/how-it-works/demo-cursor.tsx#L1-L186",
+      },
+      {
+        path: "apps/landing/src/components/home/how-it-works/motion.ts",
+        lines: "1-31",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/how-it-works/motion.ts#L1-L31",
+      },
+      {
+        path: "apps/landing/src/components/home/how-it-works/accent.ts",
+        lines: "1-9",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/how-it-works/accent.ts#L1-L9",
+      },
+      {
+        path: "apps/landing/src/components/section.tsx",
+        lines: "1-53",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/section.tsx#L1-L53",
+      },
+    ],
+    deps: ["motion", "lucide-react", "react-i18next"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; the cue, cursor and motion files are generic, but the three wireframe demos (113-169 lines each) are drawn for a poll product and must be redrawn.",
+    strip: [
+      "Rallly step copy",
+      "poll-specific wireframes (date picker, share-link panel, vote grid)",
+    ],
+    image: "/sections/rallly-how-it-works-cursors.webp",
+    card: "/sections/rallly-how-it-works-cursors.card.webp",
+    imageWidth: 1200,
+    imageHeight: 609,
+    extracted: null,
+  },
+  {
     slug: "react-email-tool-window-tabs",
     kind: "features",
     name: "Feature list driving a mock tool window with linter/compatibility/spam tabs",
@@ -2855,6 +4290,141 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     imageWidth: 1200,
     imageHeight: 664,
     extracted: "tool-window-tabs",
+  },
+  {
+    slug: "thunderbird-floating-icons-chaos",
+    kind: "features",
+    name: "Centred feature with a device render over drifting, blurred app-icon ghosts",
+    site: {
+      name: "Thunderbird",
+      repo: "thunderbird/thunderbird-website",
+      url: "https://www.thunderbird.net",
+      sha: "7743bee",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "Behind a centred heading and a laptop + phone composite sits an absolutely positioned `.floating-icons` layer (`inset-block: 200px`, `overflow: hidden`, `opacity: .75`, `z-index: -1`). It holds 5 third-party app icons (60px, placed with `--set-x`/`--set-y` percentages) and 8 blank 'ghost' tiles placed with `--rand-x`/`--rand-y` and sized 14–58px with `--size`. The ghosts use `linear-gradient(to bottom, #f2f2f2, #d3d3d3)`, `border-radius: calc(var(--size) / 3)`, `filter: blur(5px)` and `opacity: calc(30% + var(--rand-y))`, so tiles lower on the canvas are more opaque. Every tile runs `float-around`, a 4px square orbit over 20s, with hand-set delays of 1–10s; the real icons also run `float-around-shadow`, which moves a 4px drop-shadow opposite the motion. Inside the laptop frame, two screenshots are stacked and the second fades in and out on a 30s `fade-in-out` loop (alternate), and the phone render is overlaid at 20% width, 13% from the top, 3% from the right. All floating motion is set to `none` under `prefers-reduced-motion`.",
+    whyItWorks:
+      "The faint icons drifting behind the device show 'all your accounts in one place' without a diagram, and blur plus opacity give depth with no 3D. The 4px over 20s motion is slow enough to read as ambient life rather than animation.",
+    specs: {
+      layout:
+        "Container max-width 1280px, flex column, gap 3rem (48px), padding-block clamp(16px, 5.469vw, 70px); floating layer absolute, inset-block 200px, full width; laptop screen inset 15% left at 70% width, 10% from top; phone overlay 20% wide; 75px chevron mask closes the section",
+      type: "h2 in Metropolis with a one-word gradient (2.75rem token, but 54px/81px computed at 1440 because a legacy rule overrides it); h4 subhead 20px; body Inter var 16px/24px",
+      colour:
+        "White section; ghost tiles #f2f2f2 → #d3d3d3; layer opacity .75; gradient word #2493ef → #a855f7; icon shadows gray-10 #f4f4f5",
+      motion:
+        "float-around 20s infinite: translate (0,-4px) → (4px,0) → (0,4px) → (-4px,0); matching drop-shadow orbit on the real icons; delays 1–10s per tile; screen crossfade 30s alternate at thirds; animation: none under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "sites/www.thunderbird.net/index.html",
+        lines: "46-125",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/sites/www.thunderbird.net/index.html#L46-L125",
+      },
+      {
+        path: "assets/less/pages/home.less",
+        lines: "156-290",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/pages/home.less#L156-L290",
+      },
+      {
+        path: "assets/less/new/animations.less",
+        lines: "1-98",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/animations.less#L1-L98",
+      },
+      {
+        path: "assets/less/new/layout.less",
+        lines: "436-481",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/layout.less#L436-L481",
+      },
+    ],
+    deps: ["less (or translate the rules to CSS)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Plain HTML and Less with no JavaScript; the template is MPL-2.0 (copied files keep that licence), positions are hand-set per tile, and the third-party icons and device renders must be replaced.",
+    strip: [
+      "Apple, Gmail, Outlook, Proton and Yahoo app icons (third-party trademarks)",
+      "Thunderbird laptop and phone renders and app screenshots",
+      "Thunderbird logo and product name",
+      "'Freedom from Chaos' copy",
+    ],
+    image: "/sections/thunderbird-floating-icons-chaos.webp",
+    card: "/sections/thunderbird-floating-icons-chaos.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1048,
+    extracted: null,
+  },
+  {
+    slug: "twenty-halftone-three-cards",
+    kind: "features",
+    name: "Three notched cards, each with a slowly rotating halftone 3D object",
+    site: {
+      name: "Twenty",
+      repo: "twentyhq/twenty",
+      url: "https://twenty.com",
+      sha: "1f02081",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'Each card is a 443x494 SVG outline with a folder-tab cut on its top edge (a 4px-radius rect whose top edge steps down about 23px after x=292), stretched with preserveAspectRatio="none" behind the content. Inside, the card stacks a medium sans title, a 1px dotted rule, a 240px white stage, a second dotted rule, then the quote and a role | company footer with a 40px notched arrow button. Each stage mounts a three.js GLB (diamond, flash, lock) that is post-processed by a band-halftone fragment shader. The shader draws a capsule-shaped dash per cell whose length tracks the scene\'s luminance (scale 14, power 0.4, width 0.5) in brand blue. The models auto-rotate at autoSpeed 0.1, follow a drag (dragSens 0.008, friction 0.08) and spring back (damping 0.6, strength 0.06). On desktop the grid reveals itself as you scroll: each card rises 200px and scales 0.88 to 1 with an ease-out-quint curve, a quarter of the progress behind the previous card, fading in over the first 40% of its own travel. Under reduced motion or on mobile the cards stay settled.',
+    whyItWorks:
+      "Three unrelated objects read as one illustration series because the same shader and the same ink render all of them. The motion is slow, responds to the pointer, and settles back, so the art never competes with the quotes.",
+    specs: {
+      layout:
+        "eyebrow, h2 (max-width 921px) and body (571px), then a 3-column auto-flow grid with 16px gaps; cards have 16px padding and 16px internal gaps; 240px art stage between dotted rules; stacks to one column capped at 480px on mobile",
+      type: "h2 Aleo 300 60/66px with Host Grotesk accent at -0.02em; card title headingXs 22/28px Host Grotesk 500; quote 16px/1.55; footer 12px",
+      colour:
+        "white cards, 1px black-20 outline, dotted divider rules, dashes #4a38f5 on white, near-black text",
+      motion:
+        "autoSpeed 0.1, dragSens 0.008, dragFriction 0.08, spring damping 0.6 / strength 0.06; scroll reveal 200px rise, 0.88 to 1 scale, 0.25 stagger, ease-out-quint; arrow button scale 1.05 on hover with a 260ms fill wipe",
+    },
+    files: [
+      {
+        path: "packages/twenty-website/src/sections/three-cards/ThreeCards.tsx",
+        lines: "39-72",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/three-cards/ThreeCards.tsx#L39-L72",
+      },
+      {
+        path: "packages/twenty-website/src/sections/three-cards/IllustrationCard.tsx",
+        lines: "30-217",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/three-cards/IllustrationCard.tsx#L30-L217",
+      },
+      {
+        path: "packages/twenty-website/src/sections/three-cards/CardShape.tsx",
+        lines: "7-38",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/three-cards/CardShape.tsx#L7-L38",
+      },
+      {
+        path: "packages/twenty-website/src/sections/three-cards/card-model-configs.ts",
+        lines: "7-78",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/three-cards/card-model-configs.ts#L7-L78",
+      },
+      {
+        path: "packages/twenty-website/src/sections/three-cards/card-reveal-frame.ts",
+        lines: "9-40",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/sections/three-cards/card-reveal-frame.ts#L9-L40",
+      },
+      {
+        path: "packages/twenty-website/src/platform/visuals/halftone/halftone-pass-shader.ts",
+        lines: "40-150",
+        url: "https://github.com/twentyhq/twenty/blob/1f02081/packages/twenty-website/src/platform/visuals/halftone/halftone-pass-shader.ts#L40-L150",
+      },
+    ],
+    deps: ["three", "@linaria/react", "@lingui/core"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it. The art also depends on a three.js halftone runtime and GLB models, but one scene, one post-process shader and your own models are enough to rebuild it.",
+    strip: [
+      "Twenty GLB models (diamond, flash, lock)",
+      "customer names, roles, quotes and case-study links",
+      "Twenty logo and wordmark",
+      "section copy",
+      "brand blue #4a38f5 as the dash ink",
+    ],
+    image: "/sections/twenty-halftone-three-cards.webp",
+    card: "/sections/twenty-halftone-three-cards.card.webp",
+    imageWidth: 1200,
+    imageHeight: 742,
+    extracted: null,
   },
   {
     slug: "honestui-example-carousel",
@@ -3240,6 +4810,174 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "supabase-dashboard-tabs",
+    kind: "showcase",
+    name: "Pill tabs switching looping dashboard videos inside a browser frame cut off by the section edge",
+    site: {
+      name: "Supabase",
+      repo: "supabase/supabase",
+      url: "https://supabase.com",
+      sha: "84ac8a2",
+      licence: "Apache-2.0",
+    },
+    technique:
+      'A two-line h3 (first line wrapped in `text-foreground`, the rest `text-foreground-lighter`) sits above a `role="tablist"` row of three rounded-full pill buttons (Table Editor, SQL Editor, RLS Policies); inactive pills are at 80% opacity and the active one gets full opacity and a foreground-coloured border. Below is a `BrowserFrame` (rounded-2xl, p-2, border, shadow-lg, three 8px grey dots) whose content box is `aspect-video`. The panel only mounts once the section has entered the viewport (`useInView(ref, { once: true })`), inside `AnimatePresence mode="wait"`: the old panel exits at opacity 0 over 0.05s and the new one fades in over 0.1s after a 0.2s delay. Each panel is a muted, autoplaying, looping `<video>` of the real dashboard (light or dark file chosen from `next-themes`, the panel remounting on theme change) with a 1920×1080 PNG poster; under reduced motion the video is hidden and the poster shows instead. The frame has `-mb-16` while the section has `overflow-hidden` and a `border-b`, so the bottom 64px of the frame is clipped and the window appears to continue under the next section.',
+    whyItWorks:
+      "One section shows three dashboard features without three blocks of copy: the tabs change the footage, not the layout. Clipping the frame at the section rule makes the video read as a real app window running below the fold rather than a framed thumbnail.",
+    specs: {
+      layout:
+        "section-container: max-w-7xl (1280px), px-6 lg:px-12 xl:px-24 (96px at 1440); section padding overridden to pt-10 pb-4, inner pt-12, gap-8 (32px) between heading and tabs, space-y-8 before the frame; frame full container width, content aspect-video, -mb-16 into an overflow-hidden section. Measured height at 1440: 862px.",
+      type: "h3 24px → 36px at md (text-2xl md:text-4xl) in Manrope semibold (the heading font applied to h1–h6); tab labels 14px; pills py-2 px-8 at lg.",
+      colour:
+        "Neutral only in light mode: foreground first line, foreground-lighter second line, pill borders in the default border colour, active pill border in foreground. Brand green appears only inside the dashboard footage.",
+      motion:
+        "Panel swap: exit opacity 0.05s, enter opacity 0.1s after 0.2s, so it reads almost as a cut. Videos loop. No motion on the tabs beyond transition-all on hover and opacity.",
+    },
+    files: [
+      {
+        path: "apps/www/app/(home)/_components/DashboardFeaturesSection.tsx",
+        lines: "11-78",
+        url: "https://github.com/supabase/supabase/blob/84ac8a2/apps/www/app/(home)/_components/DashboardFeaturesSection.tsx#L11-L78",
+      },
+      {
+        path: "apps/www/data/home/content.tsx",
+        lines: "60-170",
+        url: "https://github.com/supabase/supabase/blob/84ac8a2/apps/www/data/home/content.tsx#L60-L170",
+      },
+      {
+        path: "apps/www/components/VideoWithHighlights.tsx",
+        lines: "18-54",
+        url: "https://github.com/supabase/supabase/blob/84ac8a2/apps/www/components/VideoWithHighlights.tsx#L18-L54",
+      },
+      {
+        path: "apps/www/components/BrowserFrame.tsx",
+        lines: "10-33",
+        url: "https://github.com/supabase/supabase/blob/84ac8a2/apps/www/components/BrowserFrame.tsx#L10-L33",
+      },
+      {
+        path: "apps/www/app/(home)/_components/HomeContent.tsx",
+        lines: "39-41",
+        url: "https://github.com/supabase/supabase/blob/84ac8a2/apps/www/app/(home)/_components/HomeContent.tsx#L39-L41",
+      },
+    ],
+    deps: ["motion", "next-themes", "next/image"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0, and the section is about 70 lines plus a 25-line BrowserFrame; swap SectionContainer, the `cn` helper and Supabase's surface tokens for your own, and supply your own recordings and posters.",
+    strip: [
+      "Supabase dashboard recordings and poster PNGs (table editor, SQL editor, RLS)",
+      "heading copy and tab labels",
+      "the per-tab `highlights` doc links in content.tsx (defined in the data but not rendered by this component)",
+    ],
+    image: "/sections/supabase-dashboard-tabs.webp",
+    card: "/sections/supabase-dashboard-tabs.card.webp",
+    imageWidth: 1200,
+    imageHeight: 719,
+    extracted: null,
+  },
+  {
+    slug: "zen-stacked-feature-videos",
+    kind: "showcase",
+    name: "Clickable feature list driving a 3D stack of looping product videos",
+    site: {
+      name: "Zen Browser",
+      repo: "zen-browser/www",
+      url: "https://zen-browser.app",
+      sha: "9769d7c",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "A section (`py-12 lg:py-36`) puts a 60px heading and sub above a `lg:flex-row` split: a 1/3-width list of four feature rows (`rounded-lg p-4`, the active one `bg-subtle`) and a 3/5-width `sticky top-6` stage. The stage is an `aspect-video` box with `perspective:2000px; transform-style:preserve-3d` holding four absolutely positioned `<video>` elements (`rounded-3xl shadow-md`, max-width 800px). Clicking a row runs `changeToFeature(index)`: the active video gets `translate3d(-50%,0,0) scale(1)`, z-index 10, is rewound and played; every other video gets `translate3d(-50%, (i-index)*20px, -100-|i-index|*50px) rotate3d(1,0,0,(i-index)*3deg) scale(.95)` and is paused, all eased by `transition: all 0.6s cubic-bezier(0.4,0,0.2,1)`. Below 1024px the list becomes horizontal tabs, transforms are disabled, and only the active video shows in a 16:9 box with the description swapped in below.",
+    whyItWorks:
+      "Four features share one media slot, and the videos stacked behind the active one show that there is more to see without carousel arrows or dots. Only the front video plays, so four videos on one page don't all decode at once.",
+    specs: {
+      layout:
+        "Section py-36 at lg; heading block then mt-6 split; list lg:w-1/3 with gap-3; stage lg:w-3/5, sticky top-6, aspect-video; videos max-width 800px, centred with left-1/2 and translate -50%",
+      type: "h2 Bricolage Grotesque 60px/60px weight 700 (text-4xl sm:text-6xl); intro 16/24 weight 500 at lg:w-1/2; row titles text-2xl bold; row body 16/24 weight 500",
+      colour:
+        "Paper #f2f0e3 ground; active and hover row rgba(0,0,0,.05); videos at opacity 0.8 in dark mode; the colour on the media comes from landscape paintings behind the browser UI in each recording",
+      motion:
+        "Stack: transition all 0.6s cubic-bezier(0.4,0,0.2,1); inactive offset 20px y and -100-50*|delta| px z per step, 3deg X tilt per step, scale 0.95; row background 0.2s ease-in-out; on load anime.js fades title lines 600ms (stagger 200ms from 200ms) and rows 500ms (stagger 200ms from 800ms)",
+    },
+    files: [
+      {
+        path: "src/components/Features.astro",
+        lines: "22-267",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Features.astro#L22-L267",
+      },
+      {
+        path: "src/components/Video.astro",
+        lines: "1-19",
+        url: "https://github.com/zen-browser/www/blob/9769d7c/src/components/Video.astro#L1-L19",
+      },
+    ],
+    deps: ["animejs"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One 267-line Astro component with no app dependencies beyond anime.js for the entrance fade; swap in your own four clips and posters, and keep the MPL-2.0 notice if you copy the file.",
+    strip: [
+      "public/media/workspaces, compact-mode, glance and split-views recordings (video.webm, video.mp4, poster.webp): Zen UI over paintings",
+      "Zen feature names and copy ('Productivity at its best', Workspaces, Compact Mode, Glance, Split View)",
+    ],
+    image: "/sections/zen-stacked-feature-videos.webp",
+    card: "/sections/zen-stacked-feature-videos.card.webp",
+    imageWidth: 1200,
+    imageHeight: 860,
+    extracted: null,
+  },
+  {
+    slug: "betterauth-framework-code-tabs",
+    kind: "code",
+    name: "Real config file beside a mono-caps tab rail",
+    site: {
+      name: "Better Auth",
+      repo: "better-auth/better-auth",
+      url: "https://better-auth.com",
+      sha: "c619e44",
+      licence: "MIT",
+    },
+    technique:
+      'A two-column block. The wide left side is a code panel (filename tab `auth.ts`, line numbers, syntax colours) showing the configuration the library actually uses, faded at the bottom with a gradient mask. The right side is a 224px (`lg:w-56`) stack of full-width tab rows in uppercase Geist Mono (DECLARATIVE CONFIG, BRING YOUR OWN DATABASE, OAUTH PROVIDERS, INTEGRATIONS). The active row is filled at foreground/4% with a 1.5px bar on its right edge. A one-sentence explanation for the active tab pins to the bottom of the rail. Switching tabs swaps the code panel through `AnimatePresence mode="wait"`.',
+    whyItWorks:
+      "For a developer product the code is the product shot. Uppercase mono tabs in bordered rows read like a terminal menu, and one word ('DATABASE') is the only amber on the screen, which shows how far a single accent can go.",
+    specs: {
+      layout:
+        "Section heading with a hairline rule to the right and a muted line below; then a flex row (column on mobile) with one outer border: code panel flex-1 at min-h 320 / 360px and h 400px at lg; tab rail lg:w-56 with border-l; tab rows px-4 py-3 with border-b; explanation pinned with flex-1 items-end.",
+      type: "Section heading 18px medium + 15–16px muted line; code Geist Mono 13px; tab labels Geist Mono 10 / 11 / 12px uppercase, tracking-wider; explanation 13px relaxed.",
+      colour:
+        "Code surface foreground/[0.01] with a neutral-50 rail; syntax red / blue / purple at normal weight; the single accent is `text-amber-600 dark:text-amber-400` on 'Database'; active tab text foreground/85 on bg foreground/[0.04], idle foreground/45.",
+      motion:
+        'Tab change: `AnimatePresence mode="wait" initial={false}`, enter opacity 0 → 1 and y 6 → 0, exit opacity 0 and y -4, 0.2s easeOut. Idle tab hover is a colour change only. Nothing loops.',
+    },
+    files: [
+      {
+        path: "docs/components/landing/hero-readme.tsx",
+        lines: "1151-1153",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-readme.tsx#L1151-L1153",
+      },
+      {
+        path: "docs/components/landing/hero-readme.tsx",
+        lines: "1842-1930",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/hero-readme.tsx#L1842-L1930",
+      },
+      {
+        path: "docs/components/landing/framework-sections.tsx",
+        lines: "843-894",
+        url: "https://github.com/better-auth/better-auth/blob/c619e44/docs/components/landing/framework-sections.tsx#L843-L894",
+      },
+    ],
+    deps: ["react", "framer-motion", "a syntax highlighter (shiki)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. Self-contained tab state plus static code strings; swap in your own snippets.",
+    strip: ["better-auth config code", "Tab labels and copy"],
+    image: "/sections/betterauth-framework-code-tabs.webp",
+    card: "/sections/betterauth-framework-code-tabs.card.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    extracted: null,
+  },
+  {
     slug: "cligentic-agent-terminal",
     kind: "code",
     name: "Two-stream agent loop terminal",
@@ -3288,6 +5026,66 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/cligentic-agent-terminal.card.webp",
     imageWidth: 1200,
     imageHeight: 913,
+    extracted: null,
+  },
+  {
+    slug: "gleam-terminal-pair",
+    kind: "code",
+    name: "Text beside a terminal transcript written as styled text",
+    site: {
+      name: "Gleam",
+      repo: "gleam-lang/website",
+      url: "https://gleam.run",
+      sha: "1c924f4",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A home-pair section is a flex row (wrap, space-between, align-items centre, 40px gap) with two children, each 480px wide (half of the 960px column), flex: 1 and min-width 250px. A :nth-of-type(2n) rule flips every second pair to row-reverse, so text and code alternate sides down the page; in this pair the terminal sits on the left. One side is an h2 and two 22px paragraphs with an inline <code>gleam new</code>. The other is a <pre><code> transcript with no window frame or background. Each line's verb is a span with a semantic class: .code-prompt #848484 for the prompt, .code-operator in faff-pink #ffaff3 for verbs like Resolving and Compiling, .code-success #c8ffa7 for the test result, and the rest stays in body text colour. The verbs are right-aligned with literal spaces, as cargo-style CLIs print them, and the code is set at 16px with white-space: pre-wrap so it wraps on narrow screens.",
+    whyItWorks:
+      "The proof is selectable, crisp at any zoom, and coloured from the same palette as the page, so it reads as part of the design rather than a pasted screenshot. Alternating sides gives the run of pairs a rhythm without adding any art.",
+    specs: {
+      layout:
+        "960px column, flex row-reverse, 40px gap, two 480px children; padding 40px top and bottom; 458px tall at 1440",
+      type: "h2 Lexend 400 36px; paragraphs Outfit 22px, line-height 1.3, letter-spacing 0.5px; code 16px in the browser monospace (Cascadia Mono is declared but its family variable is commented out)",
+      colour:
+        "band #292d3e, text #f0eeff, prompt #848484, operators #ffaff3, success #c8ffa7; no code background or border",
+      motion: "none",
+    },
+    files: [
+      {
+        path: "src/website/site.gleam",
+        lines: "1870-1918",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/src/website/site.gleam#L1870-L1918",
+      },
+      {
+        path: "priv/styles/main.css",
+        lines: "340-370",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/styles/main.css#L340-L370",
+      },
+      {
+        path: "priv/styles/main.css",
+        lines: "141-155",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/styles/main.css#L141-L155",
+      },
+      {
+        path: "priv/styles/main.css",
+        lines: "755-813",
+        url: "https://github.com/gleam-lang/website/blob/1c924f4/priv/styles/main.css#L755-L813",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0 static markup and about 40 lines of CSS; replace the transcript with your own CLI output.",
+    strip: [
+      "gleam CLI commands and output (gleam add, gleam test, gleam_json, thoas)",
+      "section copy",
+      "faff-pink brand colour",
+    ],
+    image: "/sections/gleam-terminal-pair.webp",
+    card: "/sections/gleam-terminal-pair.card.webp",
+    imageWidth: 1200,
+    imageHeight: 382,
     extracted: null,
   },
   {
@@ -3980,6 +5778,220 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "midday-how-it-works-stepper",
+    kind: "demo",
+    name: "Three-step list with square markers beside an auto-advancing coded product animation",
+    site: {
+      name: "Midday",
+      repo: "midday-ai/midday",
+      url: "https://midday.ai",
+      sha: "5158731",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "On desktop a `lg:grid-cols-2 lg:h-[740px]` grid holds a step list on the left and a bordered canvas on the right. The left column is a rail of 8px square buttons (`w-2 h-2 rounded-none`, active `bg-primary scale-[1.2]`, others `bg-border`) joined by 1px `border-l` segments, next to the serif 'How it works' title and three steps: the active step shows its title and a 14px description and plays `fadeInBlur` (opacity 0→1, blur 6px→0, 0.35s), while inactive steps show only the title at 60% opacity. The canvas is keyed on `activeFeature`, so every step change remounts it with `fadeInScale` (0.9→1, 0.4s), and it renders one of three dynamically imported Framer Motion components that redraw real product UI: a transactions table fed by four account nodes, an invoice being paid, and an inbox match. In the transactions animation, timers show the accounts at 0ms, dashed connector lines at 500ms (they march via a looping `strokeDashoffset` animation, 2s linear, staggered 0.15s) and the table rows at 900ms (each row y 10→0 and opacity over 0.3s easeOut, staggered 0.08s). Each animation calls `onComplete` after 10 seconds, which advances to the next step and wraps around, so the section cycles on its own; clicking a marker or step jumps to it.",
+    whyItWorks:
+      "The picture is the product's own table, with real-looking vendors, amounts and category colours, assembling itself, which explains the feature faster than a screenshot. The step list stays short (one open description at a time) and the auto-advance means a visitor who never clicks still sees all three steps.",
+    specs: {
+      layout:
+        "max-w-[1400px]; lg:grid-cols-2, gap-16 (64px), fixed 740px tall; left: marker column + text column (gap-6), steps min-h 3rem with space-y-6; right: 1px border, p-8, animation stage 600×700 scaled to 0.95. Section pb-24 at lg. Measured section height at 1440: 868px. Below lg it becomes stacked cards, each with its own animation.",
+      type: "'How it works' Hedvig Letters Serif 24px; active step title Hedvig Letters Sans 20px with a 14px leading-relaxed description, both text-primary; inactive titles 20px muted-foreground; table text 11px with a 11px header row.",
+      colour:
+        "Neutral frame and markers. Inside the animation the table header is the warm grey bg-secondary hsl(40 11% 89%), income rows are green text, and categories carry small square swatches (blue, green, purple, orange), the only saturated colour in the section.",
+      motion:
+        "Step text fadeInBlur 0.35s ease-out; canvas fadeInScale 0.9→1 over 0.4s on each step change; marker colour/scale transition 200ms; connector lines opacity 0.3s with 0.15s stagger then a 2s linear infinite dash march; rows 0.3s easeOut with 0.08s stagger; auto-advance every 10s.",
+    },
+    files: [
+      {
+        path: "apps/website/src/components/startpage.tsx",
+        lines: "706-881",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/components/startpage.tsx#L706-L881",
+      },
+      {
+        path: "apps/website/src/components/startpage.tsx",
+        lines: "12-27",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/components/startpage.tsx#L12-L27",
+      },
+      {
+        path: "packages/ui/src/components/animations/transaction-flow-animation.tsx",
+        lines: "286-460",
+        url: "https://github.com/midday-ai/midday/blob/5158731/packages/ui/src/components/animations/transaction-flow-animation.tsx#L286-L460",
+      },
+      {
+        path: "apps/website/src/styles/globals.css",
+        lines: "48-68",
+        url: "https://github.com/midday-ai/midday/blob/5158731/apps/website/src/styles/globals.css#L48-L68",
+      },
+    ],
+    deps: ["framer-motion", "next/dynamic"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; the stepper shell is small, but the value is in the three product animations (about 500 lines each) that redraw Midday's own UI, which you would rebuild from your own product's components.",
+    strip: [
+      "Midday step titles and descriptions",
+      "sample transactions, vendor names (AWS, Figma, Notion, OpenAI, Vercel and others), amounts and categories",
+      "invoice and inbox sample data",
+      "bank and account icons",
+    ],
+    image: "/sections/midday-how-it-works-stepper.webp",
+    card: "/sections/midday-how-it-works-stepper.card.webp",
+    imageWidth: 1200,
+    imageHeight: 724,
+    extracted: null,
+  },
+  {
+    slug: "polar-part-switcher-live-figures",
+    kind: "demo",
+    name: "Four-word part list that swaps live, looping product figures",
+    site: {
+      name: "Polar",
+      repo: "polarsource/polar",
+      url: "https://polar.sh",
+      sha: "d4ec8af",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The left column is four plain words (Measure, Charge, Understand, Sell) as `aria-pressed` buttons at 20px rising to 24px. The active one is in primary text and the rest in secondary, with a 120ms colour transition. The chosen part's one-sentence line sits at the foot of the column, title in foreground and continuation in muted. The right column (2fr) renders every figure at once into the same grid cell (`col-start-1 row-start-1`) and cross-fades them with opacity over 300ms, with `inert` and `invisible` on the hidden ones, so the section keeps the tallest figure's height and never jumps. Three of the four figures are coded product UI. Charge runs a 13s requestAnimationFrame loop that drains 40,000 prepaid credits into usage and settles one invoice. Sell (the Pipeline, shown in the crop in its settled state) ticks one order through five steps, from payment captured to paid out, then moves to the next country. Both start only in view and jump to the settled frame under reduced motion. They descend from Polar's MeterStream state machine, which typed an event name at 22ms per character before metering it.",
+    whyItWorks:
+      "It reads like a table of contents, not a tab bar: no pills, no underline, just colour. The figures are the product doing its job on a loop, with realistic amounts, tax labels and bank digits, so the motion carries information. Stacking every panel in one grid cell is the cleanest way to cross-fade without animating layout.",
+    specs: {
+      layout:
+        "Section py-20 md:py-36 (80/144px). Heading block, then a grid of 1fr / 2fr at lg with a 2xl column gap. The left column is flex-col justify-between, with the active line at max-w-20rem and min-h 5.25rem.",
+      type: "Section title 30→36px weight 400 with a muted subtitle on the next line. List items `heading-xs` 20→24px weight 400. Active line `heading-xxs` 18→20px.",
+      colour:
+        "Neutral greys only (text-primary / text-secondary). Figures sit on polar-900/950 cards with gray-200 hairlines over a grainy monochrome photo. Status uses a check, a 12px spinner and the shimmer text, not colour.",
+      motion:
+        "Part swap: label colour 120ms, figure opacity 300ms (Tailwind default ease), hidden figures `inert invisible`. Charge: 13,000ms requestAnimationFrame loop, t from 0 to 1, beats end at t = 0.48 (credits drained), 0.82 (overage accrued) and 0.9 (settled), values eased with `1 - (1 - x)^2`; the loop is cancelled out of view, and reduced motion freezes it at t = 0.92. Pipeline: `STEP_MS = 850` per step, five steps, `HOLD_MS = 2600` on the settled state, then the next market. Each new row runs `appear 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both`, and the current step shows a 12px `animate-spin` loader. Shimmer on the working label ('Charging', the active pipeline step): GSAP backgroundPosition 100% → -100%, 1.4s, ease none, only while that state is active. Typing (MeterStream): phases enter 1000ms → type 22ms per character → 300ms pause → metering 1600ms → metered held 2200ms → exit 500ms → next scenario; only in view, and reduced motion shows the metered state.",
+    },
+    files: [
+      {
+        path: "clients/apps/web/src/components/Landing/home/Product.tsx",
+        lines: "1-143",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/Product.tsx#L1-L143",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/story/ChargeFigure.tsx",
+        lines: "13-50",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/story/ChargeFigure.tsx#L13-L50",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/Pipeline.tsx",
+        lines: "60-160",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/Pipeline.tsx#L60-L160",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/Shimmer.tsx",
+        lines: "1-51",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/Shimmer.tsx#L1-L51",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/MeterStream.tsx",
+        lines: "44-101",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/MeterStream.tsx#L44-L101",
+      },
+      {
+        path: "clients/apps/web/src/components/Landing/home/kit.tsx",
+        lines: "11-42",
+        url: "https://github.com/polarsource/polar/blob/d4ec8af/clients/apps/web/src/components/Landing/home/kit.tsx#L11-L42",
+      },
+    ],
+    deps: ["react", "tailwindcss 4", "gsap (only for the shimmer; a CSS keyframe works too)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The switcher shell is about 60 lines and copies cleanly under Apache-2.0. The value is in the figures, which are bespoke to billing (credits, invoices, tax steps) and lean on Polar's Orbit Box/Text primitives; rebuild them around your own product's states and keep only the timing.",
+    strip: [
+      "Figure data (Acme Inc, SEB •••• 9128, Visa •••• 4242, tax markets)",
+      "meters.webp dashboard render and the grainy backdrop photo",
+      "Measure / Charge / Understand / Sell copy",
+      "Polar wordmark inside the figures",
+      "Orbit component imports",
+    ],
+    image: "/sections/polar-part-switcher-live-figures.webp",
+    card: "/sections/polar-part-switcher-live-figures.card.webp",
+    imageWidth: 1200,
+    imageHeight: 717,
+    extracted: null,
+  },
+  {
+    slug: "rallly-live-poll-hero",
+    kind: "demo",
+    name: "Left-aligned hero over a votable replica of the product's poll screen",
+    site: {
+      name: "Rallly",
+      repo: "lukevella/rallly",
+      url: "https://rallly.co",
+      sha: "0477ddc",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "The hero `Section` holds a canvas backdrop, a left-aligned `Hero` (announcement link, h1, sub) and, `mt-16` below, `HeroDemo`: a server-rendered replica of the poll page, kept separate from the real app so app changes can't break the landing page. A desktop browser window (`aria-hidden`, poll grid pinned to 907px = 235px + 8 x 84px) sits under a 320px phone placed `absolute right-[4%] -bottom-12`, whose rows each hold a client-side `VoteSelector`: a three-way radio group (yes / if need be / no) with sr-only inputs, preset to yes, yes, if need be. The phone's Vote button opens a confirmation card that springs in (`duration 0.5, bounce 0.35`), and a dark pill with a hand-drawn SVG arrow above it says 'Go ahead, try voting!'. All dates come from `getDemoAnchor`, the first Thursday at least seven days out, which is also the `\"use cache\"` key (revalidated hourly) so server HTML and hydration agree. Below lg the whole 1060px composition is kept at desktop layout and scaled with `[zoom:0.6] md:[zoom:0.75]`, right-aligned so the phone stays on screen. Behind the top right, a canvas draws a 36px grid at 5% ink and every 1100ms launches a pair of streaks that meet at a node and leave a ring pulse; it is masked by four intersected gradients (one clears the header buttons), pauses off-screen, and draws a static grid under reduced motion.",
+    whyItWorks:
+      "Visitors can try the core action, voting on times, in the first screen without signing up, and the dates are always a week or two ahead, so it reads as a real upcoming meeting. A 44px weight-500 headline leaves the replica as the main visual.",
+    specs: {
+      layout:
+        "Container max-w-6xl (1152px) px-6; announcement mb-6; h1 max-w-[700px]; sub max-w-[600px] mt-4; demo mt-16; demo window rounded-2xl with border-gray-200/80 and a three-layer shadow; phone 320px wide, screen 620px tall, glass bezel rounded-[1.8rem] p-1.5 bg-white/60 backdrop-blur-xl; stats line mt-24; backdrop canvas 680px tall, min(1000px,75vw) wide, hidden below md",
+      type: "h1 Archivo 44px/1 (sm:text-[2.75rem]/none) weight 500 tracking-tight, text-balance; sub Inter 18px leading-relaxed (29.25px) grey-500 text-pretty; announcement 14/24 with a 8px primary dot; stats sm:text-xl leading-loose grey-600 with pill badges",
+      colour:
+        "Off-white page, grey UI on bg-gray-100 inside the window; event card top bar 6px indigo-500->violet-500; vote icons green / amber / grey; phone Vote button indigo-500/90; backdrop ink rgb(24 24 27) at 0.05 for lines, 0.25 at streak heads",
+      motion:
+        "Backdrop: streak pair every 1100ms, arrival in 1.4-2.8s, streak length 70-160px; pulse ring radius 3->29px over 1400ms, dot fades over 3200ms; paused by IntersectionObserver and visibilitychange; static lattice under prefers-reduced-motion. Vote confirmation: spring 0.5s bounce 0.35 from scale 0.92, y 8; text follows at 0.2s and 0.3s delays",
+    },
+    files: [
+      {
+        path: "apps/landing/src/app/[locale]/(main)/page.tsx",
+        lines: "87-136",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/app/[locale]/(main)/page.tsx#L87-L136",
+      },
+      {
+        path: "apps/landing/src/components/home/hero.tsx",
+        lines: "37-89",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/hero.tsx#L37-L89",
+      },
+      {
+        path: "apps/landing/src/components/home/hero-demo/hero-demo.tsx",
+        lines: "19-83",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/hero-demo/hero-demo.tsx#L19-L83",
+      },
+      {
+        path: "apps/landing/src/components/home/hero-demo/demo-data.ts",
+        lines: "13-60",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/hero-demo/demo-data.ts#L13-L60",
+      },
+      {
+        path: "apps/landing/src/components/home/hero-demo/vote-selector.tsx",
+        lines: "1-55",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/hero-demo/vote-selector.tsx#L1-L55",
+      },
+      {
+        path: "apps/landing/src/components/home/hero-backdrop.tsx",
+        lines: "119-373",
+        url: "https://github.com/lukevella/rallly/blob/0477ddc/apps/landing/src/components/home/hero-backdrop.tsx#L119-L373",
+      },
+    ],
+    deps: [
+      "motion",
+      "lucide-react",
+      "i18next / react-i18next",
+      "@rallly/ui (cn, Avatar, SuccessCheck)",
+      'next ("use cache" / cacheLife)',
+    ],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; the replica is also about 1,000 lines across hero-demo/ tied to Rallly's poll model, i18n and Next's cache.",
+    strip: [
+      "Rallly logo and wordmark in the header",
+      "replica data from demo-presets.ts: the poll title, organiser and participant names, invite URL and description",
+      "Google Meet, Microsoft Teams and Zoom icons",
+      "live voter and poll counts",
+      "Rallly copy and the announcement link",
+    ],
+    image: "/sections/rallly-live-poll-hero.webp",
+    card: "/sections/rallly-live-poll-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1109,
+    extracted: null,
+  },
+  {
     slug: "react-email-live-editor",
     kind: "demo",
     name: "Embedded working email editor with its live HTML output streaming behind it",
@@ -4089,6 +6101,81 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/honestui-scroll-pullback.card.webp",
     imageWidth: 1200,
     imageHeight: 2025,
+    extracted: null,
+  },
+  {
+    slug: "openstatus-incident-timeline",
+    kind: "scroll-story",
+    name: "Timestamped incident timeline with a demo of the product beside each step",
+    site: {
+      name: "OpenStatus",
+      repo: "openstatusHQ/openstatus",
+      url: "https://www.openstatus.dev",
+      sha: "ba75f3f",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "The homepage is one MDX file. A `<Timeline>` wrapper draws the rail with a pseudo-element (`before:absolute before:left-[5px] before:top-2 before:bottom-0 before:w-px before:bg-border`, content `pl-6 md:pl-10`). Inside it, seven steps run from 09:41 to '+6 months'; each is a `<Grid variant=\"borderless\" sticky>` whose left cell opens with `<Eyebrow status=…>` (the timestamp) and an h2, and whose right cell is a `<Demo type=…>`: a hand-built Slack alert, a slash-command approval card, a drafted status report and so on, built from the product's own components with fictional company data. The Eyebrow renders an 11px square `<span>` positioned onto the rail; a cva variant fills it by incident state (investigating red, identified amber, monitoring blue, resolved green, hollow when no status), and it only appears via `in-data-[slot=timeline]:block`. Prose CSS strips the usual hairline above h2s inside the timeline and spaces steps with `mt-20`. With `sticky`, both cells get `md:sticky md:top-8`, so the shorter column stays in view while the taller one scrolls past; cells are `min-w-0` so long strings truncate instead of widening the page.",
+    whyItWorks:
+      "It follows a single outage minute by minute instead of listing features, and the coloured markers show the incident changing state as you scroll. Each demo is the product's actual UI with plausible data (a 503 from four regions, a severity, an approval button), so the reader sees exactly what they would get in Slack.",
+    specs: {
+      layout:
+        "Page column max-w-5xl (1024px); timeline my-12, pl-10 at md, rail at left 5px; each step a 2-column grid, gap-12 (48px), my-8, items-start, both cells sticky at top-8 (32px); 80px (mt-20) between steps. Demo cards are bordered Slack-style panels with a header row (channel name, context label). Measured crop of the section intro plus the first three steps: 1848px.",
+      type: "Commit Mono 400/700 (self-hosted, OFL) for everything. Step h2 16px semibold, tracking-tight, text-balance; eyebrow 12px uppercase, tracking-widest, tabular-nums, muted-foreground; prose paragraphs leading-6 (24px); link lists with dash bullets and underlined links.",
+      colour:
+        "Achromatic oklch neutrals (background oklch(1 0 0), border oklch(0.922 0 0)) plus status colours used only as markers and data: destructive oklch(0.577 0.245 27.325), warning oklch(0.77 0.16 70), info oklch(0.62 0.19 260), success oklch(0.72 0.19 150). Inside demos, links are info blue and the failing-check bar is a red rule.",
+      motion: "None beyond CSS position: sticky.",
+    },
+    files: [
+      {
+        path: "apps/web/src/content/pages/home.mdx",
+        lines: "71-261",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/pages/home.mdx#L71-L261",
+      },
+      {
+        path: "apps/web/src/content/mdx-components/timeline.tsx",
+        lines: "1-16",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/mdx-components/timeline.tsx#L1-L16",
+      },
+      {
+        path: "apps/web/src/content/mdx-components/eyebrow.tsx",
+        lines: "1-45",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/mdx-components/eyebrow.tsx#L1-L45",
+      },
+      {
+        path: "apps/web/src/content/mdx-components/grid.tsx",
+        lines: "5-74",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/mdx-components/grid.tsx#L5-L74",
+      },
+      {
+        path: "apps/web/src/styles/globals.css",
+        lines: "218-247",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/styles/globals.css#L218-L247",
+      },
+      {
+        path: "apps/web/src/content/mdx-components/demo/alert.tsx",
+        lines: "1-130",
+        url: "https://github.com/openstatusHQ/openstatus/blob/ba75f3f/apps/web/src/content/mdx-components/demo/alert.tsx#L1-L130",
+      },
+    ],
+    deps: [
+      "class-variance-authority",
+      "@tailwindcss/typography",
+      "an MDX renderer (the site uses its own CustomMDX)",
+      "Commit Mono (OFL)",
+    ],
+    extractability: "hard",
+    extractabilityWhy:
+      "The code is AGPL-3.0, so re-implement the pattern rather than paste it; Timeline, Eyebrow and Grid are under 150 lines together and easy to rewrite, but the 25 demo components (about 2,900 lines) are built on @openstatus/ui and are product-specific.",
+    strip: [
+      "the Pied Piper / Gilfoyle incident story and all step copy",
+      "#incidents Slack demos, openstatus app name and 'os' avatar",
+      "piedpiper.dev URLs and links to openstatus docs",
+    ],
+    image: "/sections/openstatus-incident-timeline.webp",
+    card: "/sections/openstatus-incident-timeline.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1540,
     extracted: null,
   },
   {
@@ -4242,6 +6329,62 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: "tweet-wall",
   },
   {
+    slug: "thunderbird-portrait-testimonials",
+    kind: "testimonials",
+    name: "Testimonial mosaic: two large quote-plus-product cards interleaved with small portrait cards",
+    site: {
+      name: "Thunderbird",
+      repo: "thunderbird/thunderbird-website",
+      url: "https://www.thunderbird.net",
+      sha: "7743bee",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "`.testimonials` is a 3-column, 4-row grid (`max-width: 1000px`, `gap: 60px`). Six cards share one shape (24px radius, 1.5rem padding, `box-shadow: 0 4px 12px -2px` gray-30). The two `.card-lg` cards span 2 × 2: the first sits top-left, and the even one is pushed to `grid-column: 2 / span 2; grid-row: 3 / span 2`, so the small cards stack in the opposite column on each half. A large card is its own 5-column grid with the quote in 2 columns and an absolutely positioned 200%-wide product visual (`left: 10%` or `30%`) cropped by `overflow: hidden`, over a `linear-gradient(to left, accent, transparent 90%)` wash (purple-20 on the first, blue-20 on the second). Each quote is a `<q>` with one `<strong>` key phrase, then an attribution grid with a 50px circular portrait spanning two rows beside a name and a 0.9rem role/country line. Below 2 columns the visuals are hidden and the cards become a single flex column.",
+    whyItWorks:
+      "Faces, first names and countries read as a community, and bolding one phrase per quote lets people skim six quotes in seconds. Putting the feature a quote praises beside that quote turns the claim into proof.",
+    specs: {
+      layout:
+        "Grid 3 × 4 (repeat(3, 1fr) / repeat(4, 1fr)), max-width 1000px, gap 60px, margin-bottom 60px; large cards span 2 × 2 at top-left and bottom-right; 2 columns below lg; single column below md with visuals hidden",
+      type: "Inter var; quote at the body size (18px token, line-height 1.5) weight 400 with a bold key phrase; role line 0.9rem; attribution line-height 1.3",
+      colour:
+        "White cards with shadow 0 4px 12px -2px #d4d4d8; large-card washes purple-20 #e9d5ff and blue-20 #bce0fd fading to transparent at 90%",
+      motion: "None",
+    },
+    files: [
+      {
+        path: "sites/www.thunderbird.net/index.html",
+        lines: "166-333",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/sites/www.thunderbird.net/index.html#L166-L333",
+      },
+      {
+        path: "assets/less/new/components/testimonial.less",
+        lines: "1-108",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/components/testimonial.less#L1-L108",
+      },
+      {
+        path: "assets/less/new/sizing.less",
+        lines: "46-58",
+        url: "https://github.com/thunderbird/thunderbird-website/blob/7743bee/assets/less/new/sizing.less#L46-L58",
+      },
+    ],
+    deps: ["less (or translate the rules to CSS)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Static markup and about 100 lines of Less; the template is MPL-2.0 (copied files keep that licence), and you need your own customers' portraits and quotes with permission.",
+    strip: [
+      "Testimonial portraits, names and roles (real people)",
+      "Quote copy",
+      "Thunderbird inbox screenshot and hexagon add-on render",
+      "Thunderbird logo and product name",
+    ],
+    image: "/sections/thunderbird-portrait-testimonials.webp",
+    card: "/sections/thunderbird-portrait-testimonials.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1422,
+    extracted: null,
+  },
+  {
     slug: "uselayouts-testimonial-strip",
     kind: "testimonials",
     name: "Testimonial strip on a native scroller with auto-drift, drag and step buttons",
@@ -4385,6 +6528,55 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/snapcn-chat-faq.card.webp",
     imageWidth: 1200,
     imageHeight: 481,
+    extracted: null,
+  },
+  {
+    slug: "firefox-mascot-pill-closer",
+    kind: "cta",
+    name: "Closing CTA as a giant condensed-type pill with a character sitting on top",
+    site: {
+      name: "Firefox",
+      repo: "mozmeao/springfield",
+      url: "https://www.firefox.com",
+      sha: "86edd0b",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "The pre-footer is a single download link styled as a pill: `border-radius: 2000px`, light purple rgb(117,67,227) on the dark-purple page, with a fluid label `clamp(36px, calc(-83.2px + 19.2vw), 128px)` whose slope and intercept are worked out in a comment, condensed font-stretch, weight 600, line-height 0.9 and -0.005em tracking. The mascot is the link's `::before`: a `contain` background image sized by `--kit-size` (100px, 180px from md), positioned with `inset-block-end: calc(100% - 3.5%)` so its paws overlap the top of the pill, and `translateX(-66%)` from the centre so it sits slightly left. The wrapper's top padding is `kit-size + 2 × section padding` so the character never collides with the section above. Button padding grows from 32px 48px to 64px 128px at md.",
+    whyItWorks:
+      "The last ask on the page is also the largest type on the page, so it needs no extra copy. The character perched on the button turns a plain CTA into an ending people remember.",
+    specs: {
+      layout:
+        "Centred flex; padding-block calc(kit-size + 2 × section padding) top and 1 × section padding bottom (64px at md); button padding 32px 48px → 64px 128px at md; character 100px → 180px",
+      type: "Condensed headline face, weight 600, clamp(36px, -83.2px + 19.2vw, 128px), line-height 0.9, letter-spacing -0.005em",
+      colour: "Pill rgb(117,67,227) on rgb(33,3,64), hover rgb(97,50,188), white label",
+      motion: "background-color 0.15s ease on hover only",
+    },
+    files: [
+      {
+        path: "media/css/cms/components/flare-pre-footer-cta.css",
+        lines: "7-67",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/media/css/cms/components/flare-pre-footer-cta.css#L7-L67",
+      },
+      {
+        path: "springfield/cms/templates/components/pre-footer-cta.html",
+        lines: "7-16",
+        url: "https://github.com/mozmeao/springfield/blob/86edd0b/springfield/cms/templates/components/pre-footer-cta.html#L7-L16",
+      },
+    ],
+    deps: ["postcss-custom-media (for the --viewport-md-up query)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One 60-line CSS file and one link; it is MPL-2.0, so a copied file keeps that licence, and you swap the character image and font for your own.",
+    strip: [
+      "Kit the fox (sitting-kit-2.png)",
+      "'Download Firefox' label and product name",
+      "Mozilla Headline font",
+    ],
+    image: "/sections/firefox-mascot-pill-closer.webp",
+    card: "/sections/firefox-mascot-pill-closer.card.webp",
+    imageWidth: 1200,
+    imageHeight: 516,
     extracted: null,
   },
   {

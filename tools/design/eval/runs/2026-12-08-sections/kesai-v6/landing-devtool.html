@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posthorn: the email API you host yourself</title>
+<meta name="description" content="Open-source, self-hostable email API. One POST to send, every delivery logged in your own Postgres.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc21a'/%3E%3Cpath d='M6 20c0-8 14-8 14-1s-9 6-8 0c1-5 9-8 15-8v14c-4-5-9-5-12-4' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  Layout rhythm and numbered hairline cells adapted from Better Auth
+  (github.com/better-auth/better-auth @ c619e44), MIT.
+  The timestamped timeline pattern follows OpenStatus's homepage idea
+  (github.com/openstatusHQ/openstatus, AGPL-3.0), re-implemented from scratch.
+-->
+<style>
+:root{
+  --bg:#fff; --soft:#fafafa; --ink:#171717; --muted:#666; --second:#737373;
+  --line:rgba(0,0,0,.09); --line-strong:rgba(0,0,0,.16);
+  --accent:#ffc21a; --err:#b42318;
+  --code:#111; --code-line:rgba(255,255,255,.1); --code-ink:#ededed; --code-dim:#979797;
+  --r:8px;
+  --sans:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --pad:80px;
+}
+@media (min-width:900px){:root{--pad:136px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent);color:#111}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,.code :focus-visible{outline-color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){.wrap{padding:0 32px}}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;border-radius:var(--r)}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;letter-spacing:-.02em;min-height:44px}
+.brand svg{width:28px;height:28px}
+.links{display:none;gap:4px;font-size:14px;color:var(--muted)}
+.links a,.nav-gh{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;transition:color .12s}
+.links a:hover,.nav-gh:hover{color:var(--ink)}
+.nav-end{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-gh{display:none;font-size:14px;color:var(--muted)}
+@media (min-width:820px){.links{display:flex}.nav-gh{display:inline-flex}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);font-size:16px;font-weight:500;white-space:nowrap;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background-color .15s,box-shadow .15s,transform .12s}
+.btn:hover{background:#000;box-shadow:0 4px 0 var(--accent)}
+.btn:active{transform:scale(.99);box-shadow:0 1px 0 var(--accent)}
+.btn.alt{background:var(--bg);color:var(--ink);border-color:var(--line-strong)}
+.btn.alt:hover{background:var(--soft);border-color:var(--ink);box-shadow:none}
+.btn.sm{height:44px;padding:0 16px;font-size:14px}
+.btn svg{width:14px;height:14px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(2px)}
+
+/* hero */
+.hero{padding-top:56px}
+@media (min-width:900px){.hero{padding-top:80px}}
+.hero-top{display:grid;gap:28px}
+@media (min-width:980px){.hero-top{grid-template-columns:minmax(0,1fr) 368px;gap:64px;align-items:end}}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.04;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h1 .l{display:block}
+h1 .l2{color:var(--second);font-weight:500}
+@media (min-width:980px){h1{white-space:nowrap}}
+.w{display:inline-block}
+.lede{color:var(--muted);font-size:16px;max-width:38ch;margin-bottom:20px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:420px){.actions .btn{flex:1 1 100%}}
+
+.js .w{animation:word .3s ease-out both;animation-delay:calc(var(--i)*50ms)}
+@keyframes word{from{opacity:0;transform:translateY(20px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+.js .appear{animation:appear .6s ease-out both;animation-delay:var(--d,0ms)}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none}}
+
+/* product window */
+.product{margin-top:40px;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.05),0 28px 60px -30px rgba(0,0,0,.28)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.scen{display:flex;flex-wrap:wrap;gap:4px}
+.scen button{height:36px;padding:0 12px;font-size:14px;font-weight:500;border-radius:8px;color:var(--muted);transition:color .12s,background-color .12s}
+.scen button:hover{color:var(--ink);background:rgba(0,0,0,.04)}
+.scen button[aria-pressed="true"]{color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line-strong)}
+.pause{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;font:500 12px var(--mono);color:var(--muted);border-radius:8px;transition:color .12s,background-color .12s}
+.pause:hover{color:var(--ink);background:rgba(0,0,0,.04)}
+.panes{display:grid}
+@media (min-width:900px){.panes{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.panes>*{min-width:0}
+.code{background:var(--code);color:var(--code-ink);display:flex;flex-direction:column}
+.code-head{display:flex;gap:4px;padding:4px 8px 0;border-bottom:1px solid var(--code-line)}
+.code-head button{height:40px;padding:0 12px;font:400 12px var(--mono);color:var(--code-dim);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .12s,border-color .12s}
+.code-head button:hover{color:var(--code-ink)}
+.code-head button[aria-selected="true"]{color:var(--code-ink);border-bottom-color:var(--accent)}
+pre{font:400 12px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#req{padding:16px 20px 8px;height:290px;overflow:auto;scrollbar-width:none}
+@media (max-width:520px){#req{padding:12px 12px 8px;height:268px}
+  .scen button,.pause{height:44px;padding:0 8px}.code-head button{height:44px!important}.inbox{min-height:380px}}
+.t-s{color:#f4d58a}.t-k{color:#fff;font-weight:500}.t-d{color:var(--code-dim)}
+.caret{display:inline-block;width:7px;height:15px;vertical-align:-3px;background:var(--accent)}
+.resp{margin-top:auto;border-top:1px solid var(--code-line);padding:12px 20px;min-height:52px;font:400 12px/1.6 var(--mono);color:var(--code-dim);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.resp b{color:var(--code-ink);font-weight:500}
+.shim{background:linear-gradient(90deg,#777 35%,#fff 50%,#777 65%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.4s linear infinite}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+
+.inbox{display:flex;flex-direction:column;min-height:420px;background:var(--bg)}
+.in-head{padding:16px 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ava{width:36px;height:36px;border-radius:50%;background:#14434a;color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.in-from{font-size:14px;color:var(--muted);line-height:1.4}
+.in-from strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.in-time{font:400 12px var(--mono);color:var(--muted);align-self:start}
+.mail{flex:1;padding:24px;display:grid;position:relative}
+.mail>div{grid-area:1/1;transition:opacity .3s,transform .4s var(--ease)}
+.mail>div[hidden]{display:block;opacity:0;visibility:hidden;transform:translateY(10px)}
+.waiting{place-self:center;text-align:center;font:400 12px var(--mono);color:var(--muted)}
+.ticket{border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:#14434a;color:#fff}
+.tk-top span{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.tk-top em{white-space:nowrap;font:400 12px var(--mono);font-style:normal;color:#cfe3e5}
+.tk-body{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;padding:16px}
+.tk-body dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;align-content:start}
+.tk-body dt{color:var(--muted)}
+.tk-body dd{font-weight:500}
+.tk-body svg{width:92px;height:92px}
+.mail p{font-size:14px;color:var(--muted);margin-top:16px}
+.mail h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.mail .fake-btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:var(--r);background:#14434a;color:#fff;font-size:14px;font-weight:500}
+.bounce{border:1px solid rgba(180,35,24,.35);border-radius:var(--r);padding:20px}
+.bounce h4{color:var(--err)}
+.bounce pre{margin-top:12px;color:var(--ink);background:var(--soft);padding:12px;border-radius:8px}
+
+.trace{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);font:400 14px var(--sans);font-variant-numeric:tabular-nums;background:var(--soft)}
+@media (min-width:700px){.trace{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trace li{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--second);border-top:1px solid var(--line);transition:color .2s,background-color .2s}
+.trace li:first-child{border-top:0}
+@media (min-width:700px){.trace li{border-top:0;border-left:1px solid var(--line);padding:16px 20px}.trace li:first-child{border-left:0}}
+.trace i{width:8px;height:8px;flex:none;box-shadow:inset 0 0 0 1px var(--line-strong);transition:background-color .2s,box-shadow .2s}
+.trace b{font-weight:500}
+.trace time{margin-left:auto}
+.trace li.on{color:var(--ink);background:#fff}
+.trace li.on i{background:var(--accent);box-shadow:none}
+.trace li.bad i{background:var(--err);box-shadow:none}
+.trace li.bad b{color:var(--err)}
+.spin{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-strong);border-top-color:var(--ink);animation:spin .7s linear infinite}
+.trace li.busy{color:var(--ink)}
+.trace li.busy i{width:12px;height:12px;border-radius:50%;margin:0 -2px;box-shadow:none;border:1.5px solid var(--line-strong);border-top-color:var(--ink);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* logos */
+.logos{padding-top:48px}
+.logos p{font-size:14px;color:var(--muted);margin-bottom:20px}
+.logos ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;color:#4a4a4a}
+@media (min-width:640px){.logos ul{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.logos ul{display:flex;justify-content:space-between}}
+.logos li{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap}
+.logos svg{width:20px;height:20px;flex:none}
+
+/* sections */
+section.sec{padding-top:var(--pad)}
+.rule{position:relative;border-top:1px solid var(--line-strong)}
+.rule::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;background:var(--accent)}
+.head{margin:40px 0 56px;max-width:720px}
+h2{font-size:clamp(28px,3.8vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h2 span{display:block;color:var(--second);font-weight:500}
+.js .reveal{opacity:.35;transition:opacity .9s ease-out}
+.js .reveal.in{opacity:1}
+
+/* journey */
+.journey{display:grid;gap:48px}
+@media (min-width:960px){.journey{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}}
+.journey>*{min-width:0}
+.steps{list-style:none;position:relative}
+.steps::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--line-strong)}
+.step{position:relative;padding:0 0 40px 32px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong);transition:background-color .25s,box-shadow .25s}
+.step.done::before,.step.on::before{background:var(--accent);box-shadow:none}
+.step time{display:block;font:400 12px var(--mono);color:var(--muted);margin-bottom:4px}
+.step h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.step h3 button{font-weight:inherit;text-align:left;display:block;width:100%;min-height:44px}
+.step p{color:var(--muted);font-size:16px;max-width:40ch}
+.art{margin-top:16px;background:var(--code);color:var(--code-ink);border-radius:var(--r);overflow:hidden}
+.art-h{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--code-line);font:400 12px var(--mono);color:var(--code-dim)}
+.art pre{padding:16px}
+.art em{font-style:normal;color:var(--accent)}
+.stage{display:none}
+@media (min-width:960px){
+  .js .step{min-height:230px}
+  .js .step:last-child{min-height:0}
+  .js .step{opacity:1}
+  .js .step h3,.js .step p{transition:color .2s}
+  .js .step:not(.on) h3{color:var(--second)}
+  .js .step .art{display:none}
+  .js .stage{display:grid;position:sticky;top:96px;align-self:start}
+  .stage .art{grid-area:1/1;margin:0;display:flex;flex-direction:column;min-height:360px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .stage .art.on{opacity:1;visibility:visible;transition:opacity .3s}
+  .stage .art pre{font-size:14px;line-height:1.9;padding:24px}
+}
+
+/* cells */
+.cells{list-style:none;display:grid;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;gap:1px;background:var(--line)}
+@media (min-width:680px){.cells{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.cells{grid-template-columns:repeat(3,1fr)}}
+.cell{background:var(--bg);padding:24px;display:flex;flex-direction:column;min-width:0;transition:background-color .2s}
+.cell>div{display:flex;flex-direction:column;flex:1;transition:transform .2s ease-out}
+.cell h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cell p{font-size:16px;color:var(--muted);margin:4px 0 24px}
+.strip{margin-top:auto;height:44px;border-top:1px solid var(--line);display:flex;align-items:flex-end;gap:12px;font-size:14px;white-space:nowrap;overflow:hidden}
+.chip{display:inline-block;padding:4px 0;color:var(--muted);transition:opacity .25s,transform .35s var(--ease)}
+.chip.wait{color:var(--second)}
+.chip.ok{color:var(--ink);font-weight:500;background:linear-gradient(transparent 55%,rgba(255,194,26,.45) 55%)}
+.chip.bad{color:var(--err)}
+.chip.off{opacity:0;transform:translateY(8px)}
+.arrow{color:var(--second)}
+@media (hover:hover){
+  .cell:hover{background:var(--soft)}
+  .cell:hover>div{transform:translateY(-2px)}
+}
+
+/* self host */
+.host{display:grid;gap:40px}
+@media (min-width:960px){.host{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}}
+.host>*{min-width:0}
+.term{background:var(--code);color:var(--code-ink);border-radius:12px;overflow:hidden}
+.term .code-head{align-items:center}
+.stack{display:grid}
+.stack>pre{grid-area:1/1;padding:20px 24px;transition:opacity .3s}
+.stack>pre[inert]{opacity:0;visibility:hidden}
+.log{border-top:1px solid var(--code-line);padding:16px 24px;min-height:152px;font:400 12px/1.8 var(--mono);color:var(--code-dim)}
+.log div{overflow-wrap:anywhere}
+.log b{font-weight:500;color:var(--code-ink)}
+.js .log div{opacity:.3;transform:translateY(6px);transition:opacity .36s,transform .36s cubic-bezier(.2,.8,.2,1)}
+.js .log div.show{opacity:1;transform:none}
+.facts{list-style:none}
+.facts li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.facts li:first-child{padding-top:0}
+.facts span{color:var(--muted);font-size:16px}
+.facts strong{font-size:20px;font-weight:600;letter-spacing:-.02em;text-align:right}
+
+/* end */
+.end-grid{display:grid;gap:40px;margin-top:40px}
+@media (min-width:960px){.end-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;gap:64px}}
+.end-grid>*{min-width:0}
+.end h2{font-size:clamp(34px,5vw,56px);line-height:1.06}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--code);color:var(--code-ink);border-radius:var(--r);padding:8px 8px 8px 16px;font:400 12px/1.6 var(--mono);margin-bottom:16px}
+.cmd code{font:inherit;min-width:0;overflow-wrap:anywhere}
+.cmd button{margin-left:auto;flex:none;padding:0 16px;height:40px;min-width:74px;border-radius:8px;font:500 12px var(--mono);color:#111;background:var(--accent);transition:filter .15s,transform .12s}
+.cmd button:hover{filter:brightness(1.08)}
+.cmd button:active{transform:scale(.97)}
+.receipt{margin-top:56px;display:flex;flex-wrap:wrap;gap:8px 32px;padding:16px 0;border-top:1px dashed var(--line-strong);border-bottom:1px dashed var(--line-strong);font-size:14px;color:var(--muted)}
+.receipt b{font-weight:500;color:var(--ink)}
+
+footer{margin-top:var(--pad);border-top:1px solid var(--line);padding:48px 0 40px;font-size:14px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media (min-width:800px){.foot{grid-template-columns:2fr 1fr 1fr 1fr}}
+.foot h3{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.foot a:not(.brand){display:flex;align-items:center;min-height:44px;transition:color .12s}
+.foot a:hover{color:var(--ink)}
+.foot .brand{color:var(--ink)}
+.fine{margin-top:40px;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .log div{opacity:1;transform:none}
+  .cell:hover>div,.btn:hover svg,.btn:active{transform:none}
+}
+@media (max-width:520px){
+  .bar{flex-wrap:nowrap;padding:4px;gap:0}
+  .scen{flex-wrap:nowrap;gap:0}
+  .scen button,.pause{font-size:12px;padding:0 8px;white-space:nowrap}
+  .in-head{padding:16px;gap:8px 12px}
+  .mail{padding:16px}
+  .tk-top{padding:12px}.tk-top span{font-size:16px}
+  .tk-body{grid-template-columns:minmax(0,1fr) 72px;gap:8px;padding:12px}
+  .tk-body dl{gap:4px 8px}.tk-body svg{width:72px;height:72px}
+}
+@media (max-width:699px){
+  .trace{grid-template-columns:1fr 1fr}
+  .trace li{padding:12px;gap:8px}
+  .trace li:nth-child(2){border-top:0}
+  .trace li:nth-child(even){border-left:1px solid var(--line)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc21a"/><path d="M6 20c0-8 14-8 14-1s-9 6-8 0c1-5 9-8 15-8v14c-4-5-9-5-12-4" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Posthorn
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#journey">How it sends</a>
+      <a href="#features">API</a>
+      <a href="#host">Self-host</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <div class="nav-end">
+      <a class="nav-gh" href="#github">GitHub</a>
+      <a class="btn sm" href="#start">Deploy Posthorn</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div class="hero-top">
+    <h1 aria-label="The email API you host yourself. One POST sends it.">
+      <span class="l" aria-hidden="true"><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">email</span> <span class="w" style="--i:2">API</span><br> <span class="w" style="--i:3">you</span> <span class="w" style="--i:4">host</span> <span class="w" style="--i:5">yourself.</span></span>
+      <span class="l l2" aria-hidden="true"><span class="w" style="--i:6">One</span> <span class="w" style="--i:7">POST</span> <span class="w" style="--i:8">sends</span> <span class="w" style="--i:9">it.</span></span>
+    </h1>
+    <div>
+      <p class="lede appear" style="--d:100ms">Open source, one container, and every delivery logged in your own Postgres.</p>
+      <div class="actions appear" style="--d:300ms">
+        <a class="btn" href="#start">Deploy Posthorn <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="btn alt" href="#docs">Read the docs</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="product appear" style="--d:700ms" id="demo">
+    <div class="bar">
+      <div class="scen" role="group" aria-label="Sample message">
+        <button type="button" data-s="0" aria-pressed="true">Ferry ticket</button>
+        <button type="button" data-s="1" aria-pressed="false">Password reset</button>
+        <button type="button" data-s="2" aria-pressed="false">Dead address</button>
+      </div>
+      <button type="button" class="pause" id="pause">Pause</button>
+    </div>
+    <div class="panes">
+      <div class="code">
+        <div class="code-head" role="tablist" aria-label="Language">
+          <button type="button" role="tab" data-l="curl" aria-selected="true">curl</button>
+          <button type="button" role="tab" data-l="node" aria-selected="false">Node</button>
+          <button type="button" role="tab" data-l="python" aria-selected="false">Python</button>
+        </div>
+        <pre id="req" tabindex="0" aria-label="API request"></pre>
+        <div class="resp" id="resp"></div>
+      </div>
+      <div class="inbox">
+        <div class="in-head">
+          <div class="ava" id="ava">F</div>
+          <div class="in-from"><strong id="subj">Your 07:40 sailing to Stromness</strong><span id="from">Ferrybook to ingrid@fastmail.com</span></div>
+          <time class="in-time" id="when">07:12</time>
+        </div>
+        <div class="mail">
+          <div class="waiting" id="waiting" hidden>Nothing in the inbox yet</div>
+          <div data-m="0">
+            <div class="ticket">
+              <div class="tk-top"><span>Scrabster to Stromness</span><em>FB-8841</em></div>
+              <div class="tk-body">
+                <dl><dt>Sails</dt><dd>Tue 8 Dec, 07:40</dd><dt>Passenger</dt><dd>Ingrid Halvorsen</dd><dt>Vehicle</dt><dd>None, on foot</dd><dt>Paid</dt><dd>£38.40</dd></dl>
+                <svg id="qr" viewBox="0 0 21 21" role="img" aria-label="Boarding code"></svg>
+              </div>
+            </div>
+            <p>Show this code at the pier. Boarding closes at 07:30.</p>
+          </div>
+          <div data-m="1" hidden>
+            <h4>Reset your password</h4>
+            <p>Hi Rafael, someone asked to reset the password for your Ferrybook account. The link works for 20 minutes.</p>
+            <span class="fake-btn">Choose a new password</span>
+            <p>Not you? Ignore this message.</p>
+          </div>
+          <div data-m="2" hidden>
+            <div class="bounce">
+              <h4>Bounced and suppressed</h4>
+              <p>This mailbox no longer exists. Posthorn will not send to it again unless you lift the block.</p>
+              <pre>550 5.1.1 &lt;tom@oldjob.co&gt;
+user unknown</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="trace" id="trace" aria-label="Delivery log">
+      <li><i></i><b>accepted</b><time></time></li>
+      <li><i></i><b>signed</b><time></time></li>
+      <li><i></i><b>connected</b><time></time></li>
+      <li><i></i><b>delivered</b><time></time></li>
+    </ol>
+  </div>
+</div>
+
+<div class="logos wrap reveal">
+  <p>Sending with Posthorn</p>
+  <ul>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 13h16l-3 4H5zM9 2v9H4z" fill="currentColor"/></svg><span style="font-weight:600;letter-spacing:-.02em">Ferrybook</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 7 5l4 8 2-4 5 7z" fill="currentColor"/></svg><span style="font-weight:500">Hollin &amp; Vale</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2z" fill="currentColor"/></svg><span style="font:500 16px var(--mono)">quarry_labs</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2"/></svg><span style="font-weight:600;letter-spacing:.06em;font-size:16px">NORDLICHT</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14M7 3v14M11 3v14M15 3v14M1 14 18 6" stroke="currentColor" stroke-width="1.8"/></svg><span style="font-weight:500">Tallymark</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c4 5 6 8 6 10a6 6 0 0 1-12 0c0-2 2-5 6-10z" fill="currentColor"/></svg><span style="font-weight:400;font-size:20px">brightwater</span></li>
+  </ul>
+</div>
+
+<section class="sec wrap reveal" id="journey">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="head"><h2>One ticket, 388 milliseconds.<span>Every step is a row you can query.</span></h2></div>
+  <div class="journey">
+    <ol class="steps">
+      <li class="step">
+        <time>07:12:04.000</time>
+        <h3><button type="button">Accepted</button></h3>
+        <p>The message is on disk before your app gets its 202.</p>
+        <div class="art"><div class="art-h"><span>POST /emails</span><span>202 Accepted</span></div><pre>{
+  "id": <em>"msg_01JE7Q4F9K"</em>,
+  "status": "queued",
+  "idempotency_key": "ferry-8841",
+  "created_at": "2026-12-08T07:12:04.000Z"
+}</pre></div>
+      </li>
+      <li class="step">
+        <time>07:12:04.003</time>
+        <h3><button type="button">Signed</button></h3>
+        <p>DKIM, with a key that never leaves your server.</p>
+        <div class="art"><div class="art-h"><span>outgoing headers</span><span>rsa-sha256</span></div><pre>DKIM-Signature: v=1; a=rsa-sha256;
+  d=<em>ferrybook.co</em>; s=ph1;
+  h=from:to:subject:date:message-id;
+  bh=2jUSOH9NhtVGCQWNr9BrIAPreKQ=;
+  b=Kc1mXr8q0vT3yJ5wZp9nLbE2hDfA7sUe
+    o4RiQxGg6MtYkVd1NaFzHjCl8PwBsO0u</pre></div>
+      </li>
+      <li class="step">
+        <time>07:12:04.121</time>
+        <h3><button type="button">Connected</button></h3>
+        <p>MX lookup, then TLS to the recipient's mail server.</p>
+        <div class="art"><div class="art-h"><span>smtp session</span><span>port 25</span></div><pre>&gt; MX fastmail.com
+&lt; 10 in1-smtp.messagingengine.com
+&gt; EHLO mail.ferrybook.co
+&lt; 250-STARTTLS
+&gt; STARTTLS
+&lt; 220 2.0.0 Ready to start TLS
+<em>  TLS 1.3 established</em></pre></div>
+      </li>
+      <li class="step">
+        <time>07:12:04.388</time>
+        <h3><button type="button">Delivered</button></h3>
+        <p>Their reply is stored word for word.</p>
+        <div class="art"><div class="art-h"><span>psql posthorn</span><span>events</span></div><pre>select at, type, smtp_reply
+from events
+where message = 'msg_01JE7Q4F9K';
+
+ 07:12:04.000 | accepted  |
+ 07:12:04.003 | signed    |
+ 07:12:04.388 | delivered | <em>250 2.0.0 OK</em></pre></div>
+      </li>
+      <li class="step">
+        <time>07:12:51.204</time>
+        <h3><button type="button">Reported back</button></h3>
+        <p>Your endpoint hears about it, with retries until it answers.</p>
+        <div class="art"><div class="art-h"><span>webhook to /hooks/mail</span><span>200 OK</span></div><pre>Posthorn-Signature: t=1796713971,v1=9f2c…
+
+{
+  "type": <em>"email.opened"</em>,
+  "message": "msg_01JE7Q4F9K",
+  "to": "ingrid@fastmail.com",
+  "at": "2026-12-08T07:12:51.204Z"
+}</pre></div>
+      </li>
+    </ol>
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<section class="sec wrap reveal" id="features">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="head"><h2>The parts you'd otherwise write.<span>All behind the same API key.</span></h2></div>
+  <ul class="cells">
+    <li class="cell" data-demo="dns"><div><h3>Domains</h3><p>Paste three DNS records. Posthorn checks them.</p>
+      <div class="strip" aria-label="SPF, DKIM and DMARC verified"><span class="chip ok">SPF ✓</span><span class="chip ok">DKIM ✓</span><span class="chip ok">DMARC ✓</span></div></div></li>
+    <li class="cell" data-demo="seq"><div><h3>SMTP relay</h3><p>Point Rails, Django or WordPress at port 587.</p>
+      <div class="strip"><span class="chip">MAIL FROM</span><span class="chip">RCPT TO</span><span class="chip">DATA</span><span class="chip ok">250 OK</span></div></div></li>
+    <li class="cell" data-demo="tpl"><div><h3>Templates</h3><p>HTML or React Email, with typed variables.</p>
+      <div class="strip"><span class="chip">Hi {{ name }}</span><span class="arrow">→</span><span class="chip ok" id="tplOut">Hi Ingrid</span></div></div></li>
+    <li class="cell" data-demo="seq"><div><h3>Suppressions</h3><p>A hard bounce stops the next send.</p>
+      <div class="strip"><span class="chip">tom@oldjob.co</span><span class="chip bad">550</span><span class="chip ok">blocked</span></div></div></li>
+    <li class="cell" data-demo="seq"><div><h3>Webhooks</h3><p>Signed, retried with backoff, replayable by hand.</p>
+      <div class="strip"><span class="chip bad">503</span><span class="chip">+30s</span><span class="chip bad">503</span><span class="chip">+2m</span><span class="chip ok">200</span></div></div></li>
+    <li class="cell" data-demo="seq"><div><h3>Safe retries</h3><p>The same idempotency key never sends twice.</p>
+      <div class="strip"><span class="chip">ferry-8841</span><span class="chip">×3</span><span class="arrow">→</span><span class="chip ok">1 email</span></div></div></li>
+  </ul>
+</section>
+
+<section class="sec wrap reveal" id="host">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="head"><h2>Runs next to your app.<span>Send direct, or through a relay you trust.</span></h2></div>
+  <div class="host">
+    <div class="term">
+      <div class="code-head" role="tablist" aria-label="Delivery route">
+        <button type="button" role="tab" aria-selected="true" data-r="0">Direct to MX</button>
+        <button type="button" role="tab" aria-selected="false" data-r="1">Amazon SES</button>
+        <button type="button" role="tab" aria-selected="false" data-r="2">SMTP relay</button>
+      </div>
+      <div class="stack">
+        <pre><span class="t-d"># .env</span>
+DATABASE_URL=postgres://db/posthorn
+HOSTNAME=mail.ferrybook.co
+<span class="t-s">DELIVERY=direct</span>
+<span class="t-d"># needs port 25 and a PTR record</span></pre>
+        <pre inert><span class="t-d"># .env</span>
+DATABASE_URL=postgres://db/posthorn
+HOSTNAME=mail.ferrybook.co
+<span class="t-s">DELIVERY=ses
+AWS_REGION=eu-west-2</span></pre>
+        <pre inert><span class="t-d"># .env</span>
+DATABASE_URL=postgres://db/posthorn
+HOSTNAME=mail.ferrybook.co
+<span class="t-s">DELIVERY=smtp
+SMTP_URL=smtp://relay.internal:587</span></pre>
+      </div>
+      <div class="log" id="log">
+        <div><b>$ docker compose up -d</b></div>
+        <div>✔ Container posthorn-1  Started</div>
+        <div>connected to postgres 16 at db:5432</div>
+        <div>migrations applied, queue ready</div>
+        <div><b>listening on :8080 (http) and :587 (smtp)</b></div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span>Licence</span><strong>AGPL-3.0</strong></li>
+      <li><span>Needs</span><strong>Postgres 15+</strong></li>
+      <li><span>Memory at idle</span><strong>48 MB</strong></li>
+      <li><span>Telemetry</span><strong>None</strong></li>
+      <li><span>Price per email</span><strong>£0</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec wrap reveal end" id="start">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="end-grid">
+    <h2>The email API you host yourself.<span>Start with one command.</span></h2>
+    <div>
+      <div class="cmd"><code id="cmdText">curl -sL get.posthorn.dev | sh</code><button type="button" id="copy">Copy</button></div>
+      <div class="actions"><a class="btn alt" href="#docs" id="docs">Read the install guide</a><a class="btn alt" href="#github" id="github">View on GitHub</a></div>
+    </div>
+  </div>
+  <div class="receipt"><span><b>msg_01JE7Q4F9K</b></span><span>to ingrid@fastmail.com</span><span>delivered in <b>388 ms</b></span><span><b>250 2.0.0 OK</b></span><span>scanned at the pier <b>07:22</b></span></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#">Posthorn</a><p>Self-hosted transactional email.</p></div>
+      <div><h3>Build</h3><a href="#docs">API reference</a><a href="#docs">Node and Python SDKs</a><a href="#docs">SMTP setup</a></div>
+      <div><h3>Run</h3><a href="#host">Docker Compose</a><a href="#docs">Deliverability guide</a><a href="#docs">Upgrading</a></div>
+      <div><h3>Project</h3><a href="#github">GitHub</a><a href="#github">Changelog</a><a href="#github">Security policy</a></div>
+    </div>
+    <p class="fine">Companies, people and messages on this page are sample data.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* once-only reveals */
+const reveals = $$('.reveal');
+if (reduced || !('IntersectionObserver' in window)) reveals.forEach(e => e.classList.add('in'));
+else {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  reveals.forEach(e => io.observe(e));
+}
+
+/* boarding code, drawn from a fixed seed */
+(() => {
+  let seed = 8841, d = '';
+  const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const finder = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (!finder(x, y) && rnd() > .52) d += `M${x} ${y}h1v1h-1z`;
+  for (const [x, y] of [[0,0],[14,0],[0,14]]) d += `M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
+  $('#qr').innerHTML = `<path fill="#171717" fill-rule="evenodd" d="${d}"/>`;
+})();
+
+/* hero: request, response, delivery log, inbox */
+const S = [
+  { from:'Ferrybook <tickets@ferrybook.co>', to:'ingrid@fastmail.com', subject:'Your 07:40 sailing to Stromness', template:'boarding-pass', key:'ferry-8841', ava:'F', who:'Ferrybook to ingrid@fastmail.com', when:'07:12', id:'msg_01JE7Q4F9K', times:['0 ms','3 ms','121 ms','388 ms'] },
+  { from:'Ferrybook <accounts@ferrybook.co>', to:'rafael@proton.me', subject:'Reset your password', template:'password-reset', key:'reset-5c21', ava:'F', who:'Ferrybook to rafael@proton.me', when:'07:19', id:'msg_01JE7QHT2M', times:['0 ms','2 ms','96 ms','301 ms'] },
+  { from:'Ferrybook <receipts@ferrybook.co>', to:'tom@oldjob.co', subject:'Receipt for £76.80', template:'receipt', key:'rcpt-8837', ava:'F', who:'Ferrybook to tom@oldjob.co', when:'07:26', id:'msg_01JE7QY0RD', times:['0 ms','3 ms','140 ms','212 ms'], bad:true }
+];
+const source = {
+  curl: s => `curl https://mail.ferrybook.co/emails \\
+  -H "Authorization: Bearer $POSTHORN_KEY" \\
+  -H "Idempotency-Key: ${s.key}" \\
+  -d '{
+    "from": "${s.from}",
+    "to": "${s.to}",
+    "subject": "${s.subject}",
+    "template": "${s.template}"
+  }'`,
+  node: s => `import { Posthorn } from "posthorn";
+const mail = new Posthorn("https://mail.ferrybook.co");
+
+await mail.emails.send({
+  from: "${s.from}",
+  to: "${s.to}",
+  subject: "${s.subject}",
+  template: "${s.template}",
+  idempotencyKey: "${s.key}",
+});`,
+  python: s => `from posthorn import Posthorn
+mail = Posthorn("https://mail.ferrybook.co")
+
+mail.emails.send(
+    sender="${s.from}",
+    to="${s.to}",
+    subject="${s.subject}",
+    template="${s.template}",
+    idempotency_key="${s.key}",
+)`
+};
+const tokenize = text => text.split(/("(?:[^"\\\n]|\\.)*"|\b(?:curl|import|from|const|new|await)\b|-H|-d)/g)
+  .filter(Boolean).map(t => [t[0] === '"' ? 't-s' : /^(curl|import|from|const|new|await|-H|-d)$/.test(t) ? 't-k' : '', t]);
+const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+const req = $('#req'), resp = $('#resp'), rows = $$('#trace li'), mails = $$('.mail [data-m]'), waiting = $('#waiting');
+let cur = 0, lang = 'curl', tokens = [], run = 0, paused = false, visible = true;
+
+function paint(n, caret) {
+  let left = n, html = '';
+  for (const [c, t] of tokens) {
+    if (left <= 0) break;
+    const part = esc(t.slice(0, left)); left -= t.length;
+    html += c ? `<span class="${c}">${part}</span>` : part;
+  }
+  req.innerHTML = html + (caret ? '<span class="caret"></span>' : '');
+  req.scrollTop = caret ? req.scrollHeight : 0;
+}
+function header(i) {
+  const s = S[i];
+  $('#subj').textContent = s.subject; $('#from').textContent = s.who;
+  $('#when').textContent = s.when; $('#ava').textContent = s.ava;
+  $$('.scen button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === i));
+}
+function showMail(i) {
+  waiting.hidden = i !== null;
+  mails.forEach(m => m.hidden = +m.dataset.m !== i);
+}
+function setRow(k, state) {
+  const li = rows[k], s = S[cur], bad = s.bad && k === 3;
+  li.className = state === 'on' ? (bad ? 'on bad' : 'on') : state;
+  $('b', li).textContent = k === 3 && s.bad && state === 'on' ? 'bounced' : ['accepted','signed','connected','delivered'][k];
+  $('time', li).textContent = state === 'on' ? s.times[k] : '';
+}
+const accepted = () => `<b>202 Accepted</b><span>${S[cur].id}</span>`;
+function finished() {
+  tokens = tokenize(source[lang](S[cur])); header(cur); paint(1e5);
+  resp.innerHTML = accepted(); rows.forEach((_, k) => setRow(k, 'on')); showMail(cur);
+}
+/* a wait that stops while paused or off screen, and aborts when the run changes */
+function wait(ms, id) {
+  return new Promise((ok, no) => {
+    let left = ms, last = performance.now();
+    (function tick(now) {
+      if (id !== run) return no('stale');
+      if (!paused && visible && !document.hidden) left -= Math.min(now - last, 64);
+      last = now;
+      left <= 0 ? ok() : requestAnimationFrame(tick);
+    })(last);
+  });
+}
+async function play(i) {
+  const id = ++run; cur = i;
+  try {
+    for (;;) {
+      tokens = tokenize(source[lang](S[cur])); header(cur);
+      const total = tokens.reduce((a, t) => a + t[1].length, 0);
+      paint(0, true); resp.innerHTML = '<span>waiting for request</span>';
+      rows.forEach((_, k) => setRow(k, '')); showMail(null);
+      await wait(500, id);
+      for (let n = 0; n <= total; n += 3) { paint(n, true); await wait(30, id); }
+      paint(total); await wait(300, id);
+      resp.innerHTML = '<span class="shim">sending</span>'; await wait(500, id);
+      resp.innerHTML = accepted(); setRow(0, 'on');
+      for (let k = 1; k < 4; k++) { setRow(k, 'busy'); await wait(k === 3 ? 800 : 450, id); setRow(k, 'on'); }
+      showMail(cur);
+      await wait(3800, id);
+      showMail(null); await wait(500, id);
+      cur = (cur + 1) % S.length;
+    }
+  } catch (e) { if (e !== 'stale') throw e; }
+}
+$$('.scen button').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.s;
+  if (reduced || paused) { run++; cur = i; finished(); }
+  else play(i);
+}));
+$$('.code [role=tab]').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.l;
+  $$('.code [role=tab]').forEach(t => t.setAttribute('aria-selected', t === b));
+  /* switching language shows the whole request so it can be read */
+  run++; paused = true; label(); finished();
+}));
+const pauseBtn = $('#pause');
+const label = () => pauseBtn.textContent = paused ? 'Play' : 'Pause';
+pauseBtn.addEventListener('click', () => {
+  paused = !paused; label();
+  if (!paused) play(cur);
+  else { run++; finished(); }
+});
+if (reduced) { pauseBtn.remove(); finished(); }
+else {
+  new IntersectionObserver(es => visible = es[0].isIntersecting, { threshold: .15 }).observe($('#demo'));
+  play(0);
+}
+
+/* journey: the step nearest the reading line drives the sticky panel */
+const steps = $$('.step'), stage = $('#stage');
+const arts = steps.map(s => { const c = $('.art', s).cloneNode(true); stage.appendChild(c); return c; });
+let active = -1;
+function select(i) {
+  if (i === active) return; active = i;
+  steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); });
+  arts.forEach((a, k) => a.classList.toggle('on', k === i));
+}
+let queued = false;
+function onScroll() {
+  queued = false;
+  const line = innerHeight * .46; let i = 0;
+  steps.forEach((s, k) => { if (s.getBoundingClientRect().top < line) i = k; });
+  select(i);
+}
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+steps.forEach((s, k) => $('button', s).addEventListener('click', () => select(k)));
+
+/* feature strips: play once in view, replay on hover */
+const names = ['Ingrid', 'Rafael', 'Tom'];
+const sleepers = new WeakMap();
+function wake(cell) {
+  if (reduced) return;
+  (sleepers.get(cell) || []).forEach(clearTimeout);
+  const timers = [], at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  sleepers.set(cell, timers);
+  const chips = $$('.chip', cell);
+  if (cell.dataset.demo === 'dns') {
+    const words = ['SPF', 'DKIM', 'DMARC'];
+    chips.forEach((c, k) => {
+      c.className = 'chip wait'; c.textContent = words[k] + ' …';
+      at(450 + k * 450, () => { c.className = 'chip ok'; c.textContent = words[k] + ' ✓'; });
+    });
+  } else if (cell.dataset.demo === 'tpl') {
+    const out = $('#tplOut');
+    names.concat('Ingrid').forEach((n, k) => {
+      at(k * 600, () => out.classList.add('off'));
+      at(k * 600 + 200, () => { out.textContent = 'Hi ' + n; out.classList.remove('off'); });
+    });
+  } else {
+    chips.forEach((c, k) => { if (k) { c.classList.add('off'); at(250 + k * 320, () => c.classList.remove('off')); } });
+  }
+}
+const cellIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { wake(e.target); cellIO.unobserve(e.target); }
+}), { threshold: .8 });
+$$('.cell').forEach(c => { cellIO.observe(c); c.addEventListener('mouseenter', () => wake(c)); });
+
+/* self-host: boot log once, route tabs */
+const lines = $$('#log div');
+if (reduced) lines.forEach(l => l.classList.add('show'));
+else {
+  const logIO = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    logIO.disconnect();
+    lines.forEach((l, k) => setTimeout(() => l.classList.add('show'), 200 + k * 550));
+  }, { threshold: .6 });
+  logIO.observe($('#log'));
+}
+const routes = $$('.stack pre'), routeTabs = $$('.term [role=tab]');
+routeTabs.forEach(b => b.addEventListener('click', () => {
+  routeTabs.forEach(t => t.setAttribute('aria-selected', t === b));
+  routes.forEach((p, k) => p.inert = k !== +b.dataset.r);
+}));
+
+/* copy */
+$('#copy').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  try { await navigator.clipboard.writeText($('#cmdText').textContent); btn.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('#cmdText')); btn.textContent = 'Selected'; }
+  setTimeout(() => btn.textContent = 'Copy', 1600);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-radius-round.html",
   "title": "Fernhill projects",
   "vp": { "w": 1440, "h": 900 },
@@ -32,7 +33,14 @@
       [18, "Orchard Lane brand refresh, Westbank"],
       [18, "Tidewater annual report, Northgate"],
       [18, "Kestrel Hall wayfinding, Westbank"]
-    ]
+    ],
+    "page": {
+      "sizes": [[16, 145], [18, 137], [14, 90], [32, 8]],
+      "bodyPx": 16,
+      "small": 0,
+      "chars": 380
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 5,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -85,12 +103,28 @@
       "box": [13, 0]
     },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "12": [
+        "div.grid > article.card > div.tiles > div.tile [221,339 234×64]",
+        "div.grid > article.card > div.tiles > div.tile [463,339 234×64]"
+      ],
+      "16": [
+        "main > section.panel > div.grid > article.card [205,284 507×191]",
+        "main > section.panel > div.grid > article.card [728,284 507×191]"
+      ],
+      "24": ["main > section.panel [180,259 1080×448]"]
+    }
   },
   "spacing": {
     "values": [[8, 27], [12, 26], [16, 26], [20, 11], [24, 5], [40, 4], [14, 2], [32, 1], [80, 1]],
     "distinct": 9,
-    "off4": 19.4
+    "off4": 19.4,
+    "off4Examples": [
+      "input#q [971,12 280×44] paddingRight=14px",
+      "input#q [971,12 280×44] paddingLeft=14px"
+    ],
+    "page": { "distinct": 9, "off4": 19.4 }
   },
   "frames": {
     "n": 1,
@@ -121,22 +155,27 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [{ "n": 4, "w": 507, "h": 191, "kind": "card", "fold": true }],
   "deadBand": { "share": 0.12, "px": 23 },
-  "buttons": { "n": 8, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 8,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 32, "fails": 0, "greyOnTint": 1, "worst": [] },
+  "contrast": { "checked": 32, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 9, "under24": 0, "under44": 0, "examples": [] },
-  "focus": { "tested": 9, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 9,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
-    "buttons": [
-      "New project",
-      "All",
-      "Over budget",
-      "Due this month",
-      "Open",
-      "Open",
-      "Open",
-      "Open"
-    ],
+    "buttons": ["All", "Over budget", "Due this month", "Open", "New project"],
     "filled": 7,
     "headings": [
       "Projects",
@@ -155,6 +194,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 1,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": false,
@@ -199,13 +255,48 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 32, "contrastChecked": 32 },
+  "craft": {
+    "hero": [32, 650, "ui-sans-serif", 1.2, 0, 1],
+    "heroWords": 1,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 61,
+    "sections": [[45, 0, "Harbour library signage, Northga"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 580.6 },
+    "sections": [
+      [259, 448, 1, 0, 16, 0, 0.04, 0, "Harbour library signage, Northga", 1030, 398, 0, 45]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

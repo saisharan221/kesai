@@ -11,7 +11,7 @@
 export const PLAYBOOK_VERSION = "2026-12-07.v3.10";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 66;
+export const CHECK_COUNT = 77;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];

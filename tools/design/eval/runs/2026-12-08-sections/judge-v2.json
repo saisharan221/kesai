@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "arms": [
+    "baseline",
+    "kesai-v2"
+  ],
+  "rubric": "impact, restraint, structure, type, fit (1-10)",
+  "mapping": {
+    "landing": {
+      "A": "baseline",
+      "B": "kesai-v2"
+    },
+    "landing-devtool": {
+      "A": "baseline",
+      "B": "kesai-v2"
+    },
+    "landing-health": {
+      "A": "kesai-v2",
+      "B": "baseline"
+    }
+  },
+  "winners": {
+    "landing": [
+      "kesai-v2",
+      "high"
+    ],
+    "landing-devtool": [
+      "kesai-v2",
+      "medium"
+    ],
+    "landing-health": [
+      "kesai-v2",
+      "high"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-settings.html",
   "title": "Workspace settings — strong",
   "vp": { "w": 1440, "h": 900 },
@@ -32,7 +33,14 @@
       [17, "Notifications"],
       [17, "Delete workspace"],
       [15, "General"]
-    ]
+    ],
+    "page": {
+      "sizes": [[15, 205], [14, 101], [17, 36], [24, 18]],
+      "bodyPx": 15,
+      "small": 0,
+      "chars": 360
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 4,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -69,13 +81,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -85,7 +103,8 @@
     "topRadiusShare": 800,
     "roles": { "controls": [[6, 4]], "containers": [[0, 1]], "ctl": [4, 0], "box": [1, 0] },
     "offCorner": 1,
-    "cornerEx": ["button.primary \"Save changes\" 6px in 0px"]
+    "cornerEx": ["button.primary \"Save changes\" 6px in 0px"],
+    "radiusExamples": { "6": ["input#name [540,158 320×36]", "select#tz [540,218 320×36]"] }
   },
   "spacing": {
     "values": [
@@ -102,7 +121,13 @@
       [8, 2]
     ],
     "distinct": 11,
-    "off4": 469.9
+    "off4": 469.9,
+    "off4Examples": [
+      "div.wrap > aside > a:nth-of-type(1) [48,40 200×35] paddingTop=6px",
+      "div.wrap > aside > a:nth-of-type(1) [48,40 200×35] paddingBottom=6px",
+      "div.wrap > aside > a:nth-of-type(2) [48,75 200×35] paddingTop=6px"
+    ],
+    "page": { "distinct": 11, "off4": 469.9 }
   },
   "frames": {
     "n": 0,
@@ -133,11 +158,25 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 2, "maxWords": 2, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 2,
+    "maxWords": 2,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 2, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 21, "fails": 0, "greyOnTint": 1, "worst": [] },
+  "contrast": { "checked": 21, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 11, "under24": 0, "under44": 8, "examples": [] },
-  "focus": { "tested": 11, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 11,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["Delete workspace", "Save changes"],
     "filled": 2,
@@ -153,6 +192,23 @@
     "svgIcons": 0,
     "landingTemplate": 1,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 3,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": false,
@@ -197,13 +253,50 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 21, "contrastChecked": 21 },
+  "craft": {
+    "hero": [24, 600, "Source Sans 3", 1.3330000000000002, 0, 0],
+    "heroWords": 53,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 57,
+    "sections": [[12, 0, "General"], [20, 0, "Notifications"], [17, 0, "Delete workspace"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 689.6 },
+    "sections": [
+      [104, 222, 1, 0, 47, 0, 0, 0, "General", 720, 189, 0, 12],
+      [358, 255, 1, 0, 47, 0, 0, 0, "Notifications", 720, 222, 0, 20],
+      [644, 161, 0, 0, 32, 0, 0, 0, "Delete workspace", 720, 129, 0, 17]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

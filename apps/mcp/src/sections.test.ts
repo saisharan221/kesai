@@ -1,11 +1,17 @@
 import { describe, expect, test } from "bun:test";
+import { memoryRecentLooks } from "@cc/core/landing-craft";
 import { createApp } from "./app.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "./testing.ts";
 
 const ACCEPT = "application/json, text/event-stream";
 
 function setup() {
-  const app = createApp({ catalog: () => fixtureCatalog(), fetch: fakeFetch().fetch });
+  // A fresh look history per test, so rotation never leaks between tests.
+  const app = createApp({
+    catalog: () => fixtureCatalog(),
+    fetch: fakeFetch().fetch,
+    recentLooks: memoryRecentLooks(),
+  });
   let id = 1;
   const rpc = async (method: string, params: Record<string, unknown>) => {
     const res = await app.request(
@@ -52,6 +58,266 @@ describe("start_build", () => {
       (k: { kind: string }) => k.kind === "hero",
     );
     expect(hero.count).toBeGreaterThan(5);
+  });
+
+  test("the landing plan asks for what the caliber gate checks", async () => {
+    const { call } = setup();
+    for (const direction of ["product", "brand"]) {
+      const res = await call("start_build", {
+        target: "landing-page",
+        direction,
+        brief: "an invoicing tool",
+      });
+      const text: string = res.content[0].text;
+      expect(text).toContain("72–");
+      expect(text).toContain("data-signature");
+      expect(text).toContain("full strength");
+      if (direction === "product") {
+        expect(text).toContain("specs.typeVoice");
+        expect(text).toContain("at least 40% of every section");
+        expect(text).toContain("min-height of at least 160px");
+        expect(text).toContain("Never write an exception for a caliber check");
+        expect(text).toContain("`hero-scale`");
+      }
+    }
+  });
+
+  test("accepts plain words for the target and rejects unknown ones", async () => {
+    const { call } = setup();
+    const res = await call("start_build", { target: "Landing page" });
+    expect(res.structuredContent.target).toBe("landing-page");
+    const bad = await call("start_build", { target: "spaceship" });
+    expect(bad.isError).toBe(true);
+  });
+
+  test("infers the target when the brief names it, and says so", async () => {
+    const { call } = setup();
+    const landing = await call("start_build", { brief: "Homepage for a coffee roaster" });
+    expect(landing.structuredContent).toMatchObject({
+      needsAnswer: false,
+      target: "landing-page",
+      inferred: true,
+      inferredFrom: "homepage",
+    });
+    expect(landing.content[0].text).toStartWith("Target inferred from the brief: `landing-page`");
+    const screen = await call("start_build", { brief: "an analytics dashboard for ops teams" });
+    expect(screen.structuredContent.target).toBe("app-screen");
+    const comp = await call("start_build", { brief: "a date picker for our booking website" });
+    expect(comp.structuredContent.target).toBe("component");
+    // Two page types named: truly ambiguous, so it still asks.
+    const both = await call("start_build", { brief: "a dashboard and a landing page" });
+    expect(both.structuredContent.needsAnswer).toBe(true);
+    // An explicit target is never reported as inferred.
+    const explicit = await call("start_build", { target: "component", brief: "a website" });
+    expect(explicit.structuredContent.target).toBe("component");
+    expect(explicit.structuredContent.inferred).toBeUndefined();
+  });
+
+  test("accepts common wrong argument names for target and brief", async () => {
+    const { call } = setup();
+    for (const key of ["type", "kind", "what", "buildTarget"]) {
+      const res = await call("start_build", { [key]: "landing page" });
+      expect(res.structuredContent.target).toBe("landing-page");
+      expect(res.structuredContent.inferred).toBeUndefined();
+    }
+    for (const key of ["description", "prompt", "request"]) {
+      const res = await call("start_build", { [key]: "a website for a physio clinic" });
+      expect(res.structuredContent.target).toBe("landing-page");
+      expect(res.content[0].text).toContain("Brief: a website for a physio clinic");
+    }
+  });
+
+  test("the landing plan names overused picks and drops the photo-panel allowance", async () => {
+    const { call } = setup();
+    const text = (await call("start_build", { target: "landing-page" })).content[0].text;
+    expect(text).toContain("## Overused: pick something else");
+    expect(text).toContain("Familjen Grotesk, Space Grotesk, DM Sans, Fraunces");
+    expect(text).toContain("`republic-ui-timeline-scrubber`, `payload-split-hero`");
+    expect(text).not.toContain("One large product panel set into a photo is fine.");
+    expect(text).toContain('pattern: "landing"');
+  });
+
+  test("the landing plan carries measured craft rules with their evidence", async () => {
+    const { call } = setup();
+    const res = await call("start_build", { target: "landing-page" });
+    const { rules, sites } = res.structuredContent.craft;
+    expect(sites.length).toBeGreaterThanOrEqual(15);
+    expect(rules.map((r: { id: string }) => r.id)).toEqual(
+      expect.arrayContaining([
+        "recurring-mark",
+        "colour",
+        "rhythm",
+        "saas-type",
+        "saas-motion-budget",
+      ]),
+    );
+    for (const r of rules) expect(r.evidence.length).toBeGreaterThanOrEqual(2);
+    const text = res.content[0].text;
+    expect(text).toContain("recurring mark");
+    expect(text).toContain("144px");
+  });
+
+  test("landing pages pick a direction: product for software, brand for consumer goods", async () => {
+    const { call } = setup();
+    const saas = await call("start_build", {
+      target: "landing-page",
+      brief: "invoice-chasing tool for small agencies",
+    });
+    expect(saas.structuredContent.direction).toBe("product");
+    expect(saas.content[0].text).toContain("Motion plan");
+    expect(saas.structuredContent.craft.motion.length).toBeGreaterThanOrEqual(10);
+    const ids = saas.structuredContent.craft.rules.map((r: { id: string }) => r.id);
+    expect(ids).toContain("saas-live-product");
+    expect(ids).not.toContain("ration-art");
+    const coffee = await call("start_build", {
+      target: "landing-page",
+      brief: "coffee subscription from small independent roasters",
+    });
+    expect(coffee.structuredContent.direction).toBe("brand");
+    expect(coffee.content[0].text).toContain("Art direction before layout");
+    const forced = await call("start_build", {
+      target: "landing-page",
+      brief: "coffee subscription",
+      direction: "product",
+    });
+    expect(forced.structuredContent.direction).toBe("product");
+  });
+
+  test("different briefs get different font shortlists", async () => {
+    const { call } = setup();
+    const fonts = async (brief: string) =>
+      (await call("start_build", { target: "landing-page", brief })).structuredContent.fonts
+        .map((f: { display: string }) => f.display)
+        .join();
+    const a = await fonts("invoice-chasing tool for small agencies");
+    expect(a).toBe(await fonts("invoice-chasing tool for small agencies"));
+    const others = await Promise.all(
+      ["self-hosted email API", "physio booking app", "CRM for plumbers"].map(fonts),
+    );
+    expect(new Set([a, ...others]).size).toBeGreaterThan(1);
+  });
+
+  test("product plans carry one signature visual, a hero, a palette and a type voice", async () => {
+    const { call } = setup();
+    const res = await call("start_build", {
+      target: "landing-page",
+      brief: "an AI agent that resolves customer-support tickets for SaaS companies",
+    });
+    const text: string = res.content[0].text;
+    const { look } = res.structuredContent;
+    expect(text).toContain("## The look for this brief");
+    expect(text).toContain(`Signature visual: ${look.signature.name}`);
+    expect(text).toContain(look.signature.recipe);
+    expect(text).toContain("data-signature");
+    expect(text).toContain(`Hero: ${look.hero.name}`);
+    expect(text).toContain(`Type voice: ${look.type.name}`);
+    // The old blanket ban is gone; the generic purple look stays banned.
+    expect(text).not.toContain("No abstract 3D");
+    expect(text).toContain("purple-to-blue");
+    expect(look.signature.heroes).toContain(look.hero.id);
+    expect(look.signature.grounds).toContain(look.palette.ground);
+    expect(look.alternate.id).not.toBe(look.signature.id);
+    const ids = res.structuredContent.craft.rules.map((r: { id: string }) => r.id);
+    expect(ids).toEqual(
+      expect.arrayContaining(["signature-visual", "hero-variety", "section-variety"]),
+    );
+    expect(res.structuredContent.craft.lookSites.length).toBeGreaterThanOrEqual(15);
+    // Brand pages build their own world instead.
+    const coffee = await call("start_build", {
+      target: "landing-page",
+      brief: "coffee subscription from small independent roasters",
+    });
+    expect(coffee.structuredContent.look).toBeUndefined();
+    expect(coffee.content[0].text).not.toContain("## The look for this brief");
+  });
+
+  test("product plans follow the picked page structure, with density, moments and code-first", async () => {
+    const { call } = setup();
+    const plan = async (brief: string) => {
+      const res = await call("start_build", { target: "landing-page", brief });
+      return { text: res.content[0].text as string, look: res.structuredContent.look };
+    };
+    const { text, look } = await plan(
+      "an AI agent that resolves customer-support tickets for SaaS companies",
+    );
+    const { structure } = look;
+    expect(text).toContain(`Page structure: ${structure.name}`);
+    expect(text).toContain(`8. The sections: **${structure.name}**`);
+    // Every section is in the plan, in order, with where the signature returns.
+    let at = text.indexOf("8. The sections:");
+    for (const sec of structure.sections) {
+      const next = text.indexOf(`**${sec.name}**: ${sec.shows}`, at);
+      expect(next).toBeGreaterThan(at);
+      at = next;
+      if (sec.signature) expect(text).toContain(`Signature returns: ${sec.signature}`);
+    }
+    expect(text).toContain("full-bleed");
+    expect(text).toContain("change of ground");
+    expect(text).toContain("at least 40% of its area");
+    expect(text).toContain("## Visual moments");
+    for (const id of ["flow-diagram", "integrations-orbit", "dot-globe", "terminal-theatre"]) {
+      expect(text).toContain(`(\`${id}\`)`);
+    }
+    // Start from real code before writing it by hand.
+    expect(text).toContain("Start from code, best source first");
+    expect(text.indexOf("get_section({ slug, includeSource: true })")).toBeLessThan(
+      text.indexOf("Hand-write only what neither has"),
+    );
+    // The old "bring it back once" rule is gone.
+    expect(text).not.toContain("then bring it back once");
+    // The plan grew with structures and moments; keep it bounded (about 27.5k characters today).
+    expect(text.length).toBeLessThan(32_000);
+    // Brand pages keep their own plan, without structures or moments.
+    const brand = await call("start_build", {
+      target: "landing-page",
+      brief: "coffee subscription from small independent roasters",
+    });
+    expect(brand.content[0].text).not.toContain("## Visual moments");
+    expect(brand.content[0].text).toContain("Start from code, best source first");
+  });
+
+  test("briefs built in a row rotate every dimension; the same brief keeps its look", async () => {
+    const { call } = setup();
+    const look = async (brief: string) =>
+      (await call("start_build", { target: "landing-page", brief })).structuredContent.look;
+    const DIMS = ["signature", "structure", "palette", "type", "hero"];
+    const key = (l: Record<string, { id: string }>) => DIMS.map((k) => l[k]?.id ?? "");
+    const briefs = [
+      "AI support agent for SaaS companies",
+      "AI meeting notetaker that joins calls and updates the CRM",
+      "AI code-review agent for pull requests",
+      "self-hosted email API",
+      "vector database for developers",
+    ];
+    // Sequential, like builders calling one after another.
+    const looks: string[][] = [];
+    for (const b of briefs) looks.push(key(await look(b)));
+    expect(new Set(looks.map((l) => l[0])).size).toBe(5);
+    expect(new Set(looks.map((l) => l[1])).size).toBe(5);
+    for (let i = 0; i < 5; i++)
+      for (let j = i + 1; j < 5; j++) {
+        const a = looks[i] as string[];
+        const b = looks[j] as string[];
+        expect(a.filter((x, k) => x === b[k]).length).toBeLessThanOrEqual(2);
+      }
+    // A retry of the first brief (any case or spacing) gets its look back.
+    expect(key(await look("  ai SUPPORT agent for SaaS companies"))).toEqual(looks[0] as string[]);
+  });
+
+  test("the plan names this page's moments and steers the lead section off the signature", async () => {
+    const { call } = setup();
+    const res = await call("start_build", {
+      target: "landing-page",
+      brief: "an AI meeting notetaker that joins calls, writes notes and updates the CRM",
+    });
+    const text: string = res.content[0].text;
+    const { look } = res.structuredContent;
+    for (const [section, id] of Object.entries(look.moments as Record<string, string>)) {
+      expect(text).toContain(`**${section}**`);
+      expect(text).toContain(`(\`${id}\`).`);
+    }
+    expect(text).toContain("never its colours, gradient, backdrop or signature");
+    expect(text).toContain("Leads that fit this look");
   });
 
   test("routes an app screen to the playbook and references", async () => {

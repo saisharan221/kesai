@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parley — the support agent that closes tickets</title>
+<meta name="description" content="Parley reads your docs and past tickets, then issues the refund, changes the plan and writes the reply. Per resolved ticket pricing for SaaS support teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2eee4;
+  --paper-2:#e9e4d6;
+  --card:#fbf9f3;
+  --ink:#1c1b18;
+  --ink-2:#4a4740;
+  --ink-3:#77736a;
+  --line:#d3ccba;
+  --red:#c8381a;
+  --green:#1f6b45;
+  --green-bg:#dcebdd;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Schibsted Grotesk',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --gutter:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:baseline;gap:2px}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-left:1px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;color:var(--ink-2)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;font:500 15px var(--sans);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--red)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.link{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,112px);align-items:start}
+.hero h1{font-size:clamp(46px,6.4vw,88px);font-weight:300;margin:18px 0 28px}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p.lede{font-size:19px;color:var(--ink-2);max-width:30em}
+.hero .cta{display:flex;gap:26px;align-items:center;margin-top:34px;flex-wrap:wrap}
+
+.ticket{background:var(--card);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ink);}
+.t-head{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.t-head b{font-weight:500}
+.t-msg{padding:20px 20px 22px;border-bottom:1px solid var(--line)}
+.t-msg .who{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--ink-3)}
+.t-msg p{font-size:16px}
+.trace{padding:6px 20px 8px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.step{display:grid;grid-template-columns:54px 70px 1fr;gap:6px 10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+.step:last-child{border:0}
+.step .ts{color:var(--ink-3)}
+.step .verb{color:var(--ink);font-weight:500}
+.step .what{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.step.act .verb{color:var(--red)}
+.step .what mark{background:none;color:var(--green);font-weight:500}
+.js .step{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.js .step.on{opacity:1;transform:none}
+.t-reply{padding:20px}
+.t-reply .who{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--ink-3)}
+.t-reply p{font-size:16px}
+.t-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.status{background:var(--green-bg);color:var(--green);padding:3px 9px;border-radius:2px;font-weight:500}
+.replay{background:none;border:0;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit}
+.js .t-reply,.js .t-foot .status{opacity:0;transition:opacity .4s}
+.js .t-reply.on,.js .t-foot .status.on{opacity:1}
+
+/* numbers */
+.numbers{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.num{padding:30px 24px 28px 0}
+.num+.num{padding-left:24px;border-left:1px solid var(--line)}
+.num strong{display:block;font:300 clamp(40px,4.6vw,62px)/1 var(--serif);letter-spacing:-.03em}
+.num span{display:block;margin-top:10px;color:var(--ink-2);font-size:15px;max-width:15em}
+.foot-note{margin-top:14px;color:var(--ink-3)}
+
+section{padding:clamp(72px,9vw,128px) 0}
+.split{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.split>header{position:sticky;top:28px}
+.split h2{font-size:clamp(34px,4vw,54px);font-weight:300;margin:14px 0 18px}
+.split header p{color:var(--ink-2);max-width:24em}
+
+/* flow */
+.flow{list-style:none;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:8px 20px;padding:28px 0;border-top:1px solid var(--line)}
+.flow li:first-child{border-top:1px solid var(--ink)}
+.flow li::before{content:counter(s,decimal-leading-zero);font:300 40px/1 var(--serif);color:var(--red)}
+.flow h3{font-size:28px;margin-bottom:8px}
+.flow p{color:var(--ink-2);max-width:36em}
+.flow .meta{margin-top:12px;color:var(--ink-3)}
+
+/* actions table */
+.actions{background:var(--ink);color:var(--paper);}
+.actions .eyebrow{color:#a9a496}
+.actions h2{font-size:clamp(34px,4vw,54px);font-weight:300;max-width:16em;margin:14px 0 18px}
+.actions .sub{color:#c6c1b2;max-width:36em;margin-bottom:48px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9a496;text-align:left;padding:0 16px 12px 0;border-bottom:1px solid #5a574e}
+.tbl td{padding:18px 16px 18px 0;border-bottom:1px solid #3a3832;vertical-align:top}
+.tbl td:first-child{font:400 22px var(--serif);white-space:nowrap}
+.tbl .lim{font-family:var(--mono);font-size:13px;color:#f0b9a8}
+.tbl .never{color:#a9a496;font-style:italic}
+.tbl td:last-child{color:#c6c1b2}
+
+/* escalation */
+.esc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.esc h2{font-size:clamp(34px,4vw,54px);font-weight:300;margin:14px 0 20px}
+.esc p{color:var(--ink-2);margin-bottom:16px;max-width:30em}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:22px 24px}
+.note dl{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:15px;margin-top:14px}
+.note dt{color:var(--ink-3)}
+.note dd{overflow-wrap:anywhere}
+
+/* quote */
+.quote{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote blockquote{font:300 clamp(28px,3.6vw,46px)/1.18 var(--serif);letter-spacing:-.015em;max-width:24em}
+.quote figcaption{margin-top:28px;display:flex;gap:14px;align-items:center;color:var(--ink-2);font-size:15px}
+.quote figcaption b{color:var(--ink);font-weight:600}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:500 14px var(--mono)}
+
+/* pricing */
+.price-line{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.price-line strong{font:300 clamp(80px,12vw,160px)/.9 var(--serif);letter-spacing:-.05em}
+.price-line span{font-size:20px;color:var(--ink-2);max-width:12em}
+.terms{list-style:none;margin-top:36px;border-top:1px solid var(--ink)}
+.terms li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.terms li b{font-weight:600}
+.terms li span{color:var(--ink-2)}
+
+/* faq */
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font:400 24px var(--serif);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 28px/1 var(--serif);color:var(--red)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px;color:var(--ink-2);max-width:40em}
+
+/* cta */
+.close{background:var(--red);color:#fff7f0;padding:clamp(64px,8vw,112px) 0}
+.close h2{font-size:clamp(40px,6vw,84px);font-weight:300;max-width:12em}
+.close p{margin-top:18px;max-width:32em;font-size:19px}
+.close form{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.close input{flex:1 1 240px;font:400 16px var(--sans);padding:13px 16px;border:1px solid #fff7f0;background:transparent;color:#fff;border-radius:3px}
+.close input::placeholder{color:#f5c9b9}
+.close .btn{background:var(--ink)}
+.close .btn:hover{background:#000}
+#ok{margin-top:14px;font-family:var(--mono);font-size:13px;min-height:1.4em}
+
+footer{padding:36px 0 48px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none;margin-left:22px}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:960px){
+  .hero,.split,.esc{grid-template-columns:1fr}
+  .split>header{position:static}
+  .numbers{grid-template-columns:1fr 1fr}
+  .num:nth-child(3){padding-left:0;border-left:0}
+  .num:nth-child(n+3){border-top:1px solid var(--line)}
+  nav ul{display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .flow li{grid-template-columns:1fr}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:18px 0;border-bottom:1px solid #3a3832}
+  .tbl td{border:0;padding:3px 0}
+  .tbl td:first-child{white-space:normal}
+  .terms li{grid-template-columns:1fr;gap:2px}
+  .step{grid-template-columns:44px 1fr}
+  .step .what{grid-column:2}
+  footer a{margin:0 18px 0 0}
+}
+@media (max-width:480px){
+  .numbers{grid-template-columns:1fr}
+  .num+.num{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .step,.js .t-reply,.js .t-foot .status{transition:none}
+}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top">Parley<i></i></a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#price">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn sm" href="#pilot">Book a pilot</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Support agent for SaaS teams</p>
+      <h1>The ticket closes with the refund <em>already issued.</em></h1>
+      <p class="lede">Parley reads your docs and every ticket you have ever answered, checks the customer’s real account, and then does the thing: refunds the charge, changes the plan, resets the login. It writes back in your voice and tells your team what it did.</p>
+      <div class="cta">
+        <a class="btn" href="#pilot">Book a pilot</a>
+        <a class="link" href="#how">See how a ticket moves</a>
+      </div>
+    </div>
+
+    <article class="ticket" aria-label="Example ticket resolved by Parley">
+      <div class="t-head mono"><span><b>#48213</b> · Tessel · Billing</span><span>Dec 9, 09:14</span></div>
+      <div class="t-msg">
+        <div class="who mono"><span>Dana Okafor · Ridgeline Studio</span><span>09:14:02</span></div>
+        <p>We downsized in October and I asked to cancel, but we just got charged $588 for the annual renewal. Can this be refunded? We don’t use Tessel anymore.</p>
+      </div>
+      <div class="trace" id="trace">
+        <div class="step"><span class="ts mono">09:14:03</span><span class="verb mono">read</span><span class="what">Refund policy §4.2 → annual renewals refundable within 14 days</span></div>
+        <div class="step"><span class="ts mono">09:14:04</span><span class="verb mono">find</span><span class="what">Ticket #41877 (Oct 21, same account): cancel request, never actioned</span></div>
+        <div class="step"><span class="ts mono">09:14:05</span><span class="verb mono">check</span><span class="what">Stripe in_1QX…c4 · $588.00 paid Dec 3 · 6 days ago · 0 logins since Oct 24</span></div>
+        <div class="step act"><span class="ts mono">09:14:07</span><span class="verb mono">act</span><span class="what">refund $588.00 <mark>✓ within auto limit ($750)</mark></span></div>
+        <div class="step act"><span class="ts mono">09:14:08</span><span class="verb mono">act</span><span class="what">cancel subscription sub_8Hq… <mark>✓ ended today</mark></span></div>
+        <div class="step"><span class="ts mono">09:14:09</span><span class="verb mono">log</span><span class="what">Note added to account · refund reversible for 30 days</span></div>
+      </div>
+      <div class="t-reply" id="reply">
+        <div class="who mono"><span>Reply from Tessel Support</span><span>09:14:11</span></div>
+        <p>Hi Dana, you’re right: your October request slipped through and I’m sorry about that. I’ve refunded the full $588 to your Visa ending 4417 (it shows up in 5–10 business days) and cancelled the subscription as of today. Your projects stay exportable until Jan 8. Nothing else you need to do.</p>
+      </div>
+      <div class="t-foot mono"><span class="status" id="status">Resolved in 9 seconds</span><button class="replay" id="replay" type="button">Replay</button></div>
+    </article>
+  </div>
+
+  <div class="numbers" role="list">
+    <div class="num" role="listitem"><strong>68%</strong><span>of tickets resolved with no human touching them</span></div>
+    <div class="num" role="listitem"><strong>1m 12s</strong><span>median time to resolution, down from 5h 40m</span></div>
+    <div class="num" role="listitem"><strong>0.8%</strong><span>of actions reversed by a person afterwards</span></div>
+    <div class="num" role="listitem"><strong>4.6</strong><span>average customer rating on agent-closed tickets</span></div>
+  </div>
+  <p class="foot-note mono">11 pilot accounts, Sep–Nov 2026, 212,904 tickets. Your numbers will depend on your docs.</p>
+</div>
+
+<section id="how">
+  <div class="wrap split">
+    <header>
+      <p class="eyebrow">How a ticket moves</p>
+      <h2>Five steps, and you can read every one.</h2>
+      <p>Every ticket leaves a trace like the one above. Your team can open any resolution and see what Parley read, what it checked and which action it took.</p>
+    </header>
+    <ol class="flow">
+      <li>
+        <div><h3>Read</h3>
+        <p>It reads the whole ticket history for that customer, then searches your help center, internal runbooks, macros and the last 18 months of resolved tickets for how you handled the same thing before.</p>
+        <p class="meta mono">Sources: Notion, Zendesk, Intercom, Help Scout, any public docs URL</p></div>
+      </li>
+      <li>
+        <div><h3>Check</h3>
+        <p>Before it believes the customer (or the docs), it looks at the account: invoices, plan, seats, last login, feature flags. Read-only, through the same API your own staff use.</p>
+        <p class="meta mono">Sources: Stripe, Chargebee, your admin API, Postgres replica</p></div>
+      </li>
+      <li>
+        <div><h3>Act</h3>
+        <p>If the policy allows it and the amount is under your limit, it does it. Refund, plan change, seat adjustment, resend an invoice, extend a trial. If not, it stops here and goes to step five.</p>
+        <p class="meta mono">Every action is logged and reversible for 30 days</p></div>
+      </li>
+      <li>
+        <div><h3>Reply</h3>
+        <p>It writes back in your voice, learned from your highest-rated replies and your style guide. No “I understand your frustration.” It says what happened, what it changed, and what the customer should expect next.</p></div>
+      </li>
+      <li>
+        <div><h3>Hand off</h3>
+        <p>Anything it isn’t sure about goes to a person with a written summary: what the customer wants, what it already checked, and what it would have done. Your agent starts at step three, not step one.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="actions" id="limits">
+  <div class="wrap">
+    <p class="eyebrow">What it is allowed to do</p>
+    <h2>You set the limits. It stays under them.</h2>
+    <p class="sub">Defaults below are what most teams start with. Each row is a setting in your dashboard, and anything over its limit becomes a hand-off, never a guess.</p>
+    <table class="tbl">
+      <thead><tr><th>Action</th><th>Acts alone</th><th>Asks a human when</th></tr></thead>
+      <tbody>
+        <tr><td>Refund</td><td class="lim">up to $250</td><td>Over the limit, a second refund in 90 days, or a chargeback is open</td></tr>
+        <tr><td>Change plan</td><td class="lim">any plan, either direction</td><td>Custom contracts or enterprise seats</td></tr>
+        <tr><td>Extend trial</td><td class="lim">up to 14 days, once</td><td>Customer has already extended</td></tr>
+        <tr><td>Reset 2FA / login</td><td class="lim">after identity check</td><td>Identity check fails or the account has an owner mismatch</td></tr>
+        <tr><td>Resend invoice, update billing email</td><td class="lim">always</td><td>Never</td></tr>
+        <tr><td>Delete data or an account</td><td class="never">never</td><td>Always, with written confirmation from the owner</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap esc">
+    <div>
+      <p class="eyebrow">When it doesn’t act</p>
+      <h2>It’s most useful when it says “this one’s yours.”</h2>
+      <p>About a third of tickets are not for an agent. A customer who says your export endpoint lost their data does not need a confident paragraph; they need an engineer.</p>
+      <p>Parley tags it, pages the right person, and writes the note you would have wanted at 2 a.m. The customer gets an honest holding reply with a time you can keep.</p>
+    </div>
+    <div class="note" aria-label="Example hand-off note">
+      <p class="eyebrow">Hand-off · #48230 · Priority 1</p>
+      <dl class="mono">
+        <dt>Customer</dt><dd>Ola Brandt, Fjordly (Business plan, 14 seats)</dd>
+        <dt>Claim</dt><dd>POST /v2/exports returned 500, 3 retries, export of 2,310 records missing</dd>
+        <dt>Verified</dt><dd>3 × 500 in logs between 07:52 and 07:58 UTC. Matches incident INC-212 (open).</dd>
+        <dt>Not done</dt><dd>No credit applied. Over scope: data-loss claim.</dd>
+        <dt>Suggested</dt><dd>Re-run export from snapshot; 1 month credit ($196) once confirmed.</dd>
+        <dt>Routed to</dt><dd>@priya (platform on-call) · customer told to expect an update by 11:00</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <figure>
+      <blockquote>“I expected a chatbot that deflects. What I got was a teammate who actually opens the Stripe tab. Our refund backlog is gone and my team spends their day on the weird tickets.”</blockquote>
+      <figcaption><span class="avatar" aria-hidden="true">MS</span><span><b>Marit Solheim</b><br>Head of Support, Fjordly · 38 employees</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap split">
+    <header>
+      <p class="eyebrow">Pricing</p>
+      <h2>You pay when a ticket is actually resolved.</h2>
+      <p>No seats, no platform fee, no annual commitment.</p>
+    </header>
+    <div>
+      <div class="price-line"><strong>$0.90</strong><span>per resolved ticket</span></div>
+      <ul class="terms">
+        <li><b>What “resolved” means</b><span>Parley closed it and the customer did not reopen it within 72 hours.</span></li>
+        <li><b>Hand-offs</b><span>Free. If it routes a ticket to your team, you pay nothing for that ticket.</span></li>
+        <li><b>Reversed actions</b><span>If your team reverses an action Parley took, that ticket is credited back.</span></li>
+        <li><b>Pilot</b><span>Four weeks on your real inbox, approvals on for every action, no charge.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" style="padding-top:0">
+  <div class="wrap split">
+    <header>
+      <p class="eyebrow">Questions</p>
+      <h2>The ones we get on every call.</h2>
+    </header>
+    <div>
+      <details open><summary>Does it work inside our helpdesk?</summary><p>Yes. Parley replies from your existing Zendesk, Intercom or Help Scout seat, so customers see your address and your threading. Nothing moves to a new inbox.</p></details>
+      <details><summary>What if the docs are wrong or out of date?</summary><p>It checks the account before trusting the docs, and flags every conflict it finds. The weekly digest lists the pages it had to work around, which is usually a better docs audit than the one on your roadmap.</p></details>
+      <details><summary>Can it refund too much?</summary><p>Not past the limit you set. Limits are enforced on our side, before the call is made to Stripe, rather than in the model’s prompt. Everything it does is reversible for 30 days.</p></details>
+      <details><summary>Where does our data go?</summary><p>Tickets and account data are processed in your region, encrypted at rest, and never used to train shared models. SOC 2 Type II report available under NDA.</p></details>
+      <details><summary>How long until it’s live?</summary><p>Most teams connect their helpdesk and billing in an afternoon. We run in suggest-only mode first, where it drafts and your team approves, until you trust its call on each action.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="pilot">
+  <div class="wrap">
+    <h2>Give it your inbox for four weeks.</h2>
+    <p>We connect it to your helpdesk and billing, run in approve-everything mode, and show you every ticket it would have closed. If it isn’t worth it, you’ve lost an afternoon.</p>
+    <form id="form">
+      <label for="email" style="position:absolute;left:-9999px">Work email</label>
+      <input id="email" type="email" required placeholder="you@company.com" autocomplete="email">
+      <button class="btn" type="submit">Request a pilot</button>
+    </form>
+    <p id="ok" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Parley Labs, Inc. Made in Lisbon and Brooklyn.</span>
+    <span><a href="#">Security</a><a href="#">Docs</a><a href="#">Privacy</a><a href="#">hello@parley.example</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('#trace .step'));
+  var reply=document.getElementById('reply');
+  var status=document.getElementById('status');
+  var timers=[];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showAll(){steps.forEach(function(s){s.classList.add('on')});reply.classList.add('on');status.classList.add('on')}
+  function reset(){timers.forEach(clearTimeout);timers=[];steps.forEach(function(s){s.classList.remove('on')});reply.classList.remove('on');status.classList.remove('on')}
+  function play(){
+    reset();
+    steps.forEach(function(s,i){timers.push(setTimeout(function(){s.classList.add('on')},500+i*750))});
+    timers.push(setTimeout(function(){reply.classList.add('on')},500+steps.length*750));
+    timers.push(setTimeout(function(){status.classList.add('on')},900+steps.length*750));
+  }
+  if(reduce){showAll()}else{
+    var started=false;
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play();io.disconnect()}},{threshold:.25}):null;
+    if(io){io.observe(document.querySelector('.ticket'))}else{play()}
+  }
+  document.getElementById('replay').addEventListener('click',function(){if(reduce){return}play()});
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('ok').textContent='Thanks. We’ll write within one working day to set up your pilot.';
+    this.reset();
+  });
+})();
+</script>
+</body>
+</html>

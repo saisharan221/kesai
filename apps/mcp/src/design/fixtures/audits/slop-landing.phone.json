@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-landing.html",
   "title": "FlowAI — slop landing",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [40, "Loved by 10,000+ teams"],
       [40, "Simple, transparent pricing"],
       [40, "Frequently asked questions"]
-    ]
+    ],
+    "page": {
+      "sizes": [[16, 220], [20, 218], [40, 114], [18.7, 72], [13, 36], [64, 31], [12, 30]],
+      "bodyPx": 16,
+      "small": 0,
+      "chars": 721
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 583.9,
@@ -41,12 +49,16 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 4,
+    "sectionEyebrows": 4,
+    "sectionHeadings": 5,
     "eyebrowExamples": [
       "div.eyebrow \"FEATURES\"",
       "div.eyebrow \"TESTIMONIALS\"",
-      "div.eyebrow \"PRICING\""
+      "div.eyebrow \"PRICING\"",
+      "div.eyebrow \"FAQ\""
     ],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 1,
     "subExamples": ["h3 \"Pro\""],
     "echoes": 0,
@@ -54,10 +66,13 @@
     "explainerExamples": [
       "h2 \"Everything you need. Nothing you don\"",
       "h3 \"Lightning fast\"",
-      "h3 \"Secure by default\""
+      "h3 \"Secure by default\"",
+      "h3 \"Seamless integrations\"",
+      "h2 \"Loved by 10,000+ teams\""
     ],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [
       "unlock",
       "supercharge",
@@ -97,13 +112,23 @@
     "shadows": 5,
     "distinctShadows": 3,
     "glows": 5,
+    "glowExamples": [
+      "div.hero > a.btn [54,637 134×46]",
+      "section:nth-of-type(1) > div.features > div.f [40,1218 151×333]",
+      "section:nth-of-type(1) > div.features > div.f [215,1218 139×333]"
+    ],
     "glass": 4,
     "textGlow": 0,
     "blobs": 1,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -113,7 +138,18 @@
     "topRadiusShare": 600,
     "roles": { "controls": [], "containers": [[20, 5]], "ctl": [3, 3], "box": [5, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "14": [
+        "section:nth-of-type(1) > div.features > div.f > div.icon [69,1247 48×48]",
+        "section:nth-of-type(1) > div.features > div.f > div.icon [244,1247 48×48]"
+      ],
+      "20": [
+        "section:nth-of-type(1) > div.features > div.f [40,1218 151×333]",
+        "section:nth-of-type(1) > div.features > div.f [215,1218 139×333]"
+      ],
+      "50": ["div.blob [-100,200 400×400]"]
+    }
   },
   "spacing": {
     "values": [
@@ -130,7 +166,13 @@
       [6, 2]
     ],
     "distinct": 11,
-    "off4": 188
+    "off4": 188,
+    "off4Examples": [
+      "nav > a.btn [208,20 136×48] paddingTop=14px",
+      "nav > a.btn [208,20 136×48] paddingBottom=14px",
+      "div.hero > span.pill [59,168 272×35] paddingTop=6px"
+    ],
+    "page": { "distinct": 11, "off4": 188 }
   },
   "frames": {
     "n": 1,
@@ -165,7 +207,14 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 2, "maxWords": 2, "long": [], "unnamed": 0, "genericCtas": 2 },
+  "buttons": {
+    "n": 2,
+    "maxWords": 2,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 2,
+    "page": { "maxWords": 2, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
   "contrast": { "checked": 26, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": {
@@ -174,9 +223,16 @@
     "under44": 0,
     "examples": ["310×18 summary \"Is there a free trial?\""]
   },
-  "focus": { "tested": 4, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 4,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
-    "buttons": ["Get started", "Learn more"],
+    "buttons": ["Learn more", "Get started"],
     "filled": 0,
     "headings": ["Transform your workflow with AI"],
     "firstControlY": 636,
@@ -190,6 +246,23 @@
     "svgIcons": 8,
     "landingTemplate": 6,
     "dashboardTemplate": 1
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 4,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": true,
@@ -240,13 +313,56 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 1, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 1, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 1,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 31, "contrastChecked": 26 },
+  "craft": {
+    "hero": [64, 700, "Inter", 1.05, 0, 0],
+    "heroWords": 30,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 109,
+    "sections": [
+      [40, 0, "Everything you need. Nothing you"],
+      [18, 0, "Loved by 10,000+ teams"],
+      [13, 0, "Simple, transparent pricing"],
+      [8, 0, "Frequently asked questions"]
+    ]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "detected",
+      "declared": 0,
+      "hero": [163.9, 145.8, 0.201, 557.6],
+      "recur": [],
+      "examples": [],
+      "heroEx": ["div.hero [0,88 390×676]", "div.hero > h1 [24,223 342×269]"]
+    },
+    "first": { "h1": 1, "visual": 0, "blank": 393.8 },
+    "sections": [
+      [872, 799, 0, 0, 32, 0, 0, 0, "Everything you need. Nothing you", 350, 599, 0, 40],
+      [1671, 371, 0, 0, 16, 0, 0, 0, "Loved by 10,000+ teams", 310, 179, 0, 18],
+      [2042, 611, 0, 0, 32, 0, 0, 0, "Simple, transparent pricing", 350, 411, 0, 13],
+      [2654, 311, 0, 0, 17, 1, 0, 0, "Frequently asked questions", 310, 151, 0, 8]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "dark",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

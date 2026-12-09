@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin: AI code review that learns your team</title>
+<meta name="description" content="Margin reviews every pull request in under a minute, catches bugs before they merge and learns your team's conventions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  Credits. Lead mechanism: OpenStatus "live status hero" (AGPL-3.0, re-implemented, not copied): the real product UI, built
+  from its own blocks and dated sample data, is the only large element under the headline.
+  Second mechanism: Cligentic "two-stream agent loop terminal" (MIT, github.com/Railly/cligentic @ ae44399): typed command,
+  then output lines appended on a timer, started by an IntersectionObserver.
+  Photo: Unsplash, "people working on laptops" (photo-1522071820081-009f0129c71c) and an office interior (photo-1497366216548-37526070297c).
+  All customers, people, numbers and repos on this page are fictional sample data.
+-->
+<style>
+:root{
+  --bg:#fff; --g:#E9E9E9; --g2:#F3F3F1; --ink:#141414; --mut:#5b5b58; --faint:#686865;
+  --hair:rgba(20,20,20,.1); --hair2:rgba(20,20,20,.16);
+  --lime:#D8F24E; --lime-d:#B6D12B; --olive:#4C6400;
+  --disp:"Schibsted Grotesk",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
+  --r-s:8px; --r-m:8px;
+  --shift:0px;
+  --ring:0 0 0 1px rgba(20,20,20,.14); --lift:0 0 0 1px rgba(20,20,20,.14),0 16px 40px -20px rgba(20,20,20,.4); --stripe:inset 2px 0 0 var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--g);color:var(--ink);font:400 17px/1.5 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1216px;margin:0 auto;padding:0 24px;position:relative}
+.mono{font-family:var(--mono)}
+
+/* ---------- announcement + nav ---------- */
+.ann{background:var(--lime);height:36px;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--disp);letter-spacing:.01em}
+.ann a{height:36px;display:inline-flex;gap:12px;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ann a:hover span.arr{transform:translateX(3px)}
+.ann .arr{transition:transform 150ms}
+.nav{position:sticky;top:0;z-index:50;background:var(--g);border-bottom:1px solid var(--hair)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:32px}
+.logo{min-height:32px;display:flex;align-items:center;gap:12px;font:600 17px/1 var(--disp);letter-spacing:-.03em}
+.logo svg{display:block}
+.nav ul{display:flex;gap:4px;list-style:none;padding:0;margin-left:12px}
+.nav li a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--mut);transition:color 120ms,background 120ms}
+.nav li a:hover{color:var(--ink);background:rgba(20,20,20,.06)}
+.nav .sp{flex:1}
+.nav .login{font-size:14px;color:var(--mut);padding:8px 12px;border-radius:8px;transition:color 120ms}
+.nav .login:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 24px;border-radius:var(--r-s);font:500 14px/1 var(--disp);border:1px solid transparent;transition:box-shadow 150ms,transform 100ms,background 150ms;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+.btn.pri:hover{background:#E2F76A;box-shadow:var(--lift)}
+.btn.ghost{border-color:var(--hair2);background:rgba(255,255,255,.5)}
+.btn.ghost:hover{background:#fff;box-shadow:var(--lift)}
+.btn.sm{height:36px;padding:0 16px}
+.btn .ar{transition:transform 150ms}
+.btn:hover .ar{transform:translateX(2px)}
+
+/* ---------- sections, guide lines, corner ticks ---------- */
+.sec{position:relative;padding:144px 0}
+.sec::before,.sec::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--hair);pointer-events:none}
+.sec::before{left:max(8px,calc(50% - 608px))}
+.sec::after{right:max(8px,calc(50% - 608px))}
+.tk{position:absolute;width:11px;height:11px;pointer-events:none;opacity:.45}
+.tk::before,.tk::after{content:"";position:absolute;background:var(--ink)}
+.tk::before{left:5px;top:0;width:1px;height:11px}
+.tk::after{top:5px;left:0;width:11px;height:1px}
+.tk.tl{top:-5px;left:calc(max(8px,calc(50% - 608px)) - 5px)}
+.tk.tr{top:-5px;right:calc(max(8px,calc(50% - 608px)) - 5px)}
+.tk.bl{bottom:-5px;left:calc(max(8px,calc(50% - 608px)) - 5px)}
+.tk.br{bottom:-5px;right:calc(max(8px,calc(50% - 608px)) - 5px)}
+.sec.white{background:var(--bg)}
+.sec.grey{background:var(--g)}
+.sec.dark{background:var(--ink);color:#f2f2ee}
+.sec.dark::before,.sec.dark::after{background:rgba(255,255,255,.12)}
+.sec.dark .tk::before,.sec.dark .tk::after{background:#fff}
+.cap{font:500 12px/1 var(--mono);letter-spacing:.02em;color:var(--mut);display:block;margin-bottom:24px}
+.dark .cap{color:rgba(255,255,255,.55)}
+h2{font:500 clamp(32px,4.1vw,52px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.04em;max-width:760px;text-wrap:balance}
+.lede{font-size:17px;line-height:1.5;color:var(--mut);max-width:560px;margin-top:16px}
+.dark .lede{color:rgba(255,255,255,.65)}
+.plate-h{margin-bottom:48px}
+
+/* ---------- hero ---------- */
+.hero{padding:48px 0 96px;overflow:hidden}
+.hero canvas.sig{position:absolute;left:0;top:0;width:100%;height:990px;pointer-events:none;z-index:0}
+.hero .wrap{z-index:2}
+.hero h1{font:500 clamp(42px,5.3vw,80px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.04em;max-width:700px;text-wrap:balance}
+.hl{background:var(--lime);padding:0 8px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{font:400 17px/1.55 var(--mono);color:var(--mut);max-width:560px;margin-top:32px}
+.hero .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-copy{position:relative}
+.js .ap{animation:appear .6s ease-out both}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.ap.d1{animation-delay:100ms}.ap.d3{animation-delay:300ms}.ap.d7{animation-delay:700ms}
+
+.stage{position:relative;margin-top:48px}
+.glow{position:absolute;inset:12px;border-radius:8px;background:linear-gradient(106deg,rgba(216,242,78,.5),rgba(124,224,110,.5) 35%,rgba(59,232,168,.5) 65%,rgba(124,224,110,.5));filter:blur(24px);transform:translate3d(0,calc(var(--shift)*.07),0);pointer-events:none}
+.win{position:relative;display:grid;grid-template-columns:188px 1fr;background:#fff;border-radius:var(--r-m);box-shadow:var(--lift);overflow:hidden;font-size:12px;line-height:1.35;height:560px;grid-template-rows:minmax(0,1fr);transform:translate3d(0,calc(var(--shift)*-.08),0)}
+.w-side{border-right:1px solid var(--hair);background:#FAFAF8;padding:12px 8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.w-ws{display:flex;align-items:center;gap:8px;padding:8px 8px 12px;font-weight:600;font-size:14px}
+.w-ws i{width:20px;height:20px;border-radius:8px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:600 12px var(--disp);font-style:normal}
+.w-ws small{margin-left:auto;color:var(--faint);font-weight:400}
+.w-it{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;color:var(--mut);font-size:12px;transition:background 120ms}
+.w-it:hover{background:rgba(20,20,20,.05)}
+.w-it svg{flex:none;opacity:.7}
+.w-it b{margin-left:auto;font:400 12px var(--disp);color:var(--faint)}
+.w-it.on{background:rgba(20,20,20,.07);color:var(--ink);font-weight:500}
+.w-use{margin-top:auto;padding:12px 8px 4px;border-top:1px solid var(--hair);font:400 12px/1.4 var(--disp);color:var(--mut)}
+.w-use .bar{height:4px;border-radius:2px;background:rgba(20,20,20,.1);margin-top:8px;overflow:hidden}
+.w-use .bar i{display:block;height:100%;width:82%;background:var(--ink)}
+.w-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.w-bar{height:42px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--hair)}
+.w-bar .cr{font-weight:500;font-size:12px}
+.w-bar .cr span{color:var(--faint);font-weight:400}
+.w-bar .find-in{margin-left:auto;display:flex;align-items:center;gap:8px;height:26px;width:220px;border:1px solid var(--hair2);border-radius:8px;padding:0 8px;color:var(--faint);font-size:12px}
+.w-bar .av{display:flex}
+.w-bar .av i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;font:500 12px/24px var(--disp);text-align:center;font-style:normal;color:var(--ink)}
+.w-tabs{display:flex;gap:4px;padding:0 12px;height:36px;border-bottom:1px solid var(--hair);align-items:stretch}
+.w-tabs span{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--mut);font-size:12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.w-tabs span b{font:400 12px var(--disp);color:var(--faint)}
+.w-tabs span.on{color:var(--ink);border-color:var(--ink);font-weight:500}
+.w-body{display:grid;grid-template-columns:292px minmax(0,1fr) 284px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+.w-list{border-right:1px solid var(--hair);overflow:hidden}
+.w-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 12px;border-bottom:1px solid var(--hair);align-items:center;transition:background 120ms}
+.w-row:hover{background:#FAFAF8}
+.w-row.on{background:#F4F9DA}
+.w-row .t{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-row .m{font:400 12px var(--disp);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-row .c{grid-row:1/3;grid-column:2;align-self:center;font:500 12px var(--disp);padding:4px 8px;border-radius:8px;background:rgba(20,20,20,.06);white-space:nowrap}
+.w-row .c.bug{background:var(--ink);color:#fff}
+.w-row .c.ok{background:var(--lime)}
+.w-diff{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff}
+.dh{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--hair);font:500 12px var(--disp)}
+.dh span{color:var(--faint);font-weight:400}
+.dh .plus{color:var(--olive)}.dh .minus{color:#9a3b32}
+.code{font:400 12px/20px var(--mono);overflow:hidden;flex:1}
+.ln{display:grid;grid-template-columns:34px 14px 1fr;white-space:pre;height:20px;overflow:hidden}
+.ln span:last-child{overflow:hidden;text-overflow:ellipsis}
+.ln .n{color:var(--faint);text-align:right;padding-right:8px;font-size:12px;user-select:none}
+.ln .g{color:var(--faint);text-align:center}
+.w-row.on,.ln.add,.cl-ln.hl2,.pv .dfl .cd .a,.pane .cd .ln.convl,.card.s4,.merged.good,.ann{--faint:#464d1e;--mut:#464d1e}
+.ln.add{background:#EEF7C7}.ln.add .g{color:var(--olive)}
+.ln.del{background:#F8E9E6}.ln.del .g{color:#9a3b32}
+.ln.hot{box-shadow:var(--stripe)}
+.find{margin:6px 16px 6px 48px;border-radius:8px;background:var(--g2);font:400 12px/1.45 var(--disp);white-space:normal;max-height:0;opacity:0;overflow:hidden;margin-top:0;margin-bottom:0;transition:max-height .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .3s}
+.find.in{max-height:130px;opacity:1;margin-top:8px;margin-bottom:8px}
+.find .fh{display:flex;gap:8px;align-items:center;padding:8px 12px 0;font:500 12px var(--disp)}
+.find .fh em{font-style:normal;padding:4px 8px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.find .fh em.conv{background:var(--lime);color:var(--ink)}
+.find .fb{padding:4px 12px 8px;color:#2b2b29;min-height:38px}
+.w-rail{border-left:1px solid var(--hair);padding:12px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:#FDFDFB}
+.verdict .k{font:400 12px var(--disp);color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.verdict .v{display:flex;align-items:baseline;gap:8px;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.verdict .v small{font:400 12px var(--disp);color:var(--mut);margin-left:auto}
+.verdict .v .sh{color:var(--mut)}
+.w-rail .h4{font:500 12px var(--disp);color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+.chart{display:block;width:100%;height:112px;overflow:visible}
+.chart text{font:400 12px var(--disp);fill:#8b8b88}
+.chart .b{fill:rgba(20,20,20,.16);transition:fill 150ms}
+.chart .b.now{fill:var(--ink)}
+.chart g:hover .b{fill:var(--olive)}
+.chk{width:100%;border-collapse:collapse;font-size:12px}
+.chk td{padding:4px 0;border-top:1px solid var(--hair)}
+.chk td:last-child{text-align:right;color:var(--mut);font:400 12px var(--disp);color:var(--mut)}
+
+.marks{display:flex;align-items:center;gap:24px 48px;flex-wrap:wrap;justify-content:space-between;margin-top:48px;color:rgba(20,20,20,.7)}
+.marks .lbl{font:400 12px var(--disp);color:var(--mut);flex:0 0 auto}
+.marks .mk{display:flex;align-items:center;gap:8px;font:600 17px/1 var(--disp);letter-spacing:-.03em}
+
+/* ---------- plates ---------- */
+.plate{border:1px solid var(--hair2);border-radius:var(--r-m);background:#fff;overflow:hidden}
+.grey .plate{background:#fff}
+.capbar{margin-top:24px;display:flex;align-items:center;gap:24px;border-top:1px solid var(--hair);height:44px;padding:0 16px;font:500 12px var(--disp);color:var(--mut)}
+.capbar canvas{flex:1;height:28px;min-width:0;display:block}
+.capbar .live{display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+/* fig 1 terminal */
+.f1{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:stretch}
+.term{background:#0B0B0C;border-radius:8px;color:#d8d8d4;font:400 12px/1.7 var(--mono);min-height:420px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:var(--ring)}
+.term .tb{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.66);font-size:12px}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.term .tb span{margin:0 auto}
+.term .tbody{padding:16px 24px;flex:1;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.term .l{display:block;min-height:20px}
+.term .m{color:rgba(255,255,255,.42)}
+.term .p{color:var(--lime)}
+.term .e{color:#fff}
+.term .e b{font-weight:500;color:#ff9d8f}
+.term .ok{color:var(--lime)}
+.term .cur{display:inline-block;width:7px;height:14px;background:#d8d8d4;vertical-align:-2px;}
+.term .replay{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;font:500 12px var(--disp);opacity:0;pointer-events:none;transition:opacity .3s,background .15s}
+.term .replay.show{opacity:1;pointer-events:auto}
+.term .replay:hover{background:rgba(255,255,255,.16)}
+.prc{background:#fff;border-radius:8px;box-shadow:var(--lift);font-size:14px;line-height:1.45;display:flex;flex-direction:column;transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.prc.wait{opacity:.5;transform:translateY(16px)}
+.prc:hover{box-shadow:var(--lift)}
+.prc .ph{display:flex;align-items:center;gap:12px;padding:16px 16px;border-bottom:1px solid var(--hair)}
+.bot{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:600 14px var(--disp);flex:none}
+.prc .ph b{font-weight:600;display:block;font-size:14px}
+.prc .ph small{font:400 12px var(--disp);color:var(--faint)}
+.prc .pb{padding:16px 16px;display:flex;flex-direction:column;gap:12px}
+.prc .fl{background:var(--g2);border-radius:8px;padding:12px}
+.prc .fl .t{display:flex;gap:8px;align-items:center;font:500 12px var(--disp);margin-bottom:4px}
+.prc .fl .t em{font-style:normal;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;text-transform:uppercase}
+.prc .fl .t em.conv{background:var(--lime);color:var(--ink)}
+.prc .fl p{color:#2b2b29;font-size:14px;max-width:60ch}
+.prc .act{display:flex;gap:8px;padding:0 16px 16px;margin-top:auto}
+.prc .act button{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--hair2);background:#fff;font:500 12px var(--disp);transition:background .15s}
+.prc .act button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prc .act button:hover{background:var(--g2)}
+.prc .act button.p:hover{background:#2a2a28}
+
+/* fig 2 code preview */
+.f2{display:grid;grid-template-columns:1fr 1fr}
+.f2 .cl{border-right:1px solid var(--hair);min-width:0}
+.tabsrow{overflow-x:auto;display:flex;border-bottom:1px solid var(--hair);height:44px;padding:0 8px;gap:4px}
+.tabsrow button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0 12px;font:500 12px var(--mono);color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .12s}
+.tabsrow button:hover{color:var(--ink)}
+.tabsrow button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.codebox{display:grid;font:400 14px/1.6 var(--mono);padding:16px 0;min-height:500px}
+.codebox pre{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .3s;font:inherit}
+.codebox pre.on{opacity:1;visibility:visible}
+.cl-ln{display:grid;grid-template-columns:44px 1fr;white-space:pre-wrap;overflow-wrap:anywhere}
+.cl-ln i{font-style:normal;color:var(--faint);text-align:right;padding-right:16px}
+.cl-ln.hl2{background:#F4F9DA;box-shadow:var(--stripe)}
+.k-c{color:var(--faint)}.k-k{color:var(--ink);font-weight:500}.k-s{color:var(--olive)}.k-p{color:var(--faint)}
+.f2 .pv{background:var(--g2);padding:24px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;min-width:0}
+.pv .dfl{background:#fff;border-radius:8px;box-shadow:var(--ring);overflow:hidden;font-size:14px}
+.pv .dfl .fn{padding:8px 16px;border-bottom:1px solid var(--hair);font:500 12px var(--disp);display:flex;justify-content:space-between}
+.pv .dfl .fn span{color:var(--faint);font-weight:400}
+.pv .dfl .cd{font:400 12px/24px var(--mono);padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#2b2b29}
+.pv .dfl .cd div{padding-left:16px}
+.pv .dfl .cd .a{background:#EEF7C7}
+.pv .dfl .cd .h{box-shadow:var(--stripe)}
+.pv .cm{padding:12px 16px;display:flex;gap:12px;border-top:1px solid var(--hair);transition:opacity .18s}
+.pv .cm.fade{opacity:0}
+.pv .cm b{font-weight:600;font-size:14px}
+.pv .cm .tag{font:500 12px var(--disp);text-transform:uppercase;padding:4px 8px;border-radius:8px;background:var(--ink);color:#fff;margin-left:8px;vertical-align:1px}
+.pv .cm .tag.conv{background:var(--lime);color:var(--ink)}
+.pv .cm .tag.warn{background:#fff;color:var(--ink);box-shadow:var(--ring)}
+.pv .cm p{color:#2b2b29;margin-top:4px;font-size:14px;line-height:1.45}
+.pv .thr{display:flex;flex-direction:column}
+.pv .thr div{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 4px;border-top:1px solid var(--hair);font-size:14px;color:#2b2b29}
+.pv .thr div span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.pv .rl{font:400 12px var(--disp);color:var(--mut);padding:0 4px}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--hair)}
+.cells div{padding:24px;border-right:1px solid var(--hair);transition:background .2s}
+.cells div:hover{background:var(--g2)}
+.cells div:last-child{border-right:0}
+.cells small{display:block;margin:8px 0 0;font:400 12px var(--disp);color:var(--faint);}
+.cells b{font:500 32px/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* fig 3 stack */
+.stack{position:relative}
+.card{position:sticky;top:calc(96px + var(--i)*24px);height:400px;margin-bottom:144px;border-radius:8px;padding:32px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;overflow:hidden;transform-origin:50% 0;will-change:transform;box-shadow:var(--lift)}
+.card:last-child{margin-bottom:0}
+.card::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--dim,0);pointer-events:none;z-index:3;border-radius:inherit}
+.card.s1{background:#1F2606;color:#EEF3D6}
+.card.s2{background:#3C4A0B;color:#F1F6DA}
+.card.s3{background:#7C9415;color:#101400}
+.card.s4{background:var(--lime);color:var(--ink)}
+.card .idx{font:500 12px var(--disp)}
+.card h3{font:500 32px/1.02 var(--disp);letter-spacing:-.035em;text-transform:uppercase;margin:24px 0 12px}
+.card p{font-size:17px;line-height:1.5;opacity:.82}
+.card .l{display:flex;flex-direction:column;justify-content:center;align-self:center}
+.card .vis{display:flex;flex-direction:column;position:relative;z-index:1;min-width:0;padding:0;overflow:hidden;font-size:12px}
+.card canvas.sig{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:0}
+.card .l{position:relative;z-index:1}
+.steps{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px}
+.steps .tot{display:block;border-top:1px solid rgba(255,255,255,.18);padding-top:12px;font:500 12px var(--disp)}
+.steps div{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center;font:400 12px var(--disp)}
+.steps .bar{height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.steps .bar i{display:block;height:100%;background:var(--lime);border-radius:8px;width:var(--w)}
+.steps span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.graph{width:100%;flex:1;min-height:0;display:block}
+.graph text{font:400 12px var(--disp);fill:#F1F6DA}
+.graph .e{stroke:rgba(255,255,255,.35);stroke-width:1.2;fill:none;stroke-dasharray:4 6}
+.graph .n{fill:#2c360a;stroke:rgba(255,255,255,.4)}
+.graph .n.hot{fill:var(--lime);stroke:var(--lime)}
+.graph .n.hot+text{fill:var(--ink);font-weight:500}
+.learn{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.learn div{display:grid;grid-template-columns:1fr 150px 54px;gap:16px;align-items:center;padding:8px 0;border-top:1px solid rgba(0,0,0,.18);font-size:14px}
+.learn div:first-child{border-top:0}
+.learn .bar{height:6px;border-radius:8px;background:rgba(0,0,0,.18);overflow:hidden}
+.learn .bar i{display:block;height:100%;background:#101400;width:var(--w)}
+.learn code{font:400 12px var(--mono)}
+.learn span:last-child{font:400 12px var(--disp);text-align:right}
+.data{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:24px}
+.data div{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:16px 0 0;border-top:1px solid rgba(20,20,20,.25);transition:transform .2s}
+.data div:hover{transform:translateY(-2px)}
+.data small{display:block;font:500 12px var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+.data b{display:block;font:500 32px/1.05 var(--disp);letter-spacing:-.04em;margin-top:8px}
+.data span{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+
+/* fig 4 slider */
+.ba{position:relative;height:560px;border-radius:var(--r-m);overflow:hidden;box-shadow:var(--ring);background:#fff;--x:50%;user-select:none;touch-action:pan-y}
+.pane{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff}
+.pane.after{clip-path:inset(0 0 0 var(--x))}
+.pane .cd{font:400 14px/24px var(--mono);padding:48px 0 0;border-right:1px solid var(--hair);overflow:hidden}
+.pane .cd .ln{height:24px;grid-template-columns:44px 16px 1fr}
+.pane .cd .ln.bugl{background:#F8E9E6;box-shadow:var(--stripe)}
+.pane .cd .ln.convl{background:#EEF7C7;box-shadow:var(--stripe)}
+.stk{display:flex;flex-direction:column;gap:12px}
+.pane .rail2{padding:48px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#FDFDFB;overflow:hidden}
+.pane .tag2{position:absolute;top:14px;font:500 12px var(--disp);letter-spacing:.06em;padding:4px 8px;border-radius:8px;background:var(--ink);color:#fff}
+.pane.before .tag2{left:14px}
+.pane.after .tag2{right:14px;background:var(--lime);color:var(--ink)}
+.rev{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.rev .a{width:26px;height:26px;border-radius:50%;background:var(--g);display:grid;place-items:center;font:600 12px var(--disp);flex:none}
+.rev .bub{background:var(--g2);border-radius:8px;padding:8px 12px;flex:1}
+.rev .bub b{font-size:12px;display:block;margin-bottom:4px}
+.mrg{border-radius:8px;padding:12px;background:var(--g2);font-size:14px;line-height:1.45}
+.mrg .t{display:flex;gap:8px;align-items:center;font:500 12px var(--disp);margin-bottom:4px}
+.mrg .t em{font-style:normal;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;text-transform:uppercase}
+.mrg .t em.conv{background:var(--lime);color:var(--ink)}
+.mrg .t em.warn{background:#fff;color:var(--ink);box-shadow:var(--ring)}
+.merged{border-radius:8px;padding:12px 12px;font:500 12px/1.4 var(--disp);background:var(--g2);box-shadow:var(--ring)}
+.merged.bad{background:#F8E9E6;box-shadow:var(--ring);color:#6e2820}
+.merged.good{background:var(--lime);box-shadow:var(--ring)}
+.knob{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none;z-index:3}
+.knob i{position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;font:500 14px var(--mono);font-style:normal;box-shadow:var(--ring)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba input:focus-visible+.knob i{outline:2px solid var(--ink);outline-offset:4px}
+
+/* field notes story */
+.story{display:flex;gap:12px}
+.sc{position:relative;flex:0 0 88px;min-width:88px;height:520px;border-radius:8px;overflow:hidden;background:var(--ink);color:#fff;cursor:pointer;transition:flex-basis .5s cubic-bezier(.65,0,.35,1),box-shadow .2s}
+.sc:hover:not(.open){box-shadow:var(--lift)}
+.sc.open{flex:0 0 calc(100% - 300px);cursor:default;background:var(--lime);color:var(--ink)}
+.sc .col{color:#fff;position:absolute;top:0;bottom:0;left:0;width:88px;z-index:2;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 0;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.sc.open .col{transform:translateX(-100%);pointer-events:none}
+.sc .col span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 14px var(--disp);letter-spacing:.04em}
+.sc .col .mk{opacity:.9}
+.sc .full{position:absolute;inset:0;min-width:852px;display:grid;grid-template-columns:55% 45%;background:var(--lime);color:var(--ink)}
+.sc .photo{position:relative;overflow:hidden;background:var(--lime)}
+.sc .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.sc .photo::after{content:"";position:absolute;inset:0;background:#EEF9B8;mix-blend-mode:screen;opacity:.22;pointer-events:none}
+.sc.open .photo img{animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.03)}}
+.sc .info{padding:32px 32px 24px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;min-width:0}
+.sc .info .nm{display:flex;align-items:center;gap:12px;font:600 17px/1 var(--disp);letter-spacing:-.03em}
+.sc .mets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc .mets b{display:block;font:500 clamp(40px,4.4vw,52px)/1 var(--disp);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.sc .mets span{font:400 12px/1.35 var(--disp);display:block;margin-top:8px;color:rgba(20,20,20,.72)}
+.sc .qt{font:500 17px/1.4 var(--disp);margin:0}
+.sc .qt cite{display:block;font:400 14px/1.4 var(--disp);font-style:normal;color:rgba(20,20,20,.78);margin-top:8px}
+.sc .shot{background:#fff;border-radius:8px;box-shadow:var(--ring);padding:12px 16px}
+.sc .shot .h5{font:500 12px var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:8px;display:flex;justify-content:space-between}
+.sc .shot svg{display:block;width:100%;height:124px;overflow:visible}
+.sc .shot text{font:400 12px var(--disp);fill:#8b8b88}
+.sc .more{font:500 14px var(--disp);display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--ink);align-self:flex-start;padding:4px 0}
+.sc .more:hover .ar{transform:translateX(3px)}
+.sc .more .ar{transition:transform .15s}
+
+/* closer */
+.closer{padding:0 0 96px;background:var(--bg)}
+.closer .strip{position:relative;height:160px;overflow:hidden;border-bottom:1px solid var(--hair)}
+.closer .strip canvas{position:absolute;inset:0;width:100%;height:100%}
+.closer .strip .cap{position:absolute;left:max(24px,calc(50% - 584px));top:16px;margin:0;z-index:2;background:var(--bg);padding:8px 12px;border-radius:8px}
+.closer .cta{padding-top:96px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center}
+.tline{background:var(--g2);border-radius:var(--r-m);padding:24px 24px;box-shadow:var(--ring);margin:0;font-size:14px}
+.tline .h5{font:500 12px var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:12px;font-weight:500}
+.tline .r{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--hair);transition:background .15s}
+.tline .r:hover{background:rgba(255,255,255,.6)}
+.tline .r span:last-child{font:400 12px var(--disp);color:var(--mut)}
+.closer h2{max-width:900px}
+.closer .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.closer .fine{font:400 12px var(--disp);color:var(--mut);margin-top:24px}
+footer{background:var(--bg);border-top:1px solid var(--hair);padding:48px 0 48px;position:relative}
+footer .grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
+footer .h6{font:500 12px var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-bottom:16px;font-weight:500}
+footer ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+footer ul a{display:block;padding:4px 0;color:var(--mut);transition:color .12s}
+footer ul a:hover{color:var(--ink)}
+footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:400 12px var(--disp);color:var(--faint)}
+footer p{font-size:14px;color:var(--mut);max-width:300px;margin-top:16px}
+
+/* reveal */
+.js .rv{opacity:0;transition:opacity 1s ease-out}
+.js .rv.in{opacity:1}
+
+@media (max-width:1100px){
+  .w-body{grid-template-columns:minmax(0,1fr) 262px}
+  .w-list{display:none}
+  .f1{grid-template-columns:1fr}
+  .card{grid-template-columns:260px minmax(0,1fr);padding:32px;gap:32px}
+  .cells{grid-template-columns:repeat(3,1fr)}
+  .cells div:nth-child(3n){border-right:0}
+  .cells div:nth-child(-n+3){border-bottom:1px solid var(--hair)}
+}
+@media (max-width:860px){
+  .ln.xl{display:none}
+  .sc .col{width:100%}
+  .sc.open .col{display:none}
+  .closer .cta{grid-template-columns:1fr;gap:32px}
+  .nav ul,.nav .login{display:none}
+  .win{grid-template-columns:1fr;height:620px}
+  .w-side{display:none}
+  .w-body{grid-template-columns:1fr}
+  .w-rail{display:none}
+  .f2{grid-template-columns:1fr}
+  .f2 .cl{border-right:0;border-bottom:1px solid var(--hair)}
+  .codebox{min-height:440px}
+  .card{grid-template-columns:1fr;height:auto}
+  .card .vis{display:flex;flex-direction:column;position:relative;z-index:1;min-width:0;padding:0;overflow:hidden;font-size:12px}
+  .story{flex-direction:column}
+  .sc{flex:0 0 72px;min-width:0;height:72px;width:100%;transition:height .5s cubic-bezier(.65,0,.35,1)}
+  .sc.open{flex:0 0 auto;height:auto}
+  .sc .col{flex-direction:row;padding:0 24px;justify-content:flex-start;gap:16px;align-items:center}
+  .sc .col span{writing-mode:horizontal-tb;transform:none}
+  .sc .full{position:relative;min-width:0;grid-template-columns:1fr}
+  .sc .photo{height:240px}
+  .pane{grid-template-columns:1fr}
+  .pane .rail2{display:none}
+  .ba{height:480px}
+  footer .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .prc .act button{height:44px}
+  .btn.sm{height:44px}
+  .ann,.ann a{height:auto;min-height:44px}
+  .ann a{white-space:normal;line-height:1.3;padding:8px 16px;text-align:left}
+  .logo{min-height:44px}
+  footer ul a{padding:12px 0}
+  .sc .more{padding:14px 0}
+  .term .replay{height:44px}
+  .sc.open{min-height:0}
+  .card{min-height:0}
+  .sec{padding:80px 0}
+  .wrap{padding:0 16px}
+  .hero{padding:48px 0 48px}
+  .plate-h{margin-bottom:32px}
+  .f1{padding:12px}
+  .term{height:380px;font-size:12px}
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .cells div:nth-child(3n){border-right:1px solid var(--hair)}
+  .cells div:nth-child(2n){border-right:0}
+  .cells div{border-bottom:1px solid var(--hair)}
+  .steps div{grid-template-columns:100px 1fr 44px}
+  .learn div{grid-template-columns:1fr 70px 44px}
+  .data{grid-template-columns:1fr}
+  .marks{justify-content:flex-start}
+  .nav .wrap{gap:12px}
+  .ann a{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1}
+  .js .ap{opacity:1}
+  .win,.glow{transform:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="ann"><a href="#fig2"><span>New in 2.1: Margin reads your CONTRIBUTING.md and the last 200 review threads</span><svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Margin home">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#141414"/><path d="M8.5 6v12" stroke="#D8F24E" stroke-width="2" stroke-linecap="round"/><path d="M12.5 10h4M12.5 14h2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Margin
+    </a>
+    <ul>
+      <li><a href="#fig1">Product</a></li>
+      <li><a href="#fig2">Conventions</a></li>
+      <li><a href="#fig4">Changelog</a></li>
+      <li><a href="#fig5">Customers</a></li>
+      <li><a href="#fig6">Pricing</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="login" href="#">Log in</a>
+    <a class="btn pri sm" href="#fig6">Install on GitHub</a>
+  </div>
+</nav>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero sec grey" aria-labelledby="h1">
+  <canvas class="sig" id="sigHero" data-signature aria-hidden="true"></canvas>
+  <i class="tk tl"></i><i class="tk tr"></i>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="h1" class="ap">Catch the bug <span class="hl">before it merges</span></h1>
+      <p class="sub ap d1">Margin reviews every pull request in under a minute and learns how your team writes code.</p>
+      <div class="btns ap d3">
+        <a class="btn pri" href="#fig6">Install on GitHub <svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="#fig1">See a sample review</a>
+      </div>
+    </div>
+
+    <div class="stage ap d7">
+      <div class="glow" data-signature aria-hidden="true"></div>
+      <figure class="win" data-mock aria-label="Margin dashboard: pull request 4182 being reviewed, with queue, diff and findings">
+        <aside class="w-side" id="side"></aside>
+        <div class="w-main">
+          <div class="w-bar">
+            <span class="cr"><span>fennel /</span> payments-api</span>
+            <span class="find-in"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m8 8 3 3" stroke="currentColor" stroke-width="1.3"/></svg>Filter by author or rule</span>
+            <span class="av"><i style="background:#D8F24E">DO</i><i style="background:#E9E9E9">OB</i><i style="background:#BFE6D2">ML</i><i style="background:#F2E3B5">+4</i></span>
+          </div>
+          <div class="w-tabs"><span class="on">Queue <b>47</b></span><span>Needs you <b>5</b></span><span>Conventions <b>38</b></span><span>Insights</span></div>
+          <div class="w-body">
+            <div class="w-list" id="prList"></div>
+            <div class="w-diff">
+              <div class="dh">src/refunds/retry.ts <span>#4182 by dana.okafor</span><span style="margin-left:auto"><b class="plus">+24</b> <b class="minus">−9</b></span></div>
+              <div class="code" id="heroCode"></div>
+            </div>
+            <aside class="w-rail">
+              <div class="verdict">
+                <div class="k">Review of #4182</div>
+                <div class="v"><span id="vtxt" class="sh">Reviewing</span><small id="vtime">0s</small></div>
+              </div>
+              <div>
+                <div class="h4"><span>Bugs caught per week</span><span>214 total</span></div>
+                <svg class="chart" id="wk" viewBox="0 0 256 112" role="img" aria-label="Bars of bugs caught per week, week 41 to 49, rising from 9 to 31"></svg>
+              </div>
+              <div>
+                <div class="h4"><span>Checks on this PR</span><span id="chkn">0 of 5</span></div>
+                <table class="chk" id="chk"></table>
+              </div>
+              <div>
+                <div class="h4"><span>Reviewers</span><span>3 suggested</span></div>
+                <table class="chk">
+                  <tr><td>dana.okafor</td><td>author</td></tr>
+                  <tr><td>ola.bright</td><td>owns ledger/</td></tr>
+                  <tr><td>mei.lin</td><td>last edited retry.ts</td></tr>
+                </table>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="marks ap d7">
+      <span class="lbl">Reviewing pull requests at</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="14" r="6" fill="#141414"/><path d="M11 8V2M11 5c2-2 4-2 6-1-1 2-3 3-6 1Z" fill="none" stroke="#141414" stroke-width="1.6"/></svg>Fennel</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 20V9a8 8 0 0 1 16 0v11Z" fill="#141414"/><path d="M8 20v-6a3 3 0 0 1 6 0v6Z" fill="#E9E9E9"/></svg>Kiln</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#141414" stroke-width="1.6"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#141414" stroke-width="1.6"/><circle cx="16.5" cy="6" r="2" fill="#141414"/></svg>Orrery</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 18 11 3l9 15Z" fill="#141414"/><path d="M7 18l4-7 4 7Z" fill="#E9E9E9"/></svg>Plover</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1l10 10-10 10L1 11Z" fill="#141414"/></svg>Tallow</span>
+      <span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4l8 7-8 7M11 4l8 7-8 7" fill="none" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/></svg>Vantage</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 1 ================= -->
+<section class="sec white" id="fig1" aria-labelledby="h-f1">
+  <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  <div class="wrap">
+    <header class="plate-h rv">
+      <span class="cap">[ fig. 1 ] the queue / live</span>
+      <h2 id="h-f1">Reads the whole repo, then the diff</h2>
+      <p class="lede">Callers traced, conventions checked, one test idea per bug. Here is pull request #4182 as Margin reviews it.</p>
+    </header>
+    <div class="rv">
+      <div class="f1">
+        <div class="term" id="term" role="img" aria-label="Terminal session: margin review of fennel/payments-api #4182 finds two issues in 41 seconds">
+          <div class="tb"><i></i><i></i><i></i><span>margin review</span></div>
+          <div class="tbody" id="tbody"></div>
+          <button class="replay" id="replay" type="button">Replay</button>
+        </div>
+        <figure class="prc" id="prc" data-mock aria-label="The pull request comment Margin posted">
+          <div class="ph"><span class="bot">m</span><div><b>margin-bot reviewed #4182</b><small>Changes requested, 41s</small></div></div>
+          <div class="pb">
+            <div class="fl"><div class="t"><em>bug</em>retry.ts:48</div><p>A new idempotency key on every attempt refunds twice if attempt 1 times out after Stripe accepted it. Hoist the key above the loop.</p></div>
+            <div class="fl"><div class="t"><em class="conv">convention</em>retry.ts:51</div><p>Use <code class="mono" style="font-size:11.5px">log.warn("refund_failed", {n})</code>. console.* was flagged in 19 of your last 20 reviews.</p></div>
+            <div class="fl"><div class="t">test idea</div><p>Retry after a simulated timeout and expect exactly one refund.</p></div>
+          </div>
+          <div class="act"><button class="p" type="button">Apply fix</button><button type="button">Dismiss</button></div>
+        </figure>
+      </div>
+      <div class="capbar"><span class="live">110 pull requests in flight, one line each</span><canvas id="sigStrip" data-signature aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 2 ================= -->
+<section class="sec grey" id="fig2" aria-labelledby="h-f2">
+  <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  <div class="wrap">
+    <header class="plate-h rv">
+      <span class="cap">[ fig. 2 ] configured in code</span>
+      <h2 id="h-f2">Your conventions, in a file you can review</h2>
+      <p class="lede">Rules live next to the code, in any format you already keep. Margin also proposes a new one when your team repeats the same comment in review.</p>
+    </header>
+    <div class="plate rv">
+      <div class="f2" data-mock>
+        <div class="cl">
+          <div class="tabsrow" role="tablist" aria-label="Rule file formats">
+            <button role="tab" aria-selected="true" data-t="0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h7M2 11h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>rules.yml</button>
+            <button role="tab" aria-selected="false" data-t="1"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 9V5l2 2.2L8 5v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>RULES.md</button>
+            <button role="tab" aria-selected="false" data-t="2"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3 2 7l3 4M9 3l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>margin.ts</button>
+          </div>
+          <div class="codebox" id="codebox"></div>
+        </div>
+        <div class="pv" id="pv">
+          <div class="rl" id="pvRule">rule matched: no-console</div>
+          <figure class="dfl" data-mock aria-label="Rendered Margin comment on the diff" style="margin:0">
+            <div class="fn" id="pvFile">src/refunds/retry.ts <span>line 51</span></div>
+            <div class="cd" id="pvCode"></div>
+            <div class="cm" id="pvCm"><span class="bot">m</span><div><b>Margin <span class="tag conv" id="pvTag">convention</span></b><p id="pvBody"></p></div></div>
+          </figure>
+          <div class="rl" id="pvFoot">flagged in 19 of the last 20 reviews</div>
+          <div class="thr" id="pvThr"></div>
+        </div>
+      </div>
+      <div class="cells">
+        <div><b data-n="38">38</b><small>Rules in force</small></div>
+        <div><b data-n="29">29</b><small>Learned from threads</small></div>
+        <div><b data-n="11">11</b><small>Languages</small></div>
+        <div><b><span data-n="52">52</span>s</b><small>Median first review</small></div>
+        <div><b><span data-n="4.1" data-d="1">4.1</span>%</b><small>Comments dismissed</small></div>
+        <div><b>2d ago</b><small>Last rule added</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 3 ================= -->
+<section class="sec dark" id="fig3" aria-labelledby="h-f3">
+  <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  <div class="wrap">
+    <header class="plate-h rv">
+      <span class="cap">[ fig. 3 ] the layers</span>
+      <h2 id="h-f3">Four layers, the top one is yours</h2>
+      </header>
+    <div class="stack" id="stack">
+      <article class="card s1" style="--i:0">
+        <div class="l"><span class="idx">01</span><h3>The model</h3><p>Pinned per repo, so an upgrade never changes your reviews overnight. You pick when to move, with a diff against your last 50 reviews.</p></div>
+        <figure class="vis" data-mock aria-label="Review steps with durations" style="margin:0"><div class="steps" id="steps1">
+          <div><span>read diff</span><span class="bar"><i style="--w:12%"></i></span><span>0.4s</span></div>
+          <div><span>load conventions</span><span class="bar"><i style="--w:22%"></i></span><span>0.9s</span></div>
+          <div><span>trace callers</span><span class="bar"><i style="--w:64%"></i></span><span>11.8s</span></div>
+          <div><span>simulate retries</span><span class="bar"><i style="--w:92%"></i></span><span>19.2s</span></div>
+          <div><span>draft test idea</span><span class="bar"><i style="--w:34%"></i></span><span>5.1s</span></div>
+          <div><span>rank by severity</span><span class="bar"><i style="--w:14%"></i></span><span>1.3s</span></div>
+          <div><span>write comments</span><span class="bar"><i style="--w:18%"></i></span><span>2.3s</span></div>
+          <div class="tot">total 41.0s, 7 steps, 0 retries</div>
+        </div></figure>
+      </article>
+      <article class="card s2" style="--i:1">
+        <div class="l"><span class="idx">02</span><h3>The repo graph</h3><p>Every function and caller indexed on push, so a change to refundWithRetry() is checked against the 11 places that call it.</p></div>
+        <figure class="vis" data-mock aria-label="Call graph of refundWithRetry and its callers" style="margin:0">
+          <svg class="graph" viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet">
+            <path class="e" d="M215 165 L190 55"/><path class="e" d="M215 165 L190 130"/><path class="e" d="M215 165 L190 205"/><path class="e" d="M215 165 L190 280"/>
+            <path class="e" d="M385 165 L410 60"/><path class="e" d="M385 165 L410 135"/><path class="e" d="M385 165 L410 215"/><path class="e" d="M385 165 L410 285"/>
+            <rect class="n" x="30" y="38" width="160" height="34" rx="9"/><text x="46" y="60">disputes/close.ts</text>
+            <rect class="n" x="30" y="113" width="160" height="34" rx="9"/><text x="46" y="135">webhooks/stripe.ts</text>
+            <rect class="n" x="30" y="188" width="160" height="34" rx="9"/><text x="46" y="210">admin/bulkRefund.ts</text>
+            <rect class="n" x="30" y="263" width="160" height="34" rx="9"/><text x="46" y="285">support/macros.ts</text>
+            <rect class="n hot" x="215" y="146" width="170" height="38" rx="10"/><text x="231" y="170">refundWithRetry()</text>
+            <rect class="n" x="410" y="43" width="160" height="34" rx="9"/><text x="426" y="65">ledger/post.ts</text>
+            <rect class="n" x="410" y="118" width="160" height="34" rx="9"/><text x="426" y="140">email/receipt.ts</text>
+            <rect class="n" x="410" y="198" width="160" height="34" rx="9"/><text x="426" y="220">stripe.refunds.create</text>
+            <rect class="n" x="410" y="268" width="160" height="34" rx="9"/><text x="426" y="290">jobs/retryQueue.ts</text>
+          </svg>
+        </figure>
+      </article>
+      <article class="card s3" style="--i:2">
+        <div class="l"><span class="idx">03</span><h3>Team memory</h3><p>Accepted and dismissed comments retune each rule. A rule dismissed three times in a row is retired, not argued with.</p></div>
+        <figure class="vis" data-mock aria-label="Learned rules with confidence" style="margin:0"><div class="learn">
+          <div><code>no-console</code><span class="bar"><i style="--w:97%"></i></span><span>97%</span></div>
+          <div><code>retry-keys</code><span class="bar"><i style="--w:94%"></i></span><span>94%</span></div>
+          <div><code>reversible-migrations</code><span class="bar"><i style="--w:91%"></i></span><span>91%</span></div>
+          <div><code>no-default-exports</code><span class="bar"><i style="--w:83%"></i></span><span>83%</span></div>
+          <div><code>money-as-integers</code><span class="bar"><i style="--w:76%"></i></span><span>76%</span></div>
+          <div><code>test-names-describe-behavior</code><span class="bar"><i style="--w:58%"></i></span><span>58%</span></div>
+          <div><code>prefer-early-return</code><span class="bar"><i style="--w:41%"></i></span><span>41%</span></div>
+        </div></figure>
+      </article>
+      <article class="card s4" style="--i:3">
+        <canvas class="sig" id="sigTop" data-signature aria-hidden="true"></canvas>
+        <div class="l"><span class="idx">04</span><h3>Your code</h3><p>Read-only access, in your cloud or ours. Diffs are encrypted, held for the length of the review, then dropped.</p></div>
+        <figure class="vis" data-mock aria-label="Where Margin runs and what it can access" style="margin:0"><div class="data">
+          <div><b>Read-only</b><span>Repo access</span></div>
+          <div><b>0 days</b><span>Diffs kept after review</span></div>
+          <div><b>Your VPC</b><span>Or Margin cloud, EU or US</span></div>
+          <div><b>GitHub, GitLab</b><span>Plus Linear and Slack</span></div>
+          <div><b>Okta, Entra</b><span>Single sign-on for every seat</span></div>
+          <div><b>SOC 2 Type II</b><span>Report audited every year</span></div>
+        </div></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 4 ================= -->
+<section class="sec white" id="fig4" aria-labelledby="h-f4">
+  <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  <div class="wrap">
+    <header class="plate-h rv">
+      <span class="cap">[ fig. 4 ] the difference</span>
+      <h2 id="h-f4">Same pull request, with and without</h2>
+      <p class="lede">Two approvals, a green build and a double refund in production. Drag to see what Margin said on the same diff before anyone clicked merge.</p>
+    </header>
+    <figure class="ba rv" id="ba" data-mock aria-label="Before and after comparison of one pull request" style="margin:0">
+      <div class="pane before">
+        <span class="tag2">BEFORE</span>
+        <div class="cd" id="cdB"></div>
+        <div class="rail2">
+          <div class="stk">
+          <div class="rev"><span class="a">SK</span><div class="bub"><b>sam.tran</b>LGTM, ship it</div></div>
+          <div class="rev"><span class="a">RP</span><div class="bub"><b>ravi.patel</b>Nice cleanup. Approved.</div></div>
+          <div class="rev"><span class="a">CI</span><div class="bub"><b>ci / build</b>142 checks passed in 6m 02s</div></div>
+          <div class="rev"><span class="a">CO</span><div class="bub"><b>codeowners</b>ledger/ approved by ola.bright</div></div>
+          <div class="rev"><span class="a">LN</span><div class="bub"><b>linear</b>Linked to PAY-1182, moved to Done</div></div>
+          <div class="rev"><span class="a">CD</span><div class="bub"><b>ci / deploy</b>Deployed to production at 14:05</div></div>
+          </div>
+          <div class="merged bad">Merged at 14:02. Incident INC-2291 at 14:37: 37 customers refunded twice, $6,812.</div>
+        </div>
+      </div>
+      <div class="pane after">
+        <span class="tag2">AFTER</span>
+        <div class="cd" id="cdA"></div>
+        <div class="rail2">
+          <div class="stk">
+          <div class="mrg"><div class="t"><em>bug</em>retry.ts:48</div>New key on every attempt refunds twice if attempt 1 times out after Stripe accepted it. Hoist the key above the loop. Same shape as #3377 ($1,840).</div>
+          <div class="mrg"><div class="t"><em class="conv">convention</em>retry.ts:51</div>Use log.warn("refund_failed", { n }). Flagged in 19 of your last 20 reviews.</div>
+          <div class="mrg"><div class="t"><em class="warn">test idea</em>retry.test.ts</div>Retry after a simulated timeout and expect exactly one refund.</div>
+          <div class="mrg" style="background:var(--g2)"><div class="t">seen before</div>#3377 refunded 2 customers twice ($1,840). Same pattern in checkout/capture.ts:112.</div>
+          </div>
+          <div class="merged good">Changes requested 41 seconds after the PR opened. Dana fixed it in 6 minutes.</div>
+        </div>
+      </div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baR">
+      <div class="knob" aria-hidden="true"><i>‹ ›</i></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FIELD NOTES ================= -->
+<section class="sec grey" id="fig5" aria-labelledby="h-f5">
+  <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  <div class="wrap">
+    <header class="plate-h rv">
+      <span class="cap">[ field notes ] two quarters in production</span>
+      <h2 id="h-f5">Teams that ship daily, a quarter later</h2>
+      <p class="lede">Four teams turned Margin on for every repository in March. Open a card to see a quarter later.</p>
+    </header>
+    <div class="story rv" id="story"></div>
+  </div>
+</section>
+
+<!-- ================= CLOSER ================= -->
+<section class="closer" id="fig6" aria-labelledby="h-f6">
+  <div class="strip">
+    <span class="cap">[ fig. 5 ] the next pull request / yours</span>
+    <canvas id="sigClose" data-signature aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap cta rv">
+   <div>
+    <h2 id="h-f6">Put Margin on your next pull request</h2>
+    <p class="lede">Install the GitHub app, pick a repo and open a PR. The first review lands before your coffee cools. Free for open source.</p>
+    <div class="btns">
+      <a class="btn pri" href="#">Install on GitHub <svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#">Talk to an engineer</a>
+    </div>
+    <p class="fine">14 days on private repos, no card. From $18 per active developer after.</p>
+   </div>
+   <figure class="tline" data-mock aria-label="Timeline of a first review">
+    <div class="h5">Your first pull request</div>
+    <div class="r"><span>1</span><span>You open a pull request</span><span>14:02:07</span></div>
+    <div class="r"><span>2</span><span>margin-bot reads 7 files, 38 rules</span><span>14:02:09</span></div>
+    <div class="r"><span>3</span><span>2 findings, 1 bug, comments posted</span><span>14:02:50</span></div>
+    <div class="r"><span>4</span><span>You push the fix, Margin approves</span><span>14:08:31</span></div>
+   </figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#141414"/><path d="M8.5 6v12" stroke="#D8F24E" stroke-width="2" stroke-linecap="round"/><path d="M12.5 10h4M12.5 14h2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Margin</a>
+        <p>Code review for teams that merge every day.</p>
+      </div>
+      <div><div class="h6">Product</div><ul><li><a href="#fig1">How it reviews</a></li><li><a href="#fig2">Rules and conventions</a></li><li><a href="#fig3">Security</a></li><li><a href="#">Changelog</a></li></ul></div>
+      <div><div class="h6">Company</div><ul><li><a href="#fig5">Customers</a></li><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><div class="h6">Resources</div><ul><li><a href="#">Docs</a></li><li><a href="#">Rule library</a></li><li><a href="#">Status</a></li><li><a href="#">GitHub app</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Margin Labs, Inc.</span><span>Customers, repositories and figures on this page are sample data.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- shared data ---------- */
+const DIFF = [
+ [40,' ','export async function refundWithRetry('],
+ [41,' ','  id: string,'],
+ [42,' ','  amount: number,'],
+ [43,' ',') {'],
+ [44,' ','  for (let n = 1; n <= 3; n++) {'],
+ [45,' ','    try {'],
+ ['','-','      return await stripe.refunds.create(a);'],
+ [46,'+','      return await stripe.refunds.create('],
+ [47,'+','        { payment_intent: id, amount },'],
+ [48,'+','        { idempotencyKey: newKey() },'],
+ [49,'+','      );'],
+ [50,' ','    } catch (err) {'],
+ [51,'+','      console.log("refund failed", n);'],
+ [52,' ','      if (!isRetryable(err)) throw err;'],
+ [53,' ','      await sleep(2 ** n * 250);'],
+ [54,' ','    }'],
+ [55,' ','  }'],
+ [56,' ','  throw new RefundFailed(id);'],
+ [57,' ','}'],
+];
+const HERO_EXTRA = [
+ [58,' ',''],
+ [59,' ','function isRetryable(err: unknown) {'],
+ [60,' ','  if (err instanceof StripeError) {'],
+ [61,' ','    return err.type === "api_connection_error";'],
+ [62,' ','  }'],
+ [63,' ','  return false;'],
+ [64,' ','}'],
+ [65,' ',''],
+];
+const lnHTML = (d,extra='') => `<div class="ln ${d[1]==='+'?'add':d[1]==='-'?'del':''} ${extra}" data-n="${d[0]}"><span class="n">${d[0]}</span><span class="g">${d[1]===' '?'':d[1]==='-'?'−':'+'}</span><span>${esc(d[2])}</span></div>`;
+
+/* ---------- reveal ---------- */
+(function(){
+  const els = $$('.rv');
+  if(RM || !('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* ---------- signature: string-art line field ---------- */
+function lineField(cv, o){
+  const ctx = cv.getContext('2d'); let W=0,H=0,phase=o.phase||0,running=false,last=0,vis=true;
+  const stops = o.stops || [[198,230,40],[110,214,94],[48,203,142]];
+  const col = (t,a)=>{ const k=t*(stops.length-1), i=Math.min(stops.length-2,Math.floor(k)), f=k-i, A=stops[i], B=stops[i+1];
+    return `rgba(${Math.round(A[0]+(B[0]-A[0])*f)},${Math.round(A[1]+(B[1]-A[1])*f)},${Math.round(A[2]+(B[2]-A[2])*f)},${a})`; };
+  function size(){ const r=cv.getBoundingClientRect(); const dpr=Math.min(devicePixelRatio||1,1.5); W=r.width; H=r.height; cv.width=Math.max(1,W*dpr); cv.height=Math.max(1,H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); draw(); }
+  function draw(){
+    ctx.clearRect(0,0,W,H); const N=o.n||110, A=o.A||160, cy=(o.cy||.62)*H, sp=o.spread==null?.9:o.spread;
+    ctx.lineWidth=o.lw||1;
+    for(let i=0;i<N;i++){
+      const t=i/N; ctx.beginPath();
+      for(let x=0;x<=W+24;x+=24){
+        const y=cy + A*Math.sin(x*(o.fx||.0042)+phase+i*.028)*((t-.5)*2) + (i-N/2)*sp;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=col(t,(o.a0==null?.18:o.a0)+(o.a1==null?.45:o.a1)*t); ctx.stroke();
+    }
+  }
+  function frame(now){ if(!running) return; if(now-last>=33){ last=now; phase+=.12*.033; draw(); } requestAnimationFrame(frame); }
+  function start(){ if(running||RM||!o.animate) return; running=true; requestAnimationFrame(frame); }
+  function stop(){ running=false; }
+  size(); new ResizeObserver(size).observe(cv);
+  if(o.animate && !RM){
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; (vis&&!document.hidden)?start():stop(); }).observe(cv);
+    document.addEventListener('visibilitychange',()=>{ (vis&&!document.hidden)?start():stop(); });
+  }
+}
+lineField($("#sigHero"),{n:110,A:170,cy:.43,spread:.9,animate:true});
+lineField($('#sigStrip'),{n:110,A:80,cy:.5,spread:.5,phase:2.1,fx:.006,a0:.25,a1:.45});
+lineField($('#sigTop'),{n:90,A:120,cy:.55,spread:1.2,phase:4.2,stops:[[91,120,0],[60,96,0],[20,40,0]],a0:.22,a1:.5});
+lineField($('#sigClose'),{n:110,A:70,cy:.5,spread:.2,phase:5.4,fx:.0034,a0:.3,a1:.5});
+
+/* ---------- hero product ---------- */
+const ICON = {
+ inbox:'<path d="M2 9h3l1 2h4l1-2h3M3 9l1.5-5h7L13 9v4H3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+ pr:'<circle cx="4" cy="3.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4" cy="12.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 5.2v5.6M12 10.8V7a2 2 0 0 0-2-2H8" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+ rev:'<path d="M2 3h12v8H7l-3 3v-3H2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+ conv:'<path d="M3 2h8l2 2v10H3Z M5.5 7h5M5.5 10h5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+ rule:'<path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+ ins:'<path d="M2 13V8M6 13V4M10 13V7M14 13V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ repo:'<path d="M3 2.5h9a1 1 0 0 1 1 1V13H4.5A1.5 1.5 0 0 1 3 11.5Z M3 11.5A1.5 1.5 0 0 1 4.5 10H13" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+ team:'<circle cx="6" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c.4-2.6 2-3.6 4-3.6s3.6 1 4 3.6M11 4.5a2 2 0 0 1 0 4M12 9.6c1.2.5 2 1.6 2.2 3.4" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+ set:'<circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/>'
+};
+const SIDE = [['inbox','Inbox','12'],['pr','Pull requests','47',1],['rev','Reviews','214'],['conv','Conventions','38'],['rule','Rules','29'],['ins','Insights',''],['repo','Repositories','9'],['team','Members','23'],['set','Settings',''],['repo','Integrations','6'],['rev','Audit log',''],['team','Billing','']];
+$('#side').innerHTML = `<div class="w-ws"><i>f</i>fennel<small>▾</small></div>` + SIDE.map(s=>`<span class="w-it ${s[3]?'on':''}"><svg width="15" height="15" viewBox="0 0 16 16">${ICON[s[0]]}</svg>${s[1]}${s[2]?`<b>${s[2]}</b>`:''}</span>`).join('') +
+  `<div class="w-use">8,214 of 10,000 reviews<div class="bar"><i></i></div></div>`;
+
+const PRS = [
+ ['run','#4182','Retry refunds with idempotency key','dana.okafor','4m','Reviewing',''],
+ ['ok','#4181','Bump stripe-node to 17.4','dependabot','11m','Approved','ok'],
+ ['bug','#4180','Backfill invoice currency','ola.bright','26m','1 bug','bug'],
+ ['ok','#4179','Webhook signature rotation','mei.lin','41m','Approved','ok'],
+ ['','#4178','Drop legacy ledger_v1 reads','sam.tran','58m','3 notes',''],
+ ['bug','#4177','Add 3DS fallback to checkout','ravi.patel','1h','1 bug','bug'],
+ ['ok','#4176','Fix timezone in payout cutoff','jo.hart','1h','Approved','ok'],
+ ['','#4175','Rate-limit /v2/disputes','ana.cruz','2h','2 notes',''],
+ ['ok','#4174','Typo in refund email','dana.okafor','2h','Approved','ok'],
+ ['run','#4173','Migrate payouts to queue','kim.seo','3h','Reviewing',''],
+ ['bug','#4172','Reconcile FX rounding','luca.moretti','3h','1 bug','bug'],
+ ['ok','#4171','Remove unused feature flags','mei.lin','4h','Approved','ok'],
+];
+$('#prList').innerHTML = PRS.map((p,i)=>`<div class="w-row ${i===0?'on':''}" data-i="${i}"><span class="t">${p[2]}</span><span class="c ${p[6]}">${p[5]}</span><span class="m">${p[1]} ${p[3]} ${p[4]}</span></div>`).join('');
+
+/* weekly bar chart */
+(function(){
+  const v=[9,12,11,16,19,18,24,27,31], max=40, W=256, H=112, top=6, bot=18, left=30, bw=16, gap=(W-left-9*bw)/8;
+  let s='';
+  [0,10,20,30,40].forEach(t=>{ const y=top+(H-top-bot)*(1-t/max); s+=`<line x1="${left-4}" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(20,20,20,.08)"/><text x="4" y="${y+3}">${t}</text>`; });
+  v.forEach((n,i)=>{ const h=(H-top-bot)*n/max, x=left+i*(bw+gap), y=H-bot-h; s+=`<g><rect class="b ${i===8?'now':''}" x="${x}" y="${y}" width="${bw}" height="${h}" rx="3"/><text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${41+i}</text></g>`; });
+  s+=`<text x="${left+8*(bw+gap)+bw/2}" y="${H-bot-(H-top-bot)*31/max-4}" text-anchor="middle" style="fill:#141414;font-weight:500">31</text>`;
+  $('#wk').innerHTML=s;
+})();
+const CHECKS=[['Idempotency on retried writes','bug','1 bug'],['Auth scope of new endpoints','ok','pass'],['Null path in refundWithRetry','ok','pass'],['Team conventions (38)','bug','1 note'],['Test covers the change','ok','pass']];
+function renderChecks(n){ $('#chk').innerHTML = CHECKS.map((c,i)=>`<tr><td>${c[0]}</td><td>${i<n?c[2]:'waiting'}</td></tr>`).join(''); $('#chkn').textContent = Math.min(n,5)+' of 5'; }
+$('#heroCode').innerHTML = DIFF.map(d=>lnHTML(d)).concat(HERO_EXTRA.map(d=>lnHTML(d,'xl'))).join('');
+
+async function typeInto(el,text,ms){ el.textContent=''; for(const ch of text){ el.textContent+=ch; await sleep(ms); } }
+function addFinding(afterN, kind, label, loc, text){
+  const ln = $(`#heroCode .ln[data-n="${afterN}"]`); const f = document.createElement('div');
+  f.className='find'; f.innerHTML=`<div class="fh"><em class="${kind}">${label}</em>${loc}</div><div class="fb"></div>`;
+  ln.after(f); ln.classList.add('hot'); requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('in')));
+  return {el:f.querySelector('.fb'), text};
+}
+const BUG='A new idempotency key on every attempt refunds twice if attempt 1 times out after Stripe accepted it. Hoist the key above the loop.';
+const CONV='Use log.warn("refund_failed", { n }). console.* was flagged in 19 of your last 20 reviews.';
+function heroFinal(){
+  const a=addFinding(48,'', 'bug','retry.ts:48',BUG); a.el.textContent=BUG;
+  const b=addFinding(51,'conv','convention','retry.ts:51',CONV); b.el.textContent=CONV;
+  const v=$('#vtxt'); v.classList.remove('sh'); v.textContent='Changes requested'; $('#vtime').textContent='41s';
+  renderChecks(5); const r=$('.w-row.on'); const c=r.querySelector('.c'); c.className='c bug'; c.textContent='2 findings';
+}
+renderChecks(0);
+async function heroRun(){
+  if(RM){ heroFinal(); return; }
+  await sleep(1500);
+  let s=0; const tick=setInterval(()=>{ s++; $('#vtime').textContent=s+'s'; },100); // 10x time-lapse
+  await sleep(500); renderChecks(1);
+  const a=addFinding(48,'','bug','retry.ts:48',BUG); await sleep(300); await typeInto(a.el,a.text,14); renderChecks(2);
+  await sleep(500); renderChecks(3);
+  const b=addFinding(51,'conv','convention','retry.ts:51',CONV); await sleep(300); await typeInto(b.el,b.text,14);
+  renderChecks(5); clearInterval(tick); $('#vtime').textContent='41s';
+  const v=$('#vtxt'); v.classList.remove('sh'); v.textContent='Changes requested';
+  const r=$('.w-row.on'); const c=r.querySelector('.c'); c.className='c bug'; c.textContent='2 findings';
+}
+heroRun();
+
+/* scroll depth */
+(function(){
+  if(RM) return; let tick=false;
+  addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ document.documentElement.style.setProperty('--shift',Math.min(1200,Math.max(0,scrollY))+'px'); tick=false; }); },{passive:true});
+})();
+
+/* ---------- fig 1 terminal theatre ---------- */
+(function(){
+  const body=$('#tbody'), card=$('#prc'), rp=$('#replay');
+  const S=[
+   ['c','margin review fennel/payments-api#4182'],
+   ['m','  fetched diff          7 files, +184 -61                          0.4s'],
+   ['m','  loaded conventions    38 rules from .margin/rules.yml, 214 past threads   0.9s'],
+   ['m','  read files            retry.ts, retry.test.ts, ledger/post.ts, 4 more   1.2s'],
+   ['m','  indexed callers       refundWithRetry() has 11 call sites in 4 services   11.8s'],
+   ['m','  resolved types        Stripe.RefundCreateParams, 3 overloads            2.0s'],
+   ['sp','  tracing retry path through webhooks/stripe.ts'],
+   ['e','  <b>x</b> src/refunds/retry.ts:48   <b>bug</b>         new idempotency key on every attempt'],
+   ['e','  <b>x</b> src/refunds/retry.ts:51   convention  console.log, use log.warn()'],
+   ['m','  ranked findings       by severity and past accept rate             0.3s'],
+   ['m','  test idea             retry after a simulated timeout, expect one refund'],
+   ['m','  checked               auth scope, null paths, migrations: clean         3.4s'],
+   ['m','  posted                2 comments and 1 test idea on #4182'],
+   ['m','  wrote summary         top of #4182, one suggested change'],
+   ['m','  learned               conventions: 1 thread queued for review'],
+   ['m','  notified              #payments-eng, dana.okafor'],
+   ['m',''],
+   ['ok','done: 2 findings, 1 bug, changes requested in 41s']
+  ];
+  let run=0;
+  function finalState(){ body.innerHTML=S.map(l=>line(l)).join(''); }
+  function line(l){ const [k,t]=l; if(k==='c') return `<span class="l"><span class="p">$</span> ${esc(t)}</span>`; if(k==='sp') return `<span class="l m">${esc(t)}</span>`; if(k==='e') return `<span class="l e">${t}</span>`; if(k==='ok') return `<span class="l ok">✓ ${esc(t)}</span>`; return `<span class="l m">${esc(t)}</span>`; }
+  async function play(){
+    const my=++run; rp.classList.remove('show'); card.classList.add('wait'); body.innerHTML='';
+    const alive=()=>my===run;
+    const first=document.createElement('span'); first.className='l'; first.innerHTML='<span class="p">$</span> <span class="tx"></span><span class="cur"></span>'; body.append(first);
+    for(const ch of S[0][1]){ if(!alive()) return; first.querySelector('.tx').textContent+=ch; await sleep(28); }
+    first.querySelector('.cur').remove(); await sleep(300);
+    for(let i=1;i<S.length;i++){
+      if(!alive()) return;
+      if(S[i][0]==='sp'){
+        const el=document.createElement('span'); el.className='l m'; body.append(el);
+        const fr='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'; for(let k=0;k<22;k++){ if(!alive()) return; el.textContent=fr[k%10]+S[i][1].slice(1); await sleep(80); }
+        el.textContent='  '+S[i][1].trim(); continue;
+      }
+      body.insertAdjacentHTML('beforeend',line(S[i])); await sleep(120+Math.round(Math.random()*280));
+    }
+    await sleep(250); if(alive()){ card.classList.remove('wait'); rp.classList.add('show'); }
+  }
+  rp.addEventListener('click',play);
+  if(RM){ finalState(); return; }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); play(); } },{threshold:.35}).observe($('#term'));
+})();
+
+/* ---------- fig 2 code + preview ---------- */
+(function(){
+  const V=[
+   {say:'Use log.warn(event, ctx), never console.*',rule:'no-console',file:'src/refunds/retry.ts',line:51,code:[[' ','    } catch (err) {'],['+','      console.log("refund failed", n);',1],[' ','      if (!isRetryable(err)) throw err;'],[' ','      await sleep(2 ** n * 250);'],[' ','    }']],tag:'convention',cls:'conv',body:'Team convention: structured logs only. Use log.warn("refund_failed", { n }).',foot:'flagged in 19 of the last 20 reviews',thr:[['#3291','dana.o: please use log.warn here'],['#3318','sam.t: console.log again, same file'],['#3350','ravi.p: structured logs only']]},
+   {say:'Retries reuse one idempotency key per refund',rule:'retry-keys',file:'src/refunds/retry.ts',line:48,code:[[' ','    try {'],['+','      return await stripe.refunds.create('],['+','        { payment_intent: id, amount },'],['+','        { idempotencyKey: newKey() },',1],['+','      );']],tag:'bug',cls:'',body:'A new key per attempt refunds twice if a timeout hides a success. Hoist the key above the loop.',foot:'same shape as #3377, $1,840 refunded twice',thr:[['#3377','ola.b: refunded 2 customers twice'],['#3402','mei.l: new key per retry in capture'],['#3455','sam.t: hoist the key above the loop']]},
+   {say:'Every migration ships a down step',rule:'reversible-migrations',file:'db/migrations/0147_payout_cutoff.sql',line:12,code:[[' ','BEGIN;'],['+','ALTER TABLE payouts ADD COLUMN cutoff_tz text;'],['+','UPDATE payouts SET cutoff_tz = \'UTC\';'],['+','ALTER TABLE payouts ALTER COLUMN cutoff_tz SET NOT NULL;',1],[' ','COMMIT;']],tag:'warn',cls:'warn',body:'No down migration in this file. Rolling back 0147 would leave payouts without cutoff_tz.',foot:'added to rules after #3302',thr:[['#3302','jo.h: rollback blocked, no down step'],['#3311','kim.s: add a down migration'],['#3340','sam.t: down step missing again']]}
+  ];
+  const T=[
+   {name:'rules.yml',pre:s=>[
+     ['c','# .margin/rules.yml'],['p','version: 2'],['p','review:'],['p','  on: [opened, synchronize]'],['p','  block_on: bug'],['p','  max_comments: 12'],['p',''],['p','rules:'],
+     ['p','  - id: ##RULE##'],['p','    match: "src/**/*.ts"'],['H','    say: "##SAY##"'],['p','    severity: ##SEV##'],['p','    learned_from: 19 reviews'],['p',''],
+     ['p','  - id: money-as-integers'],['p','    match: "src/billing/**"'],['p','    say: "Amounts are integer cents, never floats"'],['p','    severity: bug'],['p',''],['c','# 35 more rules, 29 learned from review threads']]},
+   {name:'RULES.md',pre:s=>[
+     ['c','# Conventions'],['p',''],['p','Margin reads this file on every review.'],['p',''],['p','## Logging'],['p','- Structured logs only, through log.*'],['p','- Never log customer emails or card data'],['p',''],['p','## Payments'],
+     ['H','- ##SAY##'],['p','- Amounts are integer cents, never floats'],['p','- Webhooks must be idempotent'],['p',''],['p','## Database'],['p','- Every migration ships a down step'],['p','- Backfills run in batches of 5,000'],['p',''],['p','## Tests'],['p','- Test names describe behavior']]},
+   {name:'margin.ts',pre:s=>[
+     ['c','// margin.config.ts'],['p','import { defineConfig } from "@margin/review";'],['p',''],['p','export default defineConfig({'],['p','  blockOn: "bug",'],['p','  maxComments: 12,'],['p','  ignore: ["**/*.generated.ts", "vendor/**"],'],['p','  rules: ['],['p','    {'],['p','      id: "##RULE##",'],['p','      match: "src/**/*.ts",'],['H','      say: "##SAY##",'],['p','      severity: "##SEV##",'],['p','    },'],['p','  ],'],['p','  model: { pin: "v2026.11" },'],['p','  memory: { learn: true, promoteAt: 0.9 },'],['p','});']]}
+  ];
+  const SEV={'convention':'note','bug':'bug','warn':'warn'};
+  const box=$('#codebox');
+  function hl(line){ // 4 token colours: comment, key, string, punctuation
+    let s=esc(line);
+    if(/^\s*(#|\/\/)/.test(line)) return `<span class="k-c">${s}</span>`;
+    s=s.replace(/("[^"]*")/g,'<span class="k-s">$1</span>').replace(/^(\s*-?\s*)([A-Za-z_][\w.-]*)(:)/,'$1<span class="k-k">$2</span><span class="k-p">$3</span>').replace(/^(#+ .*)$/,'<span class="k-k">$1</span>').replace(/(\s#\s.*)$/,'<span class="k-c">$1</span>');
+    return s;
+  }
+  let cur=0, vi=0; const pres=[], hlEls=[];
+  T.forEach((t,ti)=>{
+    const lines=t.pre(); const pre=document.createElement('pre'); pre.className=ti===0?'on':''; pre.setAttribute('role','tabpanel');
+    pre.innerHTML=lines.map((l,i)=>`<span class="cl-ln ${l[0]==='H'?'hl2':''}" ${l[0]==='H'?'data-h':''}><i>${i+1}</i><span>${l[0]==='H'?'':''}${hl(l[1])}</span></span>`).join('');
+    box.append(pre); pres.push({pre,lines});
+  });
+  function setText(ti,v){ // plain re-render of the highlighted line + other placeholders
+    const {pre,lines}=pres[ti]; $$('.cl-ln',pre).forEach((el,i)=>{ const raw=lines[i][1].replace('##RULE##',v.rule).replace('##SAY##',''+v.say).replace('##SEV##',SEV[v.tag]); el.lastElementChild.innerHTML=hl(raw); });
+  }
+  function setPreview(v){
+    const cm=$('#pvCm'); cm.classList.add('fade');
+    setTimeout(()=>{ $('#pvRule').textContent='rule matched: '+v.rule; $('#pvFile').innerHTML=`${v.file} <span>line ${v.line}</span>`; $('#pvCode').innerHTML=v.code.map(l=>`<div class="${l[0]==='+'?'a':''} ${l[2]?'h':''}">${esc(l[0]+' '+l[1])}</div>`).join(''); const t=$('#pvTag'); t.textContent=v.tag; t.className='tag '+v.cls; $('#pvBody').textContent=v.body; $('#pvFoot').textContent=v.foot; $('#pvThr').innerHTML=v.thr.map(t=>`<div><span>${t[0]}</span><span>${t[1]}</span></div>`).join(''); cm.classList.remove('fade'); },180);
+  }
+  T.forEach((_,i)=>setText(i,V[0])); setPreview(V[0]);
+  $$('.tabsrow button').forEach(b=>b.addEventListener('click',()=>{ cur=+b.dataset.t; $$('.tabsrow button').forEach(x=>x.setAttribute('aria-selected',x===b)); pres.forEach((p,i)=>p.pre.classList.toggle('on',i===cur)); setText(cur,V[vi]); }));
+  let busy=false;
+  async function cycle(){
+    if(busy) return; busy=true; const nv=(vi+1)%V.length, v=V[nv]; const {pre,lines}=pres[cur];
+    const hi=lines.findIndex(l=>l[0]==='H'); const el=$$('.cl-ln',pre)[hi].lastElementChild;
+    const full=lines[hi][1].replace('##SAY##',v.say), prefix=lines[hi][1].split('##SAY##')[0], suffix=lines[hi][1].split('##SAY##')[1]||'';
+    // retype only the value
+    const cleanPrefix=prefix; for(let k=0;k<=v.say.length;k++){ el.innerHTML=hl(cleanPrefix+v.say.slice(0,k)+(k===v.say.length?suffix:'')); await sleep(40); }
+    vi=nv; T.forEach((_,i)=>{ if(i!==cur) setText(i,v); }); // other tabs follow
+    // keep ids and severity in the active tab in sync
+    setText(cur,v); setPreview(v); busy=false;
+  }
+  if(RM) return;
+  let timer=null; new IntersectionObserver(es=>{ if(es[0].isIntersecting){ if(!timer) timer=setInterval(cycle,4000); } else { clearInterval(timer); timer=null; } }).observe($('#pv'));
+  // count-up on the cells
+  const nums=$$('.cells [data-n]'); new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); nums.forEach(n=>{ const goal=+n.dataset.n, d=+n.dataset.d||0; let v=0,last=performance.now(); (function f(now){ const dt=Math.min(64,now-last); last=now; v+=(goal-v)*(1-Math.exp(-dt/360*4)); n.textContent=(Math.abs(goal-v)<(d?.05:.5)?goal:v).toFixed(d); if(Math.abs(goal-v)>=(d?.05:.5)) requestAnimationFrame(f); else n.textContent=goal.toFixed(d); })(last); }); } },{threshold:.5}).observe($('.cells'));
+})();
+
+/* ---------- fig 3 stacked cards ---------- */
+(function(){
+  if(RM) return;
+  const cards=$$('#stack .card'); if(window.innerWidth<860) return; let tick=false;
+  function upd(){
+    tick=false; const n=cards.length;
+    const prog=cards.map((c,i)=>{ if(i===0) return 0; const stick=96+i*24; const t=c.getBoundingClientRect().top; return 1-Math.min(1,Math.max(0,(t-stick)/460)); });
+    cards.forEach((c,i)=>{ let s=0; for(let j=i+1;j<n;j++) s+=prog[j]; const sc=1-.04*Math.min(s,n-1-i), op=i<n-1?1-.4*Math.min(1,prog[i+1]):1; c.style.transform=`scale(${sc.toFixed(4)})`; c.style.setProperty('--dim',(1-op).toFixed(3)); });
+  }
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); upd();
+})();
+
+/* ---------- fig 4 before / after ---------- */
+(function(){
+  const bug=new Set([48]), conv=new Set([51]);
+  $('#cdB').innerHTML=DIFF.map(d=>lnHTML(d)).join('');
+  $('#cdA').innerHTML=DIFF.map(d=>lnHTML(d,bug.has(d[0])?'bugl':conv.has(d[0])?'convl':'')).join('');
+  const ba=$('#ba'), r=$('#baR');
+  const set=v=>ba.style.setProperty('--x',v+'%');
+  r.addEventListener('input',()=>set(r.value));
+  r.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); const v=Math.min(100,Math.max(0,+r.value+(e.key==='ArrowRight'?5:-5))); r.value=v; set(v);} });
+  if(RM) return;
+  new IntersectionObserver(async(es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); await sleep(400); const t0=performance.now(); (function f(now){ const p=Math.min(1,(now-t0)/1600); const v=50+12*Math.sin(p*Math.PI); r.value=v; set(v); if(p<1) requestAnimationFrame(f); else { r.value=50; set(50);} })(t0); } },{threshold:.6}).observe(ba);
+})();
+
+/* ---------- field notes ---------- */
+(function(){
+  const P1='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=70';
+  const P2='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=70';
+  const C=[
+   {n:'Fennel',loc:'Fennel payments team, Dublin',img:P1,pos:'50% 50%',q1:'"Margin said so in 41 seconds."',by:'Priya Raman, staff engineer',m:[['−63%','bugs reaching main'],['52s','to first review, was 19h']],q:[41,33,19,15],ql:'Escaped bugs per quarter',
+    mk:'<circle cx="11" cy="14" r="6" fill="currentColor"/><path d="M11 8V2M11 5c2-2 4-2 6-1-1 2-3 3-6 1Z" fill="none" stroke="currentColor" stroke-width="1.6"/>'},
+   {n:'Kiln',loc:'Kiln platform team, Lisbon',img:P2,pos:'30% 50%',q1:'"It learned rules nobody had written down."',by:'Tomás Weber, platform lead',m:[['−71%','production rollbacks'],['38','rules learned from threads']],q:[24,22,11,7],ql:'Rollbacks per quarter',
+    mk:'<path d="M3 20V9a8 8 0 0 1 16 0v11Z" fill="currentColor"/><path d="M8 20v-6a3 3 0 0 1 6 0v6Z" fill="#fff"/>'},
+   {n:'Orrery',loc:'Orrery data team, Osaka',img:P1,pos:'20% 40%',q1:'"Reviewers talk about design now."',by:'Hana Ito, engineering manager',m:[['−48%','style comments by humans'],['9 min','to first review, was 6h']],q:[62,55,40,32],ql:'Style comments per week',
+    mk:'<circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="6" r="2" fill="currentColor"/>'},
+   {n:'Plover',loc:'Plover engineering, Chicago',img:P2,pos:'80% 50%',q1:'"Margin is our fifth reviewer."',by:'Marcus Obi, CTO',m:[['1,940','pull requests in March'],['7','secrets blocked before merge']],q:[8,11,15,19],ql:'PRs reviewed per day',
+    mk:'<path d="M2 18 11 3l9 15Z" fill="currentColor"/><path d="M7 18l4-7 4 7Z" fill="#fff"/>'}
+  ];
+  const el=$('#story');
+  function chart(q,lab){ const max=Math.max(...q)*1.25, W=300,H=124,bw=40,gap=(W-32-q.length*bw)/(q.length-1);
+    let s=''; [0,.5,1].forEach(t=>{ const y=8+(H-26)*(1-t); s+=`<line x1="28" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(20,20,20,.08)"/><text x="4" y="${y+3}">${Math.round(max*t)}</text>`; });
+    q.forEach((v,i)=>{ const h=(H-26)*v/max, x=32+i*(bw+gap); s+=`<rect x="${x}" y="${H-18-h}" width="${bw}" height="${h}" rx="4" fill="${i===q.length-1?'#141414':'rgba(20,20,20,.16)'}"/><text x="${x+bw/2}" y="${H-18-h-4}" text-anchor="middle" style="fill:#141414">${v}</text><text x="${x+bw/2}" y="${H-5}" text-anchor="middle">Q${i+1}</text>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab}">${s}</svg>`; }
+  const ARROW='<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const full=c=>`<div class="photo"><img src="${c.img}" alt="" loading="lazy" style="object-position:${c.pos}"></div>
+       <div class="info">
+         <div class="nm"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">${c.mk}</svg>${c.n}</div>
+         <div class="mets">${c.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>
+         <blockquote class="qt">${c.q1}<cite>${c.by}</cite></blockquote>
+         <figure class="shot" data-mock><div class="h5"><span>${c.ql}</span><span>2026</span></div>${chart(c.q,c.ql)}</figure>
+         <a class="more" href="#">Read the story ${ARROW}</a>
+       </div>`;
+  el.innerHTML=C.map((c,i)=>`
+   <article class="sc ${i===0?'open':''}" data-i="${i}" tabindex="0" role="button" aria-expanded="${i===0}" aria-label="${c.n} story">
+     <div class="col"><svg class="mk" width="26" height="26" viewBox="0 0 22 22" aria-hidden="true">${c.mk}</svg><span>${c.n}</span></div>
+     <div class="full">${i===0?full(c):''}</div>
+   </article>`).join('');
+  const cards=$$('.sc',el);
+  function open(i){ cards.forEach((c,k)=>{ const was=c.classList.contains('open'); c.classList.toggle('open',k===i); c.setAttribute('aria-expanded',k===i);
+      const f=$('.full',c); if(k===i){ f.innerHTML=full(C[k]); } else if(was){ setTimeout(()=>{ if(!c.classList.contains('open')) f.textContent=''; },520); } }); }
+  cards.forEach((c,i)=>{ c.addEventListener('click',()=>{ if(!c.classList.contains('open')) open(i); }); c.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!c.classList.contains('open')){ e.preventDefault(); open(i);} }); });
+})();
+})();
+</script>
+</body>
+</html>

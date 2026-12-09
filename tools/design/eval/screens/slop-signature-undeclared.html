@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerline: invoices that chase themselves</title>
+<!-- Calibration screen: the strong signature page with the data-signature marker removed. The
+     same glow, blur and loop now count as decoration and must be flagged (glow, pattern-bg).
+     Original note: the product landing plus one declared signature visual (landing-craft.ts
+     SIGNATURE_VISUALS): a warm dawn field, a blurred accent glow under the product, a drifting
+     radial band and a line-field canvas, in a text-free data-signature layer that returns behind
+     the closing call to action. Glow, blur, halo and loop inside it must not fail check_design. -->
+<!-- Base: a product-direction landing built the way landing-craft.ts asks (numbered
+     cells with mono indices, mono tab labels, a drawn product window with 13px UI text, the hero
+     word blur and appear stagger, once-only section reveals with reduced-motion and no-JS paths,
+     diary rows with clock stamps, FAQ disclosures). It must pass check_design clean. -->
+<script>document.documentElement.className = "js";</script>
+<style>
+:root{--ink:#111;--muted:#5d5d5d;--line:#e4e4e4;--soft:#f6f6f6;--bg:#fff;--accent:#b23c0a;--mono:ui-monospace,Menlo,monospace;--sans:"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 var(--sans);color:var(--ink);background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header b{font-size:18px}
+header nav{display:flex;gap:24px;align-items:center}
+header nav a{text-decoration:none;font-size:16px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:96px 0 64px}
+h1{font-size:96px;line-height:1;letter-spacing:-0.04em;font-weight:600;max-width:12ch}
+.lede{font-size:20px;color:var(--muted);max-width:36em;margin-top:24px}
+.cta{display:flex;gap:12px;margin-top:32px}
+.js .w{display:inline-block;animation:word .3s ease-out both;animation-delay:calc(var(--i) * 50ms)}
+@keyframes word{from{opacity:0;transform:translateY(20px);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+.js .appear{animation:appear .6s ease-out both;animation-delay:var(--d,0ms)}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none}}
+.window{margin-top:64px;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 24px 48px -24px rgba(0,0,0,.25);overflow:hidden;background:var(--bg)}
+.win-top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.win-body{display:grid;grid-template-columns:200px 1fr;font-size:13px}
+.side{border-right:1px solid var(--line);padding:12px;display:grid;gap:4px;align-content:start}
+.side span{padding:4px 8px;border-radius:6px}
+.side span.on{background:var(--soft)}
+.rows{padding:8px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;width:100%;padding:8px;border:0;background:none;font:inherit;text-align:left;border-radius:6px;cursor:pointer}
+.row:hover{background:var(--soft)}
+.row time{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row em{font-style:normal;font-size:13px}
+.row em.late{color:var(--accent)}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:40px;line-height:1.15;letter-spacing:-0.02em;font-weight:600;max-width:20ch}
+.js .reveal{opacity:0;transition:opacity 1s ease-out}
+.js .reveal.in{opacity:1}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cell{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idx{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.cell h3{font-size:20px;margin-top:16px;font-weight:600}
+.cell p{color:var(--muted);margin-top:8px}
+.tabs{display:flex;gap:4px;margin-top:48px;border-bottom:1px solid var(--line)}
+.tabs button{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border:0;background:none;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.panel{margin-top:24px;max-width:40em}
+.mail{padding:16px;display:grid;gap:8px;font-size:14px}
+.day{margin-top:48px;display:grid;gap:32px;max-width:40em}
+.stamp{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day h3{font-size:20px;margin-top:8px;font-weight:600}
+.day p{color:var(--muted);margin-top:4px}
+.faq{margin-top:48px;max-width:40em;border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa h3{font-size:18px;font-weight:600}
+.qa button{width:100%;text-align:left;padding:20px 0;border:0;background:none;font:inherit;cursor:pointer}
+.qa p{color:var(--muted);padding-bottom:20px}
+.qa p[hidden]{display:none}
+footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){
+  h1{font-size:48px}
+  h2{font-size:32px}
+  .hero{padding:48px 0 32px}
+  section{padding:64px 0}
+  header nav a:not(.btn){display:none}
+  .win-body{grid-template-columns:1fr}
+  .side{display:none}
+  .cells{grid-template-columns:1fr}
+  .cta{flex-direction:column}
+  .cta .btn{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .w,.js .appear{animation:none}
+  .js .reveal{opacity:1;transition:none}
+}
+.sig{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sig .field{position:absolute;left:-10%;right:-10%;bottom:-20%;height:90%;background:radial-gradient(60% 55% at 50% 100%, #F2703A 0%, #FFB394 40%, rgba(255,255,255,0) 75%)}
+.sig .glow{position:absolute;left:12%;right:12%;bottom:8%;height:50%;background:linear-gradient(106deg,#F2703A,#FFB394 35%,#FFD9A0 65%);filter:blur(24px);opacity:.5;box-shadow:0 0 60px #F2703A}
+.sig .bands{position:absolute;inset:0;background:radial-gradient(40% 40% at 30% 60%, #FFD9A0 0%, rgba(255,255,255,0) 70%);animation:drift 20s linear infinite}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes drift{to{transform:translateX(4%)}}
+@media (prefers-reduced-motion: reduce){.sig .bands{animation:none}}
+.stage{position:relative;isolation:isolate}
+.stage>.window{position:relative;z-index:1}
+.end{position:relative;isolation:isolate}
+.end>.wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Ledgerline</b><nav><a href="#how">How it works</a><a href="#faq">Questions</a><a class="btn" href="#start">Start a trial</a></nav></div></header>
+<main>
+  <div class="hero wrap">
+    <h1 aria-label="Invoices that chase themselves"><span class="w" style="--i:0">Invoices</span> <span class="w" style="--i:1">that</span> <span class="w" style="--i:2">chase</span> <span class="w" style="--i:3">themselves</span></h1>
+    <p class="lede appear" style="--d:100ms">Ledgerline reads your Xero ledger each morning, writes the reminder a person would write, and stops the moment money lands.</p>
+    <div class="cta appear" style="--d:300ms"><a class="btn" href="#start">Start a trial</a><a class="btn ghost" href="#how">See a week</a></div>
+    <div class="stage"><div class="sig"  aria-hidden="true"><div class="field"></div><div class="glow"></div><div class="bands"></div><canvas width="1200" height="600"></canvas></div>
+    <div class="window appear" style="--d:700ms" aria-label="Sample Ledgerline screen: Tuesday's reminders for Halfmoon Studio">
+      <div class="win-top"><span>Halfmoon Studio, Tuesday 8 December</span><span>4 due today</span></div>
+      <div class="win-body">
+        <div class="side"><span class="on">Today</span><span>Waiting on reply</span><span>Paid this week</span><span>Handed back</span><span>Settings</span></div>
+        <div class="rows">
+          <button class="row" type="button"><time>09:10</time><span>Oxley Brewing<small>Invoice 2231, £3,300, 7 days late</small></span><em class="late">Reminder sent</em></button>
+          <button class="row" type="button"><time>09:40</time><span>Pell &amp; Daughters<small>Invoice 2219, £1,150, 21 days late</small></span><em>Call booked</em></button>
+          <button class="row" type="button"><time>10:05</time><span>Northgate Dental<small>Invoice 2240, £640, due today</small></span><em>Paid 09:58</em></button>
+          <button class="row" type="button"><time>11:30</time><span>Corbel Architects<small>Invoice 2202, £8,900, disputed</small></span><em>Handed to you</em></button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <section id="how" class="reveal"><div class="wrap">
+    <h2>Three jobs it takes off your desk.</h2>
+    <div class="cells">
+      <div class="cell"><span class="idx">01</span><h3>Reads the ledger</h3><p>Overdue invoices, part payments and credit notes, every morning at seven.</p></div>
+      <div class="cell"><span class="idx">02</span><h3>Writes the nudge</h3><p>In your voice, from your mailbox, with the invoice attached.</p></div>
+      <div class="cell"><span class="idx">03</span><h3>Knows when to stop</h3><p>A payment, a dispute or a reply pauses the thread straight away.</p></div>
+    </div>
+  </div></section>
+
+  <section class="reveal"><div class="wrap">
+    <h2>One client, one week.</h2>
+    <div class="day">
+      <div><p class="stamp">Mon 07:00</p><h3>Ledger read</h3><p>Oxley's invoice is seven days late. A first reminder is drafted.</p></div>
+      <div><p class="stamp">Mon 09:10</p><h3>Reminder sent</h3><p>From your address, signed by you, with the PDF attached.</p></div>
+      <div><p class="stamp">Wed 16:42</p><h3>Paid</h3><p>The money lands in Xero. The thread closes and nothing else goes out.</p></div>
+    </div>
+  </div></section>
+
+  <section class="reveal"><div class="wrap">
+    <h2>Pick how firm it gets.</h2>
+    <div class="tabs" role="tablist" aria-label="Tone">
+      <button type="button" role="tab" aria-selected="true" aria-controls="t1" id="b1">Friendly</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="t2" id="b2">Firm</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="t3" id="b3">Final</button>
+    </div>
+    <div class="panel window" role="tabpanel" id="t1" aria-labelledby="b1">
+      <div class="win-top"><span>Draft to Tom Reilly, Oxley Brewing</span><span>Sends 09:10</span></div>
+      <div class="mail"><p><b>Invoice 2231, £3,300</b></p><p>Hi Tom, a quick note that invoice 2231 was due last Tuesday. Could you let me know when it is likely to be paid?</p><p>Thanks, Maya</p></div>
+    </div>
+  </div></section>
+
+  <section id="faq" class="reveal"><div class="wrap">
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <div class="qa"><h3><button type="button" aria-expanded="true" aria-controls="a1">Will my clients know a tool sent it?</button></h3><p id="a1">No. It sends from your own mailbox, with your signature, and the email sits in your sent folder.</p></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2">What happens when someone disputes an invoice?</button></h3><p id="a2" hidden>Ledgerline stops and hands the thread back to you with the history attached.</p></div>
+    </div>
+  </div></section>
+
+  <section id="start" class="reveal end"><div class="sig"  aria-hidden="true"><div class="field"></div><div class="glow"></div><div class="bands"></div></div><div class="wrap">
+    <h2>Chase this week's invoices tonight.</h2>
+    <div class="cta"><a class="btn" href="#">Start a trial</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap">Ledgerline is sample content made for a calibration screen.</div></footer>
+<script>
+const reveals = document.querySelectorAll(".reveal");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) reveals.forEach((e) => e.classList.add("in"));
+else {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  reveals.forEach((e) => io.observe(e));
+}
+for (const b of document.querySelectorAll(".qa button")) b.addEventListener("click", () => {
+  const open = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", String(!open));
+  document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+});
+// Signature line field: drawn once (the calibration renderer audits a still frame).
+for (const c of document.querySelectorAll(".sig canvas")) {
+  const g = c.getContext("2d"); if (!g) continue;
+  for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(242, 112, 58, ${0.1 + 0.4 * (i / 90)})`; g.beginPath();
+    for (let x = 0; x <= c.width; x += 24) { const y = 380 + 120 * Math.sin(x * 0.0042 + i * 0.028) * (i / 90 - 0.5) * 2 + i * 0.9; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke(); }
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import {
   PLAYBOOK_VERSION,
   SELF_CHECK,
 } from "@cc/core/design-playbook";
+import { CALIBER, CALIBER_CHECKS } from "@cc/core/landing-craft";
 import { AUDIT_VERSION } from "./audit.ts";
 
 // ---------------------------------------------------------------------------------------------
@@ -49,6 +50,10 @@ export interface AuditReport {
     /** Self-reported counts when no DOM audit was run. */
     reportedDistinctSizes?: number;
     reportedSmallestPx?: number;
+    /** The same measures without the text drawn inside product mocks (figure, role=img,
+     *  aria-hidden composition, framed window with a title bar). */
+    page?: { sizes: Pair[]; bodyPx: number | null; small: number; chars: number };
+    mock?: { chars: number; minPx: number | null };
   };
   text: {
     centered: number;
@@ -57,8 +62,14 @@ export interface AuditReport {
     arrowLinks: number;
     heroPill: string | null;
     eyebrows: number;
+    /** Eyebrows over section headings (h1/h2 or 28px+), not over cells, tabs or mocks. */
+    sectionEyebrows?: number;
+    /** Visible h1/h2 count, to tell "a kicker over every section heading". */
+    sectionHeadings?: number;
     eyebrowExamples: string[];
     indices: number;
+    /** Index labels ("01") on cells, tabs, list items and mocks rather than section headings. */
+    itemIndices?: number;
     /** Section headings (h2/h3) with a one-sentence explainer under them. */
     explainers?: number;
     explainerExamples?: string[];
@@ -92,7 +103,14 @@ export interface AuditReport {
     patternBg: number;
     infinite: number;
     entrance: number;
+    /** First-screen entrances of 600ms or less (the hero appear / word blur recipes). */
+    heroEntrance?: number;
     revealHidden: number;
+    /** In-flow text blocks faded in on scroll, and whether they lack a reduced-motion or no-JS path. */
+    reveals?: number;
+    revealNoRm?: boolean;
+    revealNoJs?: boolean;
+    revealExamples?: string[];
     slowTransitions: number;
   };
   shape: {
@@ -108,7 +126,14 @@ export interface AuditReport {
     /** CSS-path examples keyed by rounded px radius. */
     radiusExamples?: Record<string, string[]>;
   };
-  spacing: { values: Pair[]; distinct: number; off4: number; off4Examples?: string[] };
+  spacing: {
+    values: Pair[];
+    distinct: number;
+    off4: number;
+    off4Examples?: string[];
+    /** Without the spacing inside product mocks. */
+    page?: { distinct: number; off4: number };
+  };
   frames: {
     n: number;
     nested: number;
@@ -138,7 +163,15 @@ export interface AuditReport {
   badges: { n: number; hues: number; inRows: number; hype: number; examples: string[] };
   grids: { n: number; w: number; h: number; kind: "kpi" | "feature" | "card"; fold: boolean }[];
   deadBand: { share: number; px: number };
-  buttons: { n: number; maxWords: number; long: string[]; unnamed: number; genericCtas: number };
+  buttons: {
+    n: number;
+    maxWords: number;
+    long: string[];
+    unnamed: number;
+    genericCtas: number;
+    /** The same without buttons drawn inside product mocks. */
+    page?: { maxWords: number; long: string[] };
+  };
   tables: { numeric: number; tabular: number; mixedCols: number };
   contrast: {
     checked: number;
@@ -180,7 +213,17 @@ export interface AuditReport {
     videos: number;
     largeSvgs: number;
     mediumImages?: number;
+    /** Declared signature layers (`data-signature`, little text, at most 2): their glow, blur, halo,
+     * loop and fold gradient are exempt from the slop counts; indigo/violet still fails. */
+    signatures?: number;
+    /** Figures drawn in HTML/CSS (5+ painted parts, little text, placed or tilted by hand). */
+    composed?: number;
+    /** Product UI drawn in code: framed windows with a title bar, figures, role=img compositions. */
+    mocks?: number;
     mediaCount: number;
+    /** Small absolutely placed cards, pills, toasts or badges sitting on a large photo. */
+    photoFloats?: number;
+    photoFloatExamples?: string[];
     marqueeTracks: number;
     reducedMotionSafe: boolean | null;
     totalSections: number;
@@ -249,6 +292,62 @@ export interface AuditReport {
     blobShapes: number;
   };
   coverage?: { textElements: number; contrastChecked: number };
+  /** Landing craft measures (audit v8, core landing-craft.ts). */
+  craft?: {
+    /** First-screen h1: [px, weight, font family, line-height ratio, tracking em, large visual 0/1]. */
+    hero: [number, number, string, number, number, number] | null;
+    /** Words in the h1's text column (h1, lede, buttons), not the product mock beside it. */
+    heroWords: number;
+    /** Sans text at 60px+ with line-height over 1.15 and no negative tracking. */
+    loose: number;
+    looseExamples?: string[];
+    /** Visible words at 13px+ outside code, figures, tables, nav, header, footer and drawn mocks. */
+    words: number;
+    /** Top-level sections: [words, holds the hero 0/1, first heading]. */
+    sections: [number, number, string][];
+  };
+  /** The landing caliber gate (audit v8+, landing-craft CALIBER). Shares are permille. */
+  caliber?: {
+    sig: {
+      /** declared (data-signature in the first screen), detected (an undeclared large layer), none. */
+      kind: "declared" | "detected" | "none";
+      declared: number;
+      /** First screen: [share tinted ≥6%, share tinted ≥12%, p90 tint of free points, free share]. */
+      hero: [number, number, number, number];
+      /** Each signature layer below the first screen: [share tinted ≥6%, ≥12%, p90 tint]. */
+      recur: [number, number, number][];
+      examples: string[];
+      heroEx: string[];
+    };
+    first: { h1: number; visual: number; blank: number };
+    /** [top, height, hero, visual, empty band px, faq, ground distance, full-bleed, heading,
+     *  content width, content height, visible signature, words]. */
+    sections: [
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      string,
+      number,
+      number,
+      number,
+      number,
+    ][];
+    walls: number;
+    wallMax: number;
+    wallExamples: string[];
+    collapsed: number;
+    collapsedExamples: string[];
+    page: "light" | "dark";
+    grounds: number;
+    groundExamples: string[];
+    bleeds: number;
+    bleedExamples: string[];
+  };
   shadowRoots?: number;
 }
 
@@ -329,8 +428,16 @@ export interface ProtectedBrand {
   reason?: string;
 }
 
+/** The headline voice the landing plan picked (landing-craft TYPE_VOICES id). */
+export interface TypeVoiceSpec {
+  id: string;
+  /** Why this voice; required for calm-sans to waive hero-scale (≥3 words). */
+  reason?: string;
+}
+
 export interface Specs {
   character?: CharacterSpec;
+  typeVoice?: TypeVoiceSpec;
   shape?: ShapeSpec;
   composition?: CompositionDecision[];
   protectedBrand?: ProtectedBrand;
@@ -372,6 +479,11 @@ export interface CheckInput {
   console?: ConsoleEntry[];
   /** References resolved from `references` by the tool (find_references records). */
   resolvedRefs?: ResolvedRef[];
+  /**
+   * Landing mode (set by check_design): curated sections count as references, and the coverage
+   * messages ask for section slugs instead of find_references screens.
+   */
+  landing?: boolean;
   /** `references` entries that matched no find_references result. */
   unknownRefs?: string[];
   /** Exact catalog match count for `pattern` when sparse (<3), skipping reference spec-drift. */
@@ -448,6 +560,8 @@ export interface CheckResult {
 interface Ctx {
   mode: Mode;
   pattern?: Pattern;
+  /** Landing page (pattern "landing" or check_design's landing mode): landing-craft checks run. */
+  landing?: boolean;
   dials: Dials;
   specs?: Specs;
   primaryAction?: string | string[];
@@ -459,6 +573,9 @@ interface Ctx {
 const STATUS_FAMILIES = new Set(["red", "green", "yellow"]);
 const DEFAULT_KIT_FONTS =
   /^(inter|geist|system-ui|-apple-system|ui-sans-serif|segoe ui|roboto|helvetica|arial)$/i;
+/** Sans faces an AI build reaches for by default: the kit fonts plus the usual Google sans set. */
+const COMMON_SANS =
+  /^(inter( display)?|geist( sans)?|system-ui|-apple-system|blinkmacsystemfont|ui-sans-serif|segoe ui|roboto|helvetica( neue)?|arial|sf pro( display| text)?|dm sans|plus jakarta sans|manrope|poppins|montserrat|open sans|lato|nunito( sans)?|outfit|work sans|ibm plex sans|figtree|onest|satoshi|general sans)$/i;
 
 const fmt = (n: number | null | undefined, unit = ""): string =>
   n === null || n === undefined ? "n/a" : `${Math.round(n * 10) / 10}${unit}`;
@@ -480,9 +597,10 @@ export function accentFamilies(a: Audit): { brand: string[]; status: string[] } 
 }
 
 /** Font sizes that carry at least 1% of the text (ignores one-off glyphs). */
-export function usedSizes(a: Audit): number[] {
-  const total = Math.max(1, a.textChars ?? 0);
-  return (a.type?.sizes ?? [])
+export function usedSizes(a: Audit, pageOnly = false): number[] {
+  const page = pageOnly ? a.type?.page : undefined;
+  const total = Math.max(1, (page ? page.chars : a.textChars) ?? 0);
+  return ((page ? page.sizes : a.type?.sizes) ?? [])
     .filter((p): p is Pair => Array.isArray(p) && typeof p[0] === "number")
     .filter(([, chars]) => chars / total >= 0.01)
     .map(([size]) => size)
@@ -579,6 +697,48 @@ interface CheckDef {
 
 const pass = (measured: string): Outcome => ({ status: "pass", measured });
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+const isCaliber = (id: string): boolean => (CALIBER_CHECKS as readonly string[]).includes(id);
+type Caliber = NonNullable<Audit["caliber"]>;
+interface CalSection {
+  top: number;
+  h: number;
+  hero: boolean;
+  visual: number;
+  empty: number;
+  faq: boolean;
+  bleed: boolean;
+  name: string;
+  cw: number;
+  ch: number;
+  sig: boolean;
+  words: number;
+}
+/** The caliber data of a desktop landing audit (the gate is measured at 1440×900). */
+const caliberOf = (a: Audit, c: Ctx): Caliber | null =>
+  c.landing && c.mode === "website" && !c.phone && (a.vp?.w ?? 0) >= 1100 && a.caliber
+    ? a.caliber
+    : null;
+const pctOf = (permille: number | undefined): string => `${Math.round((permille ?? 0) / 10)}%`;
+const num = (v: unknown): number => (isNum(v) ? v : 0);
+const calSections = (k: Caliber): CalSection[] =>
+  (k.sections ?? []).filter(Array.isArray).map((r) => ({
+    top: num(r[0]),
+    h: num(r[1]),
+    hero: !!r[2],
+    visual: num(r[3]),
+    empty: num(r[4]),
+    faq: !!r[5],
+    bleed: !!r[7],
+    name: typeof r[8] === "string" ? r[8] : "",
+    cw: num(r[9]),
+    ch: num(r[10]),
+    sig: !!r[11],
+    words: num(r[12]),
+  }));
+/** Sections below the hero that the density and integrity checks judge. */
+const bodySections = (k: Caliber): CalSection[] =>
+  calSections(k).filter((s) => !s.hero && !s.faq && s.h >= 200);
+const secName = (s: CalSection): string => `"${s.name || "untitled"}" at y ${s.top}`;
 const strs = (xs: unknown): string[] =>
   Array.isArray(xs) ? xs.filter((x): x is string => typeof x === "string").slice(0, 3) : [];
 
@@ -718,14 +878,19 @@ export const CHECKS: CheckDef[] = [
       "Short uppercase / wide-tracked / indexed ('01', '— ') labels directly above headings; '01/02' indices.",
     fix: "Delete the eyebrows and indices; let the heading stand alone in sentence case.",
     run(a, c) {
-      const n = a.text?.eyebrows;
+      // Landing pages: an index or mono label on a feature cell, tab or product panel labels real
+      // content (the product direction asks for it); only kickers over section headings count.
+      const sectional = c.landing && isNum(a.text?.sectionEyebrows);
+      const n = sectional ? a.text?.sectionEyebrows : a.text?.eyebrows;
       if (!isNum(n)) return null;
-      const idx = a.text?.indices ?? 0;
+      const idx = (a.text?.indices ?? 0) - (sectional ? (a.text?.itemIndices ?? 0) : 0);
       const ex = list(a.text?.eyebrowExamples as string[]);
-      if (n >= 3 || idx >= 3)
+      // The template tell: a kicker over every section heading, even on a short page.
+      const everySection = sectional && n >= 2 && n >= (a.text?.sectionHeadings ?? Infinity);
+      if (n >= 3 || idx >= 3 || everySection)
         return {
           status: "fail",
-          measured: `${n} eyebrows, ${idx} index labels${ex ? ` (${ex})` : ""}`,
+          measured: `${n} eyebrows${sectional ? " over section headings" : ""}, ${idx} index labels${ex ? ` (${ex})` : ""}`,
         };
       if (n >= 1 && !(c.mode === "website" && n === 1))
         return {
@@ -806,10 +971,12 @@ export const CHECKS: CheckDef[] = [
     measures:
       "Words per button label; labels ending in '.'/'!'; generic CTA pairs ('Get started' + 'Learn more').",
     fix: "1–3 words naming the action; explanation in a tooltip; one specific CTA instead of the generic pair.",
-    run(a) {
-      const m = a.buttons?.maxWords;
+    run(a, c) {
+      // Landing pages: buttons inside a drawn product mock are judged as illustration.
+      const b = (c.landing && a.buttons?.page) || a.buttons;
+      const m = b?.maxWords;
       if (!isNum(m)) return null;
-      const long = (a.buttons?.long ?? []) as string[];
+      const long = (b?.long ?? []) as string[];
       if (m > 4 || long.length)
         return { status: "fail", measured: `${m}-word label: "${long[0] ?? ""}"` };
       if ((a.buttons?.genericCtas ?? 0) >= 2)
@@ -1144,7 +1311,7 @@ export const CHECKS: CheckDef[] = [
     id: "glow",
     title: "No glow",
     measures: "Coloured box/text shadows (glow), blurred colour blobs, neon-on-dark.",
-    fix: "Remove glows; separate surfaces with fill steps or one soft neutral shadow.",
+    fix: "Remove glows; separate surfaces with fill steps or one soft neutral shadow. A landing page's one signature visual (a light field, horizon glow or shader) goes in a text-free layer marked `data-signature`, which these counts skip; indigo or violet still fails.",
     run(a, c) {
       const g = a.effects?.glows;
       if (!isNum(g)) return null;
@@ -1216,6 +1383,11 @@ export const CHECKS: CheckDef[] = [
       if (marquees >= 1 && a.visuals?.reducedMotionSafe === false)
         warns.push("marquee/ticker motion with no prefers-reduced-motion rule");
       if (e >= 8 || slow >= 3) warns.push(`${e} entrance animations, ${slow} slow transitions`);
+      const rv = a.effects?.reveals ?? 0;
+      if (rv && (a.effects?.revealNoRm || a.effects?.revealNoJs))
+        warns.push(
+          `${rv} scroll reveal${rv === 1 ? "" : "s"} with no ${[a.effects?.revealNoRm ? "prefers-reduced-motion rule" : "", a.effects?.revealNoJs ? "no-JS fallback (gate the hidden state on a .js class)" : ""].filter(Boolean).join(" or ")}`,
+        );
       if (warns.length) return { status: "warn", measured: warns.join("; ") };
       const notes: string[] = [];
       if (canvases) notes.push(`${canvases} canvas${canvases === 1 ? "" : "es"}`);
@@ -1415,10 +1587,12 @@ export const CHECKS: CheckDef[] = [
     measures:
       "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns); share not on a 4px grid (>60% warns).",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
-    run(a) {
-      const d = a.spacing?.distinct;
+    run(a, c) {
+      // Landing pages: a drawn product window keeps its own denser UI spacing.
+      const sp = (c.landing && a.spacing?.page) || a.spacing;
+      const d = sp?.distinct;
       if (!isNum(d)) return null;
-      const off = a.spacing?.off4 ?? 0;
+      const off = sp?.off4 ?? 0;
       if (d > 16 || off > 600)
         return {
           status: "warn",
@@ -1454,16 +1628,20 @@ export const CHECKS: CheckDef[] = [
     id: "visual-appeal",
     title: "Visual focal point and media balance",
     measures:
-      "Website mode: presence of real visuals (images, canvases, videos, large SVGs/diagrams, tables) across sections, plus canvas/marquee/reduced-motion summary.",
+      "Website mode: presence of real visuals (images, canvases, videos, inline SVGs/diagrams, figures drawn in HTML/CSS, tables) across sections, plus canvas/marquee/reduced-motion summary.",
     fix: "A marketing page with zero visuals and only grey text boxes passes anti-slop rules yet reads as flat. Add a real product preview, interactive canvas/SVG visual, or data chart — inspect imageLight/imageDark in compare_components (hero, text-effect, bento, chart) before building.",
     run(a, c) {
-      if (c.mode !== "website" || !a.visuals) return null;
+      // Docs and pricing screens lead with text and plan columns by design.
+      if (c.mode !== "website" || !a.visuals || c.pattern === "docs" || c.pattern === "pricing")
+        return null;
       const v = a.visuals;
       const canvases = v.canvases ?? 0;
       const videos = v.videos ?? 0;
       const largeSvgs = v.largeSvgs ?? 0;
       const bigImages = a.style?.bigImages ?? 0;
-      const madeVisuals = bigImages + canvases + videos + largeSvgs;
+      const composed = v.composed ?? 0;
+      const mocks = v.mocks ?? 0;
+      const madeVisuals = bigImages + canvases + videos + largeSvgs + composed + mocks;
       const totalSections = v.totalSections ?? 0;
       const mediaSections = v.mediaSections ?? 0;
       const marquees = v.marqueeTracks ?? 0;
@@ -1475,6 +1653,10 @@ export const CHECKS: CheckDef[] = [
       if (bigImages) parts.push(`${bigImages} hero image${bigImages === 1 ? "" : "s"}`);
       if (videos) parts.push(`${videos} video${videos === 1 ? "" : "s"}`);
       if (largeSvgs) parts.push(`${largeSvgs} large SVG${largeSvgs === 1 ? "" : "s"}`);
+      if (composed) parts.push(`${composed} drawn figure${composed === 1 ? "" : "s"}`);
+      if (mocks) parts.push(`${mocks} product mock${mocks === 1 ? "" : "s"}`);
+      if (v.signatures)
+        parts.push(`${v.signatures} signature visual${v.signatures === 1 ? "" : "s"}`);
       if (marquees) {
         parts.push(
           `${marquees} marquee${marquees === 1 ? "" : "s"}${v.reducedMotionSafe ? " (reduced-motion safe)" : " (no reduced-motion rule)"}`,
@@ -1488,6 +1670,252 @@ export const CHECKS: CheckDef[] = [
         totalSections >= 4 && mediaSections === 0 && accentFamilies(a).brand.length === 0;
       if (textOnlyFlat || monochromeFlat) return { status: "warn", measured: summary };
       return pass(summary);
+    },
+  },
+  {
+    id: "photo-floats",
+    title: "No small cards floating on a photo",
+    measures:
+      "Website mode: small absolutely placed cards, pills, toasts or tick badges sitting straight on a large photo (an <img> or background-image) in the first screens.",
+    fix: "Let the photo stand on its own. Move the proof, status or numbers into the page as real content (a proof strip or a section below), not chips laid on the image.",
+    run(a, c) {
+      const n = a.visuals?.photoFloats;
+      if (c.mode !== "website" || !isNum(n)) return null;
+      const evidence = strs(a.visuals?.photoFloatExamples);
+      if (n >= 2) return { status: "fail", measured: `${n} small cards on a photo`, evidence };
+      if (n === 1) return { status: "warn", measured: "1 small card on a photo", evidence };
+      return pass("no cards floating on photos");
+    },
+  },
+  // Landing craft (core landing-craft.ts): rules measured from 18 shipped homepages. Landing pages
+  // only; each is calibrated to stay quiet on the strong screens, the approved Kesai v4 builds and
+  // the live homepages the rule was measured from.
+  {
+    id: "hero-default",
+    title: "Hero heading picks an end",
+    measures:
+      "Landing, desktop: the first-screen h1 at 56–72px, weight 700+, in a common sans (Inter, Geist, system, DM Sans…), with no large visual in the first screen.",
+    fix: "Pick an end: expressive (80–128px, a face with character, set tight) or modest (36–64px at weight 500–600) with the real product carrying the first screen. The 56–72px bold generic sans on its own is the AI default.",
+    run(a, c) {
+      const h = a.craft?.hero;
+      if (!c.landing || c.mode !== "website" || c.phone || !Array.isArray(h)) return null;
+      const [size, weight, family, , , visual] = h;
+      if (!isNum(size) || !isNum(weight)) return null;
+      const m = `hero h1 ${fmt(size, "px")} at ${weight} in ${family || "?"}${visual ? " beside a visual" : ", no visual"}`;
+      const middle = size >= 56 && size <= 72 && weight >= 700 && COMMON_SANS.test(String(family));
+      return middle && !visual ? { status: "warn", measured: m } : pass(m);
+    },
+  },
+  {
+    id: "display-leading",
+    title: "Large sans display type set tight",
+    measures:
+      "Landing: sans text at 60px or more with line-height above 1.15 and no negative tracking (serif display keeps its leading).",
+    fix: "Set sans display type at 60px+ tight: line-height 0.9–1.1 and tracking −0.02 to −0.05em. A serif keeps about 1.2 and no negative tracking.",
+    run(a, c) {
+      const n = a.craft?.loose;
+      if (!c.landing || c.mode !== "website" || !isNum(n)) return null;
+      if (n >= 1)
+        return {
+          status: "warn",
+          measured: `${n} loose display line${n === 1 ? "" : "s"}`,
+          evidence: strs(a.craft?.looseExamples),
+        };
+      return pass("display type set tight");
+    },
+  },
+  {
+    id: "word-budget",
+    title: "Few words: the visual explains",
+    measures:
+      "Landing, desktop: words in the hero's text column (over 55), in any top-level section when the page has 3+ (over 100), and on the whole page (over 450), outside code, figures, tables, nav, header, footer and drawn mocks.",
+    fix: "Cut to a hero of about 30 words, sections of 25–60 and a page of 160–450. Let the product shot or diagram explain and the words name it; move detail to docs or a linked page.",
+    run(a, c) {
+      const k = a.craft;
+      if (!c.landing || c.mode !== "website" || c.phone || !k || !isNum(k.words)) return null;
+      const secs = (k.sections ?? []).filter((s) => Array.isArray(s));
+      const over: string[] = [];
+      if (isNum(k.heroWords) && k.heroWords > 55) over.push(`hero ${k.heroWords} words (aim ≤30)`);
+      if (secs.length >= 3)
+        for (const s of secs)
+          if (isNum(s[0]) && s[0] > 100)
+            over.push(`section "${s[2] || "untitled"}" ${s[0]} words (aim ≤60)`);
+      if (k.words > 450) over.push(`page ${k.words} words (aim ≤450)`);
+      const m = `${k.words} words on the page, hero ${k.heroWords ?? "?"}`;
+      return over.length ? { status: "warn", measured: m, evidence: over.slice(0, 6) } : pass(m);
+    },
+  },
+  // Caliber gate (core landing-craft CALIBER): landing pages, desktop 1440×900. These fail, and
+  // exceptions don't apply: a builder fixes the page until they pass. Calibrated so the approved
+  // Kesai builds pass and the rejected ones (dense dark panels, white-on-white, one skeleton) fail.
+  {
+    id: "hero-scale",
+    title: "Hero headline at display scale",
+    measures: `Landing, desktop: the first-screen h1 is at least ${CALIBER.heroMinPx}px at 1440 wide (scaled below 1440), unless specs.typeVoice is calm-sans with a reason.`,
+    fix: `Set the hero headline at ${CALIBER.heroMinPx}–112px for the type voice you picked (display serif 80–112, heavy grotesk 88–112, uppercase or mono display 72–96, light and large 72–96), tight leading and tracking. The reference homepages run 86–96px. Only a declared calm-sans voice with a reason may stay at 56–64px.`,
+    run(a, c) {
+      const k = caliberOf(a, c);
+      const h = a.craft?.hero;
+      if (!k || !Array.isArray(h) || !isNum(h[0])) return null;
+      const w = a.vp?.w ?? 1440;
+      const min = Math.round(CALIBER.heroMinPx * Math.min(1, w / 1440));
+      const m = `hero h1 ${fmt(h[0], "px")} (needs ≥${min}px at ${w} wide)`;
+      if (h[0] >= min) return pass(m);
+      const v = c.specs?.typeVoice;
+      if (v && /calm/i.test(v.id) && (v.reason ?? "").trim().split(/\s+/).length >= 3)
+        return pass(`${m}; calm-sans voice declared: ${v.reason}`);
+      return { status: "fail", measured: m };
+    },
+  },
+  {
+    id: "signature-presence",
+    title: "A signature you can see, coming back",
+    measures: `Landing, desktop: the first screen shows the signature (data-signature, or a detected large canvas, image or painted layer) changing its ground's colour by ${Math.round(CALIBER.signatureTint * 100)}%+ on ${Math.round(CALIBER.signatureCover * 100)}%+ of the screen outside text and product (its strongest tenth by ${Math.round(CALIBER.signatureP90 * 100)}%+), rasterising gradients, masks, canvas pixels and SVG strokes; and it comes back visibly ${CALIBER.signatureRecur}+ times below the hero.`,
+    fix: "Run the signature recipe at full strength: the stated alphas and colours, no extra opacity, nothing lower than the recipe's mask. Put it where it shows (beside or around the product, not only under it), wrap it in a text-free data-signature layer, and bring it back 2–3 times below the hero in a new form (a band, a crop, an object at another scale), each one visible on its own.",
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k?.sig) return null;
+      const g = k.sig;
+      const hero = g.hero ?? [0, 0, 0, 0];
+      const c12 = hero[1] ?? 0;
+      const strong = (g.recur ?? []).filter(
+        (r) => Array.isArray(r) && ((r[1] ?? 0) >= 100 || (r[2] ?? 0) >= CALIBER.signatureTint),
+      ).length;
+      const over: string[] = [];
+      if (g.kind === "none")
+        over.push(
+          "no signature in the first screen: no data-signature layer and no large canvas, image or painted layer",
+        );
+      else if (c12 < CALIBER.signatureCover * 1000)
+        over.push(
+          `the signature visibly tints ${pctOf(c12)} of the first screen outside text and product (needs ≥${Math.round(CALIBER.signatureCover * 100)}%); p90 tint ${fmt(hero[2])}`,
+        );
+      else if ((hero[2] ?? 0) < CALIBER.signatureP90)
+        over.push(
+          `the signature is too faint: its strongest tenth changes the ground by ${fmt(hero[2])} (needs ≥${CALIBER.signatureP90}); run the recipe at full strength`,
+        );
+      if (strong < CALIBER.signatureRecur)
+        over.push(
+          `it comes back visibly ${strong} time${strong === 1 ? "" : "s"} below the hero (needs ≥${CALIBER.signatureRecur}; ${(g.recur ?? []).length} layer${(g.recur ?? []).length === 1 ? "" : "s"} found)`,
+        );
+      const m = `${g.kind} signature, ${pctOf(c12)} of the first screen visibly tinted, ${strong} visible return${strong === 1 ? "" : "s"}`;
+      const evidence = [...over, ...strs(g.heroEx), ...strs(g.examples)];
+      if (g.kind === "detected" && !g.declared)
+        evidence.push("undeclared: wrap the signature layer in data-signature");
+      return over.length ? { status: "fail", measured: m, evidence } : pass(m);
+    },
+  },
+  {
+    id: "first-screen",
+    title: "A strong first screen",
+    measures: `Landing, desktop: the first 1440×900 view holds the h1, real visual content (product, picture, object, the visible signature) on ${CALIBER.firstScreenVisual * 100}%+ of it, and is under ${CALIBER.firstScreenBlank * 100}% blank.`,
+    fix: "Make the first screen headline + product + signature: the product (or the signature object) large and in view, running toward or past the fold, with the signature around it. Shrink empty padding above the headline before shrinking the visual.",
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k?.first) return null;
+      const f = k.first;
+      const vis = Math.min(1000, (f.visual ?? 0) + (k.sig?.hero?.[1] ?? 0));
+      const over: string[] = [];
+      if (!f.h1) over.push("no h1 in the first screen");
+      if (vis < CALIBER.firstScreenVisual * 1000)
+        over.push(
+          `visual ${pctOf(vis)} of the first screen (needs ≥${CALIBER.firstScreenVisual * 100}%)`,
+        );
+      if ((f.blank ?? 0) > CALIBER.firstScreenBlank * 1000)
+        over.push(`${pctOf(f.blank)} of the first screen is blank`);
+      const m = `first screen: visual ${pctOf(vis)}, blank ${pctOf(f.blank)}`;
+      return over.length ? { status: "fail", measured: m, evidence: over } : pass(m);
+    },
+  },
+  {
+    id: "visual-density",
+    title: "Every section carries a visual",
+    measures: `Landing, desktop: each section below the hero (FAQ and sections under 200px aside) has visual content (images, canvas, SVG, figures, data-mock, product windows, data marks, a visible signature) whose contents paint, on ${CALIBER.sectionVisual * 100}%+ of its content box. A last call-to-action section carrying a visible signature is exempt.`,
+    fix: `Give each thin section a real visual at ${CALIBER.sectionVisualAim * 100}%+ of its area: product UI (mark it data-mock), a diagram, a chart, a photo or the signature in a new form. Not a heading plus text, and not a heading plus one small card.`,
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k?.sections) return null;
+      const rows = bodySections(k);
+      if (!rows.length) return null;
+      const last = rows[rows.length - 1];
+      const thin = rows.filter(
+        (s) => s.visual < CALIBER.sectionVisual * 1000 && !(s === last && s.sig && s.words <= 40),
+      );
+      const m = `${rows.length - thin.length}/${rows.length} sections carry a visual`;
+      return thin.length
+        ? {
+            status: "fail",
+            measured: m,
+            evidence: thin.map(
+              (s) =>
+                `section ${secName(s)}: visual ${pctOf(s.visual)} of its ${s.cw}×${s.ch} content box`,
+            ),
+          }
+        : pass(m);
+    },
+  },
+  {
+    id: "section-integrity",
+    title: "No empty or collapsed sections",
+    measures: `Landing, desktop: a band inside a section with almost nothing painted for ${CALIBER.emptyBandPx}px+ and ${CALIBER.emptyBandShare * 100}%+ of its content height; a card, figure or mock under ${CALIBER.collapsedPx}px wide or tall beside a 160px+ sibling; a card sized only by flex-grow (zero basis, all content absolute, no min size).`,
+    fix: "Give every card, figure and mock a real size: min-height (and min-width in a row of flex cards) of at least 160px, in-flow content or an explicit width, and no layout that depends on a transition to open. Fill or cut any band of a section that renders empty.",
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k?.sections) return null;
+      const empty = calSections(k).filter(
+        (s) =>
+          !s.hero && s.empty >= CALIBER.emptyBandPx && s.empty >= CALIBER.emptyBandShare * s.ch,
+      );
+      const n = k.collapsed ?? 0;
+      const evidence = [
+        ...empty.map((s) => `section ${secName(s)}: an empty band ${s.empty}px tall of ${s.ch}px`),
+        ...strs(k.collapsedExamples),
+      ];
+      const m = `${empty.length} empty section band${empty.length === 1 ? "" : "s"}, ${n} collapsed card${n === 1 ? "" : "s"}`;
+      return empty.length || n ? { status: "fail", measured: m, evidence } : pass(m);
+    },
+  },
+  {
+    id: "wall-of-text",
+    title: "No wall of text",
+    measures: `Landing, desktop: a block of running text over ${CALIBER.wallWords} words, or a section over ${CALIBER.sectionWords} words, outside FAQ, legal, footer, code and drawn mocks.`,
+    fix: `Cut each block to ${CALIBER.wallWords} words or fewer (aim for 25) and each section to ${CALIBER.sectionWords} or fewer; let the visual carry the explanation and link the detail.`,
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k) return null;
+      const long = calSections(k).filter((s) => !s.faq && s.words > CALIBER.sectionWords);
+      const walls = k.walls ?? 0;
+      const evidence = [
+        ...strs(k.wallExamples),
+        ...long.map((s) => `section ${secName(s)}: ${s.words} words`),
+      ];
+      const m = `${walls} block${walls === 1 ? "" : "s"} over ${CALIBER.wallWords} words${k.wallMax ? ` (longest ${k.wallMax})` : ""}, ${long.length} section${long.length === 1 ? "" : "s"} over ${CALIBER.sectionWords}`;
+      return walls || long.length ? { status: "fail", measured: m, evidence } : pass(m);
+    },
+  },
+  {
+    id: "rhythm",
+    title: "Page rhythm: a ground change and a full-bleed moment",
+    measures:
+      "Landing, desktop: at least one section on a different ground (light/dark or a colour, spanning the viewport) and one full-bleed section below the hero (a ground band, or an image, canvas, SVG or signature 92%+ of the viewport wide). Flags the generic skeleton (template sections all on one ground).",
+    fix: "Break the rhythm once with a full-bleed change of ground (a dark or coloured band across the viewport, not a container-width panel) and once with a full-bleed visual (the signature as a band, a wide chart, a photo).",
+    run(a, c) {
+      const k = caliberOf(a, c);
+      if (!k) return null;
+      const g = k.grounds ?? 0;
+      const b = k.bleeds ?? 0;
+      const over: string[] = [];
+      if (!g)
+        over.push(`every section sits on the page's ${k.page ?? ""} ground`.replace("  ", " "));
+      if (!b) over.push("no full-bleed section below the hero");
+      if (!g && (a.style?.landingTemplate ?? 0) >= 4)
+        over.push(
+          `generic skeleton: ${a.style?.landingTemplate}/8 template sections (hero, logos, icon cards, testimonial, CTA) on one ground`,
+        );
+      const m = `${g} ground change${g === 1 ? "" : "s"}, ${b} full-bleed section${b === 1 ? "" : "s"}`;
+      return over.length
+        ? { status: "fail", measured: m, evidence: [...over, ...strs(k.groundExamples)] }
+        : pass(m);
     },
   },
   {
@@ -1570,7 +1998,7 @@ export const CHECKS: CheckDef[] = [
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
-      const sizes = usedSizes(a);
+      const sizes = usedSizes(a, !!c.landing);
       if (!sizes.length) {
         const reported = a.type?.reportedDistinctSizes;
         if (!isNum(reported)) return null;
@@ -1618,11 +2046,15 @@ export const CHECKS: CheckDef[] = [
           return { status: "warn", measured: `smallest text ${fmt(reportedMin, "px")} (<12px)` };
         return pass(`smallest text ${fmt(reportedMin, "px")}`);
       }
-      const sizes = usedSizes(a);
+      // Landing pages: text inside a drawn product window is an illustration, judged apart.
+      const page = c.landing ? a.type?.page : undefined;
+      const sizes = usedSizes(a, !!page);
       const min = sizes[0];
-      const body = a.type?.bodyPx;
+      const body = page ? page.bodyPx : a.type?.bodyPx;
       const ex = list(a.type?.smallExamples as string[], 2);
-      if ((isNum(min) && min < 11) || small > 100 || (c.phone && small > 40))
+      const mockMin = page ? a.type?.mock?.minPx : null;
+      const pageSmall = (page ? page.small : small) ?? small;
+      if ((isNum(min) && min < 11) || pageSmall > 100 || (c.phone && pageSmall > 40))
         return {
           status: "fail",
           measured: `${fmt(small / 10)}% of text under 12px, smallest ${fmt(min, "px")}${ex ? ` (${ex})` : ""}`,
@@ -1632,12 +2064,19 @@ export const CHECKS: CheckDef[] = [
         isNum(body) && (c.specs?.typeSizes ?? []).some((x) => Math.abs(x - body) <= 0.5);
       if (isNum(body) && !chosen && ((c.mode === "website" && body < 15) || body < 13))
         return { status: "warn", measured: `body text ${body}px` };
-      if (small > 30)
+      if (pageSmall > 30)
         return {
           status: "warn",
-          measured: `${fmt(small / 10)}% of text under 12px${ex ? ` (${ex})` : ""}`,
+          measured: `${fmt(pageSmall / 10)}% of text under 12px${ex ? ` (${ex})` : ""}`,
         };
-      return pass(`body ${fmt(body, "px")}, ${fmt(small / 10)}% under 12px`);
+      if (isNum(mockMin) && mockMin < 10)
+        return {
+          status: "warn",
+          measured: `text inside the product mock at ${fmt(mockMin, "px")}`,
+        };
+      return pass(
+        `body ${fmt(body, "px")}, ${fmt(pageSmall / 10)}% under 12px${page && a.type?.mock?.chars ? " (product mock text judged apart)" : ""}`,
+      );
     },
   },
   {
@@ -2536,7 +2975,7 @@ export function checkDesign(input: CheckInput): CheckResult {
   // Spec drift: the agent's committed specs, or the first named reference's measured ones.
   // A character decision alone isn't a committed spec: the reference still sets the comparison.
   // So is a shape style alone, but its radii replace the reference's in the radius comparison.
-  const { character, shape, composition, protectedBrand, ...values } = input.specs ?? {};
+  const { character, shape, composition, protectedBrand, typeVoice, ...values } = input.specs ?? {};
   const committed = Object.values(values).some((v) => v !== undefined);
   const sparseRefSkip =
     !committed && input.sparsePatternRefs !== undefined && input.sparsePatternRefs < 3;
@@ -2551,7 +2990,7 @@ export function checkDesign(input: CheckInput): CheckResult {
   const specFromRef = (id: string) =>
     id.startsWith("spec-") && specSource !== null && (id !== "spec-radius" || radiusFromRef);
   const specs =
-    base || character || shape || composition || protectedBrand
+    base || character || shape || composition || protectedBrand || typeVoice
       ? {
           ...base,
           ...(derivedShapeRadius && !values.radius ? { radius: derivedShapeRadius } : {}),
@@ -2559,9 +2998,11 @@ export function checkDesign(input: CheckInput): CheckResult {
           ...(shape ? { shape } : {}),
           ...(composition ? { composition } : {}),
           ...(protectedBrand ? { protectedBrand } : {}),
+          ...(typeVoice ? { typeVoice } : {}),
         }
       : undefined;
   const findings: Finding[] = [];
+  const ignoredCaliber: string[] = [];
   let skipped = 0;
   for (const def of CHECKS) {
     let worst: (Outcome & { where: string[]; ev: string[] }) | null = null;
@@ -2569,6 +3010,7 @@ export function checkDesign(input: CheckInput): CheckResult {
       const ctx: Ctx = {
         mode,
         pattern: input.pattern,
+        landing: input.landing ?? input.pattern === "landing",
         dials,
         specs,
         primaryAction: input.primaryAction,
@@ -2644,7 +3086,8 @@ export function checkDesign(input: CheckInput): CheckResult {
       const reason =
         exceptions.get(def.id) ??
         (def.id.startsWith("polish-") ? exceptions.get("polish") : undefined);
-      if (reason) {
+      if (reason && isCaliber(def.id)) ignoredCaliber.push(def.id);
+      else if (reason) {
         finding.status = "pass";
         finding.exception = reason;
       }
@@ -2710,13 +3153,18 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);
   }
+  const landing = input.landing ?? input.pattern === "landing";
   if (!refs.length)
     missing.push(
-      "References: pass the find_references results you used as `site/screen` (or site teardowns when a pattern has none).",
+      landing
+        ? "References: pass the curated section slugs you used (from find_sections / get_section) as `references`, e.g. `supabase-story-columns`."
+        : "References: pass the find_references results you used as `site/screen` (or site teardowns when a pattern has none).",
     );
   if (input.unknownRefs?.length)
     missing.push(
-      `Not find_references results: ${input.unknownRefs.join(", ")}. Pass \`site/screen\` exactly as returned so their measured specs can be compared.`,
+      landing
+        ? `Not curated sections or find_references results: ${input.unknownRefs.join(", ")}. Pass section slugs exactly as find_sections returns them.`
+        : `Not find_references results: ${input.unknownRefs.join(", ")}. Pass \`site/screen\` exactly as returned so their measured specs can be compared.`,
     );
   if (!input.specs?.character?.decision)
     missing.push(
@@ -2759,6 +3207,10 @@ export function checkDesign(input: CheckInput): CheckResult {
 
   const maxShadowRoots = Math.max(0, ...parsed.map((p) => p.audit.shadowRoots ?? 0));
   const notes: string[] = [];
+  if (ignoredCaliber.length)
+    notes.push(
+      `Exceptions ignored for caliber checks (${ignoredCaliber.join(", ")}): they are the landing gate. Fix the page until they pass.`,
+    );
   if (maxShadowRoots > 0) {
     notes.push(
       `Skipped ${maxShadowRoots} shadow DOM root${maxShadowRoots === 1 ? "" : "s"} (light DOM audited only).`,

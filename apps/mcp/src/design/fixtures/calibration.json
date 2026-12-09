@@ -16,7 +16,8 @@
   },
   "strong-landing": {
     "pattern": "landing",
-    "mode": "website"
+    "mode": "website",
+    "caliber": "A one-section craft fixture for hygiene checks, not a full landing page: no signature that recurs, no body sections. The caliber gate is expected to fail it."
   },
   "strong-ops-kpi": {
     "pattern": "dashboard",
@@ -68,7 +69,8 @@
       "hype-copy",
       "fake-specificity",
       "card-row"
-    ]
+    ],
+    "mustWarn": ["hero-default"]
   },
   "slop-settings": {
     "pattern": "settings",
@@ -195,5 +197,46 @@
     "pattern": "dashboard",
     "mode": "platform",
     "mustWarn": ["entity-marks"]
+  },
+  "strong-landing-drawn": {
+    "pattern": "landing",
+    "mode": "website",
+    "caliber": "A one-section craft fixture for hygiene checks, not a full landing page: no signature that recurs, no body sections. The caliber gate is expected to fail it."
+  },
+  "slop-photo-floats": {
+    "pattern": "landing",
+    "mode": "website",
+    "mustFail": ["photo-floats"],
+    "mustWarn": ["glow", "glass"]
+  },
+  "slop-landing-wordy": {
+    "pattern": "landing",
+    "mode": "website",
+    "mustWarn": ["word-budget"]
+  },
+  "strong-product-landing": {
+    "pattern": "landing",
+    "mode": "website",
+    "caliber": "A one-section craft fixture for hygiene checks, not a full landing page: no signature that recurs, no body sections. The caliber gate is expected to fail it."
+  },
+  "slop-nav-over-h1": {
+    "pattern": "landing",
+    "mode": "website",
+    "mustFail": ["overlap"]
+  },
+  "strong-signature-landing": {
+    "pattern": "landing",
+    "mode": "website",
+    "caliber": "A one-section craft fixture for hygiene checks, not a full landing page: no signature that recurs, no body sections. The caliber gate is expected to fail it."
+  },
+  "slop-signature-purple": {
+    "pattern": "landing",
+    "mode": "website",
+    "mustFail": ["purple-gradient"]
+  },
+  "slop-signature-undeclared": {
+    "pattern": "landing",
+    "mode": "website",
+    "mustWarn": ["glow", "pattern-bg"]
   }
 }

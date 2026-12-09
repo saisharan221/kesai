@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-tasteful.html",
   "title": "Hearth — second-gen slop",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [52, "Calm by design."],
       [18.7, "Intentional"],
       [18.7, "Quiet"]
-    ]
+    ],
+    "page": {
+      "sizes": [[18, 81], [16, 78], [12, 57], [88, 30], [13, 21], [18.7, 21], [52, 15], [14, 12]],
+      "bodyPx": 18,
+      "small": 0,
+      "chars": 315
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 415.9,
@@ -41,8 +49,11 @@
     "arrowLinks": 2,
     "heroPill": null,
     "eyebrows": 2,
+    "sectionEyebrows": 2,
+    "sectionHeadings": 2,
     "eyebrowExamples": ["div.kicker \"01 — A NEW WAY TO GATHER\"", "div.idx \"02 / PHILOSOPHY\""],
     "indices": 5,
+    "itemIndices": 3,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": ["h3 \"Human\""],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": ["not just"],
     "fake": [],
     "emDash": 40,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -80,7 +98,14 @@
     "topRadiusShare": 600,
     "roles": { "controls": [[2, 2]], "containers": [[4, 1]], "ctl": [2, 0], "box": [1, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "2": ["div.hero > a.btn [91,710 209×42]", "section > a.btn [112,1887 165×42]"],
+      "4": [
+        "section > div.cols > div.col [48,1621 152×218]",
+        "section > div.cols > div.col [232,1621 104×218]"
+      ]
+    }
   },
   "spacing": {
     "values": [
@@ -97,7 +122,13 @@
       [8, 2]
     ],
     "distinct": 11,
-    "off4": 264.2
+    "off4": 264.2,
+    "off4Examples": [
+      "div.hero > a.btn [91,710 209×42] paddingTop=14px",
+      "div.hero > a.btn [91,710 209×42] paddingRight=22px",
+      "div.hero > a.btn [91,710 209×42] paddingBottom=14px"
+    ],
+    "page": { "distinct": 11, "off4": 264.2 }
   },
   "frames": {
     "n": 0,
@@ -128,12 +159,19 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 2, "maxWords": 4, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 2,
+    "maxWords": 4,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 4, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
   "contrast": {
     "checked": 19,
     "fails": 8,
-    "greyOnTint": 17,
+    "greyOnTint": 15,
     "worst": [
       { "t": "01", "r": 2.2, "px": 13 },
       { "t": "02", "r": 2.2, "px": 13 },
@@ -142,7 +180,14 @@
     ]
   },
   "targets": { "n": 2, "under24": 0, "under44": 2, "examples": [] },
-  "focus": { "tested": 2, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 2,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": ["BEGIN THE JOURNEY →"],
     "filled": 1,
@@ -158,6 +203,23 @@
     "svgIcons": 0,
     "landingTemplate": 0,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 1,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 1,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 0
   },
   "layout": {
     "overflowX": true,
@@ -204,13 +266,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 1, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 1, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 19, "contrastChecked": 19 },
+  "craft": {
+    "hero": [88, 400, "Instrument Serif", 1, 0, 1],
+    "heroWords": 28,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 42,
+    "sections": [[19, 1, "Software that feels like home."], [23, 0, "Calm by design."]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "detected",
+      "declared": 0,
+      "hero": [0, 0, 0, 384.7],
+      "recur": [],
+      "examples": [],
+      "heroEx": ["img.photo [0,816 390×520]"]
+    },
+    "first": { "h1": 1, "visual": 33.3, "blank": 384.7 },
+    "sections": [
+      [65, 751, 1, 0, 32, 0, 0, 0, "Software that feels like home.", 294, 623, 0, 19],
+      [1336, 689, 0, 0, 48, 0, 0, 0, "Calm by design.", 342, 497, 0, 23]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

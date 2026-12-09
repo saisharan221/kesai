@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "slop-overlap.html",
   "title": "Release notes — overlap and clipping",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [17, "Faster photo upload"],
       [17, "Shared checklists"],
       [17, "Tide windows"]
-    ]
+    ],
+    "page": {
+      "sizes": [[15, 685], [17, 89], [28, 13], [13, 3]],
+      "bodyPx": 15,
+      "small": 0,
+      "chars": 790
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 6,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": ["h2 \"Tide windows\"", "h2 \"Export to council format\""],
     "echoes": 2,
@@ -50,10 +61,12 @@
     "explainerExamples": [
       "h2 \"Offline map tiles\"",
       "h2 \"Faster photo upload\"",
-      "h2 \"Shared checklists\""
+      "h2 \"Shared checklists\"",
+      "h2 \"Export to council format\""
     ],
     "paragraphs": 2,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -68,13 +81,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -84,12 +103,26 @@
     "topRadiusShare": 666.7,
     "roles": { "controls": [[6, 1]], "containers": [[8, 1]], "ctl": [1, 0], "box": [1, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": {
+      "4": ["main > div.grid > section.card > span.new [41,171 44×24]"],
+      "6": ["main > div.grid > section.card > button [37,972 131×36]"],
+      "8": [
+        "main > div.grid > section.card [16,148 358×117]",
+        "main > div.grid > section.card [16,281 358×117]"
+      ]
+    }
   },
   "spacing": {
     "values": [[20, 24], [6, 5], [16, 4], [24, 3], [8, 3], [2, 2], [14, 2], [12, 1], [40, 1]],
     "distinct": 9,
-    "off4": 155.6
+    "off4": 155.6,
+    "off4Examples": [
+      "main > div.grid > section.card > h2 [37,169 316×24] marginBottom=6px",
+      "main > div.grid > section.card > h2 [37,302 316×24] marginBottom=6px",
+      "main > div.grid > section.card > h2 [77,395 276×24] marginBottom=6px"
+    ],
+    "page": { "distinct": 9, "off4": 155.6 }
   },
   "frames": {
     "n": 6,
@@ -120,11 +153,25 @@
   "badges": { "n": 1, "hues": 1, "inRows": 0, "hype": 1, "examples": ["span.new \"New\""] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 1, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 1,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 3, "long": [] }
+  },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 17, "fails": 0, "greyOnTint": 2, "worst": [] },
+  "contrast": { "checked": 17, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 1, "under24": 0, "under44": 1, "examples": [] },
-  "focus": { "tested": 1, "none": 0, "fv": true, "examples": [] },
+  "focus": {
+    "tested": 1,
+    "none": 0,
+    "fv": true,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": [],
     "filled": 0,
@@ -140,6 +187,23 @@
     "svgIcons": 0,
     "landingTemplate": 0,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 0,
+    "mediumImages": 1,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 0,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 1,
+    "mediaSections": 1
   },
   "layout": {
     "overflowX": false,
@@ -194,13 +258,46 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 17, "contrastChecked": 17 },
+  "craft": {
+    "hero": [28, 600, "ui-sans-serif", 1.286, 0, 1],
+    "heroWords": 2,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 137,
+    "sections": [[114, 0, "Offline map tiles"]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "none",
+      "declared": 0,
+      "hero": [0, 0, 0, 0],
+      "recur": [],
+      "examples": [],
+      "heroEx": []
+    },
+    "first": { "h1": 1, "visual": 105.6, "blank": 552.1 },
+    "sections": [[148, 882, 1, 111.4, 64, 0, 0, 0, "Offline map tiles", 358, 882, 0, 114]],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

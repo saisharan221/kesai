@@ -1,5 +1,6 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/8",
+  "shareUnit": "permille",
   "url": "strong-truncation.html",
   "title": "Larkspur support: agent workload (readable)",
   "vp": { "w": 390, "h": 844 },
@@ -32,7 +33,14 @@
       [15, "Agent"],
       [15, "Open"],
       [15, "Urgent"]
-    ]
+    ],
+    "page": {
+      "sizes": [[15, 148], [20, 23], [28, 14], [12, 8]],
+      "bodyPx": 15,
+      "small": 0,
+      "chars": 193
+    },
+    "mock": { "chars": 0, "minPx": null }
   },
   "text": {
     "centered": 0,
@@ -41,8 +49,11 @@
     "arrowLinks": 0,
     "heroPill": null,
     "eyebrows": 0,
+    "sectionEyebrows": 0,
+    "sectionHeadings": 2,
     "eyebrowExamples": [],
     "indices": 0,
+    "itemIndices": 0,
     "subStacks": 0,
     "subExamples": [],
     "echoes": 0,
@@ -50,6 +61,7 @@
     "explainerExamples": [],
     "paragraphs": 0,
     "longLines": 0,
+    "longLineExamples": [],
     "hype": [],
     "fake": [],
     "emDash": 0,
@@ -64,13 +76,19 @@
     "shadows": 0,
     "distinctShadows": 0,
     "glows": 0,
+    "glowExamples": [],
     "glass": 0,
     "textGlow": 0,
     "blobs": 0,
     "patternBg": 0,
     "infinite": 0,
     "entrance": 0,
+    "heroEntrance": 0,
     "revealHidden": 0,
+    "reveals": 0,
+    "revealNoRm": false,
+    "revealNoJs": false,
+    "revealExamples": [],
     "slowTransitions": 0
   },
   "shape": {
@@ -80,12 +98,15 @@
     "topRadiusShare": 1000,
     "roles": { "controls": [], "containers": [], "ctl": [0, 0], "box": [0, 0] },
     "offCorner": 0,
-    "cornerEx": []
+    "cornerEx": [],
+    "radiusExamples": { "8": ["main > table [16,82 358×309]", "main > div.chart [16,468 358×208]"] }
   },
   "spacing": {
     "values": [[16, 46], [12, 41], [24, 2], [64, 1], [40, 1]],
     "distinct": 5,
-    "off4": 0
+    "off4": 0,
+    "off4Examples": [],
+    "page": { "distinct": 5, "off4": 0 }
   },
   "frames": {
     "n": 2,
@@ -116,11 +137,25 @@
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
-  "buttons": { "n": 0, "maxWords": 0, "long": [], "unnamed": 0, "genericCtas": 0 },
+  "buttons": {
+    "n": 0,
+    "maxWords": 0,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0,
+    "page": { "maxWords": 0, "long": [] }
+  },
   "tables": { "numeric": 8, "tabular": 8, "mixedCols": 0 },
   "contrast": { "checked": 26, "fails": 0, "greyOnTint": 0, "worst": [] },
   "targets": { "n": 0, "under24": 0, "under44": 0, "examples": [] },
-  "focus": { "tested": 0, "none": 0, "fv": false, "examples": [] },
+  "focus": {
+    "tested": 0,
+    "none": 0,
+    "fv": false,
+    "unverified": 0,
+    "examples": [],
+    "unverifiedExamples": []
+  },
   "fold": {
     "buttons": [],
     "filled": 0,
@@ -136,6 +171,23 @@
     "svgIcons": 0,
     "landingTemplate": 0,
     "dashboardTemplate": 0
+  },
+  "visuals": {
+    "canvases": 0,
+    "canvasArea": 0,
+    "videos": 0,
+    "largeSvgs": 1,
+    "mediumImages": 0,
+    "composed": 0,
+    "mocks": 0,
+    "mediaCount": 1,
+    "photoFloats": 0,
+    "photoFloatExamples": [],
+    "marqueeTracks": 0,
+    "signatures": 0,
+    "reducedMotionSafe": null,
+    "totalSections": 2,
+    "mediaSections": 1
   },
   "layout": {
     "overflowX": false,
@@ -180,13 +232,49 @@
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
-  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0 },
+  "headings": { "skipped": 0, "rhythm": 0, "stragglers": 0, "examples": [] },
   "polish": {
     "justified": 0,
     "cramped": 0,
+    "crampedExamples": [],
     "bounce": 0,
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "coverage": { "textElements": 22, "contrastChecked": 26 },
+  "craft": {
+    "hero": [28, 650, "ui-sans-serif", 1.2, 0, 1],
+    "heroWords": 2,
+    "loose": 0,
+    "looseExamples": [],
+    "words": 6,
+    "sections": [[0, 0, ""], [0, 0, ""]]
+  },
+  "caliber": {
+    "sig": {
+      "kind": "detected",
+      "declared": 0,
+      "hero": [0, 0, 0, 463.2],
+      "recur": [],
+      "examples": [],
+      "heroEx": ["main > div.chart > svg [33,485 324×168]"]
+    },
+    "first": { "h1": 1, "visual": 502.8, "blank": 463.2 },
+    "sections": [
+      [82, 309, 1, 1000, 0, 0, 0.03, 0, "", 357, 308, 0, 0],
+      [468, 208, 0, 1000, 0, 0, 0.03, 0, "", 324, 168, 0, 0]
+    ],
+    "walls": 0,
+    "wallMax": 0,
+    "wallExamples": [],
+    "collapsed": 0,
+    "collapsedExamples": [],
+    "page": "light",
+    "grounds": 0,
+    "groundExamples": [],
+    "bleeds": 0,
+    "bleedExamples": []
+  },
+  "shadowRoots": 0
 }

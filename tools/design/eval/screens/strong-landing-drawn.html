@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Postmark Co — drawn visuals</title>
+<style>
+:root{--ink:#1d1a16;--muted:#55504a;--paper:#f7f3ea;--brand:#b4361e;--line:#ddd5c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Söhne",ui-sans-serif,system-ui,sans-serif}
+nav{display:flex;align-items:center;gap:24px;padding:18px 48px}
+nav a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav .brand{font-weight:700;margin-right:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:48px 48px 80px}
+h1{font-size:50px;line-height:1.06;margin:0 0 18px;font-weight:650}
+.lede{max-width:34ch;margin:0 0 26px;color:var(--muted)}
+/* an envelope drawn in CSS */
+.envelope{position:relative;height:340px;background:#efe4cf;border-radius:4px;box-shadow:0 18px 40px rgba(120,72,30,.28)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:150px;background:#e6d7bb;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid #cdbb98}
+.envelope .stamp{position:absolute;top:22px;right:22px;width:78px;height:92px;background:var(--brand);border:4px dotted #f7f3ea;rotate:4deg}
+.envelope .post{position:absolute;top:30px;right:110px;width:96px;height:96px;border:2px solid #7a6a52;border-radius:50%}
+.envelope .addr{position:absolute;left:44%;top:190px;width:46%;height:10px;background:#bfae8e;border-radius:2px}
+.envelope .addr.b{top:212px;width:38%}.envelope .addr.c{top:234px;width:30%}
+section{padding:80px 48px;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+h2{font-size:32px;line-height:1.2;margin:0 0 12px;font-weight:650}
+p{margin:0;max-width:52ch}
+.band{background:var(--brand);color:#fff;border-top:0}
+.band p{color:rgba(255,255,255,.86)}
+.band .btn{background:#fff;color:var(--brand);margin-top:22px}
+.labels{display:flex;flex-wrap:wrap;gap:2px;padding:12px}
+.label{width:260px;padding:22px;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 10px 28px rgba(40,60,110,.22)}
+.label strong{display:block;font-size:20px}
+.label.one{rotate:-3deg}
+.label.two{rotate:4deg}
+@media (max-width:860px){.hero,.split{grid-template-columns:1fr;padding:24px 20px 48px;gap:28px}section{padding:48px 20px}nav{padding:12px 20px}nav .links{display:none}h1{font-size:36px}.labels{flex-direction:column}}
+</style></head><body>
+<nav><a class="brand" href="#">Postmark Co</a><span class="links"><a href="#how">How it works</a> &nbsp; <a href="#pricing">Pricing</a></span><a class="btn" href="#start">Send a letter</a></nav>
+<main>
+<div class="hero">
+ <div><h1>Real letters, sent from your app.</h1><p class="lede">One API call prints, stamps and posts a letter the same day, anywhere in the country.</p><a class="btn" href="#start">Get an API key</a></div>
+ <div class="envelope" aria-hidden="true"><div class="flap"></div><div class="post"></div><div class="stamp"></div><div class="addr"></div><div class="addr b"></div><div class="addr c"></div></div>
+</div>
+<section id="how"><div class="split"><div><h2>Tracked from print to door</h2><p>Every letter gets a tracking line you can show your customer, from the press to the letterbox.</p></div>
+<svg style="width:100%;max-width:520px;height:auto" viewBox="0 0 520 180" role="img" aria-label="Route from print shop to door"><path d="M20 140 C 140 20, 300 20, 500 120" fill="none" stroke="#b4361e" stroke-width="3" stroke-dasharray="8 8"/><circle cx="20" cy="140" r="10" fill="#1d1a16"/><circle cx="500" cy="120" r="10" fill="#b4361e"/><rect x="230" y="40" width="60" height="40" fill="#efe4cf" stroke="#7a6a52"/></svg></div></section>
+<section class="band"><div class="split"><div><h2>Postage at cost, no contract</h2><p>You pay the printing and the stamp. Nothing per seat, nothing per month.</p><a class="btn" href="#pricing">See prices</a></div>
+<div class="labels"><div class="label one"><strong>Second class</strong>2–3 days, tracked</div><div class="label two"><strong>First class</strong>Next day, signed for</div></div></div></section>
+</main>
+</body></html>

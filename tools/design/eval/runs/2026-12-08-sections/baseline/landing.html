@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunwell: invoice chasing for small agencies</title>
+<meta name="description" content="Dunwell reads your unpaid invoices from Xero, QuickBooks or FreeAgent and follows them up from your own email address. It stops when the client replies or pays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fff;
+    --wash:#eef0ec;
+    --ink:#14171a;
+    --muted:#585f66;
+    --rule:#d9dcd6;
+    --blue:#1d3fc4;
+    --blue-dark:#142e96;
+    --late:#b4271c;
+    --ok:#17663f;
+    --sans:"Libre Franklin","Franklin Gothic Medium",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .num{font-variant-numeric:tabular-nums}
+
+  header{border-bottom:1px solid var(--rule)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .mark{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+  nav{display:flex;align-items:center;gap:30px;font-size:15px}
+  nav a:not(.btn){text-decoration:none}
+  nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+
+  .btn{display:inline-block;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;padding:12px 20px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+  .btn.quiet{background:transparent;color:var(--ink);border-color:#aeb3ab}
+  .btn.quiet:hover{border-color:var(--ink)}
+  .btn.small{padding:9px 14px;font-size:14px}
+
+  h1,h2,blockquote{text-wrap:balance}
+  h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+  h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.025em;font-weight:800;max-width:20ch}
+  h3{font-size:18px;line-height:1.35;font-weight:600}
+  .lede{color:var(--muted);max-width:54ch;margin-top:18px;font-size:18px}
+
+  .hero{padding-top:96px;padding-bottom:56px}
+  .hero .lede{font-size:20px;margin-top:26px}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:36px}
+  .hero-actions span{font-size:14px;color:var(--muted)}
+
+  /* product ledger */
+  .ledger{border:1px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+  .ledger-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding:16px 22px;border-bottom:1px solid var(--ink)}
+  .ledger-head strong{font-weight:600}
+  .totals{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  .totals b{color:var(--ink);font-weight:600;margin-left:6px}
+  .ledger-body{display:grid;grid-template-columns:1.45fr 1fr}
+  .rows{list-style:none;border-right:1px solid var(--rule)}
+  .rows li+li{border-top:1px solid var(--rule)}
+  .row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;padding:15px 22px;cursor:pointer}
+  .row:hover{background:#f6f7f4}
+  .row:focus-visible{outline-offset:-3px}
+  .row[aria-pressed="true"]{background:var(--wash);box-shadow:inset 3px 0 0 var(--blue)}
+  .row .client{font-weight:600;font-size:16px}
+  .row .amt{font-weight:600;text-align:right;font-size:16px}
+  .row .meta,.row .age{font-size:13.5px;color:var(--muted)}
+  .row .age{text-align:right}
+  .age.late{color:var(--late);font-weight:500}
+  .age.paid{color:var(--ok);font-weight:500}
+  .detail{padding:22px 24px 24px;display:flex;flex-direction:column}
+  .detail h3{font-size:17px}
+  .detail .status{font-size:14.5px;color:var(--muted);margin-top:4px;min-height:3.1em}
+  .steps{list-style:none;margin:18px 0 22px}
+  .steps li{display:grid;grid-template-columns:62px 14px 1fr;gap:10px;font-size:14.5px;position:relative;padding-bottom:15px}
+  .steps li:last-child{padding-bottom:0}
+  .steps time{color:var(--muted);font-size:13.5px}
+  .dot{width:11px;height:11px;border-radius:50%;border:2px solid #9aa097;background:#fff;margin-top:5px;position:relative;z-index:1}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:77px;top:16px;bottom:-5px;width:1px;background:#bcc1b9}
+  .steps .sent .dot{background:var(--ink);border-color:var(--ink)}
+  .steps .next .dot{border-color:var(--blue);box-shadow:0 0 0 3px #d5dcf7}
+  .steps .next span:last-child{font-weight:600}
+  .steps .off{color:#6f756e}
+  .steps .off span:last-child{text-decoration:line-through}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .demo-note{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+  section{padding:112px 0 0}
+
+  /* emails */
+  .mail-section{margin-top:112px;background:var(--wash);padding:96px 0}
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;border-bottom:1px solid var(--ink)}
+  .stage{background:none;border:0;border-bottom:4px solid transparent;text-align:left;padding:0 12px 12px 0;cursor:pointer;line-height:1.35}
+  .stage b{display:block;font-weight:600;font-size:16px}
+  .stage span{font-size:13.5px;color:var(--muted)}
+  .stage:hover{border-bottom-color:#a9aea6}
+  .stage[aria-pressed="true"]{border-bottom-color:var(--blue)}
+  .mail-grid{display:grid;grid-template-columns:1fr 250px;gap:48px;margin-top:32px;align-items:start}
+  .mail{background:#fff;border:1px solid var(--rule);border-radius:4px}
+  .mail dl{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;padding:18px 28px;border-bottom:1px solid var(--rule);font-size:14px}
+  .mail dt{color:var(--muted)}
+  .mail dd{overflow-wrap:anywhere}
+  .mail-body{padding:26px 28px 30px;font-family:Arial,Helvetica,sans-serif;font-size:15.5px;line-height:1.65;min-height:340px}
+  .mail-body p+p{margin-top:14px}
+  .tone legend{font-weight:600;font-size:15px;margin-bottom:10px}
+  .tone{border:0}
+  .seg{display:flex;border:1px solid #9ba097;border-radius:4px;overflow:hidden;background:#fff}
+  .seg button{flex:1;border:0;background:none;padding:9px;cursor:pointer;font-size:14px;font-weight:500}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .seg button:focus-visible{outline-offset:-4px}
+  .tone-note{font-size:14.5px;color:var(--muted);margin-top:18px}
+
+  /* stop rules */
+  .rules{margin-top:44px;border-top:1px solid var(--ink)}
+  .rule{display:grid;grid-template-columns:1fr 1.35fr;gap:12px 40px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .rule p{color:var(--muted);max-width:56ch}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border:1px solid var(--ink);border-radius:6px}
+  .calc-in{padding:30px;border-right:1px solid var(--rule);display:grid;gap:24px;align-content:start}
+  .field label{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:8px;gap:12px}
+  .field input[type=range]{width:100%;accent-color:var(--blue)}
+  .field input[type=number]{width:110px;border:1px solid #9ba097;border-radius:4px;padding:8px 10px}
+  .calc-out{padding:30px}
+  .calc-out table{width:100%;border-collapse:collapse}
+  .calc-out td{padding:12px 0;border-bottom:1px solid var(--rule)}
+  .calc-out td:last-child{text-align:right;white-space:nowrap;padding-left:16px}
+  .calc-out tr.sum td{border-bottom:0;font-weight:800;font-size:26px;padding-top:18px;letter-spacing:-.02em}
+  .fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:62ch}
+
+  /* quote */
+  blockquote{font-size:clamp(24px,3vw,34px);line-height:1.3;letter-spacing:-.018em;font-weight:500;max-width:28ch}
+  .who{margin-top:22px;font-size:15px;color:var(--muted)}
+  .who b{color:var(--ink);font-weight:600}
+
+  /* pricing */
+  .prices{width:100%;border-collapse:collapse;margin-top:44px;border-top:1px solid var(--ink)}
+  .prices th,.prices td{text-align:left;padding:22px 16px 22px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+  .prices thead th{font-size:14px;font-weight:500;color:var(--muted);padding-top:12px;padding-bottom:12px}
+  .prices tbody th{font-size:20px;font-weight:600}
+  .prices .p{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .prices .p small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+  .included{margin-top:22px;max-width:70ch;color:var(--muted)}
+
+  /* faq */
+  .faq{margin-top:40px;border-top:1px solid var(--ink)}
+  details{border-bottom:1px solid var(--rule)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:18px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:400;font-size:24px;line-height:1}
+  details[open] summary::after{content:"\2212"}
+  details p{color:var(--muted);padding:0 0 24px;max-width:66ch}
+
+  .start{margin-top:128px;background:var(--ink);color:#fff;padding:88px 0 36px}
+  .start p.lede{color:#bfc4c9}
+  .signup{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;max-width:520px}
+  .signup input{flex:1;min-width:230px;border-radius:4px;border:1px solid #fff;background:#fff;color:var(--ink);padding:12px 14px}
+  .signup .btn{background:#fff;border-color:#fff;color:var(--ink)}
+  .signup .btn:hover{background:#dfe3ff}
+  .start :focus-visible{outline-color:#9fb0ff}
+  .msg{min-height:1.6em;margin-top:14px;font-size:15px;color:#dfe3ff}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:88px;padding-top:24px;border-top:1px solid #3a4045;font-size:14px;color:#aab0b5}
+
+  @media (max-width:820px){
+    nav a:not(.btn){display:none}
+    .hero{padding-top:60px;padding-bottom:40px}
+    section{padding-top:80px}
+    .mail-section{margin-top:80px;padding:64px 0}
+    .ledger-body,.mail-grid,.calc,.rule{grid-template-columns:1fr}
+    .rows{border-right:0;border-bottom:1px solid var(--ink)}
+    .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+    .mail-grid{gap:24px}
+    .tone{order:-1}
+    .stages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto}
+  }
+  @media (max-width:560px){
+    .wrap{padding-left:18px;padding-right:18px}
+    .ledger-head,.row,.detail{padding-left:16px;padding-right:16px}
+    .mail dl,.mail-body{padding-left:18px;padding-right:18px}
+    .calc-in,.calc-out{padding:20px}
+    .prices thead{display:none}
+    .prices tr{display:grid;grid-template-columns:1fr auto;padding:20px 0;border-bottom:1px solid var(--rule);gap:6px 12px}
+    .prices th,.prices td{border:0;padding:0}
+    .prices td.for{grid-column:1/-1;order:3;color:var(--muted);font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Dunwell</a>
+    <nav aria-label="Main">
+      <a href="#emails">The emails</a>
+      <a href="#stops">When it stops</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn small" href="#start">Try it free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <h1>You did the work. Stop asking nicely by hand.</h1>
+  <p class="lede">Dunwell follows up your agency's unpaid invoices from your own email address, in your own words, and goes quiet the moment a client replies or pays.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#start">Try it free for 14 days</a>
+    <span>Works with Xero, QuickBooks and FreeAgent. No card needed.</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="ledger" aria-label="Interactive example of the Dunwell invoice list">
+    <div class="ledger-head">
+      <strong>Tuesday 8 December</strong>
+      <div class="totals">
+        <span>Outstanding<b class="num" id="t-out"></b></span>
+        <span>Overdue<b class="num" id="t-late"></b></span>
+      </div>
+    </div>
+    <div class="ledger-body">
+      <ul class="rows" id="rows"></ul>
+      <div class="detail">
+        <h3 id="d-title"></h3>
+        <p class="status" id="d-status" aria-live="polite"></p>
+        <ol class="steps" id="d-steps"></ol>
+        <div class="detail-actions" id="d-actions"></div>
+      </div>
+    </div>
+  </div>
+  <p class="demo-note">Sample data from a made-up studio. Pick an invoice and try the buttons; nothing gets sent.</p>
+</div>
+
+<div class="mail-section" id="emails">
+  <div class="wrap">
+    <h2>Five emails you'd have been happy to write yourself</h2>
+    <p class="lede">Start with ours, then rewrite any line. They go from your address as plain text, in the same thread as the original invoice.</p>
+
+    <div class="stages" id="stages" role="group" aria-label="Which email"></div>
+
+    <div class="mail-grid">
+      <article class="mail" aria-live="polite">
+        <dl>
+          <dt>From</dt><dd>Priya Nair &lt;priya@fieldnotes.studio&gt;</dd>
+          <dt>To</dt><dd>accounts@harbourandpine.co.uk</dd>
+          <dt>Subject</dt><dd id="m-subject"></dd>
+        </dl>
+        <div class="mail-body" id="m-body"></div>
+      </article>
+      <fieldset class="tone">
+        <legend>Tone for this client</legend>
+        <div class="seg">
+          <button type="button" data-tone="warm" aria-pressed="true">Warm</button>
+          <button type="button" data-tone="direct" aria-pressed="false">Direct</button>
+        </div>
+        <p class="tone-note">Set it once per client. The retainer you've had for six years and the one-off who has gone silent shouldn't get the same note.</p>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<section id="stops" style="padding-top:112px">
+  <div class="wrap">
+    <h2>Knowing when to shut up matters more than sending</h2>
+    <div class="rules">
+      <div class="rule">
+        <h3>The client replies</h3>
+        <p>Any reply pauses the sequence and lands in your inbox as usual. If they name a date ("it's in the run on the 11th"), Dunwell waits for that date and checks the money arrived.</p>
+      </div>
+      <div class="rule">
+        <h3>The payment lands</h3>
+        <p>We check your accounting software again right before every send. Mark it reconciled at 9:08 and the 9:10 reminder doesn't go.</p>
+      </div>
+      <div class="rule">
+        <h3>It's about to get serious</h3>
+        <p>The final notice never sends on its own. You see the draft, the interest figure and the client's history, then you decide.</p>
+      </div>
+      <div class="rule">
+        <h3>It's a weekend or a bank holiday</h3>
+        <p>Nothing goes out. It waits for the next working morning, when someone in accounts is actually there to pay it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interest">
+  <div class="wrap">
+    <h2>What a late invoice lets you add</h2>
+    <p class="lede">UK businesses can charge another business statutory interest and a fixed fee on late payment. Most small agencies never do. At least know the number.</p>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="field">
+          <label for="c-amt">Invoice amount <span class="num" id="o-amt"></span></label>
+          <input type="range" id="c-amt" min="250" max="30000" step="50" value="8400">
+        </div>
+        <div class="field">
+          <label for="c-days">Days overdue <span class="num" id="o-days"></span></label>
+          <input type="range" id="c-days" min="1" max="180" value="32">
+        </div>
+        <div class="field">
+          <label for="c-base">Bank of England base rate, %</label>
+          <input type="number" id="c-base" min="0" max="20" step="0.25" value="4">
+          <p class="fine" style="margin-top:6px">An example figure. Enter the rate that applies to your invoice.</p>
+        </div>
+      </div>
+      <div class="calc-out">
+        <table class="num" aria-live="polite">
+          <tr><td id="r-rate-label"></td><td id="r-int"></td></tr>
+          <tr><td>Fixed compensation for this size of debt</td><td id="r-fee"></td></tr>
+          <tr class="sum"><td>You could add</td><td id="r-sum"></td></tr>
+        </table>
+        <p class="fine">Statutory rate is 8% plus base rate, for business-to-business debts where your contract doesn't set its own. A guide, not legal advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <figure>
+      <blockquote>“I used to put chasing off until payroll week, then send four slightly panicked emails in an afternoon. Now it's just already happened.”</blockquote>
+      <figcaption class="who"><b>Priya Nair</b>, co-founder of Fieldnotes Studio, a seven-person brand agency in Bristol</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Priced by how many invoices you send</h2>
+    <table class="prices">
+      <thead><tr><th scope="col">Plan</th><th scope="col">Fits</th><th scope="col">Per month, ex VAT</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Solo</th><td class="for">Up to 15 invoices a month, one sender</td><td class="p">£19</td></tr>
+        <tr><th scope="row">Studio</th><td class="for">Up to 60 invoices a month, five senders</td><td class="p">£45</td></tr>
+        <tr><th scope="row">Agency</th><td class="for">Up to 250 invoices a month, unlimited senders, several companies</td><td class="p">£110</td></tr>
+      </tbody>
+    </table>
+    <p class="included">Every plan has the same features. We don't take a cut of what you collect, and you can cancel from the settings page without emailing anyone.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <h2>Before you connect your books</h2>
+    <div class="faq">
+      <details>
+        <summary>Will clients know it's automated?</summary>
+        <p>The email comes from your mailbox, with your signature, in plain text and with no "sent via" footer. Replies come to you.</p>
+      </details>
+      <details>
+        <summary>What can Dunwell see and change?</summary>
+        <p>It reads invoices, contacts and payment status from your accounting software. It does not edit your ledger. In your mailbox it sends the reminders and watches those threads for replies.</p>
+      </details>
+      <details>
+        <summary>What happens to invoices that are already months overdue?</summary>
+        <p>They arrive paused. You choose which to chase and where in the sequence to start, so connecting your account never fires off a batch of emails.</p>
+      </details>
+      <details>
+        <summary>Is this debt collection?</summary>
+        <p>No. Dunwell sends reminders on your behalf. It doesn't call your clients, report to credit agencies or buy your debts. If it gets to that point, we export the full thread and dates for whoever you hand it to.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="start" id="start">
+  <div class="wrap">
+    <h2>See what you're owed in about five minutes</h2>
+    <p class="lede">Connect your accounting software and read through the queue before anything sends. Free for 14 days.</p>
+    <form class="signup" id="signup" novalidate>
+      <label for="email" style="position:absolute;left:-9999px">Work email</label>
+      <input id="email" type="email" placeholder="you@youragency.co.uk" autocomplete="email" required>
+      <button class="btn" type="submit">Start trial</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+    <footer>
+      <span>Dunwell, invoice chasing for small agencies</span>
+      <span>© 2026</span>
+    </footer>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var gbp = function(n, dp){ return n.toLocaleString('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:dp||0,maximumFractionDigits:dp||0}); };
+
+  /* ---------- ledger ---------- */
+  var invoices = [
+    {id:'0412', client:'Harbour & Pine Hotels', amt:8400, days:32, state:'approve',
+      steps:[['3 Nov','Heads-up before due','sent'],['9 Nov','First reminder','sent'],['13 Nov','Second reminder','sent'],['20 Nov','Firm follow-up','sent'],['Today','Final notice','next']]},
+    {id:'0419', client:'Kettle Row Coffee', amt:2150, days:18, state:'running',
+      steps:[['17 Nov','Heads-up before due','sent'],['23 Nov','First reminder','sent'],['27 Nov','Second reminder','sent'],['4 Dec','Firm follow-up','sent'],['21 Dec','Final notice','next']]},
+    {id:'0423', client:'Meridian Dental', amt:4800, days:8, state:'replied',
+      steps:[['27 Nov','Heads-up before due','sent'],['1 Dec','First reminder','sent'],['2 Dec','Client replied','sent'],['14 Dec','Check payment arrived','next'],['','Firm follow-up, only if unpaid','']]},
+    {id:'0427', client:'Oakfield Lettings', amt:1260, days:1, state:'running',
+      steps:[['4 Dec','Heads-up before due','sent'],['Today','First reminder','next'],['14 Dec','Second reminder',''],['21 Dec','Firm follow-up',''],['6 Jan','Final notice','']]},
+    {id:'0431', client:'Brightwell Cycles', amt:3600, days:-3, state:'running',
+      steps:[['Today','Heads-up before due','next'],['14 Dec','First reminder',''],['18 Dec','Second reminder',''],['29 Dec','Firm follow-up',''],['11 Jan','Final notice','']]}
+  ];
+  var status = {
+    '0412':'32 days late. The final notice is drafted and waiting for your OK.',
+    '0419':'Four emails sent, no reply yet. The final notice will be drafted on 21 December for you to check.',
+    '0423':'Paused. Sam at Meridian wrote: “Sorry! It’s in our payment run on the 11th.”',
+    '0427':'The first reminder goes at 9:10 this morning.',
+    '0431':'Not due until Friday. A short heads-up goes at 9:10 today.'
+  };
+  var current = 0;
+
+  function ageText(v){
+    if(v.state==='paid') return ['Paid','paid'];
+    if(v.days<0) return ['Due in '+(-v.days)+' days',''];
+    return [v.days+(v.days===1?' day':' days')+' late','late'];
+  }
+  var stateText = {approve:'Needs your OK',running:'Chasing',replied:'Paused, client replied',held:'Paused by you',paid:'Chasing stopped',sentfinal:'Final notice sent'};
+
+  function renderRows(){
+    var ul=$('rows');
+    if(!ul.children.length){
+      invoices.forEach(function(v,i){
+        var li=document.createElement('li'), b=document.createElement('button');
+        b.type='button'; b.className='row';
+        b.addEventListener('click',function(){current=i;render();});
+        li.appendChild(b); ul.appendChild(li);
+      });
+    }
+    invoices.forEach(function(v,i){
+      var a=ageText(v), b=ul.children[i].firstChild;
+      b.setAttribute('aria-pressed', i===current);
+      b.innerHTML='<span class="client">'+v.client.replace('&','&amp;')+'</span><span class="amt num">'+gbp(v.amt)+'</span>'+
+        '<span class="meta">INV-'+v.id+' · '+stateText[v.state]+'</span><span class="age num '+a[1]+'">'+a[0]+'</span>';
+    });
+    var out=0, late=0;
+    invoices.forEach(function(v){ if(v.state!=='paid'){ out+=v.amt; if(v.days>0) late+=v.amt; }});
+    $('t-out').textContent=gbp(out); $('t-late').textContent=gbp(late);
+  }
+
+  function action(label, quiet, fn){
+    var b=document.createElement('button');
+    b.type='button'; b.className='btn small'+(quiet?' quiet':''); b.textContent=label;
+    b.addEventListener('click',function(){
+      fn(); render();
+      var first=$('d-actions').querySelector('button');
+      (first || $('rows').children[current].firstChild).focus();
+    });
+    $('d-actions').appendChild(b);
+  }
+
+  function render(){
+    var v=invoices[current];
+    renderRows();
+    $('d-title').textContent=v.client+', '+gbp(v.amt);
+    var text=status[v.id];
+    if(v.state==='paid') text='Marked as paid. Everything still queued for this invoice is cancelled.';
+    if(v.state==='held') text='Paused by you. Nothing will send until you resume.';
+    if(v.state==='sentfinal') text='Final notice sent. Dunwell will watch the thread for a reply.';
+    $('d-status').textContent=text;
+
+    $('d-steps').innerHTML=v.steps.map(function(s){
+      var date=s[0], kind=s[2];
+      if(v.state==='sentfinal' && kind==='next') kind='sent';
+      if((v.state==='paid'||v.state==='held') && kind!=='sent'){ kind='off'; }
+      return '<li class="'+kind+'"><time>'+date+'</time><span class="dot" aria-hidden="true"></span><span>'+s[1]+'</span></li>';
+    }).join('');
+
+    $('d-actions').innerHTML='';
+    if(v.state==='paid') return;
+    if(v.state==='approve') action('Approve and send',false,function(){v.state='sentfinal';});
+    if(v.state==='held') action('Resume',false,function(){v.state=v.before;});
+    else if(v.state!=='sentfinal') action('Pause',true,function(){v.before=v.state;v.state='held';});
+    action('Mark as paid',true,function(){v.state='paid';});
+  }
+  render();
+
+  /* ---------- emails ---------- */
+  var sign='Priya';
+  var stages=[
+    {when:'3 days before', name:'Heads-up',
+      subject:'INV-0412 is due on Friday',
+      warm:['Hi Tom,','Quick one: invoice INV-0412 for £8,400 (autumn campaign, phase two) falls due this Friday, 6 November.','If you need a PO number added or it has to go to someone else, tell me now and I’ll sort it.','Thanks,',sign],
+      direct:['Hi Tom,','Invoice INV-0412 for £8,400 is due on Friday 6 November. Bank details are on the invoice.','Please let me know today if anything would stop it being paid on time.','Thanks,',sign]},
+    {when:'1 day late', name:'First reminder',
+      subject:'Re: INV-0412, due last Friday',
+      warm:['Hi Tom,','I don’t think INV-0412 (£8,400) has come through yet. It was due on Friday, so it may just have missed a payment run.','Could you check and let me know when to expect it?','Thanks,',sign],
+      direct:['Hi Tom,','INV-0412 for £8,400 was due on 6 November and is unpaid.','Please send me the payment date.','Thanks,',sign]},
+    {when:'7 days late', name:'Second reminder',
+      subject:'Re: INV-0412, one week overdue',
+      warm:['Hi Tom,','Following up on INV-0412, now a week over. I know things get stuck in approval, so if it’s waiting on someone, could you point me to them?','I’ve attached the invoice again to save you digging.','Thanks,',sign],
+      direct:['Hi Tom,','INV-0412 (£8,400) is now seven days overdue.','Please pay it or confirm a date by Wednesday. If something is disputed, tell me what.','Regards,',sign]},
+    {when:'14 days late', name:'Firm follow-up',
+      subject:'INV-0412: two weeks overdue',
+      warm:['Hi Tom,','We’re now two weeks past due on INV-0412 and I haven’t heard anything, which isn’t like you.','Can you get it paid this week, or ring me if there’s a problem? We’d much rather agree a date than keep emailing.','Thanks,',sign],
+      direct:['Tom,','INV-0412 for £8,400 is 14 days overdue and my last two emails are unanswered.','Please pay by 27 November. After that we may add statutory interest and pause work on the account.','Regards,',sign]},
+    {when:'30 days late', name:'Final notice',
+      subject:'Final notice: INV-0412, £8,400',
+      warm:['Hi Tom,','I’m sorry to send this one. INV-0412 is now more than 30 days overdue.','If it isn’t paid by 15 December we’ll add statutory interest and the £70 late payment fee, and hold further work until the account is clear. If you’re having trouble paying, please say, and we can talk about instalments.',sign],
+      direct:['Tom,','This is a final notice for INV-0412, £8,400, due 6 November.','Pay in full by 15 December. Otherwise we will claim statutory interest and £70 compensation under the Late Payment of Commercial Debts (Interest) Act 1998, and refer the debt for recovery.',sign]}
+  ];
+  var stage=1, tone='warm';
+  stages.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='stage';
+    b.innerHTML='<b>'+s.name+'</b><span>'+s.when+'</span>';
+    b.addEventListener('click',function(){stage=i;renderMail();});
+    $('stages').appendChild(b);
+  });
+  function renderMail(){
+    var s=stages[stage];
+    Array.prototype.forEach.call($('stages').children,function(b,i){b.setAttribute('aria-pressed',i===stage);});
+    document.querySelectorAll('[data-tone]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===tone);});
+    $('m-subject').textContent=s.subject;
+    $('m-body').innerHTML=s[tone].map(function(p){return '<p>'+p+'</p>';}).join('');
+  }
+  document.querySelectorAll('[data-tone]').forEach(function(b){
+    b.addEventListener('click',function(){tone=b.dataset.tone;renderMail();});
+  });
+  renderMail();
+
+  /* ---------- interest ---------- */
+  function calc(){
+    var amt=+$('c-amt').value, days=+$('c-days').value, base=Math.max(0,Math.min(20,+$('c-base').value||0));
+    var rate=8+base, interest=amt*(rate/100)*days/365;
+    var fee=amt<1000?40:amt<10000?70:100;
+    $('o-amt').textContent=gbp(amt); $('o-days').textContent=days;
+    $('r-rate-label').textContent='Interest at '+rate+'% a year for '+days+(days===1?' day':' days');
+    $('r-int').textContent=gbp(interest,2);
+    $('r-fee').textContent=gbp(fee,2);
+    $('r-sum').textContent=gbp(interest+fee,2);
+  }
+  ['c-amt','c-days','c-base'].forEach(function(id){$(id).addEventListener('input',calc);});
+  calc();
+
+  /* ---------- signup (front end only) ---------- */
+  $('signup').addEventListener('submit',function(e){
+    e.preventDefault();
+    var i=$('email');
+    if(!i.value || !i.checkValidity()){ $('msg').textContent='Enter a full email address, like you@youragency.co.uk.'; i.setAttribute('aria-invalid','true'); i.focus(); return; }
+    i.removeAttribute('aria-invalid');
+    $('msg').textContent='This is a sample page, so no email was sent to '+i.value+'.';
+  });
+})();
+</script>
+</body>
+</html>

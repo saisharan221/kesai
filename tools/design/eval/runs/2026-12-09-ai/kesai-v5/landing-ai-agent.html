@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parley — support tickets, resolved end to end</title>
+<meta name="description" content="Parley is an AI agent that reads your docs and past tickets, then issues the refund or changes the plan itself. For SaaS support teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  Structure and mechanisms adapted from curated open-source homepages via Kesai:
+  - OpenStatus (AGPL-3.0, github.com/openstatusHQ/openstatus @ ba75f3f): the real product, built in code, as the hero. Pattern re-implemented, no code copied.
+  - Polar (Apache-2.0, github.com/polarsource/polar @ d4ec8af): live-loop and step-pipeline timings (22ms typing, 850ms steps, 2600ms hold), cross-fading grid cell.
+  All names, customers and figures on this page are fictional sample data.
+-->
+<style>
+:root{
+  --bg:#08090A; --s1:hsl(0 0% 6.5%); --s2:hsl(0 0% 9.5%); --s3:hsl(0 0% 13%);
+  --tx:hsl(0 0% 96%); --mu:hsl(0 0% 68%); --dim:hsl(0 0% 55%);
+  --line:rgb(255 255 255 / .08); --line2:rgb(255 255 255 / .14);
+  --acc:oklch(0.80 0.15 165); --acc-d:oklch(0.52 0.09 165); --tint:oklch(0.82 0.07 165);
+  --warn:oklch(0.80 0.13 80);
+  --ease:cubic-bezier(0.23,1,0.32,1); --rs:8px; --rl:16px; --ring:inset 0 0 0 1px var(--line); --ring2:0 0 0 1px var(--line2);
+  --pad:80px;
+  --f:'Hanken Grotesk',system-ui,sans-serif; --m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--m)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+@media(min-width:900px){:root{--pad:128px}}
+@media(min-width:1280px){:root{--pad:144px}}
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;height:60px;gap:36px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.logo svg{width:22px;height:22px}
+nav.top ul{display:flex;gap:24px;list-style:none;padding:0;font-size:14px;color:var(--mu)}
+nav.top ul a{display:block;padding:8px 0;transition:color 120ms}
+nav.top ul a:hover{color:var(--tx)}
+nav.top .sp{flex:1}
+nav.top .login{padding:8px 4px;font-size:14px;color:var(--mu);transition:color 120ms}
+nav.top .login:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--rl);font-size:14px;font-weight:500;transition:transform 150ms var(--ease),background-color 150ms,box-shadow 150ms}
+.btn:active{transform:scale(.99)}
+.btn.pri{background:var(--tx);color:#0a0a0a}
+.btn.pri:hover{background:#fff}
+.btn.ghost{color:var(--mu)}
+.btn.ghost:hover{color:var(--tx)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:clamp(44px,5vw,72px);overflow-x:clip}
+.hero .spot{position:absolute;left:50%;top:40px;width:400px;height:400px;margin-left:-200px;background:radial-gradient(50% 50%,rgb(255 255 255 / .04),transparent 90%);pointer-events:none}
+.hero-copy{position:relative;text-align:center;max-width:1000px;margin-inline:auto}
+h1{font-weight:300;font-size:clamp(36px,4.6vw,60px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1 .w{display:inline-block;animation:word .3s ease-out both;animation-delay:calc(var(--i)*50ms)}
+@keyframes word{from{opacity:0;transform:translateY(20px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes appear{0%{opacity:0;transform:translateY(1rem);filter:blur(.5rem)}50%{filter:blur(0)}100%{opacity:1;transform:none}}
+.ap{animation:appear .6s ease-out both}
+.lede{margin-top:20px;font-size:18px;color:var(--mu);max-width:720px;margin-inline:auto;animation-delay:100ms}
+.ask{margin:28px auto 0;max-width:640px;animation-delay:300ms}
+.ask form{display:flex;align-items:center;gap:8px;height:56px;padding:0 8px 0 20px;background:var(--s1);border-radius:var(--rl);box-shadow:var(--ring2);transition:box-shadow 200ms}
+.ask form:focus-within{box-shadow:0 0 0 1px var(--acc)}
+.ask input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--tx);font:400 16px var(--f)}
+.ask input::placeholder{color:var(--dim)}
+.ask input:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+.ask .go{height:44px;padding:0 20px;border-radius:var(--rl);background:var(--tx);color:#0a0a0a;font-weight:500;font-size:14px;transition:transform 150ms var(--ease),background-color 150ms}
+.ask .go:hover{background:#fff}.ask .go:active{transform:scale(.98)}
+.tries{display:flex;gap:4px 20px;justify-content:center;flex-wrap:wrap;margin-top:16px;font:400 14px var(--f);color:var(--mu)}
+.tries button{color:var(--tx);padding:4px 0;min-height:28px;transition:color 120ms;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.tries button:hover{color:var(--tx)}
+
+.stage{position:relative;width:min(1120px,100% - 32px);margin:clamp(28px,3.4vw,44px) auto 0;animation-delay:700ms}
+.horizon{position:absolute;left:50%;bottom:-170px;width:1416px;max-width:none;height:768px;margin-left:-708px;pointer-events:none;
+  background:radial-gradient(52.5% 57.5% at 50% 100%,rgb(8 9 10 / 0) 0%,rgb(8 9 10 / .5) 100%),linear-gradient(#08090A 10%,var(--tint) 100%);
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect;
+  animation:rise 1.2s var(--ease) 1.1s both;will-change:transform}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.frame{position:relative;border-radius:var(--rl);background:var(--s1);box-shadow:0 0 0 1px var(--line2),0 32px 64px rgb(0 0 0 / .5);overflow:hidden}
+.frame::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:3;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .45) 50%,transparent)}
+
+/* the product */
+.app{display:grid;grid-template-columns:176px 288px 1fr 232px;height:600px;font-size:12px;line-height:1.4;color:var(--tx)}
+.app *{min-width:0}
+.sb{border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:2px;background:hsl(0 0% 5%)}
+.ws{display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:500;font-size:14px}
+.mk{display:grid;place-items:center;width:20px;height:20px;border-radius:var(--rs);background:var(--s3);font:500 12px var(--m);color:var(--tx);flex:none}
+.srch{display:flex;align-items:center;gap:8px;height:32px;margin:0 0 8px;padding:0 8px;border-radius:var(--rs);background:var(--s2);color:var(--dim)}
+.srch span:last-child{margin-left:auto;font:400 12px var(--m)}
+.si{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:var(--rs);color:var(--mu)}
+.si svg{width:14px;height:14px;flex:none;opacity:.8}
+.si b{margin-left:auto;font:400 12px var(--f);color:var(--dim);font-weight:400}
+.si.on{background:var(--s3);color:var(--tx)}
+.sgl{margin:12px 8px 4px;font:400 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.sb .agent{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--rs);background:var(--s2);color:var(--mu);font-size:12px}
+.live-t{color:var(--acc);font-weight:500}
+
+
+
+.lst{border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.tb{display:flex;align-items:center;gap:16px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.tb .tab{color:var(--dim);transition:color 120ms}.tb .tab.on{color:var(--tx)}
+.tb .cnt{margin-left:auto;font:400 12px var(--f);color:var(--mu)}
+.rows{flex:1;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 16px;border-bottom:1px solid var(--line);height:57px;align-content:center}
+.row.on{background:var(--s2)}
+.row.new{animation:rowin .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rowin{from{opacity:0;transform:translateY(-8px)}}
+.row .n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{font:400 12px var(--f);color:var(--dim);text-align:right}
+.row .s{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .st{font:400 12px var(--f);text-align:right;color:var(--mu);display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.st.ok{color:var(--acc)}.st.rvw{color:var(--warn)}
+.sp12{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--tx);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.thr{display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--line)}
+.thr .hd{display:flex;align-items:center;gap:12px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.thr .hd strong{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr .hd span{font:400 12px var(--f);color:var(--dim);margin-left:auto;white-space:nowrap}
+.thb{flex:1;padding:16px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.msg{padding:12px;border-radius:var(--rs);background:var(--s2);color:#e6e6e6;font-size:14px;line-height:1.5;min-height:60px}
+.msg small{display:block;font:400 12px var(--m);color:var(--dim);margin-bottom:4px}
+.caret::after{content:"";display:inline-block;width:1px;height:12px;margin-left:1px;background:var(--tx);vertical-align:-2px}
+.trace{display:flex;flex-direction:column;border-block:1px solid var(--line)}
+.stp{display:grid;grid-template-columns:16px 96px 1fr;gap:8px;align-items:start;padding:8px 4px;border-bottom:1px solid var(--line);color:var(--dim);min-height:36px;transition:color 200ms}
+.stp:last-child{border:0}
+.stp .ic{width:14px;height:14px;margin-top:1px;display:grid;place-items:center}
+.stp .ic i{width:8px;height:2px;background:var(--s3)}
+.stp .lb{font:500 12px var(--f);padding-top:1px}
+.stp .vl{color:transparent;transition:color 300ms}
+.stp.run{color:var(--tx)}.stp.run .lb{color:var(--tx)}
+.stp.done{color:var(--mu)}.stp.done .vl{color:#d8d8d8}
+.stp.done .ic svg{color:var(--acc)}
+.stp.new .vl{animation:appear .36s cubic-bezier(.2,.8,.2,1) both}
+.act{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--rs);background:oklch(0.80 0.15 165 / .09);box-shadow:inset 0 0 0 1px oklch(0.80 0.15 165 / .28);min-height:46px;transition:opacity 300ms}
+.act.off{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+.act b{font-weight:500;font-size:14px}.act .u{margin-left:auto;font:400 12px var(--m);color:var(--mu);padding:4px 8px;border-radius:var(--rs);box-shadow:inset 0 0 0 1px var(--line2)}
+.rep{padding:12px 0 0;color:#cfcfcf;font-size:12px;line-height:1.5;min-height:72px;transition:color 300ms}
+.rep small{display:block;font:400 12px var(--m);color:var(--dim);margin-bottom:4px}
+.rep.off,.rep.off small{color:var(--dim)}
+.thf{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-top:1px solid var(--line);font:400 12px var(--f);color:var(--mu);flex:none}
+.thf .ok{color:var(--acc)}
+
+.ctx{padding:16px 16px;display:flex;flex-direction:column;gap:16px;background:hsl(0 0% 5%);overflow:hidden}
+.ctx .who{display:flex;gap:12px;align-items:center}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font:500 12px var(--m);flex:none}
+.ctx dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0}
+.ctx dt{color:var(--dim)}.ctx dd{margin:0;text-align:right;font-size:12px;color:#d0d0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx .lbl{font:400 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;font-weight:400}
+.src{display:flex;flex-direction:column;gap:4px;min-height:96px}
+.src div{color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:appear .36s cubic-bezier(.2,.8,.2,1) both}
+.src div::before{content:"↳ ";color:var(--dim)}
+.fade-o{opacity:0;transition:opacity .5s}
+
+/* logos */
+.logos{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;padding:clamp(72px,8vw,120px) 0 0;color:var(--dim)}
+.logos span{display:flex;align-items:center;gap:8px;font-weight:500;font-size:16px;letter-spacing:-.01em;transition:color 150ms}
+.logos span:hover{color:var(--mu)}
+.logos svg{width:20px;height:20px}
+
+/* ---------- section scaffolding ---------- */
+section.s{position:relative;padding:var(--pad) 0 0}
+.idx{display:flex;align-items:center;gap:16px;font:400 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:28px}
+.idx::after{content:"";flex:1;height:1px;background:var(--line);}
+.idx i{width:8px;height:8px;border:1px solid var(--dim);order:3}
+.idx::after{order:2}
+h2{font-weight:300;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:640px;text-wrap:balance}
+.sub{margin-top:16px;color:var(--mu);max-width:520px}
+.js .rv{opacity:0;transition:opacity 1s ease-out}
+.js .rv.in{opacity:1}
+
+/* ---------- gallery ---------- */
+.gal{overflow:hidden}
+.gal .head{margin-bottom:56px}
+.mq{display:flex;flex-direction:column;gap:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;align-items:flex-start;animation:mq 70s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:80s}
+.mq:hover .track,.mq.off .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cd{flex:none;border-radius:var(--rl);background:var(--s1);box-shadow:var(--ring);padding:16px;display:flex;flex-direction:column;gap:12px;transition:box-shadow 150ms,transform 300ms var(--ease)}
+.cd:hover{box-shadow:inset 0 0 0 1px var(--line2);transform:translateY(-2px)}
+.cd.dk{width:340px}.cd.dk.l{width:380px}.cd.dk.s{width:300px}
+.cd.ph{width:208px;padding:16px 12px}.cd.ph.t{width:224px}
+.cd .top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+.cd .top b{color:var(--tx);font-weight:500}
+.cd .top .t{margin-left:auto;font:400 12px var(--f);color:var(--dim)}
+.cd .sj{font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.cd p{font-size:14px;color:var(--mu);line-height:1.45}
+.cd .res{margin-top:8px;display:flex;align-items:center;gap:8px;font:400 12px var(--f);color:var(--acc)}
+.cd .res em{margin-left:auto;font-style:normal;color:var(--dim)}
+.cd .res svg{width:13px;height:13px;flex:none}
+.bub{font-size:12px;line-height:1.5}
+.bub.c{color:var(--mu)}
+.bub.p{color:var(--tx);padding-top:8px;border-top:1px solid var(--line)}
+.cd.ph .chip{margin-top:8px;display:flex;gap:8px;align-items:center;font:400 12px var(--f);color:var(--acc)}
+.cd.ph .chip em{margin-left:auto;font-style:normal;color:var(--dim)}
+.cd.ph .notch{align-self:center;width:44px;height:4px;border-radius:2px;background:var(--s3);margin-bottom:2px}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.bc{position:relative;border-radius:var(--rl);background:var(--s1);box-shadow:var(--ring);overflow:hidden;transition:box-shadow 150ms}
+.bc:hover{box-shadow:inset 0 0 0 1px var(--line2)}
+.bc h3{font-weight:400;font-size:20px;letter-spacing:-.015em;line-height:1.25}
+.bc p{color:var(--mu);font-size:14px;margin-top:8px}
+.globe{grid-column:span 8;min-height:520px;background:linear-gradient(180deg,hsl(0 0% 4%) 5%,oklch(0.36 0.07 195) 130%)}
+.globe .cp{position:relative;z-index:2;padding:28px 28px 0;max-width:420px}
+.globe canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%}
+.globe .cap{position:absolute;z-index:3;left:28px;bottom:28px;padding:12px 16px;border-radius:var(--rs);background:hsl(0 0% 6% / .92);box-shadow:inset 0 0 0 1px var(--line2);font:400 12px/1.5 var(--f);color:var(--mu)}
+.globe .cap b{color:var(--tx);font-weight:500;display:block;font-size:12px}
+.integ{grid-column:span 4;padding:28px;display:flex;flex-direction:column}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:24px -28px 0;background:var(--line);border-block:1px solid var(--line)}
+.ig span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px;background:var(--s1);font-size:12px;color:var(--mu);transition:background-color 200ms,color 150ms}
+.ig span:hover{background:var(--s2);color:var(--tx)}
+.ig i{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--rs);background:var(--s3);font:500 13px var(--m);font-style:normal;color:var(--tx)}
+.ig span:hover i{animation:bounce .4s ease-out}
+@keyframes bounce{0%{transform:none}40%{transform:translateY(-4px)}70%{transform:translateY(1px)}100%{transform:none}}
+.integ .ev{margin-top:auto;padding-top:20px;font:400 12px/1.5 var(--f);color:var(--mu);display:flex;gap:8px;align-items:center;min-height:50px}
+.guar{grid-column:span 12;display:grid;grid-template-columns:repeat(3,1fr)}
+.g{padding:28px;position:relative;transition:background-color 200ms}
+.g+.g{box-shadow:inset 1px 0 0 var(--line)}
+.g:hover{background:var(--s2)}
+.g .no{font:400 12px var(--m);color:var(--dim);margin-bottom:20px;display:block}
+.g .strip{margin-top:24px;height:40px;display:flex;align-items:center;gap:12px;font:400 12px var(--f);color:var(--mu)}
+.bar{position:relative;flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.bar i{position:absolute;inset:0;width:0;background:var(--acc);border-radius:3px;transition:width 1.2s var(--ease)}
+.bar i.w{background:var(--warn)}
+.lg{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lg u{text-decoration:none;padding:4px 8px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mu)}
+
+/* ---------- proof ---------- */
+.proof .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:64px}
+.q{font-size:20px;line-height:1.45;font-weight:300;letter-spacing:-.01em;color:#dcdcdc}
+.q cite{display:flex;gap:12px;align-items:center;margin-top:20px;font:400 13px var(--f);color:var(--mu);font-style:normal}
+.cmp{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.15fr;align-items:stretch;position:relative}
+.cmp>*{padding:24px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-bottom:1px solid var(--line)}
+.cmp .lab{color:var(--mu);font-size:14px}
+.cmp .hd{font:400 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);justify-content:flex-end;min-height:72px}
+.cmp .hd.me{color:var(--acc)}
+.cmp .me{background:var(--s1);box-shadow:inset 1px 0 0 var(--line2),inset -1px 0 0 var(--line2);position:relative;z-index:2}
+.cmp .me.first{border-radius:var(--rl) var(--rl) 0 0;box-shadow:inset 0 0 0 1px var(--acc);border-bottom:1px solid var(--line);background:linear-gradient(180deg,oklch(0.80 0.15 165 / .08),var(--s1) 70%)}
+.cmp .me.last{border-radius:0 0 var(--rl) var(--rl);border-bottom:0;box-shadow:inset 1px 0 0 var(--acc),inset -1px 0 0 var(--acc),inset 0 -1px 0 var(--acc)}
+.cmp .me.mid{box-shadow:inset 1px 0 0 var(--acc),inset -1px 0 0 var(--acc)}
+.cmp .last-r{border-bottom:0}
+.v{display:flex;align-items:baseline;gap:8px;font-size:16px;font-variant-numeric:tabular-nums}
+.v b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+.v small{color:var(--dim);font-size:12px}
+.mb{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;width:100%}
+.mb i{display:block;height:100%;width:0;border-radius:4px;background:var(--dim);transition:width .7s var(--ease)}
+.me .mb{background:var(--s3)}.me .mb i{background:var(--acc)}
+.cmp.in .mb i{width:max(var(--w),20px)}
+.cmp>*{opacity:0;transform:translateY(6px);transition:opacity .5s ease-out,transform .5s ease-out;transition-delay:calc(var(--r)*80ms)}
+.cmp.in>*{opacity:1;transform:none}
+.nogo{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px}
+.ck{color:var(--acc)}
+.note{margin-top:24px;font:400 12px var(--f);color:var(--dim)}
+
+/* ---------- numbers ---------- */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.nums .n{font-weight:300;font-size:clamp(52px,7vw,88px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums .n small{font-size:.45em;letter-spacing:0;color:var(--mu)}
+.nums .l{margin-top:12px;font-size:14px;color:var(--mu)}
+.art{margin-top:56px}
+.art svg{display:block;width:100%;height:auto}
+.art .cap{margin-top:16px;display:flex;justify-content:space-between;font:400 12px var(--f);color:var(--dim)}
+.art rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.art.in rect{transform:scaleY(1);transition:transform .6s var(--ease);transition-delay:calc(var(--k)*4ms)}
+
+/* ---------- closer ---------- */
+.close{position:relative;margin-top:var(--pad);background:#f4f4f2;color:#0b0b0b;padding:var(--pad) 0 0;overflow:hidden}
+.close .in{position:relative;z-index:2;text-align:center;padding-bottom:clamp(120px,14vw,200px)}
+.close h2{margin-inline:auto;color:#0b0b0b}
+.close .ask{margin-top:32px}
+.close .ask form{background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / .14)}
+.close .ask form:focus-within{box-shadow:0 0 0 1px #0b8a5c}
+.close .ask input{color:#0b0b0b}.close .ask input::placeholder{color:#666}.close .ask input:focus-visible{outline-color:#0b8a5c}
+.close .ask .go{background:#0b0b0b;color:#fff}.close .ask .go:hover{background:#222}
+.close .tries,.close .tries button{color:#6a6a6a}.close .tries button:hover{color:#0b0b0b}
+.band{position:absolute;left:0;right:0;bottom:0;height:240px;z-index:1;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 100%,var(--tint) 0%,oklch(0.82 0.07 165 / .5) 40%,transparent 100%);
+  -webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.close .idx{color:#555;justify-content:center}.close .idx::after{display:none}
+.echo{margin-top:16px;min-height:20px;font:400 14px var(--f);color:#3a3a3a}
+
+footer{background:var(--bg);padding:56px 0 44px;font-size:14px;color:var(--mu)}
+footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer .cols{display:flex;gap:64px;flex-wrap:wrap}
+footer .lbl{font:400 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;font-weight:400}
+footer a{display:block;padding:4px 0;min-height:28px;transition:color 120ms}footer a:hover{color:var(--tx)}
+footer .fine{width:100%;border-top:1px solid var(--line);padding-top:24px;font:400 12px var(--f);color:var(--dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .app{grid-template-columns:150px 250px 1fr}.ctx{display:none}
+  .globe{grid-column:span 12}.integ{grid-column:span 12}
+  .ig{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:860px){
+  nav.top ul,nav.top .login{display:none}
+  .app{grid-template-columns:1fr;height:620px}.sb,.lst{display:none}.thr{border:0}
+  .guar{grid-template-columns:1fr}.g+.g{box-shadow:inset 0 1px 0 var(--line)}
+  .proof .top{grid-template-columns:1fr;gap:32px}
+  .cmp{grid-template-columns:repeat(3,1fr)}.cmp>*{padding:16px 8px}.cmp .hd:first-child{display:none}.cmp .lab{grid-column:1/-1;border-bottom:0;padding-bottom:0}.cmp .hd{min-height:48px}.v b{font-size:16px}.nogo{font-size:12px;align-items:flex-start;flex-direction:column;gap:4px}
+  .nums{grid-template-columns:1fr;gap:32px}
+  .ig{grid-template-columns:repeat(3,1fr)}
+  .globe{min-height:440px}.globe canvas{height:62%}
+  .horizon{bottom:-250px}.logos{padding-top:112px}
+  footer .cols{gap:40px}
+}
+@media (hover:none),(max-width:560px){.tries button{min-height:44px;padding:12px 4px}footer a{min-height:44px;padding:12px 0}nav.top .login{padding:12px 4px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1}.art rect{transform:none}.cmp>*{opacity:1;transform:none}.cmp .mb i{width:max(var(--w),20px)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Parley home">
+      <svg viewBox="0 0 22 22" fill="none"><rect x="1" y="1" width="20" height="20" rx="6" fill="#F5F5F5"/><path d="M6.5 15.5V6.5h5a3 3 0 010 6h-5" stroke="#08090A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.8" cy="15.2" r="1.6" fill="oklch(0.62 0.15 165)"/></svg>
+      Parley
+    </a>
+    <ul>
+      <li><a href="#gallery">Product</a></li>
+      <li><a href="#proof">Customers</a></li>
+      <li><a href="#platform">Security</a></li>
+      <li><a href="#docs">Docs</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="login" href="#login">Log in</a>
+    <a class="btn pri" href="#try">Book a pilot</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="spot" data-signature aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 aria-label="Support tickets, resolved end to end.">
+        <span class="w" style="--i:0" aria-hidden="true">Support</span> <span class="w" style="--i:1" aria-hidden="true">tickets,</span> <span class="w" style="--i:2" aria-hidden="true">resolved</span> <span class="w" style="--i:3" aria-hidden="true">end</span> <span class="w" style="--i:4" aria-hidden="true">to</span> <span class="w" style="--i:5" aria-hidden="true">end.</span>
+      </h1>
+      <p class="lede ap">Parley reads your docs and past tickets, then issues the refund or changes the plan itself.</p>
+      <div class="ask ap" id="try">
+        <form data-ask autocomplete="off">
+          <input type="text" aria-label="Paste a customer ticket" placeholder="“We were charged twice for the annual plan…”" maxlength="220">
+          <button class="go" type="submit">Resolve it</button>
+        </form>
+        <div class="tries"><span>or try</span><button type="button" data-fill="refund">a refund</button><button type="button" data-fill="plan">a downgrade</button><button type="button" data-fill="sso">a login loop</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage ap">
+    <div class="horizon" data-signature aria-hidden="true"></div>
+    <figure class="frame" data-mock aria-label="Parley inbox resolving a refund ticket">
+      <div class="app" id="app">
+        <aside class="sb">
+          <div class="ws"><span class="mk">TP</span>Tidepool<span class="mono" style="margin-left:auto;color:var(--dim);font-size:12px">⌄</span></div>
+          <div class="srch"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="5" r="3.5"/><path d="M8 8l3 3"/></svg><span>Search</span><span>⌘K</span></div>
+          <a class="si on"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 8.5l2-5h7l2 5v3h-11z"/><path d="M1.5 8.5h3l1 1.5h3l1-1.5h3"/></svg>Inbox<b>128</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 7.5l3 3 6-7"/></svg>Resolved<b>1,284</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.5"/><circle cx="7" cy="10" r=".4"/></svg>Needs review<b>7</b></a>
+          <div class="sgl">Actions</div>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 5h10M2 9h10M5 2l-3 3 3 3M9 6l3 3-3 3"/></svg>Refunds<b>96</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10l3-3 2 2 5-5"/></svg>Plan changes<b>41</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2.5" width="10" height="9" rx="1.5"/><path d="M2 6h10"/></svg>Invoices<b>58</b></a>
+          <div class="sgl">Knowledge</div>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 2h6l2 2v8H3z"/><path d="M5 7h4M5 9.5h4"/></svg>Docs index<b>412</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3h10v6H6l-3 2.5V9H2z"/></svg>Past tickets<b>31k</b></a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h8M7 3v8"/></svg>Rules &amp; limits</a>
+          <a class="si"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 11V6M6 11V3M10 11V8"/></svg>Analytics</a>
+          <div class="agent"><span class="live-t">Live</span>&nbsp;on 4 of 4 channels</div>
+        </aside>
+        <div class="lst">
+          <div class="tb"><span class="tab on">All</span><span class="tab">Parley</span><span class="tab">Review</span><span class="cnt" id="cnt">1,284 resolved today</span></div>
+          <div class="rows" id="rows"></div>
+        </div>
+        <div class="thr">
+          <div class="hd"><strong id="subj"></strong><span id="tid"></span></div>
+          <div class="thb">
+            <div class="msg" id="msg"></div>
+            <div class="trace" id="trace"></div>
+            <div class="act off" id="act"></div>
+            <div class="rep off" id="rep"></div>
+          </div>
+          <div class="thf" id="thf"></div>
+        </div>
+        <aside class="ctx" id="ctx"></aside>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="logos" aria-label="Teams using Parley (sample)">
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v12h14"/><path d="M7 12l4-4 3 3 3-4"/></svg>Ledgerline</span>
+      <span><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.6"/></svg>Halcyon</span>
+      <span><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 16L10 3l8 13z"/></svg>Northbeam</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="4"/><path d="M7 10h6"/></svg>Corvid</span>
+      <span><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" opacity=".5"/><rect x="3" y="11" width="6" height="6" rx="1.5" opacity=".5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>Tallow</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15c3-9 5-9 7 0s4 9 7 0"/></svg>Meridian</span>
+    </div>
+  </div>
+</header>
+
+<!-- 01 gallery -->
+<section class="s gal rv" id="gallery">
+  <div class="wrap head">
+    <div class="idx"><span>01 Resolved</span><i></i></div>
+    <h2>Twelve tickets, closed this morning.</h2>
+    <p class="sub">Each one read the docs, checked the account, took the action and wrote back. Sample data from a private beta.</p>
+  </div>
+  <div class="mq" id="mq">
+    <div class="track" id="rowA"></div>
+    <div class="track rev" id="rowB"></div>
+  </div>
+</section>
+
+<!-- 02 platform bento -->
+<section class="s rv" id="platform">
+  <div class="wrap">
+    <div class="idx"><span>02 Platform</span><i></i></div>
+    <h2>Plugged into the tools that hold the money.</h2>
+    <div class="bento">
+      <div class="bc globe">
+        <div class="cp"><h3>Working in 14 languages, around the clock.</h3><p>Replies match the customer’s language and your tone guide.</p></div>
+        <canvas id="globe" data-signature aria-hidden="true"></canvas>
+        <div class="cap" id="cap"><b>Lisbon, refund issued</b>2s ago, €48.00 to Visa ••1190</div>
+      </div>
+      <div class="bc integ">
+        <h3>Reads and writes where you already work.</h3>
+        <div class="ig" id="ig"></div>
+        <div class="ev" id="ev"></div>
+      </div>
+      <div class="bc guar">
+        <div class="g"><h3>Refunds over $500 wait for a person.</h3>
+          <div class="strip" data-strip="limit"><span>$240</span><div class="bar"><i></i></div><span>$500</span></div></div>
+        <div class="g"><h3>Every action is logged and can be undone.</h3>
+          <div class="strip" data-strip="log"><span class="lg">14:02:11 <b style="color:var(--tx);font-weight:500">refund.create</b> <u>Undo</u></span></div></div>
+        <div class="g"><h3>Under 85% confidence, it hands over with notes.</h3>
+          <div class="strip" data-strip="conf"><span id="cv">91%</span><div class="bar"><i></i></div><span class="lg" id="cs">Answers</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 proof -->
+<section class="s proof rv" id="proof">
+  <div class="wrap">
+    <div class="idx"><span>03 In production</span><i></i></div>
+    <div class="top">
+      <h2>Ledgerline closes seven in ten tickets without a person.</h2>
+      <blockquote class="q">“The other three land in our queue with the case already written up. My team went from triage to judgement calls.”
+        <cite><span class="av mono" style="width:32px;height:32px;background:oklch(0.34 0.05 160);color:oklch(0.9 0.04 160)">DO</span>Dana Okafor, Head of Support, Ledgerline</cite></blockquote>
+    </div>
+    <div class="cmp" id="cmp">
+      <div class="hd" style="--r:0"></div>
+      <div class="hd" style="--r:0">Their team, before</div>
+      <div class="hd" style="--r:0">A chatbot</div>
+      <div class="hd me first" style="--r:0;align-items:flex-start;padding-top:24px">Parley</div>
+
+      <div class="lab" style="--r:1">Time to resolve</div>
+      <div style="--r:1"><div class="v"><b>11h 20m</b></div><div class="mb" style="--w:100%"><i></i></div></div>
+      <div style="--r:1"><div class="v"><b>3h 05m</b></div><div class="mb" style="--w:27%"><i></i></div></div>
+      <div class="me mid" style="--r:1"><div class="v"><b>41s</b></div><div class="mb" style="--w:1.5%"><i></i></div></div>
+
+      <div class="lab" style="--r:2">Cost per ticket</div>
+      <div style="--r:2"><div class="v"><b>$6.80</b></div><div class="mb" style="--w:100%"><i></i></div></div>
+      <div style="--r:2"><div class="v"><b>$3.10</b></div><div class="mb" style="--w:46%"><i></i></div></div>
+      <div class="me mid" style="--r:2"><div class="v"><b>$0.62</b></div><div class="mb" style="--w:9%"><i></i></div></div>
+
+      <div class="lab" style="--r:3">Closed without a person</div>
+      <div style="--r:3"><div class="v"><b>0%</b></div><div class="mb" style="--w:0%"><i></i></div></div>
+      <div style="--r:3"><div class="v"><b>22%</b></div><div class="mb" style="--w:22%"><i></i></div></div>
+      <div class="me mid" style="--r:3"><div class="v"><b>71%</b></div><div class="mb" style="--w:71%"><i></i></div></div>
+
+      <div class="lab last-r" style="--r:4">Can issue a refund</div>
+      <div class="last-r" style="--r:4"><div class="nogo"><svg class="ck" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Yes, by hand</div></div>
+      <div class="last-r" style="--r:4"><div class="nogo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>Links to a form</div></div>
+      <div class="me last" style="--r:4"><div class="nogo" style="color:var(--tx)"><svg class="ck" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Yes, within limits</div></div>
+    </div>
+    <p class="note">Ledgerline, 38,000 tickets a month, 90-day pilot. Sample figures.</p>
+  </div>
+</section>
+
+<!-- 04 numbers -->
+<section class="s rv" id="numbers">
+  <div class="wrap">
+    <div class="idx"><span>04 Scale</span><i></i></div>
+    <h2>Private beta, ten months in.</h2>
+    <div class="nums">
+      <div><div class="n" data-count="214806">0</div><div class="l">tickets resolved end to end</div></div>
+      <div><div class="n"><span data-count="41">0</span><small>s</small></div><div class="l">median time to resolution</div></div>
+      <div><div class="n"><span data-count="93.2" data-dec="1">0</span><small>%</small></div><div class="l">of customers confirmed the fix</div></div>
+    </div>
+    <div class="art" id="art">
+      <svg id="bars" viewBox="0 0 1200 320" preserveAspectRatio="none" role="img" aria-label="Tickets resolved per day, March to December 2026, rising from about 40 to about 2,100"><defs><linearGradient id="bg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="oklch(0.80 0.15 165)" stop-opacity=".08"/><stop offset=".6" stop-color="oklch(0.80 0.15 165)" stop-opacity=".7"/><stop offset="1" stop-color="oklch(0.88 0.08 165)"/></linearGradient></defs></svg>
+      <div class="cap"><span>Tickets resolved per day, one bar a day, sample data</span><span>Mar 2 → Dec 8, 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 closer -->
+<section class="close" id="pricing">
+  <div class="wrap in">
+    <div class="idx"><span>05 Your queue</span></div>
+    <h2>Paste a ticket from your own queue.</h2>
+    <div class="ask">
+      <form data-ask data-close autocomplete="off">
+        <input type="text" aria-label="Paste a customer ticket" placeholder="“Can I move to the monthly plan before the 14th?”" maxlength="220">
+        <button class="go" type="submit">Resolve it</button>
+      </form>
+      <div class="tries"><span>Nothing is sent to a real account.</span></div>
+      <div class="echo" id="echo" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="band" data-signature aria-hidden="true"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="color:var(--tx)"><svg viewBox="0 0 22 22" fill="none"><rect x="1" y="1" width="20" height="20" rx="6" fill="#F5F5F5"/><path d="M6.5 15.5V6.5h5a3 3 0 010 6h-5" stroke="#08090A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.8" cy="15.2" r="1.6" fill="oklch(0.62 0.15 165)"/></svg>Parley</a>
+      <p style="margin-top:12px;max-width:260px">Support that finishes the job.</p>
+    </div>
+    <div class="cols">
+      <div><div class="lbl">Product</div><a href="#gallery">Resolved tickets</a><a href="#platform">Integrations</a><a href="#pricing">Pricing</a></div>
+      <div><div class="lbl">Trust</div><a href="#platform">Limits &amp; audit log</a><a href="#security">Security</a><a href="#dpa">Data processing</a></div>
+      <div><div class="lbl">Company</div><a href="#docs">Docs</a><a href="#changelog">Changelog</a><a href="#contact">Contact</a></div>
+    </div>
+    <p class="fine">© 2026 Parley Labs, Inc. Every customer, name and figure on this page is fictional sample data.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const hue = n => 150 + [...n].reduce((a, c) => a + c.charCodeAt(0) * 7, 0) % 50;
+const avs = n => `background:oklch(0.34 0.05 ${hue(n)});color:oklch(0.9 0.04 ${hue(n)})`;
+const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 7.5l3 3 6-7"/></svg>';
+
+/* ---------- reveal once ---------- */
+const rvIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv').forEach(el => rvIO.observe(el));
+
+/* ---------- scroll depth for the horizon ---------- */
+const hz = $('.horizon');
+if (!RM) {
+  let tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => { tick = false; const s = Math.min(scrollY, 1200); hz.style.setProperty('translate', '0 ' + (s * 0.05) + 'px'); });
+  }, { passive: true });
+}
+
+/* ================= HERO PRODUCT ================= */
+const STEPS = ['Read docs', 'Past tickets', 'Account', 'Policy', 'Action', 'Reply'];
+const SCN = {
+  refund: {
+    id: '#48,311', subj: 'Charged after cancelling', who: 'Priya Raman', co: 'Halcyon Labs', ini: 'PR', plan: 'Team, annual', mrr: '$240 / yr', seats: '0 of 10 used', since: 'Mar 2025', tix: 4,
+    msg: 'Hi, we were charged $240 for the annual plan yesterday but we cancelled last week. Could you refund it?',
+    v: ['Billing › Refund policy, 3 pages', '#47,902 and #46,318, both refunded', 'ch_3Pq81, $240.00, 1 day ago', '30-day window ✓, under $500 limit ✓', 'Refund $240.00 → Visa ••4242', 'Sent in English, 94% confidence'],
+    src: ['Refund policy', 'Cancellation FAQ', 'Ticket #47,902'], act: 'Refund $240.00 to Visa ••4242', t: '38s',
+    reply: 'Hi Priya, you cancelled on Dec 1, so I’ve refunded the $240.00 to your Visa ending 4242. It lands in 5 to 10 days. Your workspace stays open until Dec 31.'
+  },
+  plan: {
+    id: '#48,312', subj: 'Moving down to Starter', who: 'Marcus Webb', co: 'Northbeam', ini: 'MW', plan: 'Team, monthly', mrr: '$144 / mo', seats: '4 of 12 used', since: 'Jan 2024', tix: 9,
+    msg: 'We’re down to four people now. Can we move from Team to Starter before the next invoice on the 14th?',
+    v: ['Plans › Downgrades, 2 pages', '#47,310, downgrade approved', 'Team, 12 seats, 4 active', 'Allowed any time, credit $96.00', 'Team → Starter on Dec 14', 'Sent in English, 96% confidence'],
+    src: ['Downgrade rules', 'Proration guide', 'Ticket #47,310'], act: 'Change plan Team → Starter, credit $96.00', t: '52s',
+    reply: 'Hi Marcus, done. You’ll be on Starter from Dec 14, and the unused $96.00 comes off your next invoice. Eight idle seats are released.'
+  },
+  sso: {
+    id: '#48,313', subj: 'Sign-in loops back', who: 'Ines Duarte', co: 'Corvid', ini: 'ID', plan: 'Business with SSO', mrr: '$890 / mo', seats: '61 of 75 used', since: 'Sep 2023', tix: 17,
+    msg: 'Our SSO login keeps sending people back to the sign-in page. Nothing changed on our side.',
+    v: ['Security › SAML setup, 4 pages', '#45,880, fixed by new certificate', 'SAML on, cert expired 3 days ago', 'Admin must upload metadata', 'Send steps to workspace admin', 'Sent in English, 91% confidence'],
+    src: ['SAML setup', 'Certificate renewal', 'Ticket #45,880'], act: 'Email renewal steps to the workspace admin', t: '29s',
+    reply: 'Hi Ines, your identity provider’s certificate expired on Dec 6. Upload the new metadata under Settings › Security › SAML and sign-in will work again. I’ve sent the steps to your admin too.'
+  }
+};
+const KEYS = Object.keys(SCN);
+function classify(t) {
+  t = t.toLowerCase();
+  if (/refund|charged|charge|money back|double|billed/.test(t)) return 'refund';
+  if (/plan|downgrade|upgrade|seat|cancel|switch|monthly|annual/.test(t)) return 'plan';
+  return 'sso';
+}
+const BASE = [
+  ['Tomás Arroyo', 'Export stuck at 80%', 'Resolved', 'ok', '1m'],
+  ['Jun Takeda', 'Add VAT number to invoice', 'Resolved', 'ok', '2m'],
+  ['Leah Brandt', 'Refund over $500, annual', 'Review', 'rvw', '4m'],
+  ['Sofia Marin', 'Webhook returns 410', 'Resolved', 'ok', '6m'],
+  ['Omar Haddad', 'Pause until February', 'Resolved', 'ok', '9m'],
+  ['Chloe Winter', 'Contract and DPA request', 'Review', 'rvw', '11m'],
+  ['Ravi Menon', 'Seats not syncing from SCIM', 'Resolved', 'ok', '14m'],
+  ['Anna Lindqvist', 'Coupon didn’t apply', 'Resolved', 'ok', '18m'],
+  ['Kofi Mensah', 'Invoice INV-2291 resend', 'Resolved', 'ok', '21m'],
+  ['Dara Quinn', 'API rate limit raised?', 'Resolved', 'ok', '26m'],
+  ['Mei Zhang', 'Move workspace region', 'Review', 'rvw', '31m']
+];
+let rows = BASE.map(r => ({ n: r[0], s: r[1], st: r[2], c: r[3], t: r[4] }));
+let counter = 1284;
+const el = { rows: $('#rows'), subj: $('#subj'), tid: $('#tid'), msg: $('#msg'), trace: $('#trace'), act: $('#act'), rep: $('#rep'), thf: $('#thf'), ctx: $('#ctx'), cnt: $('#cnt') };
+
+function renderRows(newFirst) {
+  el.rows.innerHTML = rows.slice(0, 11).map((r, i) => `<div class="row${i === 0 && r.active ? ' on' : ''}${i === 0 && newFirst ? ' new' : ''}"><span class="n">${r.n}</span><span class="t">${r.t}</span><span class="s">${r.s}</span><span class="st ${r.c}">${r.c === 'w' ? '<i class="sp12"></i>Working' : r.st}</span></div>`).join('');
+}
+function renderCtx(s, srcs) {
+  el.ctx.innerHTML = `<div class="who"><span class="av" style="${avs(s.who)}">${s.ini}</span><div><div style="font-weight:500;font-size:13px">${s.who}</div><div style="color:var(--mu)">${s.co}</div></div></div>
+  <dl><dt>Plan</dt><dd>${s.plan}</dd><dt>Billing</dt><dd>${s.mrr}</dd><dt>Seats</dt><dd>${s.seats}</dd><dt>Customer since</dt><dd>${s.since}</dd><dt>Past tickets</dt><dd>${s.tix}</dd><dt>Sentiment</dt><dd>Neutral</dd></dl>
+  <div><div class="lbl">Sources used</div><div class="src" id="src">${srcs.map(x => `<div>${x}</div>`).join('')}</div></div>
+  <div><div class="lbl">Limits</div><dl><dt>Refund</dt><dd>up to $500</dd><dt>Plan change</dt><dd>self-serve tiers</dd><dt>Escalate if</dt><dd>&lt; 85% sure</dd></dl></div>`;
+}
+function renderSteps(state) { // state: array of 'p'|'r'|'d' , vals
+  el.trace.innerHTML = STEPS.map((l, i) => {
+    const st = state.st[i];
+    const ic = st === 'd' ? CHECK : st === 'r' ? '<i class="sp12"></i>' : '<i></i>';
+    return `<div class="stp ${st === 'd' ? 'done' : st === 'r' ? 'run' : ''}${state.fresh === i ? ' new' : ''}"><span class="ic">${ic}</span><span class="lb">${l}</span><span class="vl">${st === 'p' ? '' : state.v[i]}</span></div>`;
+  }).join('');
+}
+
+let token = 0, inView = false, userUntil = 0, ci = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function wait(ms, my) {
+  let left = ms;
+  while (left > 0) {
+    if (my !== token) throw 0;
+    if (!inView || document.hidden) { await sleep(200); continue; }
+    const d = Math.min(left, 50); await sleep(d); left -= d;
+  }
+}
+function setMsg(text, typing) { el.msg.innerHTML = `<small>${typing.who}, email, just now</small><span id="mt">${typing.done ? text : ''}</span>`; }
+
+async function play(key, custom, instant) {
+  const my = ++token;
+  let s = Object.assign({}, SCN[key]);
+  if (custom) {
+    const m = /\$\s?(\d[\d,]*(?:\.\d{1,2})?)/.exec(custom);
+    if (m && key === 'refund') { const n = parseFloat(m[1].replace(/,/g, '')); const f = '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); s = JSON.parse(JSON.stringify(s).split('$240.00').join(f).split('$240').join(f.replace(/\.00$/, ''))); }
+    s.msg = custom;
+  }
+  const ctxEl = $('#ctx');
+  try {
+    // prepare
+    rows = rows.filter(r => !r.active).map(r => r); // keep history
+    rows.unshift({ n: s.who, s: s.subj, st: 'Working', c: 'w', t: 'now', active: true });
+    renderRows(true);
+    el.subj.textContent = s.subj; el.tid.textContent = s.id + ', ' + s.co;
+    renderCtx(s, []);
+    const st = { st: STEPS.map(() => 'p'), v: s.v, fresh: -1 };
+    renderSteps(st);
+    el.act.className = 'act off'; el.act.innerHTML = '<span class="mono" style="color:var(--dim);font-size:10.5px">Action</span><span style="color:var(--dim)">Waiting for the checks…</span>';
+    el.rep.className = 'rep off'; el.rep.innerHTML = '<small>Reply from Parley</small>Drafting once the action is done…';
+    el.thf.innerHTML = '<span class="sp12"></span>Working, 0s';
+    // type the message
+    setMsg(s.msg, { who: s.who, done: false });
+    const mt = $('#mt');
+    if (instant) { mt.textContent = s.msg; }
+    else {
+      el.msg.classList.add('caret');
+      await wait(500, my);
+      for (let i = 1; i <= s.msg.length; i++) { mt.textContent = s.msg.slice(0, i); await wait(22, my); }
+      el.msg.classList.remove('caret');
+      await wait(300, my);
+    }
+    // steps
+    const stepMs = instant ? 520 : 850;
+    for (let i = 0; i < STEPS.length; i++) {
+      st.st[i] = 'r'; st.fresh = -1; renderSteps(st);
+      el.thf.innerHTML = `<span class="sp12"></span>Working, ${((i + 1) * stepMs / 1000 * 0.7).toFixed(0)}s`;
+      await wait(stepMs, my);
+      st.st[i] = 'd'; st.fresh = i; renderSteps(st);
+      if (i < 3) { const sr = $('#src'); if (sr) { const d = document.createElement('div'); d.textContent = s.src[i]; sr.appendChild(d); } }
+      if (i === 4) { el.act.className = 'act'; el.act.innerHTML = `<span class="ck" style="color:var(--acc)">${CHECK}</span><b>${s.act}</b><span class="u">Undo</span>`; }
+      if (i === 5) { el.rep.className = 'rep'; el.rep.innerHTML = `<small>Reply from Parley, sent</small>${s.reply}`; }
+    }
+    rows[0].st = 'Resolved'; rows[0].c = 'ok'; rows[0].t = 'now'; rows[0].active = false; renderRows(false);
+    counter++; el.cnt.textContent = counter.toLocaleString('en-US') + ' resolved today';
+    el.thf.innerHTML = `<span class="ok">${CHECK}</span><span class="ok">Resolved in ${s.t}</span><span>0 human touches, 3 sources cited</span>`;
+    await wait(2200, my);
+  } catch (e) { return false; }
+  return true;
+}
+function finished(key) { // reduced motion: finished state
+  const s = SCN[key];
+  rows.unshift({ n: s.who, s: s.subj, st: 'Resolved', c: 'ok', t: 'now', active: true }); renderRows(false);
+  el.subj.textContent = s.subj; el.tid.textContent = s.id + ', ' + s.co;
+  setMsg(s.msg, { who: s.who, done: true });
+  renderCtx(s, s.src);
+  renderSteps({ st: STEPS.map(() => 'd'), v: s.v, fresh: -1 });
+  el.act.className = 'act'; el.act.innerHTML = `<span class="ck" style="color:var(--acc)">${CHECK}</span><b>${s.act}</b><span class="u">Undo</span>`;
+  el.rep.className = 'rep'; el.rep.innerHTML = `<small>Reply from Parley, sent</small>${s.reply}`;
+  el.thf.innerHTML = `<span class="ok">${CHECK}</span><span class="ok">Resolved in ${s.t}</span><span>0 human touches, 3 sources cited</span>`;
+}
+async function auto() {
+  while (true) {
+    if (Date.now() < userUntil) { await sleep(300); continue; }
+    const ok = await play(KEYS[ci % KEYS.length]);
+    if (ok) ci++; else await sleep(60);
+  }
+}
+const stageIO = new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { threshold: .2 });
+stageIO.observe($('#app'));
+renderRows(false);
+if (RM) { finished('refund'); } else { setTimeout(auto, 1200); }
+
+/* the working input */
+const FILL = { refund: 'We were charged $240 for the annual plan after we cancelled. Can I get it back?', plan: 'We’re down to four people. Can we move from Team to Starter before the 14th?', sso: 'Our SSO login keeps sending people back to the sign-in page.' };
+function submitTicket(text, key) {
+  const k = key || classify(text);
+  const custom = (text && !key) ? text : null;
+  userUntil = Date.now() + 16000;
+  if (RM) { finished(k); } else { token++; setTimeout(() => play(k, custom, false).then(() => { userUntil = Date.now() + 14000; }), 30); }
+  $('#app').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+}
+$$('[data-ask]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('input', f), v = inp.value.trim();
+  const text = v || FILL.refund;
+  if (f.hasAttribute('data-close')) {
+    $('#echo').textContent = 'Reading your ticket… it’s open in the inbox above.';
+    submitTicket(text);
+    setTimeout(() => { $('#echo').textContent = ''; }, 6000);
+  } else submitTicket(text);
+}));
+$$('[data-fill]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.fill; const inp = $('.hero [data-ask] input'); inp.value = FILL[k]; submitTicket(FILL[k], k);
+}));
+/* rotating placeholder */
+(() => {
+  const PH = ['“We were charged twice for the annual plan…”', '“Can I move to Starter before the 14th?”', '“Our SSO login keeps looping back…”'];
+  const inp = $('.hero [data-ask] input'); let i = 0;
+  if (RM) return;
+  setInterval(() => { if (document.activeElement === inp || inp.value) return; i = (i + 1) % PH.length; inp.placeholder = PH[i]; }, 3600);
+})();
+
+/* ================= GALLERY ================= */
+const D = (cls, who, co, t, sj, p, res, tt) => `<figure class="cd dk ${cls}"><div class="top"><span class="av mono" style="width:24px;height:24px;font-size:12px;${avs(who)}">${who.split(' ').map(x => x[0]).join('')}</span><b>${who}</b>${co}<span class="t">${t}</span></div><div class="sj">${sj}</div><p>${p}</p><div class="res">${CHECK}${res}<em>${tt}</em></div></figure>`;
+const P = (cls, c, p, chip, tt) => `<figure class="cd ph ${cls}"><span class="notch"></span><div class="bub c">${c}</div><div class="bub p">${p}</div><div class="chip">${CHECK}${chip}<em>${tt}</em></div></figure>`;
+const CARDS = {
+  a1: D('l', 'Priya Raman', 'Halcyon', '09:12', 'Charged after cancelling', 'Cancelled Dec 1, charged $240 on Dec 8. Inside the 30-day window.', 'Refunded $240.00 → Visa ••4242', '38s'),
+  a2: P('', 'can’t log in, reset email never comes', 'Sent a fresh link. Your SSO domain blocks no-reply@, so I added it to the allowlist.', 'Reset link sent', '21s'),
+  a3: D('s', 'Marcus Webb', 'Northbeam', '09:31', 'Moving down to Starter', 'Four active seats of twelve. Prorated credit applied to the next invoice.', 'Team → Starter, credit $96.00', '52s'),
+  a4: P('t', 'we need our VAT number on invoices', 'Added DE812 334 907 to your billing profile and reissued INV-2291.', 'Invoice updated', '33s'),
+  a5: D('', 'Tomás Arroyo', 'Tallow', '09:44', 'Licence moved to a new hire', 'Jun joined Monday. Tomás’s seat was reassigned and the old invite revoked.', 'Seat transferred, 1 of 15', '44s'),
+  a6: P('', 'pause our plan until February please', 'Paused from Dec 20 to Feb 1. Your data stays and nothing bills in between.', 'Paused until Feb 1', '29s'),
+  b1: P('t', 'webhooks keep returning 410', 'The endpoint was deleted on your side. I replayed 14 events to the new URL.', 'Replayed 14 events', '47s'),
+  b2: D('s', 'Kofi Mensah', 'Meridian', '10:02', 'Invoice resent to accounts payable', 'INV-2291 for $1,740.00 sent to ap@meridian.example with the PO number.', 'Invoice delivered', '19s'),
+  b3: P('', 'add 5 more seats today', 'Added 5 seats. $45.00 prorated to Jan 14, billed on your next invoice.', '+5 seats, $45.00', '36s'),
+  b4: D('l', 'Anna Lindqvist', 'Ledgerline', '10:19', 'Export of 14,200 rows', 'Large CSV exports run in the background. Built and shared as a signed link.', 'CSV link emailed, 14,200 rows', '1m 12s'),
+  b5: P('', 'please cancel my renewal', 'Renewal is off. You keep access until Mar 3, and I’ve noted your reason.', 'Renewal cancelled', '24s'),
+  b6: D('s', 'Dara Quinn', 'Corvid', '10:27', 'Nonprofit discount code', 'NONPROFIT20 verified against the registry and applied to the Team plan.', 'Coupon applied, −$48 / mo', '27s')
+};
+const rowA = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'], rowB = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'];
+const fill = (id, ks) => { const h = ks.map(k => CARDS[k]).join(''); $(id).innerHTML = h + h.replace(/<figure /g, '<figure aria-hidden="true" '); };
+fill('#rowA', rowA); fill('#rowB', rowB);
+const mq = $('#mq');
+new IntersectionObserver(es => es.forEach(e => mq.classList.toggle('off', !e.isIntersecting || RM))).observe(mq);
+
+/* ================= BENTO ================= */
+// integrations
+const TOOLS = [['Zd', 'Zendesk'], ['In', 'Intercom'], ['Hs', 'Help Scout'], ['St', 'Stripe'], ['Pd', 'Paddle'], ['Cb', 'Chargebee'], ['Nt', 'Notion'], ['Ln', 'Linear'], ['Sl', 'Slack'], ['Hb', 'HubSpot'], ['Sf', 'Salesforce'], ['Gh', 'GitHub']];
+$('#ig').innerHTML = TOOLS.map(t => `<span><i>${t[0]}</i>${t[1]}</span>`).join('');
+const EV = ['Stripe: refund.created, just now', 'Zendesk: ticket #48,311 solved', 'Linear: bug LIN-882 filed from ticket', 'Chargebee: plan.changed, Team → Starter', 'Slack: #support-review pinged'];
+let ei = 0; const evEl = $('#ev');
+const setEv = () => { evEl.innerHTML = `<span style="animation:appear .4s ease-out both">${EV[ei % EV.length]}</span>`; };
+setEv(); if (!RM) setInterval(() => { if (!inView2) return; ei++; setEv(); }, 2600);
+let inView2 = false; new IntersectionObserver(es => es.forEach(e => inView2 = e.isIntersecting)).observe(evEl);
+
+// guarantees strips
+function strip(kind, root) {
+  if (kind === 'limit') {
+    const i = $('.bar i', root); i.style.width = '48%';
+  }
+  if (kind === 'conf') {
+    const i = $('.bar i', root), cv = $('#cv'), cs = $('#cs');
+    const seq = [[91, 'Answers', ''], [62, 'Hands over', 'w']]; let k = 0;
+    const run = () => { const [v, t, c] = seq[k % 2]; cv.textContent = v + '%'; cs.textContent = t; i.className = c; i.style.width = v + '%'; k++; };
+    run(); strip.t = setInterval(run, 2400);
+  }
+}
+$$('[data-strip]').forEach(s => {
+  const g = s.closest('.g'); let done = false;
+  const start = () => { if (done) return; done = true; strip(s.dataset.strip, s); };
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { start(); o.disconnect(); } }), { threshold: .6 }).observe(s);
+  g.addEventListener('pointerenter', () => { if (s.dataset.strip === 'limit') { const i = $('.bar i', s); i.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => i.style.width = '48%')); } });
+});
+
+// dot globe
+(() => {
+  const cv = $('#globe'), ctx = cv.getContext('2d');
+  const LAT0 = 80, LAT1 = -58;
+  const POLY = [
+    [[-168,66],[-156,71],[-125,70],[-95,73],[-80,70],[-62,60],[-56,52],[-66,44],[-76,35],[-81,25],[-97,26],[-97,19],[-88,16],[-83,9],[-78,8],[-92,14],[-105,20],[-118,32],[-124,41],[-125,49],[-140,60],[-165,60]],
+    [[-55,60],[-20,70],[-20,82],[-60,82],[-70,76]],
+    [[-80,10],[-60,11],[-50,0],[-35,-6],[-40,-22],[-58,-38],[-66,-55],[-74,-50],[-72,-30],[-76,-15],[-81,-5]],
+    [[-10,36],[-9,43],[-5,48],[3,51],[8,55],[10,58],[20,60],[30,70],[40,68],[40,45],[28,41],[22,37],[12,38],[0,38]],
+    [[-17,21],[-10,35],[10,37],[32,31],[43,12],[51,11],[40,-15],[35,-25],[20,-35],[12,-17],[9,4],[-8,4],[-17,14]],
+    [[40,45],[50,52],[60,72],[100,78],[140,72],[170,68],[160,55],[142,45],[130,35],[122,30],[120,22],[108,10],[100,2],[98,16],[90,22],[80,8],[72,20],[68,24],[57,25],[50,30],[36,33]],
+    [[95,5],[120,0],[140,-5],[130,-9],[105,-7]],
+    [[114,-22],[130,-12],[142,-11],[153,-26],[147,-38],[135,-35],[115,-34]],
+    [[-6,50],[2,52],[-2,58],[-6,56]],
+    [[130,31],[141,36],[142,44],[136,36]],
+    [[166,-46],[174,-35],[178,-38],[170,-46]]
+  ];
+  const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const CITY = [
+    ['San Francisco', 37.8, -122.4, 'plan changed', '$29.00'], ['New York', 40.7, -74, 'refund issued', '$120.00'], ['São Paulo', -23.5, -46.6, 'invoice reissued', 'R$ 890'],
+    ['London', 51.5, -0.1, 'seat transferred', '1 seat'], ['Lisbon', 38.7, -9.1, 'refund issued', '€48.00'], ['Berlin', 52.5, 13.4, 'VAT number added', 'DE812…'],
+    ['Lagos', 6.5, 3.4, 'plan changed', '$19.00'], ['Mumbai', 19, 72.9, 'refund issued', '₹3,200'], ['Singapore', 1.35, 103.8, 'coupon applied', '−$48'],
+    ['Tokyo', 35.7, 139.7, 'renewal cancelled', 'Mar 3'], ['Sydney', -33.9, 151.2, 'plan changed', 'A$39.00'], ['Toronto', 43.7, -79.4, 'export sent', '9,800 rows']
+  ];
+  let W = 0, H = 0, dots = [], dpr = 1, pings = [], last = 0, raf = 0, vis = false, capI = 0;
+  const proj = (lat, lon) => [(lon + 180) / 360 * W, (LAT0 - lat) / (LAT0 - LAT1) * H];
+  function size() {
+    const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = W * dpr; cv.height = H * dpr;
+    const pitch = W < 700 ? 7 : 9; dots = [];
+    for (let y = pitch / 2; y < H; y += pitch) for (let x = pitch / 2; x < W; x += pitch) {
+      const lon = x / W * 360 - 180, lat = LAT0 - y / H * (LAT0 - LAT1);
+      if (POLY.some(p => inPoly(lon, lat, p))) dots.push([x, y]);
+    }
+    draw(performance.now(), true);
+  }
+  function mkPing(ix, now) { return { c: CITY[ix], born: now, ix }; }
+  function draw(now, still) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    for (const [x, y] of dots) ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    const acc = 'oklch(0.84 0.14 165)';
+    for (const p of pings) {
+      const [x, y] = proj(p.c[1], p.c[2]);
+      const age = still ? 1000 : (now - p.born) % 2000, k = age / 2000;
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+      if (!still && !RM) { ctx.strokeStyle = acc; ctx.globalAlpha = .7 * (1 - k); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 4 + 18 * k, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+      else { ctx.strokeStyle = acc; ctx.globalAlpha = .3; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+    }
+  }
+  function frame(now) {
+    raf = vis && !document.hidden ? requestAnimationFrame(frame) : 0;
+    if (now - last < 33) return; last = now;
+    // re-pick one ping city every ~2s
+    for (const p of pings) if (now - p.born > 2000 * (1 + (p.ix % 3))) { const used = pings.map(q => q.ix); let n; do { n = Math.floor(Math.random() * CITY.length); } while (used.includes(n)); p.ix = n; p.c = CITY[n]; p.born = now; capI = n; showCap(p.c); }
+    draw(now, false);
+  }
+  function showCap(c) { $('#cap').innerHTML = `<b>${c[0]}, ${c[3]}</b>${Math.floor(Math.random() * 9 + 1)}s ago, ${c[4]}`; }
+  size(); new ResizeObserver(size).observe(cv);
+  const idx = [4, 1, 9, 6, 7, 10, 0, 8]; pings = idx.map((i, n) => mkPing(i, performance.now() - n * 250));
+  draw(performance.now(), true);
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis && !raf && !RM) raf = requestAnimationFrame(frame); })).observe(cv);
+})();
+
+/* ================= PROOF ================= */
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }).observe($('#cmp'));
+
+/* ================= NUMBERS ================= */
+(() => {
+  // bars: 160 days, exponential growth with a weekly rhythm
+  const svg = $('#bars'), N = 160, BW = 1200 / N, H = 320; let out = '';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) {
+    const g = 40 * Math.exp(i / N * Math.log(2100 / 40));
+    const dow = (i + 1) % 7, wk = (dow === 0 || dow === 6) ? .55 : 1;
+    const v = Math.min(2100, g * wk * (0.9 + rnd() * .2));
+    const h = Math.max(6, v / 2100 * (H - 8));
+    out += `<rect x="${(i * BW + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(BW - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="url(#bg)" style="--k:${i}"/>`;
+  }
+  svg.insertAdjacentHTML('beforeend', out);
+  const art = $('#art');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { art.classList.add('in'); o.disconnect(); } }), { threshold: .3 }).observe(art);
+  // live numbers
+  $$('[data-count]').forEach(n => {
+    const goal = parseFloat(n.dataset.count), dec = +n.dataset.dec || 0;
+    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    if (RM) { n.textContent = fmt(goal); return; }
+    new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1200); n.textContent = fmt(goal * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }), { threshold: .6 }).observe(n);
+  });
+})();
+})();
+</script>
+</body>
+</html>

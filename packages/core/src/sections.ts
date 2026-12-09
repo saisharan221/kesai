@@ -142,6 +142,36 @@ export function getSectionSource(id: string): SectionSource | undefined {
   return SECTION_SOURCES.find((s) => s.id === id);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Anti-convergence: picks that eval builds keep landing on. Update these lists as new repeats
+// show up; start_build's landing plan names them and findSections ranks the sections lower.
+
+/** Fonts landing builds overuse. Avoid unless the brief truly needs one of them. */
+export const OVERUSED_FONTS: readonly string[] = [
+  "Familjen Grotesk",
+  "Inter",
+  "Geist",
+  "Fraunces",
+  "Instrument Serif",
+  "Space Grotesk",
+  "DM Sans",
+  "Besley",
+  "Libre Franklin",
+];
+
+/** Sections borrowed too often. Pick a different mechanism unless the brief clearly needs one. */
+export const OVERUSED_SECTION_SLUGS: readonly string[] = [
+  "republic-ui-timeline-scrubber",
+  "payload-split-hero",
+];
+
+export function isOverusedSection(slug: string): boolean {
+  return OVERUSED_SECTION_SLUGS.includes(slug);
+}
+
+/** Score taken off an overused section when a query ranks results: below a title match (3). */
+const OVERUSED_PENALTY = 2;
+
 export interface SectionQuery {
   kind?: SectionKind;
   /** Free text matched against name, technique, why-it-works, specs and site. */
@@ -159,19 +189,35 @@ function words(text: string): string[] {
     .filter((w) => w.length > 2);
 }
 
+/** Stable 32-bit hash (FNV-1a), used to rotate ties so different briefs see different orders. */
+function hash(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
 /**
- * Sections for a kind and/or free-text query. Ranking: text relevance first, then sections with a
- * ready extraction, then easier extractability, then one per site before repeats so results differ.
+ * Sections for a kind and/or free-text query. Ranking: text relevance first; ties are rotated by
+ * the query (so a different brief gets a different order, not the same few picks every time);
+ * then one per site before repeats. With a kind, the query only ranks; on its own it filters.
+ * With a query, overused sections (OVERUSED_SECTION_SLUGS) rank lower, so a brief has to match
+ * one clearly to get it near the top.
+ * A ready extraction is deliberately not a ranking signal: it would pull every brief to the
+ * same handful of sections.
  */
 export function findSections(q: SectionQuery): SectionRecord[] {
-  const limit = Math.max(1, Math.min(q.limit ?? 6, 20));
+  const limit = Math.max(1, Math.min(q.limit ?? 6, 30));
   const terms = q.query ? words(q.query) : [];
+  const seed = terms.join(" ");
   const scored = SECTIONS.filter((s) => !q.kind || s.kind === q.kind)
     .filter(
       (s) => !q.extractability || EXTRACT_RANK[s.extractability] <= EXTRACT_RANK[q.extractability],
     )
     .map((s) => {
-      if (!terms.length) return { s, score: 0 };
+      if (!terms.length) return { s, score: 0, rank: 0 };
       const title = new Set(words(`${s.name} ${s.kind} ${s.site.name}`));
       const body = new Set(
         words(
@@ -183,14 +229,15 @@ export function findSections(q: SectionQuery): SectionRecord[] {
         if (title.has(t)) score += 3;
         else if (body.has(t)) score += 1;
       }
-      return { s, score };
+      return { s, score, rank: score - (isOverusedSection(s.slug) ? OVERUSED_PENALTY : 0) };
     })
-    .filter(({ score }) => !terms.length || score > 0)
+    .filter(({ score }) => !terms.length || !!q.kind || score > 0)
     .sort(
       (a, b) =>
-        b.score - a.score ||
-        Number(!!b.s.extracted) - Number(!!a.s.extracted) ||
-        EXTRACT_RANK[a.s.extractability] - EXTRACT_RANK[b.s.extractability],
+        b.rank - a.rank ||
+        (seed
+          ? hash(`${seed}:${a.s.slug}`) - hash(`${seed}:${b.s.slug}`)
+          : SECTIONS.indexOf(a.s) - SECTIONS.indexOf(b.s)),
     )
     .map(({ s }) => s);
 

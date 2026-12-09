@@ -241,11 +241,11 @@ const RUNNER_SOURCE = String.raw`(async () => {
         }));
         const step = Math.max(200, Math.floor(d.ih * 0.85));
         for (let y = step, n = 0; y < d.h && n < 20; y += step, n++) {
-          await page.evaluate((pos) => window.scrollTo(0, pos), y);
+          await page.evaluate((pos) => window.scrollTo({ top: pos, behavior: "instant" }), y);
           await page.waitForTimeout(80);
         }
         await page.evaluate(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo({ top: 0, behavior: "instant" });
           for (const an of document.getAnimations ? document.getAnimations() : []) {
             const it = an.effect && an.effect.getComputedTiming && an.effect.getComputedTiming().iterations;
             if (it !== Infinity) { try { an.finish(); } catch {} }

@@ -9,6 +9,7 @@ import {
   type SourceFile,
   typeLabel,
 } from "@cc/core";
+import type { RecentLooksStore } from "@cc/core/landing-craft";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
@@ -82,6 +83,8 @@ export interface ServerDeps {
   feedback?: FeedbackProvider;
   /** Ephemeral design state store (`auditIds` + `sessionId`); optional. */
   designState?: DesignStateProvider;
+  /** Recent landing looks for start_build's rotation; the runtime default when not given. */
+  recentLooks?: RecentLooksStore;
   /** Authenticated principal context for feedback/design-state attribution (never raw tokens). */
   principalId?: string;
   clientId?: string;
@@ -716,7 +719,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
   );
 
   // 0. start_build, find_sections, get_section (sections.ts) ---------------------------------
-  registerSectionTools(server, { site });
+  registerSectionTools(server, { site, recentLooks: deps.recentLooks });
 
   // 1. search_components ----------------------------------------------------------------------
   server.registerTool(

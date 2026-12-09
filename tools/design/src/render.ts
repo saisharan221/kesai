@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { AUDIT_SCRIPT } from "../../../apps/mcp/src/design/audit.ts";
+import { AUDIT_SCRIPT, PREPARE_SCRIPT } from "../../../apps/mcp/src/design/audit.ts";
 
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
@@ -74,6 +74,7 @@ export async function capture(
         });
         page.on("pageerror", (e) => errors.push(String(e)));
         await page.goto(toUrl(target), { waitUntil: "networkidle" });
+        await page.evaluate(PREPARE_SCRIPT);
         const audit = (await page.evaluate(AUDIT_SCRIPT)) as string;
         let screenshot: string | undefined;
         if (opts.screenshotDir) {

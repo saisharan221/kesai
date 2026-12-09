@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "judge": "Claude Sonnet subagent, blind A/B (desktop, desktop full, phone), arms unknown",
+  "mapping": {
+    "landing-health": {
+      "A": "kesai",
+      "B": "baseline"
+    },
+    "landing-devtool": {
+      "A": "kesai",
+      "B": "baseline"
+    },
+    "landing": {
+      "A": "baseline",
+      "B": "kesai"
+    }
+  },
+  "verdicts": {
+    "landing": {
+      "winner": "B",
+      "confidence": "medium"
+    },
+    "landing-devtool": {
+      "winner": "A",
+      "confidence": "medium"
+    },
+    "landing-health": {
+      "winner": "B",
+      "confidence": "medium"
+    }
+  },
+  "winnerArm": {
+    "landing-health": "baseline",
+    "landing-devtool": "kesai",
+    "landing": "kesai"
+  }
+}

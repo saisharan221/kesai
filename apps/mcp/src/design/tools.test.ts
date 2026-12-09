@@ -9,6 +9,7 @@ import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import { RUNNER_PATH } from "./runner-script.ts";
 import { createMemoryDesignState } from "./state.ts";
+import { sectionSlugOf } from "./tools.ts";
 
 const ACCEPT = "application/json, text/event-stream";
 const fixture = (name: string) =>
@@ -964,5 +965,116 @@ describe("design tools on MCP", () => {
       ],
     });
     expect(statesArrRes.isError).toBeFalsy();
+  });
+});
+
+describe("check_design landing mode", () => {
+  // Desktop, tablet and phone of the calibrated strong landing page. It is a one-section craft
+  // fixture that fails the caliber gate by design, so its caliber data is dropped here: these tests
+  // are about references and coverage, not caliber.
+  const landingAudits = () => {
+    const raw = JSON.parse(fixture("strong-landing.desktop"));
+    delete raw.caliber;
+    const desktop = JSON.stringify(raw);
+    const tablet = JSON.parse(desktop);
+    tablet.vp = { ...tablet.vp, w: 820, h: 1180 };
+    return [desktop, JSON.stringify(tablet), fixture("strong-landing.phone")];
+  };
+  const complete = {
+    states: ["phone", "tablet", "dark", "reduced-motion"],
+    specs: {
+      character: { decision: "Parcel labels as the motif", reason: "the product ships parcels" },
+      shape: {
+        style: "sharp",
+        from: "the lead section",
+        reason: "printed labels have hard corners",
+      },
+      composition: [
+        { decision: "photo bleeds right", from: "supabase-story-columns" },
+        { decision: "proof strip under the fold", from: "the lead section" },
+      ],
+    },
+    decisions: ["a → b → c", "d → e → f", "g → h → i"],
+  };
+
+  test("section slugs count as references, so a landing page can pass", async () => {
+    const { call } = setup();
+    const r = await call("check_design", {
+      audits: landingAudits(),
+      pattern: "landing",
+      references: ["supabase-story-columns", "https://kesai.dev/sections/payload-split-hero"],
+      ...complete,
+    });
+    const data = r.structuredContent;
+    expect(data.missing).toEqual([]);
+    expect(data.verdict).toBe("pass");
+  });
+
+  test("caliber exceptions are dropped: the gate can't be waived", async () => {
+    const { call } = setup();
+    const r = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      pattern: "landing",
+      exceptions: [
+        "rhythm: one calm ground is our brand",
+        "signature-presence: we prefer a plain page",
+      ],
+      verbose: true,
+    });
+    const data = r.structuredContent;
+    const rhythm = data.findings.find((f: { id: string }) => f.id === "rhythm");
+    expect(rhythm.status).toBe("fail");
+    expect(rhythm.exception).toBeUndefined();
+    expect(data.notes.join(" ")).toContain(
+      "Exceptions dropped for caliber checks (rhythm, signature-presence)",
+    );
+  });
+
+  test("without references it asks for section slugs, not find_references screens", async () => {
+    const { call } = setup();
+    const r = await call("check_design", {
+      audits: landingAudits(),
+      pattern: "landing",
+      ...complete,
+    });
+    expect(r.structuredContent.verdict).toBe("incomplete");
+    expect(r.structuredContent.missing.join(" ")).toContain("curated section slugs");
+  });
+
+  test("unknown slugs are reported in landing terms; real ones without a pattern turn it on", async () => {
+    const { call } = setup();
+    const bad = await call("check_design", {
+      audits: landingAudits(),
+      pattern: "landing",
+      references: ["supabase-story-columns", "not-a-section"],
+      ...complete,
+    });
+    expect(bad.structuredContent.missing.join(" ")).toContain(
+      "Not curated sections or find_references results: not-a-section",
+    );
+    const inferred = await call("check_design", {
+      audits: landingAudits(),
+      references: ["supabase-story-columns"],
+      ...complete,
+    });
+    expect(inferred.structuredContent.missing.join(" ")).not.toContain("Not find_references");
+    // Outside landing mode a section slug is not a find_references screen.
+    const table = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "table",
+      references: ["supabase-story-columns"],
+    });
+    expect(table.structuredContent.missing.join(" ")).toContain(
+      "Not find_references results: supabase-story-columns",
+    );
+  });
+
+  test("section slugs are read from plain slugs, paths and Kesai URLs", () => {
+    expect(sectionSlugOf("supabase-story-columns")).toBe("supabase-story-columns");
+    expect(sectionSlugOf(" Sections/Supabase-Story-Columns ")).toBe("supabase-story-columns");
+    expect(sectionSlugOf("https://kesai.dev/sections/payload-split-hero?x=1")).toBe(
+      "payload-split-hero",
+    );
+    expect(sectionSlugOf("grafana/dashboard")).toBeNull();
   });
 });

@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plinth: bookings and exercise plans for independent physios</title>
+<meta name="description" content="Plinth keeps your diary, takes online bookings, texts reminders and sends patients their exercise plans. For physiotherapists who work for themselves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232b3ecb'/%3E%3Cpath d='M6 15h20v5H6z' fill='%23fff'/%3E%3Cpath d='M9 20v6M23 20v6' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='10' cy='10' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<!--
+  Layout mechanisms adapted (rebuilt in plain HTML/CSS/JS, no brand, copy or assets reused), all MIT:
+  - flightcn split hero with a working demo beside the headline (github.com/ridemountainpig/flightcn @ 5428a36)
+  - React Email editor with live output (github.com/resend/react-email @ 1952515)
+  - React Email feature list driving a tool window (github.com/resend/react-email @ 1952515)
+  - Hyper Elements four-step loop with return path (github.com/hyper-elements/hyper-elements @ 6ce30bb)
+  - snapcn FAQ: sticky heading and grid-rows open/close (github.com/shadcn-labs/snapcn @ 050a8fa)
+  All people, clinics and figures on this page are sample data.
+-->
+<style>
+:root{
+  --page:#ffffff; --tint:#eef0f6; --card:#ffffff; --sunk:#f3f4f9;
+  --ink:#121426; --ink-2:#3b3f6e; --ink-3:#4e5389;
+  --line:#e0e2ec;
+  --blue:#2b3ecb; --blue-press:#2231a6; --blue-text:#2b3ecb; --blue-soft:#e7eaff;
+  --on-blue:#ffffff; --on-blue-2:#d5dbff;
+  --mat:#2b3ecb;
+  --limb:#121426; --limb-far:#a8abc0; --ghost:#cfd2e2; --floor:#c4c7d8;
+  --ok:#176b46; --ok-soft:#e0f2e8;
+  --shadow:0 24px 48px -28px rgba(18,20,38,.45);
+  --r:20px; --r-in:12px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0f1019; --tint:#151725; --card:#1b1d2d; --sunk:#232639;
+    --ink:#eef0fa; --ink-2:#c2c7f0; --ink-3:#a5abe0;
+    --line:#2e3147;
+    --blue:#4357e0; --blue-press:#3447c4; --blue-text:#a6b2ff; --blue-soft:#262d59;
+    --mat:#232f8c;
+    --limb:#eef0fa; --limb-far:#666a85; --ghost:#42465f; --floor:#4a4e69;
+    --ok:#86dcb1; --ok-soft:#173528;
+    --shadow:0 24px 48px -28px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h4,b,strong,dt{font-weight:600}
+h1,h2{font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:58px;line-height:1.04}
+h2{font-size:44px;line-height:1.08}
+h3{font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--blue-text);outline-offset:2px}
+svg{display:block}
+.wrap{max-width:1264px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;background:var(--blue);color:#fff;padding:12px 20px;border-radius:999px;z-index:20}
+.skip:focus{top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--blue);color:var(--on-blue)}
+.btn-main:hover{background:var(--blue-press)}
+.btn-soft{background:var(--sunk);color:var(--ink)}
+.btn-soft:hover{background:var(--blue-soft)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
+
+/* ---------- nav ---------- */
+header .wrap{display:flex;align-items:center;gap:32px;height:80px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none;min-height:44px}
+.logo svg{width:32px;height:32px}
+nav{display:flex;gap:4px;margin-right:auto}
+nav a,.signin{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:400;text-decoration:none;color:var(--ink-2)}
+nav a:hover,.signin:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.nav-end{display:flex;align-items:center;gap:8px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:48px;align-items:center;padding-top:16px;padding-bottom:96px}
+.hero p.lede{margin-top:24px;font-size:19px;color:var(--ink-2);max-width:27em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.terms{margin-top:16px;font-size:15px;color:var(--ink-3)}
+
+.stage{background:var(--mat);border-radius:var(--r);padding:24px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:20px;align-items:start;height:640px;overflow:hidden}
+.diary{background:var(--card);border-radius:var(--r);padding:16px 8px 8px;box-shadow:var(--shadow)}
+.diary-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 12px 12px}
+.diary-head strong{font-size:17px}
+.diary-head span{font-size:13px;color:var(--ink-3)}
+.appt{border-radius:var(--r-in)}
+.appt[data-on="true"]{background:var(--blue-soft)}
+.appt-btn{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;width:100%;padding:12px;border-radius:var(--r-in)}
+.appt-btn{cursor:pointer}
+.appt:not([data-on="true"]) .appt-btn:hover{background:var(--sunk)}
+.appt-btn:has(:focus-visible){outline:3px solid var(--blue-text);outline-offset:-3px}
+.appt-time{font-size:15px;font-weight:600}
+.appt-name{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.appt-why,.appt-state{display:block;font-size:13px;color:var(--ink-2);line-height:1.4}
+.appt-act{padding:0 12px 12px 68px;display:none}
+.appt[data-on="true"] .appt-act{display:block}
+.appt-act .btn{width:100%}
+.sent{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;color:var(--ok)}
+.gap{display:grid;grid-template-columns:46px 1fr;gap:8px;padding:6px 12px;font-size:13px;color:var(--ink-3)}
+
+.phone{background:#0b0c12;border-radius:40px 40px 0 0;padding:8px 8px 0;height:616px;box-shadow:var(--shadow)}
+.screen{background:var(--card);border-radius:32px 32px 0 0;height:100%;padding:16px 16px 0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ph-top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);padding:0 4px 12px}
+.ph-title{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.ph-from{font-size:13px;color:var(--ink-2);margin-top:2px}
+.ph-fig{background:var(--sunk);border-radius:var(--r);margin-top:16px;aspect-ratio:200/150}
+.ph-fig svg{width:100%;height:100%}
+.ph-name{font-size:17px;font-weight:600;margin-top:12px;line-height:1.25}
+.ph-dose{font-size:15px;color:var(--ink-2)}
+.ph-cue{font-size:13px;color:var(--ink-2);margin-top:6px;min-height:40px;line-height:1.5}
+.ph-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ph-pick button{background:var(--sunk);border-radius:var(--r-in);min-height:52px;display:grid;place-items:center;border:2px solid transparent}
+.ph-pick button[aria-pressed="true"]{border-color:var(--blue-text)}
+.ph-pick svg{width:60px;height:45px}
+.ph-log{margin-top:12px}
+.ph-log .btn{width:100%}
+.pain p{font-size:13px;font-weight:600;margin-bottom:6px}
+.pain div{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.pain button{height:44px;border-radius:var(--r-in);background:var(--sunk);text-align:center;font-weight:600;font-size:15px}
+.pain button:hover{background:var(--blue-soft)}
+.toast{position:absolute;left:8px;right:8px;top:8px;background:#1e2033;color:#fff;border-radius:var(--r);padding:12px 16px;font-size:13px;line-height:1.45;transform:translateY(-140%);visibility:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),visibility .35s;box-shadow:var(--shadow)}
+.toast.show{transform:none;visibility:visible}
+.toast b{display:block;font-size:13px}
+
+/* ---------- section shell ---------- */
+section{scroll-margin-top:24px}
+.sec{padding-top:112px;padding-bottom:112px}
+.head{max-width:640px;margin-bottom:48px}
+.head p{margin-top:16px;color:var(--ink-2);font-size:19px}
+.band{background:var(--tint)}
+
+/* ---------- plan builder ---------- */
+.builder{display:grid;grid-template-columns:288px minmax(0,1fr);gap:32px;align-items:start}
+.lib h3{font-size:17px;margin-bottom:12px}
+.lib ul{display:grid;gap:4px}
+.lib button{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;padding:8px 12px 8px 8px;border-radius:var(--r);font-size:15px;font-weight:400;line-height:1.3}
+.lib button:hover{background:var(--card)}
+.lib .thumb{background:var(--card);border-radius:var(--r-in);width:56px;height:44px;display:grid;place-items:center}
+.lib .thumb svg{width:52px;height:39px}
+.tick{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;border:2px solid var(--floor);font-size:15px;line-height:1;color:var(--ink-2)}
+.lib button[aria-pressed="true"] .tick{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.sheet{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:32px}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:end;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.sheet-head h3{font-size:30px;font-weight:800}
+.sheet-head p{font-size:15px;color:var(--ink-2)}
+.rows{min-height:468px}
+.ex{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ex-fig{background:var(--sunk);border-radius:var(--r-in);aspect-ratio:200/150}
+.ex-fig svg{width:100%;height:100%}
+.ex h4{margin:0;font-size:17px;font-weight:600}
+.ex p{font-size:15px;color:var(--ink-2);line-height:1.45;margin-top:4px}
+.dose{display:grid;gap:8px;justify-items:end}
+.step{display:flex;align-items:center;gap:4px;background:var(--sunk);border-radius:999px;padding:2px}
+.step button{width:44px;height:44px;border-radius:999px;text-align:center;font-size:17px;font-weight:600}
+.step button:hover:not(:disabled){background:var(--card)}
+.step button:disabled{color:var(--floor);cursor:default}
+.step output{min-width:64px;text-align:center;font-size:15px;font-weight:600}
+.bands{display:flex;align-items:center}
+.bands{flex-wrap:wrap}
+.bands span{font-size:13px;color:var(--ink-3);margin-right:4px}
+.bands button{padding:0;width:44px;height:44px;display:grid;place-items:center}
+.bands i{width:22px;height:22px;border-radius:999px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.bands button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.bands i.none{background:linear-gradient(135deg,transparent 45%,var(--ink-3) 45% 55%,transparent 55%);box-shadow:inset 0 0 0 2px var(--ink-3)}
+.empty{min-height:468px;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;color:var(--ink-2)}
+.sheet-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:24px}
+.sheet-foot p{font-size:15px;color:var(--ink-2);max-width:30em}
+.sheet-foot div{display:flex;gap:8px;flex-wrap:wrap}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* ---------- bookings ---------- */
+.book{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}
+.feat{display:grid;gap:8px}
+.item{cursor:pointer;padding:12px 24px 20px;border-radius:var(--r)}
+.item:hover{background:var(--sunk)}
+.item:has([aria-selected="true"]){background:var(--blue-soft)}
+.feat button{display:block;width:100%;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.01em;border-radius:var(--r-in)}
+.feat p{font-size:15px;color:var(--ink-2);line-height:1.5}
+.window{background:var(--tint);border-radius:var(--r);padding:32px;min-height:520px;display:grid;align-items:center}
+.pane{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;width:100%;max-width:520px;margin:0 auto}
+.pane[hidden]{display:none}
+.url{font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.pane h3{font-size:19px}
+.pane .sub{font-size:15px;color:var(--ink-2)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:20px}
+.days button{padding:8px;border-radius:var(--r-in);background:var(--sunk);text-align:center;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.days b{display:block;font-size:19px;color:var(--ink)}
+.days button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.days button[aria-pressed="true"] b{color:var(--page)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;min-height:104px;align-content:start}
+.slots button{height:48px;padding:0 8px;border-radius:999px;border:2px solid var(--line);text-align:center;font-weight:600;font-size:15px}
+.slots button:hover{border-color:var(--blue-text)}
+.slots button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.confirm{margin-top:20px}
+.confirm .btn{width:100%}
+.confirm .done{background:var(--ok-soft);color:var(--ok);border-radius:var(--r-in);padding:12px 16px;font-size:15px;font-weight:600;min-height:48px}
+.thread{display:flex;flex-direction:column;gap:8px;margin-top:16px;min-height:320px}
+.msg{max-width:84%;padding:12px 16px;border-radius:var(--r);font-size:15px;line-height:1.45;background:var(--sunk);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:var(--r) var(--r) 6px var(--r)}
+.msg-time{align-self:center;font-size:13px;color:var(--ink-3)}
+.replies{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:12px;min-height:48px}
+.replies span{font-size:13px;color:var(--ink-3);margin-right:auto}
+.rule{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:16px;background:var(--sunk);border-radius:var(--r-in);padding:12px 16px;font-size:15px;font-weight:600}
+.switch{flex:none;width:52px;height:44px;display:grid;place-items:center}
+.switch i{width:52px;height:30px;border-radius:999px;background:var(--floor);position:relative;transition:background-color .2s}
+.switch i::after{content:"";position:absolute;width:24px;height:24px;border-radius:999px;background:#fff;top:3px;left:3px;transition:transform .2s}
+.switch[aria-checked="true"] i{background:var(--blue)}
+.switch[aria-checked="true"] i::after{transform:translateX(22px)}
+.ledger{margin-top:8px}
+.ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ledger small{display:block;font-size:13px;color:var(--ink-3)}
+.ledger .amt{font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-size:15px}
+.total b{font-size:30px;letter-spacing:-.03em}
+
+/* ---------- loop ---------- */
+.loop-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.node{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.node h3{font-size:19px}
+.node .when{font-size:15px;color:var(--ink-3)}
+.art{background:var(--card);border-radius:var(--r);padding:20px;min-height:264px;font-size:15px;line-height:1.5;transition:box-shadow .3s}
+.node.on .art{box-shadow:0 0 0 3px var(--blue-text)}
+.art .msg{max-width:100%;font-size:15px}
+.art .stamp{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.soap dt{font-weight:600;margin-top:12px}
+.soap dt:first-child{margin-top:0}
+.soap dd{margin:0;color:var(--ink-2)}
+.mini li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:6px 0}
+.mini svg{width:64px;height:48px;background:var(--sunk);border-radius:var(--r-in)}
+.mini small{display:block;font-size:13px;color:var(--ink-3)}
+.chart{margin-top:12px}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink-3);font-family:inherit}
+.chart .val{fill:var(--ink);font-weight:600}
+.return{position:relative;margin:0 12.5%;height:48px}
+.return svg{width:100%;height:100%;overflow:visible}
+.return path{fill:none;stroke:var(--floor);stroke-width:2;stroke-dasharray:8 10;vector-effect:non-scaling-stroke;transition:stroke .3s}
+.return .head-tri{fill:var(--floor);stroke:none}
+.loop.returning .return path:not(.head-tri){stroke:var(--blue-text);animation:flow 1.4s linear infinite}
+.loop.returning .return .head-tri{fill:var(--blue-text)}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.return-note{text-align:center;margin-top:16px;font-size:17px;font-weight:600}
+
+/* ---------- pricing ---------- */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.figure{display:flex;align-items:baseline;gap:12px;margin:32px 0 0}
+.figure b:first-child{font-size:168px;line-height:.9;letter-spacing:-.06em;font-weight:800;color:var(--blue-text)}
+.figure .per{font-size:19px}
+.price .btn{margin-top:32px}
+.incl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.incl li:first-child{padding-top:0}
+.incl span:last-child{font-weight:600;text-align:right}
+.incl .why{display:block;border:0;color:var(--ink-2);font-size:15px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:64px;align-items:start}
+.faq .head{position:sticky;top:32px;margin:0}
+.faq .head a{display:inline-block;padding:10px 0}
+.q{border-bottom:1px solid var(--line)}
+.q h3{font-size:19px}
+.q button{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:72px;padding:16px 12px 16px 0;font-weight:600;line-height:1.35}
+.q button::after{content:"+";flex:none;width:32px;height:32px;line-height:32px;text-align:center;font-size:30px;font-weight:400;transition:transform .25s}
+.q button[aria-expanded="true"]::after{transform:rotate(45deg)}
+.a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.a>div{overflow:hidden}
+.a p{padding-bottom:24px;color:var(--ink-2);max-width:36em}
+.q.open .a{grid-template-rows:1fr;visibility:visible}
+
+/* ---------- closing ---------- */
+.close{background:var(--mat);color:#fff}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:96px;padding-bottom:96px}
+.close p{margin-top:16px;color:var(--on-blue-2);font-size:19px;max-width:28em}
+.signup{display:flex;flex-wrap:wrap;gap:8px}
+.signup input{flex:1 1 220px;min-height:56px;border-radius:999px;border:2px solid transparent;background:#fff;color:#121426;padding:0 24px}
+.signup input::placeholder{color:#5d617a}
+.signup input[aria-invalid="true"]{border-color:#ffb4a8}
+.signup .btn{min-height:56px;background:#121426;color:#fff}
+.signup .btn:hover{background:#000}
+.close :focus-visible{outline-color:#fff}
+.form-msg{flex:1 0 100%;min-height:24px;font-size:15px;font-weight:600;padding:4px 24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px;font-size:15px;color:var(--ink-2)}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer ul a{display:inline-flex;min-height:44px;align-items:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:32px}
+  .hero-copy{max-width:640px}
+  .book{grid-template-columns:minmax(0,1fr);gap:24px}
+  .loop-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .return{display:none}
+  .return-note{margin-top:32px}
+}
+@media (max-width:900px){
+  .builder,.price,.faq,.close .wrap{grid-template-columns:minmax(0,1fr)}
+  .builder{gap:24px}
+  .lib ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lib button{background:var(--card)}
+  .faq{gap:32px}
+  .faq .head{position:static}
+  nav{display:none}
+  .logo{margin-right:auto}
+}
+@media (max-width:700px){
+  h1{font-size:40px}
+  h2{font-size:30px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .signin{display:none}
+  .sec{padding-top:72px;padding-bottom:72px}
+  .figure b:first-child{font-size:112px}
+  .hero{padding-bottom:72px}
+  .hero-cta .btn{flex:1 1 100%}
+  .stage{grid-template-columns:minmax(0,1fr);height:auto;padding:12px 12px 0;gap:16px}
+  .phone{width:100%;max-width:312px;margin:0 auto;height:600px}
+  .sheet{padding:20px 16px}
+  .rows,.empty{min-height:0}
+  .empty{padding:64px 0}
+  .ex{grid-template-columns:120px minmax(0,1fr);gap:12px 16px;align-items:start}
+  .ex p{font-size:13px}
+  .dose{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+  .sheet-foot div,.sheet-foot .btn{width:100%}
+  .window{padding:12px;min-height:0}
+  .pane{padding:20px 16px}
+  .lib ul,.loop-list{grid-template-columns:minmax(0,1fr)}
+  .art{min-height:0}
+}
+@media (max-width:420px){
+  .nav-end .btn{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  :root{--card:#fff;--sunk:#f3f4f9;--ink:#000;--ink-2:#333;--limb:#000;--ghost:#ccc}
+  header,.hero,#bookings,#between,#pricing,#questions,.close,footer,.lib,.builder-head,.sheet-foot div,.step button,.bands button:not([aria-pressed="true"]){display:none!important}
+  .band{background:#fff}
+  .sec{padding:0}
+  .builder{display:block}
+  .sheet{box-shadow:none;padding:0}
+  .ex{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="Plinth, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2b3ecb"/><path d="M6 15h20v5H6z" fill="#fff"/><path d="M9 20v6M23 20v6" stroke="#fff" stroke-width="3"/><circle cx="10" cy="10" r="3.4" fill="#fff"/></svg>
+      Plinth
+    </a>
+    <nav aria-label="Main">
+      <a href="#plans">Exercise plans</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#pricing">Price</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="nav-end">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-main btn-sm" href="#start">Try it free</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="wrap hero" aria-labelledby="h-hero">
+  <div class="hero-copy">
+    <h1 id="h-hero">Bookings and exercise plans for physios who work for themselves</h1>
+    <p class="lede">Patients book online and get a text the day before. When a session ends, their exercises are on their phone before they reach the car.</p>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="#start">Start 30 days free</a>
+      <a class="btn btn-soft" href="#plans">Build a sample plan</a>
+    </div>
+    <p class="terms">£19 a month after that. No card needed to try it.</p>
+  </div>
+
+  <div class="stage">
+    <div class="diary">
+      <div class="diary-head"><strong>Thursday 10 December</strong><span>Sample diary</span></div>
+      <ol id="diary"></ol>
+    </div>
+    <div class="phone" role="group" aria-label="What the patient sees on their phone">
+      <div class="screen">
+        <div class="toast" id="toast" role="status"></div>
+        <div class="ph-top"><span>11:58</span><span>Mercer Physio</span></div>
+        <p class="ph-title" id="ph-title"></p>
+        <p class="ph-from" id="ph-from"></p>
+        <div class="ph-fig" id="ph-fig" role="img"></div>
+        <p class="ph-name" id="ph-name"></p>
+        <p class="ph-dose" id="ph-dose"></p>
+        <p class="ph-cue" id="ph-cue"></p>
+        <div class="ph-pick" id="ph-pick"></div>
+        <div class="ph-log" id="ph-log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN BUILDER -->
+<section class="band" id="plans" aria-labelledby="h-plans">
+  <div class="wrap sec">
+    <div class="head builder-head">
+      <h2 id="h-plans">Write the plan while they're still on the plinth</h2>
+      <p>Tick the exercises, set the dose, send. Try it here: the sheet you build is exactly what Dan receives, and it prints for patients who prefer paper.</p>
+    </div>
+    <div class="builder">
+      <div class="lib">
+        <h3>Your exercises</h3>
+        <ul id="lib"></ul>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head">
+          <div><h3>Dan's knee, week 6</h3><p>Hannah Mercer, 10 December</p></div>
+          <p id="count" aria-live="polite"></p>
+        </div>
+        <div id="rows"></div>
+        <div class="sheet-foot">
+          <p id="foot-msg" aria-live="polite">Stop and message me if pain goes above 5 out of 10 or the knee swells overnight.</p>
+          <div>
+            <button class="btn btn-soft btn-sm" id="print" type="button">Print</button>
+            <button class="btn btn-main btn-sm" id="send-sheet" type="button">Text it to Dan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKINGS -->
+<section class="wrap sec" id="bookings" aria-labelledby="h-book">
+  <div class="head">
+    <h2 id="h-book">Stop arranging appointments by text at 9pm</h2>
+    <p>Your diary has its own booking page. Patients pick from the gaps you've left open.</p>
+  </div>
+  <div class="book">
+    <div class="feat" role="tablist" aria-label="Booking features" aria-orientation="vertical">
+      <div class="item"><button role="tab" id="t-page" aria-controls="p-page" aria-selected="true" type="button">Booking page</button><p>Your own page. Set your hours, session lengths and travel time, and it never offers a slot you can't make.</p></div>
+      <div class="item"><button role="tab" id="t-text" aria-controls="p-text" aria-selected="false" tabindex="-1" type="button">Text reminders</button><p>A text goes the day before. A patient who can't make it replies and picks a new time in the same thread.</p></div>
+      <div class="item"><button role="tab" id="t-fee" aria-controls="p-fee" aria-selected="false" tabindex="-1" type="button">Cancellation fees</button><p>State the late cancellation rule once, at booking. Plinth charges the saved card so you don't have to ask.</p></div>
+    </div>
+    <div class="window">
+      <div class="pane" role="tabpanel" id="p-page" aria-labelledby="t-page">
+        <p class="url">book.plinth.app/mercer-physio</p>
+        <h3>Follow-up with Hannah Mercer</h3>
+        <p class="sub">45 minutes, £55, Southville clinic</p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <div class="confirm" id="confirm" aria-live="polite"></div>
+      </div>
+      <div class="pane" role="tabpanel" id="p-text" aria-labelledby="t-text" hidden>
+        <h3>Priya Raman</h3>
+        <p class="sub">Text message, Wednesday 9 December</p>
+        <div class="thread" id="thread" aria-live="polite"></div>
+        <div class="replies" id="replies"></div>
+      </div>
+      <div class="pane" role="tabpanel" id="p-fee" aria-labelledby="t-fee" hidden>
+        <h3>Late cancellations, November</h3>
+        <div class="rule"><span id="rule-label">Charge half the fee inside 24 hours</span><button class="switch" role="switch" aria-checked="true" aria-labelledby="rule-label" id="rule" type="button"><i></i></button></div>
+        <ul class="ledger" id="ledger"></ul>
+        <div class="total"><span id="total-label">Charged automatically</span><b id="total"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOP -->
+<section class="band" id="between" aria-labelledby="h-loop">
+  <div class="wrap sec">
+    <div class="head">
+      <h2 id="h-loop">Know how the week went before they sit down</h2>
+      <p>Patients tap "done" and give a pain score from home. Here is one week of Dan's knee.</p>
+    </div>
+    <div class="loop" id="loop">
+      <ol class="loop-list">
+        <li class="node">
+          <div><h3>He books</h3><p class="when">Sunday evening</p></div>
+          <div class="art">
+            <p class="msg">You're booked: Thursday 10 December, 11:15, Southville clinic. Reply C to change.</p>
+            <p class="stamp">Booked online at 21:40. You did nothing.</p>
+          </div>
+        </li>
+        <li class="node">
+          <div><h3>You treat</h3><p class="when">Thursday 11:15</p></div>
+          <div class="art">
+            <dl class="soap">
+              <dt>Subjective</dt><dd>Stairs easier. Stiff first thing.</dd>
+              <dt>Objective</dt><dd>Flexion 118°, was 104°. No effusion.</dd>
+              <dt>Plan</dt><dd>Progress bridges to green band. Review in one week.</dd>
+            </dl>
+          </div>
+        </li>
+        <li class="node">
+          <div><h3>The plan goes</h3><p class="when">Thursday 11:58</p></div>
+          <div class="art"><ul class="mini" id="mini"></ul></div>
+        </li>
+        <li class="node">
+          <div><h3>He logs it</h3><p class="when">The following week</p></div>
+          <div class="art">
+            <p><b>5 of 7 days done</b></p>
+            <p class="stamp" style="margin-top:2px">Pain out of 10, by day</p>
+            <div class="chart" id="chart"></div>
+          </div>
+        </li>
+      </ol>
+      <div class="return" aria-hidden="true">
+        <svg viewBox="0 0 1000 48" preserveAspectRatio="none"><path d="M1000 4 V26 Q1000 40 986 40 H14 Q0 40 0 26 V10"/><path class="head-tri" d="M-6 12 L0 2 L6 12 Z"/></svg>
+      </div>
+      <p class="return-note">His log sits above your notes when he comes back for session five.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="wrap sec" id="pricing" aria-labelledby="h-price">
+  <div class="price">
+    <div>
+      <h2 id="h-price">One price, for one physio</h2>
+      <div class="figure"><b>£19</b><b class="per">a month</b></div>
+      <a class="btn btn-main" href="#start">Start 30 days free</a>
+    </div>
+    <ul class="incl">
+      <li><span>Patients and appointments</span><span>No limit</span></li>
+      <li><span>Exercise plans, with your own videos</span><span>No limit</span></li>
+      <li><span>Text reminders</span><span>250 a month</span></li>
+      <li><span>Session notes and outcome scores</span><span>Included</span></li>
+      <li><span>Google and Outlook calendar sync</span><span>Included</span></li>
+      <li><span>Plinth's cut of your card payments</span><span>None</span></li>
+      <li class="why">One missed £55 appointment costs more than two months of Plinth. Cancel any month and take your records with you.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="questions" aria-labelledby="h-faq">
+  <div class="wrap sec faq">
+    <div class="head">
+      <h2 id="h-faq">Before you move your diary</h2>
+      <p>Anything else, email <a href="mailto:hello@plinth.example">hello@plinth.example</a>.</p>
+    </div>
+    <div id="faqs">
+      <div class="q open"><h3><button type="button" aria-expanded="true" aria-controls="a1">Do my patients need to download an app?</button></h3><div class="a" id="a1"><div><p>No. The text contains a link that opens their plan in the browser. They don't make a password.</p></div></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a2">Can I bring my current patients across?</button></h3><div class="a" id="a2"><div><p>Yes. Upload a CSV from your spreadsheet or old system and check the matched columns before anything is saved. Your Google or Outlook calendar can sync both ways.</p></div></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a3">Can I use my own exercises?</button></h3><div class="a" id="a3"><div><p>Film one on your phone, name it and write your usual cue. It joins your list next to the built-in ones.</p></div></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4">Where is patient data kept?</button></h3><div class="a" id="a4"><div><p>On servers in the UK, encrypted. You remain the data controller, we sign a data processing agreement with you, and you can export or delete any patient's record.</p></div></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a5">Does it bill insurers?</button></h3><div class="a" id="a5"><div><p>Not directly. It makes invoices with your registration number and the patient's authorisation code, which you submit yourself. If most of your work is insured, check that this is enough before you switch.</p></div></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a6">I work from two clinics and do home visits.</button></h3><div class="a" id="a6"><div><p>Give each place its own days and hours. For home visits, set a travel buffer and the postcodes you cover.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close" id="start" aria-labelledby="h-start">
+  <div class="wrap">
+    <div>
+      <h2 id="h-start">Try it on next week's patients</h2>
+      <p>Setting your hours and booking page takes about as long as one follow-up appointment.</p>
+    </div>
+    <form class="signup" id="signup" novalidate>
+      <label class="sr" for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@yourclinic.co.uk">
+      <button class="btn" type="submit">Start 30 days free</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Plinth. Made for sole practitioners.</span>
+    <ul>
+      <li><a href="#questions">Data and privacy</a></li>
+      <li><a href="#questions">Moving from another system</a></li>
+      <li><a href="mailto:hello@plinth.example">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- exercise figures: side-view joints, start (a) and held (b) position ----------
+   h head, s shoulder, p pelvis, k/f/t knee, ankle, toe (moving side), k2/f2/t2 other side,
+   e/w elbow, wrist, e2/w2 other arm */
+const lying = { h:[30,111], s:[49,116], p:[96,116], e:[70,121], w:[92,121] };
+const EX = {
+  bridge: { name:'Glute bridge', cue:'Push through your heels and lift until hips and knees line up. Hold for 3 seconds.', sets:3, reps:10, band:'green', props:'floor',
+    a:{ ...lying, k:[122,86], f:[136,119], t:[150,120] },
+    b:{ ...lying, p:[94,91], k:[128,80], f:[136,119], t:[150,120] } },
+  raise: { name:'Straight leg raise', cue:'Tighten the thigh first, keep the knee straight and lift to the height of the other knee.', sets:3, reps:12, props:'floor',
+    a:{ ...lying, k2:[120,86], f2:[134,119], t2:[147,120], k:[126,117], f:[156,119], t:[160,107] },
+    b:{ ...lying, k2:[120,86], f2:[134,119], t2:[147,120], k:[122,98], f:[148,81], t:[145,69] } },
+  stand: { name:'Sit to stand', cue:'Arms crossed. Stand up fully, then take 3 seconds to sit back down.', sets:3, reps:10, props:'chair',
+    a:{ h:[99,46], s:[92,63], p:[80,95], k:[112,94], f:[112,121], t:[126,122], e:[103,78], w:[92,69] },
+    b:{ h:[112,16], s:[110,34], p:[109,66], k:[113,94], f:[112,121], t:[126,122], e:[121,49], w:[110,40] } },
+  heel: { name:'Heel raise', cue:'Hold the chair lightly. Rise onto your toes, then lower slowly past 3 seconds.', sets:3, reps:15, props:'support',
+    a:{ h:[98,26], s:[96,44], p:[96,75], k:[97,99], f:[96,121], t:[111,123], e:[110,62], w:[130,66] },
+    b:{ h:[101,15], s:[99,33], p:[99,64], k:[101,88], f:[100,109], t:[111,123], e:[112,53], w:[130,66] } },
+  knee: { name:'Seated knee extension', cue:'Sit tall. Straighten the knee, pause for 2 seconds and lower with control.', sets:3, reps:12, band:'yellow', props:'couch',
+    a:{ h:[76,31], s:[73,49], p:[75,83], k2:[106,84], f2:[103,112], t2:[116,116], k:[108,84], f:[111,113], t:[125,116], e:[82,66], w:[96,79] },
+    b:{ h:[76,31], s:[73,49], p:[75,83], k2:[106,84], f2:[103,112], t2:[116,116], k:[108,84], f:[138,79], t:[142,65], e:[82,66], w:[96,79] } },
+  wall: { name:'Wall squat', cue:'Back flat on the wall. Slide down only as far as is comfortable and hold.', sets:3, reps:8, props:'wall',
+    a:{ h:[74,24], s:[71,42], p:[71,74], k:[84,98], f:[92,121], t:[106,122], e:[78,60], w:[84,74] },
+    b:{ h:[74,43], s:[71,61], p:[71,92], k:[101,93], f:[100,121], t:[114,122], e:[84,77], w:[97,86] } },
+  bird: { name:'Bird dog', cue:'On hands and knees. Reach one arm and the opposite leg long without letting your back sag.', sets:2, reps:10, props:'floor',
+    a:{ h:[142,66], s:[123,75], p:[79,78], k2:[82,119], f2:[54,120], t2:[44,121], e2:[121,98], w2:[121,121], k:[80,119], f:[52,120], t:[42,121], e:[127,98], w:[128,121] },
+    b:{ h:[142,66], s:[123,75], p:[79,78], k2:[82,119], f2:[54,120], t2:[44,121], e2:[121,98], w2:[121,121], k:[49,77], f:[22,76], t:[11,80], e:[148,72], w:[172,67] } }
+};
+
+const BANDS = { none:null, yellow:'#f2c515', red:'#d63b33', green:'#1f9d57', blue:'#2c7be5' };
+
+const line = (pts, w, c) => `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+function body(p, ghost, bandColour, key) {
+  const limb = ghost ? 'var(--ghost)' : 'var(--limb)';
+  const far = ghost ? 'var(--ghost)' : 'var(--limb-far)';
+  const kit = ghost ? 'var(--ghost)' : 'var(--blue-text)';
+  let o = '';
+  if (p.k2) o += line([p.p, p.k2], 11, far) + line([p.k2, p.f2, p.t2], 8, far);
+  if (p.e2) o += line([p.s, p.e2, p.w2], 7, far);
+  o += line([p.s, p.p], 17, kit);
+  o += line([p.k, p.f, p.t], 8.5, limb);
+  o += line([p.p, p.k], 11.5, limb);
+  o += line([p.p, [(p.p[0]*2 + p.k[0])/3, (p.p[1]*2 + p.k[1])/3]], 13, kit);
+  o += `<circle cx="${p.h[0]}" cy="${p.h[1]}" r="10.5" fill="${limb}"/>`;
+  o += line([p.s, p.e, p.w], 7, limb);
+  if (bandColour && !ghost) {
+    if (key === 'knee') o += line([[84,118], [p.f[0], p.f[1]]], 3.5, bandColour);
+    else o += line([[p.k[0]-5, p.k[1]-5], [p.k[0]+6, p.k[1]+5]], 6, bandColour);
+  }
+  return o;
+}
+
+function props(kind) {
+  const s = 'var(--floor)';
+  let o = line([[8,128], [192,128]], 3, s);
+  if (kind === 'chair') o += line([[62,58], [62,126]], 5, s) + line([[62,104], [98,104]], 5, s) + line([[96,104], [96,126]], 5, s);
+  if (kind === 'support') o += line([[134,66], [134,126]], 5, s) + line([[134,66], [152,66], [152,126]], 5, s) + line([[134,96], [152,96]], 5, s);
+  if (kind === 'couch') o += line([[44,94], [96,94]], 8, s) + line([[52,96], [52,126]], 5, s) + line([[88,96], [88,126]], 5, s);
+  if (kind === 'wall') o += line([[57,8], [57,126]], 6, s);
+  return o;
+}
+
+const lerp = (a, b, t) => Object.fromEntries(Object.keys(a).map(k => [k, [a[k][0] + (b[k][0]-a[k][0])*t, a[k][1] + (b[k][1]-a[k][1])*t]]));
+
+/* still: held position over a faint start position. t given: one animation frame */
+function figure(key, band, t) {
+  const x = EX[key];
+  const inner = t == null
+    ? props(x.props) + body(x.a, true, null, key) + body(x.b, false, BANDS[band], key)
+    : props(x.props) + body(lerp(x.a, x.b, t), false, BANDS[band], key);
+  return `<svg viewBox="0 0 200 138" aria-hidden="true">${inner}</svg>`;
+}
+
+/* ---------- hero: diary drives the patient's phone ---------- */
+const DAY = [
+  { t:'09:00', n:'Margaret Ellis', why:'Hip replacement, week 4', sent:'09:48', plan:[['stand',3,8],['heel',2,10],['bridge',2,8]] },
+  { t:'10:00', n:'Tom Whitlock', why:'New patient, left knee', state:'Finished', plan:[['knee',3,10],['raise',2,10],['wall',3,6]] },
+  { t:'11:15', n:'Dan Okafor', why:'ACL reconstruction, week 6', state:'Just finished', plan:[['bridge',3,10],['raise',3,12],['stand',3,10]] },
+  { free:true, t:'12:30', label:'Lunch' },
+  { t:'14:00', n:'Priya Raman', why:'Achilles tendon pain', state:'Confirmed by text', action:'Resend last plan', from:'From Hannah, after your last session', plan:[['heel',3,15],['wall',3,8],['bridge',3,12]] },
+  { t:'15:00', n:'Aisha Bello', why:'Low back pain, first visit', state:'Booked online last night', action:'Send starter plan', from:'From Hannah, before your first visit', plan:[['bird',2,10],['bridge',2,10],['stand',2,8]] },
+  { free:true, t:'16:00', label:'Free, open for online booking' }
+];
+let who = 2, pick = 0, logged = {};
+
+const first = n => n.split(' ')[0];
+
+function drawDiary(focus) {
+  $('#diary').innerHTML = DAY.map((a, i) => a.free
+    ? `<li class="gap"><span>${a.t}</span><span>${a.label}</span></li>`
+    : `<li class="appt" data-on="${i === who}">
+        <label class="appt-btn">
+          <input type="radio" class="sr" name="appt" data-i="${i}" ${i === who ? 'checked' : ''}>
+          <span class="appt-time">${a.t}</span>
+          <span><span class="appt-name">${a.n}</span><span class="appt-why">${a.why}</span>${i === who ? '' : `<span class="appt-state">${a.sent ? 'Plan sent ' + a.sent : a.state}</span>`}</span>
+        </label>
+        <div class="appt-act">${a.sent
+          ? `<p class="sent"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 9l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Plan sent ${a.sent}</p>`
+          : `<button type="button" class="btn btn-main btn-sm" data-send="${i}">${a.action || 'Send plan to ' + first(a.n)}</button>`}</div>
+      </li>`).join('');
+  if (focus) { const el = $(focus, $('#diary')); if (el) el.focus(); }
+}
+
+function drawPhone() {
+  const a = DAY[who], [key, sets, reps] = a.plan[pick], x = EX[key];
+  $('#ph-title').textContent = `Your exercises, ${first(a.n)}`;
+  $('#ph-from').textContent = a.from || "From Hannah, after today's session";
+  $('#ph-name').textContent = x.name;
+  $('#ph-dose').textContent = `${sets} sets of ${reps}`;
+  $('#ph-cue').textContent = x.cue;
+  $('#ph-fig').setAttribute('aria-label', `Drawing of the ${x.name.toLowerCase()}`);
+  $('#ph-pick').innerHTML = a.plan.map((p, i) => `<button type="button" data-pick="${i}" aria-pressed="${i === pick}" aria-label="${EX[p[0]].name}">${figure(p[0], null)}</button>`).join('');
+  const state = logged[who + ':' + pick];
+  $('#ph-log').innerHTML = state == null
+    ? `<button type="button" class="btn btn-main btn-sm" data-done>Done for today</button>`
+    : state === 'ask'
+      ? `<div class="pain"><p>Pain while doing it?</p><div>${[0,1,2,3,4,5].map(n => `<button type="button" data-pain="${n}" aria-label="${n === 5 ? '5 or more' : n} out of 10">${n === 5 ? '5+' : n}</button>`).join('')}</div></div>`
+      : `<p class="sent">Logged, pain ${state}. Hannah can see it.</p>`;
+  paint(performance.now());
+}
+
+/* one slow rep: lift, hold, lower, rest */
+function repAt(ms) {
+  const u = (ms % 4200) / 4200;
+  const ease = v => v < .5 ? 2*v*v : 1 - Math.pow(-2*v + 2, 2) / 2;
+  if (u < .1) return 0;
+  if (u < .4) return ease((u - .1) / .3);
+  if (u < .65) return 1;
+  if (u < .95) return 1 - ease((u - .65) / .3);
+  return 0;
+}
+function paint(now) {
+  const key = DAY[who].plan[pick][0], band = EX[key].band;
+  $('#ph-fig').innerHTML = reduced.matches ? figure(key, band) : figure(key, band, repAt(now));
+}
+let visible = true, last = 0;
+new IntersectionObserver(([e]) => visible = e.isIntersecting).observe($('#ph-fig'));
+function tick(now) {
+  if (visible && !reduced.matches && now - last > 40) { paint(now); last = now; }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+reduced.addEventListener('change', () => paint(performance.now()));
+
+let toastTimer;
+function toast(html) {
+  const el = $('#toast');
+  el.innerHTML = html; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+$('#diary').addEventListener('change', e => {
+  who = +e.target.dataset.i; pick = 0; drawDiary(`[data-i="${who}"]`); drawPhone();
+});
+$('#diary').addEventListener('click', e => {
+  const send = e.target.closest('[data-send]');
+  if (send) {
+    const i = +send.dataset.send;
+    DAY[i].sent = '11:58';
+    drawDiary(`[data-i="${i}"]`);
+    toast(`<b>Mercer Physio</b>Hi ${first(DAY[i].n)}, your exercises are here. Hannah`);
+  }
+});
+$('.phone').addEventListener('click', e => {
+  const p = e.target.closest('[data-pick]'), pain = e.target.closest('[data-pain]');
+  if (p) { pick = +p.dataset.pick; drawPhone(); $(`[data-pick="${pick}"]`).focus(); }
+  if (e.target.closest('[data-done]')) { logged[who + ':' + pick] = 'ask'; drawPhone(); $('[data-pain]').focus(); }
+  if (pain) { logged[who + ':' + pick] = pain.textContent; drawPhone(); }
+});
+drawDiary(); drawPhone();
+
+/* ---------- plan builder ---------- */
+const ORDER = ['bridge','raise','stand','knee','wall','heel','bird'];
+const plan = new Map(['bridge','raise','stand'].map(k => [k, { sets:EX[k].sets, reps:EX[k].reps, band:EX[k].band || 'none' }]));
+const takesBand = k => !!EX[k].band;
+
+$('#lib').innerHTML = ORDER.map(k => `<li><button type="button" data-ex="${k}"><span class="thumb">${figure(k, null)}</span><span>${EX[k].name}</span><span class="tick" aria-hidden="true"></span></button></li>`).join('');
+
+function drawSheet(focus) {
+  $$('#lib button').forEach(b => {
+    const on = plan.has(b.dataset.ex);
+    b.setAttribute('aria-pressed', on);
+    $('.tick', b).textContent = on ? '✓' : '+';
+  });
+  $('#count').textContent = plan.size ? `${plan.size} exercise${plan.size > 1 ? 's' : ''}, once a day` : '';
+  $('#send-sheet').disabled = $('#print').disabled = !plan.size;
+  const stepper = (k, field, v, min, max, unit) => `<div class="step"><button type="button" data-k="${k}" data-f="${field}" data-d="-1" aria-label="Fewer ${unit}" ${v <= min ? 'disabled' : ''}>−</button><output>${v} ${unit}</output><button type="button" data-k="${k}" data-f="${field}" data-d="1" aria-label="More ${unit}" ${v >= max ? 'disabled' : ''}>+</button></div>`;
+  $('#rows').innerHTML = !plan.size
+    ? `<div class="empty"><p>The sheet is empty. Tick an exercise to add it.</p><button type="button" class="btn btn-soft btn-sm" id="restore">Use the week 6 knee plan</button></div>`
+    : `<div class="rows">${[...plan].map(([k, d]) => `<div class="ex">
+        <div class="ex-fig" role="img" aria-label="${EX[k].name}, start position faint and held position solid">${figure(k, d.band)}</div>
+        <div><h4>${EX[k].name}</h4><p>${EX[k].cue}</p></div>
+        <div class="dose">
+          ${stepper(k, 'sets', d.sets, 1, 6, 'sets')}
+          ${stepper(k, 'reps', d.reps, 4, 30, 'reps')}
+          ${takesBand(k) ? `<div class="bands" role="group" aria-label="Resistance band"><span>Band</span>${Object.entries(BANDS).map(([n, c]) => `<button type="button" data-k="${k}" data-band="${n}" aria-label="${n === 'none' ? 'No band' : n + ' band'}" aria-pressed="${d.band === n}"><i ${c ? `style="--c:${c}"` : 'class="none"'}></i></button>`).join('')}</div>` : ''}
+        </div>
+      </div>`).join('')}</div>`;
+  if (focus) { const el = $(focus, $('#rows')); if (el && !el.disabled) el.focus({ preventScroll:true }); }
+}
+const NOTE = $('#foot-msg').textContent;
+const resetNote = () => { $('#foot-msg').textContent = NOTE; $('#send-sheet').textContent = 'Text it to Dan'; };
+$('#lib').addEventListener('click', e => {
+  const b = e.target.closest('[data-ex]'); if (!b) return;
+  const k = b.dataset.ex;
+  plan.has(k) ? plan.delete(k) : plan.set(k, { sets:EX[k].sets, reps:EX[k].reps, band:EX[k].band || 'none' });
+  resetNote(); drawSheet();
+});
+$('#rows').addEventListener('click', e => {
+  if (e.target.closest('#restore')) { ['bridge','raise','stand'].forEach(k => plan.set(k, { sets:EX[k].sets, reps:EX[k].reps, band:EX[k].band || 'none' })); drawSheet(); return; }
+  const step = e.target.closest('[data-d]'), band = e.target.closest('[data-band]');
+  if (step) { const { k, f, d } = step.dataset; plan.get(k)[f] += +d; resetNote(); drawSheet(`[data-k="${k}"][data-f="${f}"][data-d="${d}"]`); }
+  if (band) { const { k } = band.dataset; plan.get(k).band = band.dataset.band; resetNote(); drawSheet(`[data-k="${k}"][data-band="${band.dataset.band}"]`); }
+});
+$('#send-sheet').addEventListener('click', e => {
+  e.target.textContent = 'Sent to Dan';
+  $('#foot-msg').textContent = 'Sample only, nothing was sent. In Plinth, Dan gets a text with a link to this sheet.';
+});
+$('#print').addEventListener('click', () => print());
+drawSheet();
+
+/* ---------- bookings ---------- */
+const tabs = $$('[role="tab"]');
+function openTab(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    $('#' + t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.parentElement.addEventListener('click', () => openTab(t));
+  t.addEventListener('keydown', e => {
+    const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = tabs[(i + d + tabs.length) % tabs.length];
+    openTab(n); n.focus();
+  });
+});
+
+const DAYS = [['Mon',14,['08:30','12:15','17:45']], ['Tue',15,['09:00','10:15','11:30','16:00','18:15']], ['Wed',16,[]], ['Thu',17,['11:15','14:45']], ['Fri',18,['08:00','09:00','13:30','15:00']]];
+let day = 1, slot = '10:15', booked = false;
+function drawBooking(focus) {
+  $('#days').innerHTML = DAYS.map(([w, d], i) => `<button type="button" data-day="${i}" aria-pressed="${i === day}">${w}<b>${d}</b></button>`).join('');
+  const s = DAYS[day][2];
+  $('#slots').innerHTML = s.length
+    ? s.map(v => `<button type="button" data-slot="${v}" aria-pressed="${v === slot}">${v}</button>`).join('')
+    : `<p class="sub" style="grid-column:1/-1;padding-top:12px">Fully booked. Thursday has the next free time.</p>`;
+  const label = `${DAYS[day][0]} ${DAYS[day][1]} at ${slot}`;
+  $('#confirm').innerHTML = booked
+    ? `<p class="done">Booked for ${label}. It's in the diary and a text is on its way.</p>`
+    : `<button type="button" class="btn btn-main" data-book ${slot ? '' : 'disabled'}>${slot ? 'Book ' + slot : 'Choose a time'}</button>`;
+  if (focus) $(focus)?.focus({ preventScroll:true });
+}
+$('#p-page').addEventListener('click', e => {
+  const d = e.target.closest('[data-day]'), s = e.target.closest('[data-slot]');
+  if (d) { day = +d.dataset.day; slot = null; booked = false; drawBooking(`[data-day="${day}"]`); }
+  if (s) { slot = s.dataset.slot; booked = false; drawBooking(`[data-slot="${slot}"]`); }
+  if (e.target.closest('[data-book]')) { booked = true; drawBooking(); }
+});
+drawBooking();
+
+let sms = 0, choice = '';
+function drawThread() {
+  const msgs = [`<p class="msg-time">16:00</p>`, `<p class="msg">Hi Priya, it's Mercer Physio. See you tomorrow at 14:00. Reply C if you need to change.</p>`];
+  if (sms > 0) msgs.push(`<p class="msg me">C</p>`, `<p class="msg">No problem. Hannah is free Friday at 09:00 (1) or 16:30 (2). Reply 1 or 2.</p>`);
+  if (sms > 1) msgs.push(`<p class="msg me">${choice}</p>`, `<p class="msg">Moved to Friday at ${choice === '1' ? '09:00' : '16:30'}. Your Thursday slot is open again.</p>`);
+  $('#thread').innerHTML = msgs.join('');
+  $('#replies').innerHTML = `<span>${['Reply as Priya','Reply as Priya','The diary has updated itself'][sms]}</span>` + (
+    sms === 0 ? `<button type="button" class="btn btn-soft btn-sm" data-r="C">C</button>` :
+    sms === 1 ? `<button type="button" class="btn btn-soft btn-sm" data-r="1">1</button><button type="button" class="btn btn-soft btn-sm" data-r="2">2</button>` :
+    `<button type="button" class="btn btn-soft btn-sm" data-r="x">Start again</button>`);
+}
+$('#replies').addEventListener('click', e => {
+  const r = e.target.closest('[data-r]')?.dataset.r; if (!r) return;
+  if (r === 'C') sms = 1; else if (r === 'x') sms = 0; else { sms = 2; choice = r; }
+  drawThread(); $('#replies button').focus({ preventScroll:true });
+});
+drawThread();
+
+const LATE = [['Gareth Pugh','Cancelled 3 hours before, 4 Nov',27.5], ['Lucy Fairbanks','Did not attend, 12 Nov',27.5], ['Tom Adeyemi-Clarke','Cancelled 20 hours before, 19 Nov',27.5], ['Margaret Ellis','You waived it: car broke down, 25 Nov',0]];
+function drawLedger() {
+  const on = $('#rule').getAttribute('aria-checked') === 'true';
+  $('#ledger').innerHTML = LATE.map(([n, why, a]) => `<li><span>${n}<small>${why}</small></span><span class="amt">${on && a ? '£' + a.toFixed(2) : '£0.00'}</span></li>`).join('');
+  $('#total').textContent = '£' + (on ? LATE.reduce((s, r) => s + r[2], 0) : 0).toFixed(2);
+  $('#total-label').textContent = on ? 'Charged automatically' : 'Rule off, nothing charged';
+}
+$('#rule').addEventListener('click', e => {
+  const b = e.currentTarget;
+  b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
+  drawLedger();
+});
+drawLedger();
+
+/* ---------- loop ---------- */
+$('#mini').innerHTML = [['bridge','3 sets of 10, green band','green'], ['raise','3 sets of 12'], ['stand','3 sets of 10']]
+  .map(([k, d, b]) => `<li>${figure(k, b)}<span><b>${EX[k].name}</b><small>${d}</small></span></li>`).join('');
+
+const week = [['F',4], ['S',3], ['S',null], ['M',3], ['T',2], ['W',null], ['T',2]];
+$('#chart').innerHTML = `<svg viewBox="0 0 224 128" role="img" aria-label="Pain scores by day: 4, 3, missed, 3, 2, missed, 2">${week.map(([d, v], i) => {
+  const x = 4 + i * 32;
+  return (v == null
+    ? `<rect x="${x}" y="98" width="24" height="4" rx="2" fill="var(--floor)"/>`
+    : `<rect x="${x}" y="${102 - v*20}" width="24" height="${v*20}" rx="6" fill="var(--blue-text)"/><text class="val" x="${x+12}" y="${96 - v*20}" text-anchor="middle">${v}</text>`)
+    + `<text x="${x+12}" y="120" text-anchor="middle">${d}</text>`;
+}).join('')}</svg>`;
+
+const nodes = $$('.node'), loop = $('#loop');
+let at = 0, timer;
+new IntersectionObserver(([e]) => {
+  clearInterval(timer);
+  if (!e.isIntersecting || reduced.matches) return;
+  const stepOn = () => {
+    nodes.forEach((n, i) => n.classList.toggle('on', i === at));
+    loop.classList.toggle('returning', at === 4);
+    at = (at + 1) % 5;
+  };
+  stepOn(); timer = setInterval(stepOn, 1500);
+}, { threshold:.3 }).observe(loop);
+
+/* ---------- faq ---------- */
+$('#faqs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  $$('#faqs .q').forEach(q => { q.classList.remove('open'); $('button', q).setAttribute('aria-expanded', false); });
+  if (open) { b.closest('.q').classList.add('open'); b.setAttribute('aria-expanded', true); }
+});
+
+/* ---------- signup ---------- */
+$('#signup').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('#email'), ok = input.value.trim() && input.validity.valid;
+  input.setAttribute('aria-invalid', !ok);
+  $('#form-msg').textContent = ok ? 'This is a demo page, so no account was made.' : 'Enter an email address, like you@yourclinic.co.uk.';
+  if (!ok) input.focus();
+});
+})();
+</script>
+</body>
+</html>
