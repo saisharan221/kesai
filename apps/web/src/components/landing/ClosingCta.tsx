@@ -26,8 +26,8 @@ export function ClosingCta() {
           data-reveal=""
           data-reveal-delay="0.35"
         >
-          <CompareCta />
-          <BrowseCta />
+          <CompareCta placement="closing" />
+          <BrowseCta placement="closing" />
         </div>
       </div>
       <div className="closing-stage" data-reveal="lead">
