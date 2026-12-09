@@ -52,9 +52,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Rows sit about 55px apart on 1px #e2e8f0 separators inside one bordered card, and the survey name is the only medium-weight text in each row.",
+        "Status is a tinted pill with a leading dot or icon (Active, Draft, Closed, Paused), so state reads in the second column before the dates.",
+        "Settings, search and filter share a 36px toolbar above the table, with the result count right-aligned on the same line.",
+        "Each row ends in a bordered kebab button, so per-row actions stay out of the data columns."
+      ],
       "capture": {
         "waitFor": "table tbody tr",
         "settleMs": 1500,
@@ -478,9 +482,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Five stat cards in a three-column grid put a 14px label over a bold number, with a grey percentage chip beside the label for the rate.",
+        "Each question is its own white card: the question as a 20px heading, then a row of grey chips for type, response count and score.",
+        "NPS groups are full-width bars on a grey track, with label and percentage chip on the left and the response count right-aligned above each bar.",
+        "A status select, five icon buttons and one dark Distribute button share the title row, so the only filled button is the primary action."
+      ],
       "capture": {
         "waitFor": "text=Impressions",
         "settleMs": 1500,
@@ -821,7 +829,7 @@
       "mode": "platform",
       "density": "dense",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Capture cropped: the table runs off the right edge.",
       "why": [],
       "capture": {
         "waitFor": "table tbody tr",
@@ -1034,7 +1042,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Busy: two warning banners crowd the header and the save button is cut off.",
       "why": [],
       "capture": {
         "waitFor": "nav[aria-label=\"Tabs\"]",

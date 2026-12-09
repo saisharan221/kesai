@@ -41,7 +41,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "approved",
+      "reference": "hidden",
+      "referenceReview": "Dated look (letter avatars, heavy chrome): not a clean, modern reference. Kept as a teardown.",
       "why": [
         "The room list stays dark in the light theme, so the white message column reads as the work area",
         "Messages are flat rows with a 36px avatar column; name, role tags and time share one line",
@@ -783,7 +784,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "approved",
+      "reference": "hidden",
+      "referenceReview": "Dated look (letter avatars, heavy chrome): not a clean, modern reference. Kept as a teardown.",
       "why": [
         "Tabs switch between channels, users and teams while the search field and table keep their places",
         "Each row stacks the name over its description, so one column carries what two would",

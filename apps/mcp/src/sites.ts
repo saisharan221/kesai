@@ -46,6 +46,13 @@ import { connectionString, dbCacheScope, type Env, type SiteConfig } from "./env
 // ---------------------------------------------------------------------------------------------
 // Records and providers
 
+/**
+ * Design references come only from teardowns: products self-hosted from source with fictional
+ * data. Earlier public-page captures (GitLab, Grafana…) are older, busier UIs that agents copied
+ * into messy screens, so find_references and check_design never serve them.
+ */
+export const REFERENCE_CAPTURE_METHOD = "self-hosted";
+
 export interface SiteRecord {
   slug: string;
   name: string;
@@ -288,7 +295,13 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               .select({ screen: siteScreens, site: sites })
               .from(siteScreens)
               .innerJoin(sites, eq(siteScreens.siteSlug, sites.slug))
-              .where(and(eq(siteScreens.referenceStatus, "approved"), eq(sites.archived, false)))
+              .where(
+                and(
+                  eq(siteScreens.referenceStatus, "approved"),
+                  eq(sites.archived, false),
+                  eq(sites.captureMethod, REFERENCE_CAPTURE_METHOD),
+                ),
+              )
               .orderBy(asc(sites.position), asc(siteScreens.position)),
             db
               .select({ part: siteParts, screenSlug: siteScreens.slug })
@@ -438,6 +451,7 @@ export function createMemorySites(data: MemorySitesData): SitesProvider {
         .flatMap(({ s, i }) =>
           data.screens.flatMap((screen) => {
             if (screen.siteSlug !== s.slug || screen.reference?.status !== "approved") return [];
+            if (s.captureMethod !== REFERENCE_CAPTURE_METHOD) return [];
             const { status: _status, ...reference } = screen.reference;
             return [
               {

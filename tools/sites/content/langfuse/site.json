@@ -40,7 +40,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Busy: three columns of filters, chart and wide table compete; not a calm reference.",
       "why": [
         "Facets with live counts sit in a column beside the rows they filter",
         "A count-over-time strip above the table shows when the filtered rows happened"
@@ -271,7 +272,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state over the traces list; not a full-screen reference.",
       "why": [
         "Each preset is written twice, as a short code and as words, so either can be scanned"
       ],
@@ -403,7 +405,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state over the traces list; not a full-screen reference.",
       "why": [
         "The count of shown columns stays on the button that opens the menu"
       ],
@@ -536,7 +539,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state over the traces list; not a full-screen reference.",
       "why": [
         "The switcher hangs from the breadcrumb, so changing project keeps the page in view"
       ],
@@ -670,7 +674,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state over the traces list; not a full-screen reference.",
       "why": [
         "Pages, creation actions and projects share one list, each under a short heading"
       ],
@@ -804,7 +809,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Peek drawer over the busy traces list; too crowded as a whole screen.",
       "why": [
         "Latency and cost sit under each span's name, so the slow step is found without opening it"
       ],
@@ -918,14 +924,17 @@
       "title": "Prompt versions",
       "route": "/project/kesai-concierge/prompts/concierge-answer",
       "patterns": [
-        "editor",
-        "detail"
+        "detail",
+        "editor"
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "approved",
       "why": [
-        "Deployment labels sit on the version rows, so what is live is read from the history itself"
+        "Version history is a ~310px column on the left, one row per version on a dotted rail, and the selected version opens in the pane beside it, so history and content stay side by side.",
+        "Deployment labels (latest, staging, production) are small mono tags on the version rows and repeat on the detail title, so what is live is read from the history itself.",
+        "The prompt body splits into System and User blocks on a light grey fill with no borders, under collapsible 13px labels, with the available variables listed as tags below.",
+        "Title-row actions (Playground, Run experiment, Add comment) are right-aligned icon-and-text ghost buttons, so no filled button competes with the content."
       ],
       "capture": {
         "waitFor": "text=First draft",
@@ -1046,7 +1055,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Plain log table; adds nothing over the calmer table references.",
       "why": [
         "Numeric, categorical and boolean scores share one value column"
       ],

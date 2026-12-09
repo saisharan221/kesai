@@ -74,6 +74,7 @@ const site = (
   category: "analytics",
   summary: "A product used as a fixture.",
   ossAlternativeTo: null,
+  captureMethod: "self-hosted",
   builtWith: [],
   position,
   ...extra,
@@ -97,6 +98,8 @@ function fixture(): SitesProvider {
       site("umami", 30),
       site("gov", 40, { category: "government" }),
       site("gone", 50, { archived: true }),
+      // A public-page capture, not a teardown: never a reference.
+      site("oldweb", 60, { captureMethod: "public" }),
     ],
     screens: [
       // Three dashboards from one product: diversity should take one, not all three.
@@ -128,6 +131,7 @@ function fixture(): SitesProvider {
       screen("gov", "draft", reference({ status: "draft" })),
       screen("gov", "hidden", reference({ status: "hidden" })),
       screen("gov", "untagged"),
+      screen("oldweb", "dashboard", reference()),
       screen("gone", "dashboard", reference()),
     ],
     parts: [
@@ -205,7 +209,13 @@ describe("find_references", () => {
     // Every product appears before any product repeats; drafts, hidden and archived never do.
     expect(new Set(refs.slice(0, 3).map((r: { site: string }) => r.site)).size).toBe(3);
     for (const id of slugs(refs)) {
-      expect(["gov/draft", "gov/hidden", "gov/untagged", "gone/dashboard"]).not.toContain(id);
+      expect([
+        "gov/draft",
+        "gov/hidden",
+        "gov/untagged",
+        "gone/dashboard",
+        "oldweb/dashboard",
+      ]).not.toContain(id);
     }
     expect(res.structuredContent.usage).toContain("Don't ship these screenshots");
   });
@@ -314,6 +324,13 @@ describe("find_references", () => {
     expect(data.pattern).toBe("dashboard");
     expect(data.references.length).toBeGreaterThan(0);
   });
+});
+
+test("public-page captures are never references, only self-hosted teardowns", async () => {
+  const all = await fixture().listReferences();
+  expect(all.length).toBeGreaterThan(0);
+  expect(all.every((r) => r.site.captureMethod === "self-hosted")).toBe(true);
+  expect(all.some((r) => r.site.slug === "oldweb")).toBe(false);
 });
 
 describe("pickReferences", () => {

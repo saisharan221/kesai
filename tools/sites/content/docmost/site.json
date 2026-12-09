@@ -29,14 +29,18 @@
       "title": "Page editor",
       "route": "/s/ops/p/harbour-handbook-Tr3K75XxMc",
       "patterns": [
-        "editor",
-        "docs"
+        "docs",
+        "editor"
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "The page body is a centred column about 670px wide under a large bold title, so the 250px page tree and toolbar never crowd the text.",
+        "The page tree nests pages with emoji icons and disclosure chevrons; the active row shows a more menu and a + to add a child page.",
+        "Global search with a ⌘K hint is centred in the top bar, while page actions (Editing mode, Share, comments, outline, more) sit right on the breadcrumb row.",
+        "Callouts use a pale blue fill with an icon and no border; tables and code blocks take the full column width."
+      ],
       "capture": {
         "waitFor": ".ProseMirror h2",
         "settleMs": 1000,
@@ -350,7 +354,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Same page as the editor with the tree expanded; the page tree is a part.",
       "why": [],
       "capture": {
         "waitFor": ".ProseMirror h2",
@@ -635,7 +639,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Identical to the editor capture; the search spotlight is a part.",
       "why": [],
       "capture": {
         "waitFor": ".ProseMirror h2",
@@ -776,9 +780,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Settings navigation groups items under plain Account, Workspace and System labels, and unavailable items stay listed in lighter grey.",
+        "Member rows pair a tinted-initials avatar with name over muted email, then a small uppercase ACTIVE pill and an inline role dropdown.",
+        "Members and Pending sit in a segmented control with counts, and the single blue Invite members button aligns right on the same line.",
+        "The content column is capped at about 870px and centred, with 1px row dividers and no striping."
+      ],
       "capture": {
         "waitFor": "table tbody tr",
         "settleMs": 1000,
@@ -907,7 +915,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Recent-pages list with no page heading; editor and members cover these patterns.",
       "why": [],
       "capture": {
         "waitFor": "[role=tree]",

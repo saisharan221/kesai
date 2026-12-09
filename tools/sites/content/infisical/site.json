@@ -40,10 +40,12 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "approved",
       "why": [
-        "Environment, search, filter and Add New sit in one row directly above the table they act on",
-        "The first table row is an empty name and value field, so a secret is added without opening anything"
+        "Environment, search, filter and Add New sit in one row directly above the table they act on.",
+        "The first table row is an empty name and value field, so a secret is added without opening anything.",
+        "Name and value split the table in half with folders listed before keys, rows about 40px tall with a leading icon.",
+        "Values are masked as dots with one Reveal All in the column header instead of per-row toggles."
       ],
       "capture": {
         "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
@@ -278,10 +280,13 @@
         "form"
       ],
       "mode": "platform",
-      "density": "dense",
-      "reference": "draft",
+      "density": "balanced",
+      "reference": "approved",
       "why": [
-        "The form opens as a side sheet, so the secret list stays visible beside it"
+        "The form opens as a side sheet about 510px wide, so the secret list stays visible, dimmed, beside it.",
+        "Fields stack label over input, with the chosen environments as removable chips inside the first field.",
+        "Generate is a text link on the Value label row, so the helper action sits next to the field it fills.",
+        "Upload sits bottom left and Cancel plus Create bottom right in a footer pinned to the base of the sheet."
       ],
       "capture": {
         "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
@@ -417,7 +422,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state; the parent screen is the reference.",
       "why": [
         "The environment control is a searchable list, so it still works with many environments"
       ],
@@ -558,7 +564,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state; the parent screen is the reference.",
       "why": [
         "The switcher hangs off the breadcrumb, so changing project does not lose the current section"
       ],
@@ -698,7 +705,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Near-empty table with one row; little to study.",
       "why": [
         "Tabs for users, groups, identities and roles sit above one table, so access types share a layout"
       ],

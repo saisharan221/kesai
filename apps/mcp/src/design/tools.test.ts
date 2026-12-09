@@ -20,6 +20,7 @@ const SITES: MemorySitesData = {
   sites: [
     {
       slug: "grafana",
+      captureMethod: "self-hosted",
       name: "Grafana",
       url: "https://grafana.example",
       category: "observability",
