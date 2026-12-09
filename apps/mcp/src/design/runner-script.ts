@@ -107,6 +107,12 @@ const RUNNER_SOURCE = String.raw`(async () => {
   if (o.help) { process.stdout.write(HELP + "\n"); return; }
   if (o.version) { process.stdout.write("kesai-audit " + VERSION + "\n"); return; }
   if (!o.url) throw new Error("Missing <url>. Run with --help.");
+  if ((o.upload || o.check) && o.token) {
+    const t = o.token, hint = " (use kdu_ token from get_design_playbook).";
+    if (t.startsWith("ds_")) throw new Error("Invalid --token: design session ID" + hint);
+    if (t.startsWith("aud_")) throw new Error("Invalid --token: audit ID" + hint);
+    if (/^<.*>$/.test(t) || (t.startsWith("kdu_") && !/^kdu_[0-9a-f]{32}$/.test(t))) throw new Error("Malformed --token" + hint);
+  }
   o.url = validUrl(o.url, "<url>").toString();
   o.auditUrl = o.auditUrl || o.mcpUrl + "/design/audit.js";
 
@@ -141,56 +147,38 @@ const RUNNER_SOURCE = String.raw`(async () => {
       "/opt/ms-playwright",
       process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "ms-playwright") : "",
     ].filter(Boolean);
-    const subpaths = [
-      "chrome-linux/chrome", "chrome-linux64/chrome",
-      "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
-      "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
-      "chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
-      "chrome-win/chrome.exe", "chrome-win64/chrome.exe",
-      "chrome-linux/headless_shell", "chrome-linux64/headless_shell",
-      "chrome-headless-shell-linux64/chrome-headless-shell",
-      "chrome-headless-shell-mac-arm64/chrome-headless-shell",
-      "chrome-headless-shell-mac-x64/chrome-headless-shell",
+    const gt = "Google Chrome for Testing", chs = "chrome-headless-shell", subpaths = [
+      "chrome-linux/chrome", "chrome-linux64/chrome", "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
+      "chrome-mac-arm64/" + gt + ".app/Contents/MacOS/" + gt, "chrome-mac/" + gt + ".app/Contents/MacOS/" + gt,
+      "chrome-win/chrome.exe", "chrome-win64/chrome.exe", "chrome-linux/headless_shell", "chrome-linux64/headless_shell",
+      chs + "-linux64/" + chs, chs + "-mac-arm64/" + chs, chs + "-mac-x64/" + chs,
     ];
     for (const d of new Set(dirs)) {
-      let ents;
-      try { ents = readdirSync(d); } catch { continue; }
-      const builds = ents
-        .map((n) => { const m = /^chromium(?:_headless_shell)?-(\d+)$/.exec(n); return m ? { n, b: Number(m[1]), h: n.startsWith("chromium_headless_shell-") } : null; })
-        .filter(Boolean)
-        .sort((a, b) => (b.b !== a.b ? b.b - a.b : Number(a.h) - Number(b.h)));
+      let ents; try { ents = readdirSync(d); } catch { continue; }
+      const builds = ents.map((n) => { const m = /^chromium(?:_headless_shell)?-(\d+)$/.exec(n); return m ? { n, b: Number(m[1]), h: n.startsWith("chromium_headless_shell-") } : null; }).filter(Boolean).sort((a, b) => (b.b !== a.b ? b.b - a.b : Number(a.h) - Number(b.h)));
       for (const e of builds) for (const sp of subpaths) add(path.join(d, e.n, sp));
     }
+    const app = (n) => "/Applications/" + n + ".app/Contents/MacOS/" + n;
+    const win = (p) => "C:\\Program Files" + p;
     const sys = {
       linux: ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/snap/bin/chromium"],
-      darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"],
-      win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
+      darwin: ["Google Chrome", "Chromium", "Brave Browser", "Microsoft Edge"].map(app),
+      win32: ["\\Google\\Chrome\\Application\\chrome.exe", " (x86)\\Google\\Chrome\\Application\\chrome.exe", "\\Microsoft\\Edge\\Application\\msedge.exe"].map(win),
     }[process.platform] || [];
     for (const p of sys) add(p);
     return found;
   };
   const launchBrowser = async (pw) => {
-    if (o.browserPath) return pw.chromium.launch({ headless: true, executablePath: o.browserPath });
-    if (o.channel) return pw.chromium.launch({ headless: true, channel: o.channel });
+    const launch = (opts) => pw.chromium.launch({ headless: true, ...opts });
+    if (o.browserPath) return launch({ executablePath: o.browserPath });
+    if (o.channel) return launch({ channel: o.channel });
     const envPath = (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROME_PATH || "").trim();
-    if (envPath) { try { return await pw.chromium.launch({ headless: true, executablePath: envPath }); } catch {} }
-    let err0;
-    try { return await pw.chromium.launch({ headless: true }); } catch (err) { err0 = err; }
-    for (const executablePath of discoverBrowsers()) {
-      try {
-        const b = await pw.chromium.launch({ headless: true, executablePath });
-        process.stderr.write("kesai-audit: using fallback browser " + executablePath + "\n");
-        return b;
-      } catch {}
-    }
-    for (const channel of ["chrome", "msedge", "chromium"]) {
-      try {
-        const b = await pw.chromium.launch({ headless: true, channel });
-        process.stderr.write("kesai-audit: using fallback browser channel:" + channel + "\n");
-        return b;
-      } catch {}
-    }
-    throw new Error("Failed to launch Chromium (" + (err0?.message || String(err0)) + "). Run 'npx playwright install chromium' or pass --browser-path <path> / --channel chrome.");
+    if (envPath) { try { return await launch({ executablePath: envPath }); } catch {} }
+    let err0; try { return await launch({}); } catch (err) { err0 = err; }
+    const note = (x) => process.stderr.write("kesai-audit: using fallback browser " + x + "\n");
+    for (const executablePath of discoverBrowsers()) { try { const b = await launch({ executablePath }); note(executablePath); return b; } catch {} }
+    for (const channel of ["chrome", "msedge", "chromium"]) { try { const b = await launch({ channel }); note("channel:" + channel); return b; } catch {} }
+    throw new Error("Failed to launch Chromium (" + (err0?.message || String(err0)) + "). Install chromium or pass --browser-path / --channel chrome.");
   };
   const readErr = async (res) => {
     try {
@@ -277,13 +265,20 @@ const RUNNER_SOURCE = String.raw`(async () => {
     }
   } finally { await browser.close().catch(() => {}); }
 
-  let up = null;
+  const authH = (accept) => ({ "content-type": "application/json", accept, ...(o.token ? { authorization: "Bearer " + o.token } : {}) });
+  let up = null, chk = null;
+  const writeOut = async () => {
+    if (!o.out) return;
+    const dir = path.dirname(o.out);
+    if (dir && dir !== ".") await mkdir(dir, { recursive: true });
+    await writeFile(o.out, JSON.stringify({ url: o.url, viewports: entries, audits, console: consoleErrors, ...(up ? up : {}), ...(screenshots.length ? { screenshots } : {}), ...(chk ? { check: chk } : {}) }, null, 2) + "\n", "utf8");
+  };
+  await writeOut();
   if (o.upload) {
-    const h = { "content-type": "application/json", accept: "application/json", ...(o.token ? { authorization: "Bearer " + o.token } : {}) };
-    const r = await fetch(o.mcpUrl + "/design/audits", { method: "POST", headers: h, body: JSON.stringify({ audits }) });
+    const r = await fetch(o.mcpUrl + "/design/audits", { method: "POST", headers: authH("application/json"), body: JSON.stringify({ audits }) });
     if (!r.ok) {
       const detail = await readErr(r);
-      if (r.status === 401) throw new Error("Upload unauthorized (401). Pass --token <kdu_...> from get_design_playbook (or KESAI_TOKEN / --token <ksm_...>)." + (detail ? " Server: " + detail : ""));
+      if (r.status === 401) throw new Error("Upload unauthorized (401). Pass --token <kdu_...> from get_design_playbook (or KESAI_TOKEN)." + (detail ? " Server: " + detail : ""));
       throw new Error("Upload HTTP " + r.status + (detail ? ": " + detail : ""));
     }
     const data = await r.json();
@@ -291,11 +286,9 @@ const RUNNER_SOURCE = String.raw`(async () => {
     up = { auditIds: data.auditIds, expiresAt: data.expiresAt || null };
   }
 
-  let chk = null;
   if (o.check) {
-    const h = { "content-type": "application/json", accept: "application/json, text/event-stream", ...(o.token ? { authorization: "Bearer " + o.token } : {}) };
     const toolArgs = { ...(up ? { auditIds: up.auditIds } : { audits }), ...(consoleErrors.length ? { console: consoleErrors } : {}), ...(o.pattern ? { pattern: o.pattern } : {}), ...(o.mode ? { mode: o.mode } : {}) };
-    const r = await fetch(o.mcpUrl + "/mcp", { method: "POST", headers: h, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_design", arguments: toolArgs } }) });
+    const r = await fetch(o.mcpUrl + "/mcp", { method: "POST", headers: authH("application/json, text/event-stream"), body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_design", arguments: toolArgs } }) });
     if (!r.ok) throw new Error("check_design HTTP " + r.status + ": " + (await readErr(r)));
     const rpc = await r.json();
     if (rpc.error) throw new Error("check_design RPC error: " + (rpc.error.message || JSON.stringify(rpc.error)));
@@ -303,11 +296,7 @@ const RUNNER_SOURCE = String.raw`(async () => {
     chk = { verdict: sc?.verdict || (res.isError ? "fix" : "unknown"), isError: Boolean(res.isError), summaryText: res.content?.[0]?.text || "", structured: sc };
   }
 
-  if (o.out) {
-    const dir = path.dirname(o.out);
-    if (dir && dir !== ".") await mkdir(dir, { recursive: true });
-    await writeFile(o.out, JSON.stringify({ url: o.url, viewports: entries, audits, console: consoleErrors, ...(up ? up : {}), ...(screenshots.length ? { screenshots } : {}), ...(chk ? { check: chk } : {}) }, null, 2) + "\n", "utf8");
-  }
+  if (up || chk) await writeOut();
 
   const bytes = audits.reduce((n, s) => n + Buffer.byteLength(s, "utf8"), 0);
   if (o.json) {

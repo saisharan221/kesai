@@ -41,7 +41,7 @@ import {
   previewAssetUrl,
   typeSlug,
 } from "./data.ts";
-import { connectionString, type Env, type SiteConfig } from "./env.ts";
+import { connectionString, dbCacheScope, type Env, type SiteConfig } from "./env.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Records and providers
@@ -242,31 +242,34 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
   };
 }
 
-const MCP_SITES_CACHE_TTL_MS = 30 * 60_000;
+const MCP_SITES_CACHE_TTL_MS = 5 * 60_000;
 const MCP_SITES_CACHE_MAX = 128;
-const mcpSitesCache = new Map<string, { promise: Promise<unknown>; expiresAt: number }>();
+const mcpSitesCache = new Map<string, { value: unknown; expiresAt: number }>();
 
-function cachedSiteRead<T>(key: string, load: () => Promise<T>): Promise<T> {
+export function clearSitesCache(): void {
+  mcpSitesCache.clear();
+}
+
+async function cachedSiteRead<T>(key: string, load: () => Promise<T>): Promise<T> {
   const now = Date.now();
   const hit = mcpSitesCache.get(key);
   if (hit && hit.expiresAt > now) {
-    return hit.promise as Promise<T>;
+    return hit.value as T;
   }
-  const promise = load().catch((err) => {
-    if (mcpSitesCache.get(key)?.promise === promise) mcpSitesCache.delete(key);
-    throw err;
-  });
+  if (hit) mcpSitesCache.delete(key);
+  const value = await load();
   if (mcpSitesCache.size >= MCP_SITES_CACHE_MAX) {
     const oldest = mcpSitesCache.keys().next().value;
     if (oldest !== undefined) mcpSitesCache.delete(oldest);
   }
-  mcpSitesCache.set(key, { promise, expiresAt: now + MCP_SITES_CACHE_TTL_MS });
-  return promise;
+  mcpSitesCache.set(key, { value, expiresAt: Date.now() + MCP_SITES_CACHE_TTL_MS });
+  return value;
 }
 
 export function createDbSites(env: Env | undefined): SitesProvider {
   const conn = connectionString(env);
   if (!conn) return emptySites;
+  const scope = dbCacheScope(env);
   const run = async <T>(label: string, fn: (db: Database) => Promise<T>): Promise<T> => {
     try {
       return await withDbClient(conn, fn, { max: 1 });
@@ -278,23 +281,32 @@ export function createDbSites(env: Env | undefined): SitesProvider {
   return {
     configured: true,
     listReferences: () =>
-      cachedSiteRead(`${conn}:listReferences`, () =>
+      cachedSiteRead(`${scope}:listReferences`, () =>
         run("listReferences", async (db) => {
-          const rows = await db
-            .select({ screen: siteScreens, site: sites })
-            .from(siteScreens)
-            .innerJoin(sites, eq(siteScreens.siteSlug, sites.slug))
-            .where(and(eq(siteScreens.referenceStatus, "approved"), eq(sites.archived, false)))
-            .orderBy(asc(sites.position), asc(siteScreens.position));
+          const [rows, parts] = await Promise.all([
+            db
+              .select({ screen: siteScreens, site: sites })
+              .from(siteScreens)
+              .innerJoin(sites, eq(siteScreens.siteSlug, sites.slug))
+              .where(and(eq(siteScreens.referenceStatus, "approved"), eq(sites.archived, false)))
+              .orderBy(asc(sites.position), asc(siteScreens.position)),
+            db
+              .select({ part: siteParts, screenSlug: siteScreens.slug })
+              .from(siteParts)
+              .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))
+              .where(
+                and(eq(siteParts.status, "approved"), eq(siteScreens.referenceStatus, "approved")),
+              )
+              .orderBy(asc(siteParts.position)),
+          ]);
           if (!rows.length) return [];
-          const parts = await db
-            .select({ part: siteParts, screenSlug: siteScreens.slug })
-            .from(siteParts)
-            .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))
-            .where(
-              and(eq(siteParts.status, "approved"), eq(siteScreens.referenceStatus, "approved")),
-            )
-            .orderBy(asc(siteParts.position));
+          const partsByScreen = new Map<string, PartRecord[]>();
+          for (const r of parts) {
+            const mapped = toPart(r.part, r.screenSlug);
+            const list = partsByScreen.get(r.part.screenId);
+            if (list) list.push(mapped);
+            else partsByScreen.set(r.part.screenId, [mapped]);
+          }
           return rows.map(({ screen, site }) => ({
             site: { ...toSite(site), position: site.position },
             screen: {
@@ -312,14 +324,12 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               why: screen.why ?? [],
               specs: screen.specs ?? null,
             },
-            parts: parts
-              .filter((r) => r.part.screenId === screen.id)
-              .map((r) => toPart(r.part, r.screenSlug)),
+            parts: partsByScreen.get(screen.id) ?? [],
           }));
         }),
       ),
     listSites: () =>
-      cachedSiteRead(`${conn}:listSites`, () =>
+      cachedSiteRead(`${scope}:listSites`, () =>
         run("listSites", async (db) =>
           (
             await db
@@ -331,7 +341,7 @@ export function createDbSites(env: Env | undefined): SitesProvider {
         ),
       ),
     getSite: (slug) =>
-      cachedSiteRead(`${conn}:getSite:${slug}`, () =>
+      cachedSiteRead(`${scope}:getSite:${slug}`, () =>
         run("getSite", async (db) => {
           const [site] = await db
             .select()
@@ -371,7 +381,7 @@ export function createDbSites(env: Env | undefined): SitesProvider {
         }),
       ),
     partsOfType: (type, limit) =>
-      cachedSiteRead(`${conn}:partsOfType:${type}:${limit}`, () =>
+      cachedSiteRead(`${scope}:partsOfType:${type}:${limit}`, () =>
         run("partsOfType", async (db) => {
           const rows = await db
             .select({ part: siteParts, screenSlug: siteScreens.slug, site: sites })

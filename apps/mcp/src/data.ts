@@ -35,7 +35,7 @@ import {
   withDbClient,
 } from "@cc/db";
 import { z } from "zod";
-import { connectionString, type Env } from "./env.ts";
+import { connectionString, dbCacheScope, type Env } from "./env.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Records
@@ -671,30 +671,41 @@ function primitiveCondition(primitive: string): SQL {
   return sql`exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(${prims}) = 'array' then ${prims} else '[]'::jsonb end) as prim(v) where prim.v ilike ${likePattern(primitive)})`;
 }
 
-const MCP_CACHE_TTL_MS = 30 * 60_000;
+const MCP_CACHE_TTL_MS = 5 * 60_000;
 const MCP_CACHE_MAX = 128;
-const mcpReadCache = new Map<string, { promise: Promise<unknown>; expiresAt: number }>();
+const mcpReadCache = new Map<string, { value: unknown; expiresAt: number }>();
 
-function cachedMcpRead<T>(key: string, load: () => Promise<T>): Promise<T> {
+export function clearMcpReadCache(): void {
+  mcpReadCache.clear();
+}
+
+/**
+ * Cache resolved read-only query values in isolate memory.
+ * Stores resolved values (never in-flight Promises) so Cloudflare Workers never shares I/O
+ * handles across concurrent request boundaries.
+ */
+export async function cachedMcpRead<T>(
+  key: string,
+  load: () => Promise<T>,
+  ttlMs = MCP_CACHE_TTL_MS,
+): Promise<T> {
   const now = Date.now();
   const hit = mcpReadCache.get(key);
-  if (hit && now < hit.expiresAt) return hit.promise as Promise<T>;
+  if (hit && now < hit.expiresAt) return hit.value as T;
   if (hit) mcpReadCache.delete(key);
-  const promise = load().catch((err) => {
-    if (mcpReadCache.get(key)?.promise === promise) mcpReadCache.delete(key);
-    throw err;
-  });
+  const value = await load();
   if (mcpReadCache.size >= MCP_CACHE_MAX) {
     const oldest = mcpReadCache.keys().next().value;
     if (oldest !== undefined) mcpReadCache.delete(oldest);
   }
-  mcpReadCache.set(key, { promise, expiresAt: now + MCP_CACHE_TTL_MS });
-  return promise;
+  mcpReadCache.set(key, { value, expiresAt: Date.now() + ttlMs });
+  return value;
 }
 
 export function createDbCatalog(env: Env | undefined): CatalogProvider {
   const conn = connectionString(env);
   if (!conn) return emptyCatalog;
+  const scope = dbCacheScope(env);
 
   const run = async <T>(label: string, fn: (db: Database) => Promise<T>): Promise<T> => {
     try {
@@ -705,7 +716,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
     }
   };
   const cached = <T>(key: string, label: string, fn: (db: Database) => Promise<T>): Promise<T> =>
-    cachedMcpRead(`${conn}:${label}:${key}`, () => run(label, fn));
+    cachedMcpRead(`${scope}:${label}:${key}`, () => run(label, fn));
 
   return {
     configured: true,

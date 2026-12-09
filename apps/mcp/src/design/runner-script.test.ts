@@ -56,4 +56,15 @@ describe("hosted design runner script", () => {
     expect(body).toContain("__kesaiAuditMaxExamples");
     expect(body).toContain("document.fonts");
   });
+
+  test("fails fast on ds_/aud_/placeholder tokens before launching Chromium and saves --out before upload", () => {
+    const script = buildRunnerScript("https://mcp.kesai.dev");
+    expect(script).toContain("design session ID");
+    expect(script).toContain("audit ID");
+    // Ensure --out is written before upload failures can discard completed Chromium audits
+    const saveOutIdx = script.indexOf("writeOut");
+    const uploadIdx = script.indexOf('"/design/audits"');
+    expect(saveOutIdx).toBeGreaterThan(-1);
+    expect(saveOutIdx).toBeLessThan(uploadIdx);
+  });
 });

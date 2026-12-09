@@ -4,11 +4,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLAYBOOK_VERSION } from "@cc/core/design-playbook";
 import { createApp, DESIGN_AUDITS_PATH } from "../app.ts";
-import { createMemorySites, type MemorySitesData } from "../sites.ts";
+import type { Env } from "../env.ts";
+import { createMemorySites, type MemorySitesData, type SitesProvider } from "../sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import { RUNNER_PATH } from "./runner-script.ts";
-import { createMemoryDesignState } from "./state.ts";
+import { createMemoryDesignState, type DesignStateProvider } from "./state.ts";
 
 const ACCEPT = "application/json, text/event-stream";
 const fixture = (name: string) =>
@@ -985,5 +986,107 @@ describe("design tools on MCP", () => {
       },
     });
     expect(sixRadiiRes.isError).toBeFalsy();
+  });
+
+  test("check_design runs independent DB reads (getAudits + listReferences, upsertSession + mintUploadToken) in parallel", async () => {
+    const events: string[] = [];
+    const baseState = createMemoryDesignState();
+    const stored = await baseState.putAudits([fixture("strong-table.desktop")], "user_perf");
+    const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const instrumentedState: DesignStateProvider = {
+      ...baseState,
+      async getAudits(ids, principalId) {
+        events.push("getAudits:start");
+        await delay(30);
+        const res = await baseState.getAudits(ids, principalId);
+        events.push("getAudits:end");
+        return res;
+      },
+      async upsertSession(id, patch, principalId) {
+        events.push("upsertSession:start");
+        await delay(30);
+        const res = await baseState.upsertSession(id, patch, principalId);
+        events.push("upsertSession:end");
+        return res;
+      },
+      async mintUploadToken(principalId) {
+        events.push("mintUploadToken:start");
+        await delay(30);
+        const res = await baseState.mintUploadToken(principalId);
+        events.push("mintUploadToken:end");
+        return res;
+      },
+    };
+    const baseSites = createMemorySites(SITES);
+    const instrumentedSites: SitesProvider = {
+      ...baseSites,
+      async listReferences() {
+        events.push("listReferences:start");
+        await delay(30);
+        const res = await baseSites.listReferences();
+        events.push("listReferences:end");
+        return res;
+      },
+    };
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => instrumentedSites,
+      designState: () => instrumentedState,
+      agentTokenLookup: () => async () => ({
+        registrationId: "reg_perf",
+        claimedByClerkUserId: "user_perf",
+        scopes: ["mcp:read"],
+        revoked: false,
+        expiresAt: new Date(Date.now() + 60_000),
+      }),
+    });
+    const authedEnv: Env = { ...TEST_ENV, CLERK_ISSUER: "https://clerk.kesai.dev" };
+    let id = 1;
+    const call = async (args: Record<string, unknown>) => {
+      const res = await app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: ACCEPT,
+            authorization: "Bearer ksm_perf_test_token_1234567890",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: id++,
+            method: "tools/call",
+            params: { name: "check_design", arguments: args },
+          }),
+        },
+        authedEnv,
+      );
+      expect(res.status).toBe(200);
+      return ((await res.json()) as { result: { isError?: boolean } }).result;
+    };
+
+    // 1. With auditIds + references: listReferences starts BEFORE getAudits finishes
+    const r1 = await call({
+      auditIds: stored.auditIds,
+      pattern: "table",
+      references: ["grafana/dashboard"],
+    });
+    expect(r1.isError).toBeFalsy();
+    expect(events.indexOf("listReferences:start")).toBeGreaterThan(-1);
+    expect(events.indexOf("listReferences:start")).toBeLessThan(events.indexOf("getAudits:end"));
+
+    // 2. With no audits + pattern: mintUploadToken starts BEFORE upsertSession finishes
+    events.length = 0;
+    const r2 = await call({
+      pattern: "table",
+      references: ["grafana/dashboard"],
+    });
+    expect(r2.isError).toBeFalsy();
+    expect(events.indexOf("mintUploadToken:start")).toBeGreaterThan(-1);
+    expect(events.indexOf("mintUploadToken:start")).toBeLessThan(
+      events.indexOf("upsertSession:end"),
+    );
   });
 });

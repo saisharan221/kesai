@@ -3,6 +3,8 @@ import type { Preview } from "@cc/db";
 import { createApp } from "./app.ts";
 import {
   type ComponentRecord,
+  cachedMcpRead,
+  clearMcpReadCache,
   createDbCatalog,
   EMPTY_FACTS,
   emptyCatalog,
@@ -18,7 +20,7 @@ import {
   toComponentRecord,
   typeSlug,
 } from "./data.ts";
-import { connectionString, siteConfig } from "./env.ts";
+import { connectionString, dbCacheScope, siteConfig } from "./env.ts";
 import { createMemoryCatalog } from "./memory-catalog.ts";
 import { analyzeComponentSource } from "./server.ts";
 import { PREVIEW_ORIGIN, TEST_ENV } from "./testing.ts";
@@ -138,6 +140,71 @@ describe("env helpers", () => {
   test("createDbCatalog without a connection is the empty catalog", () => {
     expect(createDbCatalog({})).toBe(emptyCatalog);
     expect(createDbCatalog({ DATABASE_URL: "postgres://a" }).configured).toBe(true);
+  });
+
+  test("dbCacheScope stays stable across per-request Hyperdrive credentials and strips DATABASE_URL secrets", () => {
+    expect(
+      dbCacheScope({
+        HYPERDRIVE: { connectionString: "postgres://user:nonce_req_1@127.0.0.1:5432/postgres" },
+      }),
+    ).toBe("hyperdrive");
+    expect(
+      dbCacheScope({
+        HYPERDRIVE: { connectionString: "postgres://user:nonce_req_2@127.0.0.2:5433/postgres" },
+      }),
+    ).toBe("hyperdrive");
+    const dbKey = dbCacheScope({
+      DATABASE_URL: "postgres://secretuser:supersecret@db.example.com:5432/kesai?sslmode=require",
+    });
+    expect(dbKey).toBe("db:db.example.com:5432/kesai");
+    expect(dbKey).not.toContain("supersecret");
+    expect(dbKey).not.toContain("secretuser");
+  });
+
+  test("cachedMcpRead caches resolved values without sharing in-flight promises or errors", async () => {
+    clearMcpReadCache();
+    let calls = 0;
+    const loader = async () => {
+      calls += 1;
+      await new Promise((r) => setTimeout(r, 15));
+      return { n: calls };
+    };
+    // Concurrent cold calls each run their own I/O (safe across Cloudflare Workers requests)
+    const [a, b] = await Promise.all([
+      cachedMcpRead("k1", loader, 5_000),
+      cachedMcpRead("k1", loader, 5_000),
+    ]);
+    expect(calls).toBe(2);
+    expect(a.n).toBeGreaterThanOrEqual(1);
+    expect(b.n).toBeGreaterThanOrEqual(1);
+
+    // Subsequent warm call hits the cached resolved value with 0 extra loads
+    const c = await cachedMcpRead("k1", loader, 5_000);
+    expect(calls).toBe(2);
+    expect(c).toEqual(b);
+
+    // Errors are never cached
+    let errCalls = 0;
+    await expect(
+      cachedMcpRead(
+        "k_err",
+        async () => {
+          errCalls += 1;
+          throw new Error("transient");
+        },
+        5_000,
+      ),
+    ).rejects.toThrow("transient");
+    const recovered = await cachedMcpRead(
+      "k_err",
+      async () => {
+        errCalls += 1;
+        return "ok";
+      },
+      5_000,
+    );
+    expect(errCalls).toBe(2);
+    expect(recovered).toBe("ok");
   });
 });
 
