@@ -2,7 +2,7 @@
  * Audit every site against the Sites v2 quality gate. Report only: nothing is changed.
  *
  *   bun run audit              markdown table per site, then every approved part's failures
- *   bun run audit --only grafana
+ *   bun run audit --only plane
  *
  * "Structural" is what is left when the two failures every legacy part shares (no review
  * checklist, ungraded matches) are set aside: the problems a reviewer cannot tick away.

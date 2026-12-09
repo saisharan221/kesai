@@ -23,7 +23,7 @@ export function flagValue(argv: readonly string[], name: string): string | undef
   return next && !next.startsWith("--") ? next : undefined;
 }
 
-/** `--only grafana,gitlab` → ["grafana", "gitlab"]. */
+/** `--only plane,twenty` → ["plane", "twenty"]. */
 export function onlyList(argv: readonly string[]): string[] {
   return (flagValue(argv, "only") ?? "")
     .split(",")

@@ -2,7 +2,7 @@
  * Rank live previews of the same component type by how much they look like each part.
  *
  *   bun run match -- --candidates .cache/candidates.json             rewrite matches in content/
- *   bun run match -- --candidates ... --only grafana --dry-run       print, change nothing
+ *   bun run match -- --candidates ... --only plane --dry-run       print, change nothing
  *   bun run match -- --candidates ... --sheets                       also write review sheets
  *
  * Re-runnable: when new previews (or whole new types) go live, run candidates + match again and

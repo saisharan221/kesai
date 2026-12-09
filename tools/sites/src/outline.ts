@@ -2,7 +2,7 @@
  * Review helper: draw every part's box and label on its screenshot, written to
  * `.cache/outline/<site>--<screen>.<variant>.png`, to check boxes by eye before approving.
  *
- *   bun run src/outline.ts --only grafana [--variant dark]
+ *   bun run src/outline.ts --only plane [--variant dark]
  */
 import fs from "node:fs";
 import path from "node:path";

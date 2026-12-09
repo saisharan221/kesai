@@ -26,11 +26,11 @@ eval/judgments.json                   blind human picks used to choose the match
 ## Workflow
 
 ```bash
-bun run src/probe.ts https://play.grafana.org/dashboards        # find selectors for parts
-bun run capture -- --only grafana                               # screenshots + measured boxes
-bun run src/outline.ts --only grafana [--variant dark]          # check boxes by eye (.cache/outline)
+bun run src/probe.ts http://localhost:3000/fernhill/projects    # find selectors for parts
+bun run capture -- --only plane                                 # screenshots + measured boxes
+bun run src/outline.ts --only plane [--variant dark]            # check boxes by eye (.cache/outline)
 bun run candidates -- --manifest https://previews.kesai.dev/manifest.json --out .cache/candidates.json
-PREVIEW_ORIGIN=https://previews.kesai.dev bun run match -- --only grafana --sheets   # rank previews, review sheets
+PREVIEW_ORIGIN=https://previews.kesai.dev bun run match -- --only plane --sheets   # rank previews, review sheets
 bun run check --fix                                             # validate + canonical format
 ```
 
@@ -143,7 +143,7 @@ Every screen is also a whole-screen design reference for agents (MCP `find_refer
 Themes (`light`, `dark`) are measured from the screenshots at build time.
 
 ```bash
-bun run capture -- --only grafana --specs-only   # re-measure specs, keep reviewed screenshots
+bun run capture -- --only plane --specs-only     # re-measure specs, keep reviewed screenshots
 ```
 
 `check` fails on an untagged screen, an approved reference without 2–4 notes or specs, or a spec

@@ -1,9 +1,9 @@
 /**
  * Screenshot public pages for the sites in `content/` and measure each part's box from the DOM.
  *
- *   bun run capture -- --only grafana             capture every screen of one site
- *   bun run capture -- --only grafana --screen explore --variants light,dark
- *   bun run capture -- --only grafana --specs-only   re-measure specs, keep the screenshots
+ *   bun run capture -- --only plane             capture every screen of one site
+ *   bun run capture -- --only plane --screen board --variants light,dark
+ *   bun run capture -- --only plane --specs-only   re-measure specs, keep the screenshots
  *
  * Rules this tool enforces, not just documents (for `captureMethod: "public"`, the default):
  * - Public pages only: no logins, no cookies carried between pages, a fresh browser context per
