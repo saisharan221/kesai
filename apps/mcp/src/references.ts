@@ -396,7 +396,11 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
     }
     lines.push(`   Source: ${r.sourceUrl}`);
   }
-  lines.push("", USAGE);
+  lines.push(
+    "",
+    USAGE,
+    "Next: start from these specs, fetch matched components with `get_component_source` (or `find_teardown` for interactive parts), then verify the rendered screen with `check_design`.",
+  );
   return lines.join("\n");
 }
 

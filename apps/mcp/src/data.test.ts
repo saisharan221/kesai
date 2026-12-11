@@ -1002,5 +1002,22 @@ export function SafeHooks() {
     expect(morphRes.structuredContent.source.lintClean).toBe(false);
     expect(morphRes.structuredContent.source.lintNotes[0]).toContain("components/text-morph.tsx");
     expect(morphRes.content[0]?.text).toContain("eslint-plugin-react-hooks v7");
+    expect(morphRes.content[0]?.text).toContain("check_design");
+  });
+
+  test("catalog tools include 1-line next-step scaffolding pointing toward check_design", async () => {
+    const call = makeToolCaller();
+
+    const libs = await call("list_libraries", {});
+    expect(libs.content[0]?.text).toContain("get_design_playbook");
+    expect(libs.content[0]?.text).toContain("check_design");
+
+    const searched = await call("search_components", { query: "feature section bento grid" });
+    expect(searched.content[0]?.text).toContain("get_component_source");
+    expect(searched.content[0]?.text).toContain("check_design");
+
+    const compared = await call("compare_components", { type: "bento" });
+    expect(compared.content[0]?.text).toContain("get_component_source");
+    expect(compared.content[0]?.text).toContain("check_design");
   });
 });

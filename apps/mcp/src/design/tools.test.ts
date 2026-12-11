@@ -121,6 +121,9 @@ describe("design tools on MCP", () => {
     expect(r.isError).toBeFalsy();
     const text = r.content[0]?.text ?? "";
     expect(text).toContain("## Pattern: dashboard");
+    expect(text).toContain("## Quick start");
+    expect(text.indexOf("## Quick start")).toBeLessThan(text.indexOf("## Principles"));
+    expect(text).toContain('check_design({ auditIds, pattern: "dashboard" })');
     expect(text).toContain('find_references({ pattern: "dashboard"');
     expect(text).toContain(`https://mcp.kesai.dev${AUDIT_PATH}`);
     expect(r.structuredContent).toMatchObject({

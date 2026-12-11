@@ -793,6 +793,8 @@ export function createMcpServer(deps: ServerDeps): McpServer {
               ...libViews.map((l) => `- **${l.name}** (\`${l.slug}\`) · ${l.kesaiUrl}`),
             ]
           : []),
+        "",
+        "Next: fetch code with `get_component_source` (or `compare_components` / `find_teardown`), then verify your rendered UI with `check_design`.",
       ].join("\n");
       return ok(md, { query, components: views, libraries: libViews }, catalog);
     }),
@@ -866,6 +868,8 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           (r) =>
             `| ${r.library} (\`${r.id}\`) | ${kb(r.sizeKB)} | ${r.primitives.join(", ") || "—"} | ${r.licence} | ${r.installCmd ? `\`${r.installCmd}\`` : "—"} | ${formatImageLinks(r) || "—"} |`,
         ),
+        "",
+        "Next: fetch your pick with `get_component_source`, then verify the rendered screen with `check_design`.",
       ]
         .filter((l) => l !== null)
         .join("\n");
@@ -1045,6 +1049,8 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         `\`\`\`${fence}`,
         body.trimEnd(),
         "```",
+        "",
+        "Next: once wired into your page, run the audit runner and call `check_design` to verify contrast, hierarchy, and layout before finishing.",
       ]
         .filter((l) => l !== null)
         .join("\n");
@@ -1121,6 +1127,8 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           (l) =>
             `- **${l.name}** (\`${l.slug}\`) · ${l.adapter}${l.framework ? ` · ${l.framework}` : ""} · ${l.licence}${l.stars !== null ? ` · ★${l.stars}` : ""} · ${l.previewCount} previews · ${l.kesaiUrl}`,
         ),
+        "",
+        "Next: search components with `search_components` or start a screen with `get_design_playbook` → `check_design`.",
       ].join("\n");
       return ok(md, { libraries: views }, catalog);
     }),

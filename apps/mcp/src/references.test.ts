@@ -638,5 +638,8 @@ describe("dark-mode reference fallback", () => {
     const landing = await call({ pattern: "landing", mode: "website" });
     expect(landing.structuredContent.exactCount).toBe(1);
     expect(landing.structuredContent.note).toContain("<3");
+    expect(landing.content[0]?.text).toContain("get_component_source");
+    expect(landing.content[0]?.text).toContain("find_teardown");
+    expect(landing.content[0]?.text).toContain("check_design");
   });
 });
