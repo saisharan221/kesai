@@ -211,15 +211,75 @@ const compositionSchema = z
 
 const protectedBrandSchema = z
   .object({
-    palette: z.array(z.string().min(1).max(40)).max(6).optional(),
+    palette: z
+      .union([z.array(z.string().min(1).max(40)).max(6), z.string().min(1).max(240)])
+      .optional()
+      .describe(
+        'Brand colors to preserve, e.g. ["#0f172a", "#f97316"] (or a comma-separated string).',
+      ),
     imagery: z.string().min(1).max(200).optional(),
-    radius: z.array(z.number().nonnegative().max(99999)).max(8).optional(),
+    radius: z
+      .union([
+        z.array(z.number().nonnegative().max(99999)).max(8),
+        z.number().nonnegative().max(99999),
+        z.string().min(1).max(160),
+      ])
+      .optional()
+      .describe(
+        "Brand corner radii in px, e.g. [8, 16] (also accepts a single number or string like '8px / 16px').",
+      ),
     surface: z.string().min(1).max(200).optional(),
     reason: z.string().min(1).max(300).optional(),
   })
   .describe(
     "Existing brand tokens to preserve during bold/overhaul redesigns so real palette, imagery, warmth, or radius are not stripped.",
   );
+
+type RawProtectedBrand = z.infer<typeof protectedBrandSchema>;
+
+function normalizeProtectedBrand(raw: RawProtectedBrand): NonNullable<Specs["protectedBrand"]> {
+  const { palette: rawPalette, radius: rawRadius, ...rest } = raw;
+  let palette: string[] | undefined;
+  if (Array.isArray(rawPalette)) {
+    palette = rawPalette;
+  } else if (typeof rawPalette === "string") {
+    const parts = rawPalette
+      .split(/[,;|\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const [only] = parts;
+    if (parts.length === 1 && only && only.length > 40) {
+      const hexes = only.match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g);
+      palette = hexes?.length ? hexes.slice(0, 6) : [only.slice(0, 40)];
+    } else {
+      palette = parts.slice(0, 6).map((s) => s.slice(0, 40));
+    }
+    if (!palette.length) palette = undefined;
+  }
+
+  let radius: number[] | undefined;
+  if (Array.isArray(rawRadius)) {
+    radius = rawRadius;
+  } else if (typeof rawRadius === "number") {
+    radius = [rawRadius];
+  } else if (typeof rawRadius === "string") {
+    const nums = [...rawRadius.matchAll(/\d+(?:\.\d+)?/g)]
+      .map((m) => Number(m[0]))
+      .filter((n) => Number.isFinite(n) && n >= 0 && n <= 99999);
+    const deduped = [...new Set(nums)].slice(0, 8);
+    if (deduped.length) {
+      radius = deduped;
+    } else if (/\bpill\b/i.test(rawRadius)) {
+      radius = [9999];
+    }
+  }
+
+  return {
+    ...rest,
+    ...(palette ? { palette } : {}),
+    ...(radius ? { radius } : {}),
+  };
+}
 
 const specsSchema = z
   .object({
@@ -622,6 +682,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
+      }
+      if (restArgs.specs?.protectedBrand) {
+        input.specs = {
+          ...input.specs,
+          protectedBrand: normalizeProtectedBrand(restArgs.specs.protectedBrand),
+        };
       }
 
       const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
