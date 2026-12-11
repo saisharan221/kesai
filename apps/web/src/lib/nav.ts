@@ -10,6 +10,8 @@ export type NavKey =
   | "design"
   | "tells"
   | "mcp"
+  | "docs"
+  | "changelog"
   | "blog"
   | "methodology"
   | "shortlist"
@@ -27,6 +29,8 @@ export interface NavItem {
     | "/design/tells"
     | "/"
     | "/blog"
+    | "/docs"
+    | "/changelog"
     | "/about/methodology"
     | "/shortlist"
     | "/submit";
@@ -90,6 +94,20 @@ const ITEMS = {
     icon: "terminal",
     hint: "Connect Kesai to your agent",
   },
+  docs: {
+    key: "docs",
+    label: "MCP docs",
+    to: "/docs",
+    icon: "book",
+    hint: "Setup per client, tools, troubleshooting",
+  },
+  changelog: {
+    key: "changelog",
+    label: "Changelog",
+    to: "/changelog",
+    icon: "list",
+    hint: "What shipped, newest first",
+  },
   blog: {
     key: "blog",
     label: "Blog",
@@ -137,13 +155,13 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     label: "Browse",
     items: [ITEMS.compare, ITEMS.components, ITEMS.libraries, ITEMS.sites],
   },
-  { key: "agents", label: "Agents", items: [ITEMS.design, ITEMS.tells, ITEMS.mcp] },
+  { key: "agents", label: "Agents", items: [ITEMS.design, ITEMS.tells, ITEMS.mcp, ITEMS.docs] },
   // Reading: the blog, how Kesai works, and every content hub added later (guides, comparisons).
   // A new hub is one item here; the header menu, the drawer and the sidebar all pick it up.
   {
     key: "resources",
     label: "Resources",
-    items: [ITEMS.blog, ITEMS.methodology],
+    items: [ITEMS.blog, ITEMS.changelog, ITEMS.methodology],
   },
 ];
 

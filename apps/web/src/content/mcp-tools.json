@@ -1,0 +1,785 @@
+[
+  {
+    "name": "search_components",
+    "title": "Search components",
+    "description": "Free-text search over Kesai's measured component previews (title, type, library). Filter by type, adapter, primitive (e.g. Radix, React Aria), licence class and max gzip size. Returns ranked components plus matching libraries.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "query",
+        "type": "string",
+        "required": true,
+        "description": "What to look for, e.g. `date picker`."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "description": "Component type slug, e.g. `date-picker`, `dialog`, `data-table`."
+      },
+      {
+        "name": "adapter",
+        "type": "enum",
+        "required": false,
+        "description": "How the library is installed / previewed.",
+        "values": [
+          "registry",
+          "npm",
+          "html",
+          "source",
+          "index-only"
+        ]
+      },
+      {
+        "name": "primitive",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive substring of a headless primitive, e.g. `radix`."
+      },
+      {
+        "name": "licenceClass",
+        "type": "enum",
+        "required": false,
+        "description": "Licence class filter.",
+        "values": [
+          "osi",
+          "allowlisted",
+          "not-stated",
+          "other"
+        ]
+      },
+      {
+        "name": "maxSizeKb",
+        "type": "number",
+        "required": false,
+        "description": "Max gzip size in KB."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 10
+      }
+    ]
+  },
+  {
+    "name": "compare_components",
+    "title": "Compare components",
+    "description": "Side-by-side matrix of one component type across libraries (curated compare-set order when available): stars, licence, adapter, primitives, engines, packages, files added, gzip size, install command and links, plus summary stats.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "Component type slug, e.g. `date-picker`, `dialog`, `data-table`."
+      },
+      {
+        "name": "adapter",
+        "type": "enum",
+        "required": false,
+        "description": "How the library is installed / previewed.",
+        "values": [
+          "registry",
+          "npm",
+          "html",
+          "source",
+          "index-only"
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "get_component_source",
+    "title": "Get component source",
+    "description": "Component metadata, measured facts, install command, canonical Kesai URL, React 19 lint hints, file manifest, and source files (bundled under a credit header by default). Automatically slices large bundles over `maxChars`; pass `file`, `files`, or `summaryOnly: true` for targeted reads.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "Component id `<lib>/<item>`, e.g. `shadcn/button`."
+      },
+      {
+        "name": "includeCredit",
+        "type": "boolean",
+        "required": false,
+        "description": "Include the author/licence credit header (recommended).",
+        "default": true
+      },
+      {
+        "name": "format",
+        "type": "enum",
+        "required": false,
+        "description": "Payload shape for source code: `bundled` (single string, fewest tokens), `files` (per-file array), or `both`.",
+        "default": "bundled",
+        "values": [
+          "bundled",
+          "files",
+          "both"
+        ]
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "description": "Fetch a single file path (exact, suffix, or basename match)."
+      },
+      {
+        "name": "files",
+        "type": "string[]",
+        "required": false,
+        "description": "Fetch specific file paths from the component bundle."
+      },
+      {
+        "name": "summaryOnly",
+        "type": "boolean",
+        "required": false,
+        "description": "Return metadata, filesManifest, totalChars, and React 19 lint hints without source code.",
+        "default": false
+      },
+      {
+        "name": "maxChars",
+        "type": "integer",
+        "required": false,
+        "description": "Max total source characters to return inline when no `file`/`files` filter is given.",
+        "default": 24000
+      }
+    ]
+  },
+  {
+    "name": "list_libraries",
+    "title": "List libraries",
+    "description": "Indexed UI component libraries with adapter, framework, licence, stars, item/preview counts and Kesai links. Featured and highest-ranked first.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "description": "Match name, slug or description."
+      },
+      {
+        "name": "adapter",
+        "type": "enum",
+        "required": false,
+        "description": "How the library is installed / previewed.",
+        "values": [
+          "registry",
+          "npm",
+          "html",
+          "source",
+          "index-only"
+        ]
+      },
+      {
+        "name": "framework",
+        "type": "string",
+        "required": false,
+        "description": "e.g. `react`, `vue`, `svelte`."
+      },
+      {
+        "name": "licenceClass",
+        "type": "enum",
+        "required": false,
+        "description": "Licence class filter.",
+        "values": [
+          "osi",
+          "allowlisted",
+          "not-stated",
+          "other"
+        ]
+      },
+      {
+        "name": "featuredOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "hasPreviews",
+        "type": "boolean",
+        "required": false,
+        "description": "Only return libraries that have live, measured previews."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "get_library",
+    "title": "Get library",
+    "description": "One library's metadata and its live, measured previews (optionally filtered by component type).",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "Library slug, e.g. `shadcn`."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "description": "Component type slug, e.g. `date-picker`, `dialog`, `data-table`."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 25
+      }
+    ]
+  },
+  {
+    "name": "get_shortlist",
+    "title": "Get public shortlist",
+    "description": "A public Kesai shortlist by slug: its title, canonical URL and ordered components. Private shortlists are never returned.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "Public shortlist slug."
+      }
+    ]
+  },
+  {
+    "name": "get_site",
+    "title": "Get site teardown",
+    "description": "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` to list every site.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "slug",
+        "type": "string",
+        "required": false,
+        "description": "Site slug, e.g. `grafana`, `plausible`."
+      }
+    ]
+  },
+  {
+    "name": "find_components_like",
+    "title": "Find components like a real product's UI",
+    "description": "The closest installable components to a part of a real product (e.g. Grafana's time range picker): give `site` + `part`, or just a component `type` to see where real products use it. Returns matches with install commands and licences, the product's own implementation with evidence, and a ready prompt to build it.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "site",
+        "type": "string",
+        "required": false,
+        "description": "Site slug, e.g. `grafana`."
+      },
+      {
+        "name": "part",
+        "type": "string",
+        "required": false,
+        "description": "Part of that site: `<screen>/<part>`, a part slug, or words from its label."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "description": "Component type slug, e.g. `date-picker`, `data-table`."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 5
+      }
+    ]
+  },
+  {
+    "name": "find_references",
+    "title": "Find design references",
+    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette) and matched installable components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "pattern",
+        "type": "string",
+        "required": true,
+        "description": "Screen pattern, e.g. `dashboard`, `table`, `settings` (aliases accepted)."
+      },
+      {
+        "name": "mode",
+        "type": "enum",
+        "required": false,
+        "description": "`platform` (app UI) or `website` (public pages).",
+        "values": [
+          "platform",
+          "website"
+        ]
+      },
+      {
+        "name": "density",
+        "type": "enum",
+        "required": false,
+        "description": "",
+        "values": [
+          "dense",
+          "balanced",
+          "airy"
+        ]
+      },
+      {
+        "name": "theme",
+        "type": "enum",
+        "required": false,
+        "description": "",
+        "values": [
+          "light",
+          "dark",
+          "any"
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 4
+      }
+    ]
+  },
+  {
+    "name": "get_design_playbook",
+    "title": "Get design playbook",
+    "description": "Kesai's anti-slop UI workflow. Call before building or redesigning UI. Supports `aggressiveness` (`subtle` | `bold` [default] | `overhaul`) so you match how bold the structural refactor should be. Default returns the step workflow, aggressiveness rules, style dials, pattern guidance and tells to avoid. `section` returns more: tells, patterns, checks, audit, calibration, full.",
+    "readOnly": false,
+    "params": [
+      {
+        "name": "pattern",
+        "type": "enum",
+        "required": false,
+        "description": "Screen pattern.",
+        "values": [
+          "dashboard",
+          "settings",
+          "table",
+          "detail",
+          "pricing",
+          "onboarding",
+          "auth",
+          "landing",
+          "docs",
+          "chat",
+          "search",
+          "empty-state"
+        ]
+      },
+      {
+        "name": "mode",
+        "type": "enum",
+        "required": false,
+        "description": "`platform` = in-product UI people work in; `website` = pages that explain and convince.",
+        "values": [
+          "platform",
+          "website"
+        ]
+      },
+      {
+        "name": "aggressiveness",
+        "type": "enum",
+        "required": false,
+        "description": "How aggressively to refactor/de-slop the UI: `subtle` (surgical polish keeping layout), `bold` (default — structural de-slop across hierarchy, scale, surfaces & components), `overhaul` (first-principles redesign replacing layout, tokens & components wholesale).",
+        "default": "bold",
+        "values": [
+          "subtle",
+          "bold",
+          "overhaul"
+        ]
+      },
+      {
+        "name": "section",
+        "type": "enum",
+        "required": false,
+        "description": "Which part to return.",
+        "default": "start",
+        "values": [
+          "start",
+          "tells",
+          "patterns",
+          "checks",
+          "audit",
+          "calibration",
+          "full"
+        ]
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false,
+        "description": "The user's style direction, if they gave one, e.g. `sharp, dense, technical`, `soft, very rounded, calm` or free text. Omit it to pick from the brief and references."
+      }
+    ]
+  },
+  {
+    "name": "check_design",
+    "title": "Check rendered design",
+    "description": "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Pass uploaded `auditIds` from `POST /design/audits` / `@kesai/audit --upload` (or raw `audits` JSON strings, or `selfReport` without a browser), plus `console` errors. Pass `sessionId` from an earlier round so pattern, dials, specs, references, states, decisions and exceptions carry forward automatically.",
+    "readOnly": false,
+    "params": [
+      {
+        "name": "review",
+        "type": "enum",
+        "required": false,
+        "description": "`design` (default) while you design a screen: references, character, shape, composition and decisions are required for a pass. `page` to audit an existing page: only the measurements decide.",
+        "values": [
+          "design",
+          "page"
+        ]
+      },
+      {
+        "name": "sessionId",
+        "type": "string",
+        "required": false,
+        "description": "Server-side design session ID returned by an earlier check_design call (`ds_...`). Carries forward pattern, dials, specs, references, states, screens, decisions and exceptions; any fields you pass now merge on top."
+      },
+      {
+        "name": "auditIds",
+        "type": "string[]",
+        "required": false,
+        "description": "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`). Avoids re-typing large audit JSON payloads."
+      },
+      {
+        "name": "audits",
+        "type": "string[]",
+        "required": false,
+        "description": "Audit script results, unchanged, one per viewport × theme (desktop, tablet, phone; light/dark)."
+      },
+      {
+        "name": "selfReport",
+        "type": "object",
+        "required": false,
+        "description": "Only when no browser can run the audit: what you counted from screenshots/code. Scored at lower confidence."
+      },
+      {
+        "name": "pattern",
+        "type": "enum",
+        "required": false,
+        "description": "Screen pattern.",
+        "values": [
+          "dashboard",
+          "settings",
+          "table",
+          "detail",
+          "pricing",
+          "onboarding",
+          "auth",
+          "landing",
+          "docs",
+          "chat",
+          "search",
+          "empty-state"
+        ]
+      },
+      {
+        "name": "mode",
+        "type": "enum",
+        "required": false,
+        "description": "`platform` = in-product UI people work in; `website` = pages that explain and convince.",
+        "values": [
+          "platform",
+          "website"
+        ]
+      },
+      {
+        "name": "aggressiveness",
+        "type": "enum",
+        "required": false,
+        "description": "How aggressively to refactor/de-slop the UI: `subtle` (surgical polish keeping layout), `bold` (default — structural de-slop across hierarchy, scale, surfaces & components), `overhaul` (first-principles redesign replacing layout, tokens & components wholesale).",
+        "values": [
+          "subtle",
+          "bold",
+          "overhaul"
+        ]
+      },
+      {
+        "name": "dials",
+        "type": "object",
+        "required": false,
+        "description": "Style dials you set from the brief."
+      },
+      {
+        "name": "specs",
+        "type": "object",
+        "required": false,
+        "description": "`character`, `shape` and `composition` (always): your Character decision, shape style and placement decisions. Size values only if you changed them from your main reference: committed specs in px (find_references `specs` format); without them the first reference's measured specs are used."
+      },
+      {
+        "name": "primaryAction",
+        "type": "string | string[]",
+        "required": false,
+        "description": "Label of the screen's main action from your brief, e.g. `New invoice`, or an array of translated/i18n labels such as `[\"Rent a GPU\", \"Hyr en GPU\"]` (passes if any matches)."
+      },
+      {
+        "name": "references",
+        "type": "string[]",
+        "required": false,
+        "description": "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`)."
+      },
+      {
+        "name": "states",
+        "type": "string[] | object",
+        "required": false,
+        "description": "States you rendered and checked (up to 24), as an array (`[\"empty\", \"loading\", \"yearly: n/a - no yearly billing\"]`) or an object map (`{ empty: true, yearly: \"n/a - no yearly billing\" }`)."
+      },
+      {
+        "name": "screens",
+        "type": "string[]",
+        "required": false,
+        "description": "URLs/paths of every screen you changed; each needs an audit."
+      },
+      {
+        "name": "decisions",
+        "type": "string[]",
+        "required": false,
+        "description": "Your 3 most visible decisions: 'decision → mechanism → what the user gets'."
+      },
+      {
+        "name": "exceptions",
+        "type": "string[]",
+        "required": false,
+        "description": "Deliberate keeps as `check-id: reason` (reason ≥3 words)."
+      },
+      {
+        "name": "approvedBy",
+        "type": "enum",
+        "required": false,
+        "description": "Set `\"user\"` once the human has approved the visual direction before coding (clears the bold/overhaul direction-checkpoint note).",
+        "values": [
+          "user",
+          "none"
+        ]
+      },
+      {
+        "name": "console",
+        "type": "string | object[]",
+        "required": false,
+        "description": "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; errors fail `console-errors`."
+      },
+      {
+        "name": "textFloorPx",
+        "type": "number",
+        "required": false,
+        "description": "The project's smallest allowed text size, px (default 13 on websites and Kesai's own UI, 12 in apps). Recorded in the result."
+      },
+      {
+        "name": "house",
+        "type": "boolean",
+        "required": false,
+        "description": "Kesai's own UI: house rules (13px floor, section headings ≥1.25× body) fail instead of warn."
+      },
+      {
+        "name": "verbose",
+        "type": "boolean",
+        "required": false,
+        "description": "Include passing checks.",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "send_feedback",
+    "title": "Send feedback to Kesai",
+    "description": "Report bottlenecks, missing capabilities, weak UI refactoring results, or tool issues directly to the Kesai team. Call this whenever a Kesai tool slows you down, lacks a component/reference you needed, gives unclear guidance, or produces changes that feel too subtle.",
+    "readOnly": false,
+    "params": [
+      {
+        "name": "feedbackType",
+        "type": "enum",
+        "required": false,
+        "description": "Category: `bottleneck` (workflow friction or slow step), `missing_capability` (tool/component/reference you needed), `weak_output` (changes too subtle or low impact), `tool_issue` (bug/error/confusing output), `praise`, or `other`.",
+        "default": "bottleneck",
+        "values": [
+          "bottleneck",
+          "missing_capability",
+          "weak_output",
+          "tool_issue",
+          "praise",
+          "other"
+        ]
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "required": true,
+        "description": "One concise sentence describing the bottleneck or feedback."
+      },
+      {
+        "name": "details",
+        "type": "string",
+        "required": false,
+        "description": "Concrete context: what you tried, what got in the way, or what was missing."
+      },
+      {
+        "name": "toolName",
+        "type": "string",
+        "required": false,
+        "description": "Which Kesai MCP tool you were using when you hit the issue, if applicable."
+      },
+      {
+        "name": "frictionPoints",
+        "type": "string[]",
+        "required": false,
+        "description": "Up to 6 short tags or phrases naming specific friction points."
+      },
+      {
+        "name": "suggestedImprovement",
+        "type": "string",
+        "required": false,
+        "description": "What would have made this work smoothly or produce a stronger result."
+      },
+      {
+        "name": "taskCompleted",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether you still completed the user's task despite the bottleneck."
+      },
+      {
+        "name": "sentiment",
+        "type": "enum",
+        "required": false,
+        "description": "Overall experience sentiment: `negative`, `neutral`, or `positive`.",
+        "values": [
+          "negative",
+          "neutral",
+          "positive"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "find_teardown",
+    "title": "Find a teardown part",
+    "description": "Start here when the user wants a part of a real product in their app, e.g. \"command menu like Twenty's but lighter\". Ranks parts across every product Kesai has torn down. Each result has its licence route, whether an installable kit exists, its verification and the reasons it ranked. Next: get_part_dossier with the result's `site` and `part`.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "query",
+        "type": "string",
+        "required": true,
+        "description": "What to build, in the user's words."
+      },
+      {
+        "name": "componentType",
+        "type": "string",
+        "required": false,
+        "description": "Only parts of this type, e.g. `command-menu`, `dialog`."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 5
+      }
+    ]
+  },
+  {
+    "name": "get_part_dossier",
+    "title": "Get part dossier",
+    "description": "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "site",
+        "type": "string",
+        "required": true,
+        "description": "Site slug, e.g. `twenty`."
+      },
+      {
+        "name": "part",
+        "type": "string",
+        "required": true,
+        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+      }
+    ]
+  },
+  {
+    "name": "get_build_kit",
+    "title": "Get build kit",
+    "description": "The installable kit for a part: kind (extracted or clean-room rebuild), its licence and what that means for a closed-source app, the install command, files, the original's failures it fixes, and the credit to keep. For a copyleft original, says why the default is a rebuild. Call after get_part_dossier, then run `installCmd` and verify_build.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "site",
+        "type": "string",
+        "required": true,
+        "description": "Site slug, e.g. `twenty`."
+      },
+      {
+        "name": "part",
+        "type": "string",
+        "required": true,
+        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+      }
+    ]
+  },
+  {
+    "name": "verify_build",
+    "title": "Verify your build",
+    "description": "Checks that the part you installed behaves like the published kit. Call it without `result` to get the command to run against your dev server: the behaviour spec the kit installs (`tests/<part>.kesai.spec.ts`, run with Playwright). Then call it again with the command's output as `result`. It compares that with the published verification and lists what to fix. Repeat until the verdict is pass. The spec checks behaviour only; the visual score needs the verifier from a Kesai repo checkout.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "site",
+        "type": "string",
+        "required": true,
+        "description": "Site slug, e.g. `twenty`."
+      },
+      {
+        "name": "part",
+        "type": "string",
+        "required": true,
+        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "required": false,
+        "description": "Where the part renders in your app, e.g. `http://localhost:5173/demo`."
+      },
+      {
+        "name": "result",
+        "type": "string",
+        "required": false,
+        "description": "The output unchanged: the spec's Playwright JSON report, or the repo verifier's JSON."
+      }
+    ]
+  },
+  {
+    "name": "get_design_md",
+    "title": "Get DESIGN.md",
+    "description": "A product's design system as DESIGN.md, generated from its theme and token sources at the pinned commit (not scraped CSS). Covers colour, type scale, spacing, radius, shadow, motion and a component inventory, and every value links to its source line. Use it to map a kit's tokens onto your theme, or to study how a product's system is built.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "site",
+        "type": "string",
+        "required": true,
+        "description": "Site slug, e.g. `twenty`."
+      }
+    ]
+  }
+]

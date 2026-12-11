@@ -8,7 +8,8 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "tools:docs": "UPDATE_TOOL_DOCS=1 bun test src/tool-docs.test.ts"
   },
   "dependencies": {
     "@cc/config": "workspace:*",

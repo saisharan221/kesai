@@ -17,7 +17,13 @@ export const EDGE_FEED_TTL_SECONDS = 43_200; // 12 hours
 /** Edge cache TTL in seconds for non-empty `/api/search?q=...` responses. */
 export const EDGE_SEARCH_TTL_SECONDS = 300; // 5 minutes
 
-const FEED_PATHS = new Set(["/sitemap.xml", "/llms.txt", "/blog/rss.xml"]);
+const FEED_PATHS = new Set([
+  "/sitemap.xml",
+  "/llms.txt",
+  "/blog/rss.xml",
+  "/changelog/rss.xml",
+  "/docs.md",
+]);
 const SEARCH_API_PATH = "/api/search";
 
 /** Minimal Cache API interface so unit tests can mock `caches.default` cleanly. */

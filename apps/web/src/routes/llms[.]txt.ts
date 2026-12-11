@@ -1,5 +1,6 @@
 import { TELLS } from "@cc/core/design-playbook";
 import { createFileRoute } from "@tanstack/react-router";
+import MCP_TOOLS from "../content/mcp-tools.json" with { type: "json" };
 import { PUBLIC_CACHE_CONTROL } from "../lib/http-policy.ts";
 import { canonicalUrl } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
@@ -30,7 +31,9 @@ export const Route = createFileRoute("/llms.txt")({
           "",
           "## MCP",
           "",
-          `- [Remote MCP server](${site.MCP_URL}): Streamable HTTP endpoint (free Clerk OAuth 2.1 sign-in). Tools: \`search_components\`, \`compare_components\`, \`get_component_source\` (source with upstream credit), \`list_libraries\`, \`get_library\`, \`get_site\`, \`find_components_like\`, \`find_references\` (real shipped screens with measured specs), \`get_design_playbook\` and \`check_design\` (audits the rendered page for AI-slop tells and drift from the committed specs)`,
+          `- [Remote MCP server](${site.MCP_URL}): Streamable HTTP endpoint (free Clerk OAuth 2.1 sign-in). Tools: ${MCP_TOOLS.map((t) => `\`${t.name}\``).join(", ")}`,
+          `- [MCP docs](${url("/docs")}): setup for Claude Code, Cursor, Antigravity, Kiro, OpenCode, Codex, VS Code and Claude Desktop, sign-in, troubleshooting, and the [tool reference](${url("/docs/tools")}) generated from the server ([all docs as one Markdown file](${url("/docs.md")}))`,
+          `- [Changelog](${url("/changelog")}): what shipped, newest first ([RSS](${url("/changelog/rss.xml")}))`,
           `- Claude Code: \`claude mcp add --transport http kesai ${site.MCP_URL}\``,
           `- Codex CLI: \`codex mcp add kesai --url ${site.MCP_URL}\``,
           `- Cursor, Windsurf, Claude Desktop (\`mcp.json\`): \`{"mcpServers":{"kesai":{"type":"http","url":"${site.MCP_URL}"}}}\``,
