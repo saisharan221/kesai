@@ -9,8 +9,10 @@ import {
   MODES,
   PATTERN_GUIDES,
   PATTERNS,
+  type Pattern,
   PLAYBOOK_VERSION,
 } from "@cc/core/design-playbook";
+import { resolvePattern, type ScreenPattern } from "@cc/core/sites";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -110,7 +112,46 @@ export async function resolveReferences(
   return { resolved, unknown, exactPatternCount, totalRefCount: all.length };
 }
 
-const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
+const SCREEN_TO_PLAYBOOK_PATTERN: Record<ScreenPattern, Pattern> = {
+  dashboard: "dashboard",
+  analytics: "dashboard",
+  table: "table",
+  detail: "detail",
+  settings: "settings",
+  search: "search",
+  editor: "detail",
+  calendar: "dashboard",
+  docs: "docs",
+  form: "onboarding",
+  auth: "auth",
+  pricing: "pricing",
+  landing: "landing",
+  "empty-state": "empty-state",
+  chat: "chat",
+  feed: "table",
+  gallery: "table",
+  navigation: "settings",
+};
+
+function resolvePlaybookPattern(input: string): Pattern | null {
+  const normalized = input
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-");
+  if ((PATTERNS as readonly string[]).includes(normalized)) return normalized as Pattern;
+  const screen = resolvePattern(input);
+  return screen ? SCREEN_TO_PLAYBOOK_PATTERN[screen] : null;
+}
+
+const UNKNOWN_PATTERN_HINT = `Expected one of: ${PATTERNS.join(", ")} (also accepts find_references patterns/aliases like analytics, form, list, homepage, login).`;
+
+const patternSchema = z
+  .string()
+  .min(1)
+  .max(60)
+  .describe(
+    `Screen pattern: ${PATTERNS.join(", ")} (also accepts find_references patterns/aliases like analytics, form, list, homepage, login).`,
+  );
 const aggressivenessSchema = z
   .enum(AGGRESSIVENESS_LEVELS)
   .describe(
@@ -449,13 +490,26 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
+      const resolvedPattern =
+        args.pattern !== undefined ? resolvePlaybookPattern(args.pattern) : undefined;
+      if (resolvedPattern === null) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Unknown pattern "${args.pattern}". ${UNKNOWN_PATTERN_HINT}`,
+            },
+          ],
+          isError: true,
+        };
+      }
       const shouldMintToken =
         args.section === "start" || args.section === "audit" || args.section === "full";
       const minted = shouldMintToken
         ? await tryMintUploadToken(deps.designState, deps.principalId)
         : null;
       const text = renderPlaybook({
-        pattern: args.pattern,
+        pattern: resolvedPattern,
         mode: args.mode,
         aggressiveness: args.aggressiveness,
         section: args.section,
@@ -470,8 +524,8 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         structuredContent: {
           version: PLAYBOOK_VERSION,
           section: args.section,
-          pattern: args.pattern ?? null,
-          mode: args.mode ?? (args.pattern ? PATTERN_GUIDES[args.pattern].refs.mode : null),
+          pattern: resolvedPattern ?? null,
+          mode: args.mode ?? (resolvedPattern ? PATTERN_GUIDES[resolvedPattern].refs.mode : null),
           aggressiveness: args.aggressiveness,
           auditUrl,
           runnerUrl,
@@ -627,11 +681,25 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
+      const resolvedPattern =
+        args.pattern !== undefined ? resolvePlaybookPattern(args.pattern) : undefined;
+      if (resolvedPattern === null) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Unknown pattern "${args.pattern}". ${UNKNOWN_PATTERN_HINT}`,
+            },
+          ],
+          isError: true,
+        };
+      }
       const {
         sessionId: requestedSessionId,
         auditIds,
         states: rawStates,
         exceptions: rawExceptions,
+        pattern: _rawPattern,
         ...restArgs
       } = args;
       const normalizedExceptions = rawExceptions?.map((item) => {
@@ -674,6 +742,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         : undefined;
       const input = {
         ...restArgs,
+        ...(resolvedPattern ? { pattern: resolvedPattern } : {}),
         ...(normalizedDials ? { dials: normalizedDials } : {}),
         ...(normalizedSpecs ? { specs: normalizedSpecs } : {}),
         ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
@@ -942,8 +1011,8 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     (args) => {
-      const pattern = (PATTERNS as readonly string[]).includes(args.pattern ?? "")
-        ? args.pattern
+      const pattern = args.pattern
+        ? (resolvePlaybookPattern(args.pattern) ?? undefined)
         : undefined;
       const mode = args.mode === "website" || args.mode === "platform" ? args.mode : undefined;
       const direction = args.direction?.trim() || undefined;

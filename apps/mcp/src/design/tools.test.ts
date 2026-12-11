@@ -153,6 +153,35 @@ describe("design tools on MCP", () => {
     expect(body.result?.isError ?? !!body.error).toBe(true);
   });
 
+  test("get_design_playbook and check_design resolve find_references patterns and aliases", async () => {
+    const { call, rpc } = setup();
+    const pbAnalytics = await call("get_design_playbook", { pattern: "analytics" });
+    expect(pbAnalytics.isError).toBeFalsy();
+    expect(pbAnalytics.structuredContent.pattern).toBe("dashboard");
+
+    const pbForm = await call("get_design_playbook", { pattern: "form" });
+    expect(pbForm.isError).toBeFalsy();
+    expect(pbForm.structuredContent.pattern).toBe("onboarding");
+
+    const checkAlias = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "data-table",
+    });
+    expect(checkAlias.isError).toBeFalsy();
+
+    const checkAnalytics = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "analytics",
+    });
+    expect(checkAnalytics.isError).toBeFalsy();
+
+    const checkUnknown = await rpc("tools/call", {
+      name: "check_design",
+      arguments: { audits: [fixture("strong-table.desktop")], pattern: "kanban" },
+    });
+    expect(checkUnknown.result?.isError ?? !!checkUnknown.error).toBe(true);
+  });
+
   test("check_design scores real audits and returns CI-ready JSON", async () => {
     const { call } = setup();
     const r = await call("check_design", {
