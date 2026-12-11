@@ -148,9 +148,9 @@ const characterSchema = z
       ),
     accent: z
       .string()
-      .regex(/^#[0-9a-fA-F]{6}$/)
+      .regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/)
       .optional()
-      .describe("#rrggbb the decision relies on, if it is about colour."),
+      .describe("#rrggbb (or #rgb) the decision relies on, if it is about colour."),
   })
   .describe("The Character step: one distinctive decision, checked for being visible.");
 
@@ -502,10 +502,22 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .optional()
           .describe("Your 3 most visible decisions: 'decision → mechanism → what the user gets'."),
         exceptions: z
-          .array(z.string().min(1).max(300))
+          .array(
+            z.union([
+              z.string().min(1).max(300),
+              z.object({
+                id: z.string().min(1).max(60).optional(),
+                check: z.string().min(1).max(60).optional(),
+                rule: z.string().min(1).max(60).optional(),
+                reason: z.string().min(1).max(240),
+              }),
+            ]),
+          )
           .max(MAX_EXCEPTIONS)
           .optional()
-          .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
+          .describe(
+            'Deliberate keeps as `"check-id: reason"` (or `{ check, reason }`, reason ≥3 words).',
+          ),
         approvedBy: z
           .enum(["user", "none"])
           .optional()
@@ -555,16 +567,38 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
-      const { sessionId: requestedSessionId, auditIds, states: rawStates, ...restArgs } = args;
+      const {
+        sessionId: requestedSessionId,
+        auditIds,
+        states: rawStates,
+        exceptions: rawExceptions,
+        ...restArgs
+      } = args;
+      const normalizedExceptions = rawExceptions?.map((item) => {
+        if (typeof item === "string") return item;
+        const key = (item.id ?? item.check ?? item.rule)?.trim();
+        const reason = item.reason.trim();
+        return key ? `${key}: ${reason}` : reason;
+      });
       const normalizedDials = restArgs.dials
         ? {
             ...restArgs.dials,
             ...(restArgs.dials.shape === "middle" ? { shape: "soft" as const } : {}),
           }
         : undefined;
+      const expandHex = (hex: string) =>
+        hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex;
       const normalizedSpecs = restArgs.specs
         ? {
             ...restArgs.specs,
+            ...(restArgs.specs.character?.accent
+              ? {
+                  character: {
+                    ...restArgs.specs.character,
+                    accent: expandHex(restArgs.specs.character.accent),
+                  },
+                }
+              : {}),
             ...(restArgs.specs.shape
               ? {
                   shape: {
@@ -583,6 +617,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         ...(normalizedDials ? { dials: normalizedDials } : {}),
         ...(normalizedSpecs ? { specs: normalizedSpecs } : {}),
         ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
+        ...(normalizedExceptions !== undefined ? { exceptions: normalizedExceptions } : {}),
       } as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
@@ -697,7 +732,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         }
       })();
 
-      const [, mintedUpload, preloadedRefs] = await Promise.all([
+      const [, initialMintedUpload, preloadedRefs] = await Promise.all([
         sessionWork,
         combinedAudits.length === 0
           ? tryMintUploadToken(stateProvider, deps.principalId)
@@ -743,6 +778,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         out.missing = [...extraMissing, ...out.missing];
         if (out.verdict === "pass") out.verdict = "incomplete";
       }
+
+      // Mint a fresh scoped upload token whenever another audit round is needed (fix/incomplete)
+      // so long-running sessions never retry an expired kdu_ token.
+      const mintedUpload =
+        initialMintedUpload ??
+        (out.verdict !== "pass" ? await tryMintUploadToken(stateProvider, deps.principalId) : null);
 
       const payload: Record<string, unknown> = {
         ...(out as unknown as Record<string, unknown>),

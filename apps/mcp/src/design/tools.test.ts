@@ -1089,5 +1089,32 @@ describe("design tools on MCP", () => {
     expect(events.indexOf("mintUploadToken:start")).toBeLessThan(
       events.indexOf("upsertSession:end"),
     );
+
+    // 3. Object-form exceptions, 3-digit hex accent (#rgb), and fresh uploadToken on non-pass rounds with audits
+    const r3 = await call({
+      audits: [fixture("slop-dashboard.desktop")],
+      pattern: "dashboard",
+      specs: {
+        character: {
+          decision: "Orange live status indicator anchors the top bar.",
+          accent: "#f60",
+        },
+      },
+      exceptions: [
+        { check: "dashboard-template", reason: "Intentional ops overview layout for NOC display" },
+      ],
+    });
+    expect(r3.isError).toBeFalsy();
+    const r3Sc = (r3 as { structuredContent?: Record<string, unknown> }).structuredContent;
+    expect(r3Sc?.verdict).not.toBe("pass");
+    expect(r3Sc?.uploadToken).toMatch(/^kdu_[0-9a-f]{32}$/);
+    const findings3 = (r3Sc?.findings ?? []) as {
+      id: string;
+      status: string;
+      exception?: string;
+    }[];
+    const excepted = findings3.find((f) => f.id === "dashboard-template");
+    expect(excepted?.status).toBe("pass");
+    expect(excepted?.exception).toBe("Intentional ops overview layout for NOC display");
   });
 });

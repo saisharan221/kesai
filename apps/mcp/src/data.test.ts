@@ -661,6 +661,11 @@ describe("natural-language search & type alias discovery", () => {
           title: "Navigation Menu",
           description: "Top navigation header bar.",
         }),
+        makeComp("shadcn/toggle-group", shadcn, {
+          componentType: "toolbar",
+          title: "Toggle Group",
+          description: "Segmented toggle button group.",
+        }),
       ],
     });
     const app = createApp({ catalog: () => catalog });
@@ -702,6 +707,11 @@ describe("natural-language search & type alias discovery", () => {
     expect(navMenuRes.isError).toBeUndefined();
     expect(navMenuRes.structuredContent.type).toBe("navbar");
     expect(navMenuRes.structuredContent.resolvedFrom).toBe("navigation-menu");
+
+    const toggleGroupRes = await call("toggle-group");
+    expect(toggleGroupRes.isError).toBeUndefined();
+    expect(toggleGroupRes.structuredContent.type).toBe("toolbar");
+    expect(toggleGroupRes.structuredContent.resolvedFrom).toBe("toggle-group");
   });
 });
 

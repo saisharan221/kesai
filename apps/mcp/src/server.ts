@@ -163,6 +163,9 @@ export const TYPE_ALIASES: Readonly<Record<string, readonly string[]>> = {
   header: ["navbar", "navigation"],
   topbar: ["navbar", "navigation", "header"],
   dropdown: ["select", "menu", "dropdown-menu"],
+  "toggle-group": ["toggle", "toolbar", "tabs", "switch", "button"],
+  "button-group": ["toolbar", "button"],
+  "segmented-control": ["tabs", "toolbar", "toggle"],
 };
 
 export interface SourceFileManifestEntry {
