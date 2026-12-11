@@ -542,12 +542,20 @@ const SOURCE = String.raw`(() => {
   const HYPEW = ["unlock", "supercharge", "seamless", "effortless", "elevate", "revolutioniz", "game-changer", "game changer", "all-in-one", "next-level", "streamline", "empower", "cutting-edge", "harness the power", "to the next level", "blazing fast", "lightning fast", "transform your", "robust", "delve", "world-class", "reimagin", "in today's", "fast-paced", "not just", "look no further", "say goodbye to"];
   const FAKE = ["lorem ipsum", "john doe", "jane doe", "acme", "your company", "company name", "$xx", "xx%", "welcome back", "trusted by", "loved by", "join thousands", "10,000+", "10k+", "99.9%"];
   const wordCount = Math.max(1, (low.match(/[a-z]+/g) || []).length);
-  // Ignore decorative aria-hidden em-dashes and lone table-cell placeholder dashes ("—").
+  // Ignore decorative aria-hidden em-dashes, standalone empty-value placeholders ("—") in leaf cells/dd/spans, and header/title separators.
   let ignoredDashes = 0;
-  for (const d of (scopeEl || document).querySelectorAll("[aria-hidden=true],td,th,[role=cell],[role=gridcell]")) {
+  const pageTitle = (document.title || "").trim();
+  for (const d of visible) {
     const dt = (d.innerText || "").trim();
-    if (dt === "—") ignoredDashes++;
-    else if (d.getAttribute("aria-hidden") === "true" && dt.indexOf("—") >= 0) ignoredDashes += (dt.match(/—/g) || []).length;
+    if (!dt || dt.indexOf("—") < 0) continue;
+    const hasTextChild = Array.from(d.children).some((c) => (c.innerText || "").trim());
+    if (d.getAttribute("aria-hidden") === "true") {
+      if (!d.parentElement || !d.parentElement.closest("[aria-hidden=true]")) ignoredDashes += (dt.match(/—/g) || []).length;
+    } else if (!hasTextChild && dt === "—") {
+      ignoredDashes++;
+    } else if (!hasTextChild && ((pageTitle && dt === pageTitle) || d.closest("header,nav,[role=banner]"))) {
+      ignoredDashes += (dt.match(/—/g) || []).length;
+    }
   }
   const emDashCount = Math.max(0, (text.match(/—/g) || []).length - ignoredDashes);
   const copy = {
@@ -1116,7 +1124,29 @@ const SOURCE = String.raw`(() => {
     }
     if (/blur\(/.test(st(el).filter) && st(el).backgroundImage !== "none" && rects.get(el).width >= 80) { blurFill++; ex(mediaEx, "blurred backdrop " + desc(el)); }
   }
-  const repeated = Array.from(reps.entries()).filter((e) => e[1].length >= 2);
+  const siblingCardOf = (el) => {
+    const item = el.closest("li,[role=listitem],article");
+    if (item && item.parentElement) {
+      const sibs = Array.from(item.parentElement.children).filter((c) => c.tagName === item.tagName && rects.has(c));
+      if (sibs.length >= 2) return item;
+    }
+    for (let p = el.parentElement, d = 0; p && d < 6 && p !== document.body && p.tagName !== "MAIN"; p = p.parentElement, d++) {
+      if (!frames.has(p) || !p.parentElement) continue;
+      const sibs = Array.from(p.parentElement.children).filter((c) => c.tagName === p.tagName && frames.has(c));
+      if (sibs.length >= 2) return p;
+    }
+    return null;
+  };
+  const repeated = Array.from(reps.entries()).filter((e) => {
+    const els = e[1];
+    if (els.length < 2) return false;
+    const cards = els.map(siblingCardOf);
+    if (cards.every(Boolean)) {
+      const parent = cards[0].parentElement;
+      if (cards.every((c) => c.parentElement === parent) && new Set(cards).size === els.length) return false;
+    }
+    return true;
+  });
   for (const [k, els] of repeated) ex(repEx, els.length + "x " + JSON.stringify(k.slice(0, 50)));
   // Label columns: rows of label + value whose columns line up (2+ rows), with a wide gap between.
   const gapCands = [], gapCols = new Map();

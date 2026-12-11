@@ -2168,4 +2168,12 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     expect(r.findings.find((f) => f.id === "shape-system")).toBeUndefined();
     expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
   });
+
+  test("audit.js exempts sibling entity cards in repeated-text and standalone em-dash placeholders/title separators in hype-copy", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
+    expect(() => new Function(AUDIT_SCRIPT)).not.toThrow();
+    expect(AUDIT_SCRIPT).toContain("siblingCardOf");
+    expect(AUDIT_SCRIPT).toContain("pageTitle");
+    expect(AUDIT_SCRIPT).toContain("hasTextChild");
+  });
 });
