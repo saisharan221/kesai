@@ -119,6 +119,38 @@ function deriveSiblingUrl(auditUrl: string, pathname: string): string {
   }
 }
 
+function buildAuditRunCmd(url: string, runnerUrl?: string, uploadToken?: string): string {
+  const runner = runnerUrl ?? deriveSiblingUrl(url, "/design/run.mjs");
+  return uploadToken
+    ? `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload --token ${uploadToken}`
+    : `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`;
+}
+
+function quickStartBlock(
+  pattern: Pattern | undefined,
+  url: string,
+  runnerUrl?: string,
+  uploadToken?: string,
+): string {
+  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken);
+  const checkCall = pattern
+    ? `check_design({ auditIds, pattern: "${pattern}" })`
+    : "check_design({ auditIds })";
+  return [
+    "## Quick start",
+    "1. Audit rendered page:",
+    "```bash",
+    runCmd,
+    "```",
+    ...(uploadToken
+      ? [
+          `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients and cross-origin browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
+        ]
+      : []),
+    `2. Verify now: \`${checkCall}\` (baseline first, then iterate with \`{ sessionId, auditIds }\` until pass).`,
+  ].join("\n");
+}
+
 function auditSection(
   url: string,
   inline: boolean,
@@ -126,20 +158,21 @@ function auditSection(
   uploadUrl?: string,
   uploadToken?: string,
 ): string {
-  const runner = runnerUrl ?? deriveSiblingUrl(url, "/design/run.mjs");
   const upload = uploadUrl ?? deriveSiblingUrl(url, "/design/audits");
-  const runCmd = uploadToken
-    ? `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload --token ${uploadToken}`
-    : `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`;
+  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken);
   const lines = [
     "## Audit script",
-    `Zero-token upload (\`npx @kesai/audit\` or hosted runner → compact \`auditIds\`):`,
-    "```bash",
-    runCmd,
-    "```",
-    ...(uploadToken
+    ...(inline
       ? [
-          `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
+          `Zero-token upload (\`npx @kesai/audit\` or hosted runner → compact \`auditIds\`):`,
+          "```bash",
+          runCmd,
+          "```",
+          ...(uploadToken
+            ? [
+                `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
+              ]
+            : []),
         ]
       : []),
     `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
@@ -216,6 +249,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
   return [
     head,
     "Follow every step in order; don't skip references, states or the check. Steps 1–3 come before any UI code.",
+    quickStartBlock(args.pattern, args.auditUrl, args.runnerUrl, args.uploadToken),
     aggressivenessBlock(aggressiveness),
     direction ? directionBlock(direction) : null,
     block(
