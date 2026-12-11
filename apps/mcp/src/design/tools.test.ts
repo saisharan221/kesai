@@ -987,6 +987,33 @@ describe("design tools on MCP", () => {
       },
     });
     expect(sixRadiiRes.isError).toBeFalsy();
+
+    // 12. specs.protectedBrand accepts string palette and string/number radius (coerced to arrays)
+    const strBrandRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      mode: "website",
+      specs: {
+        radius: [8],
+        protectedBrand: {
+          palette: "#0f172a, #f97316, #fafafa",
+          radius: "12px / 16px / 9999px",
+          reason: "Keep brand palette and rounded pill surfaces.",
+        },
+      },
+    });
+    expect(strBrandRes.isError).toBeFalsy();
+
+    const scalarBrandRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      mode: "website",
+      specs: {
+        protectedBrand: {
+          palette: "warm cream #faf8f5 with forest green #1b4332 accents",
+          radius: 12,
+        },
+      },
+    });
+    expect(scalarBrandRes.isError).toBeFalsy();
   });
 
   test("check_design runs independent DB reads (getAudits + listReferences, upsertSession + mintUploadToken) in parallel", async () => {
