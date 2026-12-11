@@ -13,11 +13,8 @@ function withHeadingIds(html: string): string {
 
 export function CodeBlock({ lang, code }: { lang: string; code: string }) {
   return (
-    <figure className="relative my-6 rounded-tile bg-stage shadow-tile">
-      <pre className="overflow-x-auto py-4 pr-28 pl-4 font-mono text-[0.8125rem] leading-6 text-fg">
-        <code>{code}</code>
-      </pre>
-      <figcaption className="absolute top-2 right-2 flex items-center gap-1">
+    <figure className="my-6 rounded-tile bg-stage shadow-tile">
+      <figcaption className="flex items-center justify-end gap-1 px-2 pt-2">
         <span className="font-mono text-meta text-fg-muted">{lang}</span>
         <button
           type="button"
@@ -29,6 +26,9 @@ export function CodeBlock({ lang, code }: { lang: string; code: string }) {
           Copy
         </button>
       </figcaption>
+      <pre className="overflow-x-auto px-4 pb-4 font-mono text-caption leading-6 text-fg">
+        <code>{code}</code>
+      </pre>
     </figure>
   );
 }
