@@ -92,6 +92,24 @@ still shows feedback.
 Local development without Clerk: put `ADMIN_DEV_BYPASS=1` in `apps/web/.dev.vars` and run
 `bun run dev`. The bypass only exists in `vite dev` builds (`import.meta.env.DEV`), never in a deploy.
 
+### Broadcast emails (/admin/emails)
+
+Compose in Markdown, preview the exact email, pick an audience (everyone, active or joined in the
+last 30 days, admins only) and send. Recipients are Clerk users with a verified primary email;
+anyone with `privateMetadata.emailOptOut = true` is skipped. Every email carries an unsubscribe link
+and RFC 8058 one-click `List-Unsubscribe` headers that set that flag. Each send, test and dry run
+is logged in `app.email_broadcasts`. **Changelog → Draft email** prefills the composer from an entry.
+
+Without `RESEND_API_KEY` every send is a dry run: logged, nothing delivered. To go live:
+
+1. Verify the sending domain in Resend (SPF, DKIM) and pick the from address.
+2. `cd apps/web && bunx wrangler secret put RESEND_API_KEY`, then `EMAIL_FROM` (e.g.
+   `Kesai <hello@kesai.dev>`) and `EMAIL_UNSUBSCRIBE_SECRET` (any long random string; without it the
+   links are signed with a key derived from `CLERK_SECRET_KEY`, and rotating that key breaks links in
+   emails already sent).
+3. Send a test to yourself, check it in Gmail and Outlook, then send to **Admins only** before
+   everyone. A send confirms the exact head count, and the server refuses it if the audience changed.
+
 ## Rotate credentials
 
 Do these one at a time. Confirm `https://kesai.dev/api/health` and `https://mcp.kesai.dev/health` both return `"dbConfigured": true` before rotating the next secret.

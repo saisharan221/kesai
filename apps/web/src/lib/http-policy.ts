@@ -254,6 +254,8 @@ export function cacheControlForPath(pathname: string): string | null {
     path === "/shortlist" ||
     path === "/submit" ||
     path === "/agent/claim" ||
+    path === "/email/unsubscribe" ||
+    path === "/api/email/unsubscribe" ||
     path === "/admin" ||
     path.startsWith("/admin/") ||
     path === "/api/agent/auth" ||
