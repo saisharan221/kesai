@@ -2985,7 +2985,7 @@ export const CHECKS: CheckDef[] = [
     id: "repeated-text",
     title: "Each fact once",
     measures:
-      "The same sentence (≥4 words) shown in two places on one page; navigation, tables, buttons and comparisons (before/after, x of y vs x of y) are exempt.",
+      "The same sentence (≥4 words) shown in two places on one page; sibling entity cards/list items, navigation, tables, buttons and comparisons (before/after, x of y vs x of y) are exempt.",
     fix: "Keep the fact where it is used and delete the copy; link to it if another section needs it.",
     run(a) {
       const r = a.read?.repeats;
