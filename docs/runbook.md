@@ -69,6 +69,29 @@ To take one screen out of MCP `find_references` without removing it from `/sites
 To hide a single part instead, set its `"status"` to `"hidden"` with a `"review"` note and
 publish, or `update app.site_parts set status = 'hidden' where id = '<site>/<screen>/<part>';`.
 
+## Admin (/admin)
+
+`kesai.dev/admin` is the internal ops area. It returns 404 to everyone except signed-in Clerk users
+whose verified email is on `ADMIN_EMAILS`, or whose `publicMetadata.role` is `"admin"` (set in the
+Clerk dashboard). With neither, nobody gets in. The account must also have two-step login (MFA)
+turned on; an admin without it gets the same 404, and the Worker logs `[admin] denied: admin account
+has two-step login off`. Every admin server function re-checks all of this.
+
+```bash
+cd apps/web
+bunx wrangler secret put ADMIN_EMAILS              # e.g. you@kesai.dev,ops@kesai.dev
+bunx wrangler secret put POSTHOG_PERSONAL_API_KEY  # personal key, query:read on project 387102 (EU)
+```
+
+The MCP ops report runs HogQL against PostHog (`POSTHOG_API_HOST`, default `https://eu.posthog.com`;
+`POSTHOG_PROJECT_ID`, default `387102`) and caches each window for five minutes per isolate
+(**Refresh** skips the cache). Agent feedback comes from `app.mcp_feedback`, or from PostHog
+`$mcp_feedback` events when the database is unreachable. Without the PostHog key the page says so and
+still shows feedback.
+
+Local development without Clerk: put `ADMIN_DEV_BYPASS=1` in `apps/web/.dev.vars` and run
+`bun run dev`. The bypass only exists in `vite dev` builds (`import.meta.env.DEV`), never in a deploy.
+
 ## Rotate credentials
 
 Do these one at a time. Confirm `https://kesai.dev/api/health` and `https://mcp.kesai.dev/health` both return `"dbConfigured": true` before rotating the next secret.

@@ -40,6 +40,20 @@ export const serverEnvSchema = publicConfigSchema.extend({
   R2_ACCESS_KEY_ID: optionalString,
   R2_SECRET_ACCESS_KEY: optionalString,
   R2_BUCKET_NAME: z.preprocess(emptyToUndefined, z.string().min(1).default("compare-previews")),
+  /** Comma-separated emails allowed into `/admin`. Unset means nobody (deny by default). */
+  ADMIN_EMAILS: optionalString,
+  /** PostHog personal API key with `query:read`, used server-side by `/admin` only. */
+  POSTHOG_PERSONAL_API_KEY: optionalString,
+  POSTHOG_API_HOST: z.preprocess(
+    emptyToUndefined,
+    z.string().url().default("https://eu.posthog.com"),
+  ),
+  POSTHOG_PROJECT_ID: z.preprocess(emptyToUndefined, z.string().regex(/^\d+$/).default("387102")),
+  /** Resend API key for broadcasts. Unset keeps `/admin/emails` in dry-run mode. */
+  RESEND_API_KEY: optionalString,
+  EMAIL_FROM: z.preprocess(emptyToUndefined, z.string().min(3).default("Kesai <hello@kesai.dev>")),
+  /** HMAC secret for unsubscribe links. Falls back to a key derived from CLERK_SECRET_KEY. */
+  EMAIL_UNSUBSCRIBE_SECRET: optionalString,
 });
 
 export type PublicConfig = z.infer<typeof publicConfigSchema>;
