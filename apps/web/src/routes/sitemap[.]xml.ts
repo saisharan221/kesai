@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DOC_PAGES } from "../content/docs.ts";
 import { getSitemapEntries, type SitemapEntry } from "../lib/catalog.server.ts";
 import { PUBLIC_CACHE_CONTROL } from "../lib/http-policy.ts";
 import { canonicalUrl } from "../lib/seo.ts";
@@ -17,6 +18,9 @@ const STATIC_PATHS = [
   "/about",
   "/about/methodology",
   "/submit",
+  "/changelog",
+  "/docs",
+  ...DOC_PAGES.filter((p) => p.slug !== "quickstart").map((p) => `/docs/${p.slug}`),
 ];
 
 function escapeXml(value: string): string {

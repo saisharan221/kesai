@@ -277,6 +277,11 @@ export function cacheControlForPath(pathname: string): string | null {
     path === "/llms.txt" ||
     path === "/blog" ||
     path === "/blog/rss.xml" ||
+    path === "/changelog" ||
+    path === "/changelog/rss.xml" ||
+    path === "/docs" ||
+    path === "/docs.md" ||
+    path.startsWith("/docs/") ||
     path.startsWith("/blog/") ||
     path.startsWith("/compare/") ||
     path.startsWith("/components/") ||
