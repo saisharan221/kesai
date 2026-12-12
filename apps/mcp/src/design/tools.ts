@@ -9,8 +9,10 @@ import {
   MODES,
   PATTERN_GUIDES,
   PATTERNS,
+  type Pattern,
   PLAYBOOK_VERSION,
 } from "@cc/core/design-playbook";
+import { resolvePattern, type ScreenPattern } from "@cc/core/sites";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -110,7 +112,46 @@ export async function resolveReferences(
   return { resolved, unknown, exactPatternCount, totalRefCount: all.length };
 }
 
-const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
+const SCREEN_TO_PLAYBOOK_PATTERN: Record<ScreenPattern, Pattern> = {
+  dashboard: "dashboard",
+  analytics: "dashboard",
+  table: "table",
+  detail: "detail",
+  settings: "settings",
+  search: "search",
+  editor: "detail",
+  calendar: "dashboard",
+  docs: "docs",
+  form: "onboarding",
+  auth: "auth",
+  pricing: "pricing",
+  landing: "landing",
+  "empty-state": "empty-state",
+  chat: "chat",
+  feed: "table",
+  gallery: "table",
+  navigation: "settings",
+};
+
+function resolvePlaybookPattern(input: string): Pattern | null {
+  const normalized = input
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-");
+  if ((PATTERNS as readonly string[]).includes(normalized)) return normalized as Pattern;
+  const screen = resolvePattern(input);
+  return screen ? SCREEN_TO_PLAYBOOK_PATTERN[screen] : null;
+}
+
+const UNKNOWN_PATTERN_HINT = `Expected one of: ${PATTERNS.join(", ")} (also accepts find_references patterns/aliases like analytics, form, list, homepage, login).`;
+
+const patternSchema = z
+  .string()
+  .min(1)
+  .max(60)
+  .describe(
+    `Screen pattern: ${PATTERNS.join(", ")} (also accepts find_references patterns/aliases like analytics, form, list, homepage, login).`,
+  );
 const aggressivenessSchema = z
   .enum(AGGRESSIVENESS_LEVELS)
   .describe(
@@ -148,9 +189,9 @@ const characterSchema = z
       ),
     accent: z
       .string()
-      .regex(/^#[0-9a-fA-F]{6}$/)
+      .regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/)
       .optional()
-      .describe("#rrggbb the decision relies on, if it is about colour."),
+      .describe("#rrggbb (or #rgb) the decision relies on, if it is about colour."),
   })
   .describe("The Character step: one distinctive decision, checked for being visible.");
 
@@ -211,15 +252,75 @@ const compositionSchema = z
 
 const protectedBrandSchema = z
   .object({
-    palette: z.array(z.string().min(1).max(40)).max(6).optional(),
+    palette: z
+      .union([z.array(z.string().min(1).max(40)).max(6), z.string().min(1).max(240)])
+      .optional()
+      .describe(
+        'Brand colors to preserve, e.g. ["#0f172a", "#f97316"] (or a comma-separated string).',
+      ),
     imagery: z.string().min(1).max(200).optional(),
-    radius: z.array(z.number().nonnegative().max(99999)).max(8).optional(),
+    radius: z
+      .union([
+        z.array(z.number().nonnegative().max(99999)).max(8),
+        z.number().nonnegative().max(99999),
+        z.string().min(1).max(160),
+      ])
+      .optional()
+      .describe(
+        "Brand corner radii in px, e.g. [8, 16] (also accepts a single number or string like '8px / 16px').",
+      ),
     surface: z.string().min(1).max(200).optional(),
     reason: z.string().min(1).max(300).optional(),
   })
   .describe(
     "Existing brand tokens to preserve during bold/overhaul redesigns so real palette, imagery, warmth, or radius are not stripped.",
   );
+
+type RawProtectedBrand = z.infer<typeof protectedBrandSchema>;
+
+function normalizeProtectedBrand(raw: RawProtectedBrand): NonNullable<Specs["protectedBrand"]> {
+  const { palette: rawPalette, radius: rawRadius, ...rest } = raw;
+  let palette: string[] | undefined;
+  if (Array.isArray(rawPalette)) {
+    palette = rawPalette;
+  } else if (typeof rawPalette === "string") {
+    const parts = rawPalette
+      .split(/[,;|\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const [only] = parts;
+    if (parts.length === 1 && only && only.length > 40) {
+      const hexes = only.match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g);
+      palette = hexes?.length ? hexes.slice(0, 6) : [only.slice(0, 40)];
+    } else {
+      palette = parts.slice(0, 6).map((s) => s.slice(0, 40));
+    }
+    if (!palette.length) palette = undefined;
+  }
+
+  let radius: number[] | undefined;
+  if (Array.isArray(rawRadius)) {
+    radius = rawRadius;
+  } else if (typeof rawRadius === "number") {
+    radius = [rawRadius];
+  } else if (typeof rawRadius === "string") {
+    const nums = [...rawRadius.matchAll(/\d+(?:\.\d+)?/g)]
+      .map((m) => Number(m[0]))
+      .filter((n) => Number.isFinite(n) && n >= 0 && n <= 99999);
+    const deduped = [...new Set(nums)].slice(0, 8);
+    if (deduped.length) {
+      radius = deduped;
+    } else if (/\bpill\b/i.test(rawRadius)) {
+      radius = [9999];
+    }
+  }
+
+  return {
+    ...rest,
+    ...(palette ? { palette } : {}),
+    ...(radius ? { radius } : {}),
+  };
+}
 
 const specsSchema = z
   .object({
@@ -389,13 +490,26 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
+      const resolvedPattern =
+        args.pattern !== undefined ? resolvePlaybookPattern(args.pattern) : undefined;
+      if (resolvedPattern === null) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Unknown pattern "${args.pattern}". ${UNKNOWN_PATTERN_HINT}`,
+            },
+          ],
+          isError: true,
+        };
+      }
       const shouldMintToken =
         args.section === "start" || args.section === "audit" || args.section === "full";
       const minted = shouldMintToken
         ? await tryMintUploadToken(deps.designState, deps.principalId)
         : null;
       const text = renderPlaybook({
-        pattern: args.pattern,
+        pattern: resolvedPattern,
         mode: args.mode,
         aggressiveness: args.aggressiveness,
         section: args.section,
@@ -410,8 +524,8 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         structuredContent: {
           version: PLAYBOOK_VERSION,
           section: args.section,
-          pattern: args.pattern ?? null,
-          mode: args.mode ?? (args.pattern ? PATTERN_GUIDES[args.pattern].refs.mode : null),
+          pattern: resolvedPattern ?? null,
+          mode: args.mode ?? (resolvedPattern ? PATTERN_GUIDES[resolvedPattern].refs.mode : null),
           aggressiveness: args.aggressiveness,
           auditUrl,
           runnerUrl,
@@ -502,10 +616,22 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .optional()
           .describe("Your 3 most visible decisions: 'decision → mechanism → what the user gets'."),
         exceptions: z
-          .array(z.string().min(1).max(300))
+          .array(
+            z.union([
+              z.string().min(1).max(300),
+              z.object({
+                id: z.string().min(1).max(60).optional(),
+                check: z.string().min(1).max(60).optional(),
+                rule: z.string().min(1).max(60).optional(),
+                reason: z.string().min(1).max(240),
+              }),
+            ]),
+          )
           .max(MAX_EXCEPTIONS)
           .optional()
-          .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
+          .describe(
+            'Deliberate keeps as `"check-id: reason"` (or `{ check, reason }`, reason ≥3 words).',
+          ),
         approvedBy: z
           .enum(["user", "none"])
           .optional()
@@ -555,16 +681,52 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
-      const { sessionId: requestedSessionId, auditIds, states: rawStates, ...restArgs } = args;
+      const resolvedPattern =
+        args.pattern !== undefined ? resolvePlaybookPattern(args.pattern) : undefined;
+      if (resolvedPattern === null) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Unknown pattern "${args.pattern}". ${UNKNOWN_PATTERN_HINT}`,
+            },
+          ],
+          isError: true,
+        };
+      }
+      const {
+        sessionId: requestedSessionId,
+        auditIds,
+        states: rawStates,
+        exceptions: rawExceptions,
+        pattern: _rawPattern,
+        ...restArgs
+      } = args;
+      const normalizedExceptions = rawExceptions?.map((item) => {
+        if (typeof item === "string") return item;
+        const key = (item.id ?? item.check ?? item.rule)?.trim();
+        const reason = item.reason.trim();
+        return key ? `${key}: ${reason}` : reason;
+      });
       const normalizedDials = restArgs.dials
         ? {
             ...restArgs.dials,
             ...(restArgs.dials.shape === "middle" ? { shape: "soft" as const } : {}),
           }
         : undefined;
+      const expandHex = (hex: string) =>
+        hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex;
       const normalizedSpecs = restArgs.specs
         ? {
             ...restArgs.specs,
+            ...(restArgs.specs.character?.accent
+              ? {
+                  character: {
+                    ...restArgs.specs.character,
+                    accent: expandHex(restArgs.specs.character.accent),
+                  },
+                }
+              : {}),
             ...(restArgs.specs.shape
               ? {
                   shape: {
@@ -580,13 +742,21 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         : undefined;
       const input = {
         ...restArgs,
+        ...(resolvedPattern ? { pattern: resolvedPattern } : {}),
         ...(normalizedDials ? { dials: normalizedDials } : {}),
         ...(normalizedSpecs ? { specs: normalizedSpecs } : {}),
         ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
+        ...(normalizedExceptions !== undefined ? { exceptions: normalizedExceptions } : {}),
       } as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
+      }
+      if (restArgs.specs?.protectedBrand) {
+        input.specs = {
+          ...input.specs,
+          protectedBrand: normalizeProtectedBrand(restArgs.specs.protectedBrand),
+        };
       }
 
       const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
@@ -697,7 +867,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         }
       })();
 
-      const [, mintedUpload, preloadedRefs] = await Promise.all([
+      const [, initialMintedUpload, preloadedRefs] = await Promise.all([
         sessionWork,
         combinedAudits.length === 0
           ? tryMintUploadToken(stateProvider, deps.principalId)
@@ -743,6 +913,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         out.missing = [...extraMissing, ...out.missing];
         if (out.verdict === "pass") out.verdict = "incomplete";
       }
+
+      // Mint a fresh scoped upload token whenever another audit round is needed (fix/incomplete)
+      // so long-running sessions never retry an expired kdu_ token.
+      const mintedUpload =
+        initialMintedUpload ??
+        (out.verdict !== "pass" ? await tryMintUploadToken(stateProvider, deps.principalId) : null);
 
       const payload: Record<string, unknown> = {
         ...(out as unknown as Record<string, unknown>),
@@ -835,8 +1011,8 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     (args) => {
-      const pattern = (PATTERNS as readonly string[]).includes(args.pattern ?? "")
-        ? args.pattern
+      const pattern = args.pattern
+        ? (resolvePlaybookPattern(args.pattern) ?? undefined)
         : undefined;
       const mode = args.mode === "website" || args.mode === "platform" ? args.mode : undefined;
       const direction = args.direction?.trim() || undefined;

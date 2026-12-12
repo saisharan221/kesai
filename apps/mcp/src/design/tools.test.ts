@@ -121,6 +121,9 @@ describe("design tools on MCP", () => {
     expect(r.isError).toBeFalsy();
     const text = r.content[0]?.text ?? "";
     expect(text).toContain("## Pattern: dashboard");
+    expect(text).toContain("## Quick start");
+    expect(text.indexOf("## Quick start")).toBeLessThan(text.indexOf("## Principles"));
+    expect(text).toContain('check_design({ auditIds, pattern: "dashboard" })');
     expect(text).toContain('find_references({ pattern: "dashboard"');
     expect(text).toContain(`https://mcp.kesai.dev${AUDIT_PATH}`);
     expect(r.structuredContent).toMatchObject({
@@ -151,6 +154,35 @@ describe("design tools on MCP", () => {
       arguments: { pattern: "kanban" },
     });
     expect(body.result?.isError ?? !!body.error).toBe(true);
+  });
+
+  test("get_design_playbook and check_design resolve find_references patterns and aliases", async () => {
+    const { call, rpc } = setup();
+    const pbAnalytics = await call("get_design_playbook", { pattern: "analytics" });
+    expect(pbAnalytics.isError).toBeFalsy();
+    expect(pbAnalytics.structuredContent.pattern).toBe("dashboard");
+
+    const pbForm = await call("get_design_playbook", { pattern: "form" });
+    expect(pbForm.isError).toBeFalsy();
+    expect(pbForm.structuredContent.pattern).toBe("onboarding");
+
+    const checkAlias = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "data-table",
+    });
+    expect(checkAlias.isError).toBeFalsy();
+
+    const checkAnalytics = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "analytics",
+    });
+    expect(checkAnalytics.isError).toBeFalsy();
+
+    const checkUnknown = await rpc("tools/call", {
+      name: "check_design",
+      arguments: { audits: [fixture("strong-table.desktop")], pattern: "kanban" },
+    });
+    expect(checkUnknown.result?.isError ?? !!checkUnknown.error).toBe(true);
   });
 
   test("check_design scores real audits and returns CI-ready JSON", async () => {
@@ -987,6 +1019,33 @@ describe("design tools on MCP", () => {
       },
     });
     expect(sixRadiiRes.isError).toBeFalsy();
+
+    // 12. specs.protectedBrand accepts string palette and string/number radius (coerced to arrays)
+    const strBrandRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      mode: "website",
+      specs: {
+        radius: [8],
+        protectedBrand: {
+          palette: "#0f172a, #f97316, #fafafa",
+          radius: "12px / 16px / 9999px",
+          reason: "Keep brand palette and rounded pill surfaces.",
+        },
+      },
+    });
+    expect(strBrandRes.isError).toBeFalsy();
+
+    const scalarBrandRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      mode: "website",
+      specs: {
+        protectedBrand: {
+          palette: "warm cream #faf8f5 with forest green #1b4332 accents",
+          radius: 12,
+        },
+      },
+    });
+    expect(scalarBrandRes.isError).toBeFalsy();
   });
 
   test("check_design runs independent DB reads (getAudits + listReferences, upsertSession + mintUploadToken) in parallel", async () => {
@@ -1089,5 +1148,32 @@ describe("design tools on MCP", () => {
     expect(events.indexOf("mintUploadToken:start")).toBeLessThan(
       events.indexOf("upsertSession:end"),
     );
+
+    // 3. Object-form exceptions, 3-digit hex accent (#rgb), and fresh uploadToken on non-pass rounds with audits
+    const r3 = await call({
+      audits: [fixture("slop-dashboard.desktop")],
+      pattern: "dashboard",
+      specs: {
+        character: {
+          decision: "Orange live status indicator anchors the top bar.",
+          accent: "#f60",
+        },
+      },
+      exceptions: [
+        { check: "dashboard-template", reason: "Intentional ops overview layout for NOC display" },
+      ],
+    });
+    expect(r3.isError).toBeFalsy();
+    const r3Sc = (r3 as { structuredContent?: Record<string, unknown> }).structuredContent;
+    expect(r3Sc?.verdict).not.toBe("pass");
+    expect(r3Sc?.uploadToken).toMatch(/^kdu_[0-9a-f]{32}$/);
+    const findings3 = (r3Sc?.findings ?? []) as {
+      id: string;
+      status: string;
+      exception?: string;
+    }[];
+    const excepted = findings3.find((f) => f.id === "dashboard-template");
+    expect(excepted?.status).toBe("pass");
+    expect(excepted?.exception).toBe("Intentional ops overview layout for NOC display");
   });
 });
