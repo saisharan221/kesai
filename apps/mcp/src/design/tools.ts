@@ -31,6 +31,7 @@ import {
   AUDIT_ID_RE,
   type DesignSessionState,
   type DesignStateProvider,
+  MAX_AUDITS_PER_CHECK,
   MAX_AUDITS_PER_UPLOAD,
   MAX_EXCEPTIONS,
   type MintUploadTokenResult,
@@ -563,10 +564,10 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           ),
         auditIds: z
           .array(z.string().regex(AUDIT_ID_RE, "Expected an auditId (`aud_<24hex>`)."))
-          .max(MAX_AUDITS_PER_UPLOAD)
+          .max(MAX_AUDITS_PER_CHECK)
           .optional()
           .describe(
-            "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`). Avoids re-typing large audit JSON payloads.",
+            `Short IDs returned by POST /design/audits or \`@kesai/audit --upload\` (\`aud_...\`, up to ${MAX_AUDITS_PER_CHECK} across multi-screen/state uploads). Avoids re-typing large audit JSON payloads.`,
           ),
         audits: z
           .array(z.string().min(2).max(40_000))
@@ -630,7 +631,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .max(MAX_EXCEPTIONS)
           .optional()
           .describe(
-            'Deliberate keeps as `"check-id: reason"` (or `{ check, reason }`, reason ≥3 words).',
+            `Deliberate keeps as \`"check-id: reason"\` (or \`{ check, reason }\`, reason ≥3 words, max ${MAX_EXCEPTIONS}).`,
           ),
         approvedBy: z
           .enum(["user", "none"])
@@ -760,12 +761,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
 
       const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
-      if (combinedAuditCount > MAX_AUDITS_PER_UPLOAD) {
+      if (combinedAuditCount > MAX_AUDITS_PER_CHECK) {
         return {
           content: [
             {
               type: "text",
-              text: `Too many audits: combined auditIds (${auditIds?.length ?? 0}) and audits (${input.audits?.length ?? 0}) total ${combinedAuditCount}, exceeding the limit of ${MAX_AUDITS_PER_UPLOAD} per check_design call.`,
+              text: `Too many audits: combined auditIds (${auditIds?.length ?? 0}) and audits (${input.audits?.length ?? 0}) total ${combinedAuditCount}, exceeding the limit of ${MAX_AUDITS_PER_CHECK} per check_design call.`,
             },
           ],
           isError: true,

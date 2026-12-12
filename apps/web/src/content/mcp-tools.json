@@ -445,7 +445,7 @@
         "name": "auditIds",
         "type": "string[]",
         "required": false,
-        "description": "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`). Avoids re-typing large audit JSON payloads."
+        "description": "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`, up to 18 across multi-screen/state uploads). Avoids re-typing large audit JSON payloads."
       },
       {
         "name": "audits",
@@ -532,7 +532,7 @@
         "name": "exceptions",
         "type": "string | object[]",
         "required": false,
-        "description": "Deliberate keeps as `\"check-id: reason\"` (or `{ check, reason }`, reason ≥3 words)."
+        "description": "Deliberate keeps as `\"check-id: reason\"` (or `{ check, reason }`, reason ≥3 words, max 12)."
       },
       {
         "name": "approvedBy",

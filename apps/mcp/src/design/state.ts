@@ -30,6 +30,7 @@ export const UPLOAD_TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
 export const MIN_AUDIT_LENGTH = 2;
 export const MAX_AUDIT_LENGTH = 40_000;
 export const MAX_AUDITS_PER_UPLOAD = 6;
+export const MAX_AUDITS_PER_CHECK = 18;
 export const MAX_EXCEPTIONS = 12;
 export const MAX_URL_LENGTH = 300;
 
