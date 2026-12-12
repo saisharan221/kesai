@@ -591,7 +591,8 @@ describe("design tools on MCP", () => {
     expect(logged.join("\n")).toContain("pg:23505");
     expect(logged.join("\n")).toContain("pg:57014");
 
-    // 3. Combined auditIds + audits > 6 returns explicit tool error (never silently drops viewports)
+    // 3. Combined auditIds + audits > 18 returns explicit tool error (never silently drops viewports),
+    // while multi-screen/multi-state batches of 7..18 auditIds are accepted.
     const tooManyRes = await app.request(
       "https://mcp.kesai.dev/mcp",
       {
@@ -604,12 +605,10 @@ describe("design tools on MCP", () => {
           params: {
             name: "check_design",
             arguments: {
-              auditIds: [
-                "aud_000000000000000000000001",
-                "aud_000000000000000000000002",
-                "aud_000000000000000000000003",
-                "aud_000000000000000000000004",
-              ],
+              auditIds: Array.from(
+                { length: 16 },
+                (_, i) => `aud_${String(i + 1).padStart(24, "0")}`,
+              ),
               audits: [
                 fixture("strong-table.desktop"),
                 fixture("strong-table.desktop"),
@@ -626,7 +625,44 @@ describe("design tools on MCP", () => {
       result: { isError?: boolean; content: { text: string }[] };
     };
     expect(tooManyBody.result.isError).toBe(true);
-    expect(tooManyBody.result.content[0]?.text).toContain("exceeding the limit of 6");
+    expect(tooManyBody.result.content[0]?.text).toContain("exceeding the limit of 18");
+
+    // 3b. 8 uploaded auditIds (e.g. 2 screens / states) pass validation and score cleanly.
+    const memState = createMemoryDesignState();
+    const batch1 = await memState.putAudits(
+      Array.from({ length: 6 }, () => fixture("strong-table.desktop")),
+    );
+    const batch2 = await memState.putAudits(
+      Array.from({ length: 2 }, () => fixture("strong-table.desktop")),
+    );
+    const multiApp = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => memState,
+    });
+    const multiRes = await multiApp.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 99,
+          method: "tools/call",
+          params: {
+            name: "check_design",
+            arguments: {
+              auditIds: [...batch1.auditIds, ...batch2.auditIds],
+              pattern: "table",
+            },
+          },
+        }),
+      },
+      TEST_ENV,
+    );
+    expect(multiRes.status).toBe(200);
+    const multiBody = (await multiRes.json()) as { result: { isError?: boolean } };
+    expect(multiBody.result.isError).toBeFalsy();
 
     // 4. check_design advertises non-read-only, non-idempotent annotations because it mutates sessions
     const listRes = await app.request(
