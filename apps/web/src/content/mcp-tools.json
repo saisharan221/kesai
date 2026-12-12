@@ -369,23 +369,9 @@
     "params": [
       {
         "name": "pattern",
-        "type": "enum",
+        "type": "string",
         "required": false,
-        "description": "Screen pattern.",
-        "values": [
-          "dashboard",
-          "settings",
-          "table",
-          "detail",
-          "pricing",
-          "onboarding",
-          "auth",
-          "landing",
-          "docs",
-          "chat",
-          "search",
-          "empty-state"
-        ]
+        "description": "Screen pattern: dashboard, settings, table, detail, pricing, onboarding, auth, landing, docs, chat, search, empty-state (also accepts find_references patterns/aliases like analytics, form, list, homepage, login)."
       },
       {
         "name": "mode",
@@ -475,23 +461,9 @@
       },
       {
         "name": "pattern",
-        "type": "enum",
+        "type": "string",
         "required": false,
-        "description": "Screen pattern.",
-        "values": [
-          "dashboard",
-          "settings",
-          "table",
-          "detail",
-          "pricing",
-          "onboarding",
-          "auth",
-          "landing",
-          "docs",
-          "chat",
-          "search",
-          "empty-state"
-        ]
+        "description": "Screen pattern: dashboard, settings, table, detail, pricing, onboarding, auth, landing, docs, chat, search, empty-state (also accepts find_references patterns/aliases like analytics, form, list, homepage, login)."
       },
       {
         "name": "mode",
@@ -558,9 +530,9 @@
       },
       {
         "name": "exceptions",
-        "type": "string[]",
+        "type": "string | object[]",
         "required": false,
-        "description": "Deliberate keeps as `check-id: reason` (reason ≥3 words)."
+        "description": "Deliberate keeps as `\"check-id: reason\"` (or `{ check, reason }`, reason ≥3 words)."
       },
       {
         "name": "approvedBy",
