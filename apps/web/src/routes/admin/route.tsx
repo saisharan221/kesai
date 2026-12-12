@@ -2,7 +2,11 @@ import { cn } from "@cc/ui";
 import { createFileRoute, Link, notFound, Outlet } from "@tanstack/react-router";
 import { fetchAdminSession } from "../../lib/admin.functions.ts";
 
-const TABS = [{ to: "/admin", label: "MCP ops", exact: true }] as const;
+const TABS = [
+  { to: "/admin", label: "MCP ops", exact: true },
+  { to: "/admin/emails", label: "Emails", exact: false },
+  { to: "/admin/changelog", label: "Changelog", exact: false },
+] as const;
 
 /** `/admin/*`: a 404 for anyone who isn't a listed admin, so the area doesn't advertise itself. */
 export const Route = createFileRoute("/admin")({

@@ -266,6 +266,31 @@ export const mcpFeedback = appSchema.table(
 );
 
 /**
+ * One row per broadcast or test email sent from `/admin/emails`. Recipients live in Clerk; opt-outs
+ * are `privateMetadata.emailOptOut` on the Clerk user, so this table only logs what was sent.
+ */
+export const emailBroadcasts = appSchema.table(
+  "email_broadcasts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    subject: text("subject").notNull(),
+    markdown: text("markdown").notNull(),
+    segment: text("segment").notNull(),
+    /** `test` | `dry_run` | `sending` | `sent` | `partial` | `failed` */
+    status: text("status").notNull(),
+    provider: text("provider").notNull(),
+    recipients: integer("recipients").notNull().default(0),
+    delivered: integer("delivered").notNull().default(0),
+    failed: integer("failed").notNull().default(0),
+    error: text("error"),
+    createdBy: text("created_by").notNull(),
+    createdAt: createdAt(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("email_broadcasts_created_idx").on(t.createdAt)],
+);
+
+/**
  * Ephemeral DOM audit snapshots uploaded via `upload_design_audit` / `POST /design/audits`
  * and referenced by ID (`aud_<24hex>`) in `check_design`. TTL-scoped via `expires_at`.
  */
@@ -327,6 +352,7 @@ export type AgentRegistration = typeof agentRegistrations.$inferSelect;
 export type NewAgentRegistration = typeof agentRegistrations.$inferInsert;
 export type AgentToken = typeof agentTokens.$inferSelect;
 export type NewAgentToken = typeof agentTokens.$inferInsert;
+export type EmailBroadcast = typeof emailBroadcasts.$inferSelect;
 export type McpFeedback = typeof mcpFeedback.$inferSelect;
 export type NewMcpFeedback = typeof mcpFeedback.$inferInsert;
 export type McpDesignAudit = typeof mcpDesignAudits.$inferSelect;
