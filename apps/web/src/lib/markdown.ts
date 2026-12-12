@@ -51,10 +51,17 @@ function inline(text: string, siteUrl: string, styles?: MarkdownStyles): string 
     .join("");
 }
 
-/** Markdown subset → HTML. `styles` inlines per-tag CSS (used for email). */
+/**
+ * Markdown subset → HTML. `styles` inlines per-tag CSS (used for email). `headingId` gives each
+ * `##` an id computed from its source text, so anchors never depend on parsing the output.
+ */
 export function renderMarkdown(
   source: string,
-  options: { siteUrl?: string; styles?: MarkdownStyles } = {},
+  options: {
+    siteUrl?: string;
+    styles?: MarkdownStyles;
+    headingId?: (text: string) => string;
+  } = {},
 ): string {
   const siteUrl = options.siteUrl ?? "";
   const { styles } = options;
@@ -88,7 +95,11 @@ export function renderMarkdown(
     } else if (heading?.[1] && heading[2]) {
       flush();
       const tag = heading[1].length === 2 ? "h2" : "h3";
-      out.push(`<${tag}${attr(styles, tag)}>${inline(heading[2], siteUrl, styles)}</${tag}>`);
+      const id =
+        tag === "h2" && options.headingId
+          ? ` id="${escapeHtml(options.headingId(heading[2]))}"`
+          : "";
+      out.push(`<${tag}${id}${attr(styles, tag)}>${inline(heading[2], siteUrl, styles)}</${tag}>`);
     } else if (bullet?.[1]) {
       if (paragraph.length) flush();
       list.push(bullet[1]);

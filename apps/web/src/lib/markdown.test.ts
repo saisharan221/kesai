@@ -1,9 +1,19 @@
 import { describe, expect, it } from "bun:test";
 import { CHANGELOG } from "../content/changelog.ts";
-import { DOC_PAGES, outline, splitFences } from "../content/docs.ts";
+import { DOC_PAGES, outline, slugify, splitFences } from "../content/docs.ts";
 import { markdownToText, renderMarkdown } from "./markdown.ts";
 
 describe("renderMarkdown", () => {
+  it("ids each ## from its source text, matching the on-page outline", () => {
+    const source = "## Fix `-32602` & <script>retry</script>\n\n### Not this one\n\nBody.";
+    const html = renderMarkdown(source, { headingId: slugify });
+    const [entry] = outline(source);
+    expect(html).toContain(`<h2 id="${entry?.id}">`);
+    expect(html).not.toContain("<script>");
+    expect(html).toContain("<h3>Not this one</h3>");
+    expect(renderMarkdown(source)).toContain("<h2>Fix");
+  });
+
   it("escapes HTML and drops unsafe links", () => {
     const html = renderMarkdown(
       'Hi <script>alert(1)</script> [x](javascript:alert(1)) [ok](https://kesai.dev) [rel](/docs) "q"',
