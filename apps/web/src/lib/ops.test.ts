@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { parseAdminAllowlist, pickAdminEmail } from "./admin.server.ts";
+import { grantAdmin, parseAdminAllowlist, pickAdminEmail } from "./admin.server.ts";
 import { collapseRuns, delta, fillSeries, mergeClients, normalizeClient } from "./ops.ts";
 
 describe("admin allowlist", () => {
@@ -23,6 +23,16 @@ describe("admin allowlist", () => {
     expect(pickAdminEmail({ verifiedEmails: ["a@x.dev"], role: "admin" }, none)).toBe("a@x.dev");
     expect(pickAdminEmail({ verifiedEmails: [], role: "admin" }, none)).toBeNull();
     expect(pickAdminEmail({ verifiedEmails: ["a@x.dev"], role: "Admin" }, none)).toBeNull();
+  });
+
+  it("denies a listed admin whose account has two-step login off", () => {
+    const allow = parseAdminAllowlist("sai@kesai.dev");
+    const listed = { verifiedEmails: ["sai@kesai.dev"] };
+    expect(grantAdmin({ ...listed, twoFactorEnabled: true }, allow)).toBe("sai@kesai.dev");
+    expect(grantAdmin({ ...listed, twoFactorEnabled: false }, allow)).toBeNull();
+    const role = { verifiedEmails: ["a@x.dev"], role: "admin" };
+    expect(grantAdmin({ ...role, twoFactorEnabled: false }, parseAdminAllowlist(""))).toBeNull();
+    expect(grantAdmin({ verifiedEmails: ["x@y.dev"], twoFactorEnabled: true }, allow)).toBeNull();
   });
 });
 

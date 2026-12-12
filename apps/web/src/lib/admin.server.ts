@@ -37,6 +37,17 @@ export function pickAdminEmail(candidate: AdminCandidate, allowlist: Set<string>
 }
 
 /**
+ * The admin gate: a listed or role-admin account that also has two-step login on. A hijacked
+ * password alone must never reach the email sender, so an admin without it is denied like anyone.
+ */
+export function grantAdmin(
+  candidate: AdminCandidate & { twoFactorEnabled: boolean },
+  allowlist: Set<string>,
+): string | null {
+  return candidate.twoFactorEnabled ? pickAdminEmail(candidate, allowlist) : null;
+}
+
+/**
  * Local `vite dev` only: `ADMIN_DEV_BYPASS=1` with Clerk unconfigured opens `/admin` so the
  * dashboard can be built without a Clerk instance. `import.meta.env.DEV` is compiled to `false`
  * in production builds, so this branch does not exist in the deployed Worker.
@@ -61,11 +72,14 @@ export async function getAdmin(): Promise<AdminIdentity | null> {
       .filter((e) => e.verification?.status === "verified")
       .sort((a, b) => (a.id === primaryId ? -1 : b.id === primaryId ? 1 : 0))
       .map((e) => e.emailAddress);
-    const email = pickAdminEmail(
-      { verifiedEmails: verified, role: user.publicMetadata?.role },
-      allowlist,
-    );
-    if (!email) return null;
+    const candidate = { verifiedEmails: verified, role: user.publicMetadata?.role };
+    const email = grantAdmin({ ...candidate, twoFactorEnabled: user.twoFactorEnabled }, allowlist);
+    if (!email) {
+      if (pickAdminEmail(candidate, allowlist)) {
+        console.warn("[admin] denied: admin account has two-step login off", { userId });
+      }
+      return null;
+    }
     return { userId, email, name: user.fullName ?? null };
   } catch (error) {
     console.error("[admin] could not load Clerk user", error);

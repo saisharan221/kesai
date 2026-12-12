@@ -73,7 +73,9 @@ publish, or `update app.site_parts set status = 'hidden' where id = '<site>/<scr
 
 `kesai.dev/admin` is the internal ops area. It returns 404 to everyone except signed-in Clerk users
 whose verified email is on `ADMIN_EMAILS`, or whose `publicMetadata.role` is `"admin"` (set in the
-Clerk dashboard). With neither, nobody gets in. Every admin server function re-checks this.
+Clerk dashboard). With neither, nobody gets in. The account must also have two-step login (MFA)
+turned on; an admin without it gets the same 404, and the Worker logs `[admin] denied: admin account
+has two-step login off`. Every admin server function re-checks all of this.
 
 ```bash
 cd apps/web
