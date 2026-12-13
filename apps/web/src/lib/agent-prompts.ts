@@ -47,7 +47,14 @@ export function componentAgentPrompt(
 
 /** Compare-page prompt for `/compare/$type`. */
 export function compareAgentPrompt(type: string, label: string, cfg: PromptSiteConfig): string {
-  return `Use Kesai MCP compare_components(type="${type}") to pick the best ${label.toLowerCase()} for this project's stack (check measured gzip size, primitive, and licence) and install it with get_component_source. ${connectFallback(cfg)}`;
+  return [
+    `Help me choose a ${label.toLowerCase()} that fits this project.`,
+    "First inspect the existing UI and establish the product's visual direction, typography, spacing, motion, and interaction requirements. Ask me about any missing design intent rather than inventing it.",
+    `Use Kesai MCP compare_components(type="${type}") to compare actual alternatives against that brief and the project's stack, existing dependencies, measured gzip size, primitive, and licence. Reuse existing project primitives when they fit; do not add a library or decorative motion just for novelty.`,
+    "Explain the choice and trade-offs before installation. If a new component is needed, inspect and install it with get_component_source, preserving its source, author, licence, and attribution header.",
+    "After integration, verify consistency with the surrounding interface, mobile long-content wrapping, keyboard operation, visible focus, and reduced motion. Report what was tested and any checks you could not run; do not claim untested behavior is verified.",
+    connectFallback(cfg),
+  ].join("\n\n");
 }
 
 /** Library-page prompt for `/libraries/$slug`. */

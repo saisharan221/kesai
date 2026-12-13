@@ -63,4 +63,35 @@ describe("agent-prompts", () => {
     expect(wrapped).toContain("https://kesai.dev/llms.txt");
     expect(wrapped).toContain(CFG.mcpUrl);
   });
+
+  it("establishes design intent before comparing and explains the choice before installation", () => {
+    const prompt = compareAgentPrompt("accordion", "Accordion", CFG);
+    expect(prompt).toContain("choose a accordion");
+    expect(prompt).toContain("inspect the existing UI");
+    expect(prompt).toContain("visual direction, typography, spacing, motion, and interaction");
+    expect(prompt).toContain("Ask me about any missing design intent rather than inventing it");
+    expect(prompt.indexOf("visual direction")).toBeLessThan(
+      prompt.indexOf('compare_components(type="accordion")'),
+    );
+    expect(prompt).toContain("existing dependencies, measured gzip size, primitive, and licence");
+    expect(prompt).toContain("Reuse existing project primitives when they fit");
+    expect(prompt).toContain("do not add a library or decorative motion just for novelty");
+    expect(prompt.indexOf("Explain the choice and trade-offs")).toBeLessThan(
+      prompt.indexOf("get_component_source"),
+    );
+    expect(prompt).toContain("If a new component is needed");
+    expect(prompt).toContain("source, author, licence, and attribution header");
+  });
+
+  it("requires post-integration checks and honest reporting without choosing a library", () => {
+    const prompt = compareAgentPrompt("tabs", "Tabs", CFG);
+    expect(prompt).toContain('compare_components(type="tabs")');
+    expect(prompt).toContain("consistency with the surrounding interface");
+    expect(prompt).toContain("mobile long-content wrapping");
+    expect(prompt).toContain("keyboard operation, visible focus, and reduced motion");
+    expect(prompt).toContain("Report what was tested and any checks you could not run");
+    expect(prompt).toContain("do not claim untested behavior is verified");
+    expect(prompt.toLowerCase()).not.toMatch(/shadcn|smoothui|motion-primitives/);
+    expect(prompt.endsWith(`connect ${CFG.mcpUrl} first.`)).toBe(true);
+  });
 });
