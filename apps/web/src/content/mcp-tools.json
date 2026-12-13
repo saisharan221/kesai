@@ -264,28 +264,28 @@
   {
     "name": "get_site",
     "title": "Get site teardown",
-    "description": "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` to list every site.",
+    "description": "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` first to list published teardowns. For screen references use find_references.",
     "readOnly": true,
     "params": [
       {
         "name": "slug",
         "type": "string",
         "required": false,
-        "description": "Site slug, e.g. `grafana`, `plausible`."
+        "description": "A published slug from get_site without arguments."
       }
     ]
   },
   {
     "name": "find_components_like",
     "title": "Find components like a real product's UI",
-    "description": "The closest installable components to a part of a real product (e.g. Grafana's time range picker): give `site` + `part`, or just a component `type` to see where real products use it. Returns matches with install commands and licences, the product's own implementation with evidence, and a ready prompt to build it.",
+    "description": "The closest installable components to a part of a real product: give `site` + `part`, or just a component `type` to see where real products use it. Returns matches with install commands and licences, the product's own implementation with evidence, and a ready prompt to build it.",
     "readOnly": true,
     "params": [
       {
         "name": "site",
         "type": "string",
         "required": false,
-        "description": "Site slug, e.g. `grafana`."
+        "description": "A published slug from get_site without arguments."
       },
       {
         "name": "part",
