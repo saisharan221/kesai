@@ -29,7 +29,17 @@ import {
   type SiteVersion,
   siteCategoryLabel,
 } from "@cc/core/sites";
-import { and, asc, type Database, eq, siteParts, siteScreens, sites, withDbClient } from "@cc/db";
+import {
+  and,
+  asc,
+  type Database,
+  eq,
+  inArray,
+  siteParts,
+  siteScreens,
+  sites,
+  withDbClient,
+} from "@cc/db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -142,13 +152,6 @@ export function teardownOf(detail: SiteDetailRecord | null): SiteDetailRecord | 
   return { ...detail, parts, screens: detail.screens.filter((s) => screens.has(s.slug)) };
 }
 
-/** Sites with at least one teardown part, in listing order. */
-export async function teardownSites(provider: SitesProvider): Promise<SiteRecord[]> {
-  const all = await provider.listSites();
-  const details = await Promise.all(all.map((s) => provider.getSite(s.slug)));
-  return all.filter((_, i) => teardownOf(details[i] ?? null) !== null);
-}
-
 /** A whole screen offered as a design reference: approved, with patterns, notes and specs. */
 export interface ReferenceRecord {
   site: SiteRecord & { position: number };
@@ -172,7 +175,7 @@ export interface SiteDetailRecord {
 
 export interface SitesProvider {
   readonly configured: boolean;
-  listSites(): Promise<SiteRecord[]>;
+  listSites(scope?: "teardowns"): Promise<SiteRecord[]>;
   getSite(slug: string): Promise<SiteDetailRecord | null>;
   /** Approved parts of one type across every live site, with their site. */
   partsOfType(type: string, limit: number): Promise<{ site: SiteRecord; part: PartRecord }[]>;
@@ -341,14 +344,29 @@ export function createDbSites(env: Env | undefined): SitesProvider {
           }));
         }),
       ),
-    listSites: () =>
-      cachedSiteRead(`${scope}:listSites`, () =>
+    listSites: (filter) =>
+      cachedSiteRead(`${scope}:listSites:${filter ?? "all"}`, () =>
         run("listSites", async (db) =>
           (
             await db
               .select()
               .from(sites)
-              .where(eq(sites.archived, false))
+              .where(
+                and(
+                  eq(sites.archived, false),
+                  filter === "teardowns"
+                    ? inArray(
+                        sites.slug,
+                        db
+                          .select({ slug: siteParts.siteSlug })
+                          .from(siteParts)
+                          .where(
+                            and(eq(siteParts.status, "approved"), eq(siteParts.legacy, false)),
+                          ),
+                      )
+                    : undefined,
+                ),
+              )
               .orderBy(asc(sites.position), asc(sites.name))
           ).map(toSite),
         ),
@@ -466,7 +484,14 @@ export function createMemorySites(data: MemorySitesData): SitesProvider {
             ];
           }),
         ),
-    listSites: async () => live.map(site),
+    listSites: async (filter) =>
+      live
+        .filter(
+          (s) =>
+            filter !== "teardowns" ||
+            data.parts.some((p) => p.siteSlug === s.slug && visible(p) && !partIsLegacy(p)),
+        )
+        .map(site),
     getSite: async (slug) => {
       const found = live.find((s) => s.slug === slug);
       if (!found) return null;
@@ -630,7 +655,10 @@ export const siteSlugSchema = z
   .string()
   .min(1)
   .max(60)
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Site slugs are lower-case-kebab, e.g. `grafana`");
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Use a lowercase site slug returned by get_site without arguments.",
+  );
 
 export function ok(
   markdown: string,
@@ -706,16 +734,18 @@ export function findPart(parts: readonly PartRecord[], query: string): PartRecor
 }
 
 const MAX_SITE_HINT_SLUGS = 30;
+const NO_TEARDOWNS =
+  "No site teardowns are published yet. Use find_references for screens or compare_components for installable components.";
 
 async function unknownSiteMessage(provider: SitesProvider, slug: string): Promise<string> {
   let available: SiteRecord[];
   try {
-    available = await provider.listSites();
+    available = await provider.listSites("teardowns");
   } catch {
     return `No site \`${slug}\` on Kesai. Call get_site without a slug to list sites.`;
   }
   if (available.length === 0) {
-    return `No site \`${slug}\` on Kesai. No site teardowns are published yet.`;
+    return `No site \`${slug}\` on Kesai. ${NO_TEARDOWNS}`;
   }
   const shown = available
     .slice(0, MAX_SITE_HINT_SLUGS)
@@ -739,15 +769,17 @@ export function registerSiteTools(
     {
       title: "Get site teardown",
       description:
-        "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` to list every site.",
+        "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` first to list published teardowns. For screen references use find_references.",
       inputSchema: {
-        slug: siteSlugSchema.optional().describe("Site slug, e.g. `grafana`, `plausible`."),
+        slug: siteSlugSchema
+          .optional()
+          .describe("A published slug from get_site without arguments."),
       },
       annotations: { title: "Get site teardown", ...READ_ONLY, openWorldHint: false },
     },
     guard(async (args) => {
       if (!args.slug) {
-        const list = (await teardownSites(provider)).map((s) => ({
+        const list = (await provider.listSites("teardowns")).map((s) => ({
           slug: s.slug,
           name: s.name,
           category: siteCategoryLabel(s.category),
@@ -755,6 +787,7 @@ export function registerSiteTools(
           ossAlternativeTo: s.ossAlternativeTo,
           kesaiUrl: `${site.siteUrl}/sites/${s.slug}`,
         }));
+        if (!list.length && provider.configured) return ok(NO_TEARDOWNS, { sites: list }, true);
         const md = [
           `${list.length} site teardown${list.length === 1 ? "" : "s"} on Kesai:`,
           ...list.map((s) => `- **${s.name}** (\`${s.slug}\`) · ${s.category} · ${s.kesaiUrl}`),
@@ -816,9 +849,11 @@ export function registerSiteTools(
     {
       title: "Find components like a real product's UI",
       description:
-        "The closest installable components to a part of a real product (e.g. Grafana's time range picker): give `site` + `part`, or just a component `type` to see where real products use it. Returns matches with install commands and licences, the product's own implementation with evidence, and a ready prompt to build it.",
+        "The closest installable components to a part of a real product: give `site` + `part`, or just a component `type` to see where real products use it. Returns matches with install commands and licences, the product's own implementation with evidence, and a ready prompt to build it.",
       inputSchema: {
-        site: siteSlugSchema.optional().describe("Site slug, e.g. `grafana`."),
+        site: siteSlugSchema
+          .optional()
+          .describe("A published slug from get_site without arguments."),
         part: z
           .string()
           .min(1)

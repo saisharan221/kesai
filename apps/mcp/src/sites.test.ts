@@ -191,6 +191,41 @@ describe("get_site", () => {
 
     const bad = await call("get_site", { slug: "Not A Slug" });
     expect(bad.isError).toBe(true);
+    expect(bad.content[0]?.text).toContain("get_site without arguments");
+    expect(bad.content[0]?.text).not.toContain("grafana");
+  });
+
+  test("site lookup errors only suggest published teardowns, never reference-only sites", async () => {
+    const call = setup(() =>
+      createMemorySites({
+        sites: ["plane", "twenty"].map((slug) => ({
+          slug,
+          name: slug,
+          url: `https://${slug}.example`,
+          category: "productivity",
+          summary: "Reference only",
+          ossAlternativeTo: null,
+          builtWith: [],
+        })),
+        screens: [],
+        parts: [
+          part("plane/home/badge", { status: "approved", legacy: true }),
+          part("twenty/home/table", { status: "draft" }),
+        ],
+      }),
+    );
+    const list = await call("get_site");
+    expect(list.structuredContent.sites).toEqual([]);
+    for (const result of [
+      await call("get_site", { slug: "gitlab" }),
+      await call("find_components_like", { site: "plane", type: "badge" }),
+    ]) {
+      expect(result.isError).toBe(true);
+      expect(result.content[0]?.text).not.toContain("Available sites:");
+      expect(result.content[0]?.text).toContain("No site teardowns are published yet.");
+      expect(result.content[0]?.text).toContain("compare_components");
+    }
+    expect(list.content[0]?.text).toContain("find_references");
   });
 
   test("handles empty published site catalog when slug is unknown", async () => {
