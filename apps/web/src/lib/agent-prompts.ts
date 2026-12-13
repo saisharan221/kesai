@@ -47,7 +47,7 @@ export function componentAgentPrompt(
 
 /** Compare-page prompt for `/compare/$type`. */
 export function compareAgentPrompt(type: string, label: string, cfg: PromptSiteConfig): string {
-  return `Use Kesai MCP compare_components(type="${type}") to pick the best ${label.toLowerCase()} for this project's stack (check measured gzip size, primitive, and licence) and install it with get_component_source. ${connectFallback(cfg)}`;
+  return `Use Kesai MCP compare_components(type="${type}") to compare actual ${label.toLowerCase()} alternatives for this project's stack and visual direction. Establish that direction with me first (ask if unclear), then inspect the existing primitives and dependencies and reuse them when they fit. Compare the options against the project's typography, spacing, motion, and interaction needs, including measured gzip size, dependencies, and licence. Explain the trade-offs and your choice before installing anything; do not force a library winner or add novelty for novelty's sake. Use get_component_source to install the selected option while preserving its source, author, and licence credits. Verify that long content wraps on mobile, keyboard operation and visible focus work as expected, and reduced-motion behavior fits the project. ${connectFallback(cfg)}`;
 }
 
 /** Library-page prompt for `/libraries/$slug`. */

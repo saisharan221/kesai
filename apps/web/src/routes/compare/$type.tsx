@@ -16,6 +16,7 @@ import {
   stripSearchParams,
 } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AccordionWalkthrough } from "../../components/AccordionWalkthrough.tsx";
 import {
   Breadcrumbs,
   CompareGrid,
@@ -388,6 +389,8 @@ function CompareType() {
           </section>
         </>
       )}
+
+      {type === "accordion" && <AccordionWalkthrough />}
 
       {group && siblings.length > 0 && (
         <nav

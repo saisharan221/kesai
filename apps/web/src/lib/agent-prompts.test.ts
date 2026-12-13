@@ -63,4 +63,21 @@ describe("agent-prompts", () => {
     expect(wrapped).toContain("https://kesai.dev/llms.txt");
     expect(wrapped).toContain(CFG.mcpUrl);
   });
+
+  it("compares project fit and interaction requirements before installing a choice", () => {
+    const prompt = compareAgentPrompt("accordion", "Accordion", CFG);
+
+    expect(prompt).toContain('compare_components(type="accordion")');
+    expect(prompt).toContain("Establish that direction with me first (ask if unclear)");
+    expect(prompt).toContain("existing primitives and dependencies and reuse them when they fit");
+    expect(prompt).toContain("typography, spacing, motion, and interaction needs");
+    expect(prompt).toContain("measured gzip size, dependencies, and licence");
+    expect(prompt).toContain("Explain the trade-offs and your choice before installing anything");
+    expect(prompt).toContain("do not force a library winner or add novelty for novelty's sake");
+    expect(prompt).toContain("source, author, and licence credits");
+    expect(prompt).toContain("long content wraps on mobile");
+    expect(prompt).toContain("keyboard operation and visible focus");
+    expect(prompt).toContain("reduced-motion behavior");
+    expect(prompt).toContain("https://kesai.dev/llms.txt");
+  });
 });
