@@ -36,15 +36,41 @@ export function pickAdminEmail(candidate: AdminCandidate, allowlist: Set<string>
   return null;
 }
 
+/** How an account can sign in, from the Clerk user. */
+export interface SignInFactors {
+  twoFactorEnabled: boolean;
+  passwordEnabled: boolean;
+  externalAccounts: readonly { provider: string; email: string; verified: boolean }[];
+}
+
+export type AdminGrant = { email: string } | { email: null; reason: string | null };
+
+const isGoogle = (provider: string) => provider === "oauth_google" || provider === "google";
+
 /**
- * The admin gate: a listed or role-admin account that also has two-step login on. A hijacked
- * password alone must never reach the email sender, so an admin without it is denied like anyone.
+ * The admin gate: a listed or role-admin account whose sign-in a stolen password can't open.
+ * Either Clerk two-step login is on, or the account has no password and its admin email is a
+ * linked Google account, so every way in (Google, or an email code to that inbox) sits behind
+ * Google's own two-step login. `reason` explains a denied admin; it is null for non-admins.
  */
 export function grantAdmin(
-  candidate: AdminCandidate & { twoFactorEnabled: boolean },
+  candidate: AdminCandidate,
+  factors: SignInFactors,
   allowlist: Set<string>,
-): string | null {
-  return candidate.twoFactorEnabled ? pickAdminEmail(candidate, allowlist) : null;
+): AdminGrant {
+  const email = pickAdminEmail(candidate, allowlist);
+  if (!email) return { email: null, reason: null };
+  if (factors.twoFactorEnabled) return { email };
+  if (factors.passwordEnabled) {
+    return { email: null, reason: "account has a password and two-step login off" };
+  }
+  if (factors.externalAccounts.some((a) => !isGoogle(a.provider))) {
+    return { email: null, reason: "account has a non-Google sign-in linked" };
+  }
+  const google = factors.externalAccounts.some(
+    (a) => isGoogle(a.provider) && a.verified && a.email.toLowerCase() === email,
+  );
+  return google ? { email } : { email: null, reason: "admin email is not a linked Google account" };
 }
 
 /**
@@ -72,15 +98,24 @@ export async function getAdmin(): Promise<AdminIdentity | null> {
       .filter((e) => e.verification?.status === "verified")
       .sort((a, b) => (a.id === primaryId ? -1 : b.id === primaryId ? 1 : 0))
       .map((e) => e.emailAddress);
-    const candidate = { verifiedEmails: verified, role: user.publicMetadata?.role };
-    const email = grantAdmin({ ...candidate, twoFactorEnabled: user.twoFactorEnabled }, allowlist);
-    if (!email) {
-      if (pickAdminEmail(candidate, allowlist)) {
-        console.warn("[admin] denied: admin account has two-step login off", { userId });
-      }
+    const grant = grantAdmin(
+      { verifiedEmails: verified, role: user.publicMetadata?.role },
+      {
+        twoFactorEnabled: user.twoFactorEnabled,
+        passwordEnabled: user.passwordEnabled,
+        externalAccounts: user.externalAccounts.map((a) => ({
+          provider: a.provider,
+          email: a.emailAddress,
+          verified: a.verification?.status === "verified",
+        })),
+      },
+      allowlist,
+    );
+    if (grant.email === null) {
+      if (grant.reason) console.warn(`[admin] denied: ${grant.reason}`, { userId });
       return null;
     }
-    return { userId, email, name: user.fullName ?? null };
+    return { userId, email: grant.email, name: user.fullName ?? null };
   } catch (error) {
     console.error("[admin] could not load Clerk user", error);
     return null;

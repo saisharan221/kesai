@@ -25,14 +25,37 @@ describe("admin allowlist", () => {
     expect(pickAdminEmail({ verifiedEmails: ["a@x.dev"], role: "Admin" }, none)).toBeNull();
   });
 
-  it("denies a listed admin whose account has two-step login off", () => {
+  it("needs two-step login, or a password-free Google account, on top of the allowlist", () => {
     const allow = parseAdminAllowlist("sai@kesai.dev");
     const listed = { verifiedEmails: ["sai@kesai.dev"] };
-    expect(grantAdmin({ ...listed, twoFactorEnabled: true }, allow)).toBe("sai@kesai.dev");
-    expect(grantAdmin({ ...listed, twoFactorEnabled: false }, allow)).toBeNull();
-    const role = { verifiedEmails: ["a@x.dev"], role: "admin" };
-    expect(grantAdmin({ ...role, twoFactorEnabled: false }, parseAdminAllowlist(""))).toBeNull();
-    expect(grantAdmin({ verifiedEmails: ["x@y.dev"], twoFactorEnabled: true }, allow)).toBeNull();
+    const google = { provider: "oauth_google", email: "Sai@kesai.dev", verified: true };
+    const factors = { twoFactorEnabled: false, passwordEnabled: false, externalAccounts: [google] };
+
+    expect(grantAdmin(listed, factors, allow)).toEqual({ email: "sai@kesai.dev" });
+    expect(
+      grantAdmin(listed, { ...factors, twoFactorEnabled: true, passwordEnabled: true }, allow),
+    ).toEqual({ email: "sai@kesai.dev" });
+    expect(grantAdmin(listed, { ...factors, passwordEnabled: true }, allow).email).toBeNull();
+    expect(grantAdmin(listed, { ...factors, externalAccounts: [] }, allow).email).toBeNull();
+    expect(
+      grantAdmin(listed, { ...factors, externalAccounts: [{ ...google, verified: false }] }, allow)
+        .email,
+    ).toBeNull();
+    expect(
+      grantAdmin(
+        listed,
+        { ...factors, externalAccounts: [{ ...google, email: "x@gmail.com" }] },
+        allow,
+      ).email,
+    ).toBeNull();
+    const github = { provider: "oauth_github", email: "sai@kesai.dev", verified: true };
+    expect(
+      grantAdmin(listed, { ...factors, externalAccounts: [google, github] }, allow).email,
+    ).toBeNull();
+    expect(grantAdmin({ verifiedEmails: ["x@y.dev"] }, factors, allow)).toEqual({
+      email: null,
+      reason: null,
+    });
   });
 });
 
