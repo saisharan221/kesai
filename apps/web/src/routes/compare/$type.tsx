@@ -25,6 +25,7 @@ import {
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
+import { comparisonMetadata } from "../../lib/compare-metadata.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
@@ -59,12 +60,12 @@ export const Route = createFileRoute("/compare/$type")({
     const label = page?.label ?? typeLabel(params.type);
     const path = `/compare/${encodePathSegment(params.type)}`;
     const libCount = page?.libraryCount ?? 0;
-    const title = libCount
-      ? `${label}: ${libCount} libraries compared live`
-      : `${label} components compared`;
-    const description = libCount
-      ? `${libCount} ${label.toLowerCase()} components from different libraries, live and side by side, with licence, install command and measured facts for each.`
-      : `Compare ${label.toLowerCase()} components across open-source UI libraries.`;
+    const { title, description } = comparisonMetadata({
+      type: params.type,
+      label,
+      libraryCount: libCount,
+      entries: page?.entries ?? [],
+    });
     const scripts = [
       jsonLdScript(
         breadcrumbJsonLd(site.SITE_URL, [
