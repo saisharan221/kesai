@@ -1,6 +1,7 @@
 import { groupTypes, LEAD_TYPES, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CompareGuide } from "../../components/CompareGuide.tsx";
 import { TypeCard } from "../../components/TypeCard.tsx";
 import { fetchCatalogNav, fetchCompareHub } from "../../lib/catalog.functions.ts";
 import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -187,6 +188,7 @@ function CompareIndex() {
           ))}
         </div>
       )}
+      <CompareGuide />
     </div>
   );
 }
