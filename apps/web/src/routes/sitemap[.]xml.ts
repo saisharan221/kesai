@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DOC_PAGES } from "../content/docs.ts";
 import { getSitemapEntries, type SitemapEntry } from "../lib/catalog.server.ts";
 import { PUBLIC_CACHE_CONTROL } from "../lib/http-policy.ts";
+import { getSitemapEligibility } from "../lib/indexing.server.ts";
+import { filterIndexableSitemapEntries } from "../lib/indexing.ts";
 import { canonicalUrl } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { getSitesSitemapEntries } from "../lib/sites.server.ts";
@@ -48,17 +50,21 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Dynamic /compare/<type>, /libraries/<slug> and /c/<lib>/<item> URLs (paths already
         // encoded with encodePathSegment / encodeSplatPath); empty when no DB is configured.
         // Blog entries (/blog and /blog/<slug>) are empty until CMS_ORIGIN is configured.
-        const [dynamic, blog, siteEntries] = await Promise.all([
+        const [dynamic, blog, siteEntries, eligibility] = await Promise.all([
           getSitemapEntries(),
           getBlogSitemapEntries(),
           getSitesSitemapEntries(),
+          getSitemapEligibility(),
         ]);
-        const entries: SitemapEntry[] = [
-          ...STATIC_PATHS.map((path) => ({ path, lastmod: null })),
-          ...blog,
-          ...siteEntries,
-          ...dynamic,
-        ];
+        const entries: SitemapEntry[] = filterIndexableSitemapEntries(
+          [
+            ...STATIC_PATHS.map((path) => ({ path, lastmod: null })),
+            ...blog,
+            ...siteEntries,
+            ...dynamic,
+          ],
+          eligibility,
+        );
         const body = [
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

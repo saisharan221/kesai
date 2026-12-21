@@ -1,5 +1,6 @@
 // Client-safe server functions for route loaders. The `.server.ts` imports are only referenced
 // inside handlers, which the Start compiler strips from the client bundle (RPC stubs remain).
+import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
@@ -7,7 +8,6 @@ import {
   getCatalogNav,
   getChromeSummary,
   getCompareHubData,
-  getComparePageData,
   getComponentDetail,
   getComponentTypePageData,
   getLandingData,
@@ -24,6 +24,7 @@ import {
 } from "./catalog.server.ts";
 import { isDbConfigured } from "./db.server.ts";
 import { getClerkPublishableKey, serverEnv } from "./env.server.ts";
+import { getComparisonPageForRoute } from "./indexing.server.ts";
 import { previewIdsInput } from "./schemas.ts";
 
 const slugSchema = z.string().trim().min(1).max(200);
@@ -40,10 +41,12 @@ export const fetchCompareSets = createServerFn({ method: "GET" }).handler(async 
 
 export const fetchComparePage = createServerFn({ method: "GET" })
   .validator(z.object({ type: slugSchema }))
-  .handler(async ({ data }) => ({
-    dbConfigured: isDbConfigured(),
-    page: await getComparePageData(data.type),
-  }));
+  .handler(async ({ data }) => {
+    const dbConfigured = isDbConfigured();
+    const page = await getComparisonPageForRoute(data.type);
+    if (dbConfigured && !page) throw notFound();
+    return { dbConfigured, page };
+  });
 
 export const fetchLibraries = createServerFn({ method: "GET" }).handler(async () => ({
   dbConfigured: isDbConfigured(),
