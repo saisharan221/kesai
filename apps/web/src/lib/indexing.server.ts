@@ -72,8 +72,7 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
         sitePaths: new Set(
           siteRows
             .filter(
-              ({ part }) =>
-                !(typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part)),
+              ({ part }) => !(typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part)),
             )
             .map((row) => sitePath(row.slug)),
         ),
