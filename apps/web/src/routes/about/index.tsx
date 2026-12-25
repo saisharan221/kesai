@@ -10,8 +10,8 @@ export const Route = createFileRoute("/about/")({
     ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "About",
-      description: `${site.SITE_NAME} shows the same UI component from many libraries, live and side by side, so you can pick one in minutes.`,
+      title: "About the UI Component Discovery and Comparison Platform",
+      description: `${site.SITE_NAME} is a platform for discovering and comparing UI components across libraries, with live previews for supported components and a hosted MCP server.`,
       path: "/about",
     }),
     scripts: [jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "About", path: "/about" }]))],
