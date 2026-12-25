@@ -3,6 +3,7 @@ import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
 import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
@@ -29,10 +30,16 @@ export const Route = createFileRoute("/components/$type")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: `${label} components`,
-      description: page
-        ? `${page.previewCount} ${label.toLowerCase()} components from ${page.libraryCount} libraries, live, with install commands and licences.`
-        : `${label} components from open-source UI libraries, live.`,
+      title:
+        params.type === "badge"
+          ? "React badge components: compare libraries"
+          : `${label} components`,
+      description:
+        page && params.type === "badge"
+          ? `Compare ${page.previewCount} live React badge previews across ${page.libraryCount} libraries. Explore status labels, unread indicators, removable tags and color variants.`
+          : page
+            ? `${page.previewCount} ${label.toLowerCase()} components from ${page.libraryCount} libraries, live, with install commands and licences.`
+            : `${label} components from open-source UI libraries, live.`,
       path,
     });
     return {
@@ -249,6 +256,7 @@ function ComponentTypePage() {
             </>
           )}
         </p>
+        {type === "badge" && <BadgeSelectionGuide />}
       </section>
     </>
   );
