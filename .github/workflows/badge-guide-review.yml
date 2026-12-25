@@ -1,0 +1,39 @@
+name: Badge guide viewport review
+
+on:
+  pull_request:
+    paths:
+      - "apps/web/src/components/BadgeSelectionGuide*"
+      - "apps/web/src/routes/components/$type.tsx"
+      - "apps/web/scripts/check-badge-guide-viewport.tsx"
+      - ".github/workflows/badge-guide-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  viewport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Install existing Playwright browser
+        working-directory: tools/verify
+        run: bunx playwright install --with-deps chromium
+      - name: Render guidance regression tests
+        run: bun test apps/web/src/components/BadgeSelectionGuide.test.tsx
+      - name: Compare mobile and desktop viewports
+        run: bun apps/web/scripts/check-badge-guide-viewport.tsx
+      - name: Attach before and after evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badge-guide-before-after
+          path: artifacts/badge-guide
+          if-no-files-found: warn
+          retention-days: 14
