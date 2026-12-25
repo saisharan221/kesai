@@ -1,0 +1,42 @@
+name: MCP workflow evidence
+
+on:
+  pull_request:
+    paths:
+      - "apps/mcp/**"
+      - "packages/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/mcp-workflow-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Check changed TypeScript formatting and types
+        run: |
+          bunx biome check apps/mcp/src/workflow-evidence.ts apps/mcp/src/workflow-capture.ts apps/mcp/src/workflow-evidence.test.ts
+          bun --filter @cc/mcp typecheck
+      - name: Test evidence failure boundaries
+        run: bun test apps/mcp/src/workflow-evidence.test.ts
+      - name: Record a deterministic session through the real SDK and HTTP app
+        env:
+          MCP_EVIDENCE_OUTPUT: ${{ runner.temp }}/mcp-workflow-fixture.json
+        run: bun apps/mcp/src/workflow-capture.ts --fixture
+      - name: Attach fixture evidence, not live catalog proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-workflow-fixture
+          path: ${{ runner.temp }}/mcp-workflow-fixture.json
+          if-no-files-found: error
+          retention-days: 14
