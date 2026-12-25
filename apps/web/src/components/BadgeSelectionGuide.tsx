@@ -56,16 +56,16 @@ export function BadgeSelectionGuide() {
             side-by-side badge comparison
           </a>{" "}
           to compare default styling. Open each candidate's detail page to inspect its source,
-          install command, packages, underlying primitives, and licence. A visual preview is not
-          an accessibility or application-compatibility certification. Copied code retains the
-          library, author, licence, and source credit.
+          install command, packages, underlying primitives, and licence. A visual preview is not an
+          accessibility or application-compatibility certification. Copied code retains the library,
+          author, licence, and source credit.
         </p>
       </div>
       <div>
         <h3 className="mb-3 font-semibold text-fg">Need a notification count?</h3>
         <p>
-          Check zero-count visibility, maximum-count overflow, and how the count is announced
-          with its parent control. The{" "}
+          Check zero-count visibility, maximum-count overflow, and how the count is announced with
+          its parent control. The{" "}
           <a href="https://mui.com/material-ui/react-badge/" className={exampleLink}>
             Material UI badge documentation
           </a>{" "}

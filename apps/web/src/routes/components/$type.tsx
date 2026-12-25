@@ -31,7 +31,9 @@ export const Route = createFileRoute("/components/$type")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title:
-        params.type === "badge" ? "React badge components: compare libraries" : `${label} components`,
+        params.type === "badge"
+          ? "React badge components: compare libraries"
+          : `${label} components`,
       description:
         page && params.type === "badge"
           ? `Compare ${page.previewCount} live React badge previews across ${page.libraryCount} libraries. Explore status labels, unread indicators, removable tags and color variants.`

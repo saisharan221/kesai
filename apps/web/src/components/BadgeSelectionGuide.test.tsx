@@ -37,10 +37,10 @@ describe("badge selection guidance", () => {
     expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(
       route.indexOf("About {label.toLowerCase()} components"),
     );
-    expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(
-      route.indexOf("<ShowMore"),
+    expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(route.indexOf("<ShowMore"));
+    expect(route).toMatch(
+      /params\.type === "badge"\s*\? "React badge components: compare libraries"/,
     );
-    expect(route).toContain('params.type === "badge" ? "React badge components: compare libraries"');
     expect(route).toContain("${page.previewCount} live React badge previews");
   });
 });
