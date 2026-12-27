@@ -7,11 +7,11 @@ import type { McpClientId } from "../../lib/mcp-clients.ts";
 
 const ICON: Partial<Record<McpClientId, string>> = {
   cursor: "/media/clients/cursor.png",
-  "claude-code": "/media/clients/claude.png",
+  "claude-code": "/media/clients/claude-code.png",
   "claude-desktop": "/media/clients/claude.png",
   codex: "/media/clients/codex.png",
   vscode: "/media/clients/vscode.png",
-  windsurf: "/media/clients/windsurf.png",
+  antigravity: "/media/clients/antigravity.png",
   agents: "/media/clients/agents.png",
 };
 

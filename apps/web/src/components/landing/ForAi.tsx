@@ -1,6 +1,6 @@
 // Works with your AI (#mcp). Two parts side by side:
 //   1. Setup: every client at equal weight (Cursor, Claude Code, Claude Desktop, Codex, VS Code,
-//      Windsurf / any, AGENTS.md, the bare endpoint), each with its exact snippet, a copy with
+//      Antigravity, AGENTS.md, the bare endpoint), each with its exact snippet, a copy with
 //      checkmark feedback and, where the client has one, a one-click install link.
 //   2. A showcase of what the agent gets back: switchable example prompts that redraw the tool call
 //      and a structured result (library, primitive, measured gzip KB, licence), with Copy prompt.
