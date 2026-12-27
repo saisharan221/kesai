@@ -13,7 +13,7 @@ export type McpClientId =
   | "claude-desktop"
   | "codex"
   | "vscode"
-  | "windsurf"
+  | "antigravity"
   | "agents";
 
 export interface McpClient {
@@ -147,16 +147,16 @@ export function mcpClients(
       install: { href: vscodeInstallUrl(mcpUrl), label: "Install in VS Code" },
       toast: "VS Code command copied",
     },
-    windsurf: {
-      id: "windsurf",
-      name: "Windsurf / any",
-      short: "Windsurf",
+    antigravity: {
+      id: "antigravity",
+      name: "Antigravity",
+      short: "Antigravity",
       kind: "JSON",
-      where: "~/.codeium/windsurf/mcp_config.json",
+      where: "~/.gemini/config/mcp_config.json",
       code: json({ mcpServers: { kesai: { serverUrl: mcpUrl } } }),
       lang: "json",
-      hint: "Other clients take the same block, usually with url in place of serverUrl.",
-      toast: "MCP config copied",
+      hint: "Paste into mcp_config.json (or run agy mcp add kesai in the CLI), then authenticate under MCP Servers.",
+      toast: "Antigravity config copied",
     },
     agents: {
       id: "agents",
@@ -197,7 +197,7 @@ export const SETUP_CLIENTS = [
   "claude-desktop",
   "codex",
   "vscode",
-  "windsurf",
+  "antigravity",
   "agents",
   "url",
 ] as const satisfies readonly McpClientId[];

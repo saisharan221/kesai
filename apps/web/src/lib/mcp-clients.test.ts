@@ -39,11 +39,17 @@ describe("mcp clients", () => {
     expect(clients["claude-code"].code).toBe(`claude mcp add --transport http kesai ${URL}`);
     expect(clients.codex.code).toBe(`codex mcp add kesai --url ${URL}`);
     expect(JSON.parse(clients.cursor.code)).toEqual({ mcpServers: { kesai: { url: URL } } });
+    expect(JSON.parse(clients.antigravity.code)).toEqual({
+      mcpServers: { kesai: { serverUrl: URL } },
+    });
+    expect(clients.antigravity.where).toBe("~/.gemini/config/mcp_config.json");
   });
 
   it("keeps the hero client-agnostic: the onboarding prompt leads, clients and endpoint follow", () => {
     expect(HERO_CLIENTS[0]).toBe("prompt");
     expect(SETUP_CLIENTS[0]).toBe("prompt");
+    expect(SETUP_CLIENTS).toContain("antigravity");
+    expect(SETUP_CLIENTS).not.toContain("windsurf" as never);
     expect(HERO_CLIENTS).toContain("url");
     expect(HERO_CLIENTS.length).toBeGreaterThanOrEqual(6);
     expect(new Set(SETUP_CLIENTS).size).toBe(SETUP_CLIENTS.length);
