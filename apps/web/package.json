@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "parts": "bun run --cwd ../../tools/kits-demo build && bun run scripts/parts.ts",
+    "dev": "bun run parts && vite dev --port 3000",
+    "build": "bun run parts && vite build",
     "preview": "vite preview --port 3000",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "deploy": "vite build && wrangler deploy"
+    "deploy": "bun run parts && vite build && wrangler deploy"
   },
   "dependencies": {
     "@cc/config": "workspace:*",
@@ -22,13 +23,14 @@
     "@posthog/react": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
-    "motion": "catalog:",
     "posthog-js": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@cc/kits-demo": "workspace:*",
+    "@cc/kits-tool": "workspace:*",
     "@cc/tsconfig": "workspace:*",
     "@cloudflare/vite-plugin": "catalog:",
     "@tailwindcss/vite": "catalog:",

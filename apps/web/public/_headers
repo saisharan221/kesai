@@ -1,0 +1,25 @@
+# Static files are served by Cloudflare without running the Worker, so their headers live here.
+
+# What `npx shadcn add https://kesai.dev/r/…` reads.
+/r/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, s-maxage=300
+
+# Running parts and screens, always in a sandbox of their own: no access to this site's cookies,
+# storage or pages. The sandbox makes their origin opaque, so their own files need CORS.
+/demo/*
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: sandbox allow-scripts allow-forms; form-action 'none'; base-uri 'none'
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+# File names that change with their content.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/demo/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures the pages name by a fixed path.
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

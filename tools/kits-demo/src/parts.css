@@ -1,0 +1,9 @@
+/* Single part pages (?part=): every kit's classes. */
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/geist";
+@import "./fonts.css";
+@import "./base.css";
+
+@source "./components/**/*.{ts,tsx}";
+@source "./demos/**/*.{ts,tsx}";
+@source "./part-app.tsx";
