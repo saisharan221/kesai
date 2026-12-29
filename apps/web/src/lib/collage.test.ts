@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
   collageLayout,
+  longPicture,
   onPlainPage,
   pickForCollage,
+  pictureOf,
   picturePlacement,
   pictureWidth,
   whiten,
@@ -18,6 +20,38 @@ describe("pictureWidth", () => {
   test("never lets a large one past its share of the tile", () => {
     // 1024px wide takes 1100.8 of the 1280 card px, so 84% of the tile means 97.7% of its width.
     expect(pictureWidth({ w: 1024, h: 300 }, 1)).toContain("97.7cqw");
+  });
+});
+
+describe("a wide, low component", () => {
+  const entry = (id: string, componentType: string, width: number, height: number) => ({
+    id,
+    componentType,
+    thumbs: { light: "l", dark: "d", phone: "p", card: "c", cardDark: "cd" },
+    tone: undefined,
+    content: { left: 0, top: 0, width, height },
+  });
+
+  test("shows its start, or its middle where that is where its content is", () => {
+    expect(pictureOf(entry("coss/p-date-picker-1", "date-picker", 1024, 32)).runsOff).toBe("start");
+    expect(pictureOf(entry("uppy/s3-uploader", "file-upload", 1024, 128)).runsOff).toBe("middle");
+    expect(pictureOf(entry("uploadcn/audio-upload", "file-upload", 1024, 79)).runsOff).toBe(
+      "start",
+    );
+    expect(pictureOf(entry("interior/tag-input", "combobox", 959, 61)).runsOff).toBe("middle");
+  });
+
+  test("leaves the ones that fit, and the ones with something to see at any size", () => {
+    expect(pictureOf(entry("a/input", "input", 320, 40)).runsOff).toBeUndefined();
+    expect(pictureOf(entry("a/table", "data-table", 1024, 480)).runsOff).toBeUndefined();
+  });
+
+  test("starts at the inset, whatever air its capture has round it", () => {
+    const at = longPicture({ w: 1024, h: 32 }, "start", 24);
+    // 1024px wide takes 1100.8 of the 1280 card px, so 7% of the capture is air on each side.
+    expect(at).toMatchObject({ left: 24, translate: "-7.00% -50%" });
+    expect(at.width).toStartWith("min(1071.6px,");
+    expect(longPicture({ w: 1024, h: 32 }, "middle")).toEqual({ width: at.width });
   });
 });
 

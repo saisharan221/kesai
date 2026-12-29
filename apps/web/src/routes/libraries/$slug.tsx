@@ -309,14 +309,14 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
                   <tr key={item.id}>
                     <td className="px-5 py-3">
                       <span className="block font-medium text-fg">{item.title}</span>
-                      <span className="block font-mono text-2xs text-fg-subtle">{item.name}</span>
+                      <span className="block font-mono text-meta text-fg-subtle">{item.name}</span>
                     </td>
                     <td className="px-5 py-3 text-fg-muted">
                       {item.componentType && item.componentType !== "other"
                         ? typeLabel(item.componentType)
                         : "Other"}
                     </td>
-                    <td className="max-w-[22rem] truncate px-5 py-3 font-mono text-xs text-fg-muted max-md:hidden">
+                    <td className="max-w-[22rem] truncate px-5 py-3 font-mono text-meta text-fg-muted max-md:hidden">
                       {item.installCmd ?? "None"}
                     </td>
                     <td className="px-5 py-3 text-right text-fg-muted tabular-nums">

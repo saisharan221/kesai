@@ -92,10 +92,9 @@ export function Connect() {
                   <p className="truncate font-semibold">{name}</p>
                   <p
                     className={cn(
-                      "truncate text-meta text-fg-muted",
-                      !line && "font-mono text-[0.78125rem]",
+                      "text-meta text-fg-muted [overflow-wrap:anywhere]",
+                      !line && "font-mono",
                     )}
-                    title={line ? undefined : client.code}
                   >
                     {line ?? client.code}
                   </p>

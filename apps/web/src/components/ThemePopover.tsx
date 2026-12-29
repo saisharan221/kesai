@@ -112,7 +112,7 @@ export function ThemeControls({
         />
         <span aria-hidden="true" className={switchTrack} />
       </label>
-      <p className="mt-1 text-xs text-fg-subtle">
+      <p className="mt-1 text-meta text-fg-subtle">
         shadcn registry entries only. Copied code is unchanged.
       </p>
       {value && (
@@ -131,7 +131,7 @@ export function ThemeControls({
             ))}
           </fieldset>
           {contrast < 4.5 && (
-            <p className="mt-2 text-xs text-warn">
+            <p className="mt-2 text-meta text-warn">
               Text on this colour is below WCAG AA ({contrast.toFixed(1)}:1).
             </p>
           )}

@@ -101,7 +101,7 @@ export function NavRow({
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium text-fg">{item.label}</span>
-        <span className="mt-0.5 block truncate text-xs text-fg-subtle">{item.hint}</span>
+        <span className="mt-0.5 block truncate text-meta text-fg-subtle">{item.hint}</span>
       </span>
     </NavLink>
   );
@@ -119,7 +119,7 @@ function CardText({ title, line }: { title: string; line: string }) {
   return (
     <span className="block px-1 pb-0.5">
       <span className="line-clamp-2 block text-sm font-medium text-fg">{title}</span>
-      <span className="mt-0.5 block text-xs text-fg-subtle">{line}</span>
+      <span className="mt-0.5 block text-meta text-fg-subtle">{line}</span>
     </span>
   );
 }
@@ -189,7 +189,7 @@ function PostRow({
       )}
     >
       <span className="line-clamp-2 block text-sm font-medium text-fg">{post.title}</span>
-      <span className="mt-0.5 block text-xs text-fg-subtle">{post.readingMinutes} min read</span>
+      <span className="mt-0.5 block text-meta text-fg-subtle">{post.readingMinutes} min read</span>
     </Link>
   );
 }
@@ -287,7 +287,7 @@ export function ResourcesGroup({
         </ul>
       ) : posts && posts.length > 0 ? (
         <section aria-labelledby="latest-posts" className="border-b border-line/60 pb-1">
-          <h3 id="latest-posts" className="px-3 pt-2 pb-1 text-xs font-medium text-fg-subtle">
+          <h3 id="latest-posts" className="px-3 pt-2 pb-1 text-meta font-medium text-fg-subtle">
             Latest posts
           </h3>
           <ul>

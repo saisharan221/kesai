@@ -65,6 +65,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
       "- On a phone a tile goes in close on its component, about as large as it really is. Try it, and the live preview lays itself out for a phone.",
       "- Hidden components keep their page and their install command.",
       "- The type cards on [/compare](/compare) and [/components](/components) use pictures that show the component.",
+      "- [Search](/search) shows the components it finds instead of a list of names.",
     ].join("\n"),
   },
   {

@@ -93,7 +93,7 @@ export function PreviewCard({
             copied ? "Agent prompt copied" : `Copy agent prompt for ${e.library} ${e.title}`
           }
           title="Copy prompt for your coding agent"
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 text-2xs font-medium text-fg-muted ring-1 ring-line/70 transition-colors hover:bg-surface-2 hover:text-fg"
+          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 text-meta font-medium text-fg-muted ring-1 ring-line/70 transition-colors hover:bg-surface-2 hover:text-fg"
         >
           <Icon
             name={copied ? "check" : "copy"}

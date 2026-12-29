@@ -117,7 +117,7 @@ export function PartFacts({
         <div>
           <button
             type="button"
-            className={button("primary", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
+            className={button("primary", "md", "max-sm:min-h-11 touch:min-h-11")}
             data-tip="A prompt for Claude or Cursor with this part, what to install and the states to cover"
             onClick={onCopyPrompt}
           >

@@ -28,7 +28,7 @@ export function ToolReference() {
           <li key={t.name}>
             <a
               href={`#${t.name}`}
-              className="inline-flex h-8 items-center rounded-full bg-surface-2 px-3 font-mono text-meta text-fg-muted hover:text-fg pointer-coarse:h-11"
+              className="inline-flex h-8 items-center rounded-full bg-surface-2 px-3 font-mono text-meta text-fg-muted hover:text-fg touch:h-11"
             >
               {t.name}
             </a>

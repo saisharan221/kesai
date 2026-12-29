@@ -20,15 +20,15 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3.5 text-meta pointer-coarse:h-11",
-  md: "h-10 px-[1.125rem] text-caption",
+  sm: "h-8 px-3.5 text-meta touch:h-11",
+  md: "h-10 px-[1.125rem] text-caption touch:h-11",
   lg: "h-12 px-6 text-ui",
   xl: "h-14 px-7 text-base",
 };
 
 const iconSizes: Record<ButtonSize, string> = {
   sm: "size-8",
-  md: "size-10 pointer-coarse:size-11",
+  md: "size-10 touch:size-11",
   lg: "size-12",
   xl: "size-14",
 };
@@ -66,7 +66,7 @@ export const buttonRow = "flex flex-wrap items-center gap-3";
 
 export function chip(active = false, extra?: string): string {
   return cn(
-    "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 pointer-coarse:h-11 text-meta font-medium transition-colors duration-150",
+    "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 touch:h-11 text-meta font-medium transition-colors duration-150",
     active
       ? "bg-primary text-primary-fg"
       : "bg-surface text-fg-muted hover:bg-surface-2 hover:text-fg",
@@ -82,7 +82,7 @@ export const segmented = "inline-flex items-center gap-1 rounded-full bg-surface
 
 export function segment(active: boolean): string {
   return cn(
-    "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-meta font-medium transition-colors duration-150 pointer-coarse:h-11",
+    "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-meta font-medium transition-colors duration-150 touch:h-11",
     active ? "bg-primary text-primary-fg" : "text-fg-muted hover:text-fg",
   );
 }

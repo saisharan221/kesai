@@ -111,8 +111,8 @@ function AgentClaimPage() {
           <div className="space-y-3">
             <p className="text-base font-medium">Agent claimed</p>
             <p className="text-sm text-[var(--fg-muted)]">
-              Registration <code className="font-mono text-xs">{confirmedId}</code> is now linked to
-              your account. You can return to your agent. It gets its new token the next time it
+              Registration <code className="font-mono text-meta">{confirmedId}</code> is now linked
+              to your account. You can return to your agent. It gets its new token the next time it
               checks.
             </p>
             <div className="pt-2">
@@ -125,8 +125,9 @@ function AgentClaimPage() {
           <div className="space-y-2">
             <p className="text-base font-medium">Already claimed</p>
             <p className="text-sm text-[var(--fg-muted)]">
-              This registration (<code className="font-mono text-xs">{status.registrationId}</code>)
-              has already been confirmed.
+              This registration (
+              <code className="font-mono text-meta">{status.registrationId}</code>) has already been
+              confirmed.
             </p>
           </div>
         ) : status?.status === "expired" ? (
@@ -134,7 +135,7 @@ function AgentClaimPage() {
             <p className="text-base font-medium">Verification code expired</p>
             <p className="text-sm text-[var(--fg-muted)]">
               Ask your agent to request a fresh code from{" "}
-              <code className="font-mono text-xs">/api/agent/claim</code> and open the new link.
+              <code className="font-mono text-meta">/api/agent/claim</code> and open the new link.
             </p>
           </div>
         ) : status?.status === "unavailable" ? (
@@ -158,9 +159,9 @@ function AgentClaimPage() {
               <dt className="text-[var(--fg-muted)]">Agent</dt>
               <dd className="font-medium">{status.agentName ?? "Autonomous agent"}</dd>
               <dt className="text-[var(--fg-muted)]">Registration</dt>
-              <dd className="font-mono text-xs">{status.registrationId}</dd>
+              <dd className="font-mono text-meta">{status.registrationId}</dd>
               <dt className="text-[var(--fg-muted)]">Scopes</dt>
-              <dd className="font-mono text-xs">{status.scopes.join(" ")}</dd>
+              <dd className="font-mono text-meta">{status.scopes.join(" ")}</dd>
             </dl>
 
             {clerkEnabled ? (

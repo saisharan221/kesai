@@ -9,7 +9,7 @@ export const TELL_SWITCHES = [
   { id: "dots", tell: "dots", label: "Dots and tinted pills" },
   { id: "frames", tell: "nested-frames", label: "Frames inside frames" },
   { id: "subs", tell: "subtitle-stack", label: "A subtitle on everything" },
-  { id: "buttons", tell: "sentence-button", label: "Buttons that say too much" },
+  { id: "buttons", tell: "sentence-button", label: "Wordy buttons" },
 ] as const;
 
 export type TellSwitch = (typeof TELL_SWITCHES)[number];

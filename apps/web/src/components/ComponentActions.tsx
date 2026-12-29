@@ -112,7 +112,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
       {e.install && (
         <div className="flex items-center gap-2">
           <code
-            className="min-w-0 flex-1 truncate rounded-full bg-surface px-4 py-3 font-mono text-xs text-fg-muted"
+            className="min-w-0 flex-1 truncate rounded-full bg-surface px-4 py-3 font-mono text-meta text-fg-muted"
             title={e.install}
           >
             {e.install}

@@ -1,6 +1,7 @@
 import { cn } from "@cc/ui";
 import {
   type CloseUp,
+  longPicture,
   onDarkPage,
   onPlainPage,
   type PreviewPicture as Picture,
@@ -10,8 +11,9 @@ import {
 
 /**
  * A preview as a picture, in the theme the page is in: the component in the middle, at its real
- * size when there is room. Captures made on a plain page take on the colour of the tile, so a
- * tile is one surface and not a screenshot on a card.
+ * size when there is room. One that is wide and low runs off the tile instead of shrinking.
+ * Captures made on a plain page take on the colour of the tile, so a tile is one surface and not
+ * a screenshot on a card.
  */
 export function PreviewPicture({
   picture,
@@ -30,7 +32,7 @@ export function PreviewPicture({
   eager?: boolean;
   className?: string;
 }) {
-  const { light, dark, size, tone } = picture;
+  const { light, dark, size, tone, runsOff } = picture;
   // Without a dark capture the light one stands in, on the page it was made on.
   const plain = Boolean(dark) && onPlainPage(tone);
   const blends = Boolean(dark) && onDarkPage(tone);
@@ -53,7 +55,7 @@ export function PreviewPicture({
       )}
       style={{
         filter,
-        ...(size && { width: pictureWidth(size, zoom) }),
+        ...(size && (runsOff ? longPicture(size, runsOff) : { width: pictureWidth(size, zoom) })),
         ...(closeUp && { scale: closeUp.scale, transformOrigin: closeUp.origin }),
       }}
     />

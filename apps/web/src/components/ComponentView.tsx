@@ -334,7 +334,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
               className="bottom-4 left-4"
             />
           )}
-          <span className="pointer-events-none absolute right-4 bottom-4 rounded-full bg-bg/75 px-2.5 py-1 font-mono text-2xs text-fg-muted opacity-0 backdrop-blur-md transition-opacity group-hover/stage:opacity-100">
+          <span className="pointer-events-none absolute right-4 bottom-4 rounded-full bg-bg/75 px-2.5 py-1 font-mono text-meta text-fg-muted opacity-0 backdrop-blur-md transition-opacity group-hover/stage:opacity-100">
             {logical}px{scale < 1 ? `  ${Math.round(scale * 100)}%` : ""}
           </span>
         </div>
@@ -360,7 +360,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
                     aria-pressed={i === fileIndex}
                     onClick={() => setFileIndex(i)}
                     className={cn(
-                      "h-8 shrink-0 rounded-full px-3.5 font-mono text-xs transition-colors",
+                      "h-8 shrink-0 rounded-full px-3.5 font-mono text-meta transition-colors",
                       i === fileIndex
                         ? "bg-surface-3 text-fg"
                         : "text-fg-subtle hover:bg-surface-2 hover:text-fg-muted",

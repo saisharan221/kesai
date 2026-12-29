@@ -64,14 +64,16 @@ export function ConnectBar({ placement, className }: { placement: Placement; cla
         id={`${uid}-panel`}
         role="tabpanel"
         aria-labelledby={`${uid}-${choice}`}
-        className="mt-2 flex h-14 items-center gap-3 rounded-full bg-surface-2 pr-2 pl-6"
+        // As round as a pill on one line. What people copy is never cut off, so it can take two.
+        className="mt-2 flex min-h-14 items-center gap-3 rounded-[1.75rem] bg-surface-2 py-1.5 pr-2 pl-6"
       >
         <code
           className={cn(
-            "min-w-0 flex-1 truncate text-caption text-fg",
-            client.lang === "shell" ? "font-mono text-meta" : "font-sans",
+            "min-w-0 flex-1 text-fg [overflow-wrap:anywhere]",
+            client.lang === "shell"
+              ? "font-mono text-meta"
+              : "font-sans text-caption leading-snug text-balance",
           )}
-          title={client.code}
         >
           {SHOWN[choice] ?? client.code}
         </code>

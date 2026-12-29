@@ -32,7 +32,14 @@ const INVOICES = [
 function Mock({ on }: { on: ReadonlySet<TellSwitch["id"]> }) {
   const flags = Object.fromEntries(ALL.map((id) => [`data-${id}`, on.has(id) || undefined]));
   return (
-    <div className="ai-mock" aria-hidden="true" inert {...flags}>
+    <div
+      className="ai-mock"
+      aria-hidden="true"
+      inert
+      // Wrong on purpose, so the design check judges the page around it.
+      data-kesai-reproduction="the AI look"
+      {...flags}
+    >
       <div className="ai-head">
         <div>
           <p className="ai-fold ai-eyebrow">

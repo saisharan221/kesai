@@ -66,7 +66,7 @@ export function Tabs<T extends string>({
             onPointerEnter={() => onIntent?.(item.id)}
             onFocus={() => onIntent?.(item.id)}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-caption font-medium whitespace-nowrap transition-colors duration-150 pointer-coarse:h-11",
+              "inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-caption font-medium whitespace-nowrap transition-colors duration-150 touch:h-11",
               selected ? "bg-surface-2 text-fg" : "text-fg-muted hover:bg-surface hover:text-fg",
             )}
           >

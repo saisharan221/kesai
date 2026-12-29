@@ -385,7 +385,7 @@ function LibraryCard({ lib }: { lib: LibrarySummary }) {
             {lib.framework ? <span className="ml-2.5">{lib.framework}</span> : null}
           </span>
         </span>
-        {lib.featured && <span className="text-2xs font-medium text-fg-subtle">Featured</span>}
+        {lib.featured && <span className="text-meta font-medium text-fg-subtle">Featured</span>}
       </span>
       {lib.description && (
         <span className="line-clamp-2 text-sm text-fg-muted">{lib.description}</span>

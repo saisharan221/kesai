@@ -586,7 +586,7 @@
   width: calc(136 / 390 * 100%);
   place-items: center;
   background: color-mix(in oklab, var(--danger) 20%, transparent);
-  color: color-mix(in oklab, var(--danger) 82%, var(--fg));
+  color: var(--fg);
   font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
   font-weight: 650;
   letter-spacing: -0.02em;

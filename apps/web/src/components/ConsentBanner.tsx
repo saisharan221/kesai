@@ -148,7 +148,7 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-fg">Essential</span>
-                <span className="rounded-full bg-surface-3 px-2 py-0.5 text-2xs font-medium text-fg-muted">
+                <span className="rounded-full bg-surface-3 px-2 py-0.5 text-meta font-medium text-fg-muted">
                   Always on
                 </span>
               </div>

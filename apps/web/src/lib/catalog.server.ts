@@ -208,7 +208,7 @@ export interface SearchHit {
   previewCount?: number;
   /** Library hits only: true when the library has at least one live preview. */
   hasPreviews?: boolean;
-  /** Site hits only: the product's own icon. */
+  /** The library's or product's own mark, where there is one. */
   logo?: { url: string; tone: "dark" | "light" | null } | null;
 }
 
@@ -795,6 +795,7 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
       url: `/libraries/${encodePathSegment(l.slug)}`,
       previewCount: n,
       hasPreviews: n > 0,
+      logo: l.logoUrl ? { url: previewAsset(l.logoUrl), tone: null } : null,
     });
     const hits: SearchHit[] = [
       ...setRows.map(

@@ -48,7 +48,7 @@ export function CategoryPills({
       {categories.slice(0, max).map((c) => (
         <li
           key={c.slug}
-          className="inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-2xs font-medium text-accent-ink"
+          className="inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-meta font-medium text-accent-ink"
         >
           {c.name}
         </li>
@@ -79,7 +79,7 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
         {names.slice(0, 3).map((name) => (
           <span
             key={name}
-            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-2xs font-semibold text-fg-muted ring-2 ring-canvas"
+            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-meta font-semibold text-fg-muted ring-2 ring-canvas"
             style={{ width: size, height: size }}
           >
             {name.charAt(0).toUpperCase()}
@@ -91,7 +91,7 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
   return (
     <span
       aria-hidden="true"
-      className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-2xs font-semibold text-fg-muted"
+      className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-meta font-semibold text-fg-muted"
       style={{ width: size, height: size }}
     >
       {author.name.charAt(0).toUpperCase()}
@@ -187,7 +187,7 @@ function CardMedia({
               "radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 60%), radial-gradient(90% 80% at 0% 100%, color-mix(in oklab, var(--sky-c) 16%, transparent), transparent 55%), var(--surface-2)",
           }}
         >
-          <span className="font-mono text-2xs tracking-wide text-fg-subtle uppercase">
+          <span className="text-meta text-fg-subtle">
             {post.categories[0]?.name ?? "Kesai blog"}
           </span>
           <span className="mt-1.5 line-clamp-2 text-lg leading-snug font-semibold tracking-[-0.02em] text-fg/90">
@@ -238,7 +238,7 @@ export function FeaturedPost({ post }: { post: BlogPostSummary }) {
       <CardMedia post={post} width={760} eager className="rounded-card" />
       <div className="flex min-w-0 flex-col px-2 pb-3 md:px-0 md:py-4 md:pr-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex h-6 items-center rounded-full bg-primary px-2.5 text-2xs font-semibold text-primary-fg">
+          <span className="inline-flex h-6 items-center rounded-full bg-primary px-2.5 text-meta font-semibold text-primary-fg">
             Latest
           </span>
           <CategoryPills categories={post.categories} />

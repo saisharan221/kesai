@@ -504,7 +504,7 @@ export function LibMark({
       aria-hidden="true"
       className={cn(
         "flex shrink-0 items-center justify-center bg-surface-2 font-mono text-fg-muted",
-        size === "lg" ? "text-base" : "text-2xs",
+        size === "lg" ? "text-base" : "text-meta",
         cls,
       )}
     >
@@ -590,9 +590,6 @@ export function ShowMore({
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" className={button("secondary", "md")} onClick={onMore}>
           Show {next} more
-          <span className="text-fg-subtle tabular-nums">
-            ({remaining.toLocaleString("en")} remaining)
-          </span>
         </button>
         {remaining > next && (
           <button type="button" className={button("ghost", "md")} onClick={onAll}>
@@ -1198,11 +1195,14 @@ function Tile({
             <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-1.5 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
               <span
                 aria-hidden="true"
-                className="shrink-0 font-mono text-xs text-fg-subtle select-none"
+                className="shrink-0 font-mono text-meta text-fg-subtle select-none"
               >
                 $
               </span>
-              <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
+              <code
+                className="min-w-0 flex-1 truncate font-mono text-meta text-fg"
+                title={e.install}
+              >
                 {e.install}
               </code>
               <button
@@ -1214,7 +1214,7 @@ function Tile({
                     : `Copy agent prompt for ${e.library} ${e.title}`
                 }
                 title="Copy prompt for your coding agent"
-                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-2xs font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-meta font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 <Icon
                   name={copiedPrompt ? "check" : "copy"}
@@ -1289,7 +1289,7 @@ export function EntryFacts({ entry: e }: { entry: CompareEntry }) {
       <dt className="text-fg-subtle">Licence</dt>
       <dd>{e.licence}</dd>
       <dt className="text-fg-subtle">Registry item</dt>
-      <dd className="font-mono text-xs break-all">{e.item}</dd>
+      <dd className="font-mono text-meta break-all">{e.item}</dd>
       {e.author && (
         <>
           <dt className="text-fg-subtle">Author</dt>
@@ -1299,7 +1299,7 @@ export function EntryFacts({ entry: e }: { entry: CompareEntry }) {
       {e.install && (
         <>
           <dt className="text-fg-subtle">Install</dt>
-          <dd className="font-mono text-xs break-all">{e.install}</dd>
+          <dd className="font-mono text-meta break-all">{e.install}</dd>
         </>
       )}
       {e.homepage && (

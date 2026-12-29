@@ -576,13 +576,13 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
                         {h.title}
                       </span>
                       {h.sub && (
-                        <span className="block truncate text-xs text-fg-subtle">{h.sub}</span>
+                        <span className="block truncate text-meta text-fg-subtle">{h.sub}</span>
                       )}
                     </span>
                     {h.badge && h.badge !== "Page" && (
                       <span
                         className={cn(
-                          "shrink-0 rounded-full px-2 py-0.5 text-2xs font-medium tracking-wide",
+                          "shrink-0 rounded-full px-2 py-0.5 text-meta font-medium",
                           BADGE_CLASS[h.badge],
                         )}
                       >
@@ -609,7 +609,7 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
           ))}
         </div>
         <div
-          className="flex items-center gap-5 border-t border-line/60 px-5 py-3 text-xs text-fg-subtle max-sm:hidden"
+          className="flex items-center gap-5 border-t border-line/60 px-5 py-3 text-meta text-fg-subtle max-sm:hidden"
           aria-hidden="true"
         >
           <span className="flex items-center gap-1.5">

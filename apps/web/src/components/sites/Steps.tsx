@@ -65,7 +65,7 @@ export function KitRows({
             <Link
               to="/compare/$type"
               params={{ type: part.type }}
-              className={`inline-flex min-h-6 pointer-coarse:min-h-11 items-center ${inlineLink}`}
+              className={`inline-flex min-h-6 touch:min-h-11 items-center ${inlineLink}`}
               data-tip={`Every library's ${part.typeLabel.toLowerCase()}, compared`}
             >
               {basisName}

@@ -1,21 +1,23 @@
 // `/search?q=`: the shareable, full-page version of ⌘K. Results come from the same catalog search,
-// grouped so the honest order reads at a glance: comparisons, live components, libraries with live
-// previews, then libraries that are only indexed (badged, so nobody opens an empty demo).
+// as the cards the rest of the catalogue uses: comparisons, components, then libraries, with the
+// ones that are only indexed last and saying so, so nobody opens an empty demo.
 // Typing stays local and instant; the URL (and the loader) catch up once the reader pauses, and
 // the previous results stay on screen until the new ones land, so the page never jumps.
 import { plural } from "@cc/core";
-import { cn, Icon, type IconName, input } from "@cc/ui";
+import { cn, Icon, input } from "@cc/ui";
 import {
   createFileRoute,
   Link,
   type SearchSchemaInput,
   useRouterState,
 } from "@tanstack/react-router";
-import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { LibMark } from "../components/CompareGrid.tsx";
+import { PreviewCard } from "../components/PreviewCard.tsx";
 import { SiteLogo } from "../components/sites/SiteLogo.tsx";
-import { fetchSearchResults } from "../lib/catalog.functions.ts";
-import type { SearchHit } from "../lib/catalog.server.ts";
-import { componentParams } from "../lib/preview-id.ts";
+import { TypeCard } from "../components/TypeCard.tsx";
+import { fetchSearchResults, type SearchPageData } from "../lib/catalog.functions.ts";
+import type { CompareHubSet, SearchHit } from "../lib/catalog.server.ts";
 import { seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { recents } from "../lib/store.ts";
@@ -56,6 +58,8 @@ function SearchPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const loading = useRouterState({ select: (s) => s.isLoading });
+  const total =
+    data.sets.length + data.components.length + data.libraries.length + data.sites.length;
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Typing stays local (zero lag); the URL catches up once the reader pauses.
@@ -90,41 +94,22 @@ function SearchPage() {
 
   // Remember searches people actually landed on, like ⌘K does.
   useEffect(() => {
-    if (data.q && data.results.length) recents.push(data.q);
-  }, [data.q, data.results.length]);
+    if (data.q && total) recents.push(data.q);
+  }, [data.q, total]);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     commit(query, false);
   };
 
-  const groups = useMemo(() => {
-    const by = (kind: SearchHit["kind"]) => data.results.filter((h) => h.kind === kind);
-    const libs = by("library");
-    return {
-      compare: by("compare"),
-      component: by("component"),
-      site: by("site"),
-      liveLibs: libs.filter((h) => h.hasPreviews !== false),
-      indexedLibs: libs.filter((h) => h.hasPreviews === false),
-    };
-  }, [data.results]);
-
   const q = data.q;
-  const total = data.results.length;
   const typing = query.trim() !== q;
   const busy = loading || typing;
 
   return (
     <div className="frame pt-14 pb-10">
       <h1 className="text-4xl leading-[1.05] font-medium tracking-[-0.04em] break-words sm:text-5xl">
-        {q ? (
-          <>
-            Results for <span className="text-fg-muted">“{q}”</span>
-          </>
-        ) : (
-          "Search the catalog"
-        )}
+        {q ? `Results for “${q}”` : "Search the catalog"}
       </h1>
 
       <search className="mt-8 block max-w-2xl">
@@ -175,9 +160,9 @@ function SearchPage() {
 
       <p className="mt-4 min-h-6 text-sm text-fg-muted" aria-live="polite">
         {!q
-          ? "Find a comparison, a live component or a library. Results open in one click."
+          ? "Find a comparison, a component or a library."
           : total
-            ? summary(groups)
+            ? summary(data)
             : busy
               ? "Searching…"
               : data.dbConfigured
@@ -191,106 +176,46 @@ function SearchPage() {
           busy && total ? "opacity-60" : "opacity-100",
         )}
       >
-        {groups.compare.length > 0 && (
-          <Section title="Comparisons" count={groups.compare.length}>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {groups.compare.map((h) => (
+        {data.sets.length > 0 && (
+          <Section title="Comparisons">
+            <Types sets={data.sets} />
+          </Section>
+        )}
+
+        {data.components.length > 0 && (
+          <Section title="Components">
+            <div className={CARDS}>
+              {data.components.map((e, i) => (
+                <PreviewCard key={e.id} entry={e} eager={!data.sets.length && i < 4} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {data.sites.length > 0 && (
+          <Section title="Teardowns">
+            <ul className={ROWS}>
+              {data.sites.map((h) => (
                 <li key={h.id} className="min-w-0">
-                  <HitLink hit={h} className="h-full">
-                    <HitBody hit={h} icon="layers" badge={<Pill tone="accent">Compare</Pill>} />
-                  </HitLink>
+                  <SiteRow hit={h} />
                 </li>
               ))}
             </ul>
           </Section>
         )}
 
-        {groups.component.length > 0 && (
-          <Section title="Live components" count={groups.component.length}>
-            <ul className="grid gap-2 md:grid-cols-2">
-              {groups.component.map((h) => (
+        {data.libraries.length > 0 && (
+          <Section title="Libraries">
+            <ul className={ROWS}>
+              {data.libraries.map((h) => (
                 <li key={h.id} className="min-w-0">
-                  <HitLink hit={h}>
-                    <HitBody hit={h} icon="grid" badge={<Pill tone="live">Live preview</Pill>} />
-                  </HitLink>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-
-        {groups.site.length > 0 && (
-          <Section title="Sites" count={groups.site.length}>
-            <ul className="grid gap-2 md:grid-cols-2">
-              {groups.site.map((h) => (
-                <li key={h.id} className="min-w-0">
-                  <HitLink hit={h}>
-                    <HitBody hit={h} icon="desktop" />
-                  </HitLink>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-
-        {groups.liveLibs.length + groups.indexedLibs.length > 0 && (
-          <Section
-            title="Libraries"
-            count={groups.liveLibs.length + groups.indexedLibs.length}
-            note={
-              groups.indexedLibs.length > 0
-                ? "Indexed-only libraries are listed with licence and source, without live previews yet."
-                : undefined
-            }
-          >
-            <ul className="grid gap-2 md:grid-cols-2">
-              {[...groups.liveLibs, ...groups.indexedLibs].map((h) => (
-                <li key={h.id} className="min-w-0">
-                  <HitLink hit={h}>
-                    <HitBody
-                      hit={h}
-                      icon="book"
-                      sub={libSub(h)}
-                      muted={h.hasPreviews === false}
-                      badge={
-                        h.hasPreviews === false ? (
-                          <Pill tone="muted">Indexed only</Pill>
-                        ) : h.previewCount ? (
-                          <Pill tone="live">
-                            {h.previewCount.toLocaleString("en")} live{" "}
-                            {h.previewCount === 1 ? "preview" : "previews"}
-                          </Pill>
-                        ) : null
-                      }
-                    />
-                  </HitLink>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-
-        {!total && data.popularSets.length > 0 && (
-          <Section title={q ? "Popular comparisons instead" : "Popular comparisons"}>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {data.popularSets.map((s) => (
-                <li key={s.type} className="min-w-0">
                   <Link
-                    to="/compare/$type"
-                    params={{ type: s.type }}
-                    className={rowClass("h-full")}
+                    to="/libraries/$slug"
+                    params={{ slug: h.id.slice("library:".length) }}
+                    className={ROW}
                   >
-                    <HitBody
-                      hit={{
-                        id: `compare:${s.type}`,
-                        kind: "compare",
-                        title: s.label,
-                        sub: `${s.libraryCount} libraries side by side`,
-                        url: "",
-                      }}
-                      icon="layers"
-                      badge={<Pill tone="accent">Compare</Pill>}
-                    />
+                    <LibMark name={h.title} logo={h.logo?.url} />
+                    <RowText hit={h} />
                   </Link>
                 </li>
               ))}
@@ -298,7 +223,13 @@ function SearchPage() {
           </Section>
         )}
 
-        {(q || !data.popularSets.length) && (
+        {!total && data.popular.length > 0 && (
+          <Section title={q ? "Popular comparisons instead" : "Popular comparisons"}>
+            <Types sets={data.popular} />
+          </Section>
+        )}
+
+        {(q || !data.popular.length) && (
           <p className="mt-14 text-sm text-fg-subtle">
             Looking for something broader? Browse{" "}
             <Link to="/compare" className={inlineLink}>
@@ -323,168 +254,69 @@ function SearchPage() {
 const inlineLink =
   "text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-accent";
 
-function summary(groups: {
-  compare: SearchHit[];
-  component: SearchHit[];
-  site: SearchHit[];
-  liveLibs: SearchHit[];
-  indexedLibs: SearchHit[];
-}): string {
-  const parts = [
-    groups.compare.length && plural(groups.compare.length, "comparison"),
-    groups.component.length && plural(groups.component.length, "live component"),
-    groups.site.length && plural(groups.site.length, "teardown result"),
-    groups.liveLibs.length &&
-      plural(groups.liveLibs.length, "library with previews", "libraries with previews"),
-    groups.indexedLibs.length &&
-      plural(groups.indexedLibs.length, "indexed-only library", "indexed-only libraries"),
-  ].filter(Boolean);
-  return parts.join(", ");
-}
+const CARDS = "grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+const ROWS = "grid gap-3 md:grid-cols-2 xl:grid-cols-3";
+const ROW =
+  "flex min-h-16 min-w-0 items-center gap-3.5 rounded-tile bg-surface px-3.5 py-3 shadow-tile transition-colors hover:bg-surface-2 focus-visible:bg-surface-2";
 
-/** A library's sub-line without the preview count the badge already shows. */
-function libSub(hit: SearchHit): string {
-  return hit.sub
-    .split(", ")
-    .filter((part) => part !== "Indexed only" && !/^[\d,]+ live previews?$/.test(part))
+function summary({ sets, components, sites, libraries }: SearchPageData): string {
+  return [
+    sets.length && plural(sets.length, "comparison"),
+    components.length && plural(components.length, "component"),
+    sites.length && plural(sites.length, "teardown result"),
+    libraries.length && plural(libraries.length, "library", "libraries"),
+  ]
+    .filter(Boolean)
     .join(", ");
 }
 
-function Section({
-  title,
-  count,
-  note,
-  children,
-}: {
-  title: string;
-  count?: number;
-  note?: string;
-  children: ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-12" aria-label={title}>
-      <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="text-xl font-semibold tracking-[-0.025em]">{title}</h2>
-        {count ? <span className="text-sm text-fg-subtle tabular-nums">{count}</span> : null}
-        {note && <p className="w-full text-meta text-fg-subtle">{note}</p>}
-      </div>
+    <section className="mt-14" aria-label={title}>
+      <h2 className="mb-5 text-xl font-semibold tracking-[-0.025em]">{title}</h2>
       {children}
     </section>
   );
 }
 
-function rowClass(extra?: string): string {
-  return cn(
-    "flex min-h-16 min-w-0 items-center gap-3 rounded-tile bg-surface px-3.5 py-3 shadow-tile transition-colors hover:bg-surface-2 focus-visible:bg-surface-2",
-    extra,
+function Types({ sets }: { sets: CompareHubSet[] }) {
+  return (
+    <div className={CARDS}>
+      {sets.map((s, i) => (
+        <TypeCard
+          key={s.type}
+          type={s.type}
+          label={s.label}
+          count={s.libraryCount}
+          collage={s.collage}
+          eager={i < 4}
+        />
+      ))}
+    </div>
   );
 }
 
-/** A typed router link for a hit (compare set, component or library), else a plain anchor. */
-function HitLink({
-  hit,
-  className,
-  children,
-}: {
-  hit: SearchHit;
-  className?: string;
-  children: ReactNode;
-}) {
-  const key = hit.id.slice(hit.id.indexOf(":") + 1);
-  const cls = rowClass(className);
-  if (hit.kind === "site") {
-    const [slug = "", screen, part] = key.split("/");
-    return (
-      <Link
-        to="/sites/$slug"
-        params={{ slug }}
-        search={screen && part ? { part: `${screen}/${part}` } : {}}
-        className={cls}
-      >
-        {children}
-      </Link>
-    );
-  }
-  if (hit.kind === "compare") {
-    return (
-      <Link to="/compare/$type" params={{ type: key }} className={cls}>
-        {children}
-      </Link>
-    );
-  }
-  if (hit.kind === "library") {
-    return (
-      <Link to="/libraries/$slug" params={{ slug: key }} className={cls}>
-        {children}
-      </Link>
-    );
-  }
-  const params = componentParams(key);
-  if (params) {
-    return (
-      <Link to="/c/$lib/$" params={params} className={cls}>
-        {children}
-      </Link>
-    );
-  }
+/** A product, or one part of it, in the teardowns. */
+function SiteRow({ hit }: { hit: SearchHit }) {
+  const [slug = "", screen, part] = hit.id.slice("site:".length).split("/");
   return (
-    <a href={hit.url} className={cls}>
-      {children}
-    </a>
-  );
-}
-
-function HitBody({
-  hit,
-  icon,
-  badge,
-  sub = hit.sub,
-  muted = false,
-}: {
-  hit: SearchHit;
-  icon: IconName;
-  badge?: ReactNode;
-  sub?: string;
-  muted?: boolean;
-}) {
-  return (
-    <>
-      <span
-        className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-item bg-surface-2",
-          muted ? "text-fg-subtle" : "text-fg-muted",
-        )}
-      >
-        {hit.logo ? (
-          <SiteLogo name={hit.title} logo={hit.logo} size={20} />
-        ) : (
-          <Icon name={icon} size={15} />
-        )}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span
-          className={cn("block truncate text-sm font-medium", muted ? "text-fg-muted" : "text-fg")}
-        >
-          {hit.title}
-        </span>
-        {sub && <span className="block truncate text-xs text-fg-subtle">{sub}</span>}
-      </span>
-      {badge}
-    </>
-  );
-}
-
-function Pill({ tone, children }: { tone: "accent" | "live" | "muted"; children: ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "shrink-0 rounded-full px-2 py-0.5 text-2xs font-medium tracking-wide whitespace-nowrap",
-        tone === "accent" && "bg-accent-soft text-accent-ink",
-        tone === "live" && "bg-surface-3 text-fg",
-        tone === "muted" && "border border-line text-fg-subtle",
-      )}
+    <Link
+      to="/sites/$slug"
+      params={{ slug }}
+      search={screen && part ? { part: `${screen}/${part}` } : {}}
+      className={ROW}
     >
-      {children}
+      <SiteLogo name={hit.title} logo={hit.logo} size={24} />
+      <RowText hit={hit} />
+    </Link>
+  );
+}
+
+function RowText({ hit }: { hit: SearchHit }) {
+  return (
+    <span className="min-w-0 flex-1">
+      <span className="block truncate text-ui font-medium text-fg">{hit.title}</span>
+      <span className="block truncate text-meta text-fg-subtle">{hit.sub}</span>
     </span>
   );
 }

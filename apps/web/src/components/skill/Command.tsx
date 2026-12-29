@@ -26,8 +26,8 @@ export function Command({ className }: { className?: string }) {
   const { copied, copy } = useSkillCommand();
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="flex h-14 items-center gap-3 rounded-full bg-surface-2 pr-2 pl-6">
-        <code className="min-w-0 flex-1 truncate font-mono text-meta text-fg" title={SKILL_COMMAND}>
+      <div className="flex min-h-14 items-center gap-3 rounded-[1.75rem] bg-surface-2 py-1.5 pr-2 pl-6">
+        <code className="min-w-0 flex-1 font-mono text-meta text-fg [overflow-wrap:anywhere]">
           {SKILL_COMMAND}
         </code>
         <button

@@ -1,10 +1,12 @@
 // Client-safe server functions for route loaders. The `.server.ts` imports are only referenced
 // inside handlers, which the Start compiler strips from the client bundle (RPC stubs remain).
+import type { CompareEntry } from "@cc/core";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
   type ChromeSummary,
+  type CompareHubSet,
   getCatalogNav,
   getChromeSummary,
   getCompareHubData,
@@ -14,10 +16,10 @@ import {
   getLibraryFacets,
   getPreviewsByIds,
   getRootShellData,
-  listCompareSets,
   listComponentTypes,
   listLibraries,
   type SearchHit,
+  type SearchKind,
   searchCatalog,
 } from "./catalog.server.ts";
 import { isDbConfigured } from "./db.server.ts";
@@ -137,12 +139,16 @@ export const fetchComponentTypePage = createServerFn({ method: "GET" })
 /** How many hits the shareable `/search` page shows (⌘K keeps its shorter list). */
 const SEARCH_PAGE_LIMIT = 40;
 
+/** What matched, in the shapes the cards on the other catalogue pages take. */
 export interface SearchPageData {
   q: string;
   dbConfigured: boolean;
-  results: SearchHit[];
-  /** Popular comparisons for the empty state (and the no-results state). */
-  popularSets: { type: string; label: string; libraryCount: number }[];
+  sets: CompareHubSet[];
+  components: CompareEntry[];
+  libraries: SearchHit[];
+  sites: SearchHit[];
+  /** Popular comparisons, for a page without a query or without a match. */
+  popular: CompareHubSet[];
 }
 
 /** `/search?q=` results, plus popular comparisons to jump into when the query is empty. */
@@ -150,17 +156,20 @@ export const fetchSearchResults = createServerFn({ method: "GET" })
   .validator(z.object({ q: z.string().max(200).default("") }))
   .handler(async ({ data }): Promise<SearchPageData> => {
     const q = data.q.trim().slice(0, 64);
-    const results = q ? await searchCatalog(q, SEARCH_PAGE_LIMIT) : [];
-    // Only the empty and no-match states show popular comparisons.
-    const sets = results.length ? [] : await listCompareSets();
+    const hits = q ? await searchCatalog(q, SEARCH_PAGE_LIMIT) : [];
+    const of = (kind: SearchKind) => hits.filter((h) => h.kind === kind);
+    const ids = (kind: SearchKind) => of(kind).map((h) => h.id.slice(kind.length + 1));
+    const [hub, components] = await Promise.all([
+      getCompareHubData(),
+      getPreviewsByIds(ids("component")),
+    ]);
     return {
       q,
       dbConfigured: isDbConfigured(),
-      results,
-      popularSets: sets.slice(0, 8).map((s) => ({
-        type: s.type,
-        label: s.label,
-        libraryCount: s.libraryCount,
-      })),
+      sets: ids("compare").flatMap((type) => hub.find((s) => s.type === type) ?? []),
+      components,
+      libraries: of("library"),
+      sites: of("site"),
+      popular: hits.length ? [] : hub.slice(0, 8),
     };
   });

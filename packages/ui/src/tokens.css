@@ -21,7 +21,7 @@
   /* Text */
   --fg: oklch(0.97 0.004 268);
   --fg-muted: oklch(0.77 0.01 268);
-  --fg-subtle: oklch(0.645 0.012 268); /* ≥ 4.5:1 on --surface */
+  --fg-subtle: oklch(0.685 0.012 268); /* APCA Lc 45 on --surface-2 */
   --fg-inverse: oklch(0.16 0.006 268);
 
   /* Lines are opaque and deliberate: a rule is either clearly there or not there at all. */
@@ -117,6 +117,12 @@
 }
 
 @custom-variant dark (&:where(:root:not([data-theme="light"]) *));
+/* Where a finger has to hit it: a touch screen, or a window no wider than one. 44px there. */
+@custom-variant touch {
+  @media (pointer: coarse), (width <= 48rem) {
+    @slot;
+  }
+}
 
 @theme inline {
   --color-bg: var(--bg);
