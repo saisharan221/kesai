@@ -20,7 +20,12 @@ try {
       timeout: 60_000,
     });
     if (!response?.ok()) throw new Error(`Badge page returned HTTP ${response?.status()}`);
-    await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+    // The live page has its own guide since December 2026. That one is hidden, so "before" is still
+    // the page without a guide and "after" is the page with this branch's.
+    await page.addStyleTag({
+      content: `html { scroll-behavior: auto !important; }
+        #badge-selection-guide:not([data-branch]) { display: none !important; }`,
+    });
     // Production HTML plus the exact server-rendered guide. This is a content-injection
     // layout check, not a claim that a preview deployment or the full app was tested.
     const about = page.locator("section").filter({
@@ -37,9 +42,6 @@ try {
       });
     });
     if ((await about.count()) !== 1) throw new Error("Expected one existing badge About section");
-    if ((await page.locator("#badge-selection-guide").count()) !== 0) {
-      throw new Error("Live page already has guidance; establish a new baseline before rerunning");
-    }
     const hero = page.getByRole("heading", { level: 1, name: "Badge", exact: true });
     const cta = page
       .locator('a[href="/compare/badge"]')
@@ -53,6 +55,7 @@ try {
     await about.evaluate(
       (element: HTMLElement, html: string) => {
         element.insertAdjacentHTML("beforeend", html);
+        element.lastElementChild?.setAttribute("data-branch", "");
       },
       renderToStaticMarkup(<BadgeSelectionGuide />),
     );
@@ -62,7 +65,7 @@ try {
       throw new Error(`Hero wrapping or CTA position changed at ${width}px`);
     }
     const overflow = await page
-      .locator("#badge-selection-guide")
+      .locator("#badge-selection-guide[data-branch]")
       .evaluate((element: HTMLElement) => element.scrollWidth > element.clientWidth);
     if (overflow) throw new Error(`Guide overflows at ${width}px`);
     await page.screenshot({ path: `${output}/${width}-after-top.png` });
@@ -75,7 +78,7 @@ try {
     JSON.stringify(
       {
         method:
-          "Live production CSS and DOM with exact SSR guide injected below existing About copy",
+          "Live production CSS and DOM (its own guide hidden) with exact SSR guide injected below existing About copy",
         limitation: "Not an application preview or post-deployment verification",
         checkedAt: new Date().toISOString(),
         results,
