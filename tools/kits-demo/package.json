@@ -10,7 +10,7 @@
   "scripts": {
     "sync": "bun run scripts/sync.ts",
     "dev": "bun run scripts/sync.ts && vite dev --port 3422",
-    "build": "bun run scripts/sync.ts && NODE_ENV=production vite build",
+    "build": "bun run scripts/sync.ts && NODE_ENV=production vite build && bun run scripts/notices.ts",
     "typecheck": "bun run scripts/sync.ts --all && tsc --noEmit",
     "test": "bun test scripts src/scenes",
     "posters": "bun run scripts/posters.ts",
