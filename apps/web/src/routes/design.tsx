@@ -12,7 +12,7 @@ import {
 } from "../components/run/index.ts";
 import { TELLS_PATH } from "../components/tells/groups.ts";
 import { OG_IMAGES } from "../lib/og-images.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { PARTS } from "../parts.gen.ts";
 
@@ -36,7 +36,15 @@ export const Route = createFileRoute("/design")({
       ...meta,
       links: [...meta.links, { rel: "stylesheet", href: runStylesheet }],
       scripts: [
-        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "How it works", path: "/design" }])),
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "TechArticle",
+            name: TITLE,
+            path: "/design",
+            description: DESCRIPTION,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "How it works", path: "/design" }]),
+        ]),
       ],
     };
   },

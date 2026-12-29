@@ -20,3 +20,4 @@ export {
 } from "drizzle-orm";
 export { type CreateDbOptions, type Database, openDb, withDbClient } from "./client.ts";
 export * from "./schema.ts";
+export { comparablePreview, shownPreview } from "./shown.ts";

@@ -133,6 +133,11 @@ describe("classifyType", () => {
     );
   });
 
+  it("leaves out previews filed under a type they are not, in their own library only", () => {
+    expect(isCompareExcluded({ name: "dock-text-demo" }, "text-effect", "eldoraui")).toBe(true);
+    expect(isCompareExcluded({ name: "dock-text-demo" }, "text-effect", "magicui")).toBe(false);
+  });
+
   it("prefers the name over the title, then falls back to the title", () => {
     expect(classifyType({ name: "toast", title: "Data table" })).toBe("toast");
     expect(classifyType({ name: "fancy-thing", title: "Shiny button" })).toBe("button");

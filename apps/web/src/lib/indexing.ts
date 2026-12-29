@@ -1,6 +1,12 @@
 /** Match the library detail route's existing preview threshold. */
 export const MIN_INDEXABLE_LIBRARY_PREVIEWS = 3;
 
+/** `/components/<type>` pages with fewer previews than this stay out of search and the sitemap. */
+export const MIN_INDEXABLE_TYPE_PREVIEWS = 3;
+
+/** With fewer libraries than this there is nothing to compare: the page stays up, unlisted. */
+export const MIN_COMPARED_LIBRARIES = 2;
+
 export interface SitemapEligibility {
   libraryPaths: ReadonlySet<string>;
   sitePaths: ReadonlySet<string>;

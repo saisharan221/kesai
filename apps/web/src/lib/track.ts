@@ -1,13 +1,11 @@
 // Pushes a named event to the GTM dataLayer. GTM forwards it to GA4, where it can be marked as a key
 // event. Consent Mode still applies: without analytics consent GA4 receives only cookieless pings.
 export type TrackEvent =
-  | "start_comparing"
-  | "browse_libraries"
   /** Any way of adding the MCP server: a copied command or prompt, or a one-click install link. */
   | "copy_mcp"
   /** The skill's install command. */
   | "copy_skill"
-  /** A part's or component's install command, or the prompt that asks an agent for it. */
+  /** A part or component taken away: its install command, its code, or the prompt that asks for it. */
   | "copy_part"
   /** The prompt of the run on /design. */
   | "copy_prompt"
@@ -22,13 +20,26 @@ export type Placement =
   | "home_closing"
   | "design"
   | "docs"
+  /** A preview card's own button, wherever the card is. */
+  | "card"
   | "component"
   | "compare"
   | "library"
   | "shortlist"
   | "teardown";
 
-export function track(event: TrackEvent, params: Record<string, string> = {}): void {
+/** The event for copying a snippet out of the docs, or null when it isn't about getting Kesai. */
+export function snippetEvent(code: string): TrackEvent | null {
+  if (/\bskills add\b/.test(code)) return "copy_skill";
+  // A command, a config file, or the bare address some clients ask for.
+  if (/\bmcp add\b|--add-mcp|\/mcp"|^https:\S+\/mcp$/.test(code.trim())) return "copy_mcp";
+  return null;
+}
+
+export function track(
+  event: TrackEvent,
+  params: { placement?: Placement } & Record<string, string> = {},
+): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });

@@ -26,18 +26,21 @@ import { Children, type ReactNode, useCallback, useEffect, useMemo, useRef, useS
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
+import { heldMode, type PreviewMode, stagePictures, stageTone } from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
+import { track } from "../lib/track.ts";
 import { ShortlistToggle } from "./ShortlistButton.tsx";
+import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
 import { encodeTheme, type PreviewTheme } from "./ThemePopover.tsx";
 import { ViewMenu } from "./ViewMenu.tsx";
 
-export type PreviewMode = "light" | "dark";
 export type SourceFilter = "all" | "registry" | "npm" | "html";
 
 export interface CompareState {
   view: CompareView;
-  mode: PreviewMode;
+  /** Undefined follows the page's theme. */
+  mode?: PreviewMode;
   filter: SourceFilter;
   only: boolean;
   pick: string[];
@@ -45,7 +48,6 @@ export interface CompareState {
 
 export const DEFAULT_COMPARE_STATE: CompareState = {
   view: "desktop",
-  mode: "light",
   filter: "all",
   only: false,
   pick: [],
@@ -124,6 +126,8 @@ export function CompareGrid({
     [stage, controlled, onStateChange],
   );
   const { view, mode, filter, only } = state;
+  const pageTheme = useDocumentTheme();
+  const dark = (mode ?? pageTheme) === "dark";
   const origin = originOf(previewOrigin);
 
   const [theme, setTheme] = useState<PreviewTheme | null>(null);
@@ -324,14 +328,12 @@ export function CompareGrid({
             {phoneToggle}
             <button
               type="button"
-              className={toggle(mode === "dark", "md", "max-sm:w-10 max-sm:px-0")}
-              aria-pressed={mode === "dark"}
+              className={toggle(dark, "md", "max-sm:w-10 max-sm:px-0")}
+              aria-pressed={dark}
               aria-label="Dark"
-              onClick={() => update({ mode: mode === "dark" ? "light" : "dark" })}
+              onClick={() => update({ mode: dark ? "light" : "dark" })}
               data-tip={
-                mode === "dark"
-                  ? "Back to each library's light mode"
-                  : "Show every preview in dark mode"
+                dark ? "Show every preview in light mode" : "Show every preview in dark mode"
               }
             >
               <Icon name="moon" size={15} />
@@ -404,6 +406,7 @@ export function CompareGrid({
             index={i}
             view={view}
             mode={mode}
+            pageTheme={pageTheme}
             reported={heights[`${e.id}:${view}`]}
             stageHeight={stageHeight}
             origin={origin}
@@ -721,7 +724,8 @@ interface TileProps {
   entry: CompareEntry;
   index: number;
   view: CompareView;
-  mode: PreviewMode;
+  mode: PreviewMode | undefined;
+  pageTheme: PreviewMode;
   /** Height the live frame last reported (logical px). Used only once the reader interacts. */
   reported?: number;
   /** The comparison's standard stage height (logical px); every tile uses it. */
@@ -739,6 +743,7 @@ function Tile({
   index,
   view,
   mode,
+  pageTheme,
   reported,
   stageHeight,
   origin,
@@ -770,7 +775,8 @@ function Tile({
   // in, or opens it): a frame booting up must never resize tiles and move the page under them.
   const [touched, setTouched] = useState(false);
 
-  const src = previewSrc(e.path, { mode, theme: themeParam });
+  const held = heldMode(e, mode);
+  const src = previewSrc(e.path, { mode: held ?? pageTheme, theme: themeParam });
   const canGoLive = Boolean(src && origin);
 
   const goLive = useCallback(
@@ -868,7 +874,9 @@ function Tile({
 
   const logical = VIEW_WIDTH[view];
   const scale = width ? Math.min(1, width / logical) : 1;
-  const thumb = view === "phone" ? e.thumbs.phone : e.thumbs[mode];
+  const pictures = stagePictures(e, view, held);
+  // Phone captures only come in light: their stage does too, until the preview itself is up.
+  const tone = stageTone(e, view === "phone" && !ready ? "light" : held);
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
   const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
   const own = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
@@ -899,6 +907,9 @@ function Tile({
   const headless = factsLine(e)[0];
   const openLicence = OPEN_LICENCE.test(e.licence);
 
+  const taken = () =>
+    track("copy_part", { part: e.id, placement: compact ? "shortlist" : "compare" });
+
   const copyCode = async () => {
     setCopying(true);
     try {
@@ -907,6 +918,7 @@ function Tile({
         bundleSource(creditOf(e), files, site.SITE_NAME, e.adapter === "html" ? "html" : "js"),
         "Code copied with credit",
       );
+      taken();
     } catch {
       toast("Couldn't load the code. Try the component page.");
     } finally {
@@ -917,6 +929,7 @@ function Tile({
   const copyInstall = async () => {
     if (!e.install) return;
     if (!(await copyText(e.install, "Install command copied"))) return;
+    taken();
     setCopiedInstall(true);
     clearTimeout(copiedTimer.current);
     copiedTimer.current = setTimeout(() => setCopiedInstall(false), 1600);
@@ -929,6 +942,7 @@ function Tile({
       githubRepo: site.GITHUB_REPO,
     });
     if (!(await copyText(prompt, "Agent prompt copied"))) return;
+    taken();
     if (POSTHOG_ENABLED) {
       posthog?.capture("agent_prompt_copied", {
         surface: "component_card",
@@ -992,17 +1006,10 @@ function Tile({
         ref={stageRef}
         className={cn(
           "relative overflow-hidden shadow-tile ring-1 ring-transparent transition-shadow duration-300 [container-type:inline-size] ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
-          // A light capture with no recorded tone sits on white, not letterboxed on the dark stage.
-          mode === "light" ? "bg-white" : "bg-stage",
+          tone.className,
           compact ? "rounded-tile" : "rounded-card",
         )}
-        // Painted in the preview's own background so the thumbnail and frame blend into the stage.
-        style={{
-          // Previews without a measured tone were captured on the theme's plain page colour.
-          backgroundColor:
-            e.tone?.[view === "phone" && !ready ? "light" : mode] ??
-            (mode === "dark" && view !== "phone" ? "#0a0a0a" : "#ffffff"),
-        }}
+        style={tone.style}
       >
         {/* Sets the stage height in the stage's width units (one standard height per comparison). */}
         <div
@@ -1010,30 +1017,33 @@ function Tile({
           className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
           style={{ height: scaled(stageH) }}
         />
-        {thumb ? (
+        {pictures.map((p) => (
           <img
-            src={thumb}
-            alt=""
-            loading={index < 4 ? "eager" : "lazy"}
+            key={p.src}
+            src={p.src}
+            alt={`${e.library} ${typeLabel.toLowerCase()}`}
+            // Lazy even at the top: the hidden theme's picture is then never downloaded.
+            loading="lazy"
+            fetchPriority={index < 4 ? "high" : "auto"}
             decoding="async"
             // Desktop cards are 2× captures; the intrinsic size reserves their ratio before load.
             {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
             draggable={false}
             className={cn(
-              "pointer-events-none absolute left-1/2 h-auto max-w-none -translate-x-1/2 select-none transition-opacity duration-300",
+              "pointer-events-none absolute left-1/2 h-auto max-w-none -translate-x-1/2 text-transparent select-none transition-opacity duration-300",
               ready ? "opacity-0" : "opacity-100",
+              p.className,
             )}
             style={{
               width: thumbWidthCss,
               top: topCss,
             }}
           />
-        ) : (
-          !live && (
-            <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
-              Preview loads on hover
-            </span>
-          )
+        ))}
+        {!pictures.length && !live && (
+          <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
+            Preview loads on hover
+          </span>
         )}
         {live && src && (
           <iframe
@@ -1156,7 +1166,7 @@ function Tile({
                 className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-2xs font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 <Icon
-                  name={copiedPrompt ? "check" : "sparkle"}
+                  name={copiedPrompt ? "check" : "copy"}
                   size={12}
                   className={cn(copiedPrompt && "text-accent-ink")}
                 />
@@ -1185,7 +1195,7 @@ function Tile({
                 className={button("secondary", "sm", "w-full")}
                 data-tip="Paste into Claude Code, Cursor or any coding agent"
               >
-                <Icon name={copiedPrompt ? "check" : "sparkle"} size={13} />
+                <Icon name={copiedPrompt ? "check" : "copy"} size={13} />
                 {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
               </button>
             </div>

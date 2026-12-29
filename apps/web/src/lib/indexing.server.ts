@@ -1,6 +1,16 @@
 import { isCompareExcluded } from "@cc/core";
 import { isLegacyPart } from "@cc/core/sites";
-import { and, compareSets, count, eq, previews, siteParts, siteScreens, sites } from "@cc/db";
+import {
+  and,
+  comparablePreview,
+  count,
+  eq,
+  previews,
+  shownPreview,
+  siteParts,
+  siteScreens,
+  sites,
+} from "@cc/db";
 import { getComparePageData } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
 import {
@@ -19,18 +29,11 @@ export function getComparisonPageForRoute(type: string) {
     () => getComparePageData(type),
     () =>
       withDb(async (db) => {
-        const [sets, rows] = await Promise.all([
-          db
-            .select({ type: compareSets.type })
-            .from(compareSets)
-            .where(eq(compareSets.type, type))
-            .limit(1),
-          db
-            .select({ name: previews.itemName, title: previews.title, lib: previews.librarySlug })
-            .from(previews)
-            .where(eq(previews.componentType, type)),
-        ]);
-        return sets.length > 0 || rows.some((row) => !isCompareExcluded(row, type, row.lib));
+        const rows = await db
+          .select({ name: previews.itemName, title: previews.title, lib: previews.librarySlug })
+          .from(previews)
+          .where(and(eq(previews.componentType, type), comparablePreview()));
+        return rows.some((row) => !isCompareExcluded(row, type, row.lib));
       }),
   );
 }
@@ -49,6 +52,7 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
         db
           .select({ slug: previews.librarySlug, n: count() })
           .from(previews)
+          .where(shownPreview())
           .groupBy(previews.librarySlug),
         db
           .select({ slug: sites.slug, part: siteParts })

@@ -226,11 +226,14 @@ export interface ClassifiableItem {
 export const ICON_PACK_LIBRARIES: ReadonlySet<string> = new Set([
   "animateicons",
   "coolicons",
+  "doodle-icons",
   "heroicons-animated",
   "hugeicons-animated",
   "iconaut",
+  "keyline",
   "logoforge",
   "lucide-animated",
+  "pixilui-icons",
   "svgl",
   "vadivam",
 ]);
@@ -299,7 +302,39 @@ export function isVideoLightboxItem(item: ClassifiableItem): boolean {
   );
 }
 
-/** True when a preview should be excluded from component-type comparisons (icon/logo packs, standalone icons, video lightboxes in dialog). */
+/**
+ * Previews whose name files them under a type they are not: a hero called "command center", a dock
+ * with "text" in its name. They keep their own page and stay on their library's page.
+ */
+export const MISFILED_PREVIEWS: ReadonlySet<string> = new Set([
+  "astryx/example-nav-icon-basic",
+  "brainless/claude-header",
+  "brainless/codex-header",
+  "brainless/grok-header",
+  "bundui/alert-with-action-button",
+  "bundui/card-with-footer",
+  "bundui/card-with-header",
+  "calmui/empty-06",
+  "diceui/segmented-input-demo",
+  "eldoraui/card-flip-hover-demo",
+  "eldoraui/dock-text-demo",
+  "eldoraui/dock-text-demo-2",
+  "fancy-ui/bg-falling-stars",
+  "gooseui/github-stars",
+  "microkit/spotlight-indicator",
+  "motiq/deployment-command-center",
+  "motiq/live-data-command-hero",
+  "ncdai/code-block-command",
+  "shadcn-space/orbiting-circles-03",
+  "shadcn-space/radio-group-04",
+  "shadcn-space/radio-group-10",
+  "shadcnui-blocks/empty-06",
+  "uiable/breadcrumb-page-header",
+  "uiable/button-group-qty-select",
+  "uiable/calendar-range",
+]);
+
+/** True when a preview should be excluded from component-type comparisons (icon/logo packs, standalone icons, misfiled previews, video lightboxes in dialog). */
 export function isCompareExcluded(
   item: ClassifiableItem,
   type: string,
@@ -307,6 +342,7 @@ export function isCompareExcluded(
 ): boolean {
   if (isIconPackLibrary(librarySlug)) return true;
   if (isStandaloneIconItem(item)) return true;
+  if (librarySlug && MISFILED_PREVIEWS.has(`${librarySlug}/${item.name}`)) return true;
   if (type === "dialog" && isVideoLightboxItem(item)) return true;
   return false;
 }

@@ -25,7 +25,8 @@ import {
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
-import { comparisonMetadata } from "../../lib/compare-metadata.ts";
+import { comparisonFacts, comparisonMetadata } from "../../lib/compare-metadata.ts";
+import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
@@ -37,6 +38,7 @@ import {
 import { site } from "../../lib/site.ts";
 import { fetchSeenIn } from "../../lib/sites.functions.ts";
 import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 // Keep canonical URLs clean: default-valued params are omitted from the URL.
 const SEARCH_DEFAULTS = compareSearchSchema.parse({});
@@ -78,7 +80,14 @@ export const Route = createFileRoute("/compare/$type")({
       scripts.push(jsonLdScript(itemListOf(title, page.entries)));
     }
     return {
-      ...seo({ siteUrl: site.SITE_URL, siteName: site.SITE_NAME, title, description, path }),
+      ...seo({
+        siteUrl: site.SITE_URL,
+        siteName: site.SITE_NAME,
+        title,
+        description,
+        path,
+        noindex: Boolean(page) && libCount < MIN_COMPARED_LIBRARIES,
+      }),
       scripts,
     };
   },
@@ -222,6 +231,7 @@ function CompareType() {
       githubRepo: site.GITHUB_REPO,
     });
     copyText(prompt, `Agent prompt copied for ${label}`);
+    track("copy_part", { part: type, placement: "compare" });
     setCopiedPrompt(true);
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
@@ -294,7 +304,7 @@ function CompareType() {
               className={button("secondary", "md")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+              <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
               {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
             </button>
           )}
@@ -302,19 +312,21 @@ function CompareType() {
         {libCount > 0 && (
           <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-meta">
             <div className="flex items-center gap-2.5">
-              <span className="flex -space-x-2" aria-hidden="true">
-                {marks.map((e) => (
-                  <img
-                    key={e.lib}
-                    src={e.logo ?? ""}
-                    alt=""
-                    width={24}
-                    height={24}
-                    className={cn(avatar, "size-6")}
-                    title={e.library}
-                  />
-                ))}
-              </span>
+              {marks.length > 0 && (
+                <span className="flex -space-x-2" aria-hidden="true">
+                  {marks.map((e) => (
+                    <img
+                      key={e.lib}
+                      src={e.logo ?? ""}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className={cn(avatar, "size-6")}
+                      title={e.library}
+                    />
+                  ))}
+                </span>
+              )}
               <dt className="sr-only">Libraries</dt>
               <dd className="text-fg-muted">
                 <span className="font-medium text-fg tabular-nums">{libCount}</span> libraries
@@ -375,10 +387,7 @@ function CompareType() {
               About this comparison
             </h2>
             <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
-              <p>
-                {entries.length} {label.toLowerCase()} entries from {libCount} libraries, each
-                rendered from its own source in its own default styling.
-              </p>
+              <p>{comparisonFacts(label, entries).join(" ")}</p>
               <p>
                 Entries are ordered featured first, then by registry ranking, then by name, with
                 retro and novelty styles after the rest. We never rank by taste. Copied code always

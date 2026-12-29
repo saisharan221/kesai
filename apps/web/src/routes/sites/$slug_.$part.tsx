@@ -26,6 +26,7 @@ import { fetchSitePage } from "../../lib/sites.functions.ts";
 import type { PartView } from "../../lib/sites.server.ts";
 import { captureDate, partSlug, sitePath } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -149,6 +150,7 @@ function PartPage() {
               part,
             });
             if (!(await copyText(prompt, "Prompt copied"))) return;
+            track("copy_part", { part: `${s.slug}/${part.key}`, placement: "teardown" });
             if (POSTHOG_ENABLED) {
               posthog?.capture("agent_prompt_copied", {
                 surface: "site_inspector",

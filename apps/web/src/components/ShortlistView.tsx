@@ -21,6 +21,7 @@ import {
 import type { SavedShortlist } from "../lib/shortlists.server.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
+import { track } from "../lib/track.ts";
 import { CompareGrid } from "./CompareGrid.tsx";
 import { switchTrack } from "./ThemePopover.tsx";
 
@@ -163,6 +164,7 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
               className={button("secondary", "md")}
               onClick={() => {
                 copyText(installs, `${entries.length} install commands copied`);
+                track("copy_part", { placement: "shortlist" });
                 if (POSTHOG_ENABLED) {
                   posthog?.capture("shortlist_install_commands_copied", {
                     component_count: entries.length,
@@ -187,6 +189,7 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
                   }),
                   "Agent prompt copied",
                 );
+                track("copy_part", { placement: "shortlist" });
                 if (POSTHOG_ENABLED) {
                   posthog?.capture("agent_prompt_copied", {
                     surface: "shortlist",
@@ -196,7 +199,7 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
               }}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name="sparkle" size={15} />
+              <Icon name="copy" size={15} />
               Copy agent prompt
             </button>
             <button

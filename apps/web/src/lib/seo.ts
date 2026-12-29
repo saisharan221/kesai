@@ -42,6 +42,8 @@ export interface SeoInput {
     section?: string | null;
     tags?: string[];
   };
+  /** Keep the page out of search results. Its links still count, and so does the page for people. */
+  noindex?: boolean;
 }
 
 interface MetaTag {
@@ -63,6 +65,7 @@ export function seo({
   imageHeight,
   type = "website",
   article,
+  noindex = false,
 }: SeoInput) {
   const url = canonicalUrl(siteUrl, path);
   const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
@@ -109,6 +112,7 @@ export function seo({
     if (article.section) meta.push({ property: "article:section", content: article.section });
     for (const tag of article.tags ?? []) meta.push({ property: "article:tag", content: tag });
   }
+  if (noindex) meta.push({ name: "robots", content: "noindex, follow" });
   return { meta, links: [{ rel: "canonical", href: url }] };
 }
 
@@ -176,6 +180,33 @@ export function identityJsonLd(input: IdentityInput): JsonLd[] {
       publisher: { "@id": `${url}#organization` },
     },
   ];
+}
+
+export interface WebPageInput {
+  type: "AboutPage" | "Blog" | "CollectionPage" | "TechArticle" | "WebPage";
+  name: string;
+  path: string;
+  description?: string;
+}
+
+/** What a page is, tied to the site and product that `identityJsonLd` describes on the home page. */
+export function webPageJsonLd(
+  siteUrl: string,
+  { type, name, path, description }: WebPageInput,
+): JsonLd {
+  const root = canonicalUrl(siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    ...(type === "TechArticle" ? { headline: name } : { name }),
+    url: canonicalUrl(siteUrl, path),
+    ...(description ? { description } : {}),
+    isPartOf: { "@id": `${root}#website` },
+    publisher: { "@id": `${root}#organization` },
+    ...(type === "AboutPage" || type === "TechArticle"
+      ? { about: { "@id": `${root}#software` } }
+      : {}),
+  };
 }
 
 export function breadcrumbJsonLd(

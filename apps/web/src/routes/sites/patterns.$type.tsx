@@ -1,7 +1,7 @@
 // One component type across real products: every product's version, one row each, with its
 // keyboard score, the product's licence and the kit when there is one. The library side of the
 // same type is /compare/<type>; each page links to the other.
-import { typeLabel } from "@cc/core";
+import { typeLabel, withArticle } from "@cc/core";
 import { Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/sites/patterns/$type")({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
         title: title(label, loaderData?.rows.length ?? 2),
-        description: `How real open-source products build a ${label.toLowerCase()}: each one's keyboard checks, licence and installable kit, side by side.`,
+        description: `How real open-source products build ${withArticle(label.toLowerCase())}: each one's keyboard checks, licence and installable kit, side by side.`,
         path,
       }),
       scripts: [

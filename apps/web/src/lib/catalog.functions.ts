@@ -12,7 +12,6 @@ import {
   getComponentTypePageData,
   getLibraryDetail,
   getLibraryFacets,
-  getOverviewStats,
   getPreviewsByIds,
   getRootShellData,
   listCompareSets,
@@ -28,16 +27,6 @@ import { previewIdsInput } from "./schemas.ts";
 import { countTeardowns } from "./sites.server.ts";
 
 const slugSchema = z.string().trim().min(1).max(200);
-
-export const fetchOverview = createServerFn({ method: "GET" }).handler(async () => ({
-  dbConfigured: isDbConfigured(),
-  stats: await getOverviewStats(),
-}));
-
-export const fetchCompareSets = createServerFn({ method: "GET" }).handler(async () => ({
-  dbConfigured: isDbConfigured(),
-  sets: await listCompareSets(),
-}));
 
 export const fetchComparePage = createServerFn({ method: "GET" })
   .validator(z.object({ type: slugSchema }))

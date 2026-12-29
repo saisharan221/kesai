@@ -4,10 +4,13 @@ import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
+import { pictureOf } from "../lib/collage.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText } from "../lib/store.ts";
+import { track } from "../lib/track.ts";
 import { LibMark } from "./CompareGrid.tsx";
+import { PreviewPicture } from "./PreviewPicture.tsx";
 
 /** One previewed component in a grid: its thumbnail, library, title, and 1-click agent prompt. */
 export function PreviewCard({
@@ -31,6 +34,7 @@ export function PreviewCard({
       githubRepo: site.GITHUB_REPO,
     });
     copyText(prompt, `Agent prompt copied for ${e.library} ${e.title}`);
+    track("copy_part", { part: e.id, placement: "card" });
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 1800);
@@ -43,12 +47,7 @@ export function PreviewCard({
     }
   };
 
-  const toneStyle = e.tone
-    ? ({ "--tone-dark": e.tone.dark, "--tone-light": e.tone.light } as Record<string, string>)
-    : undefined;
-  // The card image is already 16:10 with the component centred; the plain thumbnail is cropped
-  // to the component, so a short one (a marquee, a ticker) would be blown up to fill the tile.
-  const image = e.thumbs.card || e.thumbs.light;
+  const picture = pictureOf(e);
   return (
     <div className="group flex min-w-0 flex-col gap-3.5 rounded-card">
       <Link
@@ -56,20 +55,13 @@ export function PreviewCard({
         params={{ lib: e.lib, _splat: e.item }}
         className="block rounded-card outline-none"
       >
-        <div
-          className="tone-stage relative aspect-[16/10] overflow-hidden rounded-card bg-stage shadow-tile ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-lift group-hover:ring-line-strong group-focus-visible:ring-2 group-focus-visible:ring-accent group-active:translate-y-0 group-active:shadow-tile motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-          style={toneStyle}
-        >
-          {image ? (
-            <img
-              src={image}
+        <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-stage shadow-tile ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-lift group-hover:ring-line-strong group-focus-visible:ring-2 group-focus-visible:ring-accent group-active:translate-y-0 group-active:shadow-tile motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+          {picture.light ? (
+            <PreviewPicture
+              picture={picture}
               alt={`${e.library} ${e.title}`}
-              loading={eager ? "eager" : "lazy"}
-              fetchPriority={eager ? "high" : "auto"}
-              decoding="async"
-              width={1280}
-              height={800}
-              className={`size-full object-cover text-transparent ${e.thumbs.card ? "" : "object-top"}`}
+              eager={eager}
+              className="size-full"
             />
           ) : (
             <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
@@ -104,7 +96,7 @@ export function PreviewCard({
           className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 text-2xs font-medium text-fg-muted ring-1 ring-line/70 transition-colors hover:bg-surface-2 hover:text-fg"
         >
           <Icon
-            name={copied ? "check" : "sparkle"}
+            name={copied ? "check" : "copy"}
             size={12}
             className={cn(copied && "text-accent-ink")}
           />

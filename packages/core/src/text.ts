@@ -98,6 +98,34 @@ export function displayTitle(raw: string | null | undefined, item: string): stri
   return title.charAt(0).toUpperCase() + title.slice(1);
 }
 
+/** "a slider", "an accordion". */
+export function withArticle(noun: string): string {
+  return `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+}
+
+/**
+ * Display titles for one library's items, told apart where two come out the same: its fourth and
+ * fifth globe demos are "Cobe globe 4" and "Cobe globe 5". Returns id → title.
+ */
+export function distinctTitles(
+  items: readonly { id: string; item: string; title: string | null }[],
+): Map<string, string> {
+  const plain = new Map(items.map((x) => [x.id, displayTitle(x.title, x.item)]));
+  const uses = countBy([...plain.values()], (title) => title);
+  const out = new Map<string, string>();
+  const taken = new Set<string>();
+  for (const x of items) {
+    const title = plain.get(x.id) ?? x.item;
+    const number = x.item.match(/(\d+)$/)?.[1];
+    let name = (uses.get(title) ?? 0) > 1 && number ? `${title} ${Number(number)}` : title;
+    if (taken.has(name))
+      name = x.item.replace(/[-_/]+/g, " ").replace(/^./, (c) => c.toUpperCase());
+    taken.add(name);
+    out.set(x.id, name);
+  }
+  return out;
+}
+
 /** The minimum a preview needs for `uniqueTitles`. */
 export interface TitledItem {
   id: string;

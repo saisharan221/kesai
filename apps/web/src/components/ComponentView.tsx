@@ -14,16 +14,12 @@ import {
 import { button, cn, Icon, iconButton, toggle } from "@cc/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
+import { heldMode, type PreviewMode, stagePictures, stageTone } from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
 import { copyText, toast } from "../lib/store.ts";
-import {
-  creditOf,
-  LiveCue,
-  loadSourceFiles,
-  type PreviewMode,
-  previewSrc,
-  useStalled,
-} from "./CompareGrid.tsx";
+import { track } from "../lib/track.ts";
+import { creditOf, LiveCue, loadSourceFiles, previewSrc, useStalled } from "./CompareGrid.tsx";
+import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
 
 type Tab = "preview" | "code";
 
@@ -33,10 +29,12 @@ const TABS: { value: Tab; label: string; icon: "eye" | "code" }[] = [
 ];
 
 export function ComponentView({ entry: e }: { entry: CompareEntry }) {
+  const pageTheme = useDocumentTheme();
   const [tab, setTab] = useState<Tab>("preview");
   const [view, setView] = useState<CompareView>("desktop");
-  // Light previews by default: the components bring the colour to the dark chrome.
-  const [mode, setMode] = useState<PreviewMode>("light");
+  const [picked, setPicked] = useState<PreviewMode>();
+  const held = heldMode(e, picked);
+  const mode = held ?? pageTheme;
   const [nonce, setNonce] = useState(0);
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -117,13 +115,16 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
 
   const logical = VIEW_WIDTH[view];
   const scale = width ? Math.min(1, (width - 32) / logical) : 1;
-  const stageHeight = Math.round(
-    Math.min(FRAME_HEIGHT, Math.max(MIN_STAGE + 140, height + 120)) * scale,
-  );
+  // The stage is sized in CSS, against its own width, so the server's page already has the
+  // geometry the running one ends up with: nothing moves when the scripts arrive.
+  const scaled = (px: number) => `min(${px}px, (100cqw - 32px) * ${(px / logical).toFixed(4)})`;
+  const stageHeight = Math.min(FRAME_HEIGHT, Math.max(MIN_STAGE + 140, height + 120));
+  const top = `max(16px, ${scaled(Math.round((stageHeight - height) / 2))})`;
   const src = previewSrc(e.path, { mode, r: nonce ? String(nonce) : null });
   const openHref = previewSrc(e.path, { mode });
-  const top = Math.max(16, Math.round((stageHeight - height * scale) / 2));
-  const thumb = view === "phone" ? e.thumbs.phone : e.thumbs[mode];
+  const pictures = stagePictures(e, view, held);
+  // Phone captures only come in light: their stage does too, until the preview itself is up.
+  const tone = stageTone(e, view === "phone" && !ready ? "light" : held);
 
   const copyAll = async () => {
     try {
@@ -131,6 +132,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
         bundleSource(credit, await loadFiles(), site.SITE_NAME, lang),
         "Code copied with credit",
       );
+      track("copy_part", { part: e.id, placement: "component" });
     } catch {
       toast("Couldn't load the code.");
     }
@@ -177,7 +179,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
               aria-pressed={mode === "dark"}
               aria-label="Dark preview"
               data-tip={mode === "dark" ? "Dark preview on" : "Dark preview"}
-              onClick={() => setMode(mode === "dark" ? "light" : "dark")}
+              onClick={() => setPicked(mode === "dark" ? "light" : "dark")}
             >
               <Icon name="moon" size={16} />
             </button>
@@ -218,27 +220,38 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
         )}
       </div>
 
-      <div ref={stageRef} className={cn(tab !== "preview" && "hidden")}>
+      <div
+        ref={stageRef}
+        className={cn("[container-type:inline-size]", tab !== "preview" && "hidden")}
+      >
         <div
-          className="group/stage relative overflow-hidden rounded-stage bg-stage shadow-tile transition-[height] duration-300 ease-out motion-reduce:transition-none"
-          style={{ height: stageHeight || 420, backgroundColor: e.tone?.[mode] }}
+          className={cn(
+            "group/stage relative overflow-hidden rounded-stage shadow-tile transition-[height] duration-300 ease-out motion-reduce:transition-none",
+            tone.className,
+          )}
+          style={{ ...tone.style, height: scaled(stageHeight) }}
         >
-          {thumb && (
+          {pictures.map((p) => (
             <img
-              src={thumb}
-              alt=""
+              key={p.src}
+              src={p.src}
+              alt={`${e.library} ${e.title}`}
+              // Lazy, so the hidden theme's picture is never downloaded; first in line all the same.
+              loading="lazy"
+              fetchPriority="high"
               decoding="async"
               className={cn(
-                "pointer-events-none absolute left-1/2 max-w-none -translate-x-1/2 transition-opacity duration-300",
+                "pointer-events-none absolute left-1/2 max-w-none -translate-x-1/2 text-transparent transition-opacity duration-300",
                 ready ? "opacity-0" : "opacity-100",
+                p.className,
               )}
               style={{
                 top,
-                width: view === "phone" ? logical * scale : THUMB_CAPTURE_WIDTH * scale,
+                width: scaled(view === "phone" ? logical : THUMB_CAPTURE_WIDTH),
               }}
             />
-          )}
-          {!src && !thumb && (
+          ))}
+          {!src && !pictures.length && (
             <p className="absolute inset-0 flex items-center justify-center text-sm text-fg-subtle">
               No live preview for this component yet.
             </p>
@@ -324,9 +337,10 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
                     className={iconButton("secondary", "sm", "absolute top-4 right-4")}
                     aria-label="Copy this file with credit"
                     title="Copy this file"
-                    onClick={() =>
-                      copyText(`${header}\n${current.content}`, "File copied with credit")
-                    }
+                    onClick={() => {
+                      copyText(`${header}\n${current.content}`, "File copied with credit");
+                      track("copy_part", { part: e.id, placement: "component" });
+                    }}
                   >
                     <Icon name="copy" size={15} />
                   </button>

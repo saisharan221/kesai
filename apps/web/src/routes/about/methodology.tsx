@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fetchChromeSummary } from "../../lib/catalog.functions.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
 
@@ -13,6 +13,8 @@ const SECTIONS = [
   { id: "corrections", title: "Corrections and opt-out" },
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
+const TITLE = "How previews are made";
+const DESCRIPTION = `How ${site.SITE_NAME} lists libraries, builds live previews from source, measures facts, orders entries and handles licences.`;
 
 export const Route = createFileRoute("/about/methodology")({
   loader: () => fetchChromeSummary(),
@@ -20,17 +22,23 @@ export const Route = createFileRoute("/about/methodology")({
     ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "How previews are made",
-      description: `How ${site.SITE_NAME} lists libraries, builds live previews from source, measures facts, orders entries and handles licences.`,
+      title: TITLE,
+      description: DESCRIPTION,
       path: "/about/methodology",
     }),
     scripts: [
-      jsonLdScript(
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "TechArticle",
+          name: TITLE,
+          path: "/about/methodology",
+          description: DESCRIPTION,
+        }),
         breadcrumbJsonLd(site.SITE_URL, [
           { name: "About", path: "/about" },
-          { name: "How previews are made", path: "/about/methodology" },
+          { name: TITLE, path: "/about/methodology" },
         ]),
-      ),
+      ]),
     ],
   }),
   component: MethodologyPage,
@@ -129,6 +137,11 @@ function MethodologyPage() {
             Passing previews get light, dark and phone thumbnails, and are served from a separate
             origin inside sandboxed frames, so one library's CSS can never affect another.
           </li>
+          <li>
+            A preview that runs but shows almost nothing, such as a menu with no content in it,
+            stays out of our lists and comparisons until a new build shows more. Icons, and
+            components filed under the wrong type, stay out of comparisons too.
+          </li>
         </ol>
         {data.previewCount > 0 && (
           <p className="mt-4">
@@ -163,7 +176,8 @@ function MethodologyPage() {
           Featured libraries first, then by ranking score, then alphabetically. The ranking score
           combines the shadcn index ranking, GitHub stars (logarithmic), the number of items, and
           recent activity, with a penalty for archived repositories. Featuring is a curation list
-          that is never paid for. We never rank by taste.
+          that is never paid for. We never rank by taste. The pictures on the overview pages are
+          picked by hand, but they don't change the order inside a comparison.
         </p>
 
         <h2 id="licences" className={h2}>

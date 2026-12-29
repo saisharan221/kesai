@@ -48,7 +48,7 @@ function Mock({ on }: { on: ReadonlySet<TellSwitch["id"]> }) {
         </div>
         <span className="ai-button">
           <span className="ai-button-long">
-            <Icon name="sparkle" size={15} />
+            <Icon name="copy" size={15} />
             Create a new invoice
           </span>
           <span className="ai-button-short">New invoice</span>

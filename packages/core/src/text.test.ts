@@ -3,6 +3,7 @@ import {
   capText,
   compactNumber,
   displayTitle,
+  distinctTitles,
   domainOf,
   humanizeSlug,
   stripEmoji,
@@ -10,6 +11,7 @@ import {
   typeLabel,
   uniqueTitle,
   uniqueTitles,
+  withArticle,
 } from "./text.ts";
 import { compareSearchSchema } from "./types.ts";
 
@@ -37,7 +39,7 @@ describe("@cc/core", () => {
   it("validates compare search params with safe defaults", () => {
     expect(compareSearchSchema.parse({})).toEqual({
       view: "desktop",
-      mode: "light",
+      mode: undefined,
       filter: "all",
       only: false,
     });
@@ -77,6 +79,44 @@ describe("capText / domainOf", () => {
   it("extracts domains", () => {
     expect(domainOf("https://www.magicui.design/docs")).toBe("magicui.design");
     expect(domainOf("not a url")).toBe("not a url");
+  });
+});
+
+describe("withArticle", () => {
+  it("goes by the first letter", () => {
+    expect(withArticle("slider")).toBe("a slider");
+    expect(withArticle("accordion")).toBe("an accordion");
+    expect(withArticle("Input")).toBe("an Input");
+  });
+});
+
+describe("distinctTitles", () => {
+  const titles = (items: { item: string; title: string | null }[]) => [
+    ...distinctTitles(items.map((x) => ({ ...x, id: x.item }))).values(),
+  ];
+
+  it("numbers the ones a library has several of, by the library's own number", () => {
+    expect(
+      titles([
+        { item: "cobe-globe-demo", title: "cobe-globe-demo" },
+        { item: "cobe-globe-demo-4", title: "cobe-globe-demo-4" },
+        { item: "content-07", title: "Content 07" },
+        { item: "content-12", title: "Content 12" },
+      ]),
+    ).toEqual(["Cobe globe", "Cobe globe 4", "Content 7", "Content 12"]);
+  });
+
+  it("leaves a title alone when nothing else has it", () => {
+    expect(titles([{ item: "button-1", title: "Button 1" }])).toEqual(["Button"]);
+  });
+
+  it("falls back to the item's own name", () => {
+    expect(
+      titles([
+        { item: "card", title: "Card" },
+        { item: "card-with-header", title: "Card" },
+      ]),
+    ).toEqual(["Card", "Card with header"]);
   });
 });
 

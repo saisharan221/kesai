@@ -11,7 +11,13 @@ import {
 } from "../../components/BlogCards.tsx";
 import { fetchBlogIndex } from "../../lib/blog.functions.ts";
 import { BLOG_DESCRIPTION } from "../../lib/blog.ts";
-import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import {
+  breadcrumbJsonLd,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import type { BlogIndexData } from "../../lib/wordpress.server.ts";
 
@@ -52,7 +58,15 @@ export const Route = createFileRoute("/blog/")({
     if (category || page > 1) head.meta.push({ name: "robots", content: "noindex, follow" });
     const posts = loaderData?.posts ?? [];
     const scripts = [
-      jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Blog", path: "/blog" }])),
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "Blog",
+          name: `${site.SITE_NAME} Blog`,
+          path: "/blog",
+          description: BLOG_DESCRIPTION,
+        }),
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "Blog", path: "/blog" }]),
+      ]),
     ];
     if (posts.length) {
       scripts.push(

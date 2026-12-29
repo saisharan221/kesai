@@ -23,7 +23,7 @@ export interface CompareEntry {
   path: string;
   sourceFile: string;
   /** `card` is the 16:10 grid image: the component centred on its stage, not a cropped strip. */
-  thumbs: { light: string; dark: string; phone: string; card?: string };
+  thumbs: { light: string; dark: string; phone: string; card?: string; cardDark?: string };
   height: { desktop: number; phone: number };
   featured: boolean;
   /** Thumbnail shows the open state; the live preview opens itself to match (desktop view). */
@@ -32,7 +32,7 @@ export interface CompareEntry {
    * Where the component sits in the desktop thumbnail (open state when `autoOpen`), in capture px.
    * Tiles centre this box, so every library's component lands in the same place.
    */
-  content?: { top: number; height: number };
+  content?: { top: number; height: number; width?: number };
   tone?: { light: string; dark: string };
   logo?: string | null;
 }
@@ -111,8 +111,8 @@ export function contentOffset(
 }
 
 /** "1 file", "3 files". */
-export function plural(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
+export function plural(n: number, word: string, many = `${word}s`): string {
+  return `${n} ${n === 1 ? word : many}`;
 }
 
 /** The one-line facts summary shown on every tile (primitives · files · packages). */

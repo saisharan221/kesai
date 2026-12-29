@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { comparisonMetadata } from "./compare-metadata.ts";
+import { comparisonFacts, comparisonMetadata, componentTypeMetadata } from "./compare-metadata.ts";
 
 const accordion = {
   type: "accordion",
@@ -30,7 +30,7 @@ describe("comparisonMetadata", () => {
       libraryCount: 1,
       entries: [{ library: "shadcn/ui" }],
     });
-    expect(result.title).toBe("Accordion: 1 libraries compared live");
+    expect(result.title).toBe("Accordion: 1 library compared live");
     expect(result.description).not.toContain("alternatives");
   });
 
@@ -41,11 +41,95 @@ describe("comparisonMetadata", () => {
     });
   });
 
-  it("keeps other component comparison metadata unchanged", () => {
+  it("names the libraries a comparison leads with", () => {
     expect(comparisonMetadata({ ...accordion, type: "tabs", label: "Tabs" })).toEqual({
       title: "Tabs: 2 libraries compared live",
       description:
-        "2 tabs components from different libraries, live and side by side, with licence, install command and measured facts for each.",
+        "Tabs components from shadcn/ui and Mantine, live and side by side. Licence, install command and measured size for each.",
     });
+    const many = ["shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui", "HeroUI"];
+    expect(
+      comparisonMetadata({
+        type: "tabs",
+        label: "Tabs",
+        libraryCount: 5,
+        entries: many.map((library) => ({ library })),
+      }).description,
+    ).toStartWith("Tabs components from shadcn/ui, Mantine, Ant Design and 2 more,");
+  });
+});
+
+describe("componentTypeMetadata", () => {
+  it("counts every library, also those past the loaded entries", () => {
+    expect(
+      componentTypeMetadata({
+        type: "slider",
+        label: "Slider",
+        previewCount: 50,
+        libraryCount: 39,
+        entries: ["shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui"].map((library) => ({
+          library,
+        })),
+      }),
+    ).toEqual({
+      title: "Slider components from 39 libraries",
+      description:
+        "50 slider components from shadcn/ui, Mantine, Ant Design and 36 more, running live. Open one for its install command, source and licence.",
+    });
+  });
+
+  it("reads right for a type with one component", () => {
+    expect(
+      componentTypeMetadata({
+        type: "footer",
+        label: "Footer",
+        previewCount: 1,
+        libraryCount: 1,
+        entries: [{ library: "Fancy" }],
+      }),
+    ).toEqual({
+      title: "Footer components",
+      description:
+        "1 footer component from Fancy, running live. Open one for its install command, source and licence.",
+    });
+  });
+});
+
+describe("comparisonFacts", () => {
+  const entry = (
+    library: string,
+    primitives: string[],
+    sizeKB: number | null,
+    licence = "MIT",
+  ) => ({
+    library,
+    facts: { primitives, engines: [], packages: [], versions: {}, filesAdded: 1 },
+    sizeKB,
+    licence,
+  });
+
+  it("says what the entries share and where they differ", () => {
+    expect(
+      comparisonFacts("Slider", [
+        entry("shadcn/ui", ["Radix"], 61),
+        entry("coss ui", ["Base UI"], 74),
+        entry("Kibo UI", ["Radix"], null),
+        entry("Bencho", [], 48.2, "Proprietary"),
+      ]),
+    ).toEqual([
+      "4 slider previews from shadcn/ui, coss ui, Kibo UI and Bencho, each rendered from its own source in its default styling.",
+      "Radix is the most common base, in 2 of them; 1 uses no headless library.",
+      "Gzipped, the previews run from 48.2 KB (Bencho) to 74 KB (coss ui).",
+      "3 of 4 have an open-source licence.",
+    ]);
+  });
+
+  it("leaves out what nobody measured", () => {
+    expect(comparisonFacts("Slider", [entry("A", [], null), entry("B", [], null)])).toEqual([
+      "2 slider previews from A and B, each rendered from its own source in its default styling.",
+      "None of them uses a headless library.",
+      "All of them have an open-source licence.",
+    ]);
+    expect(comparisonFacts("Slider", [])).toEqual([]);
   });
 });

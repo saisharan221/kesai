@@ -24,6 +24,7 @@ import {
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 export const Route = createFileRoute("/libraries/$slug")({
   loader: async ({ params }) => {
@@ -124,6 +125,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
       githubRepo: site.GITHUB_REPO,
     });
     copyText(prompt, `Agent prompt copied for ${l.name}`);
+    track("copy_part", { part: l.slug, placement: "library" });
     setCopiedPrompt(true);
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
@@ -180,7 +182,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
             className={button("primary", "md")}
             data-tip="Paste into Claude Code, Cursor or any coding agent"
           >
-            <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+            <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
             {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
           </button>
           {l.homepage && (

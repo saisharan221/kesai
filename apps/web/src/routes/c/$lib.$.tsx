@@ -6,6 +6,14 @@ import { ComponentActions } from "../../components/ComponentActions.tsx";
 import { ComponentView } from "../../components/ComponentView.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { fetchComponentDetail } from "../../lib/catalog.functions.ts";
+import type { ComponentDetail } from "../../lib/catalog.server.ts";
+import {
+  type ComponentFacts,
+  componentAbout,
+  componentDescription,
+  componentName,
+  componentTitle,
+} from "../../lib/component-copy.ts";
 import {
   breadcrumbJsonLd,
   encodePathSegment,
@@ -15,6 +23,18 @@ import {
   softwareSourceCodeJsonLd,
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+
+function factsOf({ entry: e, componentType, typeLabel, compareCount }: ComponentDetail) {
+  return {
+    title: e.title,
+    library: e.library,
+    licence: e.licence,
+    type: componentType === "other" ? null : typeLabel,
+    installable: Boolean(e.install),
+    hasSource: Boolean(e.sourceFile),
+    others: compareCount,
+  } satisfies ComponentFacts;
+}
 
 /** `/c/<lib>/<item>` — item names may be nested (e.g. `/c/lib/forms/date-picker`). */
 export const Route = createFileRoute("/c/$lib/$")({
@@ -35,13 +55,17 @@ export const Route = createFileRoute("/c/$lib/$")({
     const path = encodedItem
       ? `/c/${encodePathSegment(params.lib)}/${encodedItem}`
       : `/c/${encodePathSegment(params.lib)}`;
-    const title = `${name} by ${libraryName}`;
     const e = detail?.entry;
-    const description = e
-      ? `${e.title}, a ${detail.typeLabel.toLowerCase()} from ${e.library}${e.author ? ` by ${e.author}` : ""}. Live preview, install command and source. ${e.licence}.`
-      : undefined;
+    const description = detail ? componentDescription(factsOf(detail)) : undefined;
     return {
-      ...seo({ siteUrl: site.SITE_URL, siteName: site.SITE_NAME, title, description, path }),
+      ...seo({
+        siteUrl: site.SITE_URL,
+        siteName: site.SITE_NAME,
+        title: detail ? componentTitle(factsOf(detail)) : `${libraryName} ${name}`,
+        description,
+        path,
+        noindex: detail ? !detail.indexable : false,
+      }),
       scripts: [
         jsonLdScript(
           breadcrumbJsonLd(
@@ -65,7 +89,7 @@ export const Route = createFileRoute("/c/$lib/$")({
         ),
         jsonLdScript(
           softwareSourceCodeJsonLd(site.SITE_URL, {
-            name: title,
+            name: componentName({ title: name, library: libraryName }),
             path,
             description,
             codeRepository: e?.homepage ?? undefined,
@@ -224,11 +248,11 @@ function ComponentDetailPage() {
               to="/compare/$type"
               params={{ type: componentType }}
               search={{ pick: e.id }}
-              data-tip={`Side by side with other ${label.toLowerCase()}s`}
+              data-tip={`Side by side: ${label.toLowerCase()} in every library`}
               className={button("secondary", "md", "w-full")}
             >
               <Icon name="expand" size={15} />
-              Compare with {compareCount} others
+              Compare with {compareCount} {compareCount === 1 ? "other" : "others"}
             </Link>
           )}
         </div>
@@ -244,9 +268,9 @@ function ComponentDetailPage() {
             About
           </h2>
           <p className="max-w-2xl text-ui leading-relaxed text-fg-muted">
-            {detail.description ?? `${e.title} is a ${label.toLowerCase()} from ${e.library}.`}{" "}
-            Rendered from {e.library}&apos;s own source in its default styling. Copied code keeps a
-            header with the library, author, licence and source.
+            {componentAbout(factsOf(detail), detail.description)} Rendered from {e.library}&apos;s
+            own source in its default styling. Copied code keeps a header with the library, author,
+            licence and source.
           </p>
           {library?.homepage && (
             <a

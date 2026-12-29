@@ -6,7 +6,6 @@ import {
   type Adapter,
   displayTitle,
   humanizeSlug,
-  isCompareExcluded,
   type LicenceClass,
   licenceLabel,
   type PreviewFacts,
@@ -16,6 +15,7 @@ import {
 import {
   and,
   asc,
+  comparablePreview,
   compareSets,
   count,
   type Database,
@@ -31,6 +31,7 @@ import {
   type SQL,
   shortlistItems,
   shortlists,
+  shownPreview,
   sql,
   withDbClient,
 } from "@cc/db";
@@ -645,18 +646,22 @@ async function previewCounts(db: Database, slugs: string[]): Promise<Map<string,
   const rows = await db
     .select({ slug: previews.librarySlug, n: count() })
     .from(previews)
-    .where(inArray(previews.librarySlug, slugs))
+    .where(and(inArray(previews.librarySlug, slugs), shownPreview()))
     .groupBy(previews.librarySlug);
   return new Map(rows.map((r) => [r.slug, Number(r.n)]));
 }
 
-async function componentsByIds(db: Database, ids: readonly string[]): Promise<ComponentRecord[]> {
+async function componentsByIds(
+  db: Database,
+  ids: readonly string[],
+  only?: SQL,
+): Promise<ComponentRecord[]> {
   if (!ids.length) return [];
   const rows = await db
     .select({ preview: previews, library: libraries })
     .from(previews)
     .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
-    .where(inArray(previews.id, [...ids]));
+    .where(and(inArray(previews.id, [...ids]), only));
   const byId = new Map(rows.map((r) => [r.preview.id, toComponentRecord(r.preview, r.library)]));
   return ids.flatMap((id) => {
     const rec = byId.get(id);
@@ -798,7 +803,9 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .from(previews)
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(...groupConditions, ...filterConditions))
+          // A component whose preview came out empty is still installable: listed last, not hidden.
           .orderBy(
+            desc(shownPreview()),
             asc(rank),
             desc(libraries.featured),
             desc(libraries.rankingScore),
@@ -827,6 +834,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(or(...groupConditions), notInTier1, ...filterConditions))
           .orderBy(
+            desc(shownPreview()),
             desc(matchedCountSql),
             asc(rank),
             desc(libraries.featured),
@@ -848,10 +856,8 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
         let entries: ComponentRecord[] = [];
         let source: CompareRecord["source"] = "type";
         if (set?.entryIds.length) {
-          entries = (await componentsByIds(db, set.entryIds)).filter(
-            (e) =>
-              (!adapter || e.adapter === adapter) &&
-              !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib),
+          entries = (await componentsByIds(db, set.entryIds, comparablePreview())).filter(
+            (e) => !adapter || e.adapter === adapter,
           );
           source = "compare_set";
         }
@@ -861,15 +867,15 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             .from(previews)
             .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
             .where(
-              adapter
-                ? and(eq(previews.componentType, type), eq(previews.adapter, adapter))
-                : eq(previews.componentType, type),
+              and(
+                eq(previews.componentType, type),
+                adapter ? eq(previews.adapter, adapter) : undefined,
+                comparablePreview(),
+              ),
             )
             .orderBy(desc(libraries.featured), desc(libraries.rankingScore), asc(previews.id))
-            .limit(limit * 2);
-          entries = rows
-            .map((r) => toComponentRecord(r.preview, r.library))
-            .filter((e) => !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib));
+            .limit(limit);
+          entries = rows.map((r) => toComponentRecord(r.preview, r.library));
           source = "type";
         }
         if (!set && !entries.length) return null;
@@ -911,7 +917,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
         if (search.featuredOnly) conditions.push(eq(libraries.featured, true));
         if (search.hasPreviews) {
           conditions.push(
-            sql`exists (select 1 from ${previews} where ${previews.librarySlug} = ${libraries.slug})`,
+            sql`exists (select 1 from ${previews} where ${previews.librarySlug} = ${libraries.slug} and ${shownPreview()})`,
           );
         }
         const rows = await db
@@ -936,13 +942,18 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             .select()
             .from(previews)
             .where(
-              type
-                ? and(eq(previews.librarySlug, slug), eq(previews.componentType, type))
-                : eq(previews.librarySlug, slug),
+              and(
+                eq(previews.librarySlug, slug),
+                type ? eq(previews.componentType, type) : undefined,
+                shownPreview(),
+              ),
             )
             .orderBy(asc(previews.componentType), asc(previews.itemName))
             .limit(limit),
-          db.select({ n: count() }).from(previews).where(eq(previews.librarySlug, slug)),
+          db
+            .select({ n: count() })
+            .from(previews)
+            .where(and(eq(previews.librarySlug, slug), shownPreview())),
         ]);
         return {
           library: toLibraryRecord(lib, Number(total?.n ?? 0)),
@@ -984,6 +995,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
               libraryCount: sql<number>`count(distinct ${previews.librarySlug})`,
             })
             .from(previews)
+            .where(comparablePreview())
             .groupBy(previews.componentType),
           db.select({ type: compareSets.type, label: compareSets.label }).from(compareSets),
         ]);

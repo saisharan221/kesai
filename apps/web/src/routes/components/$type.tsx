@@ -1,4 +1,4 @@
-import { typeLabel } from "@cc/core";
+import { plural, typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -8,10 +8,20 @@ import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../componen
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
+import { componentTypeMetadata } from "../../lib/compare-metadata.ts";
+import { componentName } from "../../lib/component-copy.ts";
+import { MIN_INDEXABLE_TYPE_PREVIEWS } from "../../lib/indexing.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
-import { breadcrumbJsonLd, encodePathSegment, jsonLdScript, seo } from "../../lib/seo.ts";
+import {
+  breadcrumbJsonLd,
+  encodePathSegment,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 const TYPE_PATTERN = /^[a-z0-9-]{1,80}$/;
 
@@ -30,16 +40,13 @@ export const Route = createFileRoute("/components/$type")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title:
-        params.type === "badge"
-          ? "React badge components: compare libraries"
-          : `${label} components`,
-      description:
-        page && params.type === "badge"
-          ? `Compare ${page.previewCount} live React badge previews across ${page.libraryCount} libraries. Explore status labels, unread indicators, removable tags and color variants.`
-          : page
-            ? `${page.previewCount} ${label.toLowerCase()} components from ${page.libraryCount} libraries, live, with install commands and licences.`
-            : `${label} components from open-source UI libraries, live.`,
+      ...componentTypeMetadata({
+        type: params.type,
+        label,
+        previewCount: page?.previewCount ?? 0,
+        libraryCount: page?.libraryCount ?? 0,
+        entries: page?.entries ?? [],
+      }),
       path,
     });
     return {
@@ -47,7 +54,9 @@ export const Route = createFileRoute("/components/$type")({
       // Thin pages stay out of the index until there's enough to compare.
       meta: [
         ...head.meta,
-        ...(!page || page.previewCount < 3 ? [{ name: "robots", content: "noindex" }] : []),
+        ...(!page || page.previewCount < MIN_INDEXABLE_TYPE_PREVIEWS
+          ? [{ name: "robots", content: "noindex" }]
+          : []),
       ],
       scripts: [
         jsonLdScript(
@@ -56,6 +65,20 @@ export const Route = createFileRoute("/components/$type")({
             { name: label, path },
           ]),
         ),
+        ...(page?.entries.length
+          ? [
+              jsonLdScript(
+                itemListJsonLd(
+                  site.SITE_URL,
+                  `${label} components`,
+                  page.entries.map((e) => ({
+                    name: componentName(e),
+                    path: e.componentUrl,
+                  })),
+                ),
+              ),
+            ]
+          : []),
       ],
     };
   },
@@ -80,6 +103,7 @@ function ComponentTypePage() {
       githubRepo: site.GITHUB_REPO,
     });
     copyText(prompt, `Agent prompt copied for ${label}`);
+    track("copy_part", { part: type, placement: "component" });
     setCopiedPrompt(true);
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
@@ -140,10 +164,12 @@ function ComponentTypePage() {
             </p>
             <p className="mt-3 flex flex-wrap gap-x-5 text-sm text-fg-subtle">
               <span>
-                <span className="text-fg tabular-nums">{page.previewCount}</span> live previews
+                <span className="text-fg tabular-nums">{page.previewCount}</span>{" "}
+                {page.previewCount === 1 ? "live preview" : "live previews"}
               </span>
               <span>
-                <span className="text-fg tabular-nums">{page.libraryCount}</span> libraries
+                <span className="text-fg tabular-nums">{page.libraryCount}</span>{" "}
+                {page.libraryCount === 1 ? "library" : "libraries"}
               </span>
             </p>
           </div>
@@ -165,7 +191,7 @@ function ComponentTypePage() {
               className={button("secondary", "lg", "lg:h-10 lg:px-[1.125rem] lg:text-sm")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+              <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
               {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
             </button>
           </div>
@@ -229,8 +255,9 @@ function ComponentTypePage() {
           About {label.toLowerCase()} components
         </h2>
         <p>
-          {page.previewCount} {label.toLowerCase()} components from {page.libraryCount} libraries,
-          each rendered from its own source in its default styling.
+          {plural(page.previewCount, `${label.toLowerCase()} component`)} from{" "}
+          {plural(page.libraryCount, "library", "libraries")}, each rendered from its own source in
+          its default styling.
           {primitives.length
             ? ` ${primitives.map((p) => `${p.count} build on ${p.name}`).join(", ")}.`
             : ""}{" "}

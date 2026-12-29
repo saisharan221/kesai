@@ -32,6 +32,7 @@ describe("compare", () => {
   it("pluralises", () => {
     expect(plural(1, "file")).toBe("1 file");
     expect(plural(0, "file")).toBe("0 files");
+    expect(plural(2, "library", "libraries")).toBe("2 libraries");
   });
 
   it("summarises facts", () => {

@@ -247,6 +247,16 @@ export const DOC_PAGES: readonly DocPage[] = [
 
 export const DOC_GROUPS: readonly DocGroup[] = ["Start", "Connect", "Use"];
 
+/** A page's title and description where it stands alone: in search results and shared links. */
+export function docMeta(page: DocPage): { title: string; description: string } {
+  return page.group === "Connect"
+    ? {
+        title: `Set up Kesai in ${page.title}`,
+        description: `Connect ${page.title} to Kesai, so it builds with real product UI instead of from memory. ${page.summary}`,
+      }
+    : { title: `${page.title}, Kesai MCP docs`, description: page.summary };
+}
+
 export function docPage(slug: string): DocPage | undefined {
   return DOC_PAGES.find((page) => page.slug === slug);
 }

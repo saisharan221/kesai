@@ -2,6 +2,7 @@
 // ellipsis, because the end (the URL, the file) is the part people check before running it.
 import { button, Icon } from "@cc/ui";
 import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
   return (
@@ -11,7 +12,10 @@ export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
       </code>
       <button
         type="button"
-        onClick={() => copyText(cmd, `${what} copied`)}
+        onClick={() => {
+          copyText(cmd, `${what} copied`);
+          track("copy_part", { placement: "teardown" });
+        }}
         className={button("ghost", "sm", "shrink-0 text-fg")}
         data-tip={`Copy the ${what.toLowerCase()}`}
       >

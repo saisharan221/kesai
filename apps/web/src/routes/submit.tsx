@@ -5,7 +5,7 @@ import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-r
 import { type FormEvent, useState } from "react";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { submissionInput } from "../lib/schemas.ts";
-import { seo } from "../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { createSubmission } from "../lib/submissions.functions.ts";
 
@@ -46,8 +46,8 @@ export const Route = createFileRoute("/submit")({
         : undefined;
     return { ...(kind ? { kind } : {}), ...(library ? { library } : {}) };
   },
-  head: () =>
-    seo({
+  head: () => ({
+    ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "Submit, claim or opt out",
@@ -55,6 +55,12 @@ export const Route = createFileRoute("/submit")({
         "Add a UI component library to Kesai, claim its page, or ask us to take it down.",
       path: "/submit",
     }),
+    scripts: [
+      jsonLdScript(
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "Submit a library", path: "/submit" }]),
+      ),
+    ],
+  }),
   component: SubmitPage,
 });
 

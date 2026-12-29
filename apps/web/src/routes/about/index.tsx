@@ -2,8 +2,10 @@ import { button, Icon } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { fetchChromeSummary } from "../../lib/catalog.functions.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+
+const DESCRIPTION = `Who makes ${site.SITE_NAME} and why: coding agents build better screens when they have real product UI to work from. Free and open source.`;
 
 export const Route = createFileRoute("/about/")({
   loader: () => fetchChromeSummary(),
@@ -12,10 +14,20 @@ export const Route = createFileRoute("/about/")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "About",
-      description: `Who makes ${site.SITE_NAME} and why: coding agents build better screens when they have real product UI to work from. Free and open source.`,
+      description: DESCRIPTION,
       path: "/about",
     }),
-    scripts: [jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "About", path: "/about" }]))],
+    scripts: [
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "AboutPage",
+          name: `About ${site.SITE_NAME}`,
+          path: "/about",
+          description: DESCRIPTION,
+        }),
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "About", path: "/about" }]),
+      ]),
+    ],
   }),
   component: AboutPage,
 });

@@ -7,14 +7,13 @@ import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
 export const Route = createFileRoute("/compare/")({
-  // The hub's ranked sets, plus every type that has a compare page (a set, or live previews the
-  // page builds from), so the count here matches what /compare/<type> actually shows.
+  // The hub's ranked sets, plus the types whose page is built from their previews.
   loader: async () => {
     const [hub, nav] = await Promise.all([
       fetchCompareHub(),
       fetchCatalogNav().catch(() => ({ types: [] })),
     ]);
-    const comparable = nav.types.filter((t) => t.compareCount > 0 || t.previewCount > 0);
+    const comparable = nav.types.filter((t) => t.compareCount > 0);
     return { ...hub, comparable };
   },
   head: ({ loaderData }) => {
@@ -153,7 +152,7 @@ function CompareIndex() {
                     type={s.type}
                     label={s.label}
                     count={s.libraryCount}
-                    tiles={s.tiles}
+                    collage={s.collage}
                     eager={i < 4}
                   />
                 ))}
@@ -178,7 +177,7 @@ function CompareIndex() {
                     type={s.type}
                     label={s.label}
                     count={s.libraryCount}
-                    tiles={s.tiles}
+                    collage={s.collage}
                   />
                 ))}
               </div>

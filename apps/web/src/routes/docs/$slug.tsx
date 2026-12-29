@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { DocPageView } from "../../components/docs/DocPageView.tsx";
-import { docPage } from "../../content/docs.ts";
-import { seo } from "../../lib/seo.ts";
+import { docMeta, docPage } from "../../content/docs.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
 export const Route = createFileRoute("/docs/$slug")({
@@ -12,15 +12,21 @@ export const Route = createFileRoute("/docs/$slug")({
   },
   head: ({ loaderData }) => {
     const page = loaderData ? docPage(loaderData.slug) : undefined;
-    return page
-      ? seo({
-          siteUrl: site.SITE_URL,
-          siteName: site.SITE_NAME,
-          title: `${page.title}, Kesai MCP docs`,
-          description: page.summary,
-          path: `/docs/${page.slug}`,
-        })
-      : {};
+    if (!page) return {};
+    const { title, description } = docMeta(page);
+    const path = `/docs/${page.slug}`;
+    return {
+      ...seo({ siteUrl: site.SITE_URL, siteName: site.SITE_NAME, title, description, path }),
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, { type: "TechArticle", name: title, path, description }),
+          breadcrumbJsonLd(site.SITE_URL, [
+            { name: "Docs", path: "/docs" },
+            { name: page.title, path },
+          ]),
+        ]),
+      ],
+    };
   },
   component: DocRoute,
 });

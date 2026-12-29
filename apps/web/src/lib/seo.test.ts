@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { blogPostingJsonLd, identityJsonLd, jsonLdScript, seo } from "./seo.ts";
+import { blogPostingJsonLd, identityJsonLd, jsonLdScript, seo, webPageJsonLd } from "./seo.ts";
 
 describe("seo", () => {
   it("emits Open Graph and a large Twitter card with the static share image", () => {
@@ -62,6 +62,30 @@ describe("seo", () => {
       image: "https://x.test/a.png",
     });
     expect(meta.some((m) => m.property === "og:image:width")).toBe(false);
+  });
+});
+
+describe("webPageJsonLd", () => {
+  it("ties a page to the site, and pages about Kesai to the product", () => {
+    const docs = webPageJsonLd("https://kesai.dev/", {
+      type: "TechArticle",
+      name: "Set up Kesai in Cursor",
+      path: "/docs/cursor",
+    });
+    expect(docs).toMatchObject({
+      "@type": "TechArticle",
+      headline: "Set up Kesai in Cursor",
+      url: "https://kesai.dev/docs/cursor",
+      isPartOf: { "@id": "https://kesai.dev/#website" },
+      about: { "@id": "https://kesai.dev/#software" },
+    });
+    const list = webPageJsonLd("https://kesai.dev", {
+      type: "CollectionPage",
+      name: "UI component libraries",
+      path: "/libraries",
+    });
+    expect(list).toMatchObject({ name: "UI component libraries" });
+    expect(list).not.toHaveProperty("about");
   });
 });
 

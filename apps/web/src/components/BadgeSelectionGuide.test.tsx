@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { componentTypeMetadata } from "../lib/compare-metadata.ts";
 import { BadgeSelectionGuide } from "./BadgeSelectionGuide.tsx";
 
 const html = renderToStaticMarkup(<BadgeSelectionGuide />);
@@ -38,9 +39,12 @@ describe("badge selection guidance", () => {
       route.indexOf("About {label.toLowerCase()} components"),
     );
     expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(route.indexOf("<ShowMore"));
-    expect(route).toMatch(
-      /params\.type === "badge"\s*\? "React badge components: compare libraries"/,
-    );
-    expect(route).toContain("${page.previewCount} live React badge previews");
+  });
+
+  test("names React in the badge page's title and counts the live previews", () => {
+    const badge = { type: "badge", label: "Badge", previewCount: 22, libraryCount: 21 };
+    const { title, description } = componentTypeMetadata({ ...badge, entries: [] });
+    expect(title).toBe("React badge components: compare libraries");
+    expect(description).toStartWith("Compare 22 live React badge previews across 21 libraries.");
   });
 });

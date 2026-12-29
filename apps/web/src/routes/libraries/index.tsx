@@ -5,13 +5,21 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { LibMark, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";
+import { MIN_INDEXABLE_LIBRARY_PREVIEWS } from "../../lib/indexing.ts";
 import {
   LIBRARY_LICENCES,
   LIBRARY_SOURCES,
   type LibraryLicence,
   type LibrarySource,
 } from "../../lib/library-filters.ts";
-import { seo } from "../../lib/seo.ts";
+import {
+  breadcrumbJsonLd,
+  encodePathSegment,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
 const SOURCES = LIBRARY_SOURCES;
@@ -26,6 +34,9 @@ const SORTS = [
 type Sort = (typeof SORTS)[number]["value"];
 const SORT_VALUES = SORTS.map((s) => s.value);
 const SEARCH_MAX = 80;
+const TITLE = "UI component libraries";
+const DESCRIPTION =
+  "A directory of open-source UI component libraries with licence, source, stars and live previews.";
 const SEARCH_DEBOUNCE_MS = 200;
 
 interface LibrariesSearch {
@@ -66,15 +77,44 @@ export const Route = createFileRoute("/libraries/")({
     };
   },
   loader: () => fetchLibraries(),
-  head: () =>
-    seo({
-      siteUrl: site.SITE_URL,
-      siteName: site.SITE_NAME,
-      title: "UI component libraries",
-      description:
-        "A directory of open-source UI component libraries with licence, source, stars and live previews.",
-      path: "/libraries",
-    }),
+  head: ({ loaderData }) => {
+    // The ones worth a visit: the rest have no previews, and their pages stay out of search.
+    const listed = (loaderData?.libraries ?? []).filter(
+      (l) => l.previewCount >= MIN_INDEXABLE_LIBRARY_PREVIEWS,
+    );
+    return {
+      ...seo({
+        siteUrl: site.SITE_URL,
+        siteName: site.SITE_NAME,
+        title: TITLE,
+        description: DESCRIPTION,
+        path: "/libraries",
+      }),
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "CollectionPage",
+            name: TITLE,
+            path: "/libraries",
+            description: DESCRIPTION,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "Libraries", path: "/libraries" }]),
+          ...(listed.length
+            ? [
+                itemListJsonLd(
+                  site.SITE_URL,
+                  TITLE,
+                  listed.map((l) => ({
+                    name: l.name,
+                    path: `/libraries/${encodePathSegment(l.slug)}`,
+                  })),
+                ),
+              ]
+            : []),
+        ]),
+      ],
+    };
+  },
   component: LibrariesIndex,
 });
 

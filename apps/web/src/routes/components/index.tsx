@@ -182,7 +182,7 @@ function ComponentsHub() {
                         type={t.type}
                         label={t.label}
                         count={t.libraryCount}
-                        tiles={t.tiles}
+                        collage={t.collage}
                         to="components"
                         eager={gi === 0 && ti < 3}
                       />

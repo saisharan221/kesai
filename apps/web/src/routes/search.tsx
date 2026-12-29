@@ -3,6 +3,7 @@
 // previews, then libraries that are only indexed (badged, so nobody opens an empty demo).
 // Typing stays local and instant; the URL (and the loader) catch up once the reader pauses, and
 // the previous results stay on screen until the new ones land, so the page never jumps.
+import { plural } from "@cc/core";
 import { cn, Icon, type IconName, input } from "@cc/ui";
 import {
   createFileRoute,
@@ -329,11 +330,10 @@ function summary(groups: {
   liveLibs: SearchHit[];
   indexedLibs: SearchHit[];
 }): string {
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   const parts = [
-    groups.compare.length && plural(groups.compare.length, "comparison", "comparisons"),
-    groups.component.length && plural(groups.component.length, "live component", "live components"),
-    groups.site.length && plural(groups.site.length, "site result", "site results"),
+    groups.compare.length && plural(groups.compare.length, "comparison"),
+    groups.component.length && plural(groups.component.length, "live component"),
+    groups.site.length && plural(groups.site.length, "teardown result"),
     groups.liveLibs.length &&
       plural(groups.liveLibs.length, "library with previews", "libraries with previews"),
     groups.indexedLibs.length &&
