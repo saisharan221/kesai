@@ -389,9 +389,10 @@ function CompareType() {
             <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
               <p>{comparisonFacts(label, entries).join(" ")}</p>
               <p>
-                Entries are ordered featured first, then by registry ranking, then by name, with
-                retro and novelty styles after the rest. We never rank by taste. Copied code always
-                keeps a header with the library, author, licence and source.
+                Entries are ordered featured first, then by registry ranking, then by name.
+                Libraries we can only picture in light come after those, and retro and novelty
+                styles last. We never rank by taste. Copied code always keeps a header with the
+                library, author, licence and source.
               </p>
             </div>
           </section>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { heldMode, stagePictures, stageTone } from "./preview-theme.ts";
+import { heldMode, liveMode, stagePictures, stageTone } from "./preview-theme.ts";
 
 const thumbs = { light: "l.webp", dark: "d.webp", phone: "p.webp" };
 
@@ -10,8 +10,16 @@ describe("preview theme", () => {
   });
 
   test("keeps a library with no dark design in light, unless asked", () => {
-    expect(heldMode({ lib: "astryx" }, undefined)).toBe("light");
-    expect(heldMode({ lib: "astryx" }, "dark")).toBe("dark");
+    expect(heldMode({ lib: "fancy" }, undefined)).toBe("light");
+    expect(heldMode({ lib: "fancy" }, "dark")).toBe("dark");
+  });
+
+  test("runs a library that reads the system in the system's theme", () => {
+    expect(liveMode({ lib: "astryx" }, "light", "light", "dark")).toBe("dark");
+    // Its captures were made on a light system, so those are the ones to show.
+    expect(heldMode({ lib: "astryx" }, "dark")).toBe("light");
+    expect(liveMode({ lib: "shadcn" }, undefined, "dark", "light")).toBe("dark");
+    expect(liveMode({ lib: "shadcn" }, "light", "dark", "dark")).toBe("light");
   });
 
   test("sends both captures while the theme is unknown, and one once it is", () => {

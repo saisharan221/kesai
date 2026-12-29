@@ -1,6 +1,6 @@
 // Previews follow the page's theme until the reader picks one. The server can't know that theme, so
 // until something is picked the page carries both captures and both colours, and CSS shows one.
-import { type CompareEntry, type CompareView, isLightOnly } from "@cc/core";
+import { type CompareEntry, type CompareView, followsSystemTheme, isLightOnly } from "@cc/core";
 import type { CSSProperties } from "react";
 
 export type PreviewMode = "light" | "dark";
@@ -10,7 +10,18 @@ export function heldMode(
   entry: Pick<CompareEntry, "lib">,
   picked: PreviewMode | undefined,
 ): PreviewMode | undefined {
+  if (followsSystemTheme(entry.lib)) return "light";
   return picked ?? (isLightOnly(entry.lib) ? "light" : undefined);
+}
+
+/** The theme to run a preview in, from the page's theme and the reader's system. */
+export function liveMode(
+  entry: Pick<CompareEntry, "lib">,
+  picked: PreviewMode | undefined,
+  page: PreviewMode,
+  system: PreviewMode,
+): PreviewMode {
+  return followsSystemTheme(entry.lib) ? system : (heldMode(entry, picked) ?? page);
 }
 
 /** The captures to put on a stage, each with the class that shows it in its theme. */

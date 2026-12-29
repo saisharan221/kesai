@@ -173,11 +173,12 @@ function MethodologyPage() {
           How entries are ordered
         </h2>
         <p>
-          Featured libraries first, then by ranking score, then alphabetically. The ranking score
-          combines the shadcn index ranking, GitHub stars (logarithmic), the number of items, and
-          recent activity, with a penalty for archived repositories. Featuring is a curation list
-          that is never paid for. We never rank by taste. The pictures on the overview pages are
-          picked by hand, but they don't change the order inside a comparison.
+          Featured libraries first, then by ranking score, then alphabetically. Libraries we can
+          only picture in light come after those, and retro and novelty styles last. The ranking
+          score combines the shadcn index ranking, GitHub stars (logarithmic), the number of items,
+          and recent activity, with a penalty for archived repositories. Featuring is a curation
+          list that is never paid for. We never rank by taste. The pictures on the overview pages
+          are picked by hand, but they don't change the order inside a comparison.
         </p>
 
         <h2 id="licences" className={h2}>

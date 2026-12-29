@@ -2,6 +2,7 @@
 // ship a component without a demo, and on its own a card is an empty box and a button an unlabelled
 // pill. Those are left out of comparisons, collages, search and the sitemap when they are read, so a
 // rebuild that captures them properly brings them back by itself.
+import { isStylizedLibrary } from "./taxonomy.ts";
 import type { ContentBox, PreviewFrame } from "./types.ts";
 
 /**
@@ -61,9 +62,15 @@ const NOTHING: readonly [width: number, height: number] = [8, 4];
 
 /**
  * Libraries whose previews can't be shown properly here: AI Canvas renders a sign-in notice in place
- * of each component, and Kashi's right-to-left dark theme breaks in a plain page.
+ * of each component, Kashi's right-to-left dark theme breaks in a plain page, and Moduix and React95
+ * come out without their stylesheet, as bare text.
  */
-const UNSHOWABLE_LIBRARIES: ReadonlySet<string> = new Set(["aicanvas", "kashi"]);
+const UNSHOWABLE_LIBRARIES: ReadonlySet<string> = new Set([
+  "aicanvas",
+  "kashi",
+  "moduix-react",
+  "react95-ui",
+]);
 
 /**
  * Libraries whose components ignore dark mode: on a dark page their text stays dark, or they bring
@@ -71,17 +78,39 @@ const UNSHOWABLE_LIBRARIES: ReadonlySet<string> = new Set(["aicanvas", "kashi"])
  */
 const LIGHT_ONLY_LIBRARIES: ReadonlySet<string> = new Set(["astryx", "fancy", "microkit"]);
 
+/**
+ * Libraries whose components take light or dark from the reader's system and never from the page
+ * around them. Asked for the other theme they come out half in each, so a running preview gets the
+ * system's. The captures were made on a light system.
+ */
+const SYSTEM_THEME_LIBRARIES: ReadonlySet<string> = new Set(["astryx"]);
+
+/** True when a library's components follow the reader's system instead of the page. */
+export function followsSystemTheme(librarySlug: string): boolean {
+  return SYSTEM_THEME_LIBRARIES.has(librarySlug);
+}
+
 /** True when a library's dark captures can't be read. */
 export function isLightOnly(librarySlug: string): boolean {
   return LIGHT_ONLY_LIBRARIES.has(librarySlug);
 }
 
 /**
- * Captures that rendered something other than the component: nothing at all, `NaN` or `undefined`
+ * What comes before a library's ranking in a comparison: the general-purpose ones first, then those
+ * only pictured in light, which open a dark page with a white box, then the novelty looks.
+ */
+export function compareTier(librarySlug: string): 0 | 1 | 2 {
+  if (isStylizedLibrary(librarySlug)) return 2;
+  return isLightOnly(librarySlug) ? 1 : 0;
+}
+
+/**
+ * Captures that rendered something other than the component: nothing at all, an error or `undefined`
  * where the data goes, or a layout that fell apart. A box can't tell, so they are named.
  */
 const BROKEN_CAPTURES: ReadonlySet<string> = new Set([
   "000h-cojeev/agent-chat",
+  "agents-ui/agent-session-view-01",
   "bklit/pie-chart-example",
   "cubby-ui/badge",
   "data-table-filters/data-table-nuqs",
@@ -94,16 +123,19 @@ const BROKEN_CAPTURES: ReadonlySet<string> = new Set([
   "gpt-vis/treemap",
   "intentui/toolbar-example",
   "magicui/text-reveal-demo",
-  "moduix-react/parallax-card",
   "motion-lexicon/dither-reveal-card",
   "motion-lexicon/scroll-velocity",
+  "nteract/json-output",
   "shadcnblocks/color-chip",
   "simple-ai/shell",
   "smoothui/text-morph",
+  "tool-ui/order-summary",
   "uiarc/toast",
   "uploadcn/upload-table",
   "watermelon/activities-card",
   "wigggle-ui/separator",
+  "yiui/auth-02",
+  "yiui/file-upload",
 ]);
 
 export interface PreviewCapture {

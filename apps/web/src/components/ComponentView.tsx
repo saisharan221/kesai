@@ -6,6 +6,7 @@ import {
   type CompareView,
   creditHeader,
   FRAME_HEIGHT,
+  followsSystemTheme,
   MIN_STAGE,
   type SourceFile,
   THUMB_CAPTURE_WIDTH,
@@ -14,12 +15,19 @@ import {
 import { button, cn, Icon, iconButton, toggle } from "@cc/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
-import { heldMode, type PreviewMode, stagePictures, stageTone } from "../lib/preview-theme.ts";
+import {
+  heldMode,
+  liveMode,
+  type PreviewMode,
+  stagePictures,
+  stageTone,
+} from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
 import { copyText, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { creditOf, LiveCue, loadSourceFiles, previewSrc, useStalled } from "./CompareGrid.tsx";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
+import { useSystemTheme } from "./useSystemTheme.ts";
 
 type Tab = "preview" | "code";
 
@@ -30,11 +38,12 @@ const TABS: { value: Tab; label: string; icon: "eye" | "code" }[] = [
 
 export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   const pageTheme = useDocumentTheme();
+  const systemTheme = useSystemTheme();
   const [tab, setTab] = useState<Tab>("preview");
   const [view, setView] = useState<CompareView>("desktop");
   const [picked, setPicked] = useState<PreviewMode>();
   const held = heldMode(e, picked);
-  const mode = held ?? pageTheme;
+  const mode = liveMode(e, picked, pageTheme, systemTheme);
   const [nonce, setNonce] = useState(0);
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -124,7 +133,10 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   const openHref = previewSrc(e.path, { mode });
   const pictures = stagePictures(e, view, held);
   // Phone captures only come in light: their stage does too, until the preview itself is up.
-  const tone = stageTone(e, view === "phone" && !ready ? "light" : held);
+  const tone = stageTone(
+    e,
+    ready && followsSystemTheme(e.lib) ? mode : view === "phone" && !ready ? "light" : held,
+  );
 
   const copyAll = async () => {
     try {
@@ -173,16 +185,19 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
               <Icon name="phone" size={15} />
               Phone
             </button>
-            <button
-              type="button"
-              className={iconButton(mode === "dark" ? "primary" : "secondary", "md")}
-              aria-pressed={mode === "dark"}
-              aria-label="Dark preview"
-              data-tip={mode === "dark" ? "Dark preview on" : "Dark preview"}
-              onClick={() => setPicked(mode === "dark" ? "light" : "dark")}
-            >
-              <Icon name="moon" size={16} />
-            </button>
+            {/* A library that reads the reader's system has nothing to switch here. */}
+            {!followsSystemTheme(e.lib) && (
+              <button
+                type="button"
+                className={iconButton(mode === "dark" ? "primary" : "secondary", "md")}
+                aria-pressed={mode === "dark"}
+                aria-label="Dark preview"
+                data-tip={mode === "dark" ? "Dark preview on" : "Dark preview"}
+                onClick={() => setPicked(mode === "dark" ? "light" : "dark")}
+              >
+                <Icon name="moon" size={16} />
+              </button>
+            )}
             <button
               type="button"
               className={iconButton("ghost", "md")}

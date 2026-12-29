@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  compareTier,
   PREVIEW_QUALITY,
   type PreviewCapture,
   shownBox,
@@ -53,9 +54,30 @@ describe("showsComponent", () => {
     expect(shownBox({ autoOpen: true, frame: box(60, 30) })).toEqual({ x: 0, y: 0, w: 60, h: 30 });
   });
 
+  it("names what a box can't tell, once", () => {
+    const { brokenCaptures, unshowableLibraries } = PREVIEW_QUALITY;
+    expect(new Set(brokenCaptures).size).toBe(brokenCaptures.length);
+    expect(
+      brokenCaptures.filter((id) => unshowableLibraries.includes(id.split("/")[0] ?? "")),
+    ).toEqual([]);
+  });
+
   it("only has sizes for types that exist", () => {
     for (const type of Object.keys(PREVIEW_QUALITY.smallest)) {
       expect(isComponentType(type)).toBe(true);
     }
+  });
+});
+
+describe("compareTier", () => {
+  it("puts light-only pictures after the rest and novelty looks last", () => {
+    const libraries = ["8bitcn", "astryx", "shadcn", "microkit", "coss"];
+    expect(libraries.sort((a, b) => compareTier(a) - compareTier(b))).toEqual([
+      "shadcn",
+      "coss",
+      "astryx",
+      "microkit",
+      "8bitcn",
+    ]);
   });
 });

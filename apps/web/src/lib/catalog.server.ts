@@ -7,6 +7,7 @@ import {
   type Adapter,
   type CompareEntry,
   classifyType,
+  compareTier,
   displayTitle,
   distinctTitles,
   humanizeSlug,
@@ -340,7 +341,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
     },
     featured: lib?.featured ?? false,
     autoOpen: p.autoOpen,
-    ...(box ? { content: { top: box.y, height: box.h, width: box.w } } : {}),
+    ...(box ? { content: { left: box.x, top: box.y, width: box.w, height: box.h } } : {}),
     ...(p.tone ? { tone: p.tone } : {}),
     logo: previewAsset(lib?.logoUrl) || null,
   };
@@ -471,6 +472,9 @@ async function entriesOfType(
   return rows.map((r) => toEntry(r.preview, r.library));
 }
 
+/** Keeps the ranking inside each tier: `sort` is stable. */
+const byTier = (a: CompareEntry, b: CompareEntry) => compareTier(a.lib) - compareTier(b.lib);
+
 /** Standalone icons and video lightboxes are told apart by name, which the query can't do. */
 const isTrueToType = (type: string) => (e: CompareEntry) =>
   !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib);
@@ -498,7 +502,9 @@ export function getComparePageData(type: string): Promise<ComparePageData | null
       const set = sets.find((s) => s.type === type);
       const entries = (
         set ? await entriesByIds(db, set.entryIds) : await entriesOfType(db, type, 48)
-      ).filter(isTrueToType(type));
+      )
+        .filter(isTrueToType(type))
+        .sort(byTier);
       if (!entries.length) return null;
       return {
         type,
@@ -1312,7 +1318,7 @@ export async function getComponentTypePageData(
         db.select({ n: count() }).from(items).where(eq(items.componentType, type)),
         readSets(db),
       ]);
-      const entries = rawEntries.filter(isTrueToType(type));
+      const entries = rawEntries.filter(isTrueToType(type)).sort(byTier);
       if (!entries.length) return null;
       const adapterCounts = new Map<Adapter, number>();
       const primitiveCounts = new Map<string, number>();

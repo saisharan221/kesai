@@ -1,20 +1,22 @@
 // The compare grid: the same component from many libraries, side by side. Desktop/Phone scaled to
 // fit with a width + zoom badge, Open all / Close all over postMessage, dark mode reloads previews
-// with ?mode=dark, and shortlist starring. Every tile shares one standard stage (see `standardStage`
-// in @cc/core): overlays sit at the top with room to open, the rest are centred. Tiles start as
-// thumbnails and go live on hover or focus, a few at a time (see `live-frames` in @cc/core).
+// with ?mode=dark, and shortlist starring. A tile is as tall as its component needs (`restingStage`
+// in @cc/core) and grows when something opens in it. Tiles start as thumbnails and go live on hover
+// or focus, a few at a time (see `live-frames` in @cc/core).
 import {
   acquire,
   bundleSource,
   type CompareEntry,
   type CompareView,
-  contentOffset,
   FRAME_HEIGHT,
   factsLine,
-  isOverlayEntry,
+  followsSystemTheme,
   MIN_STAGE,
+  placePicture,
   releaseSlot,
-  standardStage,
+  restingStage,
+  STAGE_PAD,
+  stageCap,
   THUMB_CAPTURE_WIDTH,
   unpinAll,
   VIEW_WIDTH,
@@ -26,13 +28,20 @@ import { Children, type ReactNode, useCallback, useEffect, useMemo, useRef, useS
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
-import { heldMode, type PreviewMode, stagePictures, stageTone } from "../lib/preview-theme.ts";
+import {
+  heldMode,
+  liveMode,
+  type PreviewMode,
+  stagePictures,
+  stageTone,
+} from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { ShortlistToggle } from "./ShortlistButton.tsx";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
 import { encodeTheme, type PreviewTheme } from "./ThemePopover.tsx";
+import { useSystemTheme } from "./useSystemTheme.ts";
 import { ViewMenu } from "./ViewMenu.tsx";
 
 export type SourceFilter = "all" | "registry" | "npm" | "html";
@@ -127,6 +136,7 @@ export function CompareGrid({
   );
   const { view, mode, filter, only } = state;
   const pageTheme = useDocumentTheme();
+  const systemTheme = useSystemTheme();
   const dark = (mode ?? pageTheme) === "dark";
   const origin = originOf(previewOrigin);
 
@@ -172,8 +182,8 @@ export function CompareGrid({
   // Big fields open with the first rows and grow on request, so the page stays scannable.
   const pages = useProgressive(`${typeLabel}:${filter}:${only}`, COMPARE_PAGE);
   const visible = stage ? matching : matching.slice(0, pages.limit);
-  // One stage size for the whole comparison (all entries, so filters and paging don't change it).
-  const stageHeight = useMemo(() => standardStage(entries, view), [entries, view]);
+  // The tallest a tile starts out (from all entries, so filters and paging don't change it).
+  const cap = useMemo(() => stageCap(entries, view), [entries, view]);
 
   // Heights reported by live previews (cmp:height); thumbnails fall back to the measured height.
   useEffect(() => {
@@ -407,8 +417,9 @@ export function CompareGrid({
             view={view}
             mode={mode}
             pageTheme={pageTheme}
+            systemTheme={systemTheme}
             reported={heights[`${e.id}:${view}`]}
-            stageHeight={stageHeight}
+            cap={cap}
             origin={origin}
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
@@ -726,10 +737,11 @@ interface TileProps {
   view: CompareView;
   mode: PreviewMode | undefined;
   pageTheme: PreviewMode;
+  systemTheme: PreviewMode;
   /** Height the live frame last reported (logical px). Used only once the reader interacts. */
   reported?: number;
-  /** The comparison's standard stage height (logical px); every tile uses it. */
-  stageHeight: number;
+  /** The tallest a tile starts out in this comparison (logical px). */
+  cap: number;
   origin: string;
   themeParam: string | null;
   themeOn: boolean;
@@ -744,8 +756,9 @@ function Tile({
   view,
   mode,
   pageTheme,
+  systemTheme,
   reported,
-  stageHeight,
+  cap,
   origin,
   themeParam,
   themeOn,
@@ -773,10 +786,24 @@ function Tile({
   const stalled = useStalled(live && !ready, attempt);
   // The stage keeps its build-time size until the reader works the preview (clicks into it, tabs
   // in, or opens it): a frame booting up must never resize tiles and move the page under them.
-  const [touched, setTouched] = useState(false);
+  // From then on this holds the height the stage had (real px): it grows downwards from there, and
+  // the component stays where the reader found it.
+  const [anchor, setAnchor] = useState<number | null>(null);
+  const touch = useCallback(
+    () => setAnchor((held) => held ?? stageRef.current?.clientHeight ?? null),
+    [],
+  );
+  // A new view is a new, untouched stage.
+  useEffect(() => setAnchor(null), [view]);
+  // Clicking or tabbing into a frame fires nothing on this page. Its new height does arrive when
+  // something opens in it, and while it has the focus that was the reader's doing.
+  useEffect(() => {
+    if (reported && document.activeElement === frameRef.current) touch();
+  }, [reported, touch]);
 
   const held = heldMode(e, mode);
-  const src = previewSrc(e.path, { mode: held ?? pageTheme, theme: themeParam });
+  const running = liveMode(e, mode, pageTheme, systemTheme);
+  const src = previewSrc(e.path, { mode: running, theme: themeParam });
   const canGoLive = Boolean(src && origin);
 
   const goLive = useCallback(
@@ -837,12 +864,12 @@ function Tile({
     const r = ref.current.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (!goLive(true)) return;
-    setTouched(true);
+    touch();
     if (readyRef.current) {
       frameRef.current?.contentWindow?.postMessage({ type: "cmp:open" }, origin);
       pendingOpen.current = false;
     } else pendingOpen.current = true;
-  }, [openSignal, goLive, origin]);
+  }, [openSignal, goLive, touch, origin]);
 
   useEffect(() => {
     let revealTimer: ReturnType<typeof setTimeout> | undefined;
@@ -876,34 +903,36 @@ function Tile({
   const scale = width ? Math.min(1, width / logical) : 1;
   const pictures = stagePictures(e, view, held);
   // Phone captures only come in light: their stage does too, until the preview itself is up.
-  const tone = stageTone(e, view === "phone" && !ready ? "light" : held);
-  // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
-  const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
-  const own = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
-  // Measured previews put the component itself in the middle of the shared stage, so every
-  // library's component lands in the same place. Computed from the shared stage (not this tile's
-  // grown one), so the component never moves while the reader uses it.
-  const offset = contentOffset(e, view, stageHeight);
-  // Every tile shares the comparison's stage; it only grows past it once the reader opens something
-  // taller (a calendar, a menu) inside this preview.
-  const stageH = Math.min(
-    FRAME_HEIGHT,
-    Math.max(stageHeight, touched && reported ? Math.max(0, offset ?? 0) + reported + 32 : 0),
+  const tone = stageTone(
+    e,
+    ready && followsSystemTheme(e.lib) ? running : view === "phone" && !ready ? "light" : held,
   );
-  // Unmeasured: overlays sit at the top with room below to open into; everything else is centred
-  // on its reported height. The subgrid row stretches every stage to the tallest in its row.
-  const topCss =
-    offset !== null
-      ? offset >= 0
-        ? scaled(offset)
-        : `calc(-1 * ${scaled(-offset)})`
-      : isOverlayEntry(e)
-        ? "0px"
-        : `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
-  const thumbWidthCss =
-    view === "phone"
-      ? `min(${logical}px, 100%)`
-      : `min(${THUMB_CAPTURE_WIDTH}px, ${((THUMB_CAPTURE_WIDTH / logical) * 100).toFixed(3)}%)`;
+  // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
+  const scaled = (px: number): string =>
+    px < 0 ? `calc(-1 * ${scaled(-px)})` : `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
+  // The component goes in the middle of the stage, however tall its row makes it. One that is
+  // taller than the stage starts below the padding instead, so its top is never cut off.
+  const settle = (top: number, middle: number) =>
+    `max(${scaled(top)}, calc(${anchor === null ? "50%" : `${anchor / 2}px`} - ${scaled(middle)}))`;
+  const content = view === "desktop" ? e.content : undefined;
+  const page = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
+  const place = placePicture(content);
+  const pictureTop = content
+    ? settle(STAGE_PAD / 2 - place.top, place.middle)
+    : settle(0, page / 2);
+  // The live frame is never shrunk to fit: it lays itself out for its own width.
+  const frame = content
+    ? { top: STAGE_PAD / 2 - content.top, middle: content.top + content.height / 2 }
+    : { top: 0, middle: page / 2 };
+  const frameTop = settle(frame.top, frame.middle);
+  const resting = restingStage(e, view, cap);
+  const opened =
+    anchor !== null && reported
+      ? Math.max(frame.top, anchor / scale / 2 - frame.middle) + reported + STAGE_PAD / 2
+      : 0;
+  const stageH = Math.min(FRAME_HEIGHT, Math.max(resting, opened));
+  const pictureWidth = view === "phone" ? logical : THUMB_CAPTURE_WIDTH * place.scale;
+  const pictureLeft = (view === "phone" ? 0 : place.left) - logical / 2;
   const headless = factsLine(e)[0];
   const openLicence = OPEN_LICENCE.test(e.licence);
 
@@ -962,11 +991,7 @@ function Tile({
       aria-label={`${e.library}: ${e.title}`}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      onFocus={(event) => {
-        goLive();
-        // Focus inside the live frame means the reader is working the preview.
-        if (event.target instanceof HTMLIFrameElement) setTouched(true);
-      }}
+      onFocus={() => goLive()}
       className={cn(
         // No container-type here: its layout containment would switch the subgrid off.
         "group/tile grid min-w-0 grid-rows-subgrid gap-y-0",
@@ -1011,11 +1036,11 @@ function Tile({
         )}
         style={tone.style}
       >
-        {/* Sets the stage height in the stage's width units (one standard height per comparison). */}
+        {/* Sets the stage height in the stage's width units; the row stretches it to its tallest. */}
         <div
           aria-hidden="true"
           className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
-          style={{ height: scaled(stageH) }}
+          style={{ height: `max(7.5rem, ${scaled(stageH)})` }}
         />
         {pictures.map((p) => (
           <img
@@ -1030,13 +1055,14 @@ function Tile({
             {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
             draggable={false}
             className={cn(
-              "pointer-events-none absolute left-1/2 h-auto max-w-none -translate-x-1/2 text-transparent select-none transition-opacity duration-300",
+              "pointer-events-none absolute h-auto max-w-none text-transparent select-none transition-opacity duration-300",
               ready ? "opacity-0" : "opacity-100",
               p.className,
             )}
             style={{
-              width: thumbWidthCss,
-              top: topCss,
+              width: scaled(pictureWidth),
+              left: `calc(50% + ${scaled(pictureLeft)})`,
+              top: pictureTop,
             }}
           />
         ))}
@@ -1058,7 +1084,7 @@ function Tile({
               ready ? "opacity-100" : "opacity-0",
             )}
             style={{
-              top: topCss,
+              top: frameTop,
               width: logical,
               height:
                 e.autoOpen && view === "desktop"
@@ -1079,7 +1105,7 @@ function Tile({
             live={live}
             ready={ready}
             onActivate={() => {
-              setTouched(true);
+              touch();
               goLive(true);
             }}
             stalled={stalled}

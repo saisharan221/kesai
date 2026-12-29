@@ -1,14 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import {
-  contentOffset,
   FRAME_HEIGHT,
   factsLine,
-  isOverlayEntry,
-  MAX_STAGE,
   MIN_STAGE,
-  OVERLAY_STAGE,
+  placePicture,
   plural,
-  standardStage,
+  restingStage,
+  SIDE_PAD,
+  STAGE_CAP,
+  stageCap,
   THUMB_CAPTURE_WIDTH,
   VIEW_WIDTH,
 } from "./compare.ts";
@@ -51,46 +51,75 @@ describe("compare", () => {
   });
 });
 
-describe("standardStage", () => {
-  const entry = (h: number, extra: { autoOpen?: boolean; componentType?: string } = {}) => ({
-    height: { desktop: h, phone: h },
-    ...extra,
+/** A component `width` × `height` in the middle of its capture, `top` from the top. */
+const centred = (width: number, height: number, top = 37) => ({
+  left: (THUMB_CAPTURE_WIDTH - width) / 2,
+  top,
+  width,
+  height,
+});
+
+describe("stageCap", () => {
+  const entry = (h: number) => ({ height: { desktop: h, phone: h } });
+
+  it("fits the typical component, within limits", () => {
+    expect(stageCap([entry(100), entry(400), entry(410), entry(420)], "desktop")).toBe(484);
+    expect(stageCap([entry(20)], "desktop")).toBe(STAGE_CAP.lowest);
+    expect(stageCap([entry(900), entry(900)], "desktop")).toBe(STAGE_CAP.highest);
+    expect(stageCap([], "desktop")).toBe(STAGE_CAP.lowest);
   });
 
-  it("uses the typical height plus padding, clamped", () => {
-    expect(standardStage([entry(100), entry(120), entry(140), entry(200)], "desktop")).toBe(264);
-    expect(standardStage([entry(20)], "desktop")).toBe(MIN_STAGE);
-    expect(standardStage([entry(900), entry(900)], "desktop")).toBe(MAX_STAGE);
-  });
-
-  it("reserves room for overlays to open", () => {
-    expect(standardStage([entry(40, { componentType: "date-picker" })], "desktop")).toBe(
-      OVERLAY_STAGE,
-    );
-    expect(isOverlayEntry({ autoOpen: true })).toBe(true);
-    expect(isOverlayEntry({ componentType: "button" })).toBe(false);
+  it("reads the measured component before the page around it", () => {
+    const e = { height: { desktop: 900, phone: 900 }, content: centred(300, 400) };
+    expect(stageCap([e], "desktop")).toBe(464);
+    expect(stageCap([e], "phone")).toBe(STAGE_CAP.highest);
   });
 });
 
-describe("contentOffset", () => {
-  const content = { top: 37, height: 300 };
-
-  it("centres the measured component in the stage", () => {
-    // 500 stage, 300 content: 100 above and below, so the frame moves up 37 then down 100.
-    expect(contentOffset({ content }, "desktop", 500)).toBe(63);
+describe("restingStage", () => {
+  const e = (height: number) => ({
+    height: { desktop: 900, phone: 300 },
+    content: centred(300, height),
   });
 
-  it("pins tall content just below the top padding", () => {
-    expect(contentOffset({ content: { top: 37, height: 480 } }, "desktop", 500)).toBe(-5);
+  it("fits a tile to its own component, up to the comparison's cap", () => {
+    expect(restingStage(e(40), "desktop", 440)).toBe(MIN_STAGE);
+    expect(restingStage(e(200), "desktop", 440)).toBe(264);
+    expect(restingStage(e(700), "desktop", 440)).toBe(440);
   });
 
-  it("has no opinion without a measurement or on phone", () => {
-    expect(contentOffset({}, "desktop", 500)).toBeNull();
-    expect(contentOffset({ content }, "phone", 500)).toBeNull();
+  it("goes by the page's height on a phone", () => {
+    expect(restingStage(e(40), "phone", 440)).toBe(364);
+  });
+});
+
+describe("placePicture", () => {
+  const stage = VIEW_WIDTH.desktop;
+
+  it("centres the capture when the component has room", () => {
+    expect(placePicture(centred(300, 40))).toEqual({ scale: 1, left: -128, top: 37, middle: 57 });
+    expect(placePicture(undefined)).toEqual({ scale: 1, left: -128, top: 0, middle: 0 });
   });
 
-  it("sizes the stage from measured content", () => {
-    const e = { height: { desktop: 900, phone: 900 }, content: { top: 0, height: 200 } };
-    expect(standardStage([e], "desktop")).toBe(264);
+  it("moves the capture so a component near an edge isn't cut", () => {
+    const left = placePicture({ left: 24, top: 0, width: 600, height: 40 });
+    expect(left.left + 24).toBe(SIDE_PAD);
+    const right = placePicture({ left: 400, top: 0, width: 600, height: 40 });
+    expect(right.left + 1000).toBe(stage - SIDE_PAD);
+  });
+
+  it("shrinks a component that is wider than the stage", () => {
+    const place = placePicture(centred(960, 400, 32));
+    expect(place.scale).toBe(0.75);
+    expect(place.left + 32 * place.scale).toBe(SIDE_PAD);
+    expect(place.middle).toBe((32 + 200) * 0.75);
+  });
+
+  it("runs a full page from edge to edge", () => {
+    const page = placePicture({ left: 0, top: 0, width: THUMB_CAPTURE_WIDTH, height: 700 });
+    expect(page).toEqual({ scale: 0.75, left: 0, top: 0, middle: 262.5 });
+    // A full-width field is still a field: it keeps room at the sides.
+    const field = placePicture({ left: 0, top: 0, width: THUMB_CAPTURE_WIDTH, height: 32 });
+    expect(field.left).toBe(SIDE_PAD);
   });
 });
