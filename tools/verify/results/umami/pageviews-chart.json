@@ -132,8 +132,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T21:06:58.472Z",
-  "kitHash": "kh1:sha256:ae88af149e1891c042a53538b8c3d5291a553d097f67fdb5894a3baaa6dd2af7",
+  "checkedAt": "2026-12-29T18:42:29.835Z",
+  "kitHash": "kh1:sha256:912fe98bc54cbbc3d8265e840468e5b5076711a776db215f1986a1b3ee81e7bb",
   "renders": [
     {
       "state": "default",
@@ -305,9 +305,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=umami/pageviews-chart",
-      "checkedAt": "2026-12-07T21:06:58.472Z",
-      "kitHash": "kh1:sha256:ae88af149e1891c042a53538b8c3d5291a553d097f67fdb5894a3baaa6dd2af7",
+      "url": "http://localhost:3421/demo/?part=umami/pageviews-chart",
+      "checkedAt": "2026-12-29T18:42:29.835Z",
+      "kitHash": "kh1:sha256:912fe98bc54cbbc3d8265e840468e5b5076711a776db215f1986a1b3ee81e7bb",
       "behaviour": {
         "passed": 6,
         "total": 6,
@@ -325,7 +325,8 @@
             "id": "chart-data-reachable",
             "pass": true,
             "observed": {
-              "text": "Visitors and views by hour Series Visitors Views Notes Visitors and views by hour Time Visitors Views 8:00 AM - Dec 6, 2026 3 5 9:00 AM - Dec 6, 2026 3 5 10:00 AM - Dec 6, 2026 5 12 11:00 AM - Dec 6, 2026 5 10 12:00 PM - Dec 6, 2026 4 5 1:0"
+              "text": "Visitors and views by hour Series Visitors Views Notes Visitors and views by hour Time Visitors Views 8:00 AM - Dec 6, 2026 3 5 9:00 AM - Dec 6, 2026 3 5 10:00 AM - Dec 6, 2026 5 12 11:00 AM - Dec 6, 2026 5 10 12:00 PM - Dec 6, 2026 4 5 1:0",
+              "width": 1
             },
             "kind": "keyboard"
           },
@@ -465,7 +466,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 99,
-            "structure": 0.995,
+            "structure": 0.994,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -508,7 +509,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T21:07:02.495Z"
+        "checkedAt": "2026-12-29T18:42:33.858Z"
       }
     },
     {

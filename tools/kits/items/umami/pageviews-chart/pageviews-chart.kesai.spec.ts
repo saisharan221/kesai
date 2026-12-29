@@ -54,6 +54,20 @@ export interface Adapter {
    * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
    */
   focusCell?: { click: string; keys?: string[] };
+  /** A navigation drawer's workspace switcher. Default: `[data-kesai-switcher]`. */
+  switcher?: string;
+  /** A board's columns (each holds its cards). Default: `[data-kesai-column]`. */
+  column?: string;
+  /**
+   * The original opens only by pointer (its trigger takes no keyboard focus): states and checks
+   * open it with a click. Never set for a kit, which must open from the keyboard.
+   */
+  clickOpen?: boolean;
+  /**
+   * The original saves what is chosen (a record's relation): abort its writes (GraphQL
+   * mutations) so the checks change nothing on the instance. Never set for a kit.
+   */
+  blockWrites?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -139,8 +153,22 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
+/** Writes aborted per page under `blockWrites`: a save the original sent counts as a choice. */
+const blockedWrites = new WeakMap<Page, { count: number }>();
+const isWrite = (body: string) =>
+  /^\s*mutation\b/m.test(body) || /"query"\s*:\s*"\s*mutation\b/.test(body);
+
 /** The adapter's `before` steps, which make the trigger appear. */
 export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.blockWrites && !blockedWrites.has(page)) {
+    const blocked = { count: 0 };
+    blockedWrites.set(page, blocked);
+    await page.route("**/graphql", (route) => {
+      if (!isWrite(route.request().postData() ?? "")) return route.continue();
+      blocked.count++;
+      return route.abort("blockedbyclient");
+    });
+  }
   if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
   for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
 }
@@ -158,6 +186,10 @@ async function prepare(page: Page, a: Adapter) {
 /** Focus the trigger and open the part with the keyboard. */
 export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   const trigger = await prepare(page, a);
+  if (a.clickOpen) {
+    await trigger.click();
+    return afterOpen(page, a, "a click");
+  }
   await trigger.focus();
   const key = await openKeyOf(page, a);
   await page.keyboard.press(key);
@@ -377,16 +409,21 @@ export const CHECKS: Record<string, Check> = {
     const first = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowDown");
     await wait(page, 200);
+    const down = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowUp");
     await wait(page, 200);
     const back = await highlightedLabel(page, a);
-    const pass = !!first && back === first;
+    // Up only counts once Down has moved: a highlight that never moves is not "moved back".
+    const pass = !!first && down !== first && back === first;
     return pass
       ? { pass, observed: { now: back } }
       : {
           pass,
-          note: `After Down then Up the highlight is on "${back}", not "${first}"`,
-          observed: { first, back },
+          note:
+            down === first
+              ? `The highlight never left "${first}", so Up had nothing to move back from`
+              : `After Down then Up the highlight is on "${back}", not "${first}"`,
+          observed: { first, down, back },
         };
   },
 
@@ -437,6 +474,7 @@ export const CHECKS: Record<string, Check> = {
     await tagPart(page, a);
     const textBefore = await outsideText(page);
     const listShown = () => visible(page, `${a.part} :is(${a.item})`);
+    const writesBefore = blockedWrites.get(page)?.count ?? 0;
     await page.keyboard.press("Enter");
     await wait(page, 1500);
     // A menu whose item opens a next step in place (a field's value input) stays open with the
@@ -452,8 +490,19 @@ export const CHECKS: Record<string, Check> = {
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
+    // An original whose writes are blocked: the save it sent (and the page may then roll back).
+    const saved = (blockedWrites.get(page)?.count ?? 0) > writesBefore;
+    const pass =
+      !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep || saved);
+    const observed = {
+      highlighted: target,
+      runs,
+      urlBefore,
+      urlAfter,
+      pageChanged,
+      nextStep,
+      saved,
+    };
     return pass
       ? { pass, observed }
       : {
@@ -684,6 +733,32 @@ export const CHECKS: Record<string, Check> = {
     const startOn = await focusedId(page);
     for (const s of stops)
       if (s.id !== startOn) rest.set(s.id, await ringStyles(page, a.part, s.id));
+    // A part that keeps focus on its one stop (a listbox, a menu that traps Tab) never lets
+    // focus move off it: take its rest while a throwaway target inside the part holds focus
+    // (inside, so a popup doesn't close on focus leaving), then put focus back.
+    if (startOn && stops.length === 1 && stops[0]?.id === startOn) {
+      const parked = await page.evaluate((part) => {
+        const root = document.querySelector(part);
+        if (!root) return false;
+        const sink = document.createElement("span");
+        sink.tabIndex = -1;
+        sink.dataset.kesaiVerifySink = "";
+        sink.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;";
+        root.appendChild(sink);
+        sink.focus();
+        return document.activeElement === sink;
+      }, a.part);
+      if (parked) {
+        rest.set(startOn, await ringStyles(page, a.part, startOn));
+        await page.evaluate(
+          ({ part, id }) => {
+            document.querySelector<HTMLElement>(`${part} [data-kesai-verify-id="${id}"]`)?.focus();
+            document.querySelector(`${part} [data-kesai-verify-sink]`)?.remove();
+          },
+          { part: a.part, id: startOn },
+        );
+      }
+    }
     const results: { name: string; visible: boolean }[] = [];
     const seen = new Set<string>();
     for (let i = 0; i < stops.length + 3; i++) {
@@ -718,6 +793,30 @@ export const CHECKS: Record<string, Check> = {
               .join(", ")})`,
       observed: results,
     };
+  },
+
+  /**
+   * Enter on what opens the part opens it, whatever its own shortcut is. In Cal.com that is the
+   * "…" menu's Embed row (which ignores Enter); in a kit, its trigger.
+   */
+  async "menu-enter-opens"(page, a) {
+    const trigger = await prepare(page, a);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const opened = await page
+      .locator(a.part)
+      .first()
+      .waitFor({ state: "visible", timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    const f = await describeFocus(page, a);
+    return opened
+      ? { pass: true, observed: f }
+      : {
+          pass: false,
+          note: `Enter on the trigger left the part closed (focus on ${f.tag} "${f.name}")`,
+          observed: f,
+        };
   },
 };
 
@@ -891,15 +990,23 @@ export const CHARTPANEL_CHECKS: Record<string, Check> = {
   async "chart-data-reachable"(page, a) {
     await cpArrive(page, a);
     const text = await cpSpoken(page, a);
-    const pass = /\b\d{1,2}:00\s?[AP]M\b/.test(text) && /\b12\b/.test(text);
-    const observed = { text: text.slice(0, 240) };
-    return pass
-      ? { pass, observed }
-      : {
-          pass,
-          note: "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
-          observed,
-        };
+    const said = /\b\d{1,2}:00\s?[AP]M\b/.test(text) && /\b12\b/.test(text);
+    // A table given `sr-only` itself keeps its full width, and a phone's page scrolls sideways.
+    const width = await page
+      .locator(`${a.part} table`)
+      .evaluateAll((all) =>
+        Math.max(0, ...all.map((t) => (t.closest(".sr-only") ?? t).getBoundingClientRect().width)),
+      );
+    const observed = { text: text.slice(0, 240), width };
+    const pass = said && width <= 1;
+    if (pass) return { pass, observed };
+    return {
+      pass,
+      note: said
+        ? `The hidden table is ${Math.round(width)}px wide, so a phone's page scrolls sideways`
+        : "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
+      observed,
+    };
   },
 
   async "legend-toggle-reachable"(page, a) {

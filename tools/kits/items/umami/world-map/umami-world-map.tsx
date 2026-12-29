@@ -277,23 +277,26 @@ export function WorldMap({
           </ZoomableGroup>
         </ComposableMap>
       </div>
-      <table className="sr-only">
-        <caption>{label}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{LABELS.country}</th>
-            <th scope="col">{LABELS.visitors}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map(({ x, y }) => (
-            <tr key={x}>
-              <th scope="row">{names.get(x) || LABELS.unknown}</th>
-              <td>{formatLongNumber(y)}</td>
+      {/* The wrapper is what hides it: a table ignores the 1px width and would widen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{LABELS.country}</th>
+              <th scope="col">{LABELS.visitors}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map(({ x, y }) => (
+              <tr key={x}>
+                <th scope="row">{names.get(x) || LABELS.unknown}</th>
+                <td>{formatLongNumber(y)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {tooltip && <FloatingTooltip>{tooltip}</FloatingTooltip>}
     </div>
   );

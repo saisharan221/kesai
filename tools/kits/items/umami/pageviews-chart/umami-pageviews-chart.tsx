@@ -715,30 +715,33 @@ export function PageviewsChart({
           legendRow
         )}
       </div>
-      <table id={`${id}-table`} className="sr-only">
-        <caption>{chartName}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Time</th>
-            <th scope="col">{visitorsLabel}</th>
-            <th scope="col">{viewsLabel}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {series.visitors.map((v, i) => (
-            <tr key={v.x}>
-              <th scope="row">
-                {format(
-                  DATE_FUNCTIONS[unit].add(DATE_FUNCTIONS[unit].start(minDate), i),
-                  TITLE_FORMATS[unit],
-                )}
-              </th>
-              <td>{v.y ?? 0}</td>
-              <td>{series.views[i]?.y ?? 0}</td>
+      {/* The wrapper is what hides it: a table ignores the 1px width and would widen the page. */}
+      <div className="sr-only">
+        <table id={`${id}-table`}>
+          <caption>{chartName}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">{visitorsLabel}</th>
+              <th scope="col">{viewsLabel}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {series.visitors.map((v, i) => (
+              <tr key={v.x}>
+                <th scope="row">
+                  {format(
+                    DATE_FUNCTIONS[unit].add(DATE_FUNCTIONS[unit].start(minDate), i),
+                    TITLE_FORMATS[unit],
+                  )}
+                </th>
+                <td>{v.y ?? 0}</td>
+                <td>{series.views[i]?.y ?? 0}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {tip && <ChartTooltip tip={tip} start={pointer.current} />}
     </div>
   );

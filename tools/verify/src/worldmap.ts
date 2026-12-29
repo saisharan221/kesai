@@ -97,14 +97,23 @@ export const WORLDMAP_CHECKS: Record<string, Check> = {
       return out.join(" ");
     }, a.part);
     // A country name with a count after it: "France 8".
-    const pass = /\b[A-Z][a-z]+(?: [A-Z][a-z]+)* \d[\d.,]*[kmb]?\b/.test(text);
-    return pass
-      ? { pass, observed: { text: text.slice(0, 200) } }
-      : {
-          pass,
-          note: "No country's visitors are in the map's text: only a pointer tooltip shows them",
-          observed: { text: text.slice(0, 200) },
-        };
+    const said = /\b[A-Z][a-z]+(?: [A-Z][a-z]+)* \d[\d.,]*[kmb]?\b/.test(text);
+    // A table given `sr-only` itself keeps its full width, and a phone's page scrolls sideways.
+    const width = await page
+      .locator(`${a.part} table`)
+      .evaluateAll((all) =>
+        Math.max(0, ...all.map((t) => (t.closest(".sr-only") ?? t).getBoundingClientRect().width)),
+      );
+    const observed = { text: text.slice(0, 200), width };
+    const pass = said && width <= 1;
+    if (pass) return { pass, observed };
+    return {
+      pass,
+      note: said
+        ? `The hidden table is ${Math.round(width)}px wide, so a phone's page scrolls sideways`
+        : "No country's visitors are in the map's text: only a pointer tooltip shows them",
+      observed,
+    };
   },
 
   async "country-hover-tooltip"(page, a) {

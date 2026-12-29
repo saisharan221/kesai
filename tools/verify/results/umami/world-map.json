@@ -122,8 +122,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T21:06:24.972Z",
-  "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+  "checkedAt": "2026-12-29T18:41:56.960Z",
+  "kitHash": "kh1:sha256:31043341cb5dbfc17945d306545450c7891b89ffb31127c755a7518d276dbcfd",
   "renders": [
     {
       "state": "default",
@@ -284,9 +284,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=umami/world-map",
-      "checkedAt": "2026-12-07T21:06:24.972Z",
-      "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+      "url": "http://localhost:3421/demo/?part=umami/world-map",
+      "checkedAt": "2026-12-29T18:41:56.960Z",
+      "kitHash": "kh1:sha256:31043341cb5dbfc17945d306545450c7891b89ffb31127c755a7518d276dbcfd",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -312,7 +312,8 @@
             "id": "country-data-reachable",
             "pass": true,
             "observed": {
-              "text": "Visitors by country Visitors by country Country Visitors France 8 India 8 United Kingdom 8 Sweden 7 Japan 6 Netherlands 6 Germany 5 Canada 5 United States 3 Brazil 2"
+              "text": "Visitors by country Visitors by country Country Visitors France 8 India 8 United Kingdom 8 Sweden 7 Japan 6 Netherlands 6 Germany 5 Canada 5 United States 3 Brazil 2",
+              "width": 1
             },
             "kind": "keyboard"
           },
@@ -450,7 +451,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T21:06:28.996Z"
+        "checkedAt": "2026-12-29T18:42:00.888Z"
       }
     },
     {
