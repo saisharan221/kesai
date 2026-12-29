@@ -121,7 +121,7 @@ export function distinctTitles(
   const taken = new Set<string>();
   for (const x of items) {
     const title = plain.get(x.id) ?? x.item;
-    const number = x.item.match(/(\d+)$/)?.[1];
+    const number = x.item.match(/(?:^|\D)(\d+)$/)?.[1];
     let name = (uses.get(title) ?? 0) > 1 && number ? `${title} ${Number(number)}` : title;
     if (taken.has(name))
       name = x.item.replace(/[-_/]+/g, " ").replace(/^./, (c) => c.toUpperCase());

@@ -30,7 +30,7 @@ export interface MarkdownContext {
 /** Rows a table may have: a type page has up to 240, which no agent needs to read at once. */
 const MAX_ROWS = 60;
 
-const cell = (text: string) => text.replace(/\s+/g, " ").replace(/\|/g, "\\|").trim();
+const cell = (text: string) => text.replace(/\s+/g, " ").replace(/[\\|]/g, "\\$&").trim();
 const code = (text: string) => (text ? `\`${cell(text)}\`` : "");
 const link = (text: string, url: string) => `[${cell(text)}](${url})`;
 const kb = (size: number | null) => (size === null ? "" : `${size} KB`);

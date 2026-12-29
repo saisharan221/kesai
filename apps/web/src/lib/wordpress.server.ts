@@ -1522,7 +1522,7 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
     for (const post of data.posts) {
       const date = post.publishedAt.slice(0, 10);
       lines.push(
-        `- [${post.title.replace(/([[\]])/g, "\\$1")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? `: ${post.excerpt}` : ""}`,
+        `- [${post.title.replace(/[\\[\]]/g, "\\$&")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? `: ${post.excerpt}` : ""}`,
       );
     }
     lines.push("", `RSS: ${base}/blog/rss.xml`, "");

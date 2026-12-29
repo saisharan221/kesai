@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadKits } from "@cc/kits-tool/manifest";
 import { RUN, RUN_FIXES, RUN_NOTES, RUN_PARTS, RUN_PROMPT } from "./run.ts";
@@ -49,14 +49,13 @@ describe("the run on /design", () => {
   });
 
   test("ships the app, which loads nothing else and carries its licences", () => {
-    const file = join(PUBLIC, RUN.build);
-    expect(statSync(file).size).toBeLessThan(1_300_000);
-    const app = readFileSync(file, "utf8");
+    const app = readFileSync(join(PUBLIC, RUN.build), "utf8");
+    expect(Buffer.byteLength(app)).toBeLessThan(1_300_000);
     expect(app).toContain("Copyright (c) 2022 Umami Software, Inc.");
     // The page's own tags. The app also shows a `<script src>` as text, for people to copy.
-    const page = app.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, "$1");
+    const page = app.replace(/(<script\b[^>]*>)[\s\S]*?<\/script\b[^>]*>/gi, "$1");
     expect(page).toMatch(/<script type="module">/);
-    expect(page).not.toMatch(/<(?:script|link|img)\b[^>]*\b(?:src|href)=/);
+    expect(page).not.toMatch(/<(?:script|link|img)\b[^>]*\b(?:src|href)=/i);
   });
 
   test("keeps every line short enough to scan", () => {

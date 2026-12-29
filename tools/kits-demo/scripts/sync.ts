@@ -68,9 +68,17 @@ export function kitsCss(kits: Pick<LoadedKit, "manifest">[]): string {
   ].join("\n");
 }
 
+function contentOf(file: string): string | null {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch {
+    return null;
+  }
+}
+
 /** Write only what changed, so a running dev server reloads no more than it must. */
 function write(file: string, content: string) {
-  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
+  if (contentOf(file) === content) return;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
 }

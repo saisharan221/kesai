@@ -60,8 +60,12 @@ describe("comparisonPage", () => {
   });
 
   it("keeps a title with a pipe in its own cell", () => {
-    const { body } = page([entry("one", { title: "Dialog | wide" })]);
+    const { body } = page([
+      entry("one", { title: "Dialog | wide" }),
+      entry("two", { title: "Dialog \\| wide" }),
+    ]);
     expect(body).toContain("| [Dialog \\| wide](https://kesai.dev/c/one/dialog) |");
+    expect(body).toContain("| [Dialog \\\\\\| wide](https://kesai.dev/c/two/dialog) |");
   });
 
   it("stops after 60 rows and says how many are left", () => {

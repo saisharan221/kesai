@@ -15,7 +15,6 @@ function drawn(box: Box, across: number, options?: Parameters<typeof closeUp>[1]
       .replace(/100cqw/g, String(across))
       .replace(/(\d)px/g, "$1")
       .replace(/calc\(/g, "(")
-      .replace(/clamp\(/g, "clamp(")
       .replace(/\b(min|max)\(/g, "Math.$1(");
     const clamp = (lo: number, n: number, hi: number) => Math.max(lo, Math.min(n, hi));
     return new Function("clamp", `return ${js}`)(clamp);
