@@ -5,7 +5,7 @@ export interface QA {
   q: string;
   a: string;
   /** Where to read more. Shown on the page, left out of the structured data. */
-  more?: { to: "/compare" | "/design/tells" | "/docs" | "/submit"; label: string };
+  more?: { to: "/compare" | "/design/tells" | "/docs" | "/skill" | "/submit"; label: string };
 }
 
 export const FAQ: readonly QA[] = [
@@ -16,7 +16,7 @@ export const FAQ: readonly QA[] = [
   {
     q: "Which agents does it work with?",
     a: "Any agent that supports MCP, including Claude Code, Cursor, Codex, VS Code, Claude Desktop, Antigravity, Kiro and OpenCode. For the ones that don't, the Kesai skill carries the method and the checklist.",
-    more: { to: "/docs", label: "Setup guides" },
+    more: { to: "/skill", label: "What's in the skill" },
   },
   {
     q: "How do I stop AI-made UI looking AI-made?",

@@ -1,19 +1,19 @@
 // Plain disclosure lists: the answers are in the page without a script, and the browser does the
-// opening. The same questions go to search engines as FAQPage data (routes/index.tsx).
+// opening. The same questions go to search engines as FAQPage data, from each page's route.
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { useId } from "react";
-import type { QA } from "../../content/faq.ts";
+import type { QA } from "../content/faq.ts";
 
 export function Questions({ items }: { items: readonly QA[] }) {
   const uid = useId();
   return (
     <section aria-labelledby={`${uid}-title`} className="page-section frame">
-      <div className="home-questions">
+      <div className="page-questions">
         <h2 id={`${uid}-title`} className="page-heading">
           Questions
         </h2>
-        <div className="home-answers">
+        <div className="page-answers">
           {items.map((item) => (
             <details key={item.q}>
               <summary>

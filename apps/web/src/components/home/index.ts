@@ -6,4 +6,3 @@ export { Compare } from "./Compare.tsx";
 export { Connect } from "./Connect.tsx";
 export { Hero } from "./Hero.tsx";
 export { Keys } from "./Keys.tsx";
-export { Questions } from "./Questions.tsx";

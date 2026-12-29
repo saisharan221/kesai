@@ -1,0 +1,297 @@
+/* /skill (components/skill). Plain CSS on @cc/ui's tokens, linked by the route. */
+@import "./page.css";
+
+/* ---------- What it built ----------
+   The stage is a canvas 374 units across on a phone and 1216 beside a mouse; the app keeps its own
+   layout and is scaled to the width it has there. */
+.skill-stage {
+  --canvas: 374;
+  --u: calc(100cqw / var(--canvas));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 374 / 600;
+  margin-top: 0.875rem;
+  margin-inline: calc(var(--frame-x) * -0.6);
+  border-radius: 22px;
+  background: oklch(0.42 0.05 250);
+}
+.skill-app {
+  position: absolute;
+  top: calc(44 * var(--u));
+  right: calc(12 * var(--u));
+  bottom: 0;
+  left: calc(12 * var(--u));
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px oklch(0 0 0 / 22%),
+    0 24px 70px -12px oklch(0 0 0 / 50%);
+}
+.skill-app img {
+  width: 100%;
+  height: auto;
+}
+.skill-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 979px;
+  border: 0;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: opacity 200ms ease-out;
+}
+.skill-frame-ready {
+  opacity: 1;
+}
+.skill-made {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.skill-prompt {
+  max-width: 44rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+@media (min-width: 40rem) {
+  .skill-stage {
+    --canvas: 1216;
+    aspect-ratio: 1216 / 760;
+    margin-inline: 0;
+    border-radius: var(--radius-stage);
+  }
+  .skill-app {
+    top: calc(64 * var(--u));
+    right: calc(64 * var(--u));
+    left: calc(64 * var(--u));
+    border-radius: 16px 16px 0 0;
+  }
+}
+@media (min-width: 60rem) {
+  .skill-made {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4rem;
+  }
+}
+
+/* ---------- The files ---------- */
+.skill-reader {
+  display: grid;
+  overflow: hidden;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-inline: calc(var(--frame-x) * -0.6);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.skill-files {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+.skill-file {
+  width: 100%;
+  border-radius: var(--radius-item);
+  padding: 0.75rem 0.875rem;
+  color: var(--fg);
+  font-size: var(--text-ui);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.skill-file:hover {
+  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+}
+.skill-file[aria-current] {
+  background: var(--surface-2);
+}
+.skill-page {
+  overflow-y: auto;
+  height: 32rem;
+  padding: 0.5rem 1.25rem 3rem;
+}
+.skill-page:focus-visible {
+  outline-offset: -4px;
+}
+.skill-text {
+  max-width: 43rem;
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.skill-text > * + * {
+  margin-top: 1rem;
+}
+.skill-text :is(h3, h4, h5) {
+  color: var(--fg);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.skill-text .skill-h1 {
+  margin-top: 1.75rem;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+.skill-text .skill-h2 {
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+.skill-text .skill-h3 {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.skill-text strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.skill-text code {
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  background: var(--surface-2);
+  color: var(--fg);
+  font-size: 0.875em;
+}
+.skill-text :is(ul, ol) {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.375rem;
+}
+.skill-text li::marker {
+  color: var(--fg-subtle);
+}
+.skill-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--fg-subtle);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease;
+}
+.skill-link:hover {
+  text-decoration-color: currentColor;
+}
+.skill-meta {
+  display: grid;
+  gap: 0.375rem;
+  font-size: var(--text-caption);
+  line-height: 1.55;
+}
+.skill-meta dt {
+  color: var(--fg-subtle);
+}
+@media (min-width: 40rem) {
+  .skill-reader {
+    margin-inline: 0;
+    border-radius: var(--radius-stage);
+  }
+  .skill-meta > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+@media (min-width: 60rem) {
+  .skill-reader {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    height: 42rem;
+  }
+  .skill-files {
+    padding: 1.25rem 0 1.25rem 1.25rem;
+  }
+  .skill-page {
+    height: 100%;
+    padding: 1.25rem 3rem 4rem 3.5rem;
+  }
+}
+
+/* ---------- On its own, or with the server ---------- */
+.skill-table {
+  width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-ui);
+}
+.skill-table :is(th, td) {
+  height: 4.25rem;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  vertical-align: middle;
+}
+.skill-table tbody tr {
+  border-top: 1px solid var(--line-strong);
+}
+.skill-table thead td {
+  width: 46%;
+}
+.skill-table thead th {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.skill-table tbody th {
+  padding-left: 0;
+  font-weight: 500;
+  text-align: left;
+  text-wrap: pretty;
+}
+.skill-table tbody td {
+  color: var(--fg-muted);
+}
+.skill-table tbody td svg {
+  display: inline-block;
+  color: var(--fg);
+}
+/* The two ways to add it, each under its column. */
+.skill-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 1.25rem;
+}
+.skill-add > p {
+  flex-basis: 100%;
+}
+@media (max-width: 39.99rem) {
+  .skill-table thead th {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 40rem) {
+  .skill-add {
+    display: grid;
+    grid-template-columns: 46fr 27fr 27fr;
+    align-items: center;
+    justify-items: center;
+    gap: 0;
+  }
+  .skill-add > p {
+    justify-self: start;
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-app {
+    animation: skill-app-in 640ms var(--ease-hero) both;
+  }
+}
+@keyframes skill-app-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}

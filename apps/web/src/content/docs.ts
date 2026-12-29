@@ -1,5 +1,6 @@
-// Kesai MCP docs: one Markdown page per task. Rendered at /docs/<slug> and served raw at
-// /docs/<slug>.md for agents. Fenced code blocks (```lang) get a copy button on the page.
+// Kesai MCP docs: one Markdown page per task. Rendered at /docs/<slug>, and given to agents as the
+// Markdown itself: `Accept: text/markdown` on the same address, or everything at /docs.md.
+// Fenced code blocks (```lang) get a copy button on the page.
 // The tool reference (/docs/tools) is generated from the server; see apps/mcp/src/tool-docs.ts.
 import { AGENTS_RULE } from "../lib/agent-prompts.ts";
 
@@ -72,7 +73,7 @@ export const DOC_PAGES: readonly DocPage[] = [
         "## Make it a habit",
         "An agent only uses the tools it is told about. Add this to `AGENTS.md` or `CLAUDE.md`:",
         fence("markdown", AGENTS_RULE),
-        "Or install the skill, which teaches any agent the same steps:",
+        "Or install [the skill](/skill), which teaches any agent the same steps:",
         fence("bash", "npx skills add saisharan221/kesai"),
         "Every tool and parameter is in the [tool reference](/docs/tools).",
       ].join("\n\n"),

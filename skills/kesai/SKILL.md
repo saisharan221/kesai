@@ -17,9 +17,12 @@ Generated UI looks the same everywhere because agents design from memory: the sa
 Check whether tools such as `get_design_playbook`, `find_references` and `check_design` are available. If not, ask the user to add the server (free sign-in, no API key):
 
 - Claude Code: `claude mcp add --transport http kesai https://mcp.kesai.dev/mcp`
-- Codex CLI: `codex mcp add kesai --url https://mcp.kesai.dev/mcp`
-- Cursor / Windsurf / Claude Desktop `mcp.json`: `{"mcpServers":{"kesai":{"type":"http","url":"https://mcp.kesai.dev/mcp"}}}`
-- VS Code `.vscode/mcp.json`: `{"servers":{"kesai":{"type":"http","url":"https://mcp.kesai.dev/mcp"}}}`
+- Codex: `codex mcp add kesai --url https://mcp.kesai.dev/mcp`
+- Cursor, in `.cursor/mcp.json`: `{"mcpServers":{"kesai":{"url":"https://mcp.kesai.dev/mcp"}}}`
+- VS Code, in `.vscode/mcp.json`: `{"servers":{"kesai":{"type":"http","url":"https://mcp.kesai.dev/mcp"}}}`
+- Antigravity: `agy mcp add kesai https://mcp.kesai.dev/mcp`
+- Claude Desktop: Settings, Connectors, Add custom connector, then `https://mcp.kesai.dev/mcp`
+- Anything else: https://kesai.dev/docs
 
 If the user doesn't want it, skip to "Without the MCP" below.
 

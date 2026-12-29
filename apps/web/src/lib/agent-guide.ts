@@ -61,6 +61,7 @@ export function buildAgentGuide(input: AgentGuideInput): string {
     "## Pages",
     "",
     `- [How it works](${base}/design): one prompt, from the product it studied to the finished dashboard`,
+    `- [Skill](${base}/skill): everything the Kesai skill tells an agent, to read before adding it`,
     `- [Signs of AI slop](${base}/design/tells): all ${TELLS.length}, each with what it looks like, why it gives a page away, the fix, and when it is fine`,
     ...(parts > 0
       ? [

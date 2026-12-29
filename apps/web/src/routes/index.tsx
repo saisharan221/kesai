@@ -7,8 +7,8 @@ import {
   Hero,
   homeStylesheet,
   Keys,
-  Questions,
 } from "../components/home/index.ts";
+import { Questions } from "../components/Questions.tsx";
 import { FAQ } from "../content/faq.ts";
 import { DESCRIPTION, PROMISE, WHAT_IT_IS } from "../content/purpose.ts";
 import { faqPageJsonLd, identityJsonLd, jsonLdScript, seo } from "../lib/seo.ts";

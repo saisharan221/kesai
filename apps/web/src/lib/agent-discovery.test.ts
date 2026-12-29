@@ -2,6 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { TELLS } from "@cc/core/design-playbook";
 import SERVER from "../../../../server.json" with { type: "json" };
+import { CHANGELOG } from "../content/changelog.ts";
+import { DOC_PAGES } from "../content/docs.ts";
 import MCP_TOOLS from "../content/mcp-tools.json" with { type: "json" };
 import { buildMarkdownForPage, handleAgentDiscovery } from "./agent-discovery.ts";
 import { registerWebMcpTools, type WebMcpToolDefinition } from "./webmcp.ts";
@@ -559,9 +561,49 @@ describe("buildMarkdownForPage", () => {
     }
   });
 
+  it("answers /skill with the skill itself, without its front matter", () => {
+    const md = buildMarkdownForPage("/skill", SITE);
+    expect(md).toContain("npx skills add saisharan221/kesai");
+    expect(md).toContain("\n# ");
+    expect(md.match(/^---$/gm)?.length).toBe(2);
+  });
+
+  it("answers every docs page with its own text, and the tool page with every tool", () => {
+    const front = buildMarkdownForPage("/docs", SITE);
+    expect(front).toContain("claude mcp add --transport http kesai https://mcp.kesai.dev/mcp");
+    for (const page of DOC_PAGES.filter((p) => p.slug !== "quickstart")) {
+      expect(front, page.slug).toContain(`](https://kesai.dev/docs/${page.slug})`);
+      expect(buildMarkdownForPage(`/docs/${page.slug}`, SITE)).toContain(`\n# ${page.title}\n`);
+    }
+    const tools = buildMarkdownForPage("/docs/tools", SITE);
+    for (const tool of MCP_TOOLS) expect(tools).toContain(`## ${tool.name}`);
+  });
+
+  it("says so when there is no such docs page", async () => {
+    for (const path of ["/docs/nope", "/docs/quickstart"]) {
+      const res = await handleAgentDiscovery(
+        new Request(`https://kesai.dev${path}`, { headers: { Accept: "text/markdown" } }),
+        path,
+        { site: SITE },
+      );
+      expect(res?.status, path).toBe(404);
+      expect(await res?.text()).toContain("https://kesai.dev/docs.");
+    }
+  });
+
+  it("answers /changelog with every entry", () => {
+    const md = buildMarkdownForPage("/changelog", SITE);
+    for (const entry of CHANGELOG) expect(md).toContain(`## ${entry.title}`);
+  });
+
   it("gives every page its own title and address", () => {
     const paths = [
       "/",
+      "/skill",
+      "/docs",
+      "/docs/claude-code",
+      "/docs/tools",
+      "/changelog",
       "/design",
       "/design/tells",
       "/sites",

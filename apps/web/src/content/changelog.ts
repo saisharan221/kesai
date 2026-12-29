@@ -25,6 +25,48 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-30-real-product-ui",
+    date: "2026-12-30",
+    tag: "design",
+    title: "Kesai is now about real product UI",
+    summary:
+      "Your agent studies real screens, builds with their parts and checks the page it made. The site and the MCP server now start there.",
+    details: [
+      "- The [homepage](/) runs six screens made of parts from Umami, Cal.com, Twenty and others. Use them, change the look, switch the AI habits on and off.",
+      "- [How it works](/design) follows one run from its prompt to the finished dashboard, with the prompt, the code and what the check found.",
+      "- `get_design_playbook` tells agents to install a real part before writing one, and `find_references` lists the parts of every screen it returns.",
+      "- [The skill](/skill) has a page of its own, where you can read every file before you add it.",
+      "- [30 signs of AI slop](/design/tells) draws each one next to its fix.",
+      "- Comparing libraries stays: it is under Browse, at [/compare](/compare).",
+    ].join("\n"),
+  },
+  {
+    id: "2026-12-30-parts-on-kesai",
+    date: "2026-12-30",
+    tag: "teardowns",
+    title: "Product parts run on kesai.dev",
+    summary:
+      "A part's page can now run it, show its keyboard checks and give one command that installs it with its licence.",
+    details: [
+      "- Every part is compared with the original in each state, and driven by keyboard, before it is offered.",
+      "- A person signs off each part. They open one by one at [Teardowns](/sites).",
+      "- Parts of products under the AGPL are written from scratch and MIT-licensed, so they fit closed-source apps.",
+    ].join("\n"),
+  },
+  {
+    id: "2026-12-30-previews-that-show-something",
+    date: "2026-12-30",
+    tag: "catalog",
+    title: "Comparisons without the empty previews",
+    summary:
+      "Previews that rendered an empty box, an error or no styles are out of the comparisons until they are rebuilt.",
+    details: [
+      "- Tiles are as tall as the component in them, and previews follow the page's light or dark theme.",
+      "- Hidden components keep their page and their install command.",
+      "- The type cards on [/compare](/compare) and [/components](/components) use pictures that show the component.",
+    ].join("\n"),
+  },
+  {
     id: "2026-12-09-references-from-teardowns",
     date: "2026-12-09",
     tag: "design",

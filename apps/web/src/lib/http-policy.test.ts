@@ -196,6 +196,7 @@ describe("cache control", () => {
       "/sites",
       "/sites/",
       "/sites/grafana",
+      "/skill",
       "/design",
       "/design/tells",
       "/about",
@@ -243,6 +244,9 @@ describe("agent discovery headers and markdown negotiation", () => {
     expect(isAgentPagePath("/")).toBe(true);
     expect(isAgentPagePath("/compare/dialog")).toBe(true);
     expect(isAgentPagePath("/libraries/mui")).toBe(true);
+    expect(isAgentPagePath("/skill")).toBe(true);
+    expect(isAgentPagePath("/skill/")).toBe(true);
+    expect(isAgentPagePath("/skills")).toBe(false);
     expect(isAgentPagePath("/sites")).toBe(true);
     expect(isAgentPagePath("/sites/grafana")).toBe(true);
     expect(isAgentPagePath("/about/methodology")).toBe(true);
@@ -251,6 +255,11 @@ describe("agent discovery headers and markdown negotiation", () => {
     expect(isAgentPagePath("/blog/my-post")).toBe(true);
     expect(isAgentPagePath("/blog/rss.xml")).toBe(false);
     expect(isAgentPagePath("/blogroll")).toBe(false);
+    expect(isAgentPagePath("/docs")).toBe(true);
+    expect(isAgentPagePath("/docs/claude-code")).toBe(true);
+    expect(isAgentPagePath("/docs.md")).toBe(false);
+    expect(isAgentPagePath("/changelog")).toBe(true);
+    expect(isAgentPagePath("/changelog/rss.xml")).toBe(false);
     expect(isAgentPagePath("/api/search")).toBe(false);
     expect(isAgentPagePath("/.well-known/api-catalog")).toBe(false);
     expect(isAgentPagePath("/assets/app.js")).toBe(false);

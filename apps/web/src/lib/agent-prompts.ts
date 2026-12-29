@@ -1,5 +1,5 @@
 // Shared, self-onboarding prompts users can copy and paste straight into any coding agent
-// (Claude Code, Cursor, Codex, Windsurf, Cline, etc.). Every catalog prompt includes a 1-line
+// (Claude Code, Cursor, Codex, Antigravity, Cline, etc.). Every catalog prompt includes a 1-line
 // fallback pointing at llms.txt + the remote MCP endpoint so fresh agents self-configure first.
 
 import type { CompareEntry } from "@cc/core";

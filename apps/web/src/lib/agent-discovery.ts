@@ -7,11 +7,14 @@
 
 import { TELLS, WORKFLOW } from "@cc/core/design-playbook";
 import SERVER from "../../../../server.json" with { type: "json" };
+import { CHANGELOG, CHANGELOG_TAGS, formatChangelogDate } from "../content/changelog.ts";
+import { DOC_PAGES, docMeta, docPage } from "../content/docs.ts";
 import MCP_TOOLS from "../content/mcp-tools.json" with { type: "json" };
 import { AGENT_INSTRUCTIONS } from "../content/purpose.ts";
 import SKILL from "../content/skill.json" with { type: "json" };
 import { TOOL_SUMMARIES } from "../content/tool-summaries.ts";
 import { buildAgentGuide } from "./agent-guide.ts";
+import { docMarkdown, docPath } from "./docs-markdown.ts";
 import {
   cacheControlForPath,
   DISCOVERY_LINK_HEADER,
@@ -652,6 +655,12 @@ function tellsMarkdown(): string[] {
   ];
 }
 
+/** The docs page at `/docs/<slug>`, or undefined when there is none (the quickstart is `/docs`). */
+function docOn(path: string) {
+  const slug = path.startsWith("/docs/") ? path.slice("/docs/".length) : "";
+  return slug === "quickstart" ? undefined : docPage(slug);
+}
+
 export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite): string {
   const base = normalizeSiteUrl(site.siteUrl);
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
@@ -754,6 +763,52 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
 
   if (path === "/design/tells") {
     return page(`${TELLS.length} signs of AI slop | ${site.siteName}`, ...tellsMarkdown());
+  }
+
+  if (path === "/changelog") {
+    return page(
+      `Changelog | ${site.siteName}`,
+      "# Changelog",
+      ...CHANGELOG.flatMap((entry) => [
+        "",
+        `## ${entry.title}`,
+        "",
+        `${formatChangelogDate(entry.date)}, ${CHANGELOG_TAGS[entry.tag]}`,
+        "",
+        entry.summary,
+        "",
+        entry.details,
+      ]),
+    );
+  }
+
+  const doc = path === "/docs" ? docPage("quickstart") : docOn(path);
+  if (doc) {
+    const ctx = { mcpUrl: site.mcpUrl, siteUrl: base, parts: site.parts ?? 0 };
+    return page(
+      path === "/docs" ? `${site.siteName} MCP docs` : docMeta(doc).title,
+      docMarkdown(doc, ctx),
+      ...(path === "/docs"
+        ? [
+            "",
+            "## All pages",
+            "",
+            ...DOC_PAGES.map((p) => `- [${p.title}](${base}${docPath(p)}): ${p.summary}`),
+            `- [All of them in one file](${base}/docs.md)`,
+          ]
+        : []),
+    );
+  }
+
+  if (path === "/skill") {
+    return page(
+      `Skill | ${site.siteName}`,
+      `The Kesai skill, as an agent reads it. Add it with \`npx skills add ${site.githubRepo ?? "saisharan221/kesai"}\`.`,
+      "",
+      buildKesaiSkillMarkdown(site)
+        .replace(/^---\n[\s\S]*?\n---\n+/, "")
+        .trimEnd(),
+    );
   }
 
   if (path === "/design") {
@@ -1026,15 +1081,16 @@ export async function handleAgentDiscovery(
     isAgentPagePath(path) &&
     prefersMarkdown(request.headers.get("accept"))
   ) {
+    const base = normalizeSiteUrl(site.siteUrl);
     const isBlog = path === "/blog" || path.startsWith("/blog/");
     const blog = isBlog && options.blogMarkdown ? await options.blogMarkdown(path) : null;
-    if (isBlog && options.blogMarkdown && blog === null && path !== "/blog") {
-      const missing = [
-        "# Article not found",
-        "",
-        `There is no article at ${normalizeSiteUrl(site.siteUrl)}${path}. Browse every article at ${normalizeSiteUrl(site.siteUrl)}/blog.`,
-        "",
-      ].join("\n");
+    const missing =
+      isBlog && options.blogMarkdown && blog === null && path !== "/blog"
+        ? `# Article not found\n\nThere is no article at ${base}${path}. Browse every article at ${base}/blog.\n`
+        : path.startsWith("/docs/") && !docOn(path)
+          ? `# Page not found\n\nThere is no docs page at ${base}${path}. Every page is listed at ${base}/docs.\n`
+          : null;
+    if (missing) {
       return new Response(method === "HEAD" ? null : missing, {
         status: 404,
         headers: {

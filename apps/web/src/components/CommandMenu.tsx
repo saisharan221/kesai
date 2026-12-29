@@ -103,6 +103,16 @@ const QUICK_NAV: Hit[] = [
     keywords: "design workflow references playbook check_design ai slop not ai looking",
   },
   {
+    id: "nav:skill",
+    group: "nav",
+    title: "Skill",
+    sub: "Teaches your agent the method",
+    url: "/skill",
+    icon: "book",
+    badge: "Page",
+    keywords: "agent skill claude code cursor codex npx skills add design skill",
+  },
+  {
     id: "nav:docs",
     group: "nav",
     title: "Docs",

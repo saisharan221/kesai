@@ -1,7 +1,8 @@
 /**
  * Generates the Agent Skill reference files (`skills/kesai/references/*.md`) from the same
- * playbook source the MCP server and kesai.dev/design/tells use, so the skill never drifts, and
- * the copy of SKILL.md that kesai.dev serves to agents (`apps/web/src/content/skill.json`).
+ * playbook source the MCP server and kesai.dev/design/tells use, so the skill never drifts, the copy
+ * of SKILL.md that kesai.dev serves to agents (`apps/web/src/content/skill.json`), and the whole
+ * skill as kesai.dev/skill shows it (`skill-files.json`).
  *
  *   bun --filter @cc/design-tool skill:build   # write files
  *   bun --filter @cc/design-tool skill:check   # fail if they are stale (CI)
@@ -90,6 +91,16 @@ export function renderSkillJson(markdown: string): string {
   return `${JSON.stringify(skill, null, 2)}\n`;
 }
 
+/** Every file of the skill, in the order SKILL.md sends an agent to them. */
+export function renderSkillFiles(markdown: string): string {
+  const files = [
+    { path: "SKILL.md", text: markdown },
+    { path: "references/workflow.md", text: renderWorkflow() },
+    { path: "references/tells.md", text: renderTells() },
+  ];
+  return `${JSON.stringify(files, null, 2)}\n`;
+}
+
 async function main() {
   const check = process.argv.includes("--check");
   const stale: string[] = [];
@@ -97,10 +108,11 @@ async function main() {
     name: `skills/kesai/references/${name}`,
     next: render(),
   }));
-  files.push({
-    name: "apps/web/src/content/skill.json",
-    next: renderSkillJson(await readFile(resolve(ROOT, "skills/kesai/SKILL.md"), "utf8")),
-  });
+  const skill = await readFile(resolve(ROOT, "skills/kesai/SKILL.md"), "utf8");
+  files.push(
+    { name: "apps/web/src/content/skill.json", next: renderSkillJson(skill) },
+    { name: "apps/web/src/content/skill-files.json", next: renderSkillFiles(skill) },
+  );
   for (const { name, next } of files) {
     const path = resolve(ROOT, name);
     if (check) {

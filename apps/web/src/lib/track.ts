@@ -7,9 +7,9 @@ export type TrackEvent =
   | "copy_skill"
   /** A part or component taken away: its install command, its code, or the prompt that asks for it. */
   | "copy_part"
-  /** The prompt of the run on /design. */
+  /** The prompt behind one of the screens an agent built (/design, /skill). */
   | "copy_prompt"
-  /** Someone used a running screen on the home page or /design. */
+  /** Someone used a running screen on the home page, /design or /skill. */
   | "try_screen";
 
 /** Where on the site it happened, so the pages and sections can be compared. */
@@ -19,6 +19,7 @@ export type Placement =
   | "home_setup"
   | "home_closing"
   | "design"
+  | "skill"
   | "docs"
   /** A preview card's own button, wherever the card is. */
   | "card"

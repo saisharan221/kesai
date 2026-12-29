@@ -1,6 +1,6 @@
-/* What the site's story pages share (the home page and /design): type, section rhythm, photographs
-   and the way the first screen arrives. Imported by each page's own stylesheet. Plain CSS on
-   @cc/ui's tokens. */
+/* What the site's story pages share (the home page, /design and /skill): type, section rhythm,
+   photographs, questions and the way the first screen arrives. Imported by each page's own
+   stylesheet. Plain CSS on @cc/ui's tokens. */
 
 /* ---------- Type ---------- */
 .page-title {
@@ -80,6 +80,75 @@
 }
 :root[data-theme="light"] .only-light {
   display: block;
+}
+
+/* ---------- Questions ---------- */
+.page-questions {
+  display: grid;
+  gap: 1.5rem;
+}
+.page-answers details {
+  border-bottom: 1px solid var(--line-strong);
+}
+.page-answers summary {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--fg);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  list-style: none;
+}
+.page-answers summary::-webkit-details-marker {
+  display: none;
+}
+.page-answers summary svg {
+  flex-shrink: 0;
+  color: var(--fg-muted);
+  transition: transform 220ms var(--ease-out);
+}
+.page-answers details[open] summary svg {
+  transform: rotate(180deg);
+}
+.page-answers details p {
+  max-width: 38rem;
+  padding: 0.125rem 3rem 1.75rem 0;
+  color: var(--fg-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@media (min-width: 60rem) {
+  .page-questions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44rem);
+    gap: 4rem;
+  }
+  .page-questions .page-heading {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Answers open smoothly where the browser can measure them, and at once everywhere else. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-answers {
+      interpolate-size: allow-keywords;
+    }
+    .page-answers details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 280ms var(--ease-out),
+        content-visibility 280ms allow-discrete;
+    }
+    .page-answers details[open]::details-content {
+      height: auto;
+    }
+  }
 }
 
 /* ---------- The first screen arrives ---------- */

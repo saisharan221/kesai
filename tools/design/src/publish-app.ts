@@ -1,16 +1,17 @@
 // Publish an app an agent built (a Vite build) as one file, so /design can run it in a frame.
-//   bun run publish-app <distDir> <out.html> [--notices licences.md]
+//   bun run publish-app <distDir> <out.html> [--notices licences.md] [--ready canvas]
 // Its scripts, styles and Latin fonts go inline: a frame without same-origin access can't fetch
 // modules or fonts from us. What the agent wrote is not touched. Two things are added:
 //   1. the licence notices of the code inside, which a build strips, as a comment at the top;
-//   2. FRAME, below: the page's theme goes in, and "ready" comes out once the screen has data.
+//   2. a few lines (frameScript, below): the page's theme goes in, and "ready" comes out once the
+//      screen has its data, which is when what --ready names is there.
 // Opened on its own, without ?theme, the app is exactly as the agent left it.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-const FRAME = `<script>
-/* Added by Kesai, for the frame on kesai.dev/design. */
+const frameScript = (ready: string) => `<script>
+/* Added by Kesai, for the frame on kesai.dev. */
 (() => {
   const theme = new URLSearchParams(location.search).get("theme");
   if (!theme) return;
@@ -30,7 +31,7 @@ const FRAME = `<script>
     for (const f of told) f({ matches: dark, media: list.media });
   });
   const wait = setInterval(() => {
-    if (!document.querySelector("canvas")) return;
+    if (!document.querySelector(${JSON.stringify(ready)})) return;
     clearInterval(wait);
     setTimeout(() => parent.postMessage({ source: "kesai-scene", type: "ready", scene: "run" }, "*"), 900);
   }, 100);
@@ -54,7 +55,7 @@ function inlineFonts(css: string, dist: string): string {
   });
 }
 
-export function packApp(dist: string, notices: string): string {
+export function packApp(dist: string, notices: string, ready = "canvas"): string {
   const assets = readdirSync(join(dist, "assets"));
   const scripts = assets.filter((f) => f.endsWith(".js"));
   if (scripts.length !== 1) throw new Error(`expected one script, found ${scripts.length}`);
@@ -63,7 +64,7 @@ export function packApp(dist: string, notices: string): string {
   return text(join(dist, "index.html"))
     .replace(/^<!doctype html>\n?/i, (d) => `${d}<!--\n${notices.replaceAll("--", "- -")}\n-->\n`)
     .replace(/\s*<link rel="icon"[^>]*>/, "")
-    .replace(/<script>/, (s) => `${FRAME}    ${s}`)
+    .replace("<head>", (head) => `${head}\n${frameScript(ready).trimEnd()}`)
     .replace(/\s*<link rel="stylesheet"[^>]*>/, () => "")
     .replace(/\s*<script type="module"[^>]*><\/script>/, () => "")
     .replace(
@@ -81,14 +82,17 @@ export function packApp(dist: string, notices: string): string {
 if (import.meta.main) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { notices: { type: "string" } },
+    options: { notices: { type: "string" }, ready: { type: "string" } },
   });
   const [dist, out] = positionals;
   if (!dist || !out) {
-    console.error("usage: bun run publish-app <distDir> <out.html> [--notices licences.md]");
+    console.error(
+      "usage: bun run publish-app <distDir> <out.html> [--notices licences.md] [--ready canvas]",
+    );
     process.exit(2);
   }
-  const html = packApp(resolve(dist), values.notices ? text(resolve(values.notices)) : "");
+  const notices = values.notices ? text(resolve(values.notices)) : "";
+  const html = packApp(resolve(dist), notices, values.ready);
   mkdirSync(dirname(resolve(out)), { recursive: true });
   writeFileSync(resolve(out), html);
   console.log(`${out}: ${(html.length / 1024).toFixed(0)} KB`);

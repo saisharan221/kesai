@@ -280,6 +280,7 @@ export function cacheControlForPath(pathname: string): string | null {
     path === "/libraries" ||
     path === "/sites" ||
     path === "/design" ||
+    path === "/skill" ||
     path === "/about" ||
     path === "/sitemap.xml" ||
     path === "/llms.txt" ||
@@ -315,6 +316,7 @@ export const DISCOVERY_LINK_HEADER = [
 ].join(", ");
 
 const PAGE_PREFIXES = [
+  "/skill",
   "/design",
   "/compare",
   "/components",
@@ -324,10 +326,12 @@ const PAGE_PREFIXES = [
   "/about",
   "/submit",
   "/blog",
+  "/docs",
+  "/changelog",
 ];
 
 /** Non-HTML documents under a page prefix (feeds), which never negotiate Markdown. */
-const NON_PAGE_PATHS = new Set(["/blog/rss.xml"]);
+const NON_PAGE_PATHS = new Set(["/blog/rss.xml", "/changelog/rss.xml"]);
 
 /** True for public HTML page routes that support agent Link headers and Markdown negotiation. */
 export function isAgentPagePath(pathname: string): boolean {

@@ -29,6 +29,9 @@ const ROWS: readonly { id: McpClientId; name: string; line?: string }[] = [
   { id: "prompt", name: "Any other agent", line: "A prompt that sets it up" },
 ];
 
+const LINK =
+  "rounded-sm underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white";
+
 export function Connect() {
   const uid = useId();
   const posthog = usePostHog();
@@ -64,12 +67,14 @@ export function Connect() {
             Add it to your agent
           </h2>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/85">
-            Free, with one sign-in and no API key.{" "}
-            <Link
-              to="/docs"
-              className="rounded-sm underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white"
-            >
+            Free, with one sign-in and no API key.
+          </p>
+          <p className="mt-4 flex gap-6 text-ui text-white/85">
+            <Link to="/docs" className={LINK}>
               Setup guides
+            </Link>
+            <Link to="/skill" className={LINK}>
+              What's in the skill
             </Link>
           </p>
         </div>

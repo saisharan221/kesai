@@ -130,6 +130,11 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
               </Link>
             </li>
             <li>
+              <Link to="/skill" className={linkClass}>
+                Skill
+              </Link>
+            </li>
+            <li>
               <Link to="/docs" className={linkClass}>
                 Docs
               </Link>

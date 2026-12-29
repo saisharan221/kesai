@@ -9,6 +9,7 @@ export type NavKey =
   | "sites"
   | "design"
   | "tells"
+  | "skill"
   | "mcp"
   | "docs"
   | "changelog"
@@ -27,6 +28,7 @@ export interface NavItem {
     | "/sites"
     | "/design"
     | "/design/tells"
+    | "/skill"
     | "/"
     | "/blog"
     | "/docs"
@@ -85,6 +87,13 @@ const ITEMS = {
     to: "/design/tells",
     icon: "check",
     hint: "30 of them, each beside its fix",
+  },
+  skill: {
+    key: "skill",
+    label: "Skill",
+    to: "/skill",
+    icon: "book",
+    hint: "Teaches your agent the method",
   },
   mcp: {
     key: "mcp",
@@ -165,7 +174,7 @@ export const BROWSE: NavGroup = {
 export const RESOURCES: NavGroup = {
   key: "resources",
   label: "Resources",
-  items: [ITEMS.tells, ITEMS.blog, ITEMS.changelog, ITEMS.methodology],
+  items: [ITEMS.skill, ITEMS.tells, ITEMS.blog, ITEMS.changelog, ITEMS.methodology],
 };
 export const NAV_GROUPS: readonly NavGroup[] = [BROWSE, RESOURCES];
 
