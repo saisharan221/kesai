@@ -15,6 +15,11 @@ export interface SourceFile {
   content: string;
 }
 
+/** A library's repository as a link: the catalogue keeps GitHub's as `owner/name`. */
+export function repoUrl(repo: string): string {
+  return /^https?:\/\//.test(repo) ? repo : `https://github.com/${repo}`;
+}
+
 /** A comment block crediting the original author. `siteName` is the directory's public name. */
 export function creditHeader(
   credit: CreditInfo,

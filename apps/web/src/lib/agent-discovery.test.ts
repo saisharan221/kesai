@@ -252,7 +252,7 @@ describe("agent-discovery endpoints", () => {
 
     const missing = await md("/blog/does-not-exist");
     expect(missing?.status).toBe(404);
-    expect(await missing?.text()).toContain("# Article not found");
+    expect(await missing?.text()).toContain("There is no article at");
 
     // With no CMS the index falls back to the generic blog page instead of a 404.
     const index = await md("/blog");
@@ -265,6 +265,74 @@ describe("agent-discovery endpoints", () => {
 
     // The RSS feed is never negotiated to Markdown.
     expect(await md("/blog/rss.xml")).toBeNull();
+  });
+
+  describe("pages made of data", () => {
+    const ask = (
+      path: string,
+      pageMarkdown: (path: string) => Promise<{ title: string; body: string } | null | undefined>,
+    ) =>
+      handleAgentDiscovery(
+        new Request(`https://kesai.dev${path}`, {
+          headers: { Accept: "text/markdown, text/html, */*" },
+        }),
+        path,
+        { site: SITE, pageMarkdown },
+      );
+
+    it("answer with the data, under the same header as every other page", async () => {
+      const res = await ask("/compare/dialog", async () => ({ title: "Dialogs", body: "# All" }));
+      expect(res?.status).toBe(200);
+      const text = (await res?.text()) ?? "";
+      expect(text).toStartWith(
+        '---\ntitle: "Dialogs | Kesai"\nurl: "https://kesai.dev/compare/dialog"',
+      );
+      expect(text).toEndWith("---\n\n# All\n");
+    });
+
+    it("answer 404 when there is no such page, and say where the others are", async () => {
+      const res = await ask("/compare/nope", async () => null);
+      expect(res?.status).toBe(404);
+      expect(await res?.text()).toContain(
+        "There is no comparison at https://kesai.dev/compare/nope. All of them are listed at https://kesai.dev/compare",
+      );
+    });
+
+    it("point to the data when it can't be read, and don't keep that answer", async () => {
+      const log = console.error;
+      console.error = () => {};
+      try {
+        const res = await ask("/compare/dialog", async () => {
+          throw new Error("no database");
+        });
+        expect(res?.status).toBe(200);
+        expect(res?.headers.get("cache-control")).toBe("no-store");
+        expect(await res?.text()).toContain("compare_components");
+      } finally {
+        console.error = log;
+      }
+    });
+  });
+
+  it("answers 404 for an address under a page that has nothing below it", async () => {
+    for (const path of ["/skill/x", "/design/x", "/changelog/x", "/about/x", "/submit/x"]) {
+      const res = await handleAgentDiscovery(
+        new Request(`https://kesai.dev${path}`, { headers: { Accept: "text/markdown" } }),
+        path,
+        { site: SITE },
+      );
+      expect(res?.status, path).toBe(404);
+    }
+  });
+
+  it("answers 404 for an address with a broken escape", async () => {
+    const path = "/c/%E0%A4%A";
+    const res = await handleAgentDiscovery(
+      new Request("https://kesai.dev/c/x", { headers: { Accept: "text/markdown" } }),
+      path,
+      { site: SITE },
+    );
+    expect(res?.status).toBe(404);
   });
 
   it("lists the blog in the root Markdown index", async () => {
@@ -565,7 +633,7 @@ describe("buildMarkdownForPage", () => {
     const md = buildMarkdownForPage("/skill", SITE);
     expect(md).toContain("npx skills add saisharan221/kesai");
     expect(md).toContain("\n# ");
-    expect(md.match(/^---$/gm)?.length).toBe(2);
+    expect(md?.match(/^---$/gm)?.length).toBe(2);
   });
 
   it("answers every docs page with its own text, and the tool page with every tool", () => {
@@ -587,7 +655,7 @@ describe("buildMarkdownForPage", () => {
         { site: SITE },
       );
       expect(res?.status, path).toBe(404);
-      expect(await res?.text()).toContain("https://kesai.dev/docs.");
+      expect(await res?.text()).toContain("listed at https://kesai.dev/docs\n");
     }
   });
 
@@ -617,7 +685,7 @@ describe("buildMarkdownForPage", () => {
       const md = buildMarkdownForPage(path, SITE);
       expect(md, path).toContain(`url: "https://kesai.dev${path}"`);
       expect(md, path).toContain("\n# ");
-      return md.match(/^title: (.+)$/m)?.[1];
+      return md?.match(/^title: (.+)$/m)?.[1];
     });
     expect(new Set(titles).size).toBe(paths.length);
   });

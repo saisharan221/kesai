@@ -23,6 +23,7 @@ import {
   PUBLIC_CACHE_CONTROL,
   prefersMarkdown,
 } from "./http-policy.ts";
+import type { PageMarkdown } from "./page-markdown.ts";
 
 export interface AgentDiscoverySite {
   siteName: string;
@@ -56,6 +57,11 @@ export interface AgentDiscoveryOptions {
    * `/blog/<slug>` answers 404 like its HTML twin.
    */
   blogMarkdown?: (pathname: string) => Promise<string | null>;
+  /**
+   * Optional Markdown for the pages made of data (comparisons, libraries, components, teardowns):
+   * null when there is no such page, undefined when the path isn't one of them.
+   */
+  pageMarkdown?: (pathname: string) => Promise<PageMarkdown | null | undefined>;
 }
 
 const DISCOVERY_CACHE = "public, max-age=300";
@@ -661,27 +667,45 @@ function docOn(path: string) {
   return slug === "quickstart" ? undefined : docPage(slug);
 }
 
-export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite): string {
+/** A page's text with the header every Markdown answer has: its title, address and the search API. */
+function withHeader(path: string, site: AgentDiscoverySite, title: string, body: string): string {
+  const base = normalizeSiteUrl(site.siteUrl);
+  return [
+    "---",
+    `title: "${title.replace(/[\\"]/g, "\\$&")}"`,
+    `url: "${base}${path}"`,
+    "agent:",
+    `  instructions: "${AGENT_INSTRUCTIONS.replace(/[\\"]/g, "\\$&")}"`,
+    `  endpoint: "${base}/.well-known/search?q={query}"`,
+    '  method: "GET"',
+    '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+    "---",
+    "",
+    body,
+    "",
+  ].join("\n");
+}
+
+/** Pages with nothing of their own to say in Markdown: they answer with the guide for agents. */
+const GUIDE_PAGES = new Set([
+  "/",
+  "/about",
+  "/about/methodology",
+  "/submit",
+  // These three have their own text when the catalogue can be read (page-markdown.ts).
+  "/compare",
+  "/components",
+  "/libraries",
+]);
+
+/** A page's Markdown from what is known without the catalogue; null when there is no such page. */
+export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite): string | null {
   const base = normalizeSiteUrl(site.siteUrl);
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const canonical = path === "/" ? `${base}/` : `${base}${path}`;
   const slugAfter = (prefix: string) => decodeURIComponent(path.slice(prefix.length));
 
-  const page = (title: string, ...body: string[]) =>
-    [
-      "---",
-      `title: "${title.replace(/[\\"]/g, "\\$&")}"`,
-      `url: "${canonical}"`,
-      "agent:",
-      `  instructions: "${AGENT_INSTRUCTIONS.replace(/[\\"]/g, "\\$&")}"`,
-      `  endpoint: "${base}/.well-known/search?q={query}"`,
-      '  method: "GET"',
-      '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
-      "---",
-      "",
-      ...body,
-      "",
-    ].join("\n");
+  const page = (title: string, ...body: string[]) => withHeader(path, site, title, body.join("\n"));
 
   if (path.startsWith("/compare/")) {
     const type = slugAfter("/compare/");
@@ -735,24 +759,11 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
     );
   }
 
-  if (path.startsWith("/sites/")) {
-    const slug = slugAfter("/sites/").split("/")[0] ?? "";
+  if (path === "/sites" || path.startsWith("/sites/")) {
+    const what = slugAfter("/sites").replace(/^\/(patterns\/)?/, "");
     return page(
-      `${slug} teardown | ${site.siteName}`,
-      `# ${slug} teardown`,
-      "",
-      `The UI of ${slug}, part by part: what each part is, what it is built with and how it behaves.`,
-      "",
-      `- Page: ${canonical}`,
-      `- The whole teardown over MCP: call \`get_site\` with \`{ "slug": "${slug}" }\` on \`${site.mcpUrl}\``,
-      `- Its working parts: call \`find_teardown\` with \`{ "query": "${slug}" }\``,
-    );
-  }
-
-  if (path === "/sites") {
-    return page(
-      `Teardowns | ${site.siteName}`,
-      "# Teardowns",
+      `${what ? `${what} teardown` : "Teardowns"} | ${site.siteName}`,
+      `# ${what ? `${what} teardown` : "Teardowns"}`,
       "",
       "Real products taken apart into working parts, each with its licence and an install command.",
       "",
@@ -826,10 +837,71 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
     );
   }
 
+  if (!GUIDE_PAGES.has(path) && !path.startsWith("/components/")) return null;
   return page(
     `${site.siteName}: ${site.siteTagline}`,
     buildAgentGuide({ ...site, parts: site.parts ?? 0 }).trimEnd(),
   );
+}
+
+/** What is missing at an address, and where the ones that exist are listed. */
+function missingMarkdown(path: string, base: string): string {
+  const section = path.split("/")[1] ?? "";
+  const [what, where] = {
+    blog: ["article", "/blog"],
+    c: ["component", "/components"],
+    compare: ["comparison", "/compare"],
+    components: ["component type", "/components"],
+    docs: ["docs page", "/docs"],
+    libraries: ["library", "/libraries"],
+    sites: ["teardown", "/sites"],
+  }[section] ?? ["page", "/llms.txt"];
+  return `# Not found\n\nThere is no ${what} at ${base}${path}. All of them are listed at ${base}${where}\n`;
+}
+
+/** False for an address with a broken escape (`/c/%E0%A4%A`): it names nothing. */
+function isDecodable(path: string): boolean {
+  try {
+    return Boolean(decodeURIComponent(path));
+  } catch {
+    return false;
+  }
+}
+
+/** The Markdown answer for a public page: 404 when there is no such page. */
+async function markdownResponse(
+  method: string,
+  path: string,
+  options: AgentDiscoveryOptions,
+): Promise<Response> {
+  const { site } = options;
+  let cache = cacheControlForPath(path) ?? PUBLIC_CACHE_CONTROL;
+  let found: string | null = null;
+  if (isDecodable(path)) {
+    const isBlog = path === "/blog" || path.startsWith("/blog/");
+    const article = isBlog && options.blogMarkdown ? await options.blogMarkdown(path) : undefined;
+    const data = await options.pageMarkdown?.(path).catch((error: unknown) => {
+      // The catalogue can't be read: say where the data is, and don't keep that answer.
+      console.error(`[markdown] ${path} failed`, error);
+      cache = NO_STORE;
+      return undefined;
+    });
+    if (article) found = article;
+    else if (data) found = withHeader(path, site, `${data.title} | ${site.siteName}`, data.body);
+    else if (data === undefined && (article === undefined || path === "/blog"))
+      found = buildMarkdownForPage(path, site);
+  }
+  const markdown = found ?? missingMarkdown(path, normalizeSiteUrl(site.siteUrl));
+  return new Response(method === "HEAD" ? null : markdown, {
+    status: found === null ? 404 : 200,
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
+      vary: "Accept",
+      link: DISCOVERY_LINK_HEADER,
+      "cache-control": cache,
+    },
+  });
 }
 
 function respondBody(
@@ -1081,39 +1153,7 @@ export async function handleAgentDiscovery(
     isAgentPagePath(path) &&
     prefersMarkdown(request.headers.get("accept"))
   ) {
-    const base = normalizeSiteUrl(site.siteUrl);
-    const isBlog = path === "/blog" || path.startsWith("/blog/");
-    const blog = isBlog && options.blogMarkdown ? await options.blogMarkdown(path) : null;
-    const missing =
-      isBlog && options.blogMarkdown && blog === null && path !== "/blog"
-        ? `# Article not found\n\nThere is no article at ${base}${path}. Browse every article at ${base}/blog.\n`
-        : path.startsWith("/docs/") && !docOn(path)
-          ? `# Page not found\n\nThere is no docs page at ${base}${path}. Every page is listed at ${base}/docs.\n`
-          : null;
-    if (missing) {
-      return new Response(method === "HEAD" ? null : missing, {
-        status: 404,
-        headers: {
-          "content-type": "text/markdown; charset=utf-8",
-          "x-markdown-tokens": String(estimateMarkdownTokens(missing)),
-          vary: "Accept",
-          link: DISCOVERY_LINK_HEADER,
-          "cache-control": PUBLIC_CACHE_CONTROL,
-        },
-      });
-    }
-    const markdown = blog ?? buildMarkdownForPage(path, site);
-    const cache = cacheControlForPath(path) ?? PUBLIC_CACHE_CONTROL;
-    return new Response(method === "HEAD" ? null : markdown, {
-      status: 200,
-      headers: {
-        "content-type": "text/markdown; charset=utf-8",
-        "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
-        vary: "Accept",
-        link: DISCOVERY_LINK_HEADER,
-        "cache-control": cache,
-      },
-    });
+    return markdownResponse(method, path, options);
   }
 
   return null;

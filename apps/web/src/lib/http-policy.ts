@@ -340,7 +340,8 @@ export function isAgentPagePath(pathname: string): boolean {
   if (path.startsWith("/api/") || path.startsWith("/.well-known/") || path.startsWith("/assets/")) {
     return false;
   }
-  if (NON_PAGE_PATHS.has(path)) return false;
+  // A product's DESIGN.md is Markdown already, from its own route.
+  if (NON_PAGE_PATHS.has(path) || /^\/sites\/[^/]+\/design\.md$/.test(path)) return false;
   return PAGE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 

@@ -1,4 +1,4 @@
-import { compactNumber, domainOf, humanizeSlug, typeLabel } from "@cc/core";
+import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
 import { Badge, button, card, chip, Icon } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -80,10 +80,6 @@ export const Route = createFileRoute("/libraries/$slug")({
   },
   component: LibraryDetailPage,
 });
-
-function repoUrl(repo: string): string {
-  return /^https?:\/\//.test(repo) ? repo : `https://github.com/${repo}`;
-}
 
 function LibraryDetailPage() {
   const { slug } = Route.useParams();

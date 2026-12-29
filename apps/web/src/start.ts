@@ -144,6 +144,11 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
         const { getBlogMarkdown } = await import("./lib/wordpress.server.ts");
         return getBlogMarkdown(path);
       },
+      // The same header on a comparison, library, component or teardown returns its data.
+      pageMarkdown: async (path) => {
+        const { pageMarkdown } = await import("./lib/page-markdown.server.ts");
+        return pageMarkdown(path, { siteUrl: site.SITE_URL, mcpUrl: site.MCP_URL });
+      },
     });
     if (discovery) {
       applySecurity(discovery, request);
