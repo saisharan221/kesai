@@ -3,7 +3,7 @@
 import { BRANDS, type BrandId } from "@cc/kits-demo/brands";
 import { type CSSProperties, useId, useRef, useState } from "react";
 import { tabKeys } from "../mcp-ui.ts";
-import { useScene, useStartNearby } from "../useScene.ts";
+import { useScene, useStartNearby, useTried } from "../useScene.ts";
 import { LiveScreen, posterSrc } from "./LiveScreen.tsx";
 import { WORDMARKS } from "./wordmarks.ts";
 
@@ -23,12 +23,14 @@ export function Brands() {
   const panel = useRef<HTMLDivElement>(null);
   const [id, setId] = useState<BrandId>(BRANDS[0].id);
   const scene = useScene();
+  const tried = useTried(scene.frame, "brand");
   const brand = BRANDS.find((b) => b.id === id) ?? BRANDS[0];
   const start = () => scene.show({ scene: "brand", brand: id });
   useStartNearby(panel, () => {
     if (!scene.src) start();
   });
   const pick = (next: BrandId) => {
+    tried();
     setId(next);
     if (scene.ready) scene.send({ brand: next });
     else if (scene.src) scene.show({ scene: "brand", brand: next });
@@ -92,7 +94,10 @@ export function Brands() {
             title="booking page"
             width={576}
             height={620}
-            onStart={start}
+            onStart={() => {
+              tried();
+              start();
+            }}
           />
         </div>
       </div>

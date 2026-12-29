@@ -9,7 +9,7 @@ import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
 import { track } from "../../lib/track.ts";
 import { useCopied } from "../mcp-ui.ts";
 import { Tabs } from "../Tabs.tsx";
-import { useScene, useStartNearby } from "../useScene.ts";
+import { useScene, useStartNearby, useTried } from "../useScene.ts";
 
 /** The width the app is laid out at, and the stage width from which it is large enough to use. */
 const APP_WIDTH = 1280;
@@ -92,8 +92,8 @@ export function Results() {
 function App({ result, first }: { result: SkillResult; first: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
-  const tried = useRef(false);
   const scene = useScene(undefined, result.build);
+  useTried(scene.frame, `skill_${result.id}`);
   useStartNearby(box, () => {
     if ((box.current?.parentElement?.clientWidth ?? 0) >= LIVE_FROM) scene.show({});
   });
@@ -106,15 +106,7 @@ function App({ result, first }: { result: SkillResult; first: boolean }) {
     return () => size.disconnect();
   }, [loads]);
   return (
-    <div
-      ref={box}
-      className="skill-app"
-      onPointerEnter={() => {
-        if (tried.current || !scene.ready) return;
-        tried.current = true;
-        track("try_screen", { screen: `skill_${result.id}` });
-      }}
-    >
+    <div ref={box} className="skill-app">
       {(["dark", "light"] as const).map((theme) => (
         <picture key={theme} className={theme === "dark" ? "only-dark" : "only-light"}>
           <source media="(max-width: 39.99rem)" srcSet={`${result.picture}-${theme}-phone.webp`} />

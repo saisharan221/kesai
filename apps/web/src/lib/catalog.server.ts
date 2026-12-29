@@ -663,8 +663,8 @@ export function getComponentDetail(lib: string, item: string): Promise<Component
         library: row.library ? toLibrarySummary(row.library) : null,
         // A preview that isn't in the comparison has no place to be picked out on its page.
         compareCount:
-          set && shown && !isCompareExcluded(named, p.componentType, lib)
-            ? set.entryIds.filter((id) => id !== p.id).length
+          set?.entryIds.includes(p.id) && !isCompareExcluded(named, p.componentType, lib)
+            ? set.entryIds.length - 1
             : 0,
         sameType,
         others,

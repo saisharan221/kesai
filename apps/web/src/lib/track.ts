@@ -37,11 +37,21 @@ export function snippetEvent(code: string): TrackEvent | null {
   return null;
 }
 
-export function track(
-  event: TrackEvent,
-  params: { placement?: Placement } & Record<string, string> = {},
-): void {
+export interface TrackParams {
+  placement?: Placement;
+  /** What was taken: a part, a component, a library or a type. */
+  part?: string;
+  /** How the MCP server was added. */
+  client?: string;
+  /** Which running screen. */
+  screen?: string;
+}
+
+/** GTM remembers a value until it is pushed again, so an event without one has to clear it. */
+const EMPTY = { placement: undefined, part: undefined, client: undefined, screen: undefined };
+
+export function track(event: TrackEvent, params: TrackParams = {}): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...params });
+  window.dataLayer.push({ event, ...EMPTY, ...params });
 }

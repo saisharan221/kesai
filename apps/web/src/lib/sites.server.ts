@@ -49,7 +49,11 @@ import {
 } from "./teardown.ts";
 import { TtlCache } from "./ttl-cache.ts";
 
-const SITES_TTL_MS = 60 * 60_000;
+/**
+ * Short, because parts are published minutes after the deploy that carries them: Publish sites waits
+ * this long before it clears the edge, so no page is rendered again from what was read before.
+ */
+const SITES_TTL_MS = 5 * 60_000;
 const SITES_SITEMAP_TTL_MS = 60 * 60_000;
 
 const sitesGalleryCache = new TtlCache<SitesGallery>({
@@ -66,10 +70,11 @@ const seenInCache = new TtlCache<SeenInPart[]>({
   ttlMs: SITES_TTL_MS,
   maxEntries: 64,
 });
-const teardownCountCache = new TtlCache<number>({
+const teardownCountCache = new TtlCache<number | null>({
   ttlMs: SITES_TTL_MS,
   maxEntries: 1,
-  shouldCache: (n) => n > 0,
+  // None is an answer too, and every page asks; a failed read is not.
+  shouldCache: (n) => n !== null,
 });
 const sitesSitemapCache = new TtlCache<{ path: string; lastmod: string | null }[]>({
   ttlMs: SITES_SITEMAP_TTL_MS,
@@ -569,7 +574,7 @@ export async function listSites(): Promise<SitesGallery> {
 export async function countTeardowns(): Promise<number> {
   const live = isDbConfigured()
     ? await teardownCountCache.getOrLoad("count", () =>
-        safe("countTeardowns", 0, async (db) => {
+        safe<number | null>("countTeardowns", null, async (db) => {
           const [row] = await db
             .select({ n: sql<number>`count(distinct ${siteParts.siteSlug})::int` })
             .from(siteParts)
@@ -587,7 +592,7 @@ export async function countTeardowns(): Promise<number> {
         }),
       )
     : 0;
-  return LOCAL_ON ? Math.max(live, (await localGallery()).sites.length) : live;
+  return LOCAL_ON ? Math.max(live ?? 0, (await localGallery()).sites.length) : (live ?? 0);
 }
 
 /** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */
@@ -759,6 +764,14 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
           and(
             eq(sites.archived, false),
             eq(sites.legacy, false),
+            // A product without an approved part has no page yet.
+            inArray(
+              sites.slug,
+              db
+                .select({ slug: siteParts.siteSlug })
+                .from(siteParts)
+                .where(and(eq(siteParts.status, "approved"), eq(siteParts.legacy, false))),
+            ),
             or(
               ilike(sites.name, pattern),
               ilike(sites.slug, pattern),

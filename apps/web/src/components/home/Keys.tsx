@@ -2,9 +2,8 @@
 // the real keys too. The large line is what the board tells a screen reader, word for word.
 import { cn, Icon } from "@cc/ui";
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
-import { track } from "../../lib/track.ts";
 import { useOnceSeen } from "../useOnceSeen.ts";
-import { useScene, useStartNearby } from "../useScene.ts";
+import { useScene, useStartNearby, useTried } from "../useScene.ts";
 import { LiveScreen } from "./LiveScreen.tsx";
 
 const KEYS = [
@@ -29,7 +28,8 @@ export function Keys() {
     if (m.type === "say") setSaid(m.text);
     if (m.type === "point" && m.part) touched.current = true;
   });
-  const { src, ready, show, send } = scene;
+  const { frame, src, ready, show, send } = scene;
+  const tried = useTried(frame, "board");
   const start = useCallback(() => {
     if (!src) show({ scene: "board" });
   }, [src, show]);
@@ -73,7 +73,7 @@ export function Keys() {
   );
 
   const use = (key: string) => {
-    if (!touched.current) track("try_screen", { screen: "board" });
+    tried();
     touched.current = true;
     press(key);
   };
@@ -102,7 +102,10 @@ export function Keys() {
           width={1720}
           height={480}
           clear
-          onStart={start}
+          onStart={() => {
+            tried();
+            start();
+          }}
         />
       </div>
       <div className="frame home-keys-row">

@@ -7,9 +7,8 @@
 // soon as someone reaches for it; on a phone it waits for a tap, so scrolling past stays free.
 import { cn } from "@cc/ui";
 import { useEffect, useId, useRef, useState } from "react";
-import { track } from "../../lib/track.ts";
 import { Tabs } from "../Tabs.tsx";
-import { useScene, useStartNearby } from "../useScene.ts";
+import { useScene, useStartNearby, useTried } from "../useScene.ts";
 import { LiveScreen, posterSrc } from "./LiveScreen.tsx";
 import { PartCard } from "./PartCard.tsx";
 import { type PartFacts, SCREENS, type Screen } from "./screens.ts";
@@ -35,15 +34,11 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
   const [screen, setScreen] = useState<Screen>(FIRST);
   const [before, setBefore] = useState<Screen | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const tried = useRef(false);
   const scene = useScene((m) => {
     if (m.type === "take" && m.part) setOpen(m.part);
-    if (m.type === "point" && m.part && !tried.current) {
-      tried.current = true;
-      track("try_screen", { screen: m.scene });
-    }
   });
-  const { src, ready, show, send } = scene;
+  const { frame, src, ready, show, send } = scene;
+  const tried = useTried(frame, screen.id);
   const start = () => {
     if (!src) show({ scene: screen.id });
   };
@@ -60,6 +55,14 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
     setScreen(next);
     setOpen(null);
     if (src) show({ scene: next.id });
+  };
+  const cardId = `${uid}-part`;
+  const partId = (id: string) => `${uid}-${id}`;
+  const close = () => {
+    // Focus inside the card would be lost with it, so it goes to the button of the same part.
+    if (open && document.getElementById(cardId)?.contains(document.activeElement))
+      document.getElementById(partId(open))?.focus({ preventScroll: true });
+    setOpen(null);
   };
   const part = screen.parts.find((p) => p.id === open) ?? null;
   const own = screen.parts.every((p) => parts[p.id]?.own);
@@ -105,21 +108,13 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
               width={1088}
               height={640}
               first
-              onStart={start}
+              onStart={() => {
+                tried();
+                start();
+              }}
             />
           </div>
         </div>
-
-        {part && (
-          <PartCard
-            key={part.id}
-            id={`${uid}-part`}
-            part={part}
-            product={screen.product}
-            facts={parts[part.id]}
-            onClose={() => setOpen(null)}
-          />
-        )}
 
         <div className="home-parts">
           <p id={`${uid}-parts`} className="home-parts-lead">
@@ -130,12 +125,15 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
               <li key={p.id}>
                 <button
                   type="button"
+                  id={partId(p.id)}
                   aria-expanded={open === p.id}
-                  aria-controls={open === p.id ? `${uid}-part` : undefined}
+                  aria-controls={open === p.id ? cardId : undefined}
                   className={cn("home-part", open === p.id && "text-fg")}
                   onPointerEnter={(e) => e.pointerType === "mouse" && send({ highlight: p.id })}
                   onPointerLeave={() => send({ highlight: open })}
-                  onFocus={() => send({ highlight: p.id })}
+                  onFocus={(e) =>
+                    e.currentTarget.matches(":focus-visible") && send({ highlight: p.id })
+                  }
                   onBlur={() => send({ highlight: open })}
                   onClick={() => setOpen(open === p.id ? null : p.id)}
                 >
@@ -145,6 +143,17 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
             ))}
           </ul>
         </div>
+
+        {part && (
+          <PartCard
+            key={part.id}
+            id={cardId}
+            part={part}
+            product={screen.product}
+            facts={parts[part.id]}
+            onClose={close}
+          />
+        )}
       </div>
     </div>
   );

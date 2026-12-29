@@ -10,9 +10,8 @@ import { useEffect, useRef, useState } from "react";
 import { RUN, RUN_PARTS } from "../../content/run.ts";
 import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
 import { reduceMotion } from "../../lib/motion.ts";
-import { track } from "../../lib/track.ts";
 import { useOnceSeen } from "../useOnceSeen.ts";
-import { useScene, useStartNearby } from "../useScene.ts";
+import { useScene, useStartNearby, useTried } from "../useScene.ts";
 
 /** How long the last piece takes to arrive (run.css: the longest delay plus the move). */
 const MOVE_MS = 1350;
@@ -29,9 +28,10 @@ export function Assembly() {
   const [state, setState] = useState<State>("waiting");
   const [moving, setMoving] = useState(false);
   const [scale, setScale] = useState(0);
-  const tried = useRef(false);
+  const touched = useRef(false);
   const timer = useRef(0);
   const scene = useScene(undefined, RUN.build);
+  const tried = useTried(scene.frame, "run");
 
   const go = (next: State) => {
     setState(next);
@@ -49,7 +49,7 @@ export function Assembly() {
     stage,
     () => {
       timer.current = window.setTimeout(() => {
-        if (!tried.current) go("built");
+        if (!touched.current) go("built");
       }, 1100);
     },
     { threshold: 0.4 },
@@ -132,8 +132,8 @@ export function Assembly() {
             type="button"
             className={cn(button("secondary", "md"), "min-w-36")}
             onClick={() => {
-              if (!tried.current) track("try_screen", { screen: "run" });
-              tried.current = true;
+              tried();
+              touched.current = true;
               go(built ? "apart" : "built");
             }}
           >

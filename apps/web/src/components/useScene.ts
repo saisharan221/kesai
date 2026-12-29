@@ -3,6 +3,7 @@
 // built, the few lines tools/design/src/publish-app.ts adds to it.
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { DEMO_PATH } from "../lib/http-policy.ts";
+import { track } from "../lib/track.ts";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
 
 export type SceneMessage =
@@ -70,6 +71,44 @@ export function useScene(
   }, [theme, ready, send]);
 
   return { frame, src, ready, show, send };
+}
+
+/** Leaving the page with Tab blurs it this soon after the key (ms). */
+const TABBED = 150;
+
+/**
+ * Counts a running screen as tried, once: when someone clicks into it, or when the caller sees them
+ * use it and calls the function this returns. Pointing at it or tabbing past it is not trying it.
+ */
+export function useTried(frame: RefObject<HTMLIFrameElement | null>, screen: string): () => void {
+  const name = useRef(screen);
+  name.current = screen;
+  const counted = useRef(false);
+  const count = useCallback(() => {
+    if (counted.current) return;
+    counted.current = true;
+    track("try_screen", { screen: name.current });
+  }, []);
+  useEffect(() => {
+    let tab = Number.NEGATIVE_INFINITY;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") tab = e.timeStamp;
+    };
+    // What happens in the frame can't be seen from here, but a click moves the focus into it.
+    const onBlur = (e: FocusEvent) => {
+      if (e.timeStamp - tab < TABBED) return;
+      window.setTimeout(() => {
+        if (frame.current && document.activeElement === frame.current) count();
+      });
+    };
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, [count, frame]);
+  return count;
 }
 
 /**
