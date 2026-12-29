@@ -1,4 +1,4 @@
-// Generated from the Kesai sections research (pilot, batches 2–3 and the product-homepage deep dive). Edit the source notes, not this file.
+// Generated from curated section batches. Do not edit by hand.
 import type { SectionRecord } from "./sections.ts";
 
 export const SECTIONS_DATA: readonly SectionRecord[] = [
@@ -6768,6 +6768,6031 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/payload-lit-wordmark-footer.card.webp",
     imageWidth: 1200,
     imageHeight: 811,
+    extracted: null,
+  },
+  {
+    slug: "dokploy-deploy-hero",
+    kind: "hero",
+    name: "Install-command hero with blinking cursor above a browser-framed product canvas",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      "A centred single-column hero stacks a rounded release pill, a tight-tracked display H1 (`text-[40px] sm:text-[56px] lg:text-[64px]`, `leading-[1.05]`, `tracking-[-0.04em]`), two action buttons, and a one-line `curl | sh` terminal bar with a CSS-blinking block cursor (`lp-blink`) and clipboard-copy button that swaps `Copy` for `Check` for 2 seconds. Below the stack sits a 1200px browser-chrome frame (`border border-border bg-card`) with three muted window dots, a monospace URL bar (`app.dokploy.com/projects/e-commerce`), an `InteractiveDemo` launcher, and the 2880x1620 dashboard canvas. Every entrance block uses a pure-CSS staggered fade-up class (`lp-fu`) at 0/80/160/240/360ms delays over a top-anchored vertical scanline backdrop (`lp-scan`).",
+    whyItWorks:
+      "Pairing a copyable one-line self-host install command directly beneath the primary CTAs lets infrastructure buyers verify the zero-friction install story before scrolling, while the browser-framed canvas immediately proves the product's service-topology UI.",
+    specs: {
+      layout:
+        "Full-bleed section over a 640px top backdrop; centred max-w-5xl text stack (gap-6, pt-20 to pt-28) above a max-w-[1200px] square-cornered browser mockup frame.",
+      type: "Inter Variable for UI/display; H1 40/56/64px font-normal leading-[1.05] tracking-[-0.04em] text-balance; body 16/18px muted-foreground; monospace 14px install snippet and 11px URL bar.",
+      colour:
+        "Near-black ground (#000 / bg-background), pure white primary CTA and headline, border-white/10 and bg-white/[0.03] chrome surfaces, neutral-800 window dots, deep black drop shadow under the canvas.",
+      motion:
+        "Staggered CSS fade-up (`lp-fu`) at 80ms/160ms/240ms/360ms delays; CSS blinking block cursor (`lp-blink`) beside the install command; 200ms chevron nudge on hover.",
+    },
+    files: [
+      {
+        path: "apps/website/components/Hero.tsx",
+        lines: "1-136",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/Hero.tsx#L1-L136",
+      },
+      {
+        path: "apps/website/components/InteractiveDemo.tsx",
+        lines: null,
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/InteractiveDemo.tsx",
+      },
+    ],
+    deps: ["lucide-react", "@fontsource-variable/inter"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Self-contained React + Tailwind component using only lucide-react icons, a clipboard handler, and CSS keyframe utilities.",
+    strip: [
+      "Dokploy announcement pill and links",
+      "dokploy.com/install.sh shell command",
+      "app.dokploy.com URL bar label and /hero-dashboard.webp screenshot",
+      "Hero copy",
+    ],
+    image: "/sections/dokploy-deploy-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/dokploy-deploy-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "dokploy-server-cost-calculator",
+    kind: "demo",
+    name: "Interactive workload stepper calculator sizing one VPS against managed PaaS bills",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      'A two-column hairline-bordered box (`lg:grid-cols-[1fr_1.15fr]`, `bg-[#0a0a0a]`) holds four accessible `<Stepper>` rows (`Apps`, `Workers`, `Databases`, `Redis`) using `<output aria-live="polite">` with tabular monospace digits plus a 3-column radio `<fieldset>` for app memory size (`512 MB` / `1 GB` / `2 GB`). Every change recalculates total RAM (`memoryNeeded`), picks the smallest matching Hetzner VPS tier (`serverFor`), and sorts live monthly estimates for Railway, Heroku, and Render from `cost-calculator-data.ts` (each with a tooltip `basis` note and source pricing link).',
+    whyItWorks:
+      "Turning an abstract 'free to self-host' claim into a live RAM-to-VPS sizing calculator makes the cost asymmetry concrete in two clicks, and linking every competitor's list-price source makes the comparison credible rather than promotional.",
+    specs: {
+      layout:
+        "Bordered 2-column split (`lg:grid-cols-[1fr_1.15fr]`), internal hairline dividers (`border-[#1a1a1a]`), 3-column equal radio grid on the left, highlighted hero result box above a sorted competitor list on the right.",
+      type: "Inter Variable headings and labels (15px row labels, 30px font-medium tracking-[-0.03em] `$0` callout); monospace tabular-nums for stepper counts, RAM badges, and monthly dollar prices.",
+      colour:
+        "Pure black outer ground with `#0a0a0a` calculator surface, `#1a1a1a`/`#333` hairline borders, `#4ade80` green eyebrow dot and dot-grid accent wash, `border-foreground/80 bg-white/[0.03]` active result box.",
+      motion:
+        "Instant synchronous state recalculation with 150ms border/colour hover transitions; zero distracting chart animations.",
+    },
+    files: [
+      {
+        path: "apps/website/components/landing/CostCalculator.tsx",
+        lines: "1-241",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/CostCalculator.tsx#L1-L241",
+      },
+      {
+        path: "apps/website/components/landing/cost-calculator-data.ts",
+        lines: "1-95",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/cost-calculator-data.ts#L1-L95",
+      },
+    ],
+    deps: ["lucide-react", "clsx", "tailwind-merge"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Pure React state + `useMemo` math with clean separation between UI (`CostCalculator.tsx`) and pricing formulas (`cost-calculator-data.ts`).",
+    strip: [
+      "Dokploy branding and base RAM overhead constant",
+      "Hetzner, Railway, Heroku, and Render list prices and links",
+      "Section copy",
+    ],
+    image: "/sections/dokploy-server-cost-calculator.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/dokploy-server-cost-calculator.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "dokploy-agent-deploy",
+    kind: "features",
+    name: "Reversed split section pairing a choreographed MCP agent deploy log with a 2x2 capability grid",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      'Built on the shared `<Split reverse>` primitive (`max-w-[1200px] lg:grid-cols-2 gap-16`), this section injects one CSS custom property (`--a: #a78bfa`) that tints the eyebrow square, diagonal hatch backdrop (`SectionBg pattern="diag"`), and pulsing status dot (`lp-pulse`). The left column is a `#0a0a0a` terminal window showing a right-aligned user prompt bubble followed by six monospace tool-execution rows (`AGENT_STEPS`) and a dashed-border completion summary revealed sequentially via CSS keyframes (`lp-ag` / `lp-ag6`). The right column pairs a 52px display heading with a 2x2 feature grid and inset-bordered MCP client badges.',
+    whyItWorks:
+      "Showing one realistic end-to-end prompt (`Deploy the feat/payments branch of api to staging and show me the logs`) resolving to a preview URL and 200 health check explains MCP integration faster than an architecture diagram.",
+    specs: {
+      layout:
+        "Reversed 50/50 split (`lg:grid-cols-2 gap-16`, `max-w-[1200px]`, `py-24 sm:py-28`); right column stacks eyebrow, heading, paragraph, 2x2 point grid, and inline client badge row.",
+      type: "Inter Variable heading (`text-4xl sm:text-[52px] font-medium leading-[1.05] tracking-[-0.045em]`), 18px description, 15px/14px capability pairs; monospace 11px uppercase session header and 12.5px log rows.",
+      colour:
+        "Pure black ground, `#0a0a0a` session card with `#1a1a1a` divider and `#111` prompt bubble (`inset 0 0 0 1px #262626`), `#a78bfa` violet accent variable for status dot and section eyebrow.",
+      motion:
+        "Pure-CSS keyframe choreography (`lp-ag`, `lp-ag6`) stepping through the six deployment log lines and summary text, plus `lp-pulse` on the MCP connection indicator.",
+    },
+    files: [
+      {
+        path: "apps/website/components/landing/sections.tsx",
+        lines: "20-91",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/sections.tsx#L20-L91",
+      },
+      {
+        path: "apps/website/components/landing/sections.tsx",
+        lines: "1947-2097",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/sections.tsx#L1947-L2097",
+      },
+    ],
+    deps: ["lucide-react", "clsx"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Zero external animation libraries — just a declarative `AGENT_STEPS` array, Tailwind classes, lucide-react icons, and CSS keyframe definitions.",
+    strip: [
+      "Dokploy MCP server copy and example staging domain",
+      "Claude Code / Cursor / VS Code client badges if adapting to another protocol",
+      "Violet accent hex (`#a78bfa`)",
+    ],
+    image: "/sections/dokploy-agent-deploy.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/dokploy-agent-deploy.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "openpanel-analytics-hero",
+    kind: "hero",
+    name: "Colour-coded tricolor headline wired to a keyboard-accessible live dashboard tab switcher",
+    site: {
+      name: "OpenPanel",
+      repo: "Openpanel-dev/openpanel",
+      url: "https://openpanel.dev",
+      sha: "a8ac25a95beb2a8deab1e5c083ab0a081329d8df",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'The hero tints three product nouns directly inside the H1 (`web` in `text-blue-600`, `product` in `text-emerald-600`, `AI` in `text-violet-600`) and mirrors those exact three hues on the status dots inside a pill `role="tablist"` below the CTAs (`HeroShowcase`). ArrowLeft/ArrowRight keyboard navigation cycles `activeId` (`web` / `product` / `ai`), re-keying a live coded React `<VisualMock>` wrapped in `<FitWidth width={DASHBOARD_WINDOW_WIDTH}>` inside a `max-h-[680px]` container with a bottom alpha fade (`[mask-image:linear-gradient(to_bottom,black_80%,transparent)]`). A 90ms CSS stagger (`animate-rise`) sequences the pill, headline, subtitle, CTAs, and dashboard.',
+    whyItWorks:
+      "Binding the headline's colour highlights 1-to-1 to the interactive product-view switcher turns a multi-product pitch into an immediate visual legend, while coded React dashboard mocks stay razor-sharp at any DPI.",
+    specs: {
+      layout:
+        "Full-bleed light canvas with top 520px radial wash; centred `max-w-4xl` text block (`pt-32 md:pt-40`, `gap-6`) above a `max-w-6xl` pill switcher and scaled dashboard frame.",
+      type: "Geist Sans; H1 `text-5xl md:text-7xl` (48/72px) `font-semibold leading-[1.02] tracking-[-0.03em] text-balance`; body `text-lg md:text-xl text-neutral-600`; 14px medium tab labels.",
+      colour:
+        "Off-white `#fafafa` canvas with subtle `rgba(0,0,0,0.045)` top radial wash, pure white elevated tablist (`border-black/8 shadow-sm`), semantic blue-600 / emerald-600 / violet-600 accents, black primary button.",
+      motion:
+        "90ms stepped `animate-rise` entrance delays (0/90/180/270/360ms); active tab dot opacity transitions from 40% to 100%; switching tabs re-triggers `animate-rise` via React `key`.",
+    },
+    files: [
+      {
+        path: "apps/public/src/app/(home)/_sections/hero.tsx",
+        lines: "1-69",
+        url: "https://github.com/Openpanel-dev/openpanel/blob/a8ac25a95beb2a8deab1e5c083ab0a081329d8df/apps/public/src/app/(home)/_sections/hero.tsx#L1-L69",
+      },
+      {
+        path: "apps/public/src/app/(home)/_sections/hero-showcase.tsx",
+        lines: "1-107",
+        url: "https://github.com/Openpanel-dev/openpanel/blob/a8ac25a95beb2a8deab1e5c083ab0a081329d8df/apps/public/src/app/(home)/_sections/hero-showcase.tsx#L1-L107",
+      },
+    ],
+    deps: ["geist", "lucide-react", "clsx", "tailwind-merge"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The hero layout and keyboard-accessible tab switcher are completely clean, while the live `<VisualMock>` panels rely on OpenPanel's internal `dashboard-mock/*` subcomponents.",
+    strip: [
+      "OpenPanel announcement pill and brand copy",
+      "Acme Web / dashboard-mock data and charts",
+      "Self-host and free trial CTA links",
+    ],
+    image: "/sections/openpanel-analytics-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/openpanel-analytics-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "openpanel-bento-grid",
+    kind: "bento",
+    name: "3x2 product-capability bento filled with custom-coded miniature UI telemetry widgets",
+    site: {
+      name: "OpenPanel",
+      repo: "Openpanel-dev/openpanel",
+      url: "https://openpanel.dev",
+      sha: "a8ac25a95beb2a8deab1e5c083ab0a081329d8df",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A centred header sits above a uniform 3x2 card grid (`ITEMS` mapped into linked cards wrapped in `<Reveal>`) where every card pairs a custom-coded miniature UI widget (`MiniFunnel`, `MiniRetention`, `MiniReplay`, `MiniNotification`, `MiniRevenue`, `MiniRealtime` from `dashboard-mock/minis.tsx`) above a short title and one-sentence caption. Beneath the six cards, `MORE_FEATURES.filter` automatically deduplicates and renders the remaining capabilities as compact rounded-full icon pills (`ring-1 ring-black/6`) that invert to `bg-neutral-900 text-white` on hover.",
+    whyItWorks:
+      "Replacing generic icon tiles with miniature product data views (funnel bars, cohort heatmaps, replay scrubbers, live counters) proves product depth at a glance, while offloading secondary features into a pill strip prevents grid bloat.",
+    specs: {
+      layout:
+        "Centred container with SectionHeader, 3-column x 2-row equal-height card grid, and a centred flex-wrap overflow pill strip below.",
+      type: "Geist Sans; centred bold section title + muted subtitle; card titles `font-medium` above `text-sm text-neutral-600` descriptions; tabular micro-figures inside each widget.",
+      colour:
+        "Light `#fafafa` page canvas, crisp white cards with subtle elevation, `#2563eb` cobalt blue primary data series (funnel bars, cohort tint ramp, area sparkline, realtime bars) and emerald-500 live status dot.",
+      motion:
+        "Scroll-triggered `<Reveal>` entrance per card; pill links invert colour on hover (`transition-colors`).",
+    },
+    files: [
+      {
+        path: "apps/public/src/app/(home)/_sections/features-bento.tsx",
+        lines: "1-119",
+        url: "https://github.com/Openpanel-dev/openpanel/blob/a8ac25a95beb2a8deab1e5c083ab0a081329d8df/apps/public/src/app/(home)/_sections/features-bento.tsx#L1-L119",
+      },
+      {
+        path: "apps/public/src/components/dashboard-mock/minis.tsx",
+        lines: null,
+        url: "https://github.com/Openpanel-dev/openpanel/blob/a8ac25a95beb2a8deab1e5c083ab0a081329d8df/apps/public/src/components/dashboard-mock/minis.tsx",
+      },
+    ],
+    deps: ["geist", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The grid shell and overflow pill strip are trivial to extract, while each miniature widget (`minis.tsx`) is custom-authored for analytics UI and would be swapped for your own product visuals.",
+    strip: [
+      "OpenPanel feature titles, URLs, and copy",
+      "Analytics-specific widget components (`MiniFunnel`, `MiniRetention`, etc.)",
+      "Ada Svensson / Stockholm sample telemetry strings",
+    ],
+    image: "/sections/openpanel-bento-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/openpanel-bento-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "openpanel-customer-quotes",
+    kind: "testimonials",
+    name: "3-column CSS masonry quote wall with inline bold pull-phrases and monogram fallbacks",
+    site: {
+      name: "OpenPanel",
+      repo: "Openpanel-dev/openpanel",
+      url: "https://openpanel.dev",
+      sha: "a8ac25a95beb2a8deab1e5c083ab0a081329d8df",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'Uses native CSS multi-column masonry (`columns-1 gap-4 md:columns-2 lg:columns-3`) with `break-inside-avoid` on each `<Reveal as="li">` so varying quote lengths pack tightly without JavaScript layout math. A tiny `renderQuote` helper splits `**...**` markdown markers into `<strong>` runs styled with `[&_strong]:font-semibold [&_strong]:text-neutral-900` against `text-neutral-700`, while `<Avatar>` gracefully falls back from a 40px circular photo to a neutral-100 two-letter monogram badge when no avatar URL is supplied.',
+    whyItWorks:
+      "Inline bold pull-phrases make a dense wall of real customer stories scannable in two seconds without truncating the surrounding context that makes the quotes believable.",
+    specs: {
+      layout:
+        "Container with centred 24px heading and `columns-1 md:columns-2 lg:columns-3 gap-4` masonry list; each card uses `p-6 gap-6` vertical flex.",
+      type: "Geist Sans; H2 `text-2xl font-semibold tracking-tight`; quotes `text-[15px]` (`text-[17px]` when `featured`), `leading-relaxed text-pretty`; author line `text-sm font-medium` with muted role/company.",
+      colour:
+        "Off-white `#fafafa` canvas, elevated white `.surface` cards, neutral-700 body quote text with neutral-900 bold emphasis, neutral-100/600 monogram circles.",
+      motion: "Staggered scroll-in reveal via `<Reveal delay={index * 70}>` (70ms per card).",
+    },
+    files: [
+      {
+        path: "apps/public/src/app/(home)/_sections/testimonials.tsx",
+        lines: "1-113",
+        url: "https://github.com/Openpanel-dev/openpanel/blob/a8ac25a95beb2a8deab1e5c083ab0a081329d8df/apps/public/src/app/(home)/_sections/testimonials.tsx#L1-L113",
+      },
+    ],
+    deps: ["geist", "clsx", "tailwind-merge"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Single 113-line file with zero third-party masonry libraries — pure CSS columns, inline `**` parser, and avatar fallback.",
+    strip: [
+      "Customer quotes, author names, roles, companies, and avatar photos",
+      "References to PostHog, Plausible, Umami, and OpenPanel",
+    ],
+    image: "/sections/openpanel-customer-quotes.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/openpanel-customer-quotes.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "plunk-email-bento",
+    kind: "bento",
+    name: "Asymmetric 12-column bento anchoring a contact timeline beside one dark-ink stat tile",
+    site: {
+      name: "Plunk",
+      repo: "useplunk/plunk",
+      url: "https://www.useplunk.com",
+      sha: "2dbc348156939d4cfbbd9723eddb22a1d879ef8f",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A 12-column Tailwind grid (`grid gap-4 md:grid-cols-6 lg:grid-cols-12`) pairs a wide lead tile showing a unified contact event timeline (`UICard` with bottom bleed past the tile padding) beside a single high-contrast `ink` tile (`bg-neutral-900 text-white`) displaying one oversized campaign open-rate figure (`46%`) and recipient pill. Every tile follows a strict editorial pattern — bold lead-in sentence + muted continuation in `max-w-[36ch]` at the top, custom React micro-UI pinned to `justify-end` at the bottom — and staggers in via Framer Motion `whileInView` with `(i % 3) * 0.1s` delay.",
+    whyItWorks:
+      "Using exactly one solid near-black ink tile amidst soft `#f5f5f5` tiles creates an unmistakable visual focal point without introducing rainbow gradients or visual clutter.",
+    specs: {
+      layout:
+        "Max-w-[88rem] container, 12-column desktop bento (`gap-4`, `rounded-card`, `p-8 sm:p-10`), lead timeline card + narrow dark stat card on row 1, 3-up equal cards below.",
+      type: "Funnel Display bold heading (`More than an email API.`), UI sans for tile leads (`font-semibold` title + regular continuation in `text-lead`), oversized bold readout (`46%`) in the ink tile.",
+      colour:
+        "Pure white page canvas, soft neutral `bg-tile` light cards with white nested `<UICard>` inserts, single `bg-neutral-900` ink tile with `text-white/65` secondary copy and soft emerald status pills.",
+      motion:
+        "Framer Motion `whileInView` fade-up (`y: 10 -> 0`, 500ms, custom cubic-bezier `EASE`, 100ms column stagger); hover surface darkening on linked tiles.",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/home/HomeBento.tsx",
+        lines: "1-317",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/components/home/HomeBento.tsx#L1-L317",
+      },
+      {
+        path: "apps/landing/src/pages/index.tsx",
+        lines: "322-343",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/pages/index.tsx#L322-L343",
+      },
+    ],
+    deps: ["framer-motion", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Declarative `tiles` config array with a clean `ink` flag and reusable `UICard` / `SnippetRow` / `StatusPill` primitives.",
+    strip: [
+      "Plunk feature links and email-specific copy",
+      "Sample contact Ana Ruiz (ana@acme.com) and campaign stats",
+      "SMTP / Supabase Auth / WordPress footnote links",
+    ],
+    image: "/sections/plunk-email-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/plunk-email-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "plunk-agent-cli",
+    kind: "demo",
+    name: "5/7 split MCP agent setup sequence ending in a human-in-the-loop approval gate",
+    site: {
+      name: "Plunk",
+      repo: "useplunk/plunk",
+      url: "https://www.useplunk.com",
+      sha: "2dbc348156939d4cfbbd9723eddb22a1d879ef8f",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A 12-column asymmetric split (`lg:col-span-5` narrative copy beside `lg:col-span-7` interactive-style illustration) renders `<AgentSetup />` inside a `rounded-card bg-tile` stage. The visual sequences three Framer Motion blocks at 180ms stagger intervals (`delay: i * 0.18`): a right-aligned dark user prompt bubble (`rounded-2xl rounded-br-md bg-neutral-900`), a divided `<UICard>` listing four completed MCP tool calls (`Created project`, `Added domain Verified`, `Created template`, `Built workflow Off`), and a separate confirmation `<UICard>` pausing before activation (`Turn on` / `Not yet`).",
+    whyItWorks:
+      "Ending an AI-agent automation visual with an explicit human approval card directly addresses the #1 developer fear around letting an agent touch production email, turning a safety constraint into a signature UI moment.",
+    specs: {
+      layout:
+        "Max-w-[88rem] container, `grid items-center gap-12 lg:grid-cols-12 lg:gap-16` (5 cols copy / 7 cols stage); inner stage `max-w-lg mx-auto flex-col gap-5`.",
+      type: "Funnel Display bold section title (`Skip the dashboard.`), 18px neutral-600 lead + 46ch supporting paragraph; 14px UI sans inside the prompt bubble, step rows, and approval card.",
+      colour:
+        "White outer ground, soft `#f5f5f5` (`bg-tile`) stage, pure white elevated `<UICard>` panels with `divide-neutral-100`, near-black `bg-neutral-900` prompt bubble and primary `Turn on` pill, soft green `Verified` status pill.",
+      motion:
+        "Six-step Framer Motion `whileInView` cascade (`opacity: 0, y: 8 -> 1, 0`, 450ms, 180ms stagger per step, `viewport={{ once: true, margin: '-10%' }}`).",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/home/AgentSetup.tsx",
+        lines: "1-64",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/components/home/AgentSetup.tsx#L1-L64",
+      },
+      {
+        path: "apps/landing/src/pages/index.tsx",
+        lines: "345-378",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/pages/index.tsx#L345-L378",
+      },
+    ],
+    deps: ["framer-motion", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Only 64 lines in `AgentSetup.tsx` driven by a 4-item `steps` array and Tailwind utility classes.",
+    strip: [
+      "Plunk MCP server copy and /features/mcp link",
+      "Acme / acme.com sample prompt and workflow titles",
+    ],
+    image: "/sections/plunk-agent-cli.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/plunk-agent-cli.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "plunk-pricing-comparison",
+    kind: "stats",
+    name: "Single-rate callout paired with a zero-origin proportional competitor bar chart",
+    site: {
+      name: "Plunk",
+      repo: "useplunk/plunk",
+      url: "https://www.useplunk.com",
+      sha: "2dbc348156939d4cfbbd9723eddb22a1d879ef8f",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "One rounded light-grey container splits across a horizontal hairline into a two-column header (`No tiers to outgrow.` + explanation) above a 6/6 bottom split pairing an oversized display unit price (`€0.001 /email`, `text-7xl sm:text-8xl font-extrabold`) with `<PriceComparison />`. Each bar normalizes EUR and USD into a shared currency (`USD_PER_EUR`) and computes its width as `calc((100% - 7.5rem) * ${usd / max})` so the inline price and `1.9x` / `2.5x` multiple sit immediately beside the bar tip without ever overflowing the container, animated from `origin-left` `scaleX: 0 -> 1`.",
+    whyItWorks:
+      "Pinning the price label directly to the tip of each zero-origin bar eliminates the empty visual gutter of right-aligned tables and makes the 2x–2.5x cost gap legible in one glance.",
+    specs: {
+      layout:
+        "Max-w-[88rem] container holding one `rounded-card bg-tile` box with a 2-column top claim row, horizontal divider, and `lg:grid-cols-12` (6/6) price-and-chart row; each chart row uses `sm:grid-cols-[9rem_1fr]`.",
+      type: "Funnel Display bold heading and `€0.001` (`text-7xl sm:text-8xl tracking-[-0.035em]`); `tabular-nums` UI sans for prices and bold `1.9x`/`2.5x` multiples.",
+      colour:
+        "Pure white outer ground, soft neutral `bg-tile` container, `bg-neutral-900` bar for the primary product vs `bg-neutral-300` bars for competitors, monochrome brand marks.",
+      motion:
+        "Parent row triggers `whileInView` (400ms, 90ms row stagger), driving each bar's `scaleX: 0 -> 1` growth over 750ms from `origin-left`.",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/home/PriceComparison.tsx",
+        lines: "1-120",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/components/home/PriceComparison.tsx#L1-L120",
+      },
+      {
+        path: "apps/landing/src/pages/index.tsx",
+        lines: "458-518",
+        url: "https://github.com/useplunk/plunk/blob/2dbc348156939d4cfbbd9723eddb22a1d879ef8f/apps/landing/src/pages/index.tsx#L458-L518",
+      },
+    ],
+    deps: ["framer-motion", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Self-contained 120-line React component taking a typed `rows: PriceRow[]` prop with zero charting library dependencies.",
+    strip: [
+      "Plunk €0.001 pricing and signup links",
+      "Resend, SendGrid, and Mailchimp logos and monthly prices",
+      "ECB EUR/USD conversion constant if comparing single-currency rows",
+    ],
+    image: "/sections/plunk-pricing-comparison.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/plunk-pricing-comparison.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "electric-scalability-benchmark",
+    kind: "stats",
+    name: "Dual-axis Chart.js latency/memory benchmark paired with 3 KPI tiles and a rotating-word strap",
+    site: {
+      name: "Electric",
+      repo: "neondatabase/electric",
+      url: "https://electric-sql.com",
+      sha: "3f9809fb0bd894cb74470d434749673492ad7acf",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "`ScalesToSection.vue` uses a `minmax(0, 1fr) minmax(0, 1.25fr)` split (`gap: 56px`) pairing a 32px heading, prose, and a 3-column stat tile row (`1M+`, `99%`, `∞`) beside a framed `<ScalabilityChart />`. The chart mounts Chart.js against static JSON benchmark telemetry (`cdn_perf_benchmark_2024-12-09.json`), pulling colours and monospace axis typography from CSS custom properties via `getComputedStyle` to plot solid cyan mean latency, dashed cyan P99 latency (left Y-axis, ms), and amber server memory (right Y-axis, MB) from 100k to 1M concurrent clients. Immediately below, `WhyEverythingSection.vue` adds a scroll-driven rotating-word thesis band (`multi-device / user / agent collaboration`).",
+    whyItWorks:
+      "Pairing three scannable headline figures with the raw dual-axis latency-and-memory curve gives skeptical systems engineers both the executive takeaway and the flat-line proof in one frame.",
+    specs: {
+      layout:
+        "Asymmetric 1fr / 1.25fr split (`gap: 56px`, vertically centred); left column includes a `repeat(3, minmax(0, 1fr))` stat-card grid; right column frames the Chart.js canvas under a monospace status header.",
+      type: "OpenSauceOne 32px w600 H2 (`tracking: -0.01em`), 16px/1.65 body copy, monospace 11px chart axes and stat captions.",
+      colour:
+        "Dark `#111318` base with `#171a21` chart and stat cards, electric cyan solid/dashed latency lines, amber `--ea-event-tool-call` memory curve, muted divider gridlines.",
+      motion:
+        "Static precision Chart.js render on mount; vertical slot-reel word rotation (`agent` / `user` / `device`) on the adjacent `WhyEverythingSection` strap.",
+    },
+    files: [
+      {
+        path: "website/src/components/home/sections/ScalesToSection.vue",
+        lines: "1-122",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/sections/ScalesToSection.vue#L1-L122",
+      },
+      {
+        path: "website/src/components/ScalabilityChart.vue",
+        lines: "1-120",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/ScalabilityChart.vue#L1-L120",
+      },
+      {
+        path: "website/src/components/home/why/WhyEverythingSection.vue",
+        lines: "1-90",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/why/WhyEverythingSection.vue#L1-L90",
+      },
+    ],
+    deps: ["chart.js", "vue", "vitepress"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Straightforward Vue + Chart.js setup reading CSS tokens and a flat JSON dataset; easily ported to React/Chart.js by swapping the JSON telemetry file.",
+    strip: [
+      "Electric CDN benchmark dataset (`cdn_perf_benchmark_2024-12-09.json`)",
+      "Stat values (`1M+`, `99%`, `∞`) and benchmark docs links",
+      "VitePress markdown-export wrappers",
+    ],
+    image: "/sections/electric-scalability-benchmark.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/electric-scalability-benchmark.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "devenv-shell-speed",
+    kind: "stats",
+    name: "Oversized timing beside proportional bars",
+    site: {
+      name: "devenv",
+      repo: "cachix/devenv",
+      url: "https://devenv.sh",
+      sha: "ab309ab888fadaf674f89aab418740a11a2b6123",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A two-column grid pairs a monospace figure with two tracks. An IntersectionObserver fires at 30% visibility, reads 100 and 0.97 from data attributes and sets each fill width before disconnecting. CSS eases the change over 1.2 seconds.",
+    whyItWorks:
+      "The tiny warm bar makes the ratio visible while aligned millisecond labels preserve precision.",
+    specs: {
+      layout: "0.85fr / 1.15fr with a 4rem gap",
+      type: "3.5–6rem figure with a 0.45em unit",
+      colour: "Coral and blue on charcoal",
+      motion: "One-shot width transition",
+      responsive: "Stacks below 960px",
+    },
+    files: [
+      {
+        path: "docs/src/pages/index.astro",
+        lines: "348-379",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/pages/index.astro#L348-L379",
+      },
+      {
+        path: "docs/src/pages/index.astro",
+        lines: "1848-1862",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/pages/index.astro#L1848-L1862",
+      },
+      {
+        path: "docs/src/styles/landing.css",
+        lines: "1916-1948",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/styles/landing.css#L1916-L1948",
+      },
+      {
+        path: "docs/src/styles/landing.css",
+        lines: "2087-2179",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/styles/landing.css#L2087-L2179",
+      },
+    ],
+    deps: ["astro", "@astrojs/starlight"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Only the colour tokens and a small observer need to travel with the markup.",
+    strip: ["Benchmark values", "Documentation link", "Site header"],
+    image: "/sections/devenv-shell-speed.webp",
+    imageWidth: 1200,
+    imageHeight: 498,
+    card: "/sections/devenv-shell-speed.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "devenv-processes",
+    kind: "bento",
+    name: "Service tiles with a double-width dependency card",
+    site: {
+      name: "devenv",
+      repo: "cachix/devenv",
+      url: "https://devenv.sh",
+      sha: "ab309ab888fadaf674f89aab418740a11a2b6123",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The grid uses auto-fit with a 15rem minimum track. Three service tiles pair a status pill with port and readiness details. The dependent API spans two tracks and picks up a diagonal tint from two color-mix stops.",
+    whyItWorks:
+      "The wider tile gives the dependency list room and signals which service brings the others together.",
+    specs: {
+      layout: "Auto-fit grid with a spanning tile",
+      type: "Monospace names and smaller metadata",
+      colour: "Mint pills on pale grey with a blue outline",
+      motion: "Running dots pulse every 1.6s",
+      responsive: "The API returns to one track below 768px",
+    },
+    files: [
+      {
+        path: "docs/src/pages/index.astro",
+        lines: "486-539",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/pages/index.astro#L486-L539",
+      },
+      {
+        path: "docs/src/styles/landing.css",
+        lines: "2385-2519",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/styles/landing.css#L2385-L2519",
+      },
+    ],
+    deps: ["astro", "@astrojs/starlight"],
+    extractability: "clean",
+    extractabilityWhy: "Static service examples and CSS supply the whole display.",
+    strip: ["Service names and ports", "Configuration copy", "Site header"],
+    image: "/sections/devenv-processes.webp",
+    imageWidth: 1200,
+    imageHeight: 672,
+    card: "/sections/devenv-processes.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "devenv-outputs",
+    kind: "code",
+    name: "Three linked code panels for a build pipeline",
+    site: {
+      name: "devenv",
+      repo: "cachix/devenv",
+      url: "https://devenv.sh",
+      sha: "ab309ab888fadaf674f89aab418740a11a2b6123",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The grid alternates three flexible panels with two auto-sized arrow columns. Each panel holds a numbered label, title and syntax-highlighted sample. A tinted border and gradient mark the last output.",
+    whyItWorks:
+      "Repeating the shell window structure makes it easy to follow one artifact from declaration to delivery.",
+    specs: {
+      layout: "1fr auto 1fr auto 1fr",
+      type: "Uppercase 0.7rem labels and monospace code",
+      colour: "Slate cards with a cool final tint",
+      motion: "Static sequence",
+      responsive: "Below 820px the cards stack and arrows rotate 90°",
+    },
+    files: [
+      {
+        path: "docs/src/pages/index.astro",
+        lines: "595-634",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/pages/index.astro#L595-L634",
+      },
+      {
+        path: "docs/src/styles/landing.css",
+        lines: "2624-2701",
+        url: "https://github.com/cachix/devenv/blob/ab309ab888fadaf674f89aab418740a11a2b6123/docs/src/styles/landing.css#L2624-L2701",
+      },
+    ],
+    deps: ["astro", "@astrojs/starlight"],
+    extractability: "moderate",
+    extractabilityWhy: "Replace the local CodeBlock renderer and theme variables.",
+    strip: ["Nix examples", "Deployment targets", "Site header"],
+    image: "/sections/devenv-outputs.webp",
+    imageWidth: 1200,
+    imageHeight: 508,
+    card: "/sections/devenv-outputs.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "mise-config",
+    kind: "hero",
+    name: "Italic headline with a switchable TOML editor",
+    site: {
+      name: "mise",
+      repo: "jdx/mise",
+      url: "https://mise.jdx.dev",
+      sha: "4f4be58a1a7878edb90e621a43be5fba4b5c9936",
+      licence: "MIT",
+    },
+    technique:
+      "A slightly wider editor sits beside a headline whose italic Georgia phrase carries an absolutely positioned SVG underline. Runtime buttons update a Vue ref. The code lines, output and playground URL all derive from the same selection, with a polite live region around the result.",
+    whyItWorks:
+      "The underline draws the eye to the single-file claim and the editor lets readers test it immediately.",
+    specs: {
+      layout: "1160px cap and 1fr / 1.05fr grid",
+      type: "Roc Grotesk up to 76px with 1.12em Georgia",
+      colour: "Wine and gold on ivory with a plum editor",
+      motion: "Runtime selection replaces code and output",
+      responsive: "Single column at 900px and below",
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/HomeHero.vue",
+        lines: "1-181",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/HomeHero.vue#L1-L181",
+      },
+      {
+        path: "docs/.vitepress/theme/landing.css",
+        lines: "11-76",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/landing.css#L11-L76",
+      },
+      {
+        path: "docs/.vitepress/theme/landing.css",
+        lines: "161-252",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/landing.css#L161-L252",
+      },
+      {
+        path: "docs/.vitepress/theme/landing.css",
+        lines: "427-449",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/landing.css#L427-L449",
+      },
+    ],
+    deps: ["vitepress", "vue"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The editor uses local TOML tokens, a playground URL builder and theme variables.",
+    strip: ["Install command", "Runtime examples", "Playground links", "Navigation"],
+    image: "/sections/mise-config.webp",
+    imageWidth: 1200,
+    imageHeight: 679,
+    card: "/sections/mise-config.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "mise-chapters",
+    kind: "demo",
+    name: "Chapter rail beneath a terminal film",
+    site: {
+      name: "mise",
+      repo: "jdx/mise",
+      url: "https://mise.jdx.dev",
+      sha: "4f4be58a1a7878edb90e621a43be5fba4b5c9936",
+      licence: "MIT",
+    },
+    technique:
+      'Vue binds a poster and rendered video to a custom play overlay. Each chapter button seeks to its own start time and exposes aria-current="time" when active. A pending seek survives an unloaded player.',
+    whyItWorks:
+      "The terminal poster previews the lesson and the timestamps make a long recording easy to skim.",
+    specs: {
+      layout: "Large player above a chapter rail",
+      type: "Monospace timecodes and oversized captions",
+      colour: "Near-black frame with aubergine panels",
+      motion: "Play overlay and time-based seeking",
+      responsive: "At 640px padding shrinks and the corners tighten to 8px",
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/HomeShowreel.vue",
+        lines: "1-116",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/HomeShowreel.vue#L1-L116",
+      },
+      {
+        path: "docs/.vitepress/theme/HomeShowreel.vue",
+        lines: "186-277",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/HomeShowreel.vue#L186-L277",
+      },
+      {
+        path: "docs/.vitepress/theme/HomeShowreel.vue",
+        lines: "493-511",
+        url: "https://github.com/jdx/mise/blob/4f4be58a1a7878edb90e621a43be5fba4b5c9936/docs/.vitepress/theme/HomeShowreel.vue#L493-L511",
+      },
+    ],
+    deps: ["vitepress", "vue"],
+    extractability: "moderate",
+    extractabilityWhy: "The player needs matching video, poster and chapter data from the build.",
+    strip: ["Recorded commands", "Poster and captions", "Navigation"],
+    image: "/sections/mise-chapters.webp",
+    imageWidth: 1200,
+    imageHeight: 731,
+    card: "/sections/mise-chapters.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "fresh-islands",
+    kind: "demo",
+    name: "Source window linked to a live counter",
+    site: {
+      name: "Fresh",
+      repo: "denoland/fresh",
+      url: "https://fresh.deno.dev",
+      sha: "86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b",
+      licence: "MIT",
+    },
+    technique:
+      "A reversed desktop split puts the code window above a working counter and keeps the explanation sticky. A mirrored arrow connects the two. The counter starts at three and updates a Preact signal from its plus and minus buttons.",
+    whyItWorks:
+      "The arrow makes the connection between the sample and its output obvious without an extra label.",
+    specs: {
+      layout: "3:2 split with a stacked demo",
+      type: "Monospace code and tabular 6xl digits",
+      colour: "Navy code over a blue-to-yellow gradient",
+      motion: "Clicks change the count in place",
+      responsive: "Sticky copy and reversed ordering start at md",
+    },
+    files: [
+      {
+        path: "www/components/homepage/IslandsSection.tsx",
+        lines: "1-92",
+        url: "https://github.com/denoland/fresh/blob/86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b/www/components/homepage/IslandsSection.tsx#L1-L92",
+      },
+      {
+        path: "www/islands/Counter.tsx",
+        lines: "1-55",
+        url: "https://github.com/denoland/fresh/blob/86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b/www/islands/Counter.tsx#L1-L55",
+      },
+      {
+        path: "www/components/homepage/DemoBox.tsx",
+        lines: "7-19",
+        url: "https://github.com/denoland/fresh/blob/86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b/www/components/homepage/DemoBox.tsx#L7-L19",
+      },
+    ],
+    deps: ["fresh", "preact", "tailwindcss", "@preact/signals"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The example combines a hydrated island with local layout and code-window components.",
+    strip: ["Framework links", "Sample code", "Beach icon"],
+    image: "/sections/fresh-islands.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/fresh-islands.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "fresh-quote",
+    kind: "testimonials",
+    name: "Counter-skewed quote over a product screenshot",
+    site: {
+      name: "Fresh",
+      repo: "denoland/fresh",
+      url: "https://fresh.deno.dev",
+      sha: "86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b",
+      licence: "MIT",
+    },
+    technique:
+      "A negative margin pulls the quote over a lazy-loaded screenshot. DemoBox skews the gradient wrapper along both axes and applies the opposite transforms to the text. Enlarged quotation marks sit in relatively positioned spans.",
+    whyItWorks:
+      "The tilted edge separates the quote from the screenshot while the text stays level and readable.",
+    specs: {
+      layout: "Centered screenshot capped at screen-md with overlapping quote",
+      type: "Italic text with bold results and 150% punctuation",
+      colour: "Blue, mint and lemon gradient on white",
+      motion: "Static CSS transforms",
+      responsive: "Overlap grows from 2rem to 4rem at md and 8rem at lg",
+    },
+    files: [
+      {
+        path: "www/components/homepage/SocialProof.tsx",
+        lines: "5-54",
+        url: "https://github.com/denoland/fresh/blob/86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b/www/components/homepage/SocialProof.tsx#L5-L54",
+      },
+      {
+        path: "www/components/homepage/DemoBox.tsx",
+        lines: "7-19",
+        url: "https://github.com/denoland/fresh/blob/86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b/www/components/homepage/DemoBox.tsx#L7-L19",
+      },
+    ],
+    deps: ["fresh", "preact", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy: "The effect needs only two nested wrappers and responsive negative margins.",
+    strip: ["Customer screenshot", "Quoted results", "Case study links"],
+    image: "/sections/fresh-quote.webp",
+    imageWidth: 1200,
+    imageHeight: 844,
+    card: "/sections/fresh-quote.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "partykit-voronoi",
+    kind: "hero",
+    name: "Rotating final line over a fading Voronoi field",
+    site: {
+      name: "PartyKit",
+      repo: "partykit/partykit",
+      url: "https://www.partykit.io",
+      sha: "2faaaffcadec0856dcbcfd68d3b97e3f779be6e4",
+      licence: "MIT",
+    },
+    technique:
+      "A full-height grid puts the display sentence and descriptive h1 in separate rows. A Voronoi layer spans both and fades through a CSS mask between 50% and 95%. A client-only React loop replaces the last phrase every second.",
+    whyItWorks:
+      "Fixed line breaks keep the sentence anchored while a single moving phrase shows the range of use cases.",
+    specs: {
+      layout: "Two equal rows over a full-bleed field",
+      type: "Bold PKSans above a lighter 20em measure",
+      colour: "Black text on pale cyan fading to white",
+      motion: "One-second text loop",
+      responsive: "At 760px the type scales up and the reserved loop space tightens",
+    },
+    files: [
+      {
+        path: "apps/site/src/components/content/Hero-Voronoi.astro",
+        lines: "10-103",
+        url: "https://github.com/partykit/partykit/blob/2faaaffcadec0856dcbcfd68d3b97e3f779be6e4/apps/site/src/components/content/Hero-Voronoi.astro#L10-L103",
+      },
+      {
+        path: "apps/site/src/components/content/HeroLoop.tsx",
+        lines: "1-24",
+        url: "https://github.com/partykit/partykit/blob/2faaaffcadec0856dcbcfd68d3b97e3f779be6e4/apps/site/src/components/content/HeroLoop.tsx#L1-L24",
+      },
+    ],
+    deps: ["astro", "sass", "react", "react-text-loop-next-18"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The live background relies on the site’s interactive Voronoi component and room state.",
+    strip: ["Brand navigation", "Announcement bar", "Rotating phrases", "Room indicators"],
+    image: "/sections/partykit-voronoi.webp",
+    imageWidth: 1200,
+    imageHeight: 658,
+    card: "/sections/partykit-voronoi.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "partykit-footer",
+    kind: "footer",
+    name: "Red closing panel with a split action row",
+    site: {
+      name: "PartyKit",
+      repo: "partykit/partykit",
+      url: "https://www.partykit.io",
+      sha: "2faaaffcadec0856dcbcfd68d3b97e3f779be6e4",
+      licence: "MIT",
+    },
+    technique:
+      "A nested grid lets the heading and 28em copy span the full width. Two inverted buttons sit in a flex row while copyright and social links occupy a separate group. At 1100px the groups take neighboring four-column spans.",
+    whyItWorks:
+      "A large uninterrupted field of red gives the light and bold lines equal prominence and makes the small white actions easy to find.",
+    specs: {
+      layout: "Full-width heading with two bottom groups",
+      type: "Light and bold PKSans on consecutive lines",
+      colour: "White on saturated red",
+      motion: "Link colour changes on hover and focus",
+      responsive: "Metadata switches to a reversed row at 760px before the desktop split",
+    },
+    files: [
+      {
+        path: "apps/site/src/components/Footer.astro",
+        lines: "7-39",
+        url: "https://github.com/partykit/partykit/blob/2faaaffcadec0856dcbcfd68d3b97e3f779be6e4/apps/site/src/components/Footer.astro#L7-L39",
+      },
+      {
+        path: "apps/site/src/components/Footer.astro",
+        lines: "103-234",
+        url: "https://github.com/partykit/partykit/blob/2faaaffcadec0856dcbcfd68d3b97e3f779be6e4/apps/site/src/components/Footer.astro#L103-L234",
+      },
+    ],
+    deps: ["astro", "sass"],
+    extractability: "moderate",
+    extractabilityWhy: "Local grid, button and typography mixins define the spacing and scale.",
+    strip: ["Team quote", "Social links", "Copyright", "Product links"],
+    image: "/sections/partykit-footer.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/partykit-footer.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "nixos-pair",
+    kind: "hero",
+    name: "Opposing title reels beside two download cards",
+    site: {
+      name: "NixOS",
+      repo: "NixOS/nixos-homepage",
+      url: "https://nixos.org",
+      sha: "03e737b65e6a1afa877f9fa16b246683245d5f22",
+      licence: "MIT",
+    },
+    technique:
+      "Two one-line overflow masks frame spans with opposing text animations. A separate screen-reader heading preserves a stable title. The other column stacks two dark cards with versioned download buttons aligned beside the product names.",
+    whyItWorks:
+      "The moving words explain the common idea while the stationary cards keep both download paths easy to compare.",
+    specs: {
+      layout: "Two equal columns with a stacked card pair",
+      type: "Roboto Flex with a 6xl desktop display",
+      colour: "Slate blue with ice-blue emphasis",
+      motion: "Opposite vertical slides respect reduced motion",
+      responsive: "The columns stack below lg and version labels hide below md",
+    },
+    files: [
+      {
+        path: "core/src/pages/index.astro",
+        lines: "90-161",
+        url: "https://github.com/NixOS/nixos-homepage/blob/03e737b65e6a1afa877f9fa16b246683245d5f22/core/src/pages/index.astro#L90-L161",
+      },
+      {
+        path: "core/src/pages/index.astro",
+        lines: "163-234",
+        url: "https://github.com/NixOS/nixos-homepage/blob/03e737b65e6a1afa877f9fa16b246683245d5f22/core/src/pages/index.astro#L163-L234",
+      },
+    ],
+    deps: ["astro", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The layout uses local cards, theme animations and build-time version values.",
+    strip: ["Survey banner", "Release data", "Nix marks", "Download links"],
+    image: "/sections/nixos-pair.webp",
+    imageWidth: 1200,
+    imageHeight: 606,
+    card: "/sections/nixos-pair.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "opentofu-hero",
+    kind: "hero",
+    name: "Patterned split hero with a code carousel",
+    site: {
+      name: "OpenTofu",
+      repo: "opentofu/opentofu.org",
+      url: "https://opentofu.org",
+      sha: "39eae19fcfb5f7d27d08810bb5b7c149b2e6e791",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A patterned header uses a minimum height of the viewport minus 8rem. The examples component maps each title, description and IDE panel into one carousel slide. A fixed arrow disappears after 100px of scrolling and smooth-scrolls to the features section on click.",
+    whyItWorks:
+      "The code sits directly beside the proposition, with the yellow action remaining the brightest point on the page.",
+    specs: {
+      layout: "Equal halves with opposing inner padding",
+      type: "DM Sans at 60px with 75px line height",
+      colour: "Midnight pattern, white type and yellow action",
+      motion: "Carousel with a scroll-sensitive arrow",
+      responsive: "Columns stack below lg and buttons stack below sm",
+    },
+    files: [
+      {
+        path: "src/components/Hero/index.tsx",
+        lines: "8-96",
+        url: "https://github.com/opentofu/opentofu.org/blob/39eae19fcfb5f7d27d08810bb5b7c149b2e6e791/src/components/Hero/index.tsx#L8-L96",
+      },
+      {
+        path: "src/components/Examples/index.tsx",
+        lines: "92-115",
+        url: "https://github.com/opentofu/opentofu.org/blob/39eae19fcfb5f7d27d08810bb5b7c149b2e6e791/src/components/Examples/index.tsx#L92-L115",
+      },
+    ],
+    deps: ["react", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy: "The example carousel, IDE and background pattern use local components.",
+    strip: ["Foundation logo", "Cloud examples", "Provider counts", "Navigation"],
+    image: "/sections/opentofu-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/opentofu-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "opentofu-exclusion",
+    kind: "features",
+    name: "Shell example paired with a version badge",
+    site: {
+      name: "OpenTofu",
+      repo: "opentofu/opentofu.org",
+      url: "https://opentofu.org",
+      sha: "39eae19fcfb5f7d27d08810bb5b7c149b2e6e791",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A reusable flex row assigns the IDE and description independent order classes based on alignment. The title and linked version badge share a wrapping row above a short explanation. The first example passes a shell filename and multiline commands to the IDE.",
+    whyItWorks:
+      "Putting the release number beside the feature name keeps compatibility visible without adding noise to the terminal.",
+    specs: {
+      layout: "Centered section heading above two equal panels",
+      type: "Bold 2xl feature title and small badge",
+      colour: "Blue release pill against patterned navy",
+      motion: "Badge opacity changes on hover",
+      responsive:
+        "Text precedes code on small screens and the section heading aligns left below sm",
+    },
+    files: [
+      {
+        path: "src/components/Features/index.tsx",
+        lines: "5-90",
+        url: "https://github.com/opentofu/opentofu.org/blob/39eae19fcfb5f7d27d08810bb5b7c149b2e6e791/src/components/Features/index.tsx#L5-L90",
+      },
+      {
+        path: "src/components/Features/index.tsx",
+        lines: "96-127",
+        url: "https://github.com/opentofu/opentofu.org/blob/39eae19fcfb5f7d27d08810bb5b7c149b2e6e791/src/components/Features/index.tsx#L96-L127",
+      },
+    ],
+    deps: ["react", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The two-column wrapper is portable but the editor and release links depend on local helpers.",
+    strip: ["Release numbers", "Shell commands", "Documentation URLs"],
+    image: "/sections/opentofu-exclusion.webp",
+    imageWidth: 1200,
+    imageHeight: 467,
+    card: "/sections/opentofu-exclusion.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "opencode-product-strip",
+    kind: "hero",
+    name: "Edge-bleed product carousel",
+    site: {
+      name: "OpenCode",
+      repo: "anomalyco/opencode",
+      url: "https://opencode.ai/",
+      sha: "2fa90e95e41f4a711b47529c2a1a6f33009c604e",
+      licence: "MIT",
+    },
+    technique:
+      "The title and carousel share the same card measurements before the product content renders. A horizontal CSS grid subtracts the gutters before dividing by the visible card count. End padding brings the last card back inside the page margin.",
+    whyItWorks:
+      "The fourth card peeks past the viewport, making the next action clear without a scrollbar.",
+    specs: {
+      layout: "Left index and horizontal product cards",
+      type: "OpenMono, 58px headline",
+      colour: "Paper white with charcoal previews",
+      motion: "Mandatory horizontal scroll snap",
+      responsive: "Below 60rem the track reaches both edges and retains inset snap points.",
+    },
+    files: [
+      {
+        path: "services/site/src/routes/index.tsx",
+        lines: "232-310",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.tsx#L232-L310",
+      },
+      {
+        path: "services/site/src/component/site/products.css",
+        lines: "1-65",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/component/site/products.css#L1-L65",
+      },
+    ],
+    deps: ["solid-js"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The track needs the shared gutter variables and a replacement for the product previews.",
+    strip: ["OpenCode marks", "Product previews", "Download links"],
+    image: "/sections/opencode-product-strip.webp",
+    imageWidth: 1200,
+    imageHeight: 720,
+    card: "/sections/opencode-product-strip.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "opencode-fork-stats",
+    kind: "stats",
+    name: "Counters above a two-row contributor mosaic",
+    site: {
+      name: "OpenCode",
+      repo: "anomalyco/opencode",
+      url: "https://opencode.ai/",
+      sha: "2fa90e95e41f4a711b47529c2a1a6f33009c604e",
+      licence: "MIT",
+    },
+    technique:
+      "Each definition list entry reverses its flex direction to put the value above its label. An observer starts the numbers and the avatar reveal on a shared clock. The wall measures its columns and takes twice that many contributors.",
+    whyItWorks: "The small portraits give the large contributor count a human scale.",
+    specs: {
+      layout: "Three equal tracks over two portrait rows",
+      type: "OpenMono with trimmed numeral baselines",
+      colour: "Black type and grayscale portraits on white",
+      motion: "Diagonal avatar reveal with reduced-motion fallback",
+      responsive: "The portrait count follows the measured column count.",
+    },
+    files: [
+      {
+        path: "services/site/src/routes/index.tsx",
+        lines: "113-169",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.tsx#L113-L169",
+      },
+      {
+        path: "services/site/src/routes/index.css",
+        lines: "916-949",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.css#L916-L949",
+      },
+      {
+        path: "services/site/src/component/site/open-source-proof.tsx",
+        lines: "117-188",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/component/site/open-source-proof.tsx#L117-L188",
+      },
+    ],
+    deps: ["solid-js"],
+    extractability: "moderate",
+    extractabilityWhy: "The synchronized reveal needs the timing helper and a source of portraits.",
+    strip: ["Repository metrics", "Contributor portraits", "GitHub links"],
+    image: "/sections/opencode-fork-stats.webp",
+    imageWidth: 1200,
+    imageHeight: 554,
+    card: "/sections/opencode-fork-stats.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "opencode-provider-wall",
+    kind: "showcase",
+    name: "Logo grid with a balanced final row",
+    site: {
+      name: "OpenCode",
+      repo: "anomalyco/opencode",
+      url: "https://opencode.ai/",
+      sha: "2fa90e95e41f4a711b47529c2a1a6f33009c604e",
+      licence: "MIT",
+    },
+    technique:
+      "A twelve-track grid gives each mark three tracks, then widens the last cells when a row is short. SVG masks inherit currentColor. An IntersectionObserver loads the artwork one viewport ahead of the grid.",
+    whyItWorks:
+      "Equal cell heights and a single ink colour make unrelated silhouettes easy to compare.",
+    specs: {
+      layout: "Offset heading with 4, 4 and 3 marks per row",
+      type: "OpenMono labels",
+      colour: "Pale marks on charcoal",
+      motion: "Staggered marks inside stationary cells",
+      responsive: "At 40rem the grid switches to three icons across.",
+    },
+    files: [
+      {
+        path: "services/site/src/routes/index.tsx",
+        lines: "1201-1228",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.tsx#L1201-L1228",
+      },
+      {
+        path: "services/site/src/routes/index.tsx",
+        lines: "1323-1392",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.tsx#L1323-L1392",
+      },
+      {
+        path: "services/site/src/routes/index.css",
+        lines: "1822-1831",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.css#L1822-L1831",
+      },
+      {
+        path: "services/site/src/routes/index.css",
+        lines: "1867-1927",
+        url: "https://github.com/anomalyco/opencode/blob/2fa90e95e41f4a711b47529c2a1a6f33009c604e/services/site/src/routes/index.css#L1867-L1927",
+      },
+    ],
+    deps: ["solid-js"],
+    extractability: "moderate",
+    extractabilityWhy: "The masks need local SVGs and the stagger uses the shared reveal helper.",
+    strip: ["Provider marks", "Subscription copy", "Plan links"],
+    image: "/sections/opencode-provider-wall.webp",
+    imageWidth: 1200,
+    imageHeight: 433,
+    card: "/sections/opencode-provider-wall.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "tauri-orbit",
+    kind: "hero",
+    name: "Orbital outline over a fading grid",
+    site: {
+      name: "Tauri",
+      repo: "tauri-apps/tauri-docs",
+      url: "https://tauri.app/",
+      sha: "fb94f866a2be00ce6970fc7cf5e440de1f896817",
+      licence: "MIT",
+    },
+    technique:
+      "Astro layers a line-art SVG above a grid of repeating linear gradients. Orange and cyan radial gradients light opposite sides, while a pseudo-element fades the grid into the page. A project setup card sits below the split header.",
+    whyItWorks:
+      "The thin outline echoes the full-colour mark while leaving the action button prominent.",
+    specs: {
+      layout: "7:3 header and full-width setup card",
+      type: "System sans with a vector wordmark",
+      colour: "Cyan and amber over graphite",
+      motion: "Three-second scale and opacity intro",
+      responsive: "At 50rem the header splits and the illustration becomes 400px square.",
+    },
+    files: [
+      {
+        path: "src/components/Hero.astro",
+        lines: "14-36",
+        url: "https://github.com/tauri-apps/tauri-docs/blob/fb94f866a2be00ce6970fc7cf5e440de1f896817/src/components/Hero.astro#L14-L36",
+      },
+      {
+        path: "src/styles/lp.scss",
+        lines: "40-170",
+        url: "https://github.com/tauri-apps/tauri-docs/blob/fb94f866a2be00ce6970fc7cf5e440de1f896817/src/styles/lp.scss#L40-L170",
+      },
+      {
+        path: "src/content/docs/index.mdx",
+        lines: "19-29",
+        url: "https://github.com/tauri-apps/tauri-docs/blob/fb94f866a2be00ce6970fc7cf5e440de1f896817/src/content/docs/index.mdx#L19-L29",
+      },
+    ],
+    deps: ["astro", "@astrojs/starlight", "sass"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The artwork and gradients use Starlight theme variables and the setup tabs use its components.",
+    strip: ["Tauri artwork", "Documentation links", "Project commands"],
+    image: "/sections/tauri-orbit.webp",
+    imageWidth: 1200,
+    imageHeight: 700,
+    card: "/sections/tauri-orbit.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "goose-wordmark",
+    kind: "hero",
+    name: "Silhouette wordmark with a compact proof row",
+    site: {
+      name: "goose",
+      repo: "aaif-goose/goose",
+      url: "https://goose-docs.ai/",
+      sha: "250d77def390b48065d22aa8841e1404361b69d8",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A centered 800px flex column caps the logo at 300px and the subtitle at 600px. Separate wrapping rows group the two actions and three figures, with each figure stacked above its label.",
+    whyItWorks:
+      "The widening measures draw the eye from the compact bird silhouette into the product explanation.",
+    specs: {
+      layout: "Centered stack with divided metrics",
+      type: "Cash Sans, 1.35rem subtitle",
+      colour: "Black on white with a green link",
+      motion: "Static lockup",
+      responsive: "Actions and statistics wrap independently.",
+    },
+    files: [
+      {
+        path: "documentation/src/pages/index.tsx",
+        lines: "9-57",
+        url: "https://github.com/aaif-goose/goose/blob/250d77def390b48065d22aa8841e1404361b69d8/documentation/src/pages/index.tsx#L9-L57",
+      },
+      {
+        path: "documentation/src/pages/index.module.css",
+        lines: "5-85",
+        url: "https://github.com/aaif-goose/goose/blob/250d77def390b48065d22aa8841e1404361b69d8/documentation/src/pages/index.module.css#L5-L85",
+      },
+    ],
+    deps: ["react", "@docusaurus/core"],
+    extractability: "clean",
+    extractabilityWhy:
+      "The composition needs only a logo and two styled links after removing the Docusaurus wrapper.",
+    strip: ["Goose logo", "Project figures", "Install links"],
+    image: "/sections/goose-wordmark.webp",
+    imageWidth: 1200,
+    imageHeight: 575,
+    card: "/sections/goose-wordmark.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "goose-feature-grid",
+    kind: "bento",
+    name: "Three-over-four feature grid",
+    site: {
+      name: "goose",
+      repo: "aaif-goose/goose",
+      url: "https://goose-docs.ai/",
+      sha: "250d77def390b48065d22aa8841e1404361b69d8",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Two sibling grids use three and four equal columns respectively. The second grid reduces the gap from 2rem to 1.5rem and the padding from 1.75rem to 1.25rem. Both rows keep the same corner radius.",
+    whyItWorks:
+      "The change in card width separates core capabilities from smaller extensions without adding another heading.",
+    specs: {
+      layout: "Three wide cards above four narrow ones",
+      type: "Cash Sans with 1.1rem primary titles",
+      colour: "Black surface with subtle borders and green links",
+      motion: "Border colour eases over 200ms",
+      responsive: "Two columns at 996px and one at 640px.",
+    },
+    files: [
+      {
+        path: "documentation/src/pages/index.tsx",
+        lines: "61-198",
+        url: "https://github.com/aaif-goose/goose/blob/250d77def390b48065d22aa8841e1404361b69d8/documentation/src/pages/index.tsx#L61-L198",
+      },
+      {
+        path: "documentation/src/pages/index.module.css",
+        lines: "118-199",
+        url: "https://github.com/aaif-goose/goose/blob/250d77def390b48065d22aa8841e1404361b69d8/documentation/src/pages/index.module.css#L118-L199",
+      },
+      {
+        path: "documentation/src/pages/index.module.css",
+        lines: "357-405",
+        url: "https://github.com/aaif-goose/goose/blob/250d77def390b48065d22aa8841e1404361b69d8/documentation/src/pages/index.module.css#L357-L405",
+      },
+    ],
+    deps: ["react", "@docusaurus/core"],
+    extractability: "clean",
+    extractabilityWhy: "Both grids use CSS Modules and ordinary links with a few theme tokens.",
+    strip: ["Goose feature copy", "Emoji icons", "Documentation links"],
+    image: "/sections/goose-feature-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 746,
+    card: "/sections/goose-feature-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "aider-quotes",
+    kind: "testimonials",
+    name: "Rotating quotes with fixed card heights",
+    site: {
+      name: "Aider",
+      repo: "Aider-AI/aider",
+      url: "https://aider.chat/",
+      sha: "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A script measures the tallest rendered quote and equalizes the cards. Every 1.5 seconds it picks a different position and rotates in a quote, excluding recently removed entries when possible. The replacement preserves the measured height.",
+    whyItWorks: "Readers can follow one quote while the rest of the grid holds its position.",
+    specs: {
+      layout: "Auto-fit grid with 30px gaps",
+      type: "Inter with italic quotes and linked credits",
+      colour: "Pale green to blue gradient",
+      motion: "400ms opacity and 10px translation",
+      responsive: "Each column has a 300px minimum.",
+    },
+    files: [
+      {
+        path: "aider/website/index.html",
+        lines: "461-514",
+        url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/index.html#L461-L514",
+      },
+      {
+        path: "aider/website/index.html",
+        lines: "553-619",
+        url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/index.html#L553-L619",
+      },
+      {
+        path: "aider/website/assets/home.css",
+        lines: "409-439",
+        url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/assets/home.css#L409-L439",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy: "The rotation runs in browser JavaScript against a local array of quotes.",
+    strip: ["User quotes", "Attribution links", "Aider references"],
+    image: "/sections/aider-quotes.webp",
+    imageWidth: 1200,
+    imageHeight: 596,
+    card: "/sections/aider-quotes.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rust-domain-tiles",
+    kind: "features",
+    name: "Line icons and baseline-aligned actions",
+    site: {
+      name: "Rust",
+      repo: "rust-lang/www.rust-lang.org",
+      url: "https://rust-lang.org/",
+      sha: "4625b4c7d072e3a00b28c74370f3b1022565ca00",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A flex row holds four columns with separate SVG and text containers. Each description grows into the remaining space so all four links sit on a common baseline. The purple panel shares its heading underline colour with those links.",
+    whyItWorks: "The repeated red baseline makes four uneven descriptions feel orderly.",
+    specs: {
+      layout: "Four icon-led columns",
+      type: "Fira Sans with centered subheads",
+      colour: "White on #2e2459 with red actions",
+      motion: "White border on hover and focus",
+      responsive: "Narrow screens stack the topics and move each icon beside its copy.",
+    },
+    files: [
+      {
+        path: "templates/components/panels/domains.html.hbs",
+        lines: "1-82",
+        url: "https://github.com/rust-lang/www.rust-lang.org/blob/4625b4c7d072e3a00b28c74370f3b1022565ca00/templates/components/panels/domains.html.hbs#L1-L82",
+      },
+      {
+        path: "src/styles/app.scss",
+        lines: "391-411",
+        url: "https://github.com/rust-lang/www.rust-lang.org/blob/4625b4c7d072e3a00b28c74370f3b1022565ca00/src/styles/app.scss#L391-L411",
+      },
+    ],
+    deps: ["tachyons", "sass"],
+    extractability: "clean",
+    extractabilityWhy: "The template needs only translated labels, four SVGs and flex utilities.",
+    strip: ["Domain artwork", "Rust links", "Survey copy"],
+    image: "/sections/rust-domain-tiles.webp",
+    imageWidth: 1200,
+    imageHeight: 567,
+    card: "/sections/rust-domain-tiles.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rust-type-slab",
+    kind: "hero",
+    name: "Slab title above a full-width colour break",
+    site: {
+      name: "Rust",
+      repo: "rust-lang/www.rust-lang.org",
+      url: "https://rust-lang.org/",
+      sha: "4625b4c7d072e3a00b28c74370f3b1022565ca00",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The header divides the desktop measure 70:30 between the title block and download link. The translated tagline inserts a break that hides at small sizes. A green panel keeps the same outer measure and gives the middle of three columns extra horizontal margin.",
+    whyItWorks:
+      "The bold title balances the yellow action, while the green band gives the longer explanation a clear starting point.",
+    specs: {
+      layout: "Asymmetric header above three columns",
+      type: "96px Alfa Slab One and Fira Sans",
+      colour: "White, yellow and #0b7261",
+      motion: "Static layout",
+      responsive: "The large-screen flex rows become vertical stacks.",
+    },
+    files: [
+      {
+        path: "templates/index.html.hbs",
+        lines: "1-22",
+        url: "https://github.com/rust-lang/www.rust-lang.org/blob/4625b4c7d072e3a00b28c74370f3b1022565ca00/templates/index.html.hbs#L1-L22",
+      },
+      {
+        path: "templates/components/panels/language-values.html.hbs",
+        lines: "1-31",
+        url: "https://github.com/rust-lang/www.rust-lang.org/blob/4625b4c7d072e3a00b28c74370f3b1022565ca00/templates/components/panels/language-values.html.hbs#L1-L31",
+      },
+      {
+        path: "src/styles/app.scss",
+        lines: "348-361",
+        url: "https://github.com/rust-lang/www.rust-lang.org/blob/4625b4c7d072e3a00b28c74370f3b1022565ca00/src/styles/app.scss#L348-L361",
+      },
+    ],
+    deps: ["tachyons", "sass"],
+    extractability: "clean",
+    extractabilityWhy: "The layout uses width utilities and a small set of panel colours.",
+    strip: ["Rust identity", "Release number", "Get started link"],
+    image: "/sections/rust-type-slab.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/rust-type-slab.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "ratatui-code-reveal",
+    kind: "code",
+    name: "Scrambled glyphs resolving into Rust code",
+    site: {
+      name: "Ratatui",
+      repo: "ratatui/ratatui-website",
+      url: "https://ratatui.rs/",
+      sha: "9d8d74c7bc245287d2dfea50af43828bc7eaff68",
+      licence: "MIT",
+    },
+    technique:
+      "Astro reads a working Rust example at build time and highlights it with Shiki. A second preformatted layer redraws scrambled glyphs every 30ms for two seconds before fading into the highlighted markup. The wrapper reserves 460px of height.",
+    whyItWorks: "The transition ends on selectable code and keeps the surrounding actions still.",
+    specs: {
+      layout: "Wrapping split header with code at right",
+      type: "Pixel wordmark and monospaced copy",
+      colour: "Night Owl syntax on navy with yellow emphasis",
+      motion: "Timed glyph reveal and crossfade",
+      responsive: "Below xl the layout centers and below sm the code panel hides.",
+    },
+    files: [
+      {
+        path: "src/content/docs/index.mdx",
+        lines: "48-94",
+        url: "https://github.com/ratatui/ratatui-website/blob/9d8d74c7bc245287d2dfea50af43828bc7eaff68/src/content/docs/index.mdx#L48-L94",
+      },
+      {
+        path: "src/components/ScrambleCode.astro",
+        lines: "1-118",
+        url: "https://github.com/ratatui/ratatui-website/blob/9d8d74c7bc245287d2dfea50af43828bc7eaff68/src/components/ScrambleCode.astro#L1-L118",
+      },
+    ],
+    deps: ["astro", "shiki", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The component reads a local Rust file and uses project-specific copy and version controls.",
+    strip: ["Ratatui artwork", "Rust example", "Version links"],
+    image: "/sections/ratatui-code-reveal.webp",
+    imageWidth: 1200,
+    imageHeight: 506,
+    card: "/sections/ratatui-code-reveal.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "ratatui-metrics",
+    kind: "stats",
+    name: "Split metric chips above a logo strip",
+    site: {
+      name: "Ratatui",
+      repo: "ratatui/ratatui-website",
+      url: "https://ratatui.rs/",
+      sha: "9d8d74c7bc245287d2dfea50af43828bc7eaff68",
+      licence: "MIT",
+    },
+    technique:
+      "Astro fetches three figures at build time and substitutes fallback values if the request fails. Each linked chip gives its number a separate background. The following flex row clamps logo height between 12px and 22px.",
+    whyItWorks:
+      "The inset numbers share a clear alignment while the smaller marks form a quiet second line.",
+    specs: {
+      layout: "Three linked counters above a wrapped logo row",
+      type: "Monospaced figures with smaller labels",
+      colour: "Slate gradient, white number fields and black logos",
+      motion: "Static build-time figures",
+      responsive: "Chips wrap and center below xl, and logo height tracks viewport width.",
+    },
+    files: [
+      {
+        path: "src/content/docs/index.mdx",
+        lines: "97-114",
+        url: "https://github.com/ratatui/ratatui-website/blob/9d8d74c7bc245287d2dfea50af43828bc7eaff68/src/content/docs/index.mdx#L97-L114",
+      },
+      {
+        path: "src/components/StatsDisplay.astro",
+        lines: "1-56",
+        url: "https://github.com/ratatui/ratatui-website/blob/9d8d74c7bc245287d2dfea50af43828bc7eaff68/src/components/StatsDisplay.astro#L1-L56",
+      },
+      {
+        path: "src/components/CompanyLogos.astro",
+        lines: "79-103",
+        url: "https://github.com/ratatui/ratatui-website/blob/9d8d74c7bc245287d2dfea50af43828bc7eaff68/src/components/CompanyLogos.astro#L79-L103",
+      },
+    ],
+    deps: ["astro", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The metrics require a build-time data source or local values plus replacement logos.",
+    strip: ["Adopter logos", "Repository counts", "Registry URLs"],
+    image: "/sections/ratatui-metrics.webp",
+    imageWidth: 1200,
+    imageHeight: 298,
+    card: "/sections/ratatui-metrics.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "vite-circuit-chip-hero",
+    kind: "hero",
+    name: "Tick-bordered split hero with package-manager tabs and isometric Rive chip",
+    site: {
+      name: "Vite",
+      repo: "vitejs/vite",
+      url: "https://vite.dev",
+      sha: "744c1c3c6a98234674b51a081467c4c17e16337f",
+      licence: "MIT",
+    },
+    technique:
+      "A 2-column grid (`grid md:grid-cols-2 md:divide-x border-nickel`) wrapped in a hairline tick-marked frame (`wrapper wrapper--ticks`) splits the above-the-fold into a left pitch column and a right interactive canvas. The left column uses `justify-between gap-20` to anchor a VoidZero attribution eyebrow, display H1 (`max-w-[25rem]`), dual action buttons (`Get Started` + `View on GitHub`), and a bottom-aligned 5-tab `CodeGroup` (`npm`, `Yarn`, `pnpm`, `Bun`, `Deno`) with dark slate code tokens (`--vp-code-tab-bg: var(--color-slate)`). The right column hosts a preloaded `<RiveAnimation>` canvas (`641_x_629_vite_masthead.riv`) that renders an isometric stack of `.SCSS`, `.TSX`, `.CSS`, `.JSON`, `.JS`, and `.HTML` layers converging on the illuminated Vite core.",
+    whyItWorks:
+      "Pairing a 5-runtime CLI installer directly inside the hero column lets developers copy their exact scaffold command without leaving the fold, while the Rive state machine visualizes multi-format bundling without heavy video payloads or layout shift.",
+    specs: {
+      layout:
+        "Full-width bordered wrapper split 50/50 at `md:` with a 1px vertical divider (`divide-x border-nickel`). Left column stacks header/copy/CTAs above a `hidden md:block` tabbed CLI strip (`p-10`, `gap-20`); right column centers a `sm:min-h-[30rem]` canvas container.",
+      type: "APK Protocol display face for H1 (`60px/67.2px`, weight 500, `text-pretty`); Inter (`16px`–`18px`) for body copy; uppercase tracked monospace (`text-xs font-mono`) for the eyebrow and shell tabs.",
+      colour:
+        "Deep charcoal `#16171d` ground, subtle nickel hairlines, white primary headline and `white/70` body copy, electric violet brand accent (`#6b1eb9` / `--color-vite`) on the primary button glow and Rive chip rim.",
+      motion:
+        'Rive canvas (`641x629`) preloaded via `<link rel="preload" as="fetch" crossorigin="anonymous">` at component setup; continuous low-distraction signal pulses travel along the isometric module paths.',
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/landing/Hero.vue",
+        lines: "1-96",
+        url: "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/theme/landing/Hero.vue#L1-L96",
+      },
+      {
+        path: "docs/.vitepress/theme/landing/Layout.vue",
+        lines: "1-46",
+        url: "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/theme/landing/Layout.vue#L1-L46",
+      },
+      {
+        path: "docs/.vitepress/theme/styles.css",
+        lines: "1-18",
+        url: "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/theme/styles.css#L1-L18",
+      },
+    ],
+    deps: ["vue", "vitepress", "@voidzero-dev/vitepress-theme", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT licensed. The 2-column tick-bordered grid and 5-tab CLI switcher are straightforward Tailwind/Vue, while the Rive canvas wrapper and `.riv` scene come from `@voidzero-dev/vitepress-theme` and should be swapped for a product-specific diagram or animation.",
+    strip: [
+      "VoidZero badge and SVG wordmark",
+      "Vite `.riv` masthead animation",
+      "Vite CLI scaffold commands and copy",
+    ],
+    image: "/sections/vite-circuit-chip-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/vite-circuit-chip-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "vite-dx-feature-grid",
+    kind: "bento",
+    name: "Hairline 2x2 dark bento mixing gradient terminal plates and Rive graphics",
+    site: {
+      name: "Vite",
+      repo: "vitejs/vite",
+      url: "https://vite.dev",
+      sha: "744c1c3c6a98234674b51a081467c4c17e16337f",
+      licence: "MIT",
+    },
+    technique:
+      "A 2x2 grid (`grid lg:grid-cols-2 divide-x divide-y divide-nickel`) framed inside `wrapper wrapper--ticks border-t` turns four equal cells into visually distinct feature proofs by varying the media treatment diagonally. Cells 1 and 4 anchor floating SVG terminal readouts (`vite-featurepanel-1-terminal.svg`, `vite-featurepanel-4-terminal.svg`) centered over full-bleed `#370a7f` violet streak plates (`bg-[#370a7f]`, `absolute inset-0 object-cover`). Cell 2 right-aligns a dark HMR code snippet (`md:max-w-[80%]`) with a highlighted `import.meta.hot.accept` callout, while Cell 3 embeds a live `<RiveAnimation>` (`563_x_420_rich_features.riv`) with `pb-0` so the isometric keycap cluster sits flush against the bottom hairline.",
+    whyItWorks:
+      "Alternating vibrant diagonal violet panels against dark code/canvas quadrants breaks the monotony of uniform 2x2 feature grids while keeping a rigid 1px architectural hairline structure that scans like a spec sheet.",
+    specs: {
+      layout:
+        "2-column CSS grid at `lg:` with `divide-x divide-y divide-nickel` hairlines and zero gap; each cell uses `flex-col justify-between` with `p-5 sm:p-10` copy headers above full-width visual bands.",
+      type: "APK Protocol (`h5`, white) for cell titles; Inter body copy constrained to `sm:max-w-[28rem]` with `text-pretty`; monospace inside terminal SVGs and code graphics.",
+      colour:
+        "`#16171d` base ground, 1px nickel dividers, `#370a7f` violet backdrop with electric purple/magenta light streaks in diagonal cells (1 & 4), pure dark `#0e0f14` terminal cards.",
+      motion:
+        "Static SVG/PNG visuals in three cells paired with a single Rive animation (`563x300` desktop / `563x420` mobile) in the bottom-left cell so motion stays focal rather than noisy.",
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/landing/FeatureGrid1.vue",
+        lines: "1-105",
+        url: "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/theme/landing/FeatureGrid1.vue#L1-L105",
+      },
+      {
+        path: "docs/.vitepress/theme/landing/Layout.vue",
+        lines: "28-33",
+        url: "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/theme/landing/Layout.vue#L28-L33",
+      },
+    ],
+    deps: ["vue", "vitepress", "@voidzero-dev/vitepress-theme", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. The 105-line template is pure Tailwind 2-column grid markup; replacing the four Vite media assets (two terminal SVGs, one PNG, one Rive file) adapts cleanly to any developer tool.",
+    strip: [
+      "Vite terminal output SVGs and HMR screenshot",
+      "Violet light-streak backdrop JPGs",
+      "Rich features `.riv` file and Vite/Rolldown copy",
+    ],
+    image: "/sections/vite-dx-feature-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/vite-dx-feature-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "solid-reactivity-hero",
+    kind: "hero",
+    name: "Framed cobalt hero card with cut-out top wordmark and live stats bar",
+    site: {
+      name: "SolidJS",
+      repo: "solidjs/solid-site",
+      url: "https://www.solidjs.com",
+      sha: "938eabb329db48605d571666b55ac31f2d2b22aa",
+      licence: "MIT",
+    },
+    technique:
+      'An inset rounded-2xl (`border-radius: 1.5rem`) deep-blue hero card sits on a crisp white page, sized with `min-height: max(32rem, calc(100svh - var(--header-height) - 9.5rem))` so the panel plus a live metrics strip (`<LiveStats />`) fill exactly the first viewport. At the top-left, an oversized `clamp(7rem, 18vw, 15rem)` wordmark pulls up by `calc(-1 * var(--panel-pad))` and shifts `translateY(-15%)` in `color: var(--color-bg)` (`#ffffff`), making the letters read as punched cut-outs bleeding into the page margin. Decorative SVG edge strips (`::before` at `250/771`, `::after` at `510/771`) are preloaded via `<HeadLink rel="preload" fetchpriority="high">` and faded with `mask-image: linear-gradient(...)` behind the lower `1.35fr / 1fr` headline-and-CTA grid.',
+    whyItWorks:
+      "Masking the edge artwork before it reaches the lower copy guarantees legibility over a rich gradient, while placing GitHub stars, weekly npm downloads, and contributors in a subtle pill bar underneath anchors the bold brand poster with real adoption proof.",
+    specs: {
+      layout:
+        "Inset `0.75rem`-padded hero container holding a `border-radius: 1.5rem` panel (`--panel-pad: clamp(1.25rem, 3vw, 2.5rem)`) above a full-width `LiveStats` strip. Inside the panel, `justify-between` separates the wordmark + frosted announcement pill from a bottom `grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr)` split.",
+      type: "Geist Variable (`--font-sans`) at `clamp(2.25rem, 5vw, 4.5rem)` weight 650 for the 3-line H1 (`text-wrap: balance`); Geist Mono Variable (`--font-mono`) for the copyable `npm create solid@latest` command and uppercase stat labels.",
+      colour:
+        "White `#ffffff` outer ground (`--color-bg`); 160deg cobalt panel gradient from `#0265b2` via `#0a4593` to `#03152c` mix with a top-right radial sheen; `#ffffff` text and `color-mix` frosted announcement border (`30%` white); `#f5f7fa` stats bar.",
+      motion:
+        "Static above-the-fold layout for instant LCP; announcement pill transitions background opacity on hover (`var(--duration-base) var(--ease-out)`); `LiveStats` hydrates asynchronously with a 4s timeout and fallback values.",
+    },
+    files: [
+      {
+        path: "src/components/home/Hero.tsx",
+        lines: "1-66",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/home/Hero.tsx#L1-L66",
+      },
+      {
+        path: "src/components/home/Hero.module.css",
+        lines: "1-150",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/home/Hero.module.css#L1-L150",
+      },
+      {
+        path: "src/components/home/Stats.tsx",
+        lines: "1-141",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/home/Stats.tsx#L1-L141",
+      },
+      {
+        path: "src/theme/tokens.css",
+        lines: "13-87",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/theme/tokens.css#L13-L87",
+      },
+    ],
+    deps: [
+      "solid-js",
+      "@solidjs/meta",
+      "@fontsource-variable/geist",
+      "@fontsource-variable/geist-mono",
+    ],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. Pure semantic CSS custom properties and CSS Modules with zero animation libraries; the framed panel, cut-out wordmark, masked edge pseudo-elements, and stats bar port directly to any framework.",
+    strip: [
+      "Oversized `solid` wordmark and Solid 2.0 badge",
+      "`hero-left.svg` and `hero-right.svg` isometric art",
+      "Solid 2.0 headline, CLI command, and repo stat endpoints",
+    ],
+    image: "/sections/solid-reactivity-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 733,
+    card: "/sections/solid-reactivity-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "solid-whats-new-tabs",
+    kind: "demo",
+    name: "Tabbed live REPL showcase with SSR code placeholder and hydrated preview",
+    site: {
+      name: "SolidJS",
+      repo: "solidjs/solid-site",
+      url: "https://www.solidjs.com",
+      sha: "938eabb329db48605d571666b55ac31f2d2b22aa",
+      licence: "MIT",
+    },
+    technique:
+      'A centered `<Section tone="subtle">` wraps a 4-tab `<Tabs>` bar (`Async`, `Draft stores`, `Projections`, `Optimistic actions`) backed by Kobalte accessible tab primitives. Each tab panel pairs a constrained explanatory header (`max-width: 44rem` heading, prose, and faint edit prompt) directly above an embedded `<Repl>` (`solid-repl`) showing an editable syntax-highlighted `main.tsx` CodeMirror pane beside a live compiled Preview/Output pane. To avoid a blank flash during SSR and initial load, `<Repl>` receives a pre-highlighted static `<CodeBlock>` as its `placeholder` prop until the browser compiler hydrates.',
+    whyItWorks:
+      "Letting visitors switch between four flagship API concepts and edit live TypeScript with immediate DOM output proves fine-grained reactivity far better than static screenshots, while the SSR code placeholder keeps first paint crisp and readable.",
+    specs: {
+      layout:
+        "Centered section header (`eyebrow`, H2, lead, pill CTA) over a left-aligned horizontal underline tab bar (`border-b`) and a single-column panel (`gap: 1.5rem`, `padding-top: 1.5rem`) housing a 2-pane split code editor and live output card.",
+      type: "Geist Variable for eyebrow (`uppercase`), H2, tab labels, and `text-2xl` panel headings; Geist Mono Variable inside the live editor tabs and line-numbered TypeScript pane.",
+      colour:
+        "Subtle off-white section ground (`--color-bg-subtle: #f5f7fa`), pure white `#ffffff` editor/preview cards with `#dfe4ec` borders, Solid Blue `#0a4593` active tab indicator and focus ring, graphite `#03152c` headings and `#4a5568` body text.",
+      motion:
+        "Instant tab panel switch with smooth active-border highlight; live preview re-compiles and updates reactive state (such as cascading State/City selects) as the user edits code.",
+    },
+    files: [
+      {
+        path: "src/components/home/WhatsNew.tsx",
+        lines: "1-48",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/home/WhatsNew.tsx#L1-L48",
+      },
+      {
+        path: "src/components/home/WhatsNew.module.css",
+        lines: "1-29",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/home/WhatsNew.module.css#L1-L29",
+      },
+      {
+        path: "src/components/repl/Repl.tsx",
+        lines: "1-65",
+        url: "https://github.com/solidjs/solid-site/blob/938eabb329db48605d571666b55ac31f2d2b22aa/src/components/repl/Repl.tsx#L1-L65",
+      },
+    ],
+    deps: ["solid-js", "@kobalte/core", "solid-repl"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT licensed. The section, tab shell, and SSR placeholder pattern are tiny and reusable, though the embedded live compiler relies on `solid-repl` (swap for Sandpack, StackBlitz, or a custom iframe runner in non-Solid projects).",
+    strip: [
+      "Solid 2.0 eyebrow, migration guide link, and tab copy",
+      "Solid reactive example snippets in `src/components/home/data.ts`",
+    ],
+    image: "/sections/solid-whats-new-tabs.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/solid-whats-new-tabs.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "elysia-benchmark-bars",
+    kind: "stats",
+    name: "Scroll-triggered throughput bar chart with radial-fogged grid backdrop",
+    site: {
+      name: "ElysiaJS",
+      repo: "elysiajs/documentation",
+      url: "https://elysiajs.com",
+      sha: "ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3",
+      licence: "MIT",
+    },
+    technique:
+      "A 2-column horizontal flex container (`max-w-5xl`, `gap-12 md:gap-24`) sits over an absolute `40px x 40px` CSS linear-gradient grid masked into the page background by an inner `.fog` layer (`radial-gradient(closest-side at center, transparent 0%, #fff 100%)`). On the left (`md:max-w-[10.5rem]`), two giant gradient-text multiplier figures (`21x`, `6x`) stack above concise comparisons; on the right, an ordered list renders six proportional pill bars (`h-6 rounded-2xl`) driven by `motion-v`'s `useInView` (`once: true, margin: '0px 0px -35% 0px'`). Only the leader bar (`Elysia Bun`, `72%` width) gets a vivid violet-to-fuchsia gradient fill with white inline throughput text; the five competitors stay muted `mauve-200` pills with external mono readouts.",
+    whyItWorks:
+      "Separating the headline multipliers (`21x`, `6x`) into a dedicated left rail lets readers grasp the takeaway in half a second, while desaturating all five comparison bars puts immediate visual contrast on the top bar without needing a legend.",
+    specs: {
+      layout:
+        'Centered `max-w-5xl` flex row (`flex-col md:flex-row items-center gap-12 md:gap-24 py-12 px-6`). Left metric stack `md:max-w-[10.5rem]`; right `<ol class="graph">` with fixed `w-32` mono framework labels, fluid pill bars, and trailing mono numbers plus methodology citation.',
+      type: "System sans bold `text-7xl sm:text-8xl` for multiplier callouts (`21x` / `6x`); monospace `text-lg font-medium` for framework names and `text-xs sm:text-sm` for reqs/s values.",
+      colour:
+        "Pure white `#ffffff` ground with `#ddd` 40px grid lines feathered by a white radial fog; pink-to-fuchsia and violet-to-pink gradient text on callouts; `from-violet-500 to-fuchsia-400` primary bar vs neutral `mauve-200` baseline bars.",
+      motion:
+        "Triggered once via `useInView` at `-35%` bottom margin; `useFlyIn` translates `1.75rem -> 0` and `useExpandWidth` animates `width: 0 -> N%` over `1.6s` with `easeOutExpo`, staggered in `0.1s` increments from `0.1s` to `1.1s`.",
+    },
+    files: [
+      {
+        path: "docs/components/fern/benchmark.vue",
+        lines: "1-194",
+        url: "https://github.com/elysiajs/documentation/blob/ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3/docs/components/fern/benchmark.vue#L1-L194",
+      },
+      {
+        path: "docs/components/fern/animate.ts",
+        lines: "1-57",
+        url: "https://github.com/elysiajs/documentation/blob/ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3/docs/components/fern/animate.ts#L1-L57",
+      },
+    ],
+    deps: ["vue", "motion-v", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. Completely self-contained in two small files (194 + 57 lines) with pure CSS grid/fog backdrop and standard Framer Motion / Motion-V `useInView` primitives.",
+    strip: [
+      "Elysia/Bun/Gin/Spring/Fastify/Express/Nest labels and numbers",
+      "TechEmpower Round 22 footnote and URL",
+    ],
+    image: "/sections/elysia-benchmark-bars.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/elysia-benchmark-bars.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "elysia-ssot-showcase",
+    kind: "code",
+    name: "Orbital-node timeline paired with pastel mesh-backed Twoslash code cards",
+    site: {
+      name: "ElysiaJS",
+      repo: "elysiajs/documentation",
+      url: "https://elysiajs.com",
+      sha: "ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3",
+      licence: "MIT",
+    },
+    technique:
+      "A vertical timeline section (`#ssot-showcase`) runs a subtle left rail with concentric circular nodes at each feature row: a crisp inner ring (`size-9 rounded-full border`) surrounded by a larger split-border outer ring (`size-14 border-l border-b`) rotating slowly (`animate-spin`, `animation-duration: 24s`). Each `<article>` splits 50/50 at `md:` between prose copy with inline gradient-highlighted phrases and a `.showcase` or tabbed `.showcase-tab` code card. The code cards render Shiki/Twoslash snippets (including persistent inline type tooltips like `file: File` and `user: string`) directly over a translucent 8-stop radial-gradient pastel mesh (`hsla(223..343)` washed out by a central white radial mask) inside a hairlined `rounded-xl` frame.",
+    whyItWorks:
+      "Stacking code proof beside a delicate orbital timeline turns three abstract compiler guarantees (validation, inference, client-server RPC) into a scannable progression, and the faint pastel mesh lifts light-mode code blocks off a white page without dark-box heaviness.",
+    specs: {
+      layout:
+        "Centered `max-w-5xl` vertical stack (`gap-12`) with left-offset timeline nodes (`-left-16.5` inner, `-left-19` outer); each row splits `md:flex-row gap-8` between a `flex-1` prose column and a `max-w-lg` rounded code card.",
+      type: "System sans `text-3xl font-medium` for step titles and `text-lg leading-normal` for body paragraphs; Shiki-highlighted monospace with inline Twoslash hover type boxes.",
+      colour:
+        "Pure white `#ffffff` ground, `mauve-300` spine and orbital rings, violet-to-sky and lime-to-sky gradient emphasis phrases, soft multi-stop blue/lavender/peach radial mesh (`14%–35%` alpha) inside `border-y-violet-200/50 border-x-blue-200/50` cards.",
+      motion:
+        "Slow ambient `24s` linear rotation (`animate-spin`) on each timeline node's outer partial-border ring; interactive file tabs (`index.ts` / `auth.ts`) switch code slots in place.",
+    },
+    files: [
+      {
+        path: "docs/components/fern/ssot.vue",
+        lines: "1-145",
+        url: "https://github.com/elysiajs/documentation/blob/ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3/docs/components/fern/ssot.vue#L1-L145",
+      },
+      {
+        path: "docs/components/fern/ssot.vue",
+        lines: "175-393",
+        url: "https://github.com/elysiajs/documentation/blob/ae81fce8b88f7bdbaf7c6b31dc97d446ef01fea3/docs/components/fern/ssot.vue#L175-L393",
+      },
+    ],
+    deps: ["vue", "tailwindcss", "@shikijs/vitepress-twoslash"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. The timeline layout, spinning split-ring nodes, and multi-stop radial mesh card styles live in one Vue SFC using standard CSS and named slots for any pre-highlighted code blocks.",
+    strip: [
+      "Elysia schema, Eden Treaty, and type inference copy",
+      "VitePress slot code snippets (`ssot-1`..`ssot-3`)",
+    ],
+    image: "/sections/elysia-ssot-showcase.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/elysia-ssot-showcase.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rspack-lightning-benchmark",
+    kind: "stats",
+    name: "Grouped 3-metric fire-gradient bundler benchmark chart",
+    site: {
+      name: "Rspack",
+      repo: "web-infra-dev/rspack",
+      url: "https://rspack.rs",
+      sha: "9f87f2e7edd98be9ebbe1f11056ece3877066edd",
+      licence: "MIT",
+    },
+    technique:
+      "A dark full-width `<section>` centers a bold display heading (`Lightning Fast`), a 2-line architectural subtitle, and a declarative `BENCHMARK_DATA` matrix passed to `@rstackjs/doc-ui/benchmark`. Instead of collapsing performance into one bar per tool, each competitor row (`Rspack`, `Vite`, `webpack`) stacks three ultra-slim horizontal progress tracks (`dev`, `build`, `hmr`) side-by-side against right-aligned tabular monospace timings (`2.75s dev`, `7.92s build`, `115ms hmr`). Filled portions glow with a crimson-to-amber gradient on dark slate rails, anchored at the bottom by a 2px `#ff8b00` outlined pill button (`border-radius: 25px`) linking to the reproducible benchmark repo.",
+    whyItWorks:
+      "Grouping three distinct developer-loop timings (cold dev startup, production build, and HMR) per row exposes trade-offs honestly—even showing where Vite's build is faster—which builds far more engineering trust than a single cherry-picked bar.",
+    specs: {
+      layout:
+        "Centered section container (`containerStyle` / `innerContainerStyle`) with stacked title block, 3-row grouped horizontal bar chart (tool label left, 3 parallel tracks center, 3 tabular timings right), and centered pill CTA below.",
+      type: "Open Sans bold for the centered H1 and row tool labels; regular muted grey for the subtitle; right-aligned tabular monospace for metric values and labels (`dev`, `build`, `hmr`).",
+      colour:
+        "Near-black `#121212` ground, subtle `#23272f` track rails, red-to-orange-to-amber fire gradient bars, `#ff8b00` 2px pill outline button with white bold label.",
+      motion:
+        "Progress bars animate from zero to proportional width on viewport entry inside `@rstackjs/doc-ui/benchmark`; CTA pill uses a `0.2s` opacity transition on hover/active.",
+    },
+    files: [
+      {
+        path: "website/theme/components/Landingpage/Benchmark/index.tsx",
+        lines: "1-95",
+        url: "https://github.com/web-infra-dev/rspack/blob/9f87f2e7edd98be9ebbe1f11056ece3877066edd/website/theme/components/Landingpage/Benchmark/index.tsx#L1-L95",
+      },
+      {
+        path: "website/theme/components/Landingpage/Benchmark/index.module.scss",
+        lines: "1-41",
+        url: "https://github.com/web-infra-dev/rspack/blob/9f87f2e7edd98be9ebbe1f11056ece3877066edd/website/theme/components/Landingpage/Benchmark/index.module.scss#L1-L41",
+      },
+    ],
+    deps: ["react", "@rstackjs/doc-ui", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT licensed. The data structure and section wrapper are clean React + SCSS, while the bar renderer itself is imported from `@rstackjs/doc-ui/benchmark` (easy to replace with a 40-line CSS grid + `width: calc(...)` component).",
+    strip: [
+      "Rspack, Vite, and webpack labels and React Dashboard benchmark numbers",
+      "Link to `rstackjs/build-tools-performance`",
+    ],
+    image: "/sections/rspack-lightning-benchmark.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/rspack-lightning-benchmark.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rspack-rstack-ecosystem",
+    kind: "features",
+    name: "Hairline 4x2 product-suite grid with illuminated active-tool top border",
+    site: {
+      name: "Rspack",
+      repo: "web-infra-dev/rspack",
+      url: "https://rspack.rs",
+      sha: "9f87f2e7edd98be9ebbe1f11056ece3877066edd",
+      licence: "MIT",
+    },
+    technique:
+      'A dark suite-directory band (`<ToolStack current="rspack" />`) renders eight sister tools (`Rspack`, `Rsbuild`, `Rslib`, `Rspress`, `Rsdoctor`, `Rstest`, `Rslint`, `Rstack CLI`) in a flush 4x2 hairline-bordered grid with zero inter-cell gaps. Passing `current="rspack"` highlights the visitor\'s current site with a crisp amber top-edge rule while the other seven cells display subtle top-right external-link arrows (`↗`). Each cell pairs a small brand icon, bold white title, color-coded monospace domain (`rspack.rs`, `rsbuild.rs`, `rslib.rs`, etc.), and a concise 2–3 line role description.',
+    whyItWorks:
+      "Using a single shared suite matrix across every tool's homepage—differentiated only by which cell gets the illuminated top rule—orients developers inside a multi-package ecosystem immediately without cluttering the top navigation.",
+    specs: {
+      layout:
+        "Centered dark band with `Rstack` heading and 1-line subtitle above a flush 4-column × 2-row bordered grid (`1px` shared hairlines, equal cell height, internal padding).",
+      type: "Open Sans bold white for section H2 and card titles; monospace small colored domain URLs beneath each title; muted grey body copy (`14px`) for descriptions.",
+      colour:
+        "`#121212` ground, `#18181b` card fills with subtle `#262626` borders, warm amber `#ff8b00` active top-edge highlight, per-tool domain accent hues (amber, teal, violet, sky, green, coral).",
+      motion:
+        "Static hairline matrix with subtle hover surface/arrow emphasis on external tool cards.",
+    },
+    files: [
+      {
+        path: "website/theme/components/Landingpage/ToolStack/index.tsx",
+        lines: "1-17",
+        url: "https://github.com/web-infra-dev/rspack/blob/9f87f2e7edd98be9ebbe1f11056ece3877066edd/website/theme/components/Landingpage/ToolStack/index.tsx#L1-L17",
+      },
+      {
+        path: "website/theme/components/Landingpage/index.tsx",
+        lines: "1-40",
+        url: "https://github.com/web-infra-dev/rspack/blob/9f87f2e7edd98be9ebbe1f11056ece3877066edd/website/theme/components/Landingpage/index.tsx#L1-L40",
+      },
+    ],
+    deps: ["react", "@rstackjs/doc-ui", "@rspress/core"],
+    extractability: "moderate",
+    extractabilityWhy:
+      'MIT licensed. The Rspack wrapper passes `current="rspack"` into `@rstackjs/doc-ui/tool-stack`; the underlying 4x2 flush hairline grid with an active top-border cell is trivial to recreate in plain CSS Grid/Tailwind.',
+    strip: [
+      "Rstack mascot icons, tool names, and `.rs` domain URLs",
+      "Rstack tagline and descriptions",
+    ],
+    image: "/sections/rspack-rstack-ecosystem.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/rspack-rstack-ecosystem.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "trpc-split-code-demo",
+    kind: "code",
+    name: "Sticky numbered step walkthrough beside Twoslash-annotated TypeScript blocks",
+    site: {
+      name: "tRPC",
+      repo: "trpc/trpc",
+      url: "https://trpc.io",
+      sha: "a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8",
+      licence: "MIT",
+    },
+    technique:
+      'An ordered list (`<ol className="grid gap-16">`) renders three end-to-end API steps (`define`, `serve`, `call`), each using an asymmetric `lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]` split (`lg:gap-12`). The left prose column pins itself with `lg:sticky lg:top-32`, pairing a `size-7 rounded-full bg-primary` step badge with a hover-revealed `#` anchor (`HashLink`), crisp prose with inline `<code>` tokens, and a guide link. The right `1.4fr` column passes build-time Shiki + Twoslash HTML into `<DocBody>` with `loadPopups={inlinePopups(step.code)}`, rendering live TypeScript IntelliSense tooltips (`const input: { name: string }`) directly inline inside the code block.',
+    whyItWorks:
+      "Showing the actual TypeScript compiler hover card inline inside step 1 proves end-to-end type safety visually without forcing readers to hover first, while the `1fr : 1.4fr` sticky split keeps long code examples from wrapping awkward line breaks.",
+    specs: {
+      layout:
+        'Centered `max-w-7xl` section (`px-4 py-16 sm:px-6 border-b`) containing a 3-step `<ol className="grid gap-16">`; each row is `1fr` sticky left (`lg:top-32`) beside `1.4fr` right (`min-w-0`) code card.',
+      type: "Inter (`@fontsource/inter`) bold `text-2xl sm:text-3xl` section H2, `text-xl font-bold` step headings, `text-muted-foreground` prose; syntax-highlighted monospace inside Shiki/Twoslash blocks.",
+      colour:
+        "Deep `#111111` dark canvas, subtle elevated `#18181b` code surfaces with hairline borders, brand sky-blue `#398ccb` step circles and doc links, syntax palette with crisp dark bordered Twoslash popup cards.",
+      motion:
+        "Scroll-driven CSS `position: sticky` on left explanation columns; `#` anchor suffixes fade in (`opacity-0 -> opacity-100`) on heading hover.",
+    },
+    files: [
+      {
+        path: "www/src/routes/index.tsx",
+        lines: "72-144",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/routes/index.tsx#L72-L144",
+      },
+      {
+        path: "www/src/routes/index.tsx",
+        lines: "250-294",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/routes/index.tsx#L250-L294",
+      },
+      {
+        path: "www/src/routes/index.tsx",
+        lines: "369-384",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/routes/index.tsx#L369-L384",
+      },
+      {
+        path: "www/src/twoslash-hovers.ts",
+        lines: "1-60",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/twoslash-hovers.ts#L1-L60",
+      },
+    ],
+    deps: ["react", "@tanstack/react-router", "@shikijs/twoslash", "lucide-react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. The sticky 1fr/1.4fr numbered step layout is ~45 lines of standard React + Tailwind; Twoslash popups are pre-rendered at build time via `@shikijs/twoslash` and work with any static code renderer.",
+    strip: [
+      "tRPC procedure, HTTP adapter, and client copy",
+      "Step markdown files (`v11/home/step-1..3.md`) and doc route links",
+    ],
+    image: "/sections/trpc-split-code-demo.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/trpc-split-code-demo.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "trpc-sponsor-cloud",
+    kind: "showcase",
+    name: "Circle-packed heart sponsor cloud with spring-physics jelly hover",
+    site: {
+      name: "tRPC",
+      repo: "trpc/trpc",
+      url: "https://trpc.io",
+      sha: "a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8",
+      licence: "MIT",
+    },
+    technique:
+      'Deterministic circle packing (`packSponsors` in `pack.ts`) places weighted sponsor avatars and a dashed reader CTA bubble (`"You?"`, `weight: 20`) inside a mathematical heart signed-distance field (`heartDepth`: a rotated unit square topped by two half-discs, target `heartFill = 0.76`, padding `0.006`). Each bubble renders as an absolutely positioned DOM link (`left`, `top`, `width` in percentages inside a `max-w-4xl` aspect box) with staggered spring-overshoot entrance (`18ms` step, capped at `900ms`, `cubic-bezier(0.34, 1.56, 0.64, 1)`). Once visible, `animateCloud` in `jelly.ts` runs a lightweight DOM-transform spring physics loop (`stiffness: 90`, pairwise collision `bump: 1400`, pointer `reach: 40`, velocity-proportional squish up to `10%`, and damped wobble `wobbleStiffness: 320`), paired with celebratory callouts for the latest sponsors underneath.',
+    whyItWorks:
+      'Turning an open-source sponsor wall into a tactile heart-shaped cluster with an open `"You?"` slot transforms passive logo rows into a memorable community centerpiece that directly invites sponsorship.',
+    specs: {
+      layout:
+        "Centered `max-w-4xl` relative stage whose height is computed from `cloudHeight(bubbles)`; circular avatar links positioned by percentage coordinates (`-translate-1/2 aspect-square`) above a single-line celebratory sponsor credit bar.",
+      type: 'Inter (`@fontsource/inter`) medium for the `"You?"` dashed bubble label, pill hover tooltips (`Become a sponsor`), and `text-sm` latest-sponsor credit line.',
+      colour:
+        'Deep `#111111` dark canvas letting high-contrast brand logos and human portraits pop without uniform monochrome washing; dashed neutral ring for the open `"You?"` slot and crisp white pill tooltip.',
+      motion:
+        'Staggered `500ms` pop-in (`18ms` per bubble, heaviest first), delayed `"You?"` fade-in (`+1400ms`), and continuous `requestAnimationFrame` jelly physics (`stiffness: 90`, `wobbleStiffness: 320`, pointer push & neighbor bump) applied via CSS transforms.',
+    },
+    files: [
+      {
+        path: "www/src/components/sponsors/sponsor-cloud.tsx",
+        lines: "1-120",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/components/sponsors/sponsor-cloud.tsx#L1-L120",
+      },
+      {
+        path: "www/src/components/sponsors/pack.ts",
+        lines: "1-255",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/components/sponsors/pack.ts#L1-L255",
+      },
+      {
+        path: "www/src/components/sponsors/jelly.ts",
+        lines: "1-614",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/components/sponsors/jelly.ts#L1-L614",
+      },
+      {
+        path: "www/src/routes/index.tsx",
+        lines: "401-424",
+        url: "https://github.com/trpc/trpc/blob/a2e9af9e10191a461119ec4ce7fdfc29c20e0cb8/www/src/routes/index.tsx#L401-L424",
+      },
+    ],
+    deps: ["react", "@tanstack/react-router", "lucide-react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. Both `pack.ts` (zero-dep SDF circle packer) and `jelly.ts` (zero-dep DOM spring physics engine) are pure TypeScript with unit tests included, requiring no canvas or D3 runtime.",
+    strip: [
+      "tRPC sponsor dataset (`~/sponsors.ts`), GitHub avatars, and latest-sponsor names",
+      "Sponsor page links and party-popper footer copy",
+    ],
+    image: "/sections/trpc-sponsor-cloud.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/trpc-sponsor-cloud.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "valibot-schema-hero",
+    kind: "hero",
+    name: 'Typographic hero that blurs "unknown data" until hovered over dual glows',
+    site: {
+      name: "Valibot",
+      repo: "open-circle/valibot",
+      url: "https://valibot.dev",
+      sha: "80bf019bae6d60ddf3325678ea5278cfc3fe002c",
+      licence: "MIT",
+    },
+    technique:
+      "A minimalist centered pitch section (`px-4 text-center`) turns the headline itself into a functional metaphor for runtime schema validation: inside `Validate unknown data with confidence`, the word `unknown` gets `blur-[1px] xl:blur-[2px]` and `data` gets `blur-[2px] xl:blur-[3px]`, each transitioning to crisp legibility on hover (`duration-[2s] hover:blur-none`). Behind the text, an absolute `-z-10 overflow-x-clip` wrapper anchors two huge `1000px` radial glows—warm yellow (`yellow-300/.08`) upper-right and sky blue (`sky-400/.08`) lower-left—providing soft atmospheric depth on the deep slate canvas without a single raster asset.",
+    whyItWorks:
+      "Blurring literally the two words `unknown data` communicates Valibot's entire value proposition in one glance with zero illustration bloat, while the wide-tracked `Lexend Exa` headline gives the centered layout unmistakable character.",
+    specs: {
+      layout:
+        "Single centered column (`py-24 md:py-36 xl:py-52`) with a 2-line display H1, constrained 2-line lead paragraph (`mt-6 md:mt-10 lg:mt-14`), and centered dual pill buttons (`Get started` primary sky + `Playground` tinted dark).",
+      type: "Lexend Exa (`font-lexend-exa`, medium, `min(6.2vw, 30px)` scaling to `xl:text-5xl` / `48px/72px`) for the H1; Lexend (`16px`–`22px`, `leading-loose`) for the subheadline.",
+      colour:
+        "Deep navy-slate ground (`oklch(0.21 0.034 264.665)` / `#0f172a`), `slate-200` headline, muted slate body, vibrant sky-400/500 primary CTA, and dual `8%`-alpha radial glows (`yellow-300` top-right, `sky-400` bottom-left).",
+      motion:
+        "Pure CSS `duration-[2s]` blur-to-sharp transition (`hover:blur-none`) independently on the words `unknown` and `data`; zero JavaScript required for the visual effect.",
+    },
+    files: [
+      {
+        path: "website/src/routes/index.tsx",
+        lines: "25-65",
+        url: "https://github.com/open-circle/valibot/blob/80bf019bae6d60ddf3325678ea5278cfc3fe002c/website/src/routes/index.tsx#L25-L65",
+      },
+    ],
+    deps: ["@builder.io/qwik", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. Just 40 lines of pure HTML + Tailwind classes with zero external animation or graphics libraries—works identically in React, Vue, Svelte, or plain HTML.",
+    strip: [
+      "Valibot product name and schema-library description",
+      "`/guides/introduction/` and `/playground/` links",
+    ],
+    image: "/sections/valibot-schema-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/valibot-schema-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "valibot-faq-accordion",
+    kind: "faq",
+    name: "Single-open FAQ accordion with scrollHeight measurement and rotating plus",
+    site: {
+      name: "Valibot",
+      repo: "open-circle/valibot",
+      url: "https://valibot.dev",
+      sha: "80bf019bae6d60ddf3325678ea5278cfc3fe002c",
+      licence: "MIT",
+    },
+    technique:
+      "A single reactive index (`faqIndex = useSignal(0)`) drives a generous, borderless FAQ list (`md:max-w-4xl`, `gap-12 md:gap-14 lg:gap-16`) where exactly one item stays expanded at a time (`disabled={isOpen}`). Clicking a closed question highlights its title in sky blue (`text-sky-400`), rotates the thick-stroke `PlusIcon` (`stroke-width={6}`) by 45° into an `×`, and triggers `<Expandable>`, which dynamically measures `element.scrollHeight` on toggle and `window:onResize$` while transitioning from `invisible h-0 -translate-y-2 scale-y-75 opacity-0` over `200ms` (`origin-top`).",
+    whyItWorks:
+      "Dropping boxed cards and heavy dividers in favor of generous vertical rhythm (`gap-16`), high-contrast active sky typography, and smooth `scrollHeight` expansion keeps technical FAQs calm, airy, and readable on dark slate.",
+    specs: {
+      layout:
+        "Centered narrow column (`md:max-w-4xl`) with centered H2 and vertical `<ul>` (`gap-12 md:gap-14 lg:gap-16`); each `<li>` (`px-8`) pairs a full-width `justify-between` button above an `overflow-hidden` answer block (`pt-6 lg:pt-8`).",
+      type: "Lexend medium (`text-xl` to `xl:text-4xl`) for section H2; `md:text-xl lg:text-2xl` medium for questions; `md:text-lg lg:text-xl leading-loose` for answers with underlined inline sky links.",
+      colour:
+        "Deep navy-slate ground (`oklch(0.21 0.034 264.665)`), `slate-200`/`slate-300` resting questions, vibrant `sky-400` active question title, icon, and inline links, muted slate body copy.",
+      motion:
+        "`200ms` `origin-top` collapse/expand combining measured pixel `height`, `scale-y-75 -> 1`, `-translate-y-2 -> 0`, and `opacity 0 -> 1`, synced with `PlusIcon` `rotate-45` transform.",
+    },
+    files: [
+      {
+        path: "website/src/routes/index.tsx",
+        lines: "152-271",
+        url: "https://github.com/open-circle/valibot/blob/80bf019bae6d60ddf3325678ea5278cfc3fe002c/website/src/routes/index.tsx#L152-L271",
+      },
+      {
+        path: "website/src/components/Expandable.tsx",
+        lines: "1-54",
+        url: "https://github.com/open-circle/valibot/blob/80bf019bae6d60ddf3325678ea5278cfc3fe002c/website/src/components/Expandable.tsx#L1-L54",
+      },
+    ],
+    deps: ["@builder.io/qwik", "clsx", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT licensed. Both the FAQ list and the 54-line `Expandable` height-transition wrapper are dependency-free beyond Tailwind/clsx and translate 1:1 to React `useRef`/`useEffect` or CSS `grid-template-rows`.",
+    strip: [
+      "Valibot-specific FAQ questions, MIT license copy, and Zod comparison text",
+      "GitHub Sponsors link",
+    ],
+    image: "/sections/valibot-faq-accordion.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/valibot-faq-accordion.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "ai-sdk-interactive-hero",
+    kind: "hero",
+    name: "Dual-audience install pill above a capability-tabbed code and output hero",
+    site: {
+      name: "Vercel AI SDK",
+      repo: "vercel/ai",
+      url: "https://ai-sdk.dev",
+      sha: "f4031785edb4aec4eb9f196369910742bd62098f",
+      licence: "Apache-2.0",
+    },
+    technique:
+      'The hero stacks a centred display headline, a two-tab install command pill (`For humans` -> `npm install ai`, `For agents` -> `npx skills add vercel/ai`) built with `CommandPromptRoot`, and a `HeroInteractive` workbench (`max-w-4xl`). A six-mode `CapabilityTabs` strip (`Text Generation`, `Image Generation`, `Speech`, `Transcription`, `Video Generation`, `Decisions`) animates its bordered active pill via Framer Motion (`motion/react`) `layoutId="capability-tab-indicator"` with a spring transition (`bounce: 0.15`, `duration: 0.4`), flanked by an `LlmProviderSelector` carousel. Below the bar, a `md:grid-cols-[2fr_1fr]` split pairs a syntax-highlighted `CodeWindow` (with an inline `Run it with` gateway/provider mode switcher) against a matching `PreviewPanel` showing the live response for the active capability and provider.',
+    whyItWorks:
+      "Separating human (`npm install`) and coding-agent (`npx skills add`) install paths directly under the headline acknowledges both modern evaluators without adding a second CTA row. Pairing a live provider switcher with a 2:1 code-and-output split proves the unified-API claim immediately above the fold.",
+    specs: {
+      layout:
+        "Single-column centred stack inside `max-w-[1448px]`, `py-16 md:py-24 lg:py-32`. Interactive workbench constrained to `max-w-4xl` with a `md:grid-cols-[2fr_1fr]` (`gap-4`) code/preview split; provider selector hides on `max-md` and moves to horizontal `LlmProviderTabs` below.",
+      type: "Geist Sans and Geist Mono. `h1` uses `text-heading-40 md:text-heading-48 lg:text-heading-64` (`64px/64px w450`, `text-balance`); subcopy `text-copy-16 md:text-copy-18 lg:text-copy-20` in `text-gray-900`; capability tabs `13px` medium.",
+      colour:
+        "High-key monochrome light canvas (`lab(98.144 0 0)` / `#fafafa`), white card surfaces (`bg-background-100`), `gray-400` active tab border, black user prompt bubble (`#000` with white text), and semantic Shiki syntax tokens.",
+      motion:
+        "Shared-element spring tab indicator (`motion.span`, `layoutId`, `type: 'spring'`, `bounce: 0.15`, `duration: 0.4`) plus `useRevealIntoView` smooth scroll-into-view when switching tabs or providers.",
+    },
+    files: [
+      {
+        path: "apps/docs/components/home/landing-page.tsx",
+        lines: "161-202",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/landing-page.tsx#L161-L202",
+      },
+      {
+        path: "apps/docs/components/home/hero-interactive/hero-interactive.tsx",
+        lines: "20-90",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/hero-interactive/hero-interactive.tsx#L20-L90",
+      },
+      {
+        path: "apps/docs/components/home/hero-interactive/capability-tabs.tsx",
+        lines: "7-50",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/hero-interactive/capability-tabs.tsx#L7-L50",
+      },
+    ],
+    deps: ["next", "motion", "shiki", "@vercel/geistdocs", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Apache-2.0. The layout, state machine, and Framer Motion `layoutId` tab bar are straightforward React + Tailwind, but `CommandPrompt*` and `CodeWindow` rely on `@vercel/geistdocs` tokens and components that need thin local replacements.",
+    strip: [
+      "Vercel AI SDK headline, copy, and `npm install ai` / `npx skills add vercel/ai` commands",
+      "Model provider logos and `vercel.com/ai-gateway/models` link",
+      "Quantum entanglement sample prompt and generated outputs",
+    ],
+    image: "/sections/ai-sdk-interactive-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 700,
+    card: "/sections/ai-sdk-interactive-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "ai-sdk-template-cta",
+    kind: "cta",
+    name: "Em-sized inline pill heading above copy-install-prompt recipe cards",
+    site: {
+      name: "Vercel AI SDK",
+      repo: "vercel/ai",
+      url: "https://ai-sdk.dev",
+      sha: "f4031785edb4aec4eb9f196369910742bd62098f",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "The closing conversion band pairs a split header (`flex-col lg:flex-row lg:items-center justify-between`) with a 3-column template grid (`md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6`). Inside the `h2`, the word `SDK` is styled as an em-sized inline CSS pill (`rounded-full border-[3px] lg:border-4 px-[0.3em] py-[0.03em] text-[0.6em] align-middle`) so the surrounding display text keeps one uniform weight. On the right sit a rounded-full docs CTA and an `InstallCommand` copy button (`npm i ai`). Each `LinkCard` wraps a full-card `<a>` around a nested `CardSnippet` copy button (`Copy install prompt`): the button calls `event.preventDefault()` to copy without navigating, and the outer anchor uses Tailwind's `has-[[data-card-snippet]:hover]:border-gray-300` so hovering the nested copy bar suppresses the card's border highlight.",
+    whyItWorks:
+      "Turning the bottom CTA into copyable starter prompts lets a developer leave the page with an immediately runnable blueprint rather than an empty signup form, while the `:has()` hover suppression prevents the common nested-clickable-card ambiguity.",
+    specs: {
+      layout:
+        "Split header row (`gap-6`) over a `mt-10` 3-column grid (`gap-4 lg:gap-x-6`). Each `LinkCard` uses `p-8`, `rounded-xs`, `gap-8`, pinning the `CardSnippet` bar to the bottom via `justify-between`.",
+      type: "Geist Sans & Geist Mono. `h2` at `text-heading-32 lg:text-heading-48` with `0.6em` semibold uppercase inline pill (`tracking-[-0.037em]`); card titles `16px/20px` medium; `CardSnippet` `13px/20px` monospace.",
+      colour:
+        "Off-white `#fafafa` canvas, `border-gray-300` card hairlines (`hover:border-gray-500`), `#000` solid rounded-full primary button, and `border-gray-alpha-400 bg-background-100` copy bars.",
+      motion:
+        "150ms `transition-colors` on card borders and copy bars; copy icon swaps from copy glyph to checkmark for `2000ms` via `setTimeout`.",
+    },
+    files: [
+      {
+        path: "apps/docs/components/home/landing-page.tsx",
+        lines: "117-155",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/landing-page.tsx#L117-L155",
+      },
+      {
+        path: "apps/docs/components/home/landing-page.tsx",
+        lines: "302-346",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/landing-page.tsx#L302-L346",
+      },
+      {
+        path: "apps/docs/components/home/card-snippet.tsx",
+        lines: "14-52",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/card-snippet.tsx#L14-L52",
+      },
+      {
+        path: "apps/docs/components/home/install-command.tsx",
+        lines: "1-23",
+        url: "https://github.com/vercel/ai/blob/f4031785edb4aec4eb9f196369910742bd62098f/apps/docs/components/home/install-command.tsx#L1-L23",
+      },
+    ],
+    deps: ["next", "@vercel/geistdocs", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0. Pure HTML/Tailwind layout plus a 52-line zero-dependency clipboard button; only the button and icon primitives from `@vercel/geistdocs` need standard swaps.",
+    strip: [
+      "AI SDK pill badge and `npm i ai` install command",
+      "Chatbot, Slackbot, and SQL Agent starter recipe prompts and links",
+    ],
+    image: "/sections/ai-sdk-template-cta.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/ai-sdk-template-cta.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "duckdb-bento-hero",
+    kind: "bento",
+    name: "Swiss 4-column asymmetric bento with inset isometric line-art SVGs",
+    site: {
+      name: "DuckDB",
+      repo: "duckdb/duckdb-web",
+      url: "https://duckdb.org",
+      sha: "97f371fe6835efdd22d58b182de65fc694fd53ce",
+      licence: "MIT",
+    },
+    technique:
+      'Directly beneath a compact centred hero (`section.welcome`, `max-width: 640px`, yellow primary pill + hairline secondary pill), `section.bento` lays out six linked feature cards on a `grid-template-columns: repeat(4, 1fr)` grid (`gap: 20px`). Two cards (`Database anywhere` on row 1 col 1–2 and `Speaks your formats` on row 2 col 2–3) carry `.wide` (`grid-column: span 2`), creating a staggered checkerboard rhythm. Copy in `.wide` cards is capped at `max-width: 296px` at `z-index: 1` while full-height isometric line-art SVGs (`viewBox="0 0 250 180"`) pin flush to the right edge (`position: absolute; top: 0; right: 0; bottom: 0; z-index: 0`) and inherit CSS custom properties (`--main-body-background-color`, `--main-quaternary-color`, `--main-quinary-color`) so they retheme automatically in dark mode. Below `640px`, the grid converts into a horizontal `scroll-snap-type: x mandatory` carousel (`flex: 0 0 82%` / `92%`).',
+    whyItWorks:
+      "Alternating the two double-wide illustrated tiles across opposing diagonals breaks the monotony of a 6-card feature grid while keeping the entire value proposition readable inside one desktop viewport. Driving the inline SVG fills and strokes from CSS variables guarantees zero dark-mode asset duplication.",
+    specs: {
+      layout:
+        "4-column desktop grid (`gap: 20px`, `min-height: 180px`, `padding: 32px`), collapsing to 2 columns at `<=1100px` and a horizontal scroll-snap strip at `<=640px`. Hero above has `padding: 85px 15px` and `max-width: 640px`.",
+      type: "SuisseIntl throughout. Hero `h1` `44px/48.4px` weight 600 (`line-height: 1.1`); card titles `15px` semibold paired with `20px` stroke icons; body copy `15px` in `#333333`.",
+      colour:
+        "Crisp Swiss `#fcfcfc` canvas, `#fafafa` translucent glass cards (`@include glass-card`), `#ccc` / `#e6e6e6` monochrome isometric strokes, and a single `#fff100` yellow accent reserved strictly for the primary CTA pill.",
+      motion:
+        "Quiet `transition: border-color .2s` hover outline on each card; native horizontal scroll-snap on mobile.",
+    },
+    files: [
+      {
+        path: "index.html",
+        lines: "15-77",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/index.html#L15-L77",
+      },
+      {
+        path: "_sass/pages/_home.scss",
+        lines: "442-481",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/_sass/pages/_home.scss#L442-L481",
+      },
+      {
+        path: "_sass/components/_bento.scss",
+        lines: "4-141",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/_sass/components/_bento.scss#L4-L141",
+      },
+    ],
+    deps: ["jekyll", "sass"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. Zero JavaScript is required — it is pure semantic HTML, inline SVGs, and ~140 lines of SCSS that port cleanly to Tailwind or vanilla CSS.",
+    strip: [
+      "DuckDB headline, docs links, and Foundation copy",
+      "Hardware and CSV/Parquet/Iceberg format SVG illustrations",
+      "DuckDB yellow `#fff100` brand accent",
+    ],
+    image: "/sections/duckdb-bento-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 675,
+    card: "/sections/duckdb-bento-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "duckdb-stack-diagram",
+    kind: "features",
+    name: "Sliding-pill stack tabs paired with CSS offset-path SVG dataflow diagrams",
+    site: {
+      name: "DuckDB",
+      repo: "duckdb/duckdb-web",
+      url: "https://duckdb.org",
+      sha: "97f371fe6835efdd22d58b182de65fc694fd53ce",
+      licence: "MIT",
+    },
+    technique:
+      'A two-column flex split (`section.duckstack`, `gap: 20px`) places the heading, summary, and a 4-item pill tab bar (`DuckDB`, `Quack`, `DuckLake`, `Iceberg`) on the left, with a `.select-highlight` pill sliding behind the active `li` over `0.3s ease`. The fixed-width right card (`width: 565px`, `padding: 32px`, `backdrop-filter: blur(3.5px)`) toggles four `.stack-panel` blocks, each containing an inline `<svg class="stack-diagram" viewBox="0 0 517 122">`. Rather than shipping Lottie or JS timers, data packets are SVG `<circle r="3">` elements animated purely with CSS `offset-path: path(...)` and `offset-distance` keyframes (`5.75s` / `8.2s` / `21.7s` loops), synchronized with `.stack-badge` `scale(1.07)` pulses and `.check` completion pop-ins. A `@media (prefers-reduced-motion: reduce)` rule hides moving dots and locks checkmarks at `opacity: 1; scale(1)`.',
+    whyItWorks:
+      "Pure CSS `offset-path` turns a static architecture box into a self-explaining data-flow diagram with zero JS runtime cost and a clean reduced-motion fallback, making protocol differences between in-process, client-server, and lakehouse modes immediately legible.",
+    specs: {
+      layout:
+        "Two-column `flexwrap` split (`gap: 20px`, `align-items: stretch`): fluid left intro (`p` capped at `340px`) beside a fixed `565px` right card (`padding: 32px`, `border-radius: 15px`) with a full-card accessible `.stack-link` overlay.",
+      type: "SuisseIntl display heading (`display-2`, `34px` semibold) and body copy (`15px`), with monospace (`$fontMono`, `12px`) labels inside the SVG diagram nodes.",
+      colour:
+        "Off-white `#fcfcfc` canvas, `rgba(250, 250, 250, 0.8)` card surface with `1px` border, linear-gradient badge fills (`#fdf564` -> `#fdfac6` yellow for DuckDB/Quack, `#80cdfd` -> `#c0e6fd` blue for DuckLake/Iceberg), and `#2EAFFF` checkmark circles.",
+      motion:
+        "Sliding tab highlight (`0.3s ease`), CSS `offset-path` packet loops (`5.75s`–`21.7s linear infinite`), synchronized badge scale pulses (`1 -> 1.07 -> 1`), and checkmark pop-ins (`scale(0.4) -> 1`); full `prefers-reduced-motion` static fallback.",
+    },
+    files: [
+      {
+        path: "index.html",
+        lines: "79-313",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/index.html#L79-L313",
+      },
+      {
+        path: "_sass/pages/_home.scss",
+        lines: "484-797",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/_sass/pages/_home.scss#L484-L797",
+      },
+    ],
+    deps: ["jekyll", "sass"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. The diagrams and animations are 100% inline SVG + CSS `offset-path` keyframes with tiny vanilla JS tab switching for `.duckstack-tabs`.",
+    strip: [
+      "DuckDB, Quack, DuckLake, and Apache Iceberg copy and logos",
+      "Product-specific docs URLs",
+    ],
+    image: "/sections/duckdb-stack-diagram.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/duckdb-stack-diagram.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "duckdb-ecosystem-grid",
+    kind: "showcase",
+    name: "Draggable spring-physics ecosystem hub with live SVG curves and pulse snakes",
+    site: {
+      name: "DuckDB",
+      repo: "duckdb/duckdb-web",
+      url: "https://duckdb.org",
+      sha: "97f371fe6835efdd22d58b182de65fc694fd53ce",
+      licence: "MIT",
+    },
+    technique:
+      'Three equal flex columns (`max-width: 1150px`) arrange four monochrome logo-tile boxes into a left-to-right data hub: `Protocols & storage` and `Databases` stacked on the left, `Clients and tools` anchored above the central `DuckDB` plaque in the middle (`margin: 0 30px`), and `Formats` on the right. Behind the boxes sit two synced overlays: an `<svg id="ecosystem-connector-canvas">` whose `createRoundedOrthoPath()` draws `16px`-radius orthogonal quadratic paths dynamically from each box\'s live `getBoundingClientRect()` edges, and an HTML5 `<canvas id="ecosystem-pulse-canvas">` that spawns travelling yellow light snakes (`SNAKE_LENGTH = 200`, `SNAKE_SPEED = 300`, `SNAKE_WIDTH = 1.5`) along the curves every `1.5–4s`. Every `.draggable` box can be grabbed and pulled, snapping back with a custom spring integrator (`STIFFNESS = 0.6`, `DAMPING = 0.5`) while the SVG connectors bend in real time.',
+    whyItWorks:
+      "Instead of a flat wall of third-party logos, grouping integrations by architectural role (storage/databases -> clients/engine -> formats) communicates data flow at a glance, while spring-draggable cards and subtle canvas pulses reward curiosity without cluttering the Swiss monochrome grid.",
+    specs: {
+      layout:
+        "Three-column horizontal flex hub (`max-width: 1150px`, `padding: 105px 0`, `gap: 50px` below left-aligned header; `30px` horizontal/vertical spacing between boxes). Monochrome square icon tiles live inside `.ecosystem-icon-grid` containers.",
+      type: "SuisseIntl. Header `h2` `34px` semibold, subtitle `15px/22.5px` (`max-width: 537px`), box titles `15px` semibold with `20px` icons.",
+      colour:
+        "`#fcfcfc` canvas, `rgba(250, 250, 250, 0.8)` boxes with `1px` borders and `backdrop-filter: blur(3.5px)`, `#666` monochrome integration SVGs, and `#EDDD0C` (`#665D00` dark mode) canvas pulse strokes observed via `MutationObserver` on `html.darkmode`.",
+      motion:
+        "Spring-return drag physics (`STIFFNESS: 0.6`, `DAMPING: 0.5`), live SVG path recomputation per frame, and periodic `300px/s` canvas pulse snakes spawned every `1500–4000ms`.",
+    },
+    files: [
+      {
+        path: "_includes/ecosystem_diagram.html",
+        lines: "10-264",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/_includes/ecosystem_diagram.html#L10-L264",
+      },
+      {
+        path: "_sass/components/_ecosystem_diagram.scss",
+        lines: "3-120",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/_sass/components/_ecosystem_diagram.scss#L3-L120",
+      },
+      {
+        path: "js/ecosystem_diagram.js",
+        lines: "1-120",
+        url: "https://github.com/duckdb/duckdb-web/blob/97f371fe6835efdd22d58b182de65fc694fd53ce/js/ecosystem_diagram.js#L1-L120",
+      },
+    ],
+    deps: ["jekyll", "sass", "HTML5 Canvas (vanilla JS)"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. The entire drag physics, SVG path builder, and canvas snake renderer live in a single zero-dependency 335-line vanilla IIFE (`js/ecosystem_diagram.js`).",
+    strip: [
+      "DuckDB centre wordmark and documentation links",
+      "Third-party cloud, database, language, and file-format SVG marks",
+    ],
+    image: "/sections/duckdb-ecosystem-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/duckdb-ecosystem-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "electric-sync-agent-hero",
+    kind: "hero",
+    name: "7/5 dark split hero with a 3D preserve-3d stacked canvas architecture stage",
+    site: {
+      name: "Electric",
+      repo: "neondatabase/electric",
+      url: "https://electric-sql.com",
+      sha: "3f9809fb0bd894cb74470d434749673492ad7acf",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Inside a `1152px` container, `HomeHero.vue` splits `7fr 5fr` (`gap: 36px`) between a capped `600px` headline column (brand-cyan final word, two crisp paragraphs, and a primary + two secondary `VPButton` pills) and `HomeCompositionHero.vue`. The right stage applies `transform-style: preserve-3d` with `rotateX(64deg) rotateZ(-32deg)` and stacks three translucent square planes (`92%` sidebar fill via `color-mix`, `border-radius: 14px`) at distinct `translateZ` depths (`--hch-z-agents: 160px`, `--hch-z-streams: 40px`, `--hch-z-sync: -80px`), each hosting a live HTML5 Canvas animation (`HeroNetworkBg`, `StreamFlowBg`, `SyncFanOutBg`). When a node lights up (`@dot-lit`), a fixed 16-slot reactive pool spawns a `rotateY(±90deg)` dotted bridge strip spanning purely along Z into the middle `streams` layer and triggers `spawnBranchAt(x, y)`. Layer labels (`agents`, `streams`, `sync`) sit directly inside `.hch-stage` rather than inside each band so `overflow: hidden` does not flatten their 3D rotation, and the hero sets `overflow: visible` so the bottom plane bleeds slightly into the next section.",
+    whyItWorks:
+      "Separating the platform's three primitives onto literal CSS 3D strata with live inter-layer bridge pulses visualizes system composition without shipping Three.js or WebGL, while a `7fr 5fr` column cap keeps the two-line display headline from awkwardly wrapping.",
+    specs: {
+      layout:
+        "Full-bleed dark band (`padding: 8px 24px 60px`, `overflow: visible`, `1px` bottom divider), `max-width: 1152px` inner container, `grid-template-columns: 7fr 5fr` (`gap: 36px`, `align-items: center`). Isometric stage is `64%` width, `aspect-ratio: 1 / 1`.",
+      type: "OpenSauceOne. `h1` `56px` weight 700, `line-height: 1.05`, `letter-spacing: -0.02em`, `max-width: 600px`; body copy `20px/28px` weight 500 (`max-width: 560px`).",
+      colour:
+        "Deep charcoal `#111318` ground, cyan `--vp-c-brand-1` keyword highlight and primary pill (`Agents`), dark translucent stacked planes (`92%` fill) with progressively brighter brand-tinted borders (`14%`, `22%`, `32%`) and layered drop shadows.",
+      motion:
+        "Three live 2D canvas loops + 16-slot pooled 800ms Z-axis bridge animations + passive `requestAnimationFrame` scroll parallax shifting `--hch-shift-y` by `-24px` over the first `500px` of scroll (`transition: transform 60ms linear`), all gated on `prefers-reduced-motion`.",
+    },
+    files: [
+      {
+        path: "website/src/components/home/HomeHero.vue",
+        lines: "57-220",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/HomeHero.vue#L57-L220",
+      },
+      {
+        path: "website/src/components/home/HomeCompositionHero.vue",
+        lines: "70-300",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/HomeCompositionHero.vue#L70-L300",
+      },
+      {
+        path: "website/src/components/home/HomeCompositionHero.vue",
+        lines: "357-520",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/HomeCompositionHero.vue#L357-L520",
+      },
+    ],
+    deps: ["vue", "vitepress", "HTML5 Canvas (2D)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Apache-2.0. The CSS `preserve-3d` stage and 16-slot bridge pool are clean and well-commented in Vue, though the three child canvas animations live in separate `agents-home` / `streams-home` / `sync-home` components.",
+    strip: [
+      "Electric brand copy, `Agents` / `Streams` / `Sync` labels, and `VPButton` links",
+      "VitePress `MdExportExplicit` markdown-export wrapper",
+    ],
+    image: "/sections/electric-sync-agent-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/electric-sync-agent-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "electric-works-with-stack",
+    kind: "features",
+    name: "Three-column numbered dark pipeline with hand-tokenized SSE and TSX cards",
+    site: {
+      name: "Electric",
+      repo: "neondatabase/electric",
+      url: "https://electric-sql.com",
+      sha: "3f9809fb0bd894cb74470d434749673492ad7acf",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "`WorksWithStack.vue` arranges an integration story as three equal stretched columns (`grid-template-columns: repeat(3, minmax(0, 1fr))`, `gap: 24px`, `align-items: stretch`) labelled with lowercase monospace cyan eyebrows (`01 · your data`, `02 · your stack`, `03 · your app`). Because `.ww-col > .ww-tag + *` sets `flex: 1; min-height: 0`, all three columns automatically align to the height of the tallest card (the column-3 live-query snippet). Column 1 stacks a primary card embedding a 1-line SSE JSON frame above two compact link cards; column 2 stacks three uniform backend-layer rows (`Auth`, `Write`, `Middleware`); column 3 renders a full-height client snippet. Code blocks use hand-rolled `tk-kw`, `tk-fn`, `tk-prop`, `tk-str`, and `tk-v` span classes rather than a runtime highlighter so token hues match the site palette with zero bundle overhead.",
+    whyItWorks:
+      "Numbered horizontal columns turn a generic integrations pitch into a concrete left-to-right data architecture (source -> existing API -> client UI), and equal-height stretching keeps dense code and concise icon rows visually locked on one baseline.",
+    specs: {
+      layout:
+        "3 equal columns (`repeat(3, minmax(0, 1fr))`, `gap: 24px`) inside `WorksWithSection` (`1152px` container), followed by a left-aligned two-button CTA row (`Quickstart`, `Read the Docs`).",
+      type: "OpenSauceOne heading & body (`16px`), monospace `11px` cyan column tags (`letter-spacing: 0.04em`, `text-transform: lowercase`), and compact monospace code lines.",
+      colour:
+        "`#111318` section ground, elevated dark cards with subtle `1px` dividers, cyan `#67e8f9` (`--vp-c-brand-1`) step tags and primary button, plus warm amber/cyan/blue custom syntax classes.",
+      motion: "Subtle hover border brightening on linked cards; zero scroll or ambient animation.",
+    },
+    files: [
+      {
+        path: "website/src/components/home/sections/WorksWithSection.vue",
+        lines: "1-40",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/sections/WorksWithSection.vue#L1-L40",
+      },
+      {
+        path: "website/src/components/home/WorksWithStack.vue",
+        lines: "14-260",
+        url: "https://github.com/neondatabase/electric/blob/3f9809fb0bd894cb74470d434749673492ad7acf/website/src/components/home/WorksWithStack.vue#L14-L260",
+      },
+    ],
+    deps: ["vue", "vitepress"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0. Pure CSS Grid + flex column alignment with static hand-highlighted HTML spans; zero runtime syntax-highlighting dependencies.",
+    strip: [
+      "Electric, Durable Streams, and TanStack DB icons, links, and code snippets",
+      "VitePress `MdExportExplicit` export branch",
+    ],
+    image: "/sections/electric-works-with-stack.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/electric-works-with-stack.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "helicone-hero-dashboard",
+    kind: "hero",
+    name: "Scattered tilted provider-tile collage beside display hero above a live sidebar preview",
+    site: {
+      name: "Helicone",
+      repo: "Helicone/helicone",
+      url: "https://www.helicone.ai",
+      sha: "e50da43d7689a41fb3f51998591656d2b9fd3577",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "`Hero.tsx` anchors a left-aligned display stack (YC + Product Hunt badges, `84px` two-line Inter headline with sky-blue second line, light subcopy, and primary trial CTA) inside a `relative lg:h-[500px]` container while scattering nine `LogoBox` tiles (`80px`–`150px` square translucent `#E2F1FD66` rounded-2xl frames with `2px` white borders and `shadow-xl`) across the right half at explicit rotations (`-32deg` to `+27deg`). Immediately below, `Prototype.tsx` transitions the page from white into `#f2f9fc` (`bg-gradient-to-b from-white from-50% via-[#f2f9fc80] via-[61%] to-[#f2f9fc]`) behind an `aspect-[2/1]` `rounded-[20px]` product window (`grid-cols-6`) where clicking `Dashboard`, `Requests`, or `Sessions` in the interactive `PrototypeSidebar` swaps the full-width observability screenshot on the right.",
+    whyItWorks:
+      "The tilted multi-provider tile cluster immediately signals model-agnostic gateway coverage without a dull greyscale logo bar, and peaking the clickable sidebar dashboard above the fold grounds the promise in real product telemetry.",
+    specs: {
+      layout:
+        "Left-aligned hero band (`lg:h-[500px] 2xl:h-[550px]`, `ISLAND_WIDTH` container) with `hidden lg:block` absolute-positioned `LogoBox` collage on the right, followed by a `pt-6 pb-12` `aspect-[2/1]` 6-column (`1:5` sidebar/screen) interactive frame.",
+      type: "Inter. `h1` `sm:text-7xl md:text-[84px]` weight 600 (`84px/84px`), subtitle `text-lg sm:text-xl 2xl:text-2xl` font-light, trust badges `14px` medium.",
+      colour:
+        "Pure white `#ffffff` top ground blending into ice-blue `#f2f9fc`, signature sky-blue `text-brand` / `bg-brand` (`#0ea5e9`-range), frosted `#E2F1FD66` logo tiles with white `2px` borders, and `#D1D5DC` app frame stroke.",
+      motion:
+        "Static tilted collage on desktop; instant React state tab swaps between `dashboard`, `requests`, and `sessions` views in `Prototype`.",
+    },
+    files: [
+      {
+        path: "bifrost/components/home/Hero.tsx",
+        lines: "9-120",
+        url: "https://github.com/Helicone/helicone/blob/e50da43d7689a41fb3f51998591656d2b9fd3577/bifrost/components/home/Hero.tsx#L9-L120",
+      },
+      {
+        path: "bifrost/components/home/LogoBox.tsx",
+        lines: "4-39",
+        url: "https://github.com/Helicone/helicone/blob/e50da43d7689a41fb3f51998591656d2b9fd3577/bifrost/components/home/LogoBox.tsx#L4-L39",
+      },
+      {
+        path: "bifrost/components/home/Prototype.tsx",
+        lines: "25-72",
+        url: "https://github.com/Helicone/helicone/blob/e50da43d7689a41fb3f51998591656d2b9fd3577/bifrost/components/home/Prototype.tsx#L25-L72",
+      },
+    ],
+    deps: ["next", "lucide-react", "@heroicons/react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0. Standard Next.js + Tailwind components with zero animation libraries; `LogoBox` is 39 lines and `Prototype` is a simple 3-state image switcher.",
+    strip: [
+      "Y Combinator and Product Hunt badges, Helicone brand copy and signup URL",
+      "OpenAI, Anthropic, Gemini, DeepSeek, Mistral, Groq, OpenRouter, and Together AI logo assets",
+      "Helicone `dashboard.webp` / `requests.webp` / `sessions.webp` product screenshots",
+    ],
+    image: "/sections/helicone-hero-dashboard.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/helicone-hero-dashboard.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "helicone-sdk-integrations",
+    kind: "code",
+    name: "Two-axis model-provider and language Shiki code switcher on a high-contrast dark slab",
+    site: {
+      name: "Helicone",
+      repo: "Helicone/helicone",
+      url: "https://www.helicone.ai",
+      sha: "e50da43d7689a41fb3f51998591656d2b9fd3577",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "`integrations.tsx` pairs a two-tier selector with a full-width dark code card (`bg-[#24292e]`, `rounded-2xl`). Above the block, a horizontal wrap of bordered provider buttons (`GPT-4o`, `Claude`, `Gemini`, `DeepSeek`, each with a `24px` icon and `bg-brand/10 border-brand text-brand` active state) selects which model string populates the snippet, while the top chrome bar inside the code slab switches between `TypeScript`, `Python`, and `cURL` (with a `2px` bottom white underline `after:` pseudo-element on the active tab) and offers a clipboard copy icon with `react-hot-toast` confirmation. Syntax highlighting runs client-side through a module-level singleton `shiki` `createHighlighter` (`github-dark` theme, `javascript`, `python`, `bash` grammars) so switching either axis re-highlights instantaneously without re-initializing Shiki.",
+    whyItWorks:
+      "Keeping the surrounding code identical while only the `model:` string changes as you click across OpenAI, Anthropic, Gemini, and DeepSeek makes the zero-rewrite gateway claim visceral in one click, and the dark `#24292e` code slab creates strong visual contrast against the white page.",
+    specs: {
+      layout:
+        "Full-width stacked column (`ISLAND_WIDTH`, `py-16 md:py-32`, `gap-10`): heading + provider pill row (`gap-3`) + full-bleed `rounded-2xl` code window + bottom CTA pair (`Try for free` + ghost `View all 100+ models`).",
+      type: "Inter. `h2` `text-3xl sm:text-5xl` weight 600 with `text-brand` highlight (`100+ Models`); subtitle `18px/20px` muted; provider pills `14px` medium; code tab bar & Shiki output `12px–14px` monospace.",
+      colour:
+        "White `#ffffff` canvas, sky-blue `text-brand` / `bg-brand/10` active provider pill, dark GitHub `#24292e` code chrome and editor surface with `github-dark` syntax palette.",
+      motion:
+        "`transition-all duration-200` on provider button borders/fills; instant Shiki re-render and toast notification on copy.",
+    },
+    files: [
+      {
+        path: "bifrost/components/templates/landing/integrations.tsx",
+        lines: "14-365",
+        url: "https://github.com/Helicone/helicone/blob/e50da43d7689a41fb3f51998591656d2b9fd3577/bifrost/components/templates/landing/integrations.tsx#L14-L365",
+      },
+    ],
+    deps: ["next", "shiki", "react-hot-toast", "@heroicons/react", "lucide-react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Apache-2.0. Entire dual-axis switcher and singleton Shiki highlighter live in one self-contained 365-line client component.",
+    strip: [
+      "Helicone AI Gateway endpoint (`ai-gateway.helicone.ai`), `HELICONE_API_KEY`, and docs links",
+      "Provider logo images and Helicone trial CTA",
+    ],
+    image: "/sections/helicone-sdk-integrations.webp",
+    imageWidth: 1200,
+    imageHeight: 717,
+    card: "/sections/helicone-sdk-integrations.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "plausible-traffic-pricing",
+    kind: "demo",
+    name: "Stepped traffic-volume pricing slider with thumb-tracking bubble and 4-tier matrix",
+    site: {
+      name: "Plausible",
+      repo: "plausible/website",
+      url: "https://plausible.io",
+      sha: "7991b617a0d360607a86f428ec771f2cdf90063d",
+      licence: "ISC",
+    },
+    technique:
+      'Built as a zero-build Jekyll partial powered by Alpine.js (`x-data="{yearlyBilling: false, volumeIndex: 0, currency: \'$\'}"`), the pricing band pairs an inline lookup table of 8 nonlinear traffic brackets (`10k`, `100k`, `200k`, `500k`, `1M`, `2M`, `5M`, `10M`, plus index `8` -> `10M+` / `Custom`) with a native `<input type="range" min="0" max="8" step="1">`. An `<output class="bubble">` tracks the slider thumb via `left: calc(${newVal}% + (${13.87 - newVal * 0.26}px))` to compensate for thumb width at both ends. On the right, a pill radio toggle flips between `Monthly` and `Yearly` (topped with a floating yellow `2 months free` badge and computing `10×` annual totals beside a strikethrough monthly rate), while `x-init` fetches `/api/paddle/currency` to localize the symbol. Below, a 4-column card grid (`lg:grid-cols-4 gap-4`) keeps Starter, Growth, and Business on crisp white cards and flips Enterprise to an inverted `bg-gray-900 text-white` card via `_data/plans.yml`.',
+    whyItWorks:
+      "Mapping a discrete 9-step index onto nonlinear usage brackets makes usage-based SaaS pricing effortless to scan without forcing visitors to type estimates, and inverting only the Enterprise card creates an instant self-serve vs. sales boundary.",
+    specs: {
+      layout:
+        "Full-bleed `#f3f4f6` (`bg-gray-100`) band, `max-w-screen-xl` inner container. Control row (`lg:flex-row lg:gap-8`) splits 1/4 volume readout, 1/2 stepped slider (`10k` to `10M+`), and 1/4 billing pill; 4-column tier grid (`grid-cols-1 lg:grid-cols-4 gap-4`) below.",
+      type: "System UI sans (`system-ui`). Section `h2` `text-3xl sm:text-4xl lg:text-5xl` font-extrabold; tier prices `30px` (`text-3xl`) bold `tracking-tight`; benefit list `14px` with `20px` indigo checkmarks.",
+      colour:
+        "Soft cool grey `#f3f4f6` ground, `#ffffff` cards with `border-gray-200` and `shadow-md`, `#4f46e5` (`indigo-600`) primary buttons/slider bubble/active billing pill, warm yellow `bg-yellow-100 border-yellow-300 text-yellow-700` promo badge, and `#111827` (`bg-gray-900`) inverted Enterprise card.",
+      motion:
+        "Instant reactive price recalculation on slider input, `transition-colors duration-200` on the Monthly/Yearly pill toggle, and smooth bubble reposition along the track.",
+    },
+    files: [
+      {
+        path: "_includes/pricing.html",
+        lines: "1-176",
+        url: "https://github.com/plausible/website/blob/7991b617a0d360607a86f428ec771f2cdf90063d/_includes/pricing.html#L1-L176",
+      },
+      {
+        path: "_data/plans.yml",
+        lines: "1-58",
+        url: "https://github.com/plausible/website/blob/7991b617a0d360607a86f428ec771f2cdf90063d/_data/plans.yml#L1-L58",
+      },
+    ],
+    deps: ["alpine.js", "tailwindcss", "jekyll"],
+    extractability: "clean",
+    extractabilityWhy:
+      "ISC license. The entire pricing calculator, thumb-bubble math, and 4-column tier grid live in 176 lines of plain HTML + inline JS + Tailwind, easily lifted into Alpine, React, or Vue.",
+    strip: [
+      "Plausible `/api/paddle/currency` fetch and `plausible('CTA Click', ...)` analytics handlers",
+      "Plausible pageview brackets, tier prices, and feature checklists in `_data/plans.yml`",
+    ],
+    image: "/sections/plausible-traffic-pricing.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/plausible-traffic-pricing.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "plausible-community-wall",
+    kind: "testimonials",
+    name: "Hairline-divided 3-KPI trust bar above a 3-column founder testimonial wall",
+    site: {
+      name: "Plausible",
+      repo: "plausible/website",
+      url: "https://plausible.io",
+      sha: "7991b617a0d360607a86f428ec771f2cdf90063d",
+      licence: "ISC",
+    },
+    technique:
+      "The social-proof band opens with a centred heading and customer-name subcopy, immediately followed by a 3-column semantic `<dl>` KPI strip (`sm:grid sm:grid-cols-3`) separated only by `1px` vertical `border-gray-100` dividers. Inside each `<dl>` cell, `order-1` puts the `text-5xl font-extrabold text-indigo-600` metric (`23k`, `332B`, `99.99%`) visually above its `order-2` `<dt>` label (`Paying subscribers`, `Events stored`, `Uptime (Last 90 days)`) while preserving accessible term-first DOM order. Directly beneath, a `md:grid grid-cols-3 gap-4` wall renders compact bordered quote cards (`p-4 border border-gray-100 rounded-lg`) with `40px` circular avatars, bold author names, muted roles/handles, and `whitespace-pre-wrap` quote text sourced from `_data/testimonials`.",
+    whyItWorks:
+      "Stacking hard aggregate scale metrics right above named, unedited practitioner quotes pairs quantitative scale with qualitative credibility in a single low-chrome white band without noisy star ratings or carousel controls.",
+    specs: {
+      layout:
+        "Centred container on white ground (`pt-2 pb-6 lg:pt-6 lg:pb-12`). 3-column `<dl>` KPI strip (`p-6` per cell, vertical `1px` dividers) over a `md:grid grid-cols-3 gap-4` testimonial card wall (`p-4`, `rounded-lg`).",
+      type: "System UI sans. Heading `text-3xl sm:text-4xl` font-extrabold; KPI numbers `text-5xl` (`48px`) font-extrabold; KPI labels `18px` medium; card author `16px` bold with `12px` role and `14px` body quotes.",
+      colour:
+        "Pure white `#ffffff` background, `#4f46e5` (`text-indigo-600`) KPI figures, `#111827` headings, `#6b7280` muted labels, and whisper-quiet `#f3f4f6` (`border-gray-100`) card outlines and dividers.",
+      motion:
+        "Subtle `group-hover:text-blue-500` on linked author names; zero scroll or marquee animation.",
+    },
+    files: [
+      {
+        path: "index.html",
+        lines: "159-219",
+        url: "https://github.com/plausible/website/blob/7991b617a0d360607a86f428ec771f2cdf90063d/index.html#L159-L219",
+      },
+    ],
+    deps: ["tailwindcss", "jekyll"],
+    extractability: "clean",
+    extractabilityWhy:
+      "ISC license. Just 60 lines of zero-JavaScript semantic HTML (`<dl>` + CSS Grid) and standard Tailwind utilities.",
+    strip: [
+      "Plausible subscriber, event, and uptime figures (`site.data.site.*`) and named organizations",
+      "Third-party customer portraits, handles, and quote copy in `_data/testimonials`",
+    ],
+    image: "/sections/plausible-community-wall.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/plausible-community-wall.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "baseui-swiss-grid-hero",
+    kind: "hero",
+    name: "Display-contents 8-column Swiss typographic hero and manifesto",
+    site: {
+      name: "Base UI",
+      repo: "mui/base-ui",
+      url: "https://base-ui.com",
+      sha: "9c45c505968664ea670574dace01c7d2dde6b6ee",
+      licence: "MIT",
+    },
+    technique:
+      "The entire homepage lives inside one 8-column CSS grid (`max-width: 1480px`, `margin-inline: auto`, `bui-d-g bui-gtc-8`) where `<header>`, `<main>`, and each `<section>` declare `display: contents` (`bui-d-c`). Because every landmark dissolves into the root grid, the top-left mark (`1–4`), stacked vertical nav (`5–7`), desktop search rail (`7–9`), H1 headline (`1–5` at `bp4`), underlined Documentation link (`1–9`), and four-paragraph manifesto (`3–7` at `bp2–bp4`) all lock onto the exact same vertical column tracks without nested wrappers. Typography uses two optical cuts of Die Grotesk (`die grotesk b` for 42/44px display with `text-wrap: balance`, `die grotesk a` for 18/25px prose with `text-wrap: pretty`) and zero cards, gradients, or hero art.",
+    whyItWorks:
+      "An unstyled component library would undermine its own premise by shipping a glossy, over-styled hero. Putting every section on one shared `display: contents` Swiss grid proves craft through grid discipline, optical typography, and restraint alone.",
+    specs: {
+      layout:
+        "Single 8-column CSS Grid (`max-width: 1480px`) with `display: contents` on header, main, and sections. H1 spans cols 1–5 on wide screens (`bui-gcs-1 bp4:bui-gce-5`); manifesto indents to cols 3–7 (`bp2:bui-gcs-3 bp4:bui-gce-7`).",
+      type: "Preloaded `die-grotesk-b-regular.woff2` for H1 (`sz-4` 34/34px scaling to `bp2:sz-5` 42/44px, weight 400, `text-wrap: balance`); `die-grotesk-a-regular.woff2` for body (`sz-2` 18/25px) and nav (`sz-1` 15/22px).",
+      colour:
+        "Near-white surface (`var(--gray-s1)`, `rgb(252, 252, 252)`) with single ink token (`var(--gray-t2)`), hairline underlines, and zero accent fill.",
+      motion:
+        "Static editorial layout; zero entrance or scroll animations. Hover states live purely on link underlines and the trailing arrow.",
+    },
+    files: [
+      {
+        path: "docs/src/app/(website)/layout.tsx",
+        lines: "13-69",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/layout.tsx#L13-L69",
+      },
+      {
+        path: "docs/src/app/(website)/page.tsx",
+        lines: "52-85",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/page.tsx#L52-L85",
+      },
+      {
+        path: "docs/src/app/(website)/css/components/Text.css",
+        lines: "1-125",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/css/components/Text.css#L1-L125",
+      },
+      {
+        path: "docs/src/app/(website)/css/components/Body.css",
+        lines: "1-8",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/css/components/Body.css#L1-L8",
+      },
+    ],
+    deps: ["next", "react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and pure CSS Grid + `display: contents` with zero animation or styling-framework dependencies. Swap the commercial Die Grotesk font files for any neo-grotesque.",
+    strip: [
+      "Base UI logo mark and wordmark",
+      "Die Grotesk proprietary WOFF2 fonts",
+      "Manifesto copy mentioning Radix, Floating UI, and Material UI",
+      "Social nav links and DocSearch trigger",
+    ],
+    image: "/sections/baseui-swiss-grid-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 717,
+    card: "/sections/baseui-swiss-grid-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "baseui-faq-accordion",
+    kind: "faq",
+    name: "Hairline-ruled FAQ accordion and colophon on an 8-column Swiss grid",
+    site: {
+      name: "Base UI",
+      repo: "mui/base-ui",
+      url: "https://base-ui.com",
+      sha: "9c45c505968664ea670574dace01c7d2dde6b6ee",
+      licence: "MIT",
+    },
+    technique:
+      "The FAQ band (`The fine print`) and colophon footer share the root 8-column `display: contents` grid: the section heading sits in the left margin column (`1–3`) while `@base-ui/react/accordion` spans cols `3–7` (`bp2:bui-gcs-3 bp4:bui-gce-7`). `Accordion.Root` sets `keepMounted` and Schema.org `FAQPage` / `Question` / `Answer` microdata so collapsed answers stay crawlable in the DOM. Styling is purely 1px `var(--gray-t2)` top/bottom borders (`AccordionWebsiteRoot` / `AccordionWebsiteItem`) and a CSS attribute swap (`[data-panel-open]`) toggling `PlusIcon` and `MinusIcon` with `outline: 2px solid currentColor` on `:focus-visible`. Below a col `3–9` hairline separator, `<footer>` aligns copyright (`1–3`) beside a stacked vertical link column (`3–7`).",
+    whyItWorks:
+      "The FAQ uses the product's own `@base-ui/react/accordion` primitive in its purest zero-chrome state, while `keepMounted` plus structured microdata turns a minimalist layout into strong SEO infrastructure.",
+    specs: {
+      layout:
+        "8-column grid: left label cols 1–3 (`bp2:bui-gce-3`), accordion and footer links cols 3–7 (`bp2:bui-gcs-3 bp4:bui-gce-7`), full-width flex triggers with `padding-block: 0.75rem` and `gap: 1rem`.",
+      type: "`die grotesk a` at `sz-2` (18/25px) for section heading, questions, and answers; `sz-1` (15/22px) for copyright and footer links.",
+      colour:
+        "Monochrome light ground (`var(--gray-s1)`) with `1px solid var(--gray-t2)` horizontal hairlines and `currentColor` focus rings.",
+      motion:
+        "Instant plus/minus icon swap driven by `[data-panel-open]` CSS attribute selector; zero height-jank transitions.",
+    },
+    files: [
+      {
+        path: "docs/src/app/(website)/page.tsx",
+        lines: "210-460",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/page.tsx#L210-L460",
+      },
+      {
+        path: "docs/src/app/(website)/css/components/Accordion.css",
+        lines: "1-60",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/css/components/Accordion.css#L1-L60",
+      },
+      {
+        path: "docs/src/app/(website)/layout.tsx",
+        lines: "70-98",
+        url: "https://github.com/mui/base-ui/blob/9c45c505968664ea670574dace01c7d2dde6b6ee/docs/src/app/(website)/layout.tsx#L70-L98",
+      },
+    ],
+    deps: ["@base-ui/react", "react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT, 60 lines of plain CSS in `@layer components`, and a standard `@base-ui/react/accordion` primitive (or native `<details>`).",
+    strip: [
+      "Base UI FAQ Q&A copy and Radix comparisons",
+      "Die Grotesk font files",
+      "Copyright notice and Base UI social URLs",
+    ],
+    image: "/sections/baseui-faq-accordion.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/baseui-faq-accordion.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "fumadocs-machine-hero",
+    kind: "hero",
+    name: "Tactile hardware-console hero housing a live docs preview machine",
+    site: {
+      name: "Fumadocs",
+      repo: "fuma-nama/fumadocs",
+      url: "https://fumadocs.dev",
+      sha: "44c400fee76d27e58682c68136e584978c8c9394",
+      licence: "MIT",
+    },
+    technique:
+      "Built on an explicit poster palette (`--paper: #cfcdc6`, `--ink: #191917`, one amber signal `--orange: var(--framework-color)`, grained machine body `--body: #f1f0ec` with an inline SVG `feTurbulence` noise overlay). The left column stacks a `Noto Serif Display` normal+italic H1, three custom geometric emblems, a perforated framework count band (`5 frameworks`), an angled-edge primary button, and a copyable `pnpm create fumadocs-app` command pill. On the right sits `Machine` — a physical-millimetre scaled console (`w-3000 [--spacing:calc(var(--mm)/10)]`, collapsing to a 150mm portrait unit on mobile) wrapping a live interactive Fumadocs site with a working 21-tick scroll `Fader`, unbounded rotary theme dial (`mod(turns, presets.length)`), layout/zoom/dark-mode hardware keys, a live numeric readout, and an oversized amber `Fumadocs` wordmark peeking out beneath the bezel.",
+    whyItWorks:
+      "Instead of a static browser mockup, the hero turns the documentation framework into a Braun-inspired instrument you can actually operate—scrolling, switching themes, and toggling layouts right on the fold while the warm stone ground and single amber signal avoid every dark-SaaS cliché.",
+    specs: {
+      layout:
+        "Asymmetric 2-column split on warm stone ground (`#cfcdc6`): editorial rail on left with dashed perforation dividers, 300mm-proportioned hardware console on right overhanging oversized display type.",
+      type: "`Noto Serif Display` (weight 600, normal + italic) for headlines, Geist Sans for body copy, and monospace for framework telemetry and CLI command pill.",
+      colour:
+        "Paper `#cfcdc6`, ink `#191917`, muted ink `#4f4e4a`, machine body `#f1f0ec`, black screen glass `#040405`, single amber signal `hsl(41 100% 40%)` (dark mode swaps to `#161615` paper, `#2a2a28` graphite body, `#fff383` signal).",
+      motion:
+        "Real interactive controls: dragging the 21-tick fader scrolls the live preview screen; turning the unbounded rotary dial cycles real theme presets; key-light shadows project along `--light-x: 0.545` and `--light-y: 0.68`.",
+    },
+    files: [
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/hero/index.tsx",
+        lines: "1-178",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/hero/index.tsx#L1-L178",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/hero/machine.tsx",
+        lines: "1-110",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/hero/machine.tsx#L1-L110",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/landing.css",
+        lines: "1-95",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/landing.css#L1-L95",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/layout.tsx",
+        lines: "1-29",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/layout.tsx#L1-L29",
+      },
+    ],
+    deps: ["next", "lucide-react", "fumadocs-core", "fumadocs-ui"],
+    extractability: "hard",
+    extractabilityWhy:
+      "MIT, but the hardware console (`Machine`, `material.module.css`, millimeter unit system, and live embedded docs preview) is deeply custom-engineered (~600+ lines across `hero/` and `ui/`). The warm paper palette + typographic split is straightforward to adapt independently.",
+    strip: [
+      "Fumadocs wordmark, brand name, and `pnpm create fumadocs-app` CLI string",
+      "Live Fumadocs docs preview content and framework list",
+      "Custom hero copy and navigation links",
+    ],
+    image: "/sections/fumadocs-machine-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/fumadocs-machine-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "fumadocs-agents-reader",
+    kind: "features",
+    name: "3D-posed e-ink markdown reader beside a perforated telemetry spine",
+    site: {
+      name: "Fumadocs",
+      repo: "fuma-nama/fumadocs",
+      url: "https://fumadocs.dev",
+      sha: "44c400fee76d27e58682c68136e584978c8c9394",
+      licence: "MIT",
+    },
+    technique:
+      'Uses Fumadocs\'s recurring three-part editorial grammar (`Picture` + `Spine band` + `Print`): on the left, `<Stage set="agents">` poses a tilted white e-ink `Reader` device over a halftone-dot baked backdrop. On the server, `Agents` instantiates a real `McpServer` subclass to count registered MCP tools (`3 MCP tools`), parses the live CLI guide for AI chat providers (`4 AI chat providers`), and loads the real `docsLlms.page(page)` raw Markdown alongside its rendered MDX so clicking the hardware `Eye` / `Bot` thumb switch flips the e-ink screen between human docs and raw `llms.txt` bytes (with live byte readout in the lower black status bar). The centre spine stacks the live counts, a half-circle SVG emblem framed by four corner brackets and rotated edge labels (`get_page`, `search`, `banner.md`), and the right column closes with `llms.txt` and `llms-full.txt` arrow-tagged links.',
+    whyItWorks:
+      "Every metric and line of markdown on the tilted reader is computed from the actual codebase rather than hardcoded marketing copy, and the tactile Eye/Bot toggle lets visitors physically feel the dual human-and-agent output model.",
+    specs: {
+      layout:
+        "Three-zone row (`Picture` on left, narrow perforated metric/emblem spine in centre, editorial copy + arrow chips on right) bounded by a full-width top rule.",
+      type: "`Noto Serif Display` (weight 600, upright + italic second line) for the heading, Geist Sans for body copy, and monospace for the live raw markdown, byte readout, and spine annotations.",
+      colour:
+        "Warm stone `#cfcdc6` ground, `#f1f0ec` device casing, `#191917` ink, halftone-dot neutral stage backdrop, and a single amber signal chip (`--orange`) on the primary `llms.txt` action.",
+      motion:
+        "Hardware thumb switch toggles between rendered MDX and raw Markdown views with a subtle screen transition and orange hint ring until interacted with.",
+    },
+    files: [
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/agents/index.tsx",
+        lines: "1-102",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/agents/index.tsx#L1-L102",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/agents/reader.tsx",
+        lines: "1-120",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/agents/reader.tsx#L1-L120",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/DESIGN.md",
+        lines: "1-45",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/DESIGN.md#L1-L45",
+      },
+    ],
+    deps: ["next", "lucide-react", "fumadocs-core", "@modelcontextprotocol/server"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT. The three-column `Picture / Spine / Print` layout, corner-bracket emblem, and toggleable raw-vs-rendered reader card are cleanly separable from the live MCP tool counter.",
+    strip: [
+      "Fumadocs Banner markdown sample and GitHub raw URL",
+      "`@modelcontextprotocol/server` live tool counting boilerplate",
+      "Fumadocs navigation bar and copy",
+    ],
+    image: "/sections/fumadocs-agents-reader.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/fumadocs-agents-reader.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "fumadocs-start-colophon",
+    kind: "cta",
+    name: "CLI scaffold tree closer with rising 3D starter card and contributor marquee colophon",
+    site: {
+      name: "Fumadocs",
+      repo: "fuma-nama/fumadocs",
+      url: "https://fumadocs.dev",
+      sha: "44c400fee76d27e58682c68136e584978c8c9394",
+      licence: "MIT",
+    },
+    technique:
+      'Pairs the final `Start` CTA section directly into the `Colophon` footer. `Start` wraps both columns in a `Templates` React context: the left rail renders a copyable amber CLI pill (`pnpm create fumadocs-app`) above an annotated ASCII project tree (`my-app/ -> app/ -> docs/layout.tsx`, `api/search/route.ts`, `llms.txt/route.ts`, `content/docs/index.mdx`), while the right `<Stage set="start">` displays a tilted `Starter` device whose two doc `<Card>` panes lift out of the glass screen (`<Pane rise={22 - i * 8}>`) and update live when cycling templates. Below, `Colophon` sandwiches a live GitHub contributors `Marquee` between two dashed `Perforation` rules—measuring `run.offsetWidth / 30` for a constant 30px/s scroll speed, pausing offscreen via `IntersectionObserver` (`data-in-view`) and on hover/focus/reduced-motion, and edge-fading via CSS `mask-image`. The author lockup scales with container queries (`text-[calc(100cqi/10)] [text-box:trim-both_cap_alphabetic]`) flanked by `MIT license` and live `fumadocs-core` version readouts.',
+    whyItWorks:
+      "Showing the exact four files the CLI generates dissolves install hesitation, and pairing a calm 30px/s contributor ticker with a typographic colophon ends the page like a printed book rather than a four-column SaaS sitemap.",
+    specs: {
+      layout:
+        "Top band: 3-zone `Print / Spine / Stage` row (`8 templates`, `14 features to add`, `#start` horizon emblem). Bottom colophon: full-width perforated marquee above a 3-track desktop grid (`1fr minmax(0,520px) 1fr`) aligned on `items-baseline-last`.",
+      type: "`Noto Serif Display` for CTA headline and container-queried colophon author mark (`100cqi/10` with `text-box: trim-both cap alphabetic`); monospace for CLI pill, file tree, contributor ticker, license, and package version.",
+      colour:
+        "Warm paper `#cfcdc6`, ink `#191917`, muted ink `#4f4e4a`, amber signal `#cc8b00` (`--orange`) on the CLI copy button, and neutral spotlight halo behind the white starter device.",
+      motion:
+        "Contributor marquee runs at constant 30px/s (`translateX(-50%)` across two duplicate `.run` tracks), gated by `IntersectionObserver` `[data-in-view]`, paused on `:hover`/`:focus-visible`, and disabled under `prefers-reduced-motion: reduce`.",
+    },
+    files: [
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/start/index.tsx",
+        lines: "60-140",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/start/index.tsx#L60-L140",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/start/starter.tsx",
+        lines: "28-90",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/start/starter.tsx#L28-L90",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/colophon/index.tsx",
+        lines: "1-60",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/colophon/index.tsx#L1-L60",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/colophon/marquee.tsx",
+        lines: "1-42",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/colophon/marquee.tsx#L1-L42",
+      },
+      {
+        path: "apps/docs/app/[lang]/(landing)/sections/colophon/marquee.module.css",
+        lines: "1-29",
+        url: "https://github.com/fuma-nama/fumadocs/blob/44c400fee76d27e58682c68136e584978c8c9394/apps/docs/app/[lang]/(landing)/sections/colophon/marquee.module.css#L1-L29",
+      },
+    ],
+    deps: ["next", "fumadocs-core", "fumadocs-ui"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. The CLI pill + ASCII file tree and the entire `Colophon` + `Marquee` (71 lines total across `marquee.tsx` and `marquee.module.css`, zero external motion libraries) extract cleanly.",
+    strip: [
+      "`pnpm create fumadocs-app` command and Fumadocs route paths",
+      "Fuma Nama author name, GitHub contributors list, and `fumadocs-core` version",
+      "Starter preview copy mentioning Next.js and Fumadocs",
+    ],
+    image: "/sections/fumadocs-start-colophon.webp",
+    imageWidth: 1200,
+    imageHeight: 725,
+    card: "/sections/fumadocs-start-colophon.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "coss-blueprint-hero",
+    kind: "hero",
+    name: "Split editorial hero with SMIL-morphing CAD blueprint SVG and corner-tick divider",
+    site: {
+      name: "coss ui",
+      repo: "cosscom/ui",
+      url: "https://coss.com/ui",
+      sha: "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      licence: "MIT",
+    },
+    technique:
+      'A 2-column split hero (`lg:grid-cols-2 lg:py-28 xl:gap-16`) framed inside continuous left/right vertical guide rails (`before:-left-3 after:-right-3` in `RootLayout`) with tiny 8px architectural square anchor nodes (`size-2 rounded-[2px] border bg-popover`) placed at every hairline intersection. The left column pairs fluid display type (`clamp(2.25rem, 1.5rem+2.6vw, 4rem)`, `leading-none`, `[font-variation-settings:\'GEOM\'_50]`) with two Base UI buttons. The right column renders `PrimitivesMotion` wrapping `PrimitivesBlueprint`: six primitive geometries (circle, pill, switch, rounded button, card, slider track) are constructed from the exact same SVG topology—four straight segments and four cubic Bezier corners (`a = r * 0.55228475`, with zero-length edges on the circle)—so native SVG SMIL `<animate attributeName="d" calcMode="spline">` smoothly morphs the silhouette, tangent guides, and dimension callouts (`7.6u`, `4.4u`, `u`) every 3.2s (2.4s hold, 0.8s transition) with zero per-frame JS. `BlueprintMotion` calls `svg.pauseAnimations()` when offscreen or under reduced motion.',
+    whyItWorks:
+      "Using one unified Bezier topology to morph a circle into a pill, switch, card, and slider visually explains what a UI primitives library is—geometric consistency across every control—without a single heavy WebGL canvas or noisy gradient.",
+    specs: {
+      layout:
+        "2-column container grid (`lg:grid-cols-2 lg:gap-10 xl:gap-16 lg:py-28`), flanked by full-height outer border rails and 8×8px corner anchor squares where the horizontal section hairline crosses.",
+      type: "Custom variable sans (`fontSans`, `font-variation-settings: 'GEOM' 50`, `font-optical-sizing: auto`) at `clamp(2.25rem, 1.5rem+2.6vw, 4rem)` (`61.44px` at 1440px) with `leading-none` and `text-balance`; 16px body and mono keycaps.",
+      colour:
+        "Off-white architectural ground (`bg-sidebar`, `lab(98.26 0 0)`), pure near-black ink and primary CTA, `border/64` hairlines, and layered opacity SVG strokes (`0.09`, `0.24`, `0.5`, `1`).",
+      motion:
+        'Native SVG SMIL `<animate calcMode="spline">` morph cycle: 3.2s per stage (2.4s hold + 0.8s spline morph) across 6 primitive shapes, paused automatically via `svg.pauseAnimations()` when paused or offscreen.',
+    },
+    files: [
+      {
+        path: "apps/ui/app/page.tsx",
+        lines: "36-78",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/app/page.tsx#L36-L78",
+      },
+      {
+        path: "apps/ui/app/layout.tsx",
+        lines: "33-44",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/app/layout.tsx#L33-L44",
+      },
+      {
+        path: "apps/ui/components/primitives-blueprint.tsx",
+        lines: "1-90",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/components/primitives-blueprint.tsx#L1-L90",
+      },
+      {
+        path: "apps/ui/components/primitives-morph.tsx",
+        lines: "19-90",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/components/primitives-morph.tsx#L19-L90",
+      },
+      {
+        path: "apps/ui/components/blueprint-motion.tsx",
+        lines: "1-66",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/components/blueprint-motion.tsx#L1-L66",
+      },
+    ],
+    deps: ["next", "tailwindcss", "@base-ui/react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT. The blueprint SVG morph is pure inline SVG + SMIL `<animate>` with a 66-line pause controller—no Framer Motion, GSAP, or WebGL required.",
+    strip: [
+      "coss.com ui header mark, GitHub star count, and Cal.com link",
+      "Particle count button label (`Browse 531 particles`)",
+      "Hero headline and description copy",
+    ],
+    image: "/sections/coss-blueprint-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/coss-blueprint-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "coss-category-card-grid",
+    kind: "showcase",
+    name: "Double-bevel component gallery with miniature wireframe thumbnails",
+    site: {
+      name: "coss ui",
+      repo: "cosscom/ui",
+      url: "https://coss.com/ui",
+      sha: "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      licence: "MIT",
+    },
+    technique:
+      "A 4-column responsive catalogue (`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:grid-cols-4`) where every tile uses a nested `CardFrame` + `Card` double-bevel shell: an outer pseudo-element hairline ring (`after:-inset-[5px] after:rounded-[calc(var(--radius-xl)+4px)] after:border after:border-border/64`) wraps the title/2-line-clamped description header (`sm:h-[2lh]`) and an inner inset card (`min-h-55 bg-[color-mix(in_srgb,var(--color-card),var(--color-sidebar))]`). Inside each inset well, `getCategoryThumbnail(slug)` renders a lightweight standalone DOM wireframe of that exact UI primitive (accordion chevrons, alert pill, autocomplete menu with text cursor, avatar circle, breadcrumb path, tactile dark button) using subtle specular borders (`before:shadow-[0_-1px_--theme(--color-white/6%),0_1px_--theme(--color-black/6%)]`). A stretched `Link` (`before:absolute before:inset-0`) makes the whole frame clickable while a pure CSS `:has()` selector (`in-[[data-slot=card-frame]:has(a:not(:hover))]:*:translate-y-0.5`) lifts the miniature preview 2px on hover.",
+    whyItWorks:
+      "Abstracted monochrome wireframes scale cleanly across 40+ component categories without screenshots going stale or clashing in colour, while the double-bevel `CardFrame` and `2lh` fixed description slot keep every row razor-aligned.",
+    specs: {
+      layout:
+        "1→2→3→4-column responsive grid (`gap-6 lg:gap-8 pt-8`); each `CardFrame` uses `grid-rows-[auto_1fr]` header with `sm:h-[2lh]` description lock and `min-h-55` (220px) centered thumbnail well.",
+      type: "Bold geometric heading (`font-bold text-base [font-variation-settings:'GEOM'_50,'opsz'_32]`) over 2-line-clamped muted body description.",
+      colour:
+        "Layered neutral surfaces: `bg-sidebar` outer ground, `color-mix(in srgb, var(--color-card), var(--color-sidebar))` inner card well, `border/64` outer halo ring, and single dark primary accent on interactive CTA miniatures.",
+      motion:
+        "Zero JS hover animation: CSS `:has(a:not(:hover))` offsets child thumbnails down `translate-y-0.5` at rest and smoothly glides them up `200ms` on hover.",
+    },
+    files: [
+      {
+        path: "apps/ui/app/page.tsx",
+        lines: "79-146",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/app/page.tsx#L79-L146",
+      },
+      {
+        path: "apps/ui/components/category-thumbnails.tsx",
+        lines: "52-90",
+        url: "https://github.com/cosscom/ui/blob/30e2d2bc4fdfa71087dd9d14cb309323023e7fd2/apps/ui/components/category-thumbnails.tsx#L52-L90",
+      },
+    ],
+    deps: ["next", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and pure Tailwind v4 utilities (`color-mix`, `:has()`, `2lh`, `after:-inset-[5px]`). Every miniature thumbnail is standalone HTML/CSS markup independent of the component registry.",
+    strip: [
+      "coss.com ui top header and category URLs (`/docs/components/*`)",
+      "`PAGES_NEW` badge state array",
+      "Component category copy",
+    ],
+    image: "/sections/coss-category-card-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/coss-category-card-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "shadcn-cards-workbench",
+    kind: "bento",
+    name: "Four-column live component workbench with ultra-wide skeleton flanking rails",
+    site: {
+      name: "shadcn/ui",
+      repo: "shadcn-ui/ui",
+      url: "https://ui.shadcn.com",
+      sha: "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
+      licence: "MIT",
+    },
+    technique:
+      "`CardsDemo` replaces traditional feature marketing cards with a live, interactive four-to-five-column product workbench (`md:grid-cols-2 lg:grid-cols-3 min-[1400px]:grid-cols-4! min-[1900px]:grid-cols-5!`, `max-w-[1600px]` to `1900px`) where every column stacks real `radix-luma` components in a `flex flex-col gap-(--gap)` lane: atomic controls + dual sidebar menus (col 1), Recharts bar chart + financial claim breakdown (col 2), milestone form + interactive currency/slider payout threshold (col 3), and QR pairing + live AI chat scroller (col 4). Two gradient masks (`bg-linear-to-b` top and `bg-linear-to-t` bottom) feather the grid seamlessly into the page background, and on ultra-wide monitors (`min-[2200px]:block`), `CardsSkeletonRails` renders two 50%-opacity skeleton-card rails pinned outside the main `±950px` stage so the layout never feels stranded in white space.",
+    whyItWorks:
+      "Engineers judge a UI system by density, form ergonomics, and visual harmony across real workflows—not marketing bullet points. Stacking real interactive widgets in independent flex columns avoids brittle CSS Grid row-height gaps and proves every token works together.",
+    specs: {
+      layout:
+        "Independent vertical flex columns inside a responsive CSS Grid (`2→3→4→5` cols, `--gap` scaling `6→8→10`), top/bottom gradient fade veils, plus `min-[2200px]` absolute skeleton flanking rails (`--rail-column: 20rem`).",
+      type: "Geist Sans across headings, tabular figures (`$1,211.29`, `$2500.00`), dense sidebar labels, and pill badges.",
+      colour:
+        "Neutral monochrome `theme-neutral` tokens on `bg-muted` canvas (`rgb(245, 245, 245)` light / `bg-background` dark), crisp white rounded cards, black primary pills, and one subtle amber status dot (`Pending Setup`).",
+      motion:
+        "Static layout with live interactive states inside every card (switches, sliders, select menus, buttons, and scrollable AI chat).",
+    },
+    files: [
+      {
+        path: "apps/v4/app/(app)/(root)/page.tsx",
+        lines: "72-121",
+        url: "https://github.com/shadcn-ui/ui/blob/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/apps/v4/app/(app)/(root)/page.tsx#L72-L121",
+      },
+      {
+        path: "apps/v4/app/(app)/(root)/cards/index.tsx",
+        lines: "35-122",
+        url: "https://github.com/shadcn-ui/ui/blob/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/apps/v4/app/(app)/(root)/cards/index.tsx#L35-L122",
+      },
+    ],
+    deps: ["next", "tailwindcss", "radix-ui", "recharts", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "MIT. The multi-column flex-lane shell, gradient fade veils, and ultra-wide skeleton rails are ~85 lines of Tailwind; each individual card widget imports standard shadcn/ui primitives.",
+    strip: [
+      "shadcn/ui top navbar, GitHub star count, and `Morning, shadcn!` greeting",
+      "Ledger mobile QR copy and sample financial numbers",
+      "Site navigation links",
+    ],
+    image: "/sections/shadcn-cards-workbench.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/shadcn-cards-workbench.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "chakra-design-system-tabs",
+    kind: "code",
+    name: "Dark split code-tab showcase with cursor-bar heading highlight",
+    site: {
+      name: "Chakra UI",
+      repo: "chakra-ui/chakra-ui",
+      url: "https://chakra-ui.com",
+      sha: "189c4191324df4536ab618e826e82f5453950de0",
+      licence: "MIT",
+    },
+    technique:
+      "A 2-column dark band (`direction={{ base: 'column', md: 'row' }}`, `gap={{ base: '10', md: '20' }}`, `py='20'`) pairing an editorial feature list on the left (`maxW='576px'`) with a `Tabs.Root` (`variant='subtle'`, `shadow='inset'`) syntax-highlighted code window on the right. The signature detail is `HighlightHeading`: it wraps a target phrase (`Chakra UI`) in Chakra's `<Highlight>` component styled with a translucent `teal.500/10` selection block and a 2px trailing vertical caret (`borderEndWidth: '2px'`, `borderColor: 'currentColor'`) via `::_before`, evoking a live code-editor selection. Clicking `Tokens`, `Typography`, or `Recipes` swaps between server-highlighted TypeScript definitions (`defineTokens`, typography, recipes) mirroring the three icon-prefixed bullets on the left.",
+    whyItWorks:
+      "Mirroring the three left-rail concepts 1:1 with the three right-rail code tabs keeps the visual story tight, and the subtle cursor-bar highlight gives a dark developer section an instantly recognizable brand signature without loud neon gradients.",
+    specs: {
+      layout:
+        "50/50 horizontal split (`gap='20'` desktop, `maxW='576px'` left copy column, `flex='1'` inset code card on right) over a full-bleed near-black canvas.",
+      type: "`Wix Madefor Text` (loaded via `next/font/google`) at `textStyle='5xl'` (48px) for H2 and `lg`/`md` for body; `Geist Mono` (`GeistMonoVF.woff`) for Shiki-highlighted TypeScript snippets.",
+      colour:
+        "Near-black ground (`rgb(9, 9, 11)`), `#0D0E10` recessed code card, `teal.500` eyebrow/highlight ink, `teal.500/10` selection box with `2px` teal trailing cursor border, and muted grey secondary copy.",
+      motion:
+        "Instant tab panel switching via `@chakra-ui/react` `Tabs.Root`; zero scroll-jacking or continuous animation.",
+    },
+    files: [
+      {
+        path: "apps/www/components/site/design-system.section.tsx",
+        lines: "1-98",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/design-system.section.tsx#L1-L98",
+      },
+      {
+        path: "apps/www/components/site/typography.tsx",
+        lines: "13-63",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/typography.tsx#L13-L63",
+      },
+      {
+        path: "apps/www/app/layout.tsx",
+        lines: "38-52",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/app/layout.tsx#L38-L52",
+      },
+    ],
+    deps: ["@chakra-ui/react", "react-icons", "shiki", "next"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and under 160 lines total across `design-system.section.tsx` and `typography.tsx`. The cursor-highlight `::_before` style and 3-tab code switcher port trivially to plain CSS/Tailwind + Shiki.",
+    strip: [
+      "Chakra UI name, lightning bolt icon, and `@chakra-ui/react` import snippet",
+      "Partner logo strip above the section",
+      "Feature bullet copy",
+    ],
+    image: "/sections/chakra-design-system-tabs.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/chakra-design-system-tabs.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "chakra-developer-stats",
+    kind: "stats",
+    name: "Dark three-cell open-source traction strip with collapsed teal borders",
+    site: {
+      name: "Chakra UI",
+      repo: "chakra-ui/chakra-ui",
+      url: "https://chakra-ui.com",
+      sha: "189c4191324df4536ab618e826e82f5453950de0",
+      licence: "MIT",
+    },
+    technique:
+      "An async React Server Component (`StatSection` / `KeyStats`) fetches live npm monthly downloads, GitHub stars, and Discord members in parallel (`Promise.all`) and renders them into three equal-width `StatsBox` flex cells (`flex='1' maxW='6xl'`). Adjacent borders collapse cleanly via negative inline-start margin (`ms='-1px'`) with a dark emerald-tinted 1px hairline (`borderColor: { _dark: '#001B18' }`). Above the strip, a centred `HighlightHeading` highlights `By developers` in Chakra's signature teal selection-and-caret block, backed by a muted oversized `BlitzIcon` watermark (`245×342px`, `right='67px'`) and an ambient `765×765px` `Blob` glow.",
+    whyItWorks:
+      "Separating oversized `7xl` teal numerals from crisp icon+label captions inside hairline-joined cells creates instant visual authority without noisy card fills, and pulling live server-side counts keeps the proof accurate.",
+    specs: {
+      layout:
+        "Centered vertical stack (`gap='20'` desktop) above a `maxW='6xl'` 3-column flex row (`direction={{ base: 'column', md: 'row' }}`) with `ms='-1px'` collapsed cell borders and generous vertical padding (`pt='10' pb='8'`).",
+      type: "`Wix Madefor Text` `5xl` heading, `7xl` (72px) medium-weight numerals, and muted 16px lowercase metric labels.",
+      colour:
+        "Near-black ground (`rgb(9, 9, 11)`), `#001B18` dark teal hairline borders, `teal.500` numerals and icons, white primary heading, and `fg.muted` labels.",
+      motion: "Static server-rendered metrics; zero count-up animation gimmicks.",
+    },
+    files: [
+      {
+        path: "apps/www/components/site/stat.section.tsx",
+        lines: "22-148",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/stat.section.tsx#L22-L148",
+      },
+      {
+        path: "apps/www/components/site/typography.tsx",
+        lines: "13-47",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/typography.tsx#L13-L47",
+      },
+    ],
+    deps: ["@chakra-ui/react", "react-icons", "next"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and completely self-contained (~125 lines). Replace the three async fetch helpers (`getNpmDownloads`, `getGithubStars`, `getDiscordMembers`) with any data source or static metrics.",
+    strip: [
+      "Chakra UI lightning `BlitzIcon` watermark",
+      "Live npm/GitHub/Discord stats for Chakra UI",
+      "Section headline and subheading copy",
+    ],
+    image: "/sections/chakra-developer-stats.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/chakra-developer-stats.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "chakra-team-testimonials",
+    kind: "testimonials",
+    name: "Dark emerald-hairline 2x2 engineering quote grid",
+    site: {
+      name: "Chakra UI",
+      repo: "chakra-ui/chakra-ui",
+      url: "https://chakra-ui.com",
+      sha: "189c4191324df4536ab618e826e82f5453950de0",
+      licence: "MIT",
+    },
+    technique:
+      "A centred `HighlightHeading` (`Top-tier teams use and love Chakra`) sits above a balanced 2×2 `SimpleGrid` (`columns={{ base: 1, md: 2 }}`, `gap='5'`). Each card is a semantic clickable `<a>` created with `chakra('a', ...)` featuring generous 48px interior padding (`padding: '12'`), a whisper-thin dark teal border (`borderWidth: '1px'`, `borderColor: { _dark: '#001B18' }`), `focusRing: 'inside'`, and a bottom author bar pairing name/role on the left with a 48×48px squircle avatar (`borderRadius: '10px'`) on the right. Preserving `whiteSpace='pre-wrap'` lets multi-paragraph developer tweets breathe naturally without card-fill clutter.",
+    whyItWorks:
+      "Keeping quote cards transparent on the near-black ground with `#001B18` hairlines and generous 48px padding makes developer endorsements read like editorial pull-quotes rather than noisy social-media embeds.",
+    specs: {
+      layout:
+        "Centered heading (`gap='14'`) over a 2×2 CSS grid (`columns={{ base: 1, md: 2 }}`, `gap='5'`); each card uses vertical flex (`padding: 48px`, `gap: 40px` desktop) with space-between author/avatar footer.",
+      type: "`Wix Madefor Text` `3xl` centered heading, muted 16px `pre-wrap` quote text, 14px white author name and muted role.",
+      colour:
+        "Near-black ground (`rgb(9, 9, 11)`), `#001B18` 1px card borders, `teal.500` heading highlight and caret, white names, muted body text.",
+      motion:
+        "Static grid with accessible `focusRing: 'inside'` keyboard state on each linked testimonial card.",
+    },
+    files: [
+      {
+        path: "apps/www/components/site/testimonial.section.tsx",
+        lines: "1-106",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/testimonial.section.tsx#L1-L106",
+      },
+      {
+        path: "apps/www/components/site/typography.tsx",
+        lines: "13-47",
+        url: "https://github.com/chakra-ui/chakra-ui/blob/189c4191324df4536ab618e826e82f5453950de0/apps/www/components/site/typography.tsx#L13-L47",
+      },
+    ],
+    deps: ["@chakra-ui/react", "next"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and just 106 lines of straightforward grid and flex markup with zero animation or third-party embed dependencies.",
+    strip: [
+      "Chakra UI name and heading copy",
+      "Real quotes, names, roles, handles, Twitter URLs, and `/avatars/*.jpg` photos",
+    ],
+    image: "/sections/chakra-team-testimonials.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/chakra-team-testimonials.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "starlight-docs-hero",
+    kind: "hero",
+    name: "Blurple radial-lit docs hero flowing into a CSS-staggered feature grid",
+    site: {
+      name: "Starlight",
+      repo: "withastro/starlight",
+      url: "https://starlight.astro.build",
+      sha: "ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b",
+      licence: "MIT",
+    },
+    technique:
+      "Driven entirely from MDX frontmatter (`template: splash`) with zero client-side JavaScript. `Hero.astro` uses an asymmetric `7fr 4fr` CSS Grid at `min-width: 50rem` (`gap: 3%`, `padding-block: clamp(2.5rem, 1rem + 10vmin, 10rem)`), placing the clamped 64px headline (`clamp(--sl-text-3xl, 0.25rem + 5vw, --sl-text-6xl)`), tagline, and pill CTA beside a 3D starburst asset lit by `filter: drop-shadow(0 0 3rem var(--overlay-blurple))`. The page canvas layers three pure-CSS gradients (`linear-gradient(215deg, ...)` plus two off-canvas `radial-gradient` blooms using `--purple-hsl: 255, 60%, 60%` at 0.2 alpha) beneath a translucent `backdrop-filter: blur(16px)` header. Immediately below, `<CardGrid stagger>` offsets every even card downward by `--stagger-height: 5rem` (`:nth-child(2n) { transform: translateY(var(--stagger-height)) }`) so the first two feature cards step organically into the fold.",
+    whyItWorks:
+      "Zero-JS static Astro rendering with a 7:4 split, disciplined single-hue blurple atmospheric lighting, and a 2-line CSS `:nth-child(2n)` stagger makes a documentation starter feel bespoke while shipping almost zero bytes.",
+    specs: {
+      layout:
+        "`7fr 4fr` hero grid above `50rem` (`1fr` stacked below, image `order: 2` on desktop) transitioning into a `1fr 1fr` `CardGrid` with `gap: 1.5rem` and `5rem` even-column downward stagger.",
+      type: "System UI sans (`-apple-system`, `system-ui`); H1 `clamp(--sl-text-3xl, 0.25rem + 5vw, --sl-text-6xl)` (64/76.8px at 1440px, weight 600), tagline `clamp(--sl-text-base, 0.0625rem + 2vw, --sl-text-xl)`.",
+      colour:
+        "Deep charcoal dark ground (`rgb(23, 24, 28)`), single `--purple-hsl: 255, 60%, 60%` (`0.2` alpha) atmospheric gradient blooms, soft periwinkle primary pill CTA, and golden 3D starburst focal art.",
+      motion:
+        "Static zero-JS render; smooth layout reflow via CSS `clamp()` and `backdrop-filter: blur(16px)` sticky header.",
+    },
+    files: [
+      {
+        path: "docs/src/content/docs/index.mdx",
+        lines: "1-49",
+        url: "https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/docs/src/content/docs/index.mdx#L1-L49",
+      },
+      {
+        path: "packages/starlight/src/components/Hero.astro",
+        lines: "33-145",
+        url: "https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/packages/starlight/src/components/Hero.astro#L33-L145",
+      },
+      {
+        path: "packages/starlight/src/user-components/CardGrid.astro",
+        lines: "1-38",
+        url: "https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/packages/starlight/src/user-components/CardGrid.astro#L1-L38",
+      },
+      {
+        path: "docs/src/assets/landing.css",
+        lines: "1-27",
+        url: "https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/docs/src/assets/landing.css#L1-L27",
+      },
+    ],
+    deps: ["astro", "@astrojs/starlight"],
+    extractability: "clean",
+    extractabilityWhy:
+      "MIT and pure scoped CSS (under 150 lines across `Hero.astro`, `CardGrid.astro`, and `landing.css`) with zero JavaScript; translates directly to any HTML/React/Tailwind stack.",
+    strip: [
+      "Starlight logo, 3D starburst `hero-star.webp` render, and Astro brand copy",
+      "Docs search bar, locale selector, and GitHub/Discord header links",
+    ],
+    image: "/sections/starlight-docs-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/starlight-docs-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cap-sky-recorder-hero",
+    kind: "hero",
+    name: "Painterly cloud sky with interactive strike-and-swap headline",
+    site: {
+      name: "Cap",
+      repo: "CapSoftware/Cap",
+      url: "https://cap.so",
+      sha: "a3a85a7d1f93090df619d071c09b207d936f2201",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "The hero sits at the top of a rounded-24px `#EDF1F6` card band backed by `HeroSky`: a layered atmosphere combining a vertical sky gradient (`#A3BFEA -> #C8DBF4 -> #E2EAF5 -> #EDF1F6`), 8 parallax drifting WebP cloud sprites on staggered crossing durations (`175s–300s`) with negative delays so they never align, dual swaying baked light-ray sheets fanning from the top right, a breathing radial sun glow, static inline-SVG fractalNoise grain, and a 1s entrance wash that lifts off while `useInView` + `usePageVisible` pause drifting offscreen. Above the H1 sits a 3-mode pill bar (`Instant Mode`, `Studio Mode`, `Screenshot Mode`) with a floating blue cursor-arrow nudge chip (`Click me 👀`) that types itself in after 780ms. Clicking a pill runs a 4-stage choreographed slot swap on the italic serif tail of the headline (`everyone.` -> `quick shares.` / `polished videos.` / `screenshots, too.`): a horizontal strikethrough scales in over 260ms (`ht-strike`), lifts out (`ht-out`), smoothly interpolates container width over 560ms (`ht-slot`), and rises the replacement phrase in (`ht-in`). Below, a platform-detected download CTA swaps macOS/Windows/Linux glyphs and pairs with a secondary button that dispatches `ht-demo-start` and smooth-scrolls to the desktop demo.",
+    whyItWorks:
+      "Instead of forcing visitors to decode three recording modes from a feature list, the hero lets them test-drive the positioning directly inside the headline and ties it to the exact welcome-screen sky from Cap's native desktop app. Pausing cloud drift offscreen and baking the light rays to static WebP keeps GPU and LCP cost low.",
+    specs: {
+      layout:
+        "Full-bleed rounded-24px sky header (`px-5 pt-12 md:pt-[56px] pb-12 md:pb-4`), centered 1020px column with mode pill bar, H1, 660px subtitle, dual CTAs, Loom migration link, and OS icon strip above the peeking desktop demo.",
+      type: "Instrument Sans (`--font-ht-sans`) regular 60px/0.98 (`tracking-[-0.03em]`) for the main headline paired with italic Source Serif 4 (`--font-ht-serif`, `1.06em`, `tracking-[-0.025em]`) on the animated second line and Source Serif 4 light 16.5–19px body copy.",
+      colour:
+        "Sky blue `#A3BFEA` fading through `#C8DBF4` and `#E2EAF5` into `#EDF1F6` band ground, `#111111` ink, translucent white pill strip, and a beveled sky-blue gradient primary CTA (`#F5FAFE -> #E3EFFB -> #CFE2F6`) with inner top highlight.",
+      motion:
+        "Cloud tracks drift 175–300s linear infinite (paused offscreen/hidden); light rays sway 16s/21s alternate; headline slot swaps via 260ms strike -> 110ms hold -> 260ms lift -> 520ms rise; all animations disabled under `prefers-reduced-motion`.",
+    },
+    files: [
+      {
+        path: "apps/web/components/pages/HomeTwo/Hero.tsx",
+        lines: "106-256",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/Hero.tsx#L106-L256",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/HeroSky.tsx",
+        lines: "16-318",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/HeroSky.tsx#L16-L318",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/HeroHeadline.tsx",
+        lines: "21-507",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/HeroHeadline.tsx#L21-L507",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/theme.ts",
+        lines: "117-147",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/theme.ts#L117-L147",
+      },
+    ],
+    deps: ["next/font/google", "next/image", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The sky CSS, cloud track math, and strike-and-swap headline slot are pure React + CSS with zero animation libraries, though replicating the painterly sky requires swapping in your own cloud and light-ray WebP sprites.",
+    strip: [
+      "Cap brand name, mode names, and Loom importer link",
+      "Custom cloud WebP sprites (/backgrounds/clouds/*) and light-ray assets",
+      "useDownloadCta and trackEvent analytics hooks",
+    ],
+    image: "/sections/cap-sky-recorder-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 717,
+    card: "/sections/cap-sky-recorder-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cap-desktop-recorder-demo",
+    kind: "demo",
+    name: "Interactive macOS/Windows laptop simulator with reducer-driven recording flow",
+    site: {
+      name: "Cap",
+      repo: "CapSoftware/Cap",
+      url: "https://cap.so",
+      sha: "a3a85a7d1f93090df619d071c09b207d936f2201",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "`ModeWalkthrough` lazy-loads `DesktopDemo` (`next/dynamic`) on viewports `>= 768px` when reduced motion is off, and falls back to `StackedSteps` on mobile or reduced motion so server markup hydrates identically. `DesktopDemo` renders a scaled `1470×920` laptop bezel housing a `1360×850` simulated desktop (`sf.webp` wallpaper, menu bar or Windows taskbar via `DemoPlatformProvider`, desktop files, dock, and an animated `PlatformCursor`). A `useReducer` state machine walks through six product stages (`recorder -> overlay -> recording -> shared -> editor -> done`) with real interactive sub-windows (`CapRecorderWindow`, `TargetOverlayPanel`, `RecordingToolbar`, `LinkNotification`, `CapShareWindow`, `CapEditorWindow`). Platform detection even adjusts toast geometry (`WIN_NOTIFICATION_TOP` bottom-right on Windows vs. top-right banners on macOS), and visitors can take over any control mid-script.",
+    whyItWorks:
+      "For a desktop screen recorder, a static screenshot or passive video cannot convey how fast recording-to-link feels. Letting visitors click real recorder toggles, watch a link toast arrive, and scrub the editor inside a crisp OS shell proves the workflow in ten seconds without a download.",
+    specs: {
+      layout:
+        "Full-width `#modes` stage (`h-[100svh] max-h-[860px] min-h-[660px]`) centering a proportionally scaled `1470×920` laptop bezel with a `1360×850` interactive desktop canvas; degrades to a 720px single-column stack of 4 mode cards below 768px.",
+      type: "Geist (`--font-ht-geist`, deferred via `preload: false` so it never blocks hero LCP) inside the simulated macOS/Windows UI windows, paired with Instrument Sans (`clamp(30px, 3.1vw, 42px)`) on mobile fallback cards.",
+      colour:
+        "Cool `#EDF1F6` outer band with `#111111` laptop bezel, warm sunlit San Francisco wallpaper, translucent frosted white popover surfaces, and iOS/macOS blue `#0A7CFF` active switches.",
+      motion:
+        "Reducer-timed stage progression with smooth cursor interpolation between UI targets, springy window reveals, and pause-on-offscreen via `useInView` + `usePageVisible`; switches cleanly to static posters under `prefers-reduced-motion`.",
+    },
+    files: [
+      {
+        path: "apps/web/components/pages/HomeTwo/ModeWalkthrough.tsx",
+        lines: "29-221",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/ModeWalkthrough.tsx#L29-L221",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/demo/DesktopDemo.tsx",
+        lines: "50-140",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/demo/DesktopDemo.tsx#L50-L140",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/fonts.ts",
+        lines: "22-30",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/fonts.ts#L22-L30",
+      },
+    ],
+    deps: ["next/dynamic", "next/image", "lucide-react"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The shell frame and reducer stage controller are clean React, but the six inner OS/product sub-windows (`DesktopDemo.tsx` is 1,516 lines plus dedicated recorder, share, and editor window modules) are bespoke to Cap's desktop product.",
+    strip: [
+      "Cap recorder, share, and editor window components and desktop wallpaper",
+      "Cap branding icons and demo video/comment fixtures",
+      "ht-demo-start custom window event wiring",
+    ],
+    image: "/sections/cap-desktop-recorder-demo.webp",
+    imageWidth: 1200,
+    imageHeight: 717,
+    card: "/sections/cap-desktop-recorder-demo.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cap-editorial-faq",
+    kind: "faq",
+    name: "Sticky-rail editorial FAQ using zero-JS native details and plus-to-minus morph",
+    site: {
+      name: "Cap",
+      repo: "CapSoftware/Cap",
+      url: "https://cap.so",
+      sha: "a3a85a7d1f93090df619d071c09b207d936f2201",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'A server-only component (`0 B` of client JavaScript) built as an asymmetric 2-column grid (`max-w-[1100px]`, `lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]`, `lg:gap-20`). The left column pins cleanly while scrolling (`lg:sticky lg:top-28 lg:self-start`) with a tight Instrument Sans headline and a direct support mailto link. The right column maps FAQ entries onto native HTML `<details className="group border-t border-[#E1E7EE] last:border-b">` elements with `[&::-webkit-details-marker]:hidden`. Each `<summary>` renders a 32px circular `#E7EDF3` button containing two intersecting `1.5px` bars; opening the disclosure collapses the vertical bar via `group-open:scale-y-0` over 200ms, morphing `+` into `−` with pure CSS.',
+    whyItWorks:
+      "Pinning the headline and human-email escape hatch alongside a long question list keeps context visible as readers expand answers, while native `<details>` gives keyboard accessibility, search-in-page auto-opening, and zero hydration cost for free.",
+    specs: {
+      layout:
+        "Centered 1100px container (`px-5 py-20 lg:py-28`), 340px sticky left rail + flexible right accordion stack with 80px desktop column gap and `py-6` question rows.",
+      type: "Instrument Sans regular `clamp(34px, 3.9vw, 48px)` (`leading-none`, `tracking-[-0.03em]`) for the rail heading; 17–19px sans (`tracking-[-0.02em]`) questions; Source Serif 4 light 15.5px/1.6 (`max-w-[640px]`) answers.",
+      colour:
+        "`#F8FAFC` grained cream ground, `#E1E7EE` 1px row hairlines, `rgba(17,17,17,0.75)` resting questions darkening to `#111111` on hover/open, and `#E7EDF3 -> #DCE4EC` icon pills.",
+      motion:
+        "Pure CSS `transition-colors duration-200` on text/pills and `transition-transform duration-200 group-open:scale-y-0` on the vertical plus bar; no JS state or layout thrashing.",
+    },
+    files: [
+      {
+        path: "apps/web/components/pages/HomeTwo/Faq.tsx",
+        lines: "1-65",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/Faq.tsx#L1-L65",
+      },
+      {
+        path: "apps/web/components/pages/HomeTwo/theme.ts",
+        lines: "129-134",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/components/pages/HomeTwo/theme.ts#L129-L134",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "65 lines of pure server React and Tailwind CSS with zero third-party UI dependencies; drop in any `{ question, answer }[]` array.",
+    strip: [
+      "homepageCopy.faq.items copy and hello@cap.so mailto link",
+      "Optional Eyebrow component import",
+    ],
+    image: "/sections/cap-editorial-faq.webp",
+    imageWidth: 1200,
+    imageHeight: 733,
+    card: "/sections/cap-editorial-faq.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cap-editorial-footer",
+    kind: "footer",
+    name: "Six-column collapsible footer with giant bottom-arc logo watermark and compliance seals",
+    site: {
+      name: "Cap",
+      repo: "CapSoftware/Cap",
+      url: "https://cap.so",
+      sha: "a3a85a7d1f93090df619d071c09b207d936f2201",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A full-width `overflow-hidden` footer (`pt-20 pb-10`) anchors a giant `1300px` logo mark at `bottom-0 left-1/2 -translate-x-1/2 translate-y-2/3 opacity-[0.05]` so only its subtle top arc rises behind the link directory without competing with legibility. On desktop, a `260px` brand column (logo, tagline, circular bordered social buttons) sits beside five link columns (`Product`, `Additional Links`, `Cap`, `Use Cases`, `Tools`). Below `lg`, every `FooterColumn` turns into an accordion using CSS grid row interpolation (`grid-rows-[0fr]` -> `grid-rows-[1fr]`, `duration-200 ease-out`) and a rotating chevron. The bottom rule pairs circular `36px` SOC 2 / HIPAA / ISO 27001 `ComplianceSeal` trust-portal links on the left with legal links on the right.",
+    whyItWorks:
+      "Hiding 5% of an oversized geometric brand ring along the bottom fold gives a high-link-count SaaS footer distinct visual presence without adding color noise, while CSS-grid mobile accordions prevent 40+ links from creating an endless phone scroll.",
+    specs: {
+      layout:
+        "Border-top footer with `260px` left brand column + 5 link columns (`xl:gap-16`), `mt-20 pt-8` bottom compliance/legal strip; mobile collapses each column into a bordered accordion row.",
+      type: "18px semibold column headings (`text-gray-12`), 14–16px neutral links (`text-gray-10 -> hover:text-gray-12`), 14px tagline (`leading-6`), and 11px compliance caption.",
+      colour:
+        "Soft light neutral surface (`#F2F2F2`), Radix gray scale (`gray-4` hairlines, `gray-9/10/11/12` ink ladder), and 5%-opacity background mark.",
+      motion:
+        "Mobile column disclosure animates via `transition-[grid-template-rows] duration-200 ease-out` with `rotate-180` chevron; desktop hover uses `transition-colors`.",
+    },
+    files: [
+      {
+        path: "apps/web/app/(site)/Footer.tsx",
+        lines: "138-314",
+        url: "https://github.com/CapSoftware/Cap/blob/a3a85a7d1f93090df619d071c09b207d936f2201/apps/web/app/(site)/Footer.tsx#L138-L314",
+      },
+    ],
+    deps: ["next/link", "@fortawesome/free-brands-svg-icons", "@fortawesome/free-solid-svg-icons"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Self-contained single component; swap the FontAwesome social icons and Cap `Logo`/`ComplianceSeal` SVGs for any icon set.",
+    strip: [
+      "Cap logo SVG, tagline, and social URLs",
+      "SEO tool/use-case link lists and Trust Portal compliance seals",
+      "Cap Software, Inc. copyright line",
+    ],
+    image: "/sections/cap-editorial-footer.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/cap-editorial-footer.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "dokploy-live-oss-stats",
+    kind: "stats",
+    name: "Live API-hydrated four-cell OSS metrics bar with spring NumberTicker",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      "`StatsSection` seeds four OSS traction metrics (`githubStars`, `dockerDownloads`, `contributors`, `sponsors`) with safe fallback defaults so SSR never flashes zeroes, then fires three parallel client fetches (`/api/github-stars`, `/api/docker-stats`, `/api/github-contributors`) via `Promise.allSettled`. A `compact()` helper floors each figure into a clean unit (`39k+`, `17M+`, `409+`, `50+`) and feeds the integer into `NumberTicker`, which drives a `framer-motion` `useSpring` (`damping: 60, stiffness: 100`) triggered once by `useInView` and writes formatted `Intl.NumberFormat` text directly to the DOM ref to avoid React re-renders per frame. All four cells sit inside a single `border-border bg-[#0a0a0a]` 4-column bar where each cell is a full-card outbound proof link (GitHub repo, Docker Hub, contributors graph, sponsors) with a bordered 36px icon badge and top-right `ArrowUpRight` over Dokploy's scan-line `SectionBg`.",
+    whyItWorks:
+      "Turning every stat cell into a clickable external proof link (repo, Docker Hub, contributors, sponsors) paired with live-fetched counts turns vanity numbers into verifiable open-source momentum.",
+    specs: {
+      layout:
+        "Bordered dark `LandingSection` inside a 1264px dashed-rail frame; left-aligned `LandingHeading` (`max-w-2xl`) with `#fb923c` 6px square eyebrow dot above a 1->2->4 column hairline-divided bar (`mt-14`, `p-6` per cell).",
+      type: "Inter Variable (`tracking-[-0.04em]`, `4xl/5xl` heading); mono 12px uppercase `tracking-[0.14em]` eyebrow; `30–34px` medium `tabular-nums tracking-[-0.045em]` metric figures; 14px muted labels.",
+      colour:
+        "True black `#000000` page canvas, `#0a0a0a` stat strip hovering to `#111111`, `#1a1a1a`/border hairlines, `#fb923c` orange eyebrow square, crisp white figures, muted zinc labels.",
+      motion:
+        "`framer-motion` spring count-up (`damping: 60, stiffness: 100`) firing once on `useInView`, writing directly to `ref.current.textContent`; hover shifts cell background and brightens the `ArrowUpRight` icon.",
+    },
+    files: [
+      {
+        path: "apps/website/components/stats.tsx",
+        lines: "13-143",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/stats.tsx#L13-L143",
+      },
+      {
+        path: "apps/website/components/ui/number-ticker.tsx",
+        lines: "1-58",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/ui/number-ticker.tsx#L1-L58",
+      },
+      {
+        path: "apps/website/components/landing/primitives.tsx",
+        lines: "10-97",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/primitives.tsx#L10-L97",
+      },
+    ],
+    deps: ["framer-motion", "lucide-react", "clsx"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Compact React + Tailwind grid with a 58-line `NumberTicker` spring utility; replace the three `/api/*` endpoints with static props or your own telemetry route.",
+    strip: [
+      "Dokploy GitHub/Docker/Sponsor URLs and fallback counts",
+      "Humorous headline and subcopy",
+      "Site-wide `lp-lines` CSS scan-line animation class",
+    ],
+    image: "/sections/dokploy-live-oss-stats.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/dokploy-live-oss-stats.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "dokploy-dashed-faq",
+    kind: "faq",
+    name: "Dark 5/7 sticky-rail FAQ accordion inside a dashed vertical page frame",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      'Nested inside the homepage\'s continuous `1264px` dashed-border vertical rail (`border-x border-dashed border-[#1a1a1a]`), `Faqs` uses a 5/7 asymmetric CSS grid (`lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`, `gap-12`). The left column pins with `lg:sticky lg:top-24 lg:self-start` and renders `LandingHeading` with an `#818cf8` indigo 6px square eyebrow dot and mono label above a 48px tight title and GitHub/Discord fallback copy. The right column renders a single-open collapsible Radix `Accordion` (`type="single" collapsible`) with 1px horizontal dividers and right-aligned `+` disclosure triggers across 15 technical self-hosting questions.',
+    whyItWorks:
+      "Pure black ground with hairline rules and a 5:7 proportion lets a dense 15-question developer FAQ scan effortlessly without card clutter, while the sticky left rail preserves visual balance down the full height of the list.",
+    specs: {
+      layout:
+        "1264px dashed-rail container; 5fr sticky left rail (`top-24`) + 7fr single-column accordion stack (`border-t border-border`), collapsing to a single column below `lg`.",
+      type: "Inter Variable medium `4xl/5xl` (`leading-[1.05]`, `tracking-[-0.04em]`) heading; mono 12px uppercase `tracking-[0.14em]` `FAQ` eyebrow; crisp white 15–16px left-aligned question triggers.",
+      colour:
+        "`#000000` background, `#1a1a1a` dashed outer rails and row dividers, `#818cf8` indigo accent dot, `#ffffff` questions, muted grey body copy.",
+      motion:
+        "Radix Accordion height reveal (`tailwindcss-animate`) on expand/collapse with single-item `collapsible` focus management.",
+    },
+    files: [
+      {
+        path: "apps/website/components/Faqs.tsx",
+        lines: "93-122",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/Faqs.tsx#L93-L122",
+      },
+      {
+        path: "apps/website/components/landing/primitives.tsx",
+        lines: "30-97",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/landing/primitives.tsx#L30-L97",
+      },
+      {
+        path: "apps/website/src/routes/index.tsx",
+        lines: "78-83",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/src/routes/index.tsx#L78-L83",
+      },
+    ],
+    deps: ["@radix-ui/react-accordion", "lucide-react", "clsx"],
+    extractability: "clean",
+    extractabilityWhy:
+      "30-line layout wrapper around a standard shadcn/Radix Accordion and a tiny `LandingHeading` primitive.",
+    strip: [
+      "Dokploy product FAQ array and GitHub/Discord support links",
+      "Dokploy Cloud/Connect/Enterprise terminology",
+    ],
+    image: "/sections/dokploy-dashed-faq.webp",
+    imageWidth: 1200,
+    imageHeight: 733,
+    card: "/sections/dokploy-dashed-faq.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "dokploy-cargo-ship-cta",
+    kind: "cta",
+    name: "Interactive SVG container-ship CTA on triple looping ocean waves with cursor spotlight",
+    site: {
+      name: "Dokploy",
+      repo: "Dokploy/website",
+      url: "https://dokploy.com",
+      sha: "cd469e1f593d37f3fe6add2778565f82613507f2",
+      licence: "MIT",
+    },
+    technique:
+      'The upper half centers a crisp Inter Variable closing headline (`text-4xl sm:text-6xl tracking-[-0.045em]`), concise description, and high-contrast white pill button (`Create an account >`) over `pb-[480px]` of breathing room. Filling the bottom `460px` is a full-bleed interactive maritime stage (`lp-sea`, `role="button"`, keyboard Enter/Space accessible): an oversized `clamp(120px, 19vw, 280px)` `#3a4052` ghosted `Dokploy` wordmark sits behind three `200%`-wide looping quadratic-Bezier SVG wave layers (`#1f2738` to `#323e58`) and a hand-coded SVG cargo ship stamped with the Dokploy whale emblem and four staggered CSS smoke puffs (`lp-puff`). Every click or Enter keystroke calls `addBox()`, stacking another corrugated steel shipping container (styled via CSS `repeating-linear-gradient` ribs in 7 slate/navy `BOX_COLORS`) onto the ship\'s 7-column deck, while `onMouseMove` updates `--mx`, `--my`, and `--lr: 340px` inside `requestAnimationFrame` to steer a halftone spotlight across the sea.',
+    whyItWorks:
+      "A container-deployment PaaS closing its homepage with a clickable container ship that literally lets you stack another container onto the deck turns a generic final CTA into a playful, brand-native signature moment.",
+    specs: {
+      layout:
+        "Full-bleed dark closing band (`border-t border-border px-4 pt-28 sm:pt-36 pb-[480px]`); centered `max-w-3xl` copy block above an absolute `h-[460px]` bottom maritime stage.",
+      type: "Inter Variable medium `36–60px` (`tracking-[-0.045em]`, `leading-[1.02]`) heading; 16–18px muted copy; `clamp(120px, 19vw, 280px)` semibold (`tracking-[-0.06em]`) background wordmark.",
+      colour:
+        "`#000000` top ground blending into slate-navy ocean waves (`#1f2738 -> #323e58`), `#3a4052` ghosted wordmark, `#eef0f4` / `#4f5668` hull, muted blue-slate containers, and a solid white `#ffffff` primary CTA.",
+      motion:
+        "Three continuous horizontal SVG wave loops, 4 staggered smoke-puff rises (`0s / -0.9s / -1.8s / -2.7s`), `rAF`-throttled cursor spotlight (`--lr: 340px`), and staggered container drop-ins (`i * 0.06s`) on load and click.",
+    },
+    files: [
+      {
+        path: "apps/website/components/CallToAction.tsx",
+        lines: "7-160",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/CallToAction.tsx#L7-L160",
+      },
+      {
+        path: "apps/website/components/CallToAction.tsx",
+        lines: "570-698",
+        url: "https://github.com/Dokploy/website/blob/cd469e1f593d37f3fe6add2778565f82613507f2/apps/website/components/CallToAction.tsx#L570-L698",
+      },
+    ],
+    deps: ["lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Pure React, inline SVG, and CSS keyframes with zero canvas or animation dependencies, though the `lp-cta`/`lp-halftone`/`lp-wv`/`lp-puff` keyframe styles live in the site's global stylesheet and the cargo ship illustration is specific to container tooling.",
+    strip: [
+      "Dokploy wordmark, whale SVG path, and Dokploy Cloud copy/register URL",
+      "Container ship SVG artwork if adapting for a non-shipping domain",
+    ],
+    image: "/sections/dokploy-cargo-ship-cta.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/dokploy-cargo-ship-cta.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kestra-how-it-works-story",
+    kind: "scroll-story",
+    name: "Intersection-triggered three-act workflow story with timed progress rail and live YAML/Git/CI stage",
+    site: {
+      name: "Kestra",
+      repo: "kestra-io/docs",
+      url: "https://kestra.io",
+      sha: "eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "An `IntersectionObserver` (`threshold: 0.35`) triggers an auto-advancing three-act product narrative (`Declare` -> `Connect` -> `Run and govern`) without hijacking page scroll. Three equal horizontal step buttons sit beneath animated top progress bars (`--dur: ${STEP_MS}ms`, toggled via `.timed`) and drive `body.dataset.at` (`0`, `1`, `2`) on a shared showcase stage below: Act 0 choreographs a central syntax-highlighted YAML workflow (`nightly_close`) flanked by a staggered `Versioned in Git` commit/review card and a `CI/CD Deployed` checklist (`[data-on]` timers); Act 1 draws dynamic connector links (`drawLinks()`) between the 4 tasks used in the flow and a 26-plugin catalog crowd (`3,100+` live-fetched count); Act 2 plays a button press and steps each task (`extract`, `approve`, `post_to_erp`) through live execution states and timestamped logs. Clicking any step disables auto-advance and jumps cleanly to that act.",
+    whyItWorks:
+      "Using an intersection-triggered multi-act stage with a real, concrete `nightly_close` finance workflow shows code, Git review, CI/CD, plugins, and runtime governance as one continuous story rather than three disconnected feature blurbs.",
+    specs: {
+      layout:
+        "Full-bleed dark `#18181c` band (`h: 1225px`) with split header (`How it works` left, 3-line lead right), 3-column bordered step selector strip, and a 3-column animated stage (`Git card | YAML editor | CI/CD card`) framed by decorative `PixelEdges` clusters.",
+      type: "Mona Sans semibold display heading and 16px body copy, paired with monospace numbered YAML code (`1–20`), commit SHAs (`a3f9c2`), and execution timestamps (`02:00:02.104`).",
+      colour:
+        "Deep charcoal `#18181c` ground, `#21212a` elevated card panels, `#8405ff`/`#a855f7` Kestra violet progress bar and subtle pixel accents, and emerald green `#22c55e` deployed/approved checkmarks.",
+      motion:
+        "CSS progress-bar fill synchronized to `STEP_MS` per act; staggered `[data-on]` element reveals and timed task-status transitions (`created -> running -> paused -> success`); pauses automatically when scrolled out of view and honors `prefers-reduced-motion`.",
+    },
+    files: [
+      {
+        path: "src/components/home/HowItWorks.astro",
+        lines: "11-125",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/HowItWorks.astro#L11-L125",
+      },
+      {
+        path: "src/components/home/HowItWorks.astro",
+        lines: "706-785",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/HowItWorks.astro#L706-L785",
+      },
+    ],
+    deps: ["astro", "astro-icon"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The 3-act `IntersectionObserver` state machine, progress-bar stepper, and `[data-on]` timed reveal pattern are framework-agnostic vanilla TypeScript (~80 lines), while the three inner YAML/plugin/Gantt scenes are tailored to workflow orchestration.",
+    strip: [
+      "Kestra YAML syntax fixture, plugin catalog count API, and nightly_close log entries",
+      "PixelEdges brand corner motifs and Kestra logo mark",
+    ],
+    image: "/sections/kestra-how-it-works-story.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kestra-how-it-works-story.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kestra-production-testimonials",
+    kind: "testimonials",
+    name: "Four-tab progress-bar customer proof switcher pairing big metrics with photography",
+    site: {
+      name: "Kestra",
+      repo: "kestra-io/docs",
+      url: "https://kestra.io",
+      sha: "eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6",
+      licence: "Apache-2.0",
+    },
+    technique:
+      '`Customers.astro` builds an accessible WAI-ARIA `role="tablist"` across four enterprise logos (`Apple`, `JPMorgan Chase`, `Amdocs`, `FILA`), normalizing raw SVG logos to monochrome via `flat()` and height-matching each mark with `--logo-height`. Each tab carries a top progress bar (`.bar`) driven by a 6000ms auto-rotation timer (`TURN_MS = 6000`) started only while the section is 35% visible via `IntersectionObserver`. Crucially, clicking, arrow-key navigating (`ArrowLeft`/`ArrowRight`/`Home`/`End`), or moving keyboard focus anywhere inside the section (`focusin`) permanently calls `takeOver()` so auto-rotation never yanks a story away from a reader. Below the logo rail, the active panel splits 50/50 between an industry eyebrow, a bold lead proof metric (`200 ML engineers on Kestra`, `Billions`, `Days -> hours`, `2.5M`), a violet quotation mark + customer quote, and full-bleed customer photography.',
+    whyItWorks:
+      "Leading every testimonial tab with a concrete scale metric (`200 ML engineers`, `2.5M executions/month`) above the quote anchors enterprise credibility instantly, while pausing auto-rotation on `focusin` shows real accessibility craft.",
+    specs: {
+      layout:
+        "Full-width dark container (`container-xl`) with 2-line display header, 4-column equal-width bordered logo tab strip, and a 50/50 split stage (left stat + quote card, right full-bleed customer photograph).",
+      type: "Mona Sans semibold white headline paired with muted secondary sub-headline; uppercase 11px tracked industry eyebrow (`AI / ML`); large bold numeric stat (`200`) beside light metric label; 18–20px customer quote.",
+      colour:
+        "Dark `#18181c` ground, subtle `#232334` active tab wash with crisp white top progress line, `#a855f7`/`#8405ff` violet quotation mark glyph, monochrome white/grey customer marks.",
+      motion:
+        "6000ms linear CSS progress bar across the active tab's top edge when `inView` and not reduced-motion; instant tab/panel swap with full keyboard roving `tabindex` (`0` / `-1`).",
+    },
+    files: [
+      {
+        path: "src/components/home/Customers.astro",
+        lines: "44-140",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/Customers.astro#L44-L140",
+      },
+      {
+        path: "src/components/home/Customers.astro",
+        lines: "240-330",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/Customers.astro#L240-L330",
+      },
+    ],
+    deps: ["astro", "astro-icon"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Zero external JS libraries: the entire ARIA tablist, `IntersectionObserver`, `focusin` pause, and keyboard navigation live in 85 lines of vanilla TypeScript inside one Astro file.",
+    strip: [
+      "Apple, JPMorgan Chase, Amdocs, and FILA logos, photos, quotes, and case-study collection links",
+      "PixelEdges decorative borders",
+    ],
+    image: "/sections/kestra-production-testimonials.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kestra-production-testimonials.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kestra-three-ways-cta",
+    kind: "cta",
+    name: "Three-tier translucent edition CTA over hover-reactive 2D canvas pixel rocket",
+    site: {
+      name: "Kestra",
+      repo: "kestra-io/docs",
+      url: "https://kestra.io",
+      sha: "eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6",
+      licence: "Apache-2.0",
+    },
+    technique:
+      '`RunKestra.astro` layers a three-column translucent dark edition strip (`Kestra Core`, `Kestra Cloud`, `Kestra Enterprise`) over a full-bleed 2D `<canvas class="sky" data-rocket>` scene. The script (`flyRocket()`) draws a three-depth parallax twinkling pixel starfield drifting opposite the rocket\'s `-29°` heading, optional drifting pixel clouds, and a pixel-art rocket (`HULL`, `HEART`, `SPRITE` from `rocket.ts`) with an offscreen-composited linear-gradient thruster plume (`globalCompositeOperation = "destination-in"`). Hovering any of the three edition cards smoothly interpolates `mix.cloud` and `mix.power` (`blend(..., dt * 5)`), shifting the canvas backdrop glow, star speed, cloud visibility, and plume palette (`core` violet, `cloud` cyan-blue, `power` white-violet). Under `prefers-reduced-motion: reduce`, `still` freezes the scene cleanly on a single crisp frame.',
+    whyItWorks:
+      "Separating open-source self-hosted, managed cloud, and enterprise demo paths into one translucent triptych removes CTA ambiguity at the bottom of the page, while the hover-reactive canvas rocket rewards exploration without obscuring copy contrast.",
+    specs: {
+      layout:
+        "Full-bleed dark closing stage (`container-xl`) with left-aligned `Three ways to run Kestra` heading + lead above a unified 3-column bordered dark-glass panel (`--editions: 3`) and a bottom `Find the edition that fits your team ->` link.",
+      type: "Mona Sans semibold display title, 16px muted lead, 18px edition titles, 11px pill badges (`Open Source`, `Early Access`), and 14px concise tier summaries.",
+      colour:
+        "Deep space `#0d0d14` canvas, translucent dark bordered cards, `#8405ff` solid violet CTA on the featured Enterprise tier vs. subtle ghost buttons on Core/Cloud, and violet/magenta/blue pixel-art rocket highlights (`#5c54ff`, `#ff04fe`, `#60aaff`).",
+      motion:
+        "60fps 2D Canvas starfield parallax (`[5, 14, 34]` depth speeds), twinkling cross-stars, and eased hover-driven plume/cloud/speed blending (`dt * 5`); renders a static single frame under `prefers-reduced-motion`.",
+    },
+    files: [
+      {
+        path: "src/components/home/RunKestra.astro",
+        lines: "42-145",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/RunKestra.astro#L42-L145",
+      },
+      {
+        path: "src/components/home/RunKestra.astro",
+        lines: "244-360",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/RunKestra.astro#L244-L360",
+      },
+      {
+        path: "src/components/home/rocket.ts",
+        lines: null,
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/home/rocket.ts",
+      },
+    ],
+    deps: ["astro"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Zero runtime dependencies beyond the native HTML5 2D Canvas API; the edition card strip and starfield/rocket renderer are completely self-contained across `RunKestra.astro` and `rocket.ts`.",
+    strip: [
+      "Kestra Core/Cloud/Enterprise tier copy, links, and badges",
+      "Pixel-art rocket sprite matrix in rocket.ts if replacing with another motif",
+    ],
+    image: "/sections/kestra-three-ways-cta.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kestra-three-ways-cta.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kestra-footer",
+    kind: "footer",
+    name: "Dark seven-column footer with newsletter strip, compliance badges, and inline theme pill",
+    site: {
+      name: "Kestra",
+      repo: "kestra-io/docs",
+      url: "https://kestra.io",
+      sha: "eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Structured in three horizontal bands separated by `1px solid var(--ks-border-primary)` rules inside `container-xl`: (1) a top `.newsletter-section` flex bar pairing a lazily hydrated Vue `FooterSubscriptionBox` (`client:visible` inline email input + Subscribe button) on the left with AICPA SOC 2 and GDPR `Certifications` seals on the right; (2) a main 12-column Bootstrap grid giving `col-lg-3` to the Kestra wordmark, short positioning tagline, 7 social icon links, and a slotted 3-way `ThemeSwitcher` pill (`light` / `dark` / `system`), beside `col-lg-9` distributing six auto-sized link groups (`Get Started`, `Learn`, `Resources`, `Industries`, `Community`, `Company` with an inline crimson `Hiring!` badge); and (3) a compact legal baseline.",
+    whyItWorks:
+      "Separating newsletter capture and security certifications into their own hairline top band keeps the six link columns scannable, while surfacing a three-state theme toggle directly beneath the social icons gives docs-heavy visitors an immediate preference control.",
+    specs: {
+      layout:
+        "Border-top dark footer (`container-xl`) with 3 stacked hairline-separated zones: newsletter + badges header, 3:9 brand-and-6-column link body, and slim copyright/privacy bar.",
+      type: "Mona Sans; 18px semibold newsletter heading, 11–12px uppercase column headers, 13–14px muted links, and 12px (`$font-size-xs`) legal baseline.",
+      colour:
+        "`var(--ks-background-body)` (`#18181c`), hairline `var(--ks-border-primary)` rules, bright white headings, muted grey link ink, vivid red `Hiring!` pill badge, and blue AICPA/GDPR certification seals.",
+      motion:
+        "Islands-hydrated (`client:visible`) newsletter form only ships JS when scrolled into view; hover color shifts on links and instant theme-pill switching.",
+    },
+    files: [
+      {
+        path: "src/components/layout/Footer.astro",
+        lines: "18-200",
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/layout/Footer.astro#L18-L200",
+      },
+      {
+        path: "src/components/layout/ThemeSwitcher.astro",
+        lines: null,
+        url: "https://github.com/kestra-io/docs/blob/eeb0c9338e69f9217d0cdbbc5f4903bedf42f0b6/src/components/layout/ThemeSwitcher.astro",
+      },
+    ],
+    deps: ["astro", "vue"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Standard semantic HTML/CSS footer driven by a static `FOOTER_SECTIONS` array; the newsletter form and theme switcher are isolated subcomponents easy to swap for plain HTML or React.",
+    strip: [
+      "Kestra logo, tagline, social links, and 6-column sitemap",
+      "AICPA SOC 2 and GDPR certification badges",
+      "Kestra Technologies copyright and legal links",
+    ],
+    image: "/sections/kestra-footer.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kestra-footer.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "keystatic-split-cta",
+    kind: "cta",
+    name: "Full-bleed 50/50 split CTA pairing a plain newsletter panel with pastel SVG ribbons",
+    site: {
+      name: "Keystatic",
+      repo: "Thinkmill/keystatic",
+      url: "https://keystatic.com",
+      sha: "2c907948dda41dbe3a60a90a77848fd73b0c8985",
+      licence: "MIT",
+    },
+    technique:
+      "The homepage composes `<MailingList />` and `<CallToAction />` inside a full-bleed `grid sm:grid-cols-2` closing band right above the minimal footer. Both halves mirror each other's inner column alignment (`justify-self-end sm:max-w-lg` on the left vs. `sm:max-w-lg` on the right) so content stays aligned to the page's central reading measure while each half's surface bleeds cleanly to the viewport edge. The left half stays utilitarian white (`bg-sand-1`) for the email input and dual newsletter checkboxes; the right half layers three `226px`-stroke diagonal pastel linear-gradient SVG paths (`#AADEE6 -> #F3C6E2`, `#FFF8BB -> #D7CFF9`) beneath a `bg-pattern-texture opacity-80 mix-blend-overlay` paper grain to frame an open-source GitHub Discussions invite whose icon-to-label gap expands from `gap-4` to `gap-6` on hover.",
+    whyItWorks:
+      "Splitting passive updates (newsletter) and active community participation (GitHub Discussions) into two equal-weight, edge-to-edge halves—one calm white, one textured pastel geometry—creates clear visual contrast while keeping both forms aligned to the central grid.",
+    specs: {
+      layout:
+        "Full-bleed `grid sm:grid-cols-2` band with mirrored `sm:max-w-lg` inner columns (`px-8 lg:px-16 py-16`) sitting directly above a centered `max-w-5xl` minimal footer.",
+      type: "Inter; 20px medium (`text-xl font-medium`) panel headings and 14px (`text-sm text-sand-12`) body and form copy.",
+      colour:
+        "Left half `#FFFFFF`/`sand-1` with stark black checkbox and crisp bordered input; right half `sand-2` with layered pastel butter-yellow `#FFF8BB`, lilac `#D7CFF9`, sky `#AADEE6`, and blush `#F3C6E2` diagonal SVG ribbons under `mix-blend-overlay` grain.",
+      motion:
+        "Static architectural geometry; the GitHub Discussions link uses `transition-all duration-150 hover:gap-6` to nudge the label subtly away from the GitHub mark on hover.",
+    },
+    files: [
+      {
+        path: "docs/src/app/(public)/page.tsx",
+        lines: "20-26",
+        url: "https://github.com/Thinkmill/keystatic/blob/2c907948dda41dbe3a60a90a77848fd73b0c8985/docs/src/app/(public)/page.tsx#L20-L26",
+      },
+      {
+        path: "docs/src/components/mailing-list.tsx",
+        lines: "1-30",
+        url: "https://github.com/Thinkmill/keystatic/blob/2c907948dda41dbe3a60a90a77848fd73b0c8985/docs/src/components/mailing-list.tsx#L1-L30",
+      },
+      {
+        path: "docs/src/components/call-to-action.tsx",
+        lines: "1-122",
+        url: "https://github.com/Thinkmill/keystatic/blob/2c907948dda41dbe3a60a90a77848fd73b0c8985/docs/src/components/call-to-action.tsx#L1-L122",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "Zero external dependencies—just two small Tailwind components, an inline 3-path SVG backdrop, and a noise overlay.",
+    strip: [
+      "Keystatic and Thinkmill Labs branding, copy, and GitHub Discussions URL",
+      "Newsletter form submission handler and newsletter checkboxes",
+    ],
+    image: "/sections/keystatic-split-cta.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/keystatic-split-cta.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "blocknote-serif-editor-hero",
+    kind: "hero",
+    name: "Serif headline beside a perspective-tilted browser-chrome editor",
+    site: {
+      name: "BlockNote",
+      repo: "TypeCellOS/BlockNote",
+      url: "https://www.blocknotejs.org",
+      sha: "bce63d7e2f71d0e4f31993a3255579a17a0db443",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "A two-column `lg:grid-cols-2` hero on a warm `#fdfbf7` paper ground pairs a 72px `font-serif` headline (`leading-[1.05] tracking-tight text-balance`) with a cycling TextLoop pill badge. The right column wraps a fake browser window (traffic-light dots, centred URL pill) in a `perspective: 1000px` container and applies `rotateY(-10deg) rotateX(2deg)` at ≥1024px, so the editor recording leans toward the copy. It scales to 1.02 on hover inside a `prefers-reduced-motion: no-preference` query and carries a purple-tinted `shadow-2xl shadow-purple-200/50`.",
+    whyItWorks:
+      "The editorial serif against warm off-white reads like a writing tool rather than a dev library. The slight 3D yaw gives the product shot depth without a gimmicky mockup.",
+    specs: {
+      layout: "2-col grid, max-w-7xl, py-24, gap-20; visual column 85% width, aspect-[4/3]",
+      type: "Serif display 72px/1.05 with text-balance; light 20px stone-600 lede; 11px uppercase tracking-widest badge",
+      colour: "Warm paper #fdfbf7, stone neutrals, purple-200 accents and purple-tinted shadow",
+      motion:
+        "TextLoop badge rotates every 5s; hero card scale 1.02 on hover (500ms); CSS 3D tilt only at lg",
+      responsive: "Stacks to one column below lg and drops the 3D transform",
+    },
+    files: [
+      {
+        path: "docs/app/(home)/_components/Hero.tsx",
+        lines: "1-69",
+        url: "https://github.com/TypeCellOS/BlockNote/blob/bce63d7e2f71d0e4f31993a3255579a17a0db443/docs/app/(home)/_components/Hero.tsx#L1-L69",
+      },
+      {
+        path: "docs/app/(home)/_components/HeroVideo.tsx",
+        lines: "1-63",
+        url: "https://github.com/TypeCellOS/BlockNote/blob/bce63d7e2f71d0e4f31993a3255579a17a0db443/docs/app/(home)/_components/HeroVideo.tsx#L1-L63",
+      },
+    ],
+    deps: ["tailwindcss", "next", "fumadocs-ui"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Pure Tailwind + one inline <style> block; only the TextLoop and EditorVideo clip are local helpers.",
+    strip: ["BlockNote copy and badges", "Editor demo video/poster", "Link targets"],
+    image: "/sections/blocknote-serif-editor-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 633,
+    card: "/sections/blocknote-serif-editor-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "blocknote-open-source-pillars",
+    kind: "cta",
+    name: "Serif manifesto band over an SVG grid with three outlined pillar cards",
+    site: {
+      name: "BlockNote",
+      repo: "TypeCellOS/BlockNote",
+      url: "https://www.blocknotejs.org",
+      sha: "bce63d7e2f71d0e4f31993a3255579a17a0db443",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "A `bg-stone-900` section lays an inline SVG `<pattern>` of 40px grid lines (`M 40 0 L 0 0 0 40`) across the whole band at `opacity-10`. A centred serif `text-5xl` headline and a `max-w-3xl` stone-300 paragraph sit above it. Three `rounded-xl border-stone-700 bg-stone-800/50` cards with emoji glyphs, white semibold titles and stone-400 body copy form a `lg:grid-cols-3` row. A single solid white pill CTA closes the band.",
+    whyItWorks:
+      "A dark band with editorial serif type breaks the light page rhythm and gives the values statement weight, and the faint grid reads as blueprint texture rather than decoration.",
+    specs: {
+      layout: "Centred stack, max-w-6xl, py-24; 3-col card grid gap-6",
+      type: "Serif 48px headline, 18px relaxed lede, 14px card body",
+      colour: "stone-900 ground, stone-800/50 cards, stone-700 borders, white CTA",
+      motion: "None besides CTA hover bg shift",
+      responsive: "1 → 2 → 3 columns (md, lg)",
+    },
+    files: [
+      {
+        path: "docs/app/(home)/_components/OpenSource.tsx",
+        lines: "43-126",
+        url: "https://github.com/TypeCellOS/BlockNote/blob/bce63d7e2f71d0e4f31993a3255579a17a0db443/docs/app/(home)/_components/OpenSource.tsx#L43-L126",
+      },
+    ],
+    deps: ["tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy: "Static markup with an inline SVG pattern; no runtime deps.",
+    strip: ["BlockNote mission copy", "Pillar text and emoji", "GitHub link"],
+    image: "/sections/blocknote-open-source-pillars.webp",
+    imageWidth: 1200,
+    imageHeight: 645,
+    card: "/sections/blocknote-open-source-pillars.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "blocknote-block-palette-grid",
+    kind: "features",
+    name: "Six-column block-type palette with lift-and-tint hover tiles",
+    site: {
+      name: "BlockNote",
+      repo: "TypeCellOS/BlockNote",
+      url: "https://www.blocknotejs.org",
+      sha: "bce63d7e2f71d0e4f31993a3255579a17a0db443",
+      licence: "MPL-2.0",
+    },
+    technique:
+      "A `py-32` section with three blurred colour orbs (purple top-right, amber bottom-left, a 500px purple→blue centre glow, all `blur-3xl`) frames a centred serif `md:text-6xl` heading under a frosted 64px emoji badge. Below, a `grid-cols-2 md:grid-cols-4 lg:grid-cols-6` grid of BlockCatalogItem tiles each holds a 36px icon well and a label. On hover a tile lifts `-translate-y-1`, fades in a `from-transparent to-purple-50/50` overlay and scales/tints the icon well purple, all at 300ms.",
+    whyItWorks:
+      "It turns a dry list of supported block types into a tactile palette that previews the editor's slash menu, and the soft orbs keep the light page from feeling flat.",
+    specs: {
+      layout: "Centred header + 6-col tile grid, max-w-7xl, gap-3",
+      type: "Serif 60px heading, light 20px lede, 12px medium tile labels",
+      colour: "Off-white gradient ground with purple-100/amber-100 blurred orbs; purple hover tint",
+      motion:
+        "Hover: tile translateY(-4px) + shadow-xl purple/10, icon scale-110, gradient overlay fade (300ms, motion-safe)",
+      responsive: "2 → 4 → 6 columns",
+    },
+    files: [
+      {
+        path: "docs/app/(home)/_components/BlockCatalog.tsx",
+        lines: "21-108",
+        url: "https://github.com/TypeCellOS/BlockNote/blob/bce63d7e2f71d0e4f31993a3255579a17a0db443/docs/app/(home)/_components/BlockCatalog.tsx#L21-L108",
+      },
+    ],
+    deps: ["tailwindcss", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy: "Single file of Tailwind and lucide icons.",
+    strip: ["Block names", "BlockNote copy", "Puzzle emoji badge"],
+    image: "/sections/blocknote-block-palette-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 740,
+    card: "/sections/blocknote-block-palette-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cult-ui-dithered-marquee-hero",
+    kind: "hero",
+    name: "Left-aligned pixel-font hero above a dithered squircle stage with a preview marquee",
+    site: {
+      name: "Cult UI",
+      repo: "nolly-studio/cult-ui",
+      url: "https://www.cult-ui.com",
+      sha: "d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
+      licence: "MIT",
+    },
+    technique:
+      "The copy stack is left-aligned (`items-start text-start`): a soft-shadow chip, then an H1 that mixes the sans 'Shadcn,' with a `font-pixel-square` PixelPhrase for 'expanded', then a two-tone description and an ink pill CTA. Below sits a `corner-squircle rounded-[2rem]` card whose background is a static `@paper-design/shaders-react` Dithering shader (4x4 Bayer, swirl, `pxSize 3`, `opacity-[0.14]`, inverted in dark mode). Over it runs a duplicated-track CSS marquee of 16:10 component preview tiles, edge-faded with a `linear-gradient` mask-image. It pauses on hover/focus and falls back to a static 3-up grid under `motion-reduce`.",
+    whyItWorks:
+      "The pixel-type accent and dithered texture give a shadcn registry a printed, crafted identity. The marquee shows breadth without a wall of cards.",
+    specs: {
+      layout: "max-w-6xl; left copy stack max-w-2xl over a full-width squircle stage",
+      type: "Sans display + pixel-square display accent; two-tone lead/body description",
+      colour: "Neutral card on canvas, 14% black dither texture, soft layered shadows",
+      motion:
+        "60s infinite marquee via --duration/--gap vars, pause on hover/focus-within; static shader (speed 0)",
+      responsive: "Tiles 288→320px; reduced-motion swaps marquee for a 3-col grid",
+    },
+    files: [
+      {
+        path: "apps/www/components/landing/home-hero.tsx",
+        lines: "95-203",
+        url: "https://github.com/nolly-studio/cult-ui/blob/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2/apps/www/components/landing/home-hero.tsx#L95-L203",
+      },
+      {
+        path: "apps/www/components/landing/home-hero-artwork.tsx",
+        lines: "1-23",
+        url: "https://github.com/nolly-studio/cult-ui/blob/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2/apps/www/components/landing/home-hero-artwork.tsx#L1-L23",
+      },
+      {
+        path: "apps/www/components/section-heading.tsx",
+        lines: "47-55",
+        url: "https://github.com/nolly-studio/cult-ui/blob/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2/apps/www/components/section-heading.tsx#L47-L55",
+      },
+    ],
+    deps: ["tailwindcss", "next", "@paper-design/shaders-react", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Needs the WebGL dithering shader, a pixel webfont, the corner-squircle utility and animate-marquee keyframes.",
+    strip: ["Cult UI logo and counts", "Component preview PNGs", "AI SDK Agents link"],
+    image: "/sections/cult-ui-dithered-marquee-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/cult-ui-dithered-marquee-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cult-ui-shift-card-demo",
+    kind: "demo",
+    name: "Live hover-to-expand shift card on a squircle stage",
+    site: {
+      name: "Cult UI",
+      repo: "nolly-studio/cult-ui",
+      url: "https://www.cult-ui.com",
+      sha: "d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
+      licence: "MIT",
+    },
+    technique:
+      "LiveDemoSection pairs a kicker/title/lead SectionHeader (with an outline pill action on the right) with a `corner-squircle` card that mounts the real ShiftCard. The card is a `motion.div` with a multi-layer hairline shadow stack that rises in from `y: 20`, scales to 1.02 on hover, and toggles `isHovered` on mouse/tap. AnimatePresence swaps the middle and top content, while ShiftCardContent animates its height from 38px to 194px (`circIn`, 0.3s, 0.1s delay) so the bottom panel slides up over the art.",
+    whyItWorks:
+      "Putting a real interactive component on the landing page, framed like a museum plinth, lets visitors feel the motion quality instead of reading about it.",
+    specs: {
+      layout: "Header row (title left, action right) above a centred stage card",
+      type: "Sans section title with muted kicker and lead",
+      colour: "Neutral card on canvas, inset-highlight + 1px ring shadow layers",
+      motion:
+        "Framer Motion: enter y20→0, hover scale 1.02, height 38→194 circIn, AnimatePresence swaps",
+      responsive: "Card width 280→300px; stage padding 40→56px",
+    },
+    files: [
+      {
+        path: "apps/www/components/landing/live-demo-section.tsx",
+        lines: "1-36",
+        url: "https://github.com/nolly-studio/cult-ui/blob/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2/apps/www/components/landing/live-demo-section.tsx#L1-L36",
+      },
+      {
+        path: "apps/www/registry/default/ui/shift-card.tsx",
+        lines: "30-135",
+        url: "https://github.com/nolly-studio/cult-ui/blob/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2/apps/www/registry/default/ui/shift-card.tsx#L30-L135",
+      },
+    ],
+    deps: ["tailwindcss", "motion", "next"],
+    extractability: "clean",
+    extractabilityWhy: "One registry component on motion/react plus Tailwind shadows.",
+    strip: ["Demo card artwork", "Section copy", "Docs link"],
+    image: "/sections/cult-ui-shift-card-demo.webp",
+    imageWidth: 1200,
+    imageHeight: 667,
+    card: "/sections/cult-ui-shift-card-demo.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kibo-composable-component-bento",
+    kind: "bento",
+    name: "Three-column bento of live, working component demos",
+    site: {
+      name: "Kibo UI",
+      repo: "haydenbleasel/kibo",
+      url: "https://www.kibo-ui.com",
+      sha: "3d63cdb15b79d972e3dc38a10997987672f9b263",
+      licence: "MIT",
+    },
+    technique:
+      "Components renders a header row (H2 + balanced muted lede on the left, primary Button on the right, `md:flex-row justify-between`) above a `sm:grid-cols-2 xl:grid-cols-3` grid. Each ExampleCard is a `rounded-lg bg-secondary p-8` tile whose title row resolves its lucide icon by name from the docs frontmatter (`icons[icon]`), followed by a `text-balance` description. Under that the actual component (color picker, image zoom, QR code, code block, dropzone, marquee) mounts live, not as a screenshot.",
+    whyItWorks:
+      "Every cell is a working widget, so the grid is both a showcase and a proof of quality. The uniform grey tiles let wildly different components sit in one calm rhythm.",
+    specs: {
+      layout: "Header row + 3-col equal-height grid, gap-4",
+      type: "Semibold 30px H2, 18px muted lede, medium 16px card titles",
+      colour: "Neutral secondary tiles on white, colour only from the demos themselves",
+      motion: "Interactive demos only (picker drag, zoom, marquee scroll)",
+      responsive: "1 → 2 → 3 columns",
+    },
+    files: [
+      {
+        path: "apps/docs/app/(docs)/[[...slug]]/(home)/components/components.tsx",
+        lines: "35-206",
+        url: "https://github.com/haydenbleasel/kibo/blob/3d63cdb15b79d972e3dc38a10997987672f9b263/apps/docs/app/(docs)/[[...slug]]/(home)/components/components.tsx#L35-L206",
+      },
+    ],
+    deps: ["tailwindcss", "lucide-react", "next", "shadcn/ui"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The tile shell is trivial, but the live demos depend on Kibo's own registry packages and Fumadocs source.",
+    strip: ["Kibo component demos", "Unsplash photo", "Docs frontmatter lookups"],
+    image: "/sections/kibo-composable-component-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kibo-composable-component-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "kibo-tweet-masonry-wall",
+    kind: "testimonials",
+    name: "Sticky heading beside a CSS-columns masonry of real embedded tweets",
+    site: {
+      name: "Kibo UI",
+      repo: "haydenbleasel/kibo",
+      url: "https://www.kibo-ui.com",
+      sha: "3d63cdb15b79d972e3dc38a10997987672f9b263",
+      licence: "MIT",
+    },
+    technique:
+      "A `lg:grid-cols-3` grid puts a `sticky top-24` H2 and balanced lede in the first column. The other two columns are a single `lg:col-span-2 lg:columns-2` container, so tweet cards flow into a natural masonry without JS. Each tweet is fetched server-side with `react-tweet/api` getTweet, wrapped in `unstable_cache` with a 24h revalidate, and rendered as `EmbeddedTweet` inside Suspense with a TweetSkeleton fallback. An arbitrary selector `[&_.react-tweet-theme]:mt-0!` strips the default card margin.",
+    whyItWorks:
+      "Real, attributable tweets at native fidelity beat paraphrased quotes. The sticky title keeps context while the wall scrolls past.",
+    specs: {
+      layout: "3-col grid: sticky title column + 2-col CSS columns masonry",
+      type: "Semibold 30px H2, 18px balanced muted lede; native tweet typography",
+      colour: "White ground, react-tweet light theme cards",
+      motion: "None; sticky positioning on scroll",
+      responsive: "Single column below lg; columns collapse to 1",
+    },
+    files: [
+      {
+        path: "apps/docs/app/(docs)/[[...slug]]/(home)/components/tweets.tsx",
+        lines: "1-70",
+        url: "https://github.com/haydenbleasel/kibo/blob/3d63cdb15b79d972e3dc38a10997987672f9b263/apps/docs/app/(docs)/[[...slug]]/(home)/components/tweets.tsx#L1-L70",
+      },
+    ],
+    deps: ["react-tweet", "next", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy: "Only react-tweet plus Next's unstable_cache; swap the ID list.",
+    strip: ["Tweet IDs", "Kibo heading copy"],
+    image: "/sections/kibo-tweet-masonry-wall.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/kibo-tweet-masonry-wall.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "nextra-gradient-feature-bento",
+    kind: "bento",
+    name: "Rounded 3-col bento with gradient image cards and staggered fade-in",
+    site: {
+      name: "Nextra",
+      repo: "shuding/nextra",
+      url: "https://nextra.site",
+      sha: "d6e80e1dd627b781429a6ee989b15ebba688c8ea",
+      licence: "MIT",
+    },
+    technique:
+      "Features is a CSS Modules grid (`repeat(3, 1fr)`, 2em gap). Each Feature is a Framer `MotionDiv` that fades in `whileInView` (once, -20px margin) with a duration that grows per index (`min(0.25 + i*0.2, 0.8)`), so the bento resolves in sequence. Cards are white, `border-radius: 1.78em`, with a three-layer soft shadow and a fluid `min(34px, max(4vw, 24px))` H3. `.large` spans two columns, and a hidden circular `backdrop-filter: blur(10px)` arrow link fades in on hover. Hero cards layer light/dark screenshots over a full-bleed gradient JPEG, and the MDX card uses a `bg-[url(/assets/gradient-bg.jpeg)]` cover with a drop-shadowed logo.",
+    whyItWorks:
+      "Generous radii, layered shadows and vivid gradient image cards beside plain white text cards create a balanced, almost Apple-like rhythm. The staggered reveal makes it feel assembled rather than dumped.",
+    specs: {
+      layout: "3-col CSS grid, 2em gap; large cards span 2",
+      type: "600 weight fluid 24-34px headings, -0.02rem tracking; 16px body",
+      colour: "White cards on #fafafa, vivid magenta/blue gradient art, #202020 in dark mode",
+      motion: "whileInView opacity stagger (0.25s→0.8s); hover arrow fade + scale 1.05",
+      responsive: "1024px → single column, cards max 80vw, centred headings",
+    },
+    files: [
+      {
+        path: "docs/app/_components/features/index.tsx",
+        lines: "1-59",
+        url: "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/docs/app/_components/features/index.tsx#L1-L59",
+      },
+      {
+        path: "docs/app/_components/features/style.module.css",
+        lines: "1-136",
+        url: "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/docs/app/_components/features/style.module.css#L1-L136",
+      },
+      {
+        path: "docs/app/page.tsx",
+        lines: "43-144",
+        url: "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/docs/app/page.tsx#L43-L144",
+      },
+    ],
+    deps: ["framer-motion", "next", "clsx"],
+    extractability: "clean",
+    extractabilityWhy:
+      "CSS Module + a tiny MotionDiv wrapper; the gradient images are the only assets.",
+    strip: ["Nextra screenshots and gradient JPEGs", "MDX logo", "Feature copy"],
+    image: "/sections/nextra-gradient-feature-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/nextra-gradient-feature-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rwb-split-balance-compare-hero",
+    kind: "hero",
+    name: "Range-slider split comparison of default vs balanced headline wrapping",
+    site: {
+      name: "React Wrap Balancer",
+      repo: "shuding/react-wrap-balancer",
+      url: "https://react-wrap-balancer.vercel.app",
+      sha: "152d219fac2dd00f2698dda1e1de532a5efb2a0e",
+      licence: "MIT",
+    },
+    technique:
+      "The hero is a balanced serif tagline over a Comparison widget: an `<input type=range>` drives a `@react-spring/web` spring (`width`, default 0.55). The spring interpolates a `calc(v*100% + (1-v)*var(--w0))` width on an `animated.div` holding two side-by-side panes. 'Default' renders the raw H2 and 'With Balancer' wraps the same text in `<Balancer>`. Dragging the slider narrows both panes at once, so you watch the default version leave a hanging word while the balanced one re-flows evenly. Skeleton bars under each title stand in for body copy.",
+    whyItWorks:
+      "The demo makes an invisible typographic nicety obvious in one gesture, and the side-by-side format with live resize is the whole pitch.",
+    specs: {
+      layout: "Centred column; white demo card with 2 equal panes and legend labels",
+      type: "Serif tagline; bold sans 20px demo headings; small uppercase-ish legends",
+      colour: "Near-white #f5f5f5 ground, white card, grey skeleton bars, blue slider thumb",
+      motion: "react-spring width interpolation driven by range input",
+      responsive: "Panes stack and width calc adapts via CSS vars",
+    },
+    files: [
+      {
+        path: "website/src/sections/Hero.tsx",
+        lines: "1-40",
+        url: "https://github.com/shuding/react-wrap-balancer/blob/152d219fac2dd00f2698dda1e1de532a5efb2a0e/website/src/sections/Hero.tsx#L1-L40",
+      },
+      {
+        path: "website/src/components/Comparison.tsx",
+        lines: "1-85",
+        url: "https://github.com/shuding/react-wrap-balancer/blob/152d219fac2dd00f2698dda1e1de532a5efb2a0e/website/src/components/Comparison.tsx#L1-L85",
+      },
+    ],
+    deps: ["react-wrap-balancer", "@react-spring/web"],
+    extractability: "clean",
+    extractabilityWhy: "Two small components; CSS vars --w0/--w1 come from the site stylesheet.",
+    strip: ["React Wrap Balancer logo", "Demo strings"],
+    image: "/sections/rwb-split-balance-compare-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 667,
+    card: "/sections/rwb-split-balance-compare-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rwb-quote-balance-compare",
+    kind: "demo",
+    name: "Side-by-side pull-quote wrap comparison with oversized quote marks",
+    site: {
+      name: "React Wrap Balancer",
+      repo: "shuding/react-wrap-balancer",
+      url: "https://react-wrap-balancer.vercel.app",
+      sha: "152d219fac2dd00f2698dda1e1de532a5efb2a0e",
+      licence: "MIT",
+    },
+    technique:
+      "This reuses the same spring-driven Comparison widget for a multi-line case: two `<blockquote className='item'>` panes render a Borges quote in serif with a large faded opening-quote glyph. The right pane wraps it in `<Balancer preferNative={false}>` to force the JS algorithm over CSS `text-wrap: balance`. Sliding narrows both panes and shows how balancing keeps line lengths even and stops the quote reflowing as the width changes.",
+    whyItWorks:
+      "Long-form serif quotes are where ragged wrapping hurts most, and the matched pair makes the improvement easy to see.",
+    specs: {
+      layout: "Two-pane comparison card under a range slider",
+      type: "Serif 15-16px quote with oversized “ glyph; small attribution line",
+      colour: "White card on #f5f5f5, mid-grey glyphs",
+      motion: "Spring width interpolation",
+      responsive: "Same CSS-var width calc as hero",
+    },
+    files: [
+      {
+        path: "website/src/sections/UseCases.tsx",
+        lines: "75-104",
+        url: "https://github.com/shuding/react-wrap-balancer/blob/152d219fac2dd00f2698dda1e1de532a5efb2a0e/website/src/sections/UseCases.tsx#L75-L104",
+      },
+      {
+        path: "website/src/components/Comparison.tsx",
+        lines: "1-85",
+        url: "https://github.com/shuding/react-wrap-balancer/blob/152d219fac2dd00f2698dda1e1de532a5efb2a0e/website/src/components/Comparison.tsx#L1-L85",
+      },
+    ],
+    deps: ["react-wrap-balancer", "@react-spring/web"],
+    extractability: "clean",
+    extractabilityWhy: "Same Comparison component; only the content changes.",
+    strip: ["Borges quote", "Attribution"],
+    image: "/sections/rwb-quote-balance-compare.webp",
+    imageWidth: 1200,
+    imageHeight: 350,
+    card: "/sections/rwb-quote-balance-compare.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "inter-display-specimen-hero",
+    kind: "hero",
+    name: "Viewport-scaled type-specimen title over an 8-column editorial grid",
+    site: {
+      name: "Inter",
+      repo: "rsms/inter",
+      url: "https://rsms.me/inter/",
+      sha: "353b61b9f4430d5f420d56605a6e7993e0941470",
+      licence: "OFL-1.1",
+    },
+    technique:
+      "The H1 is sized purely from the viewport (`font-size: calc(100vw / 8)`, `line-height: 1.0`, `letter-spacing: -0.03em`), so 'The Inter typeface family' always fills the measure in Inter Display. Below, a custom `<r-grid columns=8>` element splits into `span=1-2` (tagline + black Download button), `span=3-5` and `span=6..` text columns of small 14px Inter body copy. It reads like a printed type foundry specimen sheet. There are no images, gradients or cards: the typeface is the only artwork.",
+    whyItWorks:
+      "A foundry page that lets the letterforms carry the whole composition shows total confidence. The huge tight display set against tiny multi-column body text is classic Swiss editorial contrast.",
+    specs: {
+      layout: "8-col raster grid; full-bleed title row then 2/3/3 column text split",
+      type: "Inter Display at 12.5vw, -0.03em, 1.0 leading; Inter 14px body",
+      colour: "Pure black on white, single black pill button",
+      motion: "None (contenteditable specimens elsewhere)",
+      responsive: "Title scales with viewport; span-s=row stacks columns on small screens",
+    },
+    files: [
+      {
+        path: "docs/index.html",
+        lines: "660-693",
+        url: "https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/docs/index.html#L660-L693",
+      },
+      {
+        path: "docs/index.html",
+        lines: "29-36",
+        url: "https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/docs/index.html#L29-L36",
+      },
+    ],
+    deps: ["Inter font", "Jekyll"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Plain HTML/CSS; the r-grid custom element is a tiny CSS raster you can replace with CSS grid.",
+    strip: ["Inter copy", "Download link"],
+    image: "/sections/inter-display-specimen-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/inter-display-specimen-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "inter-weight-ladder-specimen",
+    kind: "showcase",
+    name: "Thin-to-black weight ladder of editable single-line specimens",
+    site: {
+      name: "Inter",
+      repo: "rsms/inter",
+      url: "https://rsms.me/inter/",
+      sha: "353b61b9f4430d5f420d56605a6e7993e0941470",
+      licence: "OFL-1.1",
+    },
+    technique:
+      "Each weight is a row in an `<r-grid>`: a 30% opacity label cell with the weight name on the left and the numeric weight right-aligned (`span=3..`, `.label.r`), then a full-row `contenteditable` cell. That cell sets `font-size: 10vw`, `white-space: nowrap`, `line-height: 1.0` and `margin-left: calc(1em / -18)` to optically align the glyph edge. Inline `font-weight:100` through `900` (with slight negative tracking on the thinnest weights) steps through the family with a different evocative phrase per row. An italic ladder follows, using the same structure.",
+    whyItWorks:
+      "The rhythm of identical 10vw lines changing only in stroke weight is hypnotic, and making it editable invites play. The optical margin trick shows care for edge alignment.",
+    specs: {
+      layout: "Stacked full-width rows: tiny label row + 10vw specimen line",
+      type: "Inter Variable 100→900 at 10vw, 1.0 leading, -0.01 to -0.02em tracking",
+      colour: "Black on white; labels at 0.3 opacity",
+      motion: "None; contenteditable",
+      responsive: "vw sizing scales the ladder with the viewport",
+    },
+    files: [
+      {
+        path: "docs/index.html",
+        lines: "773-829",
+        url: "https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/docs/index.html#L773-L829",
+      },
+      {
+        path: "docs/index.html",
+        lines: "52-74",
+        url: "https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/docs/index.html#L52-L74",
+      },
+    ],
+    deps: ["Inter font"],
+    extractability: "clean",
+    extractabilityWhy: "Static HTML + a few CSS rules; any variable font works.",
+    strip: ["Sample phrases", "Inter branding"],
+    image: "/sections/inter-weight-ladder-specimen.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/inter-weight-ladder-specimen.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "outline-app-window-hero",
+    kind: "hero",
+    name: "Centered headline over a shadowed full-app screenshot",
+    site: {
+      name: "Outline",
+      repo: "outline/website",
+      url: "https://www.getoutline.com",
+      sha: "a19260eecb45d4206f837f7546ae646a22f6f892",
+      licence: "BSD-3-Clause",
+    },
+    technique:
+      "The hero is a flex column centered on a vertical linear-gradient (#fff to the theme's lightGrey) so the page bottom fades into the stats row below. A 4rem/600 HK Grotesk h1 and a 1.5rem secondary-colour lead sit above the GetStarted pair, then a Screenshot component renders a static PNG of the real app at width 90vw / max-width 1140px with an 8px radius and a 0 10px 26px rgba(0,0,0,.25) shadow. All styling is styled-jsx scoped to the page.",
+    whyItWorks:
+      "Shipping the real, dense product UI at near full width does the selling, and the soft white-to-grey wash keeps the screenshot as the only element with real contrast.",
+    specs: {
+      layout: "Single centered column; screenshot capped at 1140px with 24px/48px padding wrapper",
+      type: "HK Grotesk 64px/1.15 w600 title, 24px/1.5 muted lead",
+      colour: "White to light-grey vertical gradient, blue primary CTA, neutral greys",
+      motion: "None (static image)",
+      responsive: "Screenshot scales with 90vw; description capped at 900px",
+    },
+    files: [
+      {
+        path: "pages/index.tsx",
+        lines: "28-45",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/pages/index.tsx#L28-L45",
+      },
+      {
+        path: "pages/index.tsx",
+        lines: "536-570",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/pages/index.tsx#L536-L570",
+      },
+      {
+        path: "components/Screenshot.tsx",
+        lines: "1-34",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/components/Screenshot.tsx#L1-L34",
+      },
+    ],
+    deps: ["next"],
+    extractability: "clean",
+    extractabilityWhy: "Plain markup plus one image; only the theme colour tokens need replacing.",
+    strip: ["Outline logo", "Product screenshot", "Product copy", "CTA links"],
+    image: "/sections/outline-app-window-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/outline-app-window-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "outline-feature-card-grid",
+    kind: "features",
+    name: "Nine-card hairline feature grid on a grey-to-white wash",
+    site: {
+      name: "Outline",
+      repo: "outline/website",
+      url: "https://www.getoutline.com",
+      sha: "a19260eecb45d4206f837f7546ae646a22f6f892",
+      licence: "BSD-3-Clause",
+    },
+    technique:
+      "A .highlight-cards band uses linear-gradient(180deg, lightGrey, #fff) behind a Pure.css grid (pure-u-md-1-3) of nine Card components. Each card is a 1px #eaeaea bordered, 8px radius white block with 1.5rem padding and min-height 250px; the h3 is a flex row so a small icon sits inline before the title, and links inside the body copy pick up the primary colour. Linked cards change colour and border to primary on hover/focus via a 0.15s transition.",
+    whyItWorks:
+      "Equal-weight cards with inline icon headings make a long feature list easy to scan, and the reversed gradient quietly closes off the alternating feature rows above it.",
+    specs: {
+      layout: "3-column Pure grid, 9 cards, 1rem gutters",
+      type: "1.5rem titles with inline icons, 1.25rem/1.5 secondary body",
+      colour: "White cards, #eaeaea hairlines, grey-to-white band",
+      motion: "0.15s colour/border transition on linked cards",
+      responsive: "pure-u-1 stacks to a single column below md",
+    },
+    files: [
+      {
+        path: "pages/index.tsx",
+        lines: "194-385",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/pages/index.tsx#L194-L385",
+      },
+      {
+        path: "pages/index.tsx",
+        lines: "440-443",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/pages/index.tsx#L440-L443",
+      },
+      {
+        path: "components/Card.tsx",
+        lines: "1-73",
+        url: "https://github.com/outline/website/blob/a19260eecb45d4206f837f7546ae646a22f6f892/components/Card.tsx#L1-L73",
+      },
+    ],
+    deps: ["next"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Self-contained Card component and a grid wrapper; swap Pure classes for CSS grid.",
+    strip: ["Feature copy", "Icons", "Internal links"],
+    image: "/sections/outline-feature-card-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 738,
+    card: "/sections/outline-feature-card-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "actual-budget-app-hero",
+    kind: "hero",
+    name: "Left-aligned editorial hero with hairline-framed app shot",
+    site: {
+      name: "Actual Budget",
+      repo: "actualbudget/actual",
+      url: "https://actualbudget.org",
+      sha: "4a53775f8c89a9fc1e77ea94d1a5467213394d4e",
+      licence: "MIT",
+    },
+    technique:
+      "A Docusaurus header uses a 72rem shell (width: min(100% - 3rem, 72rem)) with a left-aligned h1 sized by clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem) at line-height 1.05 and -0.03em tracking, a 38rem lead, two buttons and a muted two-line list that gives both ways to get the app equal weight. The screenshot sits in a .shotFrame (1px border, 4px radius, overflow hidden, surface background), and a ThemedImage swaps light and dark WebPs, lazy-loaded so only the visible theme's image downloads.",
+    whyItWorks:
+      "It avoids the centered-hero cliché: left alignment, tight negative tracking and a plain 1px frame make it read like documentation people can trust, not an ad.",
+    specs: {
+      layout: "Left-aligned 72rem shell; full-width screenshot below the copy",
+      type: "Inter Variable 60px/1.05 w700, -0.03em; 19px/1.6 lead",
+      colour: "White ground, purple primary button, --site-border hairline frame",
+      motion: "One-off smooth scroll to #getting-started, skipped for prefers-reduced-motion",
+      responsive: "Fluid clamp() type; shell gutters shrink to 2rem under 520px",
+    },
+    files: [
+      {
+        path: "packages/docs/src/components/homepage/HomeHero.tsx",
+        lines: "7-86",
+        url: "https://github.com/actualbudget/actual/blob/4a53775f8c89a9fc1e77ea94d1a5467213394d4e/packages/docs/src/components/homepage/HomeHero.tsx#L7-L86",
+      },
+      {
+        path: "packages/docs/src/components/homepage/homepage.module.css",
+        lines: "1-136",
+        url: "https://github.com/actualbudget/actual/blob/4a53775f8c89a9fc1e77ea94d1a5467213394d4e/packages/docs/src/components/homepage/homepage.module.css#L1-L136",
+      },
+    ],
+    deps: ["@docusaurus/core", "react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "CSS module plus ThemedImage; ThemedImage can become a <picture> with a prefers-color-scheme source.",
+    strip: ["Actual logo", "App screenshot", "Product copy", "Download links"],
+    image: "/sections/actual-budget-app-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/actual-budget-app-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "actual-reports-dashboard",
+    kind: "showcase",
+    name: "5/7 split intro over a full-bleed reports dashboard screenshot",
+    site: {
+      name: "Actual Budget",
+      repo: "actualbudget/actual",
+      url: "https://actualbudget.org",
+      sha: "4a53775f8c89a9fc1e77ea94d1a5467213394d4e",
+      licence: "MIT",
+    },
+    technique:
+      "Each Feature section is a 5fr/7fr grid (.intro) with a 20ch, clamp()-sized h2 on the left and a 36rem body on the right, then a .shotFrame screenshot 2.5rem below. Adjacent features drop their top padding (.feature + .feature { padding-top: 0 }) so each screenshot reads as part of the text above it, and section padding follows clamp(4.5rem, 9vw, 7.5rem). The dashboard is a light/dark WebP pair switched by ThemedImage.",
+    whyItWorks:
+      "The asymmetric heading/body split gives the copy an editorial rhythm, and letting a real, number-heavy dashboard fill the shell shows the product's depth at a glance.",
+    specs: {
+      layout: "5fr/7fr heading-body grid, full-width framed screenshot below",
+      type: "clamp(1.625rem…2.25rem) h2, -0.02em; 17px/1.65 body",
+      colour: "Neutral surface frame; app's green/red figures supply the colour",
+      motion: "None",
+      responsive:
+        "Grid collapses to one column under 900px; shot margin shrinks to 2rem under 640px",
+    },
+    files: [
+      {
+        path: "packages/docs/src/components/homepage/HomeShowcase.tsx",
+        lines: "66-111",
+        url: "https://github.com/actualbudget/actual/blob/4a53775f8c89a9fc1e77ea94d1a5467213394d4e/packages/docs/src/components/homepage/HomeShowcase.tsx#L66-L111",
+      },
+      {
+        path: "packages/docs/src/components/homepage/homepage.module.css",
+        lines: "121-175",
+        url: "https://github.com/actualbudget/actual/blob/4a53775f8c89a9fc1e77ea94d1a5467213394d4e/packages/docs/src/components/homepage/homepage.module.css#L121-L175",
+      },
+    ],
+    deps: ["@docusaurus/core", "react"],
+    extractability: "clean",
+    extractabilityWhy: "One Feature component plus a few CSS module rules.",
+    strip: ["Report screenshot", "Product copy", "Docs links"],
+    image: "/sections/actual-reports-dashboard.webp",
+    imageWidth: 1200,
+    imageHeight: 728,
+    card: "/sections/actual-reports-dashboard.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "karakeep-highlighter-hero",
+    kind: "hero",
+    name: "Highlighter-marked headline over a glowing browser frame with phone overlay",
+    site: {
+      name: "Karakeep",
+      repo: "karakeep-app/karakeep",
+      url: "https://karakeep.app",
+      sha: "d4aec8deb0449111537bbe4cd77b961ac7274cfa",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'The h1 wraps "Bookmark Everything" in a span whose background is linear-gradient(transparent 58%, #fde047 58% 92%, transparent 92%) with box-decoration-break: clone, which draws a highlighter stroke across the lower half of the words even when they wrap. A blurred 105deg yellow/grey gradient glow (-inset-6, blur-48px) sits behind a hand-built browser chrome (3px black top rule, traffic-light dots, URL pill) holding the dashboard WebP, and an absolutely positioned 220px phone frame (34px radius, notch pill) hangs off the bottom-right at lg and up.',
+    whyItWorks:
+      "The marker stroke gives the headline a hand-made accent with no custom font or SVG, and the overlapping phone shows cross-device reach in one composition.",
+    specs: {
+      layout: "Centered max-w-4xl copy; 1120px browser frame with phone offset -bottom-10 right",
+      type: "Bricolage Grotesque 64px/1.08 w700, -0.02em tracking",
+      colour: "White ground, #fde047 highlighter and faint radial yellow glow, near-black CTA",
+      motion: "Hover shadow on the stars pill only",
+      responsive: "Phone overlay hidden under lg; CTAs stack full-width on mobile",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/Hero.astro",
+        lines: "10-119",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/Hero.astro#L10-L119",
+      },
+    ],
+    deps: ["astro", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy: "Tailwind-only markup; the two images are the only assets.",
+    strip: ["Karakeep logo", "Dashboard and iOS screenshots", "GitHub star count", "Product copy"],
+    image: "/sections/karakeep-highlighter-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/karakeep-highlighter-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "karakeep-tinted-feature-bento",
+    kind: "bento",
+    name: "Two-up cards with pastel tinted wells and hand-built UI mockups",
+    site: {
+      name: "Karakeep",
+      repo: "karakeep-app/karakeep",
+      url: "https://karakeep.app",
+      sha: "d4aec8deb0449111537bbe4cd77b961ac7274cfa",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "FeatureShowcaseHalf renders a white rounded-3xl card with p-3 padding, so its inner tinted well (rounded-2xl, a peach #fcf2e9 or mint #edf7ef tint from a shared map) sits inset like a mat. The visuals are not screenshots: RssFeedsCardMockup and CollabListCardMockup are real JSX (divided rows, pure-div toggle switches, role pills) wrapped in a MockupCard shell with a three-layer slate shadow. Two halves sit in a lg:grid-cols-2 grid under the full-width alternating showcases.",
+    whyItWorks:
+      "Inset pastel wells give each feature its own colour without loud fills, and DOM mockups stay crisp at any size and are easy to re-theme, which screenshots are not.",
+    specs: {
+      layout: "2-column grid of card-in-card panels: text on top, tinted visual well below",
+      type: "12px 0.14em-tracked eyebrow, 28px display h3, 16px/1.65 muted body",
+      colour: "White cards, neutral-200 hairlines, pastel peach/mint/lavender/sky wells",
+      motion: "None",
+      responsive: "Stacks to one column under lg; well padding steps down on mobile",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/UseCases.tsx",
+        lines: "180-196",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/UseCases.tsx#L180-L196",
+      },
+      {
+        path: "apps/landing/src/components/FeatureShowcase.tsx",
+        lines: "1-123",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/FeatureShowcase.tsx#L1-L123",
+      },
+      {
+        path: "apps/landing/src/components/showcase/RssFeedsCardMockup.tsx",
+        lines: "1-55",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/showcase/RssFeedsCardMockup.tsx#L1-L55",
+      },
+      {
+        path: "apps/landing/src/components/showcase/MockupCard.tsx",
+        lines: "1-26",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/showcase/MockupCard.tsx#L1-L26",
+      },
+    ],
+    deps: ["react", "tailwindcss", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy: "Pure Tailwind components with lucide icons; no data or app state.",
+    strip: ["Feature copy", "Mockup content (feeds, list members)"],
+    image: "/sections/karakeep-tinted-feature-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 635,
+    card: "/sections/karakeep-tinted-feature-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "karakeep-mcp-terminal-card",
+    kind: "code",
+    name: "Inset dark panel pairing a 2x2 mini-feature grid with a terminal card",
+    site: {
+      name: "Karakeep",
+      repo: "karakeep-app/karakeep",
+      url: "https://karakeep.app",
+      sha: "d4aec8deb0449111537bbe4cd77b961ac7274cfa",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'On a white section, a rounded-3xl #171717 panel (max-w-1248px) splits flex-[1.2] copy against flex-1 code. A #fde047 tracked eyebrow, 32px display heading and #a3a3a3 body sit above a sm:grid-cols-2 grid of icon + title + 13.5px description mini features, with lucide icons tinted the same yellow. The TerminalCard is a #0f0f0f box with #2a2a2a borders, three grey dots and 13.5px/2.1 mono lines, each starting with a non-selectable yellow "$ " prompt.',
+    whyItWorks:
+      "One accent colour carries the eyebrow, icons, prompt and link, so the dark card reads as a single developer-focused moment inside a light page.",
+    specs: {
+      layout: "Rounded dark card inside a light section; 1.2:1 copy/terminal flex split",
+      type: "32px display heading, 15px semibold mini titles, 13.5px mono commands",
+      colour: "#171717 panel, #0f0f0f terminal, #fde047 accent, #a3a3a3 secondary",
+      motion: "Underline on link hover only",
+      responsive: "Stacks under lg; padding steps from p-8 to p-16",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/LlmReady.tsx",
+        lines: "43-93",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/LlmReady.tsx#L43-L93",
+      },
+      {
+        path: "apps/landing/src/components/TerminalCard.tsx",
+        lines: "1-43",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/TerminalCard.tsx#L1-L43",
+      },
+    ],
+    deps: ["react", "tailwindcss", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy: "Two small Tailwind components with static data.",
+    strip: ["Feature copy", "CLI commands", "MCP link"],
+    image: "/sections/karakeep-mcp-terminal-card.webp",
+    imageWidth: 1200,
+    imageHeight: 534,
+    card: "/sections/karakeep-mcp-terminal-card.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "karakeep-dark-selfhost-band",
+    kind: "cta",
+    name: "Full-bleed dark self-host CTA with a one-line terminal and split stats",
+    site: {
+      name: "Karakeep",
+      repo: "karakeep-app/karakeep",
+      url: "https://karakeep.app",
+      sha: "d4aec8deb0449111537bbe4cd77b961ac7274cfa",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "A #171717 section with py-104px centers a 48px lucide GitHub glyph, a 40px display h2 and a neutral-400 lead, then an inverted white primary button next to a #525252-bordered ghost button. Below, the shared TerminalCard (max-w-560px) shows a single docker compose up -d line, and a row of two 32px stats is split by a 1px neutral-700 vertical rule.",
+    whyItWorks:
+      "Putting the actual install command in the CTA makes self-hosting feel like one step, and the stats under it back the claim without a separate section.",
+    specs: {
+      layout: "Centered max-w-4xl stack: icon, heading, buttons, terminal, stats",
+      type: "40px/1.15 display h2, 18px lead, 32px bold stat numerals",
+      colour: "#171717 ground, white primary button, #525252 ghost border, #fde047 prompt",
+      motion: "Button hover tints only",
+      responsive: "Buttons stack on mobile; padding drops to py-16",
+    },
+    files: [
+      {
+        path: "apps/landing/src/components/OpenSource.tsx",
+        lines: "1-66",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/OpenSource.tsx#L1-L66",
+      },
+      {
+        path: "apps/landing/src/components/TerminalCard.tsx",
+        lines: "1-43",
+        url: "https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/apps/landing/src/components/TerminalCard.tsx#L1-L43",
+      },
+    ],
+    deps: ["react", "tailwindcss", "lucide-react"],
+    extractability: "clean",
+    extractabilityWhy: "Static Tailwind markup reusing TerminalCard.",
+    strip: ["GitHub links", "Star and contributor counts", "Install command"],
+    image: "/sections/karakeep-dark-selfhost-band.webp",
+    imageWidth: 1200,
+    imageHeight: 621,
+    card: "/sections/karakeep-dark-selfhost-band.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "inboxzero-before-after-sort",
+    kind: "showcase",
+    name: "Before/after inbox illustration: scattered pile vs. labelled stacks",
+    site: {
+      name: "Inbox Zero",
+      repo: "elie222/inbox-zero",
+      url: "https://www.getinboxzero.com",
+      sha: "6e23e8b3ee51c228a1efc25611dafa6339a80dd0",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      'OrganizedInbox puts a SectionHeading and subtitle above one art-directed illustration: a 2120x1294 PNG of a messy, rotated email-card pile under a red-badged "Before" next to tidy stacks grouped under coloured label chips (To Reply, Newsletter, Recruitment) under "After". Two next/image elements switch art by breakpoint (hidden md:block desktop art, block md:hidden for a 1431x3301 portrait mobile art), each with explicit sizes hints so the browser fetches the right width.',
+    whyItWorks:
+      "A single before/after picture shows the product's whole value without UI chrome, and the rotated chaos against neat stacks reads instantly.",
+    specs: {
+      layout: "Centered heading and subtitle over a full-width illustration",
+      type: "Aeonik 36px two-line heading, muted 16px subtitle",
+      colour: "White ground, pastel label chips, blue/red accent badges",
+      motion: "None (static art)",
+      responsive: "Separate portrait mobile illustration swapped in under md",
+    },
+    files: [
+      {
+        path: "apps/web/components/new-landing/sections/OrganizedInbox.tsx",
+        lines: "1-44",
+        url: "https://github.com/elie222/inbox-zero/blob/6e23e8b3ee51c228a1efc25611dafa6339a80dd0/apps/web/components/new-landing/sections/OrganizedInbox.tsx#L1-L44",
+      },
+    ],
+    deps: ["next", "react", "tailwindcss", "@lingui/react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The layout is trivial, but the visual is a bespoke raster illustration that would need redrawing.",
+    strip: ["Illustration PNGs", "Email sample content", "Product copy"],
+    image: "/sections/inboxzero-before-after-sort.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/inboxzero-before-after-sort.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "inboxzero-privacy-medallions",
+    kind: "stats",
+    name: "Trust row of 3D award medallions breaking out of their cards",
+    site: {
+      name: "Inbox Zero",
+      repo: "elie222/inbox-zero",
+      url: "https://www.getinboxzero.com",
+      sha: "6e23e8b3ee51c228a1efc25611dafa6339a80dd0",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "Awards maps four badges into a md:grid-cols-2 lg:grid-cols-4 grid of CardWrapper + Card pairs with pt-24 headroom. Each medallion image is absolutely positioned at left-1/2 with -translate-x-1/2 -translate-y-20, so it overhangs the card's top edge. Per-badge imageSize (160 to 200px) and top offsets (top-2, top-3) are set by hand so the medallions with different shapes line up optically. The GitHub-trending badge is hidden on mobile to keep the stack short.",
+    whyItWorks:
+      "Glossy medallions breaking out of flat cards turn dry compliance claims into collectable-looking trophies, and the per-item offsets show real optical care.",
+    specs: {
+      layout: "4-up card grid; images translate up out of the card tops",
+      type: "Bold 16px badge titles, 14px muted descriptions",
+      colour: "White cards on white, colour comes only from the 3D badge art",
+      motion: "None",
+      responsive:
+        "1 to 2 to 4 columns; gap-y-20 leaves overhang room when stacked; one badge hidden on mobile",
+    },
+    files: [
+      {
+        path: "apps/web/components/new-landing/sections/Awards.tsx",
+        lines: "18-112",
+        url: "https://github.com/elie222/inbox-zero/blob/6e23e8b3ee51c228a1efc25611dafa6339a80dd0/apps/web/components/new-landing/sections/Awards.tsx#L18-L112",
+      },
+    ],
+    deps: ["next", "react", "tailwindcss", "@lingui/react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The overhang layout is simple Tailwind, but it depends on the bespoke 3D badge renders.",
+    strip: ["Award badge images", "SOC2 / Product Hunt claims", "Star counts"],
+    image: "/sections/inboxzero-privacy-medallions.webp",
+    imageWidth: 1200,
+    imageHeight: 503,
+    card: "/sections/inboxzero-privacy-medallions.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "inboxzero-masonry-testimonials",
+    kind: "testimonials",
+    name: "Four-column masonry wall with a featured centre quote",
+    site: {
+      name: "Inbox Zero",
+      repo: "elie222/inbox-zero",
+      url: "https://www.getinboxzero.com",
+      sha: "6e23e8b3ee51c228a1efc25611dafa6339a80dd0",
+      licence: "AGPL-3.0",
+    },
+    technique:
+      "On xl, the desktop grid uses grid-flow-col with xl:grid-cols-4. A featured TestimonialCard spans two columns at xl:col-start-2 xl:row-end-1, which places it across the top of the middle columns, while column groups use xl:contents to give their children back to the parent grid. The first and last columns get xl:row-span-2 so they run past the featured quote, which makes the masonry look. Each card is the body text plus a border-t #F3F3F3 footer with a 2px-ringed avatar, name and handle.",
+    whyItWorks:
+      "The featured card anchors the wall, and the row-spanning outer columns break the grid so dozens of quotes read as organic social proof rather than a table.",
+    specs: {
+      layout: "xl 4-col grid-flow-col; featured card col-span-2 at top, outer columns row-span-2",
+      type: "18px semibold featured quote, 16px gray-500 regular quotes",
+      colour: "White cards with #F3F3F3 dividers, #E3E3E3 avatar rings",
+      motion: "None",
+      responsive: "Separate mobile list; sm 2-column; xl masonry via display: contents",
+    },
+    files: [
+      {
+        path: "apps/web/components/new-landing/sections/Testimonials.tsx",
+        lines: "162-272",
+        url: "https://github.com/elie222/inbox-zero/blob/6e23e8b3ee51c228a1efc25611dafa6339a80dd0/apps/web/components/new-landing/sections/Testimonials.tsx#L162-L272",
+      },
+    ],
+    deps: ["next", "react", "tailwindcss", "clsx", "@lingui/react"],
+    extractability: "clean",
+    extractabilityWhy: "Pure grid/Tailwind logic over a static testimonial array.",
+    strip: ["Testimonial quotes", "Avatars and names", "User count"],
+    image: "/sections/inboxzero-masonry-testimonials.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/inboxzero-masonry-testimonials.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "zulip-gradient-app-hero",
+    kind: "hero",
+    name: "Sky-gradient hero with glowing app shot and three-up described CTAs",
+    site: {
+      name: "Zulip",
+      repo: "zulip/zulip",
+      url: "https://zulip.com",
+      sha: "7b04c749ef5dfdb61e2aca2bf005e7475b8bb738",
+      licence: "Apache-2.0",
+    },
+    technique:
+      'A fixed full-viewport .body-bg__layer (z-index -1) paints a 30% to 70% blue-to-indigo gradient behind the whole page, while .screen-1 adds its own 0deg hsl(209 45% 58%) to hsl(210 48% 66%) gradient. The 58px Source Sans 3 h1 sits over a <picture> app shot with light/dark and desktop/mobile WebP sources, given a 0 8px 70px hsl(209 100% 31% / 40%) blue glow and a 10px radius. Below it, a 3-column grid of CTA buttons each carries a small .cta-desc caption ("No account needed"), followed by a client-logo row.',
+    whyItWorks:
+      "The tinted blue glow makes the screenshot feel lit by the background, and putting the reassurance in each button's caption removes friction without extra copy.",
+    specs: {
+      layout: "Centered stack: h1, app shot, 3-column CTA grid, logo strip",
+      type: "Source Sans 3 58px/1.1 w500 white headline; small captioned CTAs",
+      colour: "hsl(209-210) sky-blue gradients; dark mode switches gradient stops and screenshot",
+      motion: "None",
+      responsive: "Mobile-specific screenshot sources at 940px and below",
+    },
+    files: [
+      {
+        path: "templates/corporate/hello.html",
+        lines: "12-65",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/templates/corporate/hello.html#L12-L65",
+      },
+      {
+        path: "web/styles/portico/hello.css",
+        lines: "38-205",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/web/styles/portico/hello.css#L38-L205",
+      },
+    ],
+    deps: ["jinja2"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Static HTML and CSS; only the screenshot assets and logo SVGs need replacing.",
+    strip: ["Zulip screenshot", "Client logos", "CTA links", "Product copy"],
+    image: "/sections/zulip-gradient-app-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/zulip-gradient-app-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "zulip-async-phone-walkthrough",
+    kind: "showcase",
+    name: "CSS-only radio-tab walkthrough with live phone screen swap",
+    site: {
+      name: "Zulip",
+      repo: "zulip/zulip",
+      url: "https://zulip.com",
+      sha: "7b04c749ef5dfdb61e2aca2bf005e7475b8bb738",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Five hidden <input type=radio> elements sit before a <ul> of <label for> captions and a .screen-2__tabs-content stack of phone screenshots. Sibling selectors (#screen-2__tabN:checked ~ .screen-2__tabs-content .screen-2__tab-image:nth-of-type(N)) show the matching image and raise that label to full opacity. Each label has a ::before pseudo-bar (5px, 30% white) that widens to 7px at 70% opacity when active. The whole set sits in a 64px-radius translucent black pill (hsl(0 0% 0% / 10%)) on a blue-to-indigo gradient.",
+    whyItWorks:
+      "It is a fully interactive feature tour with zero JavaScript, and the active-bar progress rail on the left reads like a native app stepper.",
+    specs: {
+      layout: "Rounded translucent pill: 5-step label rail left, 357px phone image right",
+      type: "26px/1.3 white labels at 0.7 opacity, 1.0 when active",
+      colour: "Blue to indigo gradient, 10% black pill, white rail bars",
+      motion: "0.1s opacity transitions on labels and bars",
+      responsive: "Stacks below the desktop breakpoint; phone image capped at 357px",
+    },
+    files: [
+      {
+        path: "templates/corporate/hello.html",
+        lines: "66-149",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/templates/corporate/hello.html#L66-L149",
+      },
+      {
+        path: "web/styles/portico/hello.css",
+        lines: "214-339",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/web/styles/portico/hello.css#L214-L339",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy: "Pure HTML and CSS radio-state machine; just swap the five screenshots.",
+    strip: ["Phone screenshots", "Step copy"],
+    image: "/sections/zulip-async-phone-walkthrough.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/zulip-async-phone-walkthrough.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "zulip-gradient-quote-cards",
+    kind: "testimonials",
+    name: "Frosted speech-bubble testimonials with masked tails on an indigo gradient",
+    site: {
+      name: "Zulip",
+      repo: "zulip/zulip",
+      url: "https://zulip.com",
+      sha: "7b04c749ef5dfdb61e2aca2bf005e7475b8bb738",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A 920px-tall .screen-3 runs a 180deg hsl(236 47% 50%) to hsl(250 50% 45%) gradient behind a 2-column 1120px grid of .quote cards. Each .quote__text is a translucent white gradient (50% to 75% alpha) with a 25px 25px 25px 0 radius, and a ::after tail drawn through mask-image: var(--quote-tail-mask) so the bubble points down at the attribution. Purple h4 headlines and strong highlights sit inside the bubble. On hover, a 0.3s transition brightens the fill and adds a 0 8px 36px blue shadow.",
+    whyItWorks:
+      "Shaping quotes as frosted chat bubbles ties the social proof back to the product (chat), and the translucency lets the gradient show through so the band stays light.",
+    specs: {
+      layout: "2-column grid of speech bubbles, 24px/28px gaps, max 1120px",
+      type: "30px/1.1 w600 purple h4, 21px/1.4 Source Sans 3 body, 18px white attribution",
+      colour: "Indigo-violet gradient; translucent white bubbles; hsl(250 70% 60%) highlights",
+      motion: "0.3s background and box-shadow transition on hover",
+      responsive: "Collapses to a single column at narrow widths",
+    },
+    files: [
+      {
+        path: "templates/corporate/hello.html",
+        lines: "150-222",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/templates/corporate/hello.html#L150-L222",
+      },
+      {
+        path: "web/styles/portico/hello.css",
+        lines: "416-597",
+        url: "https://github.com/zulip/zulip/blob/7b04c749ef5dfdb61e2aca2bf005e7475b8bb738/web/styles/portico/hello.css#L416-L597",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy: "Static HTML and CSS; the tail needs the --quote-tail-mask SVG variable.",
+    strip: ["Testimonial quotes and names", "Case study links"],
+    image: "/sections/zulip-gradient-quote-cards.webp",
+    imageWidth: 1200,
+    imageHeight: 658,
+    card: "/sections/zulip-gradient-quote-cards.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "paper-shaders-effect-gallery",
+    kind: "showcase",
+    name: "Hover-to-live shader thumbnail gallery",
+    site: {
+      name: "Paper Shaders",
+      repo: "paper-design/shaders",
+      url: "https://shaders.paper.design",
+      sha: "6a745ab08e96aadab785e52923bab84d41a5f9fe",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "A category-mapped grid (1 → 2 → 3 → 4 columns) of 4:3 rounded tiles, each rendering a pre-baked WebP still of its shader. On pointerenter the tile mounts the real WebGL ShaderComponent on top at worldWidth 400×300; on pointerleave it fades opacity to 0 with a 4px blur over 100ms and unmounts on transitionEnd, so only the hovered tile ever runs a GPU loop. Tiles flagged alwaysLivePreview render the shader at speed 0 over a CSS background fallback instead of an image.",
+    whyItWorks:
+      "Dozens of vivid gradients, dithers and warps read as a swatch book at a glance, and the still-to-live swap gives each hover a payoff without the cost of 30 concurrent WebGL contexts.",
+    specs: {
+      layout:
+        "max-w-1104 container; per-category h2 plus CSS grid (grid-cols-1 xs:2 lg:3 2xl:4), gap-32 to 64; aspect-[4/3] rounded-2xl tiles with centred captions",
+      type: "Light lowercase headings (text-2xl to 3xl font-light) and text-lg captions; nothing louder than the art",
+      colour:
+        "Neutral off-white page; all colour comes from the shader thumbnails (mesh gradients, CMYK halftones, neon warps)",
+      motion:
+        "Hover mounts a live WebGL shader; exit fades opacity with a blur(4px) transition over 100ms ease-out, then unmounts",
+      responsive:
+        "Column count steps 1→2→3→4 with breakpoints; touch pointers skip the live shader and keep the still",
+    },
+    files: [
+      {
+        path: "docs/src/app/page.tsx",
+        lines: "55-145",
+        url: "https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/docs/src/app/page.tsx#L55-L145",
+      },
+      {
+        path: "docs/src/app/home-thumbnails.ts",
+        lines: "95-145",
+        url: "https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/docs/src/app/home-thumbnails.ts#L95-L145",
+      },
+    ],
+    deps: ["next", "react", "@paper-design/shaders-react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One self-contained thumbnail component plus a config array; swap in any WebGL component and a still image per tile.",
+    strip: ["Paper logo", "Shader names", "Pre-rendered shader stills"],
+    image: "/sections/paper-shaders-effect-gallery.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/paper-shaders-effect-gallery.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "mermaid-live-diagram-hero",
+    kind: "demo",
+    name: "Swiss split hero over a live code-to-diagram stage",
+    site: {
+      name: "Mermaid",
+      repo: "mermaid-js/mermaid",
+      url: "https://mermaid.js.org",
+      sha: "8816152368322bfe6c617ceeafe4269b9c83e7ee",
+      licence: "MIT",
+    },
+    technique:
+      "A two-column Swiss header (headline left; tagline, solid and outline CTAs and a copyable npm command right) sits over a dot-grid stage card. The stage has a pill dock (Flowchart, Nested, Sequence, JSON, Architecture), an SVG/ASCII toggle and a live render-time readout. Below it, a dark traffic-light code card sits beside a canvas that re-renders the diagram 110ms after each keystroke through mermaid.render(), timed with performance.now(). A 'Try a typo' button injects a syntax error so the footer shows the error state.",
+    whyItWorks:
+      "The hero is the product: you edit text and watch the diagram redraw with a millisecond counter, which proves 'diagrams as code' without a single screenshot.",
+    specs: {
+      layout:
+        "Asymmetric 2-column header grid (1.05fr / 1fr) over a 20px-radius stage; stage body is a min(410px,47%) editor column plus a fluid canvas column",
+      type: "Tight bold sans h1 with a rose accent on the second line; mono for code, pills and timing",
+      colour:
+        "White page; stage uses a radial rose tint (rgba(255,54,112,.06)) over a dot grid; dark editor card; rose and indigo diagram strokes",
+      motion:
+        "Debounced live re-render on input, a typo toggle, preset pills switching samples, and SVG↔ASCII output swap",
+      responsive:
+        "Header collapses to one column; stage stacks the editor above the canvas below 860px with tighter 10px padding",
+    },
+    files: [
+      {
+        path: "packages/docs/.vitepress/components/HomeShowcase.vue",
+        lines: "580-723",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/HomeShowcase.vue#L580-L723",
+      },
+      {
+        path: "packages/docs/.vitepress/components/HomeShowcase.vue",
+        lines: "1268-1360",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/HomeShowcase.vue#L1268-L1360",
+      },
+      {
+        path: "packages/docs/.vitepress/components/homePlayground.ts",
+        lines: "1-50",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/homePlayground.ts#L1-L50",
+      },
+    ],
+    deps: ["vue", "vitepress", "mermaid"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The layout is plain CSS, but the live stage needs the mermaid renderer, a code editor component and sample fixtures.",
+    strip: ["Mermaid v13 kicker", "Product copy", "Sample diagram sources"],
+    image: "/sections/mermaid-live-diagram-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/mermaid-live-diagram-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "mermaid-diagram-type-grid",
+    kind: "features",
+    name: "Accent-tinted line-art diagram type cards",
+    site: {
+      name: "Mermaid",
+      repo: "mermaid-js/mermaid",
+      url: "https://mermaid.js.org",
+      sha: "8816152368322bfe6c617ceeafe4269b9c83e7ee",
+      licence: "MIT",
+    },
+    technique:
+      "A 4-column grid of cards, one per diagram type, each with an inline 160×80 SVG silhouette drawn with currentColor strokes and no parser loaded. Each card sets a --accent custom property, and its background layers a fade-to-bg linear gradient over a shared dot grid over color-mix(in srgb, var(--accent) 5%, bg). Hover swaps the border to the accent. The last cell is a brand-coloured 'Explore N more diagrams' card whose count comes from a build-time data loader. Below sits a 6-column integrations strip.",
+    whyItWorks:
+      "One accent per card and a faint tint keep eight different diagrams readable as a family, and the hand-drawn silhouettes say more than icons would.",
+    specs: {
+      layout:
+        "grid repeat(4, minmax(0,1fr)) with gap 14px; 18px-padded 14px-radius cards with the SVG centred above a label row",
+      type: "0.94rem semibold labels with a muted arrow glyph; section h2 with -0.02em tracking",
+      colour:
+        "Per-card accent hex (#dc286b, #5766db, #16867a…) at a 5% color-mix tint over a dot grid; neutral grey strokes",
+      motion: "Hover only: border-color goes to the accent and the label to the brand colour",
+      responsive: "Drops to 2 columns on narrow viewports",
+    },
+    files: [
+      {
+        path: "packages/docs/.vitepress/components/DiagramGallery.vue",
+        lines: "1-108",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/DiagramGallery.vue#L1-L108",
+      },
+      {
+        path: "packages/docs/.vitepress/theme/DiagramThumbnail.vue",
+        lines: "1-111",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/theme/DiagramThumbnail.vue#L1-L111",
+      },
+    ],
+    deps: ["vue", "vitepress"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Pure SVG and CSS custom properties; only the diagram count loader is site-specific.",
+    strip: ["Diagram type names", "Mermaid syntax links", "Integration logos"],
+    image: "/sections/mermaid-diagram-type-grid.webp",
+    imageWidth: 1200,
+    imageHeight: 683,
+    card: "/sections/mermaid-diagram-type-grid.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "mermaid-v13-bento",
+    kind: "bento",
+    name: "Stat ledger over interactive capability bento",
+    site: {
+      name: "Mermaid",
+      repo: "mermaid-js/mermaid",
+      url: "https://mermaid.js.org",
+      sha: "8816152368322bfe6c617ceeafe4269b9c83e7ee",
+      licence: "MIT",
+    },
+    technique:
+      "A 4-cell hairline 'ledger' row of oversized figures (Up to 100×, 0 deps, 111 kB from a live size loader, 2 formats), each cell a link that tints on hover. Below, a 2-column bento of soft cards with a radial corner glow. One card renders a nested checkout flow with real mermaid output. Another swaps --mermaid-primaryColor from a swatch row and counts render() calls (0 re-renders) to prove theming is CSS-only. A full-width JSON/YAML fold card spans both columns.",
+    whyItWorks:
+      "Hard numbers up top and working demos underneath turn a changelog into a product tour: each bento card proves its own claim live.",
+    specs: {
+      layout:
+        "Ledger grid repeat(4,1fr) with divider borders; bento grid 1 column, 2 columns from 860px, with .hs-bento-wide spanning 1 / -1",
+      type: "2.15rem weight-800 figures over a small bold title and a muted 2-line description; mono render-call pills",
+      colour:
+        "Light soft-bg cards; .hs-card-glow radial rgba(255,54,112,.07) from the top-left corner; a dynamic --card-tint glow for the theme card",
+      motion:
+        "Clicking a swatch recolours the diagram through CSS variables; nested and fold diagrams render on mount",
+      responsive: "Ledger falls to 2 columns and the bento to 1 below 860px",
+    },
+    files: [
+      {
+        path: "packages/docs/.vitepress/components/HomeShowcase.vue",
+        lines: "766-895",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/HomeShowcase.vue#L766-L895",
+      },
+      {
+        path: "packages/docs/.vitepress/components/HomeShowcase.vue",
+        lines: "1498-1790",
+        url: "https://github.com/mermaid-js/mermaid/blob/8816152368322bfe6c617ceeafe4269b9c83e7ee/packages/docs/.vitepress/components/HomeShowcase.vue#L1498-L1790",
+      },
+    ],
+    deps: ["vue", "vitepress", "mermaid"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The ledger and bento shell are plain CSS; the live cards depend on mermaid render instances.",
+    strip: ["v13 figures", "Diagram sources", "Mermaid copy"],
+    image: "/sections/mermaid-v13-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/mermaid-v13-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "motion-canvas-timeline-hero",
+    kind: "demo",
+    name: "Mono headline over a sliding editor-timeline SVG",
+    site: {
+      name: "Motion Canvas",
+      repo: "motion-canvas/motion-canvas",
+      url: "https://motioncanvas.io",
+      sha: "1532f4fb77f1783e24ed360ba339b55cd1df38b7",
+      licence: "MIT",
+    },
+    technique:
+      "A centred monospace h1 ('Visualize Complex / Ideas Programmatically') with the bold word in the primary green, and a separate mobile h1 with different line breaks. Below, feature rows pair a framed preview (col--6 offset-1) with copy (col--4). The first preview is an inline SVG of the editor's timeline, frame ruler, playhead, audio waveform and an 'event' marker. Its <g> runs a 4s infinite translateX(0 → -100px → 0) keyframe, so the timeline looks like it is scrubbing.",
+    whyItWorks:
+      "A single CSS keyframe on a vector UI mock makes a static docs page feel like the editor is running, with no video and no JS.",
+    specs: {
+      layout:
+        "Centred 4rem-padded banner, then Docusaurus row/col feature rows with the preview left and copy right; flip variant reverses",
+      type: "Monospace title at min(3rem,5.5vw); bold spans in --ifm-color-primary; body in Docusaurus sans",
+      colour:
+        "Dark #242424-like surface, a framed preview on --ifm-background-surface-color, green primary and blue timeline accents",
+      motion:
+        "@keyframes slide 4s infinite on the SVG group (translateX ±100px); hover only on buttons",
+      responsive:
+        "Desktop h1 hidden for the mobile h1 under 540px; feature rows wrap-reverse so the copy stacks above the preview",
+    },
+    files: [
+      {
+        path: "packages/docs/src/components/Homepage/Header.tsx",
+        lines: "1-37",
+        url: "https://github.com/motion-canvas/motion-canvas/blob/1532f4fb77f1783e24ed360ba339b55cd1df38b7/packages/docs/src/components/Homepage/Header.tsx#L1-L37",
+      },
+      {
+        path: "packages/docs/src/components/Homepage/Features.tsx",
+        lines: "30-70",
+        url: "https://github.com/motion-canvas/motion-canvas/blob/1532f4fb77f1783e24ed360ba339b55cd1df38b7/packages/docs/src/components/Homepage/Features.tsx#L30-L70",
+      },
+      {
+        path: "packages/docs/src/components/Homepage/styles.module.css",
+        lines: "1-113",
+        url: "https://github.com/motion-canvas/motion-canvas/blob/1532f4fb77f1783e24ed360ba339b55cd1df38b7/packages/docs/src/components/Homepage/styles.module.css#L1-L113",
+      },
+    ],
+    deps: ["@docusaurus/core", "react", "clsx"],
+    extractability: "clean",
+    extractabilityWhy:
+      "A CSS module plus an SVG asset; the slide keyframe works on any inline SVG.",
+    strip: ["Motion Canvas wordmark", "ui.svg editor mock", "Docs links"],
+    image: "/sections/motion-canvas-timeline-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/motion-canvas-timeline-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "d3-hex-gallery-hero",
+    kind: "hero",
+    name: "Tilted hexagon example wall with pointer parallax",
+    site: {
+      name: "D3",
+      repo: "d3/d3",
+      url: "https://d3js.org",
+      sha: "04628441044a8259892ea722146872eb7c58a41e",
+      licence: "ISC",
+    },
+    technique:
+      "Under a standard VitePress home hero, ExamplesGrid shuffles up to 60 Observable thumbnails with a day-seeded d3.randomLcg and clips each into a hexagon with clip-path: polygon(...). Each tile is placed by --x and --y on a perspective(75em) rotateX(30deg) rotateZ(-7deg) plane, staggered by a per-tile --delay, and enters with drop-in (translateZ 400px → 0) plus fade-in (blur 20px → 0) keyframes. Pointer X is rAF-debounced into a translate(60 - x*10 vw) parallax, and a ResizeObserver recomputes rows and columns from --grid-width.",
+    whyItWorks:
+      "The tilted honeycomb turns a gallery into terrain: it shows D3's range at a glance, rewards mouse movement, and changes every day without feeling random.",
+    specs: {
+      layout:
+        "VitePress hero (text left, logo right) above a 640px-tall absolutely positioned hex field that overflows the viewport by 3 columns",
+      type: "VitePress default hero (large semibold name and text, muted tagline); no type inside the grid",
+      colour:
+        "White page with an orange-red D3 logo; colour comes from the thumbnails, under a drop-shadow(0 4px 8px rgba(0,0,0,.2)) filter",
+      motion:
+        "Staggered drop-in plus blur fade-in on load; hover lifts with translateZ(10px) scale(1.1); container parallax on pointermove with a 150ms ease-out",
+      responsive:
+        "--grid-width steps 140 → 160 → 200px at 640 and 960px; tile count recomputed from the body width",
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/ExamplesGrid.vue",
+        lines: "1-132",
+        url: "https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/docs/.vitepress/theme/ExamplesGrid.vue#L1-L132",
+      },
+      {
+        path: "docs/.vitepress/theme/CustomLayout.vue",
+        lines: "1-62",
+        url: "https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/docs/.vitepress/theme/CustomLayout.vue#L1-L62",
+      },
+      {
+        path: "docs/index.md",
+        lines: "1-35",
+        url: "https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/docs/index.md#L1-L35",
+      },
+    ],
+    deps: ["vue", "vitepress", "d3"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One SFC with CSS-only hex clipping; only the thumbnail data loader points at Observable.",
+    strip: ["D3 logo", "Observable thumbnails", "Hero copy"],
+    image: "/sections/d3-hex-gallery-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/d3-hex-gallery-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "cobe-globe-hero",
+    kind: "hero",
+    name: "6KB WebGL dot globe with CSS-anchored labels",
+    site: {
+      name: "COBE",
+      repo: "shuding/cobe",
+      url: "https://cobe.vercel.app",
+      sha: "a67c34e01eccc2a0a4095b1431d4d1ed931a8e98",
+      licence: "MIT",
+    },
+    technique:
+      "A centred COBE canvas globe (16k map samples, white base, blue markers and arcs) spins in a rAF loop with drag momentum (velocity decays by 0.95 per frame) and a soft spring clamp on theta. react-spring values tween theme params between 16 showcase presets on a timed pager. Labels such as 'San Francisco' are real DOM nodes positioned with CSS Anchor Positioning (position-anchor: --cobe-<id>) against 1px anchors COBE moves each frame. Opacity and blur come from per-marker --cobe-visible-* variables written to a single :root style tag. An SVG textPath orbit ring reads 'The 6KB Globe Lib'.",
+    whyItWorks:
+      "Crisp HTML labels riding a WebGL sphere, fading as they turn away, give the globe depth and legibility that canvas-drawn text can't, and the whole thing is 6KB.",
+    specs: {
+      layout:
+        "Single centred square stage; globe canvas plus an absolutely positioned label layer, then a dot pager, prev/next controls, caption and a copy-prompt bar",
+      type: "Small uppercase mono marker chips; light letter-spaced 'COBE' wordmark through the globe; tiny caption",
+      colour:
+        "White globe on a white page with royal-blue markers, arcs and label chips; glowColor [0.94,0.93,0.91]",
+      motion:
+        "Constant phi rotation, drag with inertia, theta spring-back, spring-tweened presets, auto-advancing progress bar and arc progress draw-in",
+      responsive:
+        "Canvas sized from offsetWidth times devicePixelRatio; labels track via anchors at any size",
+    },
+    files: [
+      {
+        path: "website/app/components/Showcases.tsx",
+        lines: "329-480",
+        url: "https://github.com/shuding/cobe/blob/a67c34e01eccc2a0a4095b1431d4d1ed931a8e98/website/app/components/Showcases.tsx#L329-L480",
+      },
+      {
+        path: "src/anchor.js",
+        lines: "1-118",
+        url: "https://github.com/shuding/cobe/blob/a67c34e01eccc2a0a4095b1431d4d1ed931a8e98/src/anchor.js#L1-L118",
+      },
+      {
+        path: "website/app/showcases-data.ts",
+        lines: "1-30",
+        url: "https://github.com/shuding/cobe/blob/a67c34e01eccc2a0a4095b1431d4d1ed931a8e98/website/app/showcases-data.ts#L1-L30",
+      },
+    ],
+    deps: ["cobe", "react-spring", "react", "next"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "cobe is a tiny dependency, but the label layer needs CSS Anchor Positioning support and the preset and spring wiring is long.",
+    strip: ["Showcase presets", "City labels", "COBE wordmark and prompt bar"],
+    image: "/sections/cobe-globe-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/cobe-globe-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "pmndrs-demo-stage-gallery",
+    kind: "showcase",
+    name: "Thumbnail rail driving a scaled full-viewport iframe stage",
+    site: {
+      name: "Poimandres (pmndrs)",
+      repo: "pmndrs/website",
+      url: "https://pmnd.rs",
+      sha: "0b07c9453f5ce6d9a2f915ed59f02b564de85fac",
+      licence: "MIT",
+    },
+    technique:
+      "A full-height flex shell: a collapsible 200/260px left rail of aspect-video demo thumbnails with NEW badges, and a main stage. The stage renders the selected demo as an iframe sized to the full window and then scaled down with transform: translate(-50%,-50%) scale(min(rect.w/innerW, rect.h/innerH, 1)), recomputed on rAF from a ResizeObserver. Each demo renders at its true desktop size inside a rounded, shadowed frame. The rail uses a spring-like CSS linear() easing curve copied from the examples site, and a floating article CTA card pins to the corner.",
+    whyItWorks:
+      "Scaling a real-size iframe instead of shrinking the demo keeps every R3F scene pixel-true, so the homepage works like a gallery wall of live WebGL.",
+    specs: {
+      layout:
+        "h-dvh flex: fixed-width sidebar plus a flex-1 centred stage with p-6; iframe absolutely centred with a 2xl radius and shadow-[0_24px_60px_rgb(0_0_0/0.16)]",
+      type: "Tiny uppercase tracking-[0.08em] rail labels; demo titles live inside the demos",
+      colour:
+        "#eeeeee app chrome, white cards and a #e8756a NEW badge; dark sci-fi demo content supplies the drama",
+      motion:
+        "linear() spring easing on sidebar collapse, active:scale-[0.97] press, smooth scrollIntoView on select, iframe re-key per demo",
+      responsive:
+        "Sidebar 200px on mobile and 260px from sm; the stage scale factor adapts to any container",
+    },
+    files: [
+      {
+        path: "components/gallery/GalleryShell.tsx",
+        lines: "1-28",
+        url: "https://github.com/pmndrs/website/blob/0b07c9453f5ce6d9a2f915ed59f02b564de85fac/components/gallery/GalleryShell.tsx#L1-L28",
+      },
+      {
+        path: "components/gallery/DemoStage.tsx",
+        lines: "1-63",
+        url: "https://github.com/pmndrs/website/blob/0b07c9453f5ce6d9a2f915ed59f02b564de85fac/components/gallery/DemoStage.tsx#L1-L63",
+      },
+      {
+        path: "components/gallery/DemoSidebar.tsx",
+        lines: "1-165",
+        url: "https://github.com/pmndrs/website/blob/0b07c9453f5ce6d9a2f915ed59f02b564de85fac/components/gallery/DemoSidebar.tsx#L1-L165",
+      },
+    ],
+    deps: ["next", "react", "tailwindcss"],
+    extractability: "clean",
+    extractabilityWhy: "Three small client components; the demos are just URLs fed to the iframe.",
+    strip: ["Demo thumbnails and embed URLs", "Article CTA", "pmndrs nav pill"],
+    image: "/sections/pmndrs-demo-stage-gallery.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/pmndrs-demo-stage-gallery.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "visx-crosshair-x-hero",
+    kind: "hero",
+    name: "Red construction-guide X hero over live chart tiles",
+    site: {
+      name: "visx",
+      repo: "airbnb/visx",
+      url: "https://airbnb.io/visx",
+      sha: "485c0359664ee8e612992defb16e1f035ed40b23",
+      licence: "MIT",
+    },
+    technique:
+      "A 60vh, 14px-radius #ff1231 block stacks two absolutely positioned layers. One is a tiled 'x-guide.svg' of thin construction circles and diagonals repeated as a background. The other is a centred x-light.svg mark at 50% size, so the logo looks drafted on a geometry grid. Below, a 2-column grid pairs the manifesto copy with a column of real visx examples (zoom, dots, bars, line-radial) rendered live through ParentSize inside #ebebeb 420px tiles with pointer-events disabled.",
+    whyItWorks:
+      "One saturated colour and a blueprint motif make a library of primitives feel engineered, and the tiles below are the actual components, not screenshots.",
+    specs: {
+      layout:
+        "Hero block max-w 105rem, height 60vh (min 40vh); content grid of copy and links; tiles in grid repeat(auto-fit, minmax(260px,1fr)) with 2rem gap, the first spanning 2",
+      type: "Large light h3 with a bold 'visx' lead; 22px medium button labels",
+      colour:
+        "#ff1231 hero with white guide lines and an X mark; #ebebeb tiles and buttons on white",
+      motion:
+        "Static hero; charts below render live (with their animations disabled where possible)",
+      responsive:
+        "auto-fit tile grid collapses to one column; button text drops to 20px under 600px",
+    },
+    files: [
+      {
+        path: "packages/visx-demo/src/pages/home.tsx",
+        lines: "36-120",
+        url: "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/packages/visx-demo/src/pages/home.tsx#L36-L120",
+      },
+      {
+        path: "packages/visx-demo/src/pages/home.tsx",
+        lines: "139-200",
+        url: "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/packages/visx-demo/src/pages/home.tsx#L139-L200",
+      },
+    ],
+    deps: ["next", "react", "styled-jsx", "@visx/responsive"],
+    extractability: "clean",
+    extractabilityWhy: "Two background SVGs and a coloured block; the chart tiles are optional.",
+    strip: ["Airbnb/visx X mark", "Guide SVG asset", "Manifesto copy", "Example charts"],
+    image: "/sections/visx-crosshair-x-hero.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/visx-crosshair-x-hero.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "threlte-declarative-code-split",
+    kind: "code",
+    name: "Glow-underbar feature band with copy and code split",
+    site: {
+      name: "Threlte",
+      repo: "threlte/threlte",
+      url: "https://threlte.xyz",
+      sha: "c4a594fbcb26d8113244b4ec7ea73e445ba130d4",
+      licence: "MIT",
+    },
+    technique:
+      "An Astro FeatureSection wraps each pillar in a full-width band with white/20 top and bottom hairlines. A pointer-events-none radial glow (closest-side, rgba(123,175,224,.12) for blue) is translated up so it bleeds under the top border. A colour-keyed rounded icon tile with a matching glow sits above an eyebrow ('Declarative Components'), a big headline and two slots. The left slot holds the copy with highlighted keywords and a CTA; the right holds a syntax-highlighted Svelte snippet of <T.Mesh> props and events. Colour is a prop (orange, blue or green) mapped to static Tailwind class records so JIT keeps the classes.",
+    whyItWorks:
+      "The coloured glow under each hairline gives every band its own light source on a near-black page, and putting the 10-line code next to the claim makes 'declarative Three.js' concrete.",
+    specs: {
+      layout:
+        "Full-bleed band, pt-10 pb-16, border-y white/20; icon, eyebrow and headline stack, then a 2-column body (copy | code)",
+      type: "Small coloured eyebrow, ~3xl bold headline, light body with text-highlight spans; mono code block",
+      colour:
+        "#0a0f19 night-navy page, blue accent glow and button, white/20 dividers, soft code-card border",
+      motion: "Static band; the page above runs a Theatre.js scroll-driven 3D hero",
+      responsive: "Body slots stack (copy above code) on mobile; the glow scales with width",
+    },
+    files: [
+      {
+        path: "apps/docs/src/pages/index.astro",
+        lines: "146-216",
+        url: "https://github.com/threlte/threlte/blob/c4a594fbcb26d8113244b4ec7ea73e445ba130d4/apps/docs/src/pages/index.astro#L146-L216",
+      },
+      {
+        path: "apps/docs/src/components/Sections/FeatureSection.astro",
+        lines: "1-75",
+        url: "https://github.com/threlte/threlte/blob/c4a594fbcb26d8113244b4ec7ea73e445ba130d4/apps/docs/src/components/Sections/FeatureSection.astro#L1-L75",
+      },
+    ],
+    deps: ["astro", "tailwindcss", "svelte"],
+    extractability: "clean",
+    extractabilityWhy:
+      "An Astro slot component with Tailwind classes; the code block can be any highlighter.",
+    strip: ["Threlte icon", "Svelte/Three.js snippet", "Product copy"],
+    image: "/sections/threlte-declarative-code-split.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/threlte-declarative-code-split.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "drizzle-ironic-tweet-wall",
+    kind: "testimonials",
+    name: "Self-roasting tweet wall in CSS multi-column masonry",
+    site: {
+      name: "Drizzle ORM",
+      repo: "drizzle-team/drizzle-orm-docs",
+      url: "https://orm.drizzle.team",
+      sha: "db7f14034654990f83d09e2e7f4d26a19e224937",
+      licence: "CC-BY-4.0",
+    },
+    technique:
+      "Tweets.astro maps a typed tweets array into cards inside a `.grid` that uses CSS multi-column layout (`column-count: 3`, `column-gap: 20px`) with `break-inside: avoid` on each card, giving a true masonry without JS. A tiny `formattedText` helper regex-wraps every `@handle` in a `.tweet-mention` span via `set:html`, and optional tweet screenshots render inline. Below 600px the grid keeps three columns but sits in a hidden-scrollbar horizontal scroller that bleeds to the viewport edge.",
+    whyItWorks:
+      "Curating ironic 'I hate Drizzle' tweets turns social proof into brand voice, and the quiet white cards plus masonry rhythm let the copy do all the work.",
+    specs: {
+      layout: "3-column CSS multicol masonry, 20px gutters, centered 32px heading",
+      type: "System sans; 600 weight names, muted @login, blue mentions",
+      colour: "White ground, 1px light-grey card borders; neutral-800 borders in dark mode",
+      motion: "None; static cards",
+      responsive:
+        "2 columns ≤767px; ≤599px becomes a full-bleed horizontal scroller with hidden scrollbar",
+    },
+    files: [
+      {
+        path: "src/ui/components/landing/Tweets.astro",
+        lines: "1-162",
+        url: "https://github.com/drizzle-team/drizzle-orm-docs/blob/db7f14034654990f83d09e2e7f4d26a19e224937/src/ui/components/landing/Tweets.astro#L1-L162",
+      },
+      {
+        path: "src/data/tweets.ts",
+        lines: "1-203",
+        url: "https://github.com/drizzle-team/drizzle-orm-docs/blob/db7f14034654990f83d09e2e7f4d26a19e224937/src/data/tweets.ts#L1-L203",
+      },
+    ],
+    deps: ["astro"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Pure Astro markup + scoped CSS columns; only astro:assets Image needs swapping for <img>.",
+    strip: ["Tweet content and avatars", "Drizzle branding", "Vote-for-a-tweet placeholder card"],
+    image: "/sections/drizzle-ironic-tweet-wall.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/drizzle-ironic-tweet-wall.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "drizzle-just-kidding-pricing",
+    kind: "cta",
+    name: "Fake pricing band with mirrored mascot illustrations",
+    site: {
+      name: "Drizzle ORM",
+      repo: "drizzle-team/drizzle-orm-docs",
+      url: "https://orm.drizzle.team",
+      sha: "db7f14034654990f83d09e2e7f4d26a19e224937",
+      licence: "CC-BY-4.0",
+    },
+    technique:
+      "Pricing.astro sets up a 'Pricing' heading, then undercuts it with 'Just kidding, Drizzle is free and open-source'. A flex `.blocks_wrap` holds two blocks split by a 1px `.divider`: the left pairs a broke mascot with three stacked outline buttons (star, Twitter, Discord) and the right pairs a 'Buy us some ramen' button with the same mascot holding money, flipped with `transform: rotateY(180deg)` so the two face each other across the divider.",
+    whyItWorks:
+      "It hijacks the pricing slot readers expect and turns it into a contribution CTA. The mirrored mascots make the layout symmetric while the joke lands.",
+    specs: {
+      layout:
+        "Centered title/description, two flex blocks around a 1px vertical divider, images at 32% width",
+      type: "32px/600 title, 20px/500 description, 12px muted micro-label",
+      colour: "White ground, #F0F0F0 divider, neutral outline buttons",
+      motion: "None",
+      responsive: "≤767px divider hides and blocks stack; images shrink",
+    },
+    files: [
+      {
+        path: "src/ui/components/landing/Pricing.astro",
+        lines: "1-298",
+        url: "https://github.com/drizzle-team/drizzle-orm-docs/blob/db7f14034654990f83d09e2e7f4d26a19e224937/src/ui/components/landing/Pricing.astro#L1-L298",
+      },
+    ],
+    deps: ["astro"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Self-contained Astro component with inline SVG icons and scoped CSS; swap two mascot images.",
+    strip: ["Mascot illustrations", "Drizzle social links", "Sponsor URL"],
+    image: "/sections/drizzle-just-kidding-pricing.webp",
+    imageWidth: 1200,
+    imageHeight: 358,
+    card: "/sections/drizzle-just-kidding-pricing.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "nuxt-sponsor-ledger-footer",
+    kind: "footer",
+    name: "Tiered sponsor ledger grid flowing into a newsletter footer",
+    site: {
+      name: "Nuxt",
+      repo: "nuxt/nuxt.com",
+      url: "https://nuxt.com",
+      sha: "93265ec1cb284019e50060ca6d942034dc97a341",
+      licence: "MIT",
+    },
+    technique:
+      "The home sponsors section stacks tier rows in one bordered `rounded-lg divide-y` box. Each tier gets an absolutely positioned capitalised UBadge (Diamond/Platinum/Gold) in its top-left corner, and SponsorsGrid.vue splits sponsors into balanced rows (`Math.ceil` per-row calculation, so a short last row stretches instead of leaving holes) using `flex divide-x` cells. A separate OSS Partners table with a muted header bar follows, then AppFooter.vue renders a separator with an icon, UFooterColumns with a NewsletterForm in the right slot, and ghost social icon buttons.",
+    whyItWorks:
+      "Hairline dividers and corner tier tags make sponsor logos read like a spreadsheet, a calm way to show many logos. It hands off to the footer with no visual break.",
+    specs: {
+      layout:
+        "Bordered table of tier rows; 2-up diamond, 3-up below; 3 link columns + newsletter column footer",
+      type: "Inter; small capitalised badges, text-sm muted descriptions",
+      colour: "Near-black ground, neutral 1px dividers, subtle muted/30 header bars",
+      motion: "Hover bg-muted/50 on cells; arrow nudges on 'Learn more'",
+      responsive: "Sponsor names hide below sm (logos only); footer columns collapse to stacked",
+    },
+    files: [
+      {
+        path: "app/pages/index.vue",
+        lines: "610-649",
+        url: "https://github.com/nuxt/nuxt.com/blob/93265ec1cb284019e50060ca6d942034dc97a341/app/pages/index.vue#L610-L649",
+      },
+      {
+        path: "app/components/SponsorsGrid.vue",
+        lines: "1-57",
+        url: "https://github.com/nuxt/nuxt.com/blob/93265ec1cb284019e50060ca6d942034dc97a341/app/components/SponsorsGrid.vue#L1-L57",
+      },
+      {
+        path: "app/components/AppFooter.vue",
+        lines: "1-76",
+        url: "https://github.com/nuxt/nuxt.com/blob/93265ec1cb284019e50060ca6d942034dc97a341/app/components/AppFooter.vue#L1-L76",
+      },
+    ],
+    deps: ["nuxt", "@nuxt/ui", "@nuxt/image", "tailwindcss"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Relies on Nuxt UI primitives (UPageSection, UBadge, UFooter, UFooterColumns) and a /api/sponsors fetch.",
+    strip: ["Sponsor data and logos", "Nuxt footer links", "Newsletter endpoint"],
+    image: "/sections/nuxt-sponsor-ledger-footer.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/nuxt-sponsor-ledger-footer.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "rolldown-ecosystem-bento",
+    kind: "bento",
+    name: "Hairline 2×2 bento with ticked frame, perf bars and orange texture tile",
+    site: {
+      name: "Rolldown",
+      repo: "rolldown/rolldown",
+      url: "https://rolldown.rs",
+      sha: "bd6ec3258737fd0e9c6060b7c89aa37dbad3485a",
+      licence: "MIT",
+    },
+    technique:
+      "FeatureGrid.vue is one `<section>` grid (`lg:grid-cols-2 divide-x divide-y divide-nickel`) with a `wrapper--ticks` frame that draws corner tick marks on the hairline borders. The four cells mix media types: a PerformanceBar list driven by a data array (percentage/time, Rolldown highlighted), a full-bleed orange texture photo with a product screenshot overlapping the bottom by `-mb-[60px]`, an isometric PNG, and a Rive animation canvas. Each cell keeps the same `p-5 sm:p-15` header block for a consistent rhythm.",
+    whyItWorks:
+      "One saturated orange cell against three dark cells gives the grid a focal point. The shared header padding and tick-marked hairlines make it feel precise.",
+    specs: {
+      layout: "2×2 CSS grid with divide-x/y hairlines, tick-mark frame, top heading band",
+      type: "Sans h5 headings in white, muted grey body, mono benchmark labels",
+      colour: "#121212-ish ground, nickel dividers, #ed4d01 orange accent tile",
+      motion: "Rive animation in the 'Designed for Vite' cell; static elsewhere",
+      responsive: "Single column below lg; padding drops from 60px to 20px",
+    },
+    files: [
+      {
+        path: "docs/.vitepress/theme/FeatureGrid.vue",
+        lines: "1-127",
+        url: "https://github.com/rolldown/rolldown/blob/bd6ec3258737fd0e9c6060b7c89aa37dbad3485a/docs/.vitepress/theme/FeatureGrid.vue#L1-L127",
+      },
+      {
+        path: "docs/.vitepress/theme/Home.vue",
+        lines: "1-28",
+        url: "https://github.com/rolldown/rolldown/blob/bd6ec3258737fd0e9c6060b7c89aa37dbad3485a/docs/.vitepress/theme/Home.vue#L1-L28",
+      },
+    ],
+    deps: ["vitepress", "vue", "tailwindcss", "@voidzero-dev/vitepress-theme", "@rive-app/canvas"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Grid markup is clean Tailwind, but PerformanceBar, RiveAnimation and the tick-frame CSS come from the VoidZero theme package.",
+    strip: ["Rolldown benchmark numbers", "Rive animation asset", "Brand imagery"],
+    image: "/sections/rolldown-ecosystem-bento.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    card: "/sections/rolldown-ecosystem-bento.card.webp",
+    extracted: null,
+  },
+  {
+    slug: "svelte-sprite-supporter-wall",
+    kind: "footer",
+    name: "Sprite-sheet supporter avatar wall with radial mask fade",
+    site: {
+      name: "Svelte",
+      repo: "sveltejs/svelte.dev",
+      url: "https://svelte.dev",
+      sha: "1f255e8e4b10545b705c9f4fafee28b23a9cb658",
+      licence: "MIT",
+    },
+    technique:
+      'Supporters/index.svelte renders every contributor and donor as an `<a class="supporter">` whose avatar comes from one pre-built sprite JPEG (contributors.jpg / donors.jpg). Each link sets `background-position: {100*i/(n-1)}% 0` with `background-size: auto 102%`, so one request serves hundreds of faces. The 12-to-48-column grid is shaped by CSS `order: calc(columns*(row-1)+column)` with nth-child row/column assignments, faded at the sides by `mask-image: radial-gradient(ellipse …, white 70%, transparent)`, and every avatar is `grayscale(1) opacity(.7)` until hover. A one-line MIT copyright footer follows.',
+    whyItWorks:
+      "Hundreds of faces load fast from one image, read as one calm grey texture, and come into colour on hover. The radial fade keeps it from ending in a hard edge.",
+    specs: {
+      layout:
+        "Centred intro line, full-width circular-avatar grid with --columns 12/…/48 breakpoints, centred copyright",
+      type: "Serif body (site default), small UI copyright",
+      colour: "White ground, greyscale avatars at 70% opacity, red-orange links",
+      motion: "Filter reset to full colour on hover",
+      responsive: "Columns step up at 30/45/62.5/100em; row/column order recomputed per breakpoint",
+    },
+    files: [
+      {
+        path: "apps/svelte.dev/src/routes/_home/Supporters/index.svelte",
+        lines: "1-110",
+        url: "https://github.com/sveltejs/svelte.dev/blob/1f255e8e4b10545b705c9f4fafee28b23a9cb658/apps/svelte.dev/src/routes/_home/Supporters/index.svelte#L1-L110",
+      },
+      {
+        path: "apps/svelte.dev/src/routes/_home/Footer.svelte",
+        lines: "1-17",
+        url: "https://github.com/sveltejs/svelte.dev/blob/1f255e8e4b10545b705c9f4fafee28b23a9cb658/apps/svelte.dev/src/routes/_home/Footer.svelte#L1-L17",
+      },
+    ],
+    deps: ["svelte", "@sveltejs/kit"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Pure Svelte + CSS, but needs a sprite-generation build step for the avatar sheets and a long nth-child order table.",
+    strip: ["Contributor/donor lists and sprite images", "Vercel backing copy"],
+    image: "/sections/svelte-sprite-supporter-wall.webp",
+    imageWidth: 1200,
+    imageHeight: 433,
+    card: "/sections/svelte-sprite-supporter-wall.card.webp",
     extracted: null,
   },
 ];

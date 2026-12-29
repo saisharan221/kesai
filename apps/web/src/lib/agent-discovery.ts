@@ -5,6 +5,7 @@
  * and unit tests share a single implementation without relying on file-based dot-routes.
  */
 
+import { SECTIONS } from "@cc/core/sections";
 import {
   cacheControlForPath,
   DISCOVERY_LINK_HEADER,
@@ -121,7 +122,7 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
     "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu), returning static `imageLight` / `imageDark` preview URLs alongside `previewUrl`.",
     "- `find_references`: Find curated real-product reference screens and landing-page sections by pattern, mode, theme, density, or section kind with inline preview images, measured specs, and matched components.",
-    "- `find_sections`: Search 98 curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, interactive demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.",
+    `- \`find_sections\`: Search ${SECTIONS.length} curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, interactive demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.`,
     "- `get_section`: Fetch full rebuild details for one curated section: technique, why it works, measured specs, pinned GitHub source lines, brand-strip rules, inline preview, and cleaned React source when available.",
     "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
     '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
@@ -377,8 +378,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     },
     {
       name: "find_sections",
-      description:
-        "Search 98 curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.",
+      description: `Search ${SECTIONS.length} curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.`,
     },
     {
       name: "get_section",
@@ -417,8 +417,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       "Match a real product UI pattern to OSS components with static and live preview URLs.",
     find_references:
       "Get diverse real-product reference screens and landing sections with inline previews and specs.",
-    find_sections:
-      "Search 98 curated open-source landing-page sections with inline preview thumbnails.",
+    find_sections: `Search ${SECTIONS.length} curated open-source landing-page sections with inline preview thumbnails.`,
     get_section:
       "Fetch rebuild details, measured specs, pinned source lines, and cleaned code for one section.",
     get_design_playbook:

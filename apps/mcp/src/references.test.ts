@@ -1,6 +1,7 @@
 // find_references end to end (Hono + Streamable HTTP, in-memory catalog and sites), plus the
 // pure picker: approved screens only, diverse picks, filters with an honest note, dark images.
 import { describe, expect, test } from "bun:test";
+import { SECTIONS } from "@cc/core/sections";
 import type { ScreenSpecs } from "@cc/core/sites";
 import { createApp } from "./app.ts";
 import { MAX_LIMIT, pickReferences } from "./references.ts";
@@ -746,8 +747,9 @@ describe("dark-mode reference fallback", () => {
     expect(tabRefs.every((r) => r.sectionKind === "features")).toBe(true);
     expect(tabsRes.content.some((c) => c.type === "image")).toBe(false);
 
-    // Pixel-measured theme counts cover all 35 heroes (no premature 30-item cap) and never misclassify
+    // Pixel-measured theme counts cover all curated heroes (no premature 30-item cap) and never misclassify
     // light Bits UI as dark or dark React Email as light.
+    const totalCuratedHeroes = SECTIONS.filter((s) => s.kind === "hero").length;
     const darkHeroRes = (
       await call({
         pattern: "landing",
@@ -767,7 +769,7 @@ describe("dark-mode reference fallback", () => {
     expect(
       (res.structuredContent.exactCount as number) +
         (darkHeroRes.structuredContent.exactCount as number),
-    ).toBe(35);
+    ).toBe(totalCuratedHeroes);
 
     const lightCodeRes = (
       await call({
