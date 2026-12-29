@@ -543,6 +543,13 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
       expect(renderCheckResult(zero).split("\n")[0]).toContain("but missing: Phone audit");
   });
 
+  test("a tooltip waiting for its hover isn't what its link is read on", () => {
+    // Real Chromium: two grey links on white. One has a dark, faded-out [data-tip] tooltip; the
+    // other really is covered by its ::after.
+    const { contrast } = JSON.parse(audit("tooltip-hidden", "desktop"));
+    expect(contrast.worst.map((w: { t: string }) => w.t)).toEqual(["Covered"]);
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.

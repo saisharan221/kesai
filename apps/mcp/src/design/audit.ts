@@ -97,6 +97,8 @@ const SOURCE = String.raw`(() => {
     const v = (Math.pow(b, 0.65) - Math.pow(t, 0.62)) * 1.14; return v > -0.1 ? 0 : (v + 0.027) * 100;
   };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // A tooltip waiting for its hover is there, but nobody sees it.
+  const pseudoShown = (ps) => ps.content !== "none" && ps.content !== "normal" && ps.visibility !== "hidden" && parseFloat(ps.opacity) >= 0.35;
   const effBg = (el) => {
     const layers = [];
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
@@ -107,7 +109,7 @@ const SOURCE = String.raw`(() => {
       const nr = rects.get(n);
       for (const pe of ["::before", "::after"]) {
         const ps = getComputedStyle(n, pe);
-        if (ps.content === "none" || ps.content === "normal") continue;
+        if (!pseudoShown(ps)) continue;
         if (ps.position !== "absolute" && ps.position !== "fixed") continue;
         if (nr && px(ps.width) > 0 && px(ps.width) < 0.5 * nr.width) continue;
         if (ps.backgroundImage && ps.backgroundImage !== "none") return null;
@@ -646,7 +648,7 @@ const SOURCE = String.raw`(() => {
   const rotated = (el, stop) => { for (let n = el; n && n !== stop && n.nodeType === 1; n = n.parentElement) { const t = st(n).transform; if (/matrix3d/.test(t)) return true; const m = /matrix\(([^)]+)\)/.exec(t); if (m) { const v = m[1].split(",").map(Number); if (Math.abs(v[1]) > 0.01 || Math.abs(v[2]) > 0.01) return true; } } return false; };
   const placed = (el, stop) => { for (let n = el; n && n !== stop && n.nodeType === 1; n = n.parentElement) if (/absolute|fixed/.test(st(n).position)) return true; return false; };
   const circle = (el) => { const r = el.getBoundingClientRect(); return px(st(el).borderTopLeftRadius) >= Math.min(r.width, r.height) / 2 - 1 && Math.abs(r.width - r.height) <= 4; };
-  const pseudoPaint = (el) => { for (const p of ["::before", "::after"]) { const ps = getComputedStyle(el, p); if (ps.content !== "none" && ps.content !== "normal") { const c = rgba(ps.backgroundColor); if ((c && c.a >= 0.35) || ps.backgroundImage !== "none") return true; } } return false; };
+  const pseudoPaint = (el) => { for (const p of ["::before", "::after"]) { const ps = getComputedStyle(el, p); if (pseudoShown(ps)) { const c = rgba(ps.backgroundColor); if ((c && c.a >= 0.35) || ps.backgroundImage !== "none") return true; } } return false; };
   const paints = (el) => {
     if (el instanceof SVGElement || /^(IMG|VIDEO|CANVAS|IFRAME|INPUT|SELECT|TEXTAREA|PICTURE)$/.test(el.tagName)) return true;
     const s = st(el), c = rgba(s.backgroundColor);
