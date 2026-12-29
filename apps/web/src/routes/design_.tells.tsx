@@ -1,6 +1,7 @@
-// /design/tells: the catalogue of tells of AI-generated UI, each with a live example drawn as the
-// AI default and as the fix. The list is the playbook's own (@cc/core/design-playbook TELLS), the
-// same one get_design_playbook serves agents, so the page and the MCP never drift.
+// /design/tells: the signs of AI slop, each with a live example drawn as the AI default and as the
+// fix. The list is the playbook's own (@cc/core/design-playbook TELLS), the same one
+// get_design_playbook serves agents, so the page and the MCP never drift. People search for "AI
+// slop"; agents and the code call each one a tell.
 import { TELLS } from "@cc/core/design-playbook";
 import { createFileRoute, Link, type SearchSchemaInput, useNavigate } from "@tanstack/react-router";
 import { MEASURED, TELLS_PATH, tellAnchor } from "../components/tells/groups.ts";
@@ -14,8 +15,9 @@ interface TellsSearch {
   measure?: Exclude<Measure, "all">;
 }
 
-const TITLE = `${TELLS.length} tells of AI-generated UI, and the fix for each`;
-const DESCRIPTION = `Dot separators, accent stripes, icon tiles, eyebrows and ${TELLS.length - 4} more patterns that make an interface look AI-generated. Each one drawn live as the AI default and as the fix, with why it reads as generated.`;
+const HEADING = `${TELLS.length} signs of AI slop in UI`;
+const TITLE = `${HEADING} design, and how to fix each`;
+const DESCRIPTION = `Dot separators, accent stripes, icon tiles, eyebrows and ${TELLS.length - 4} more habits that make an interface look AI-generated. See each one beside its fix, with why it reads as slop.`;
 
 export const Route = createFileRoute("/design_/tells")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): TellsSearch => ({
@@ -38,12 +40,12 @@ export const Route = createFileRoute("/design_/tells")({
     scripts: [
       jsonLdScript([
         breadcrumbJsonLd(site.SITE_URL, [
-          { name: "Design", path: "/design" },
-          { name: "Tells", path: TELLS_PATH },
+          { name: "How it works", path: "/design" },
+          { name: "AI slop signs", path: TELLS_PATH },
         ]),
         itemListJsonLd(
           site.SITE_URL,
-          "Tells of AI-generated UI",
+          "Signs of AI slop in UI design",
           TELLS.map((t) => ({ name: t.name, path: `${TELLS_PATH}#${tellAnchor(t.id)}` })),
         ),
       ]),
@@ -57,18 +59,16 @@ function TellsPage() {
   const navigate = useNavigate({ from: Route.fullPath });
   return (
     <div className="frame pt-16 pb-28 md:pt-20">
-      <h1 className="section-title max-w-[18ch] text-fg">
-        {TELLS.length} tells of AI-generated UI
-      </h1>
+      <h1 className="section-title max-w-[18ch] text-fg">{HEADING}</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
-        Each one drawn live as the AI default and as the fix. Kesai's{" "}
+        Each one drawn twice, as AI makes it and fixed.{" "}
         <Link
           to="/design"
           className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
         >
-          design workflow
+          An agent that uses Kesai
         </Link>{" "}
-        measures {MEASURED} of them on the rendered page and judges the rest on a screenshot.
+        measures {MEASURED} of them on its finished page and judges the rest from a screenshot.
       </p>
       <TellsCatalogue
         q={q}

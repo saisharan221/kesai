@@ -18,7 +18,7 @@ export type Measure = "all" | "measured" | "judged";
 const MEASURES: { id: Measure; label: string; count: number }[] = [
   { id: "all", label: "All", count: TELLS.length },
   { id: "measured", label: "Measured", count: MEASURED },
-  { id: "judged", label: "Judged on screenshot", count: TELLS.length - MEASURED },
+  { id: "judged", label: "Judged from a screenshot", count: TELLS.length - MEASURED },
 ];
 
 const groupLabel = (g: Tell["group"]) => TELL_GROUPS.find((x) => x.id === g)?.label ?? g;
@@ -59,7 +59,7 @@ export function TellsCatalogue({
   return (
     <div className="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
       <nav
-        aria-label="Tells"
+        aria-label="Signs"
         className="hidden lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto lg:pb-6"
       >
         <ul className="flex flex-col gap-6">
@@ -108,7 +108,7 @@ export function TellsCatalogue({
 
         {shown.length === 0 ? (
           <div className="mt-16 max-w-md">
-            <p className="text-lg text-fg">No tell matches “{q.trim()}”.</p>
+            <p className="text-lg text-fg">No sign matches “{q.trim()}”.</p>
             <button
               type="button"
               onClick={() => onChange({ q: "", measure: "all" })}
@@ -180,7 +180,7 @@ function Filters({
           className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
         />
         <label htmlFor="tells-search" className="sr-only">
-          Search tells
+          Search signs
         </label>
         <input
           ref={box}
@@ -188,7 +188,7 @@ function Filters({
           type="search"
           value={q}
           onChange={(e) => onChange({ q: e.target.value })}
-          placeholder="Search tells"
+          placeholder="Search signs"
           autoComplete="off"
           spellCheck={false}
           className={cn(input, "h-11 pr-4 pl-11 text-base")}
