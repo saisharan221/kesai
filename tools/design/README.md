@@ -15,7 +15,7 @@ bun run bench eval/runs/<date> --shots               # with/without comparison
 DATABASE_URL=… bun run mcp get_design_playbook '{"pattern":"settings"}'   # the MCP tools, in-process
 DATABASE_URL=… bun run mcp check_design '{"pattern":"settings"}' --render page.html
 bun run judge-set eval/runs/<date> baseline kesai <outDir>   # blind A/B screenshots for a judge
-bun run human-set eval/runs/<date> baseline kesai <setDir> <keyFile>   # blind set for people; key kept apart
+bun run human-set <runDir> baseline kesai <setDir> <keyFile>   # blind set for people; key kept apart
 bun run publish-app <distDir> <out.html> --notices licences.md   # a built app → one file for kesai.dev/design
 ```
 
@@ -29,6 +29,9 @@ bun run publish-app <distDir> <out.html> --notices licences.md   # a built app �
 - `mcp` calls the MCP tools in-process, as a connected agent would, against a database with the
   published site teardowns (no OAuth). `--render` adds the audits and console errors of a page, so
   `check_design` resolves references exactly as the hosted server does. Benchmark agents use it.
+- `human-set` makes a folder to send to people: open its `index.html` (from disk or any static host)
+  and it runs each pair in one place, flips between them, and ends with the answers to copy. The key
+  stays in `<keyFile>`. `--reveal results.json` puts it in the page, shown after the last pick.
 - `publish-app` packs an app an agent built (a Vite build) into one file that kesai.dev/design can run
   in a sandboxed frame. What the agent wrote stays as it is; the licence notices of the code inside
   go on top, and a few lines let the frame follow the page's theme.

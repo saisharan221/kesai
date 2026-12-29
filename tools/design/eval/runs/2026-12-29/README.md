@@ -36,7 +36,8 @@ What we take from it:
 - Real parts made the bigger difference on the dashboard: a world map, a stacked chart and a date
   range picker that nobody had to write. On the Members page the agent installed one part, read it,
   and then wrote its own.
-- One build per cell is a story, not a study.
+- One build per cell is a story, not a study. To ask people which they would ship, put the packed
+  builds in `<run>/with/<brief>.html` and `<run>/without/<brief>.html` and run `bun run human-set`.
 
 ## The run on kesai.dev/design
 
@@ -69,8 +70,10 @@ agent worked around it, and both parts have been fixed since.
 
 - `dashboard/`: what the agent wrote (`App.tsx`, `data.ts`, `kelpline.tsx`, `index.css`), and
   `parts.diff`, what it changed in the seven parts to make them Kelpline's.
-- `apps/web/public/media/design/builds/2026-12-29/dashboard.html`: the finished app in one file, packed
-  with `bun run publish-app` in `tools/design`.
+- `apps/web/public/media/design/builds/2026-12-29/`: the finished apps in one file each, packed with
+  `bun run publish-app` in `tools/design`. `dashboard.html` runs on kesai.dev/design and
+  kesai.dev/skill, `members.html` (the `members-with` build) on kesai.dev/skill.
 - `apps/web/public/media/run/`: the pictures on the page. `parts-*` are the seven parts as they
   install, in Umami's look, laid out on one canvas. `built-*` is the finished app. `first-*` and
   `checked-*` are the app before the first check and after the last. `umami-*` is the reference screen.
+  `members-*` is the finished Members page.

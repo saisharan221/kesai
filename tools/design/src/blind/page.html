@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Which one would you ship?</title>
+    <style>
+      :root {
+        --bg: #fafafb;
+        --fg: #121316;
+        --muted: #5b5f66;
+        --line: #dfe1e5;
+        --pill: #ebecef;
+        --pill-hover: #e0e2e6;
+        --strong: #121316;
+        --on-strong: #ffffff;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b0b0d;
+        --fg: #f4f5f7;
+        --muted: #a3a7af;
+        --line: #2a2c31;
+        --pill: #1f2125;
+        --pill-hover: #2a2d32;
+        --strong: #f4f5f7;
+        --on-strong: #0b0b0d;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--fg);
+        font: 400 17px/1.55 system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.25rem, 5vw, 3.25rem);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      button {
+        display: inline-flex;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 18px;
+        background: transparent;
+        color: var(--fg);
+        font: 500 15px/1 system-ui, sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--pill);
+      }
+      button[aria-pressed="true"],
+      button.quiet {
+        background: var(--pill);
+      }
+      button.quiet:hover {
+        background: var(--pill-hover);
+      }
+      button.main {
+        background: var(--strong);
+        color: var(--on-strong);
+      }
+      button.main:hover {
+        opacity: 0.88;
+      }
+      button.icon {
+        width: 40px;
+        padding: 0;
+      }
+      :focus-visible {
+        outline: 2px solid #2f6bff;
+        outline-offset: 2px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .read {
+        display: grid;
+        min-height: 100dvh;
+        max-width: 46rem;
+        align-content: center;
+        gap: 20px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+      .read[hidden] {
+        display: none;
+      }
+      .read .go {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 16px;
+      }
+      #prompt {
+        display: grid;
+        gap: 12px;
+      }
+      #prompt p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      #prompt p:first-child {
+        color: var(--fg);
+        font-size: 20px;
+        line-height: 1.5;
+      }
+
+      #compare {
+        display: grid;
+        height: 100dvh;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      #compare[hidden] {
+        display: none;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar .side {
+        min-width: 56px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .bar .space {
+        flex: 1;
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+      }
+      .stage iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--bg);
+        visibility: hidden;
+      }
+      .stage iframe.on {
+        visibility: visible;
+      }
+      .stage[data-width="phone"] iframe {
+        inset: 0 auto auto 50%;
+        width: 390px;
+        height: min(844px, 100%);
+        box-shadow: 0 0 0 1px var(--line);
+        transform: translateX(-50%);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 14px 16px 14px 0;
+        text-align: left;
+        font-weight: 400;
+      }
+      thead th {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+      .number {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .picked th {
+        font-weight: 600;
+      }
+      label {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      textarea {
+        min-height: 88px;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: transparent;
+        color: inherit;
+        font: 400 16px/1.5 system-ui, sans-serif;
+      }
+      @media (max-width: 640px) {
+        #width {
+          display: none;
+        }
+        .bar {
+          gap: 6px;
+          padding: 8px;
+        }
+        .bar .side {
+          min-width: 44px;
+        }
+        button {
+          padding: 0 14px;
+        }
+        table {
+          font-size: 15px;
+        }
+        th,
+        td {
+          padding-right: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="brief" class="read">
+      <h1 id="name" tabindex="-1">Which one would you ship?</h1>
+      <div id="prompt"></div>
+      <p>Built twice from this prompt. Flip between the two, then pick the one you would ship.</p>
+      <div class="go">
+        <button type="button" class="main" id="start">Compare</button>
+        <span class="muted" id="count"></span>
+      </div>
+    </main>
+
+    <main id="compare" hidden>
+      <div class="bar">
+        <button type="button" class="side" id="side-A" aria-pressed="true">A</button>
+        <button type="button" class="side" id="side-B" aria-pressed="false">B</button>
+        <span class="space"></span>
+        <button type="button" class="icon" id="width" aria-pressed="false" aria-label="Phone width">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="3" width="10" height="18" rx="2.5" />
+            <path d="M11 18h2" />
+          </svg>
+        </button>
+        <button type="button" class="icon" id="theme" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+          </svg>
+        </button>
+        <button type="button" id="same">Can't tell</button>
+        <button type="button" class="main" id="pick">Pick A</button>
+      </div>
+      <div class="stage" id="stage"></div>
+    </main>
+
+    <main id="done" class="read" hidden>
+      <h1 id="verdict" tabindex="-1">Your picks</h1>
+      <table>
+        <thead id="head"></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="muted" id="note" hidden></p>
+      <label>
+        What decided it?
+        <textarea id="why"></textarea>
+      </label>
+      <div class="go">
+        <button type="button" class="main" id="copy">Copy answers</button>
+        <button type="button" class="quiet" id="again">Start again</button>
+      </div>
+    </main>
+
+    <script type="application/json" id="set">"__SET__"</script>
+    <script>
+      // One pair at a time, both running in the same place, so a flip shows only what differs.
+      // `reveal` is there only when the set was made with --reveal: it says which is which, and is
+      // read once every pair has been judged.
+      const { pairs, reveal } = JSON.parse(document.getElementById("set").textContent);
+      const $ = (id) => document.getElementById(id);
+      const root = document.documentElement;
+      const answers = [];
+      let at = 0;
+      let side = "A";
+      let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+
+      const view = (id) => {
+        for (const v of ["brief", "compare", "done"]) $(v).hidden = v !== id;
+      };
+      const frames = () => [...$("stage").querySelectorAll("iframe")];
+
+      function paint() {
+        root.dataset.theme = dark ? "dark" : "light";
+        for (const f of frames()) {
+          f.classList.toggle("on", f.dataset.side === side);
+          f.tabIndex = f.dataset.side === side ? 0 : -1;
+          f.contentWindow?.postMessage(
+            { source: "kesai-page", theme: dark ? "dark" : "light" },
+            "*",
+          );
+        }
+        for (const s of ["A", "B"]) $(`side-${s}`).setAttribute("aria-pressed", s === side);
+        $("pick").textContent = `Pick ${side}`;
+      }
+
+      function open(i) {
+        at = i;
+        side = "A";
+        const pair = pairs[i];
+        $("name").textContent = pair.name;
+        $("count").textContent = pairs.length > 1 ? `${i + 1} of ${pairs.length}` : "";
+        $("prompt").replaceChildren(
+          ...pair.prompt.split(/\n\s*\n/).map((text) => {
+            const p = document.createElement("p");
+            p.textContent = text;
+            return p;
+          }),
+        );
+        // Both start now, while the prompt is being read.
+        $("stage").replaceChildren(
+          ...["A", "B"].map((s) => {
+            const f = document.createElement("iframe");
+            f.title = `${pair.name}, ${s}`;
+            f.dataset.side = s;
+            f.setAttribute("sandbox", "allow-scripts allow-forms");
+            f.src = `${pair[s]}?theme=${dark ? "dark" : "light"}`;
+            return f;
+          }),
+        );
+        paint();
+        view("brief");
+        $("name").focus({ preventScroll: true });
+      }
+
+      function answer(pick) {
+        answers[at] = pick;
+        if (at + 1 < pairs.length) open(at + 1);
+        else finish();
+      }
+
+      const cell = (tag, text, className) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (tag === "th") el.scope = "row";
+        if (className) el.className = className;
+        return el;
+      };
+      const picked = (i) => (answers[i] === "same" ? "Can't tell" : answers[i]);
+
+      function finish() {
+        $("stage").replaceChildren();
+        const head = document.createElement("tr");
+        const rows = [];
+        const key = reveal ? JSON.parse(atob(reveal)) : null;
+        const names = key ? ["", "Your pick", "Time", "List price", "Defects"] : ["", "Your pick"];
+        for (const [i, name] of names.entries()) {
+          const th = cell("th", name, i > 1 ? "number" : "");
+          th.scope = "col";
+          head.append(th);
+        }
+        for (const [i, pair] of pairs.entries()) {
+          if (!key) {
+            const tr = document.createElement("tr");
+            tr.append(cell("th", pair.name), cell("td", picked(i)));
+            rows.push(tr);
+            continue;
+          }
+          for (const s of ["A", "B"]) {
+            const build = key[pair.id][s];
+            const tr = document.createElement("tr");
+            tr.className = answers[i] === s ? "picked" : "";
+            tr.append(
+              cell("th", `${pair.name} ${s}, ${build.arm}`),
+              cell("td", answers[i] === s ? "Picked" : answers[i] === "same" ? "Can't tell" : ""),
+              cell("td", build.minutes ? `${Math.round(build.minutes)} min` : "", "number"),
+              cell("td", build.usd ? `$${build.usd.toFixed(2)}` : "", "number"),
+              cell("td", build.fail === undefined ? "" : String(build.fail), "number"),
+            );
+            rows.push(tr);
+          }
+        }
+        $("head").replaceChildren(head);
+        $("rows").replaceChildren(...rows);
+        $("note").hidden = !key;
+        $("note").textContent = "Defects are what Kesai's own check found on the finished page.";
+        view("done");
+        $("verdict").focus({ preventScroll: true });
+      }
+
+      $("start").addEventListener("click", () => {
+        view("compare");
+        paint();
+        $("side-A").focus({ preventScroll: true });
+      });
+      for (const s of ["A", "B"])
+        $(`side-${s}`).addEventListener("click", () => {
+          side = s;
+          paint();
+        });
+      $("pick").addEventListener("click", () => answer(side));
+      $("same").addEventListener("click", () => answer("same"));
+      $("theme").addEventListener("click", () => {
+        dark = !dark;
+        paint();
+      });
+      $("width").addEventListener("click", () => {
+        const phone = $("stage").dataset.width !== "phone";
+        $("stage").dataset.width = phone ? "phone" : "";
+        $("width").setAttribute("aria-pressed", phone);
+      });
+      $("again").addEventListener("click", () => {
+        answers.length = 0;
+        $("why").value = "";
+        open(0);
+      });
+      $("copy").addEventListener("click", async () => {
+        const why = $("why").value.trim();
+        const text = [...pairs.map((p, i) => `${p.name}: ${picked(i)}`), ...(why ? [why] : [])];
+        try {
+          await navigator.clipboard.writeText(text.join("\n"));
+          $("copy").textContent = "Copied";
+        } catch {
+          $("copy").textContent = "Copy failed";
+        }
+        setTimeout(() => {
+          $("copy").textContent = "Copy answers";
+        }, 1600);
+      });
+      addEventListener("keydown", (e) => {
+        if ($("compare").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === "a" || k === "b") {
+          side = k.toUpperCase();
+          paint();
+          $(`side-${side}`).focus({ preventScroll: true });
+        }
+      });
+      open(0);
+    </script>
+  </body>
+</html>
