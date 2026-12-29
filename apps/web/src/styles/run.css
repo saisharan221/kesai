@@ -585,7 +585,7 @@
   display: grid;
   width: calc(136 / 390 * 100%);
   place-items: center;
-  background: color-mix(in oklab, var(--danger) 20%, transparent);
+  background: color-mix(in oklab, var(--danger) 20%, var(--surface));
   color: var(--fg);
   font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
   font-weight: 650;
@@ -621,14 +621,20 @@
   text-align: right;
   white-space: nowrap;
 }
+@media (min-width: 40rem) {
+  .run-phones {
+    justify-content: start;
+  }
+  /* What was found stays next to what it is now. */
+  .run-checked-copy {
+    max-width: 28rem;
+  }
+}
 @media (min-width: 64rem) {
   .run-checked {
     grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
     align-items: center;
     gap: 5rem;
-  }
-  .run-phones {
-    justify-content: start;
   }
 }
 

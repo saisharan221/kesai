@@ -89,7 +89,7 @@
   background: var(--accent);
   color: var(--accent-fg);
 }
-@media (pointer: coarse) {
+@media (pointer: coarse), (width <= 48rem) {
   .home-part {
     height: 2.75rem;
   }

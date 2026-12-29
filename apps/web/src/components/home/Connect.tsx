@@ -90,14 +90,15 @@ export function Connect() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{name}</p>
-                  <p
-                    className={cn(
-                      "text-meta text-fg-muted [overflow-wrap:anywhere]",
-                      !line && "font-mono",
-                    )}
-                  >
-                    {line ?? client.code}
+                  {/* A phone has no terminal to read the command for, and no room for it. */}
+                  <p className={cn("text-meta text-fg-muted", !line && "sm:hidden")}>
+                    {line ?? "One terminal command"}
                   </p>
+                  {!line && (
+                    <p className="font-mono text-meta text-fg-muted [overflow-wrap:anywhere] max-sm:hidden">
+                      {client.code}
+                    </p>
+                  )}
                 </div>
                 {client.install ? (
                   <a

@@ -85,7 +85,9 @@ export function ConnectBar({ placement, className }: { placement: Placement; cla
           <button
             type="button"
             className={button("primary", "md", "min-w-24")}
-            aria-label={`Copy the ${choice === "prompt" ? "prompt" : "command"} for ${client.name}`}
+            aria-label={
+              choice === "prompt" ? "Copy the prompt" : `Copy the command for ${client.name}`
+            }
             onClick={() => {
               copy(choice, client.code, client.toast);
               report();

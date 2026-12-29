@@ -50,7 +50,7 @@ export const RUN_NOTES: readonly RunNote[] = [
   },
   {
     id: "direction",
-    name: "Direction before the number",
+    name: "Direction before number",
     note: "Deltas are small tinted pills, green up and red down, so direction reads before the number.",
     box: [295, 306, 538, 44],
     view: [282, 214, 580],
@@ -58,7 +58,7 @@ export const RUN_NOTES: readonly RunNote[] = [
   },
   {
     id: "share",
-    name: "A count, then its share",
+    name: "Count, then share",
     note: "Tables pair a bold count with a muted percentage split by a hairline, both right-aligned.",
     box: [712, 1032, 112, 288],
     view: [470, 940, 560],
@@ -66,7 +66,7 @@ export const RUN_NOTES: readonly RunNote[] = [
   },
   {
     id: "icons",
-    name: "Icons on the items only",
+    name: "Icons on items only",
     note: "Sidebar groups (Traffic, Behavior, Growth) use bold 14px labels with no icons, items carry the icons.",
     box: [18, 364, 222, 268],
     view: [0, 326, 460],
