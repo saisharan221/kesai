@@ -251,7 +251,8 @@ export function createWebflowClient(options: WebflowClientOptions): WordPressCli
   const now = options.now ?? Date.now;
   const log = options.log ?? ((message: string) => console.warn(message));
 
-  let cachedAll: { expires: number; value: Promise<BlogPostDetail[]> } | null = null;
+  // Cache resolved values only (never in-flight Promises across Cloudflare Workers requests).
+  let cachedAll: { expires: number; value: BlogPostDetail[] } | null = null;
 
   async function fetchAllLive(): Promise<BlogPostDetail[]> {
     const collected: BlogPostDetail[] = [];
@@ -287,13 +288,10 @@ export function createWebflowClient(options: WebflowClientOptions): WordPressCli
     return collected;
   }
 
-  function loadAll(): Promise<BlogPostDetail[]> {
+  async function loadAll(): Promise<BlogPostDetail[]> {
     if (cachedAll && cachedAll.expires > now()) return cachedAll.value;
-    const value = fetchAllLive();
+    const value = await fetchAllLive();
     cachedAll = { expires: now() + CACHE_TTL_MS, value };
-    value.catch(() => {
-      if (cachedAll?.value === value) cachedAll = null;
-    });
     return value;
   }
 

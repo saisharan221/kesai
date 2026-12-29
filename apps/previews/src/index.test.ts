@@ -5,6 +5,7 @@ import {
   objectKey,
   PREVIEW_HTML_CSP,
   type PreviewBucket,
+  type PreviewCacheStore,
   type PreviewObject,
 } from "./index.ts";
 
@@ -111,5 +112,84 @@ describe("preview edge", () => {
     );
     expect(response.status).toBe(404);
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
+  test("edge caches 200 GET objects via waitUntil, serves HEAD hits, and keeps CORS origin-safe", async () => {
+    const entries = new Map<string, Response>();
+    const cache: PreviewCacheStore = {
+      async match(req) {
+        const url = typeof req === "string" ? req : req.url;
+        return entries.get(url)?.clone();
+      },
+      async put(req, res) {
+        const url = typeof req === "string" ? req : req.url;
+        entries.set(url, res.clone());
+      },
+    };
+    let r2Calls = 0;
+    const countingBucket: PreviewBucket = {
+      get: async () => {
+        r2Calls++;
+        return stored("application/json", {
+          body: new Response('{"ok":true}').body,
+        });
+      },
+    };
+    const pending: Promise<unknown>[] = [];
+
+    const first = await handlePreviewRequest(
+      new Request("https://previews.kesai.dev/shadcn/src/button.json?v=1", {
+        headers: { origin: "https://kesai.dev" },
+      }),
+      countingBucket,
+      { cache, waitUntil: (p) => pending.push(p) },
+    );
+    expect(first.status).toBe(200);
+    expect(first.headers.get("x-edge-cache")).toBe("MISS");
+    expect(first.headers.get("access-control-allow-origin")).toBe("https://kesai.dev");
+    expect(await first.text()).toBe('{"ok":true}');
+    expect(pending).toHaveLength(1);
+    await Promise.all(pending);
+
+    // Repeat GET from a disallowed origin hits cache (0 R2 reads) and must NOT leak kesai.dev ACAO.
+    const evilHit = await handlePreviewRequest(
+      new Request("https://previews.kesai.dev/shadcn/src/button.json?v=1", {
+        headers: { origin: "https://evil.example" },
+      }),
+      countingBucket,
+      { cache },
+    );
+    expect(evilHit.status).toBe(200);
+    expect(evilHit.headers.get("x-edge-cache")).toBe("HIT");
+    expect(evilHit.headers.get("access-control-allow-origin")).toBeNull();
+    expect(await evilHit.text()).toBe('{"ok":true}');
+    expect(r2Calls).toBe(1);
+
+    // Allowed alternate origin gets its own ACAO on the same cached entry.
+    const wwwHit = await handlePreviewRequest(
+      new Request("https://previews.kesai.dev/shadcn/src/button.json?v=1", {
+        method: "HEAD",
+        headers: { origin: "https://www.kesai.dev" },
+      }),
+      countingBucket,
+      { cache },
+    );
+    expect(wwwHit.status).toBe(200);
+    expect(wwwHit.headers.get("x-edge-cache")).toBe("HIT");
+    expect(wwwHit.headers.get("access-control-allow-origin")).toBe("https://www.kesai.dev");
+    expect(wwwHit.headers.get("vary")).toBe("Origin");
+    expect(await wwwHit.text()).toBe("");
+    expect(r2Calls).toBe(1);
+
+    // Ranged requests bypass edge cache.
+    const ranged = await handlePreviewRequest(
+      new Request("https://previews.kesai.dev/shadcn/src/button.json?v=1", {
+        headers: { range: "bytes=0-4" },
+      }),
+      countingBucket,
+      { cache },
+    );
+    expect(ranged.status).toBe(200);
+    expect(r2Calls).toBe(2);
   });
 });

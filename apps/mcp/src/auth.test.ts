@@ -334,4 +334,153 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
     expect((await callWith(expiredToken)).status).toBe(401);
     expect((await callWith("ksm_unknown_token_1234567890")).status).toBe(401);
   });
+
+  test("returns 503 with Retry-After (not 401) when Clerk or DB verification is unreachable", async () => {
+    const { signJwt } = await createRsaTestKey();
+    const env: Env = {
+      ...TEST_ENV,
+      CLERK_ISSUER: ISSUER,
+      CLERK_SECRET_KEY: "sk_test_dummy",
+      CLERK_API_URL: "https://api.clerk.test",
+    };
+
+    // 1. Clerk JWKS / Backend API outage (503 / network error)
+    const failingFetch = (async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes("/.well-known/jwks.json")) {
+        return new Response("upstream down", { status: 502 });
+      }
+      return new Response("service unavailable", { status: 503 });
+    }) as typeof fetch;
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      authFetch: failingFetch,
+      agentTokenLookup: () => async () => {
+        throw new Error("Hyperdrive connection timeout");
+      },
+      designState: () => ({
+        configured: true,
+        putAudits: async () => {
+          throw new Error("unused");
+        },
+        getAudits: async () => ({ audits: new Map(), missing: [] }),
+        getSession: async () => null,
+        upsertSession: async () => {
+          throw new Error("unused");
+        },
+        mintUploadToken: async () => {
+          throw new Error("unused");
+        },
+        verifyUploadToken: async () => {
+          throw new Error("DB unreachable");
+        },
+      }),
+    });
+
+    const now = Math.floor(Date.now() / 1000);
+    const jwt = await signJwt({ iss: ISSUER, sub: "user_123", exp: now + 300 });
+
+    const callMcp = (token: string) =>
+      app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "content-type": "application/json",
+            accept: ACCEPT,
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        },
+        env,
+      );
+
+    for (const token of [jwt, "oat_opaque_token", "ksm_valid_autonomous_agent_token_1234567890"]) {
+      const res = await callMcp(token);
+      expect(res.status).toBe(503);
+      expect(res.headers.get("retry-after")).toBe("10");
+      expect(res.headers.get("www-authenticate")).toBeNull();
+    }
+
+    // Upload token DB outage on POST /design/audits also returns 503, not 401.
+    const uploadRes = await app.request(
+      "https://mcp.kesai.dev/design/audits",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer kdu_0123456789abcdef0123456789abcdef",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ audits: ["{}"] }),
+      },
+      env,
+    );
+    expect(uploadRes.status).toBe(503);
+    expect(uploadRes.headers.get("retry-after")).toBe("10");
+    expect(uploadRes.headers.get("www-authenticate")).toBeNull();
+
+    // Truncated/malformed 200 JSON from Clerk Backend API and /oauth/userinfo must also return 503, not 500.
+    const truncatedFetch = (async (_input: string | URL | Request) =>
+      new Response('{"active":true', {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      })) as typeof fetch;
+
+    const appWithSecret = createApp({ catalog: () => fixtureCatalog(), authFetch: truncatedFetch });
+    const backendTruncated = await appWithSecret.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer oat_truncated_backend",
+          "content-type": "application/json",
+          accept: ACCEPT,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      env,
+    );
+    expect(backendTruncated.status).toBe(503);
+    expect(backendTruncated.headers.get("retry-after")).toBe("10");
+
+    const envNoSecret: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER };
+    const userinfoTruncated = await appWithSecret.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer oat_truncated_userinfo",
+          "content-type": "application/json",
+          accept: ACCEPT,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      envNoSecret,
+    );
+    expect(userinfoTruncated.status).toBe(503);
+    expect(userinfoTruncated.headers.get("retry-after")).toBe("10");
+  });
+
+  test("fails open on rate limiter binding errors instead of returning 500", async () => {
+    const env: Env = {
+      ...TEST_ENV,
+      MCP_RATE_LIMITER: {
+        limit: async () => {
+          throw new Error("rate limit binding unavailable");
+        },
+      },
+    };
+    const app = createApp({ catalog: () => fixtureCatalog() });
+    const res = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      env,
+    );
+    expect(res.status).toBe(200);
+  });
 });

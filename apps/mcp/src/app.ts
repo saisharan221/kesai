@@ -406,7 +406,13 @@ export function createApp(options: AppOptions = {}) {
       const limiter = c.env?.MCP_RATE_LIMITER;
       if (limiter) {
         const key = c.req.header("cf-connecting-ip") ?? "unknown";
-        const { success } = await limiter.limit({ key });
+        let success = true;
+        try {
+          ({ success } = await limiter.limit({ key }));
+        } catch (err) {
+          // Fail open on rate-limiter binding errors rather than turning a blip into a 500.
+          console.warn("[mcp] rate limiter error (failing open)", safeErrorTag(err));
+        }
         if (!success) {
           const ph = posthogConfig(c.env);
           if (ph) {
@@ -535,7 +541,7 @@ export function createApp(options: AppOptions = {}) {
           if (!designState.configured) {
             verified = {
               ok: false,
-              error: "invalid_token",
+              error: "service_unavailable",
               description: "Upload token verification is unavailable on this instance.",
             };
           } else {
@@ -562,7 +568,7 @@ export function createApp(options: AppOptions = {}) {
               console.error("[mcp] upload token verification failed", safeErrorTag(err));
               verified = {
                 ok: false,
-                error: "invalid_token",
+                error: "service_unavailable",
                 description: "Upload token verification unreachable.",
               };
             }
@@ -580,6 +586,7 @@ export function createApp(options: AppOptions = {}) {
         );
       }
       if (!verified.ok) {
+        const isUnavailable = verified.error === "service_unavailable";
         if (ph) {
           const meta = readRequestMeta((name) => c.req.header(name));
           scheduleBackground(
@@ -590,7 +597,7 @@ export function createApp(options: AppOptions = {}) {
                 "mcp_auth_failed",
                 distinctId,
                 {
-                  http_status: 401,
+                  http_status: isUnavailable ? 503 : 401,
                   reason: verified.error,
                   detail: classifyAuthFailureDetail(verified.description),
                   token_kind: tokenKind,
@@ -602,6 +609,13 @@ export function createApp(options: AppOptions = {}) {
               ),
             ),
           );
+        }
+        if (isUnavailable) {
+          const msg = `Service Unavailable: ${verified.description}`;
+          return c.json(isRpc ? jsonRpcError(-32000, msg) : { error: msg }, 503, {
+            "Retry-After": "10",
+            "Cache-Control": "no-store",
+          });
         }
         const msg = `Unauthorized: ${verified.description}`;
         return c.json(isRpc ? jsonRpcError(-32001, msg) : { error: msg }, 401, {

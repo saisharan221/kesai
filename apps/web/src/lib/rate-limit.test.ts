@@ -39,4 +39,16 @@ describe("rate limit", () => {
     expect(response.headers.get("retry-after")).toBe("60");
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
+
+  it("handles limiter binding errors with explicit allow (default) or deny policy", async () => {
+    const broken: RateLimiter = {
+      limit: async () => {
+        throw new Error("binding timeout");
+      },
+    };
+    const request = new Request("https://kesai.dev/api/search");
+    expect(await rateLimitExceeded(broken, request)).toBe(false);
+    expect(await rateLimitExceeded(broken, request, { onError: "allow" })).toBe(false);
+    expect(await rateLimitExceeded(broken, request, { onError: "deny" })).toBe(true);
+  });
 });

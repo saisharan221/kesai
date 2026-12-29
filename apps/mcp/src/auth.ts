@@ -31,7 +31,11 @@ export type AgentTokenLookup = (tokenHash: string) => Promise<AgentTokenRecord |
 
 export type AuthVerificationResult =
   | { ok: true; principal: AuthenticatedPrincipal }
-  | { ok: false; error: "invalid_token" | "insufficient_scope"; description: string };
+  | {
+      ok: false;
+      error: "invalid_token" | "insufficient_scope" | "service_unavailable";
+      description: string;
+    };
 
 interface JwkRsaKey extends JsonWebKey {
   kid?: string;
@@ -308,7 +312,11 @@ async function verifyJwtToken(
   try {
     keys = await loadJwks(config.issuer, fetchFn, false);
   } catch {
-    return { ok: false, error: "invalid_token", description: "Unable to load signing keys." };
+    return {
+      ok: false,
+      error: "service_unavailable",
+      description: "Unable to load signing keys.",
+    };
   }
 
   let jwk = kid ? keys.find((k) => k.kid === kid) : keys[0];
@@ -317,7 +325,11 @@ async function verifyJwtToken(
       keys = await loadJwks(config.issuer, fetchFn, true);
       jwk = keys.find((k) => k.kid === kid);
     } catch {
-      return { ok: false, error: "invalid_token", description: "Unable to refresh signing keys." };
+      return {
+        ok: false,
+        error: "service_unavailable",
+        description: "Unable to refresh signing keys.",
+      };
     }
   }
   if (!jwk) {
@@ -357,6 +369,16 @@ async function verifyJwtToken(
   };
 }
 
+async function parseJsonObject(res: Response): Promise<Record<string, unknown> | null> {
+  try {
+    const parsed: unknown = await res.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
 async function verifyOpaqueOAuthToken(
   token: string,
   config: ClerkAuthConfig,
@@ -381,12 +403,30 @@ async function verifyOpaqueOAuthToken(
         },
       );
     } catch {
-      return { ok: false, error: "invalid_token", description: "Token verification unreachable." };
+      return {
+        ok: false,
+        error: "service_unavailable",
+        description: "Token verification unreachable.",
+      };
     }
     if (!res.ok) {
+      if (res.status >= 500 || res.status === 429) {
+        return {
+          ok: false,
+          error: "service_unavailable",
+          description: "Token verification temporarily unavailable.",
+        };
+      }
       return { ok: false, error: "invalid_token", description: "OAuth access token is invalid." };
     }
-    const data = (await res.json()) as Record<string, unknown>;
+    const data = await parseJsonObject(res);
+    if (!data) {
+      return {
+        ok: false,
+        error: "service_unavailable",
+        description: "Token verification returned malformed response.",
+      };
+    }
     if (data.active !== true) {
       return { ok: false, error: "invalid_token", description: "OAuth access token is inactive." };
     }
@@ -428,12 +468,30 @@ async function verifyOpaqueOAuthToken(
       headers: { authorization: `Bearer ${token}`, accept: "application/json" },
     });
   } catch {
-    return { ok: false, error: "invalid_token", description: "Token verification unreachable." };
+    return {
+      ok: false,
+      error: "service_unavailable",
+      description: "Token verification unreachable.",
+    };
   }
   if (!res.ok) {
+    if (res.status >= 500 || res.status === 429) {
+      return {
+        ok: false,
+        error: "service_unavailable",
+        description: "Token verification temporarily unavailable.",
+      };
+    }
     return { ok: false, error: "invalid_token", description: "OAuth access token is invalid." };
   }
-  const data = (await res.json()) as Record<string, unknown>;
+  const data = await parseJsonObject(res);
+  if (!data) {
+    return {
+      ok: false,
+      error: "service_unavailable",
+      description: "Token verification returned malformed response.",
+    };
+  }
   const sub = typeof data.sub === "string" ? data.sub.trim() : "";
   if (!sub) {
     return { ok: false, error: "invalid_token", description: "OAuth userinfo missing subject." };
@@ -515,7 +573,7 @@ export async function verifyAgentBearerToken(
   if (!lookup) {
     return {
       ok: false,
-      error: "invalid_token",
+      error: "service_unavailable",
       description: "Agent token verification is unavailable on this instance.",
     };
   }
@@ -526,7 +584,7 @@ export async function verifyAgentBearerToken(
   } catch {
     return {
       ok: false,
-      error: "invalid_token",
+      error: "service_unavailable",
       description: "Agent token verification unreachable.",
     };
   }
