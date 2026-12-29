@@ -46,6 +46,16 @@ commit Deploy web deployed, and it's idempotent, so extra runs are harmless. Con
 (`tools/sites/**`) also trigger Deploy web, so they flow through the same path. Until the first
 publish, `/sites` shows its empty state and nothing else changes.
 
+**Approve parts.** Only parts with `"status": "approved"` are public. A person signs each one:
+`bun --filter @cc/sites-tool review` opens a page that shows the evidence next to every check
+([how](../tools/sites/README.md#approve-parts)). Commit `tools/sites/content` and merge.
+
+**Running parts and their install files.** The web build writes them into the Worker's static assets
+(`apps/web/scripts/parts.ts`): `/demo` runs the parts in a sandbox, `/r` is the shadcn registry that
+`npx shadcn add https://kesai.dev/r/…` reads. Both hold approved parts only, so nothing has to be
+uploaded and rolling back the Worker rolls them back too. The homepage's own screens are the one
+exception: `tools/kits-demo/src/scenes` builds them from parts, approved or not.
+
 **Republish now.** Actions → Publish sites → Run workflow (or
 `gh workflow run "Publish sites" --repo saisharan221/kesai`).
 
