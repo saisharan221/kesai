@@ -14,6 +14,7 @@ import {
   componentName,
   componentTitle,
 } from "../../lib/component-copy.ts";
+import { preloadPreview } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
   encodePathSegment,
@@ -57,15 +58,17 @@ export const Route = createFileRoute("/c/$lib/$")({
       : `/c/${encodePathSegment(params.lib)}`;
     const e = detail?.entry;
     const description = detail ? componentDescription(factsOf(detail)) : undefined;
+    const head = seo({
+      siteUrl: site.SITE_URL,
+      siteName: site.SITE_NAME,
+      title: detail ? componentTitle(factsOf(detail)) : `${libraryName} ${name}`,
+      description,
+      path,
+      noindex: detail ? !detail.indexable : false,
+    });
     return {
-      ...seo({
-        siteUrl: site.SITE_URL,
-        siteName: site.SITE_NAME,
-        title: detail ? componentTitle(factsOf(detail)) : `${libraryName} ${name}`,
-        description,
-        path,
-        noindex: detail ? !detail.indexable : false,
-      }),
+      ...head,
+      links: [...head.links, ...(e ? preloadPreview(e) : [])],
       scripts: [
         jsonLdScript(
           breadcrumbJsonLd(

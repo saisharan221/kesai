@@ -107,7 +107,6 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
               title={`${screen.label} screen`}
               width={1088}
               height={640}
-              first
               onStart={() => {
                 tried();
                 start();

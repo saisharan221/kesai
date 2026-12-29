@@ -28,6 +28,7 @@ import { fetchComparePage } from "../../lib/catalog.functions.ts";
 import { comparisonFacts, comparisonMetadata } from "../../lib/compare-metadata.ts";
 import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { preloadPreview } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
   canonicalUrl,
@@ -79,15 +80,18 @@ export const Route = createFileRoute("/compare/$type")({
     if (page?.entries.length) {
       scripts.push(jsonLdScript(itemListOf(title, page.entries)));
     }
+    const head = seo({
+      siteUrl: site.SITE_URL,
+      siteName: site.SITE_NAME,
+      title,
+      description,
+      path,
+      noindex: Boolean(page) && libCount < MIN_COMPARED_LIBRARIES,
+    });
     return {
-      ...seo({
-        siteUrl: site.SITE_URL,
-        siteName: site.SITE_NAME,
-        title,
-        description,
-        path,
-        noindex: Boolean(page) && libCount < MIN_COMPARED_LIBRARIES,
-      }),
+      ...head,
+      // The first row; on a phone, the first tiles.
+      links: [...head.links, ...(page?.entries ?? []).slice(0, 3).flatMap(preloadPreview)],
       scripts,
     };
   },

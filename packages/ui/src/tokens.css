@@ -159,7 +159,9 @@
 
 @theme {
   /* Manrope / Geist Mono are used when the app loads them; system fonts otherwise. */
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Manrope Variable", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
 
   /* Type scale: Tailwind's xs/sm/base/lg… plus the four UI roles used most. Keep TYPE_SCALE_PX in tokens.ts in sync. */

@@ -14,7 +14,6 @@ export function LiveScreen({
   title,
   width,
   height,
-  first = false,
   clear = false,
   onStart,
 }: {
@@ -27,8 +26,6 @@ export function LiveScreen({
   title: string;
   width: number;
   height: number;
-  /** On the first screen: load the picture before anything else. */
-  first?: boolean;
   /** The screen has no background, so its picture has to go once it runs. */
   clear?: boolean;
   onStart: () => void;
@@ -51,8 +48,7 @@ export function LiveScreen({
             width={width}
             height={height}
             decoding="async"
-            fetchPriority={first && theme === "dark" ? "high" : undefined}
-            loading={first && theme === "dark" ? undefined : "lazy"}
+            loading="lazy"
           />
         </picture>
       ))}

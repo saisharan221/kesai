@@ -11,6 +11,7 @@ import {
 import { Questions } from "../components/Questions.tsx";
 import { FAQ } from "../content/faq.ts";
 import { DESCRIPTION, PROMISE, WHAT_IT_IS } from "../content/purpose.ts";
+import { preloadScreen } from "../lib/preload.ts";
 import { faqPageJsonLd, identityJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { PARTS } from "../parts.gen.ts";
@@ -25,7 +26,11 @@ export const Route = createFileRoute("/")({
     });
     return {
       ...meta,
-      links: [...meta.links, { rel: "stylesheet", href: homeStylesheet }],
+      links: [
+        ...meta.links,
+        { rel: "stylesheet", href: homeStylesheet },
+        ...preloadScreen("/media/stage/analytics"),
+      ],
       scripts: [
         jsonLdScript([
           ...identityJsonLd({

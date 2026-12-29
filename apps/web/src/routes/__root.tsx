@@ -1,5 +1,6 @@
 import { THEME_COLOR } from "@cc/ui";
 import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
+import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -73,6 +74,13 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: "stylesheet", href: appCss },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: manrope,
+          crossOrigin: "anonymous",
+        },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },

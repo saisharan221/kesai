@@ -3,7 +3,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Questions } from "../components/Questions.tsx";
 import { Choice, Command, Reader, Results, skillStylesheet } from "../components/skill/index.ts";
-import { SKILL_FAQ } from "../content/skill-page.ts";
+import { SKILL_FAQ, SKILL_RESULTS } from "../content/skill-page.ts";
+import { preloadScreen } from "../lib/preload.ts";
 import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { OPEN_PARTS } from "../parts.gen.ts";
@@ -23,7 +24,11 @@ export const Route = createFileRoute("/skill")({
     });
     return {
       ...meta,
-      links: [...meta.links, { rel: "stylesheet", href: skillStylesheet }],
+      links: [
+        ...meta.links,
+        { rel: "stylesheet", href: skillStylesheet },
+        ...preloadScreen(SKILL_RESULTS[0]?.picture ?? ""),
+      ],
       scripts: [
         jsonLdScript([
           webPageJsonLd(site.SITE_URL, {

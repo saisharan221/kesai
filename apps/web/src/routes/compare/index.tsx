@@ -3,6 +3,7 @@ import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TypeCard } from "../../components/TypeCard.tsx";
 import { fetchCatalogNav, fetchCompareHub } from "../../lib/catalog.functions.ts";
+import { preloadPicture } from "../../lib/preload.ts";
 import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
@@ -18,15 +19,18 @@ export const Route = createFileRoute("/compare/")({
   },
   head: ({ loaderData }) => {
     const sets = loaderData?.sets ?? [];
+    const head = seo({
+      siteUrl: site.SITE_URL,
+      siteName: site.SITE_NAME,
+      title: "Compare UI components across libraries",
+      description:
+        "Go beyond your agent's defaults: see the same component live from many open-source libraries, side by side, and copy the one that fits your product.",
+      path: "/compare",
+    });
+    const firstCard = sets[0]?.collage.tiles ?? [];
     return {
-      ...seo({
-        siteUrl: site.SITE_URL,
-        siteName: site.SITE_NAME,
-        title: "Compare UI components across libraries",
-        description:
-          "Go beyond your agent's defaults: see the same component live from many open-source libraries, side by side, and copy the one that fits your product.",
-        path: "/compare",
-      }),
+      ...head,
+      links: [...head.links, ...firstCard.flatMap((t) => preloadPicture(t.picture))],
       scripts: sets.length
         ? [
             jsonLdScript(

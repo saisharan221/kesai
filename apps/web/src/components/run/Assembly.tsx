@@ -99,7 +99,7 @@ export function Assembly() {
                 width={1280}
                 height={979}
                 decoding="async"
-                loading={theme === "dark" ? undefined : "lazy"}
+                loading="lazy"
               />
             </picture>
           ))}

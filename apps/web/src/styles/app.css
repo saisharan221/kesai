@@ -4,6 +4,29 @@
 @import "@cc/ui/tokens.css";
 
 @source "../../../../packages/ui/src";
+/* Not the apps agents built, which bring their own styles (public/media/design/builds). */
+@source not "../../public";
+
+/* What text is set in until Manrope arrives: Arial (Roboto on Android) at Manrope's measured width
+   and height, so no line breaks differently and nothing on the page moves. */
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 200 500;
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 103.5%;
+  ascent-override: 103.4%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 600 800;
+  src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 99%;
+  ascent-override: 108.1%;
+  descent-override: 30.3%;
+  line-gap-override: 0%;
+}
 
 /* Platform pages (AppSidebar): on desktop the sidebar replaces the header, so sticky bars pin to
    the top edge, and pages use the full width beside the sidebar. `.frame` still sets the inset. */

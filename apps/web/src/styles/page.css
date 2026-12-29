@@ -152,7 +152,8 @@
 }
 
 /* ---------- The first screen arrives ---------- */
-@media (prefers-reduced-motion: no-preference) {
+/* Not on a phone: on a slow connection the fade keeps the page empty for another second. */
+@media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
   .page-rise {
     animation: page-rise 720ms var(--ease-hero) calc(var(--step, 0) * 60ms) both;
   }

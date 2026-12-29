@@ -12,6 +12,7 @@ import {
 } from "../components/run/index.ts";
 import { TELLS_PATH } from "../components/tells/groups.ts";
 import { OG_IMAGES } from "../lib/og-images.ts";
+import { preloadScreen } from "../lib/preload.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { PARTS } from "../parts.gen.ts";
@@ -34,7 +35,11 @@ export const Route = createFileRoute("/design")({
     });
     return {
       ...meta,
-      links: [...meta.links, { rel: "stylesheet", href: runStylesheet }],
+      links: [
+        ...meta.links,
+        { rel: "stylesheet", href: runStylesheet },
+        ...preloadScreen("/media/run/built"),
+      ],
       scripts: [
         jsonLdScript([
           webPageJsonLd(site.SITE_URL, {

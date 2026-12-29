@@ -8,10 +8,12 @@ import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../componen
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
+import { pictureOf } from "../../lib/collage.ts";
 import { componentTypeMetadata } from "../../lib/compare-metadata.ts";
 import { componentName } from "../../lib/component-copy.ts";
 import { MIN_INDEXABLE_TYPE_PREVIEWS } from "../../lib/indexing.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { preloadPicture } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
   encodePathSegment,
@@ -51,6 +53,10 @@ export const Route = createFileRoute("/components/$type")({
     });
     return {
       ...head,
+      links: [
+        ...head.links,
+        ...(page?.entries ?? []).slice(0, 2).flatMap((e) => preloadPicture(pictureOf(e))),
+      ],
       // Thin pages stay out of the index until there's enough to compare.
       meta: [
         ...head.meta,

@@ -49,7 +49,7 @@ export function Results() {
           fetchPriority="high"
           className="page-photo"
         />
-        <App key={shown.id} result={shown} first={shown === FIRST} />
+        <App key={shown.id} result={shown} />
       </div>
       <div className="skill-made">
         <p className="skill-prompt">{shown.prompt[0]}</p>
@@ -89,7 +89,7 @@ export function Results() {
   );
 }
 
-function App({ result, first }: { result: SkillResult; first: boolean }) {
+function App({ result }: { result: SkillResult }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const scene = useScene(undefined, result.build);
@@ -116,8 +116,7 @@ function App({ result, first }: { result: SkillResult; first: boolean }) {
             width={APP_WIDTH}
             height={979}
             decoding="async"
-            fetchPriority={first && theme === "dark" ? "high" : undefined}
-            loading={first && theme === "dark" ? undefined : "lazy"}
+            loading="lazy"
           />
         </picture>
       ))}
