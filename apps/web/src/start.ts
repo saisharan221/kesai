@@ -88,8 +88,11 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
       const authRes = await handleAgentAuth(request, normalizedPath, {
         siteUrl: site.SITE_URL,
         store: createDbAgentAuthStore(),
-        isWriteRateLimited: (req) => rateLimitExceeded(cfEnv.SUBMIT_RATE_LIMITER, req),
-        isTokenRateLimited: (req) => rateLimitExceeded(cfEnv.SEARCH_RATE_LIMITER, req),
+        // Auth registration, claim, and token endpoints fail closed if the rate-limit binding errors.
+        isWriteRateLimited: (req) =>
+          rateLimitExceeded(cfEnv.SUBMIT_RATE_LIMITER, req, { onError: "deny" }),
+        isTokenRateLimited: (req) =>
+          rateLimitExceeded(cfEnv.SEARCH_RATE_LIMITER, req, { onError: "deny" }),
       });
       if (authRes) {
         applySecurity(authRes, request);

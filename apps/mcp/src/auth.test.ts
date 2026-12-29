@@ -419,6 +419,47 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
     expect(uploadRes.status).toBe(503);
     expect(uploadRes.headers.get("retry-after")).toBe("10");
     expect(uploadRes.headers.get("www-authenticate")).toBeNull();
+
+    // Truncated/malformed 200 JSON from Clerk Backend API and /oauth/userinfo must also return 503, not 500.
+    const truncatedFetch = (async (_input: string | URL | Request) =>
+      new Response('{"active":true', {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      })) as typeof fetch;
+
+    const appWithSecret = createApp({ catalog: () => fixtureCatalog(), authFetch: truncatedFetch });
+    const backendTruncated = await appWithSecret.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer oat_truncated_backend",
+          "content-type": "application/json",
+          accept: ACCEPT,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      env,
+    );
+    expect(backendTruncated.status).toBe(503);
+    expect(backendTruncated.headers.get("retry-after")).toBe("10");
+
+    const envNoSecret: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER };
+    const userinfoTruncated = await appWithSecret.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer oat_truncated_userinfo",
+          "content-type": "application/json",
+          accept: ACCEPT,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      envNoSecret,
+    );
+    expect(userinfoTruncated.status).toBe(503);
+    expect(userinfoTruncated.headers.get("retry-after")).toBe("10");
   });
 
   test("fails open on rate limiter binding errors instead of returning 500", async () => {

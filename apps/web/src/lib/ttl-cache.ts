@@ -19,6 +19,7 @@ export interface TtlCacheOptions<V> {
 interface CacheEntry<V> {
   value: V;
   expiresAt: number;
+  seq: number;
 }
 
 export class TtlCache<V> {
@@ -26,6 +27,8 @@ export class TtlCache<V> {
   private readonly ttlMs: number;
   private readonly maxEntries: number;
   private readonly shouldCache: ((value: V) => boolean) | undefined;
+  private generation = 0;
+  private seq = 0;
 
   constructor(options: TtlCacheOptions<V>) {
     this.ttlMs = options.ttlMs;
@@ -40,20 +43,31 @@ export class TtlCache<V> {
     }
     if (existing) this.entries.delete(key);
 
+    const gen = this.generation;
+    const seq = ++this.seq;
     const value = await load();
     if (this.shouldCache && !this.shouldCache(value)) {
       return value;
     }
+    // Never let an older in-flight load repopulate after `clear()` or overwrite a newer load.
+    if (this.generation !== gen) {
+      return value;
+    }
+    const current = this.entries.get(key);
+    if (current && current.seq > seq) {
+      return value;
+    }
 
-    if (!this.entries.has(key) && this.entries.size >= this.maxEntries) {
+    if (!current && this.entries.size >= this.maxEntries) {
       const oldest = this.entries.keys().next().value;
       if (oldest !== undefined) this.entries.delete(oldest);
     }
-    this.entries.set(key, { value, expiresAt: now + this.ttlMs });
+    this.entries.set(key, { value, expiresAt: now + this.ttlMs, seq });
     return value;
   }
 
   clear(): void {
+    this.generation += 1;
     this.entries.clear();
   }
 }

@@ -83,4 +83,41 @@ describe("TtlCache", () => {
     expect(await cache.getOrLoad("b", async () => ++calls, 100)).toBe(2);
     expect(await cache.getOrLoad("a", async () => ++calls, 100)).toBe(4);
   });
+
+  it("never lets an older in-flight load overwrite fresh data after clear() or a newer load", async () => {
+    const cache = new TtlCache<string>({ ttlMs: 10_000 });
+    let resolveStale: ((v: string) => void) | undefined;
+    const staleLoad = cache.getOrLoad(
+      "report",
+      () =>
+        new Promise<string>((resolve) => {
+          resolveStale = resolve;
+        }),
+      100,
+    );
+
+    // Admin hits Refresh (`clear()`) and loads fresher data before the older request resolves.
+    cache.clear();
+    expect(await cache.getOrLoad("report", async () => "fresh", 110)).toBe("fresh");
+
+    resolveStale?.("stale");
+    expect(await staleLoad).toBe("stale");
+    // Cache must keep "fresh", never overwritten by the older in-flight load.
+    expect(await cache.getOrLoad("report", async () => "third", 120)).toBe("fresh");
+
+    // Also verify clear() alone prevents a pre-clear load from repopulating an empty cache.
+    let resolveBeforeClear: ((v: string) => void) | undefined;
+    const beforeClear = cache.getOrLoad(
+      "audience",
+      () =>
+        new Promise<string>((resolve) => {
+          resolveBeforeClear = resolve;
+        }),
+      200,
+    );
+    cache.clear();
+    resolveBeforeClear?.("old-audience");
+    await beforeClear;
+    expect(await cache.getOrLoad("audience", async () => "new-audience", 210)).toBe("new-audience");
+  });
 });
