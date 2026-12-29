@@ -11,6 +11,7 @@ import { Header, RouteProgress, usePathname } from "../components/Header.tsx";
 import { ShortlistTray } from "../components/ShortlistTray.tsx";
 import { THEME_BOOT_SCRIPT } from "../components/ThemeToggle.tsx";
 import { Toaster } from "../components/Toaster.tsx";
+import { AGENT_INSTRUCTIONS } from "../content/purpose.ts";
 import { fetchRootShell } from "../lib/catalog.functions.ts";
 import {
   buildGtmConsentBootScript,
@@ -61,8 +62,7 @@ export const Route = createRootRoute({
         { name: "description", content: site.SITE_TAGLINE },
         {
           name: "agent:instructions",
-          content:
-            "Use this search API to find UI component libraries, component types, and measured previews across Kesai instead of crawling individual pages. Results are returned in Markdown.",
+          content: AGENT_INSTRUCTIONS,
         },
         { name: "agent:endpoint", content: `${siteUrl}/.well-known/search?q={query}` },
         { name: "agent:method", content: "GET" },

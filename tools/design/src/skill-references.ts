@@ -1,6 +1,7 @@
 /**
  * Generates the Agent Skill reference files (`skills/kesai/references/*.md`) from the same
- * playbook source the MCP server and kesai.dev/design/tells use, so the skill never drifts.
+ * playbook source the MCP server and kesai.dev/design/tells use, so the skill never drifts, and
+ * the copy of SKILL.md that kesai.dev serves to agents (`apps/web/src/content/skill.json`).
  *
  *   bun --filter @cc/design-tool skill:build   # write files
  *   bun --filter @cc/design-tool skill:check   # fail if they are stale (CI)
@@ -11,7 +12,6 @@ import { fileURLToPath } from "node:url";
 import { TELLS, type Tell, WORKFLOW } from "@cc/core/design-playbook";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-export const SKILL_REFERENCES_DIR = resolve(ROOT, "skills/kesai/references");
 
 const HEADER =
   "<!-- Generated from packages/core/src/design-playbook.ts by `bun --filter @cc/design-tool skill:build`. Do not edit by hand. -->";
@@ -75,18 +75,40 @@ export const SKILL_REFERENCE_FILES: Record<string, () => string> = {
   "workflow.md": renderWorkflow,
 };
 
+/** SKILL.md as kesai.dev serves it: on its own, so links to its other files go to GitHub. */
+export function renderSkillJson(markdown: string): string {
+  const field = (name: string) => markdown.match(new RegExp(`^${name}: (.+)$`, "m"))?.[1] ?? "";
+  const skill = {
+    name: field("name"),
+    description: field("description"),
+    markdown: markdown.replaceAll(
+      "](references/",
+      "](https://github.com/saisharan221/kesai/blob/main/skills/kesai/references/",
+    ),
+  };
+  if (!skill.name || !skill.description) throw new Error("SKILL.md needs a name and a description");
+  return `${JSON.stringify(skill, null, 2)}\n`;
+}
+
 async function main() {
   const check = process.argv.includes("--check");
   const stale: string[] = [];
-  for (const [name, render] of Object.entries(SKILL_REFERENCE_FILES)) {
-    const path = resolve(SKILL_REFERENCES_DIR, name);
-    const next = render();
+  const files = Object.entries(SKILL_REFERENCE_FILES).map(([name, render]) => ({
+    name: `skills/kesai/references/${name}`,
+    next: render(),
+  }));
+  files.push({
+    name: "apps/web/src/content/skill.json",
+    next: renderSkillJson(await readFile(resolve(ROOT, "skills/kesai/SKILL.md"), "utf8")),
+  });
+  for (const { name, next } of files) {
+    const path = resolve(ROOT, name);
     if (check) {
       const current = await readFile(path, "utf8").catch(() => "");
       if (current !== next) stale.push(name);
     } else {
       await writeFile(path, next);
-      console.log(`wrote skills/kesai/references/${name}`);
+      console.log(`wrote ${name}`);
     }
   }
   if (stale.length) {

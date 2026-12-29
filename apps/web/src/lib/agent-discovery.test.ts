@@ -1,11 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
+import { TELLS } from "@cc/core/design-playbook";
+import SERVER from "../../../../server.json" with { type: "json" };
+import MCP_TOOLS from "../content/mcp-tools.json" with { type: "json" };
 import { buildMarkdownForPage, handleAgentDiscovery } from "./agent-discovery.ts";
 import { registerWebMcpTools, type WebMcpToolDefinition } from "./webmcp.ts";
 
 const SITE = {
   siteName: "Kesai",
-  siteTagline: "Every open-source UI component, rendered live and compared side by side.",
+  siteTagline: "Real product UI for your coding agent.",
   siteUrl: "https://kesai.dev",
   mcpUrl: "https://mcp.kesai.dev/mcp",
   clerkIssuer: "https://clerk.kesai.dev",
@@ -55,38 +58,20 @@ describe("agent-discovery endpoints", () => {
       resources: string[];
     };
     expect(card.serverInfo.name).toBe("kesai");
-    expect(card.serverInfo.version).toBeTruthy();
+    expect(card.serverInfo.version).toBe(SERVER.version);
     expect(card.transport.endpoint).toBe("https://mcp.kesai.dev/mcp");
     expect(card.capabilities.tools).toBeTruthy();
     expect(card.capabilities.resources).toBeTruthy();
     expect(card.capabilities.prompts).toBeTruthy();
-    expect(card.tools.map((t) => t.name)).toContain("get_site");
-    expect(card.tools.map((t) => t.name)).toContain("find_components_like");
-    expect(card.tools.map((t) => t.name)).toContain("find_references");
-    expect(card.tools.map((t) => t.name)).toContain("check_design");
+    // The server's own list and words, not a copy that can fall behind.
+    expect(card.tools.map((t) => [t.name, t.description])).toEqual(
+      MCP_TOOLS.map((t) => [t.name, t.description]),
+    );
     expect(card.resources).toContain("kesai://references/{pattern}");
-    for (const tool of card.tools) {
-      expect(card.toolSummaries[tool.name]).toBeTruthy();
-      expect(card.toolSummaries[tool.name]?.length).toBeLessThanOrEqual(120);
+    expect(Object.keys(card.toolSummaries).sort()).toEqual(card.tools.map((t) => t.name).sort());
+    for (const line of Object.values(card.toolSummaries)) {
+      expect(line.length, line).toBeLessThanOrEqual(120);
     }
-    const toolByName = Object.fromEntries(card.tools.map((t) => [t.name, t.description]));
-    for (const name of [
-      "search_components",
-      "compare_components",
-      "get_shortlist",
-      "find_components_like",
-    ]) {
-      expect(toolByName[name]).toContain("imageLight");
-      expect(toolByName[name]).toContain("imageDark");
-    }
-    expect(toolByName.search_components).toContain("Natural-language");
-    expect(toolByName.get_component_source).toContain("24 KB");
-    expect(toolByName.get_component_source).toContain("lintClean");
-    expect(toolByName.get_design_playbook).toContain("Playbook v3.12");
-    expect(toolByName.get_design_playbook).toContain("kdu_");
-    expect(toolByName.check_design).toContain("kesai-audit/13");
-    expect(toolByName.check_design).toContain("visual-appeal");
-    expect(toolByName.check_design).toContain("specs.shape");
   });
 
   it("negotiates Markdown for /sites and /sites/<slug>", async () => {
@@ -123,13 +108,13 @@ describe("agent-discovery endpoints", () => {
     expect(index.skills.length).toBeGreaterThanOrEqual(1);
     const skill = index.skills[0];
     if (!skill) throw new Error("expected at least one skill");
-    expect(skill.name).toBe("kesai-components");
+    expect(skill.name).toBe("kesai");
     expect(skill.type).toBe("skill-md");
-    expect(skill.url).toBe("https://kesai.dev/.well-known/agent-skills/kesai-components/SKILL.md");
+    expect(skill.url).toBe("https://kesai.dev/.well-known/agent-skills/kesai/SKILL.md");
 
     const mdRes = await handleAgentDiscovery(
       new Request(skill.url),
-      "/.well-known/agent-skills/kesai-components/SKILL.md",
+      "/.well-known/agent-skills/kesai/SKILL.md",
       { site: SITE },
     );
     expect(mdRes?.status).toBe(200);
@@ -137,17 +122,29 @@ describe("agent-discovery endpoints", () => {
     const mdText = (await mdRes?.text()) ?? "";
     const expectedDigest = `sha256:${createHash("sha256").update(mdText, "utf8").digest("hex")}`;
     expect(skill.digest).toBe(expectedDigest);
-    expect(mdText).toContain("imageLight");
-    expect(mdText).toContain("imageDark");
-    expect(mdText).toContain("previews.kesai.dev");
-    expect(mdText).toContain("summaryOnly");
-    expect(mdText).toContain("lintClean");
-    expect(mdText).toContain("lintNotes");
-    expect(mdText).toContain("Playbook v3.12");
-    expect(mdText).toContain("kesai-audit/13");
-    expect(mdText).toContain("visual-appeal");
-    expect(mdText).toContain("specs.shape");
-    expect(mdText).toContain("kdu_...");
+    expect(mdText).toContain("get_design_playbook");
+    expect(mdText).toContain("find_references");
+    expect(mdText).toContain("check_design");
+    // Its other files don't come along, so links to them have to be absolute.
+    expect(mdText).not.toMatch(/\]\((?!https:\/\/)/);
+
+    // Its old address still answers.
+    const old = "/.well-known/agent-skills/kesai-components/SKILL.md";
+    const oldRes = await handleAgentDiscovery(new Request(`https://kesai.dev${old}`), old, {
+      site: SITE,
+    });
+    expect(await oldRes?.text()).toBe(mdText);
+  });
+
+  it("points the skill at the server of the site that serves it", async () => {
+    const path = "/.well-known/agent-skills/kesai/SKILL.md";
+    const res = await handleAgentDiscovery(new Request(`https://preview.test${path}`), path, {
+      site: { ...SITE, siteUrl: "https://preview.test/", mcpUrl: "https://mcp.preview.test/mcp" },
+    });
+    const text = (await res?.text()) ?? "";
+    expect(text).toContain("https://mcp.preview.test/mcp");
+    expect(text).toContain("https://preview.test/design/tells");
+    expect(text).not.toContain("https://mcp.kesai.dev");
   });
 
   it("serves ARD manifest at /.well-known/ai-catalog.json with CORS and valid entries", async () => {
@@ -418,8 +415,6 @@ describe("agent-discovery endpoints", () => {
     expect(authMd).toContain("kdu_...");
     expect(authMd).toContain("--browser-path");
     expect(authMd).toContain("--channel");
-    expect(authMd).toContain("Playbook v3.12");
-    expect(authMd).toContain("kesai-audit/13");
     expect(authMd).toContain("primaryAction");
     expect(authMd).toContain("visual-appeal");
     expect(authMd).toContain("specs.shape");
@@ -553,6 +548,35 @@ describe("/mcp on the site origin", () => {
 describe("buildMarkdownForPage", () => {
   it("escapes backslashes and quotes in the frontmatter title", () => {
     const md = buildMarkdownForPage("/", { ...SITE, siteTagline: 'A "quoted" \\ tagline\\' });
-    expect(md).toContain('title: "Kesai — A \\"quoted\\" \\\\ tagline\\\\"');
+    expect(md).toContain('title: "Kesai: A \\"quoted\\" \\\\ tagline\\\\"');
+  });
+
+  it("answers /design/tells with every sign and its fix", () => {
+    const md = buildMarkdownForPage("/design/tells", SITE);
+    for (const t of TELLS) {
+      expect(md).toContain(`### ${t.name}`);
+      expect(md).toContain(t.instead);
+    }
+  });
+
+  it("gives every page its own title and address", () => {
+    const paths = [
+      "/",
+      "/design",
+      "/design/tells",
+      "/sites",
+      "/sites/umami",
+      "/compare/dialog",
+      "/libraries/shadcn",
+      "/c/shadcn/button",
+      "/blog",
+    ];
+    const titles = paths.map((path) => {
+      const md = buildMarkdownForPage(path, SITE);
+      expect(md, path).toContain(`url: "https://kesai.dev${path}"`);
+      expect(md, path).toContain("\n# ");
+      return md.match(/^title: (.+)$/m)?.[1];
+    });
+    expect(new Set(titles).size).toBe(paths.length);
   });
 });

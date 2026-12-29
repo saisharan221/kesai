@@ -138,7 +138,7 @@ export function clerkOriginsFromPublishableKey(publishableKey?: string | null): 
   }
 }
 
-/** Where /design's benchmark builds live (public/media/design/builds), framed by that page. */
+/** Apps an agent built with Kesai (public/media/design/builds), which /design runs in a frame. */
 export const DESIGN_BUILDS_PATH = "/media/design/builds/";
 
 /** Where the running Teardowns parts live (public/demo, see scripts/parts.ts), framed sandboxed. */
@@ -147,7 +147,7 @@ export const DEMO_PATH = "/demo/";
 /** CSP for the marketing/app origin. Preview documents use a separate frame-ancestors policy. */
 export function contentSecurityPolicy(input: SecurityHeaderInput): string {
   const preview = originOf(input.previewOrigin, "https://previews.kesai.dev");
-  // Our own benchmark builds on /design and the running parts, path-scoped: they are framed
+  // The app an agent built on /design and the running parts, path-scoped: they are framed
   // sandboxed (no same-origin access), so nothing else on this origin can be framed.
   const self = originOf(input.requestUrl, null);
   const frameSrc = [
@@ -315,6 +315,7 @@ export const DISCOVERY_LINK_HEADER = [
 ].join(", ");
 
 const PAGE_PREFIXES = [
+  "/design",
   "/compare",
   "/components",
   "/libraries",

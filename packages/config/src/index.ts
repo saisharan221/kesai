@@ -17,7 +17,7 @@ export const publicConfigSchema = z.object({
   SITE_NAME: z.preprocess(emptyToUndefined, z.string().min(1).default("Kesai")),
   SITE_TAGLINE: z.preprocess(
     emptyToUndefined,
-    z.string().min(1).default("Every component, compared side by side across libraries."),
+    z.string().min(1).default("Real product UI for your coding agent."),
   ),
   SITE_URL: z.preprocess(emptyToUndefined, z.string().url().default("http://localhost:3000")),
   PREVIEW_ORIGIN: z.preprocess(emptyToUndefined, z.string().url().default("http://localhost:4401")),

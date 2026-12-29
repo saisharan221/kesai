@@ -5,6 +5,13 @@
  * and unit tests share a single implementation without relying on file-based dot-routes.
  */
 
+import { TELLS, WORKFLOW } from "@cc/core/design-playbook";
+import SERVER from "../../../../server.json" with { type: "json" };
+import MCP_TOOLS from "../content/mcp-tools.json" with { type: "json" };
+import { AGENT_INSTRUCTIONS } from "../content/purpose.ts";
+import SKILL from "../content/skill.json" with { type: "json" };
+import { TOOL_SUMMARIES } from "../content/tool-summaries.ts";
+import { buildAgentGuide } from "./agent-guide.ts";
 import {
   cacheControlForPath,
   DISCOVERY_LINK_HEADER,
@@ -21,6 +28,9 @@ export interface AgentDiscoverySite {
   mcpUrl: string;
   /** Clerk OAuth 2.1 / OIDC issuer origin (e.g. `https://clerk.kesai.dev`), when Clerk auth is enabled. */
   clerkIssuer?: string | null;
+  githubRepo?: string;
+  /** How many product parts can be installed today. */
+  parts?: number;
 }
 
 export interface AgentSearchHit {
@@ -63,10 +73,9 @@ const CORS_MCP_HEADERS = {
   "access-control-max-age": "86400",
 } as const;
 
-const SKILL_NAME = "kesai-components";
-const SKILL_PATH = `/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`;
-const SKILL_DESCRIPTION =
-  "Search, compare, and fetch measured open-source UI components (bundle size, accessible primitive, licence, install command, and credited source) via Kesai MCP or HTTP API.";
+const SKILL_PATH = `/.well-known/agent-skills/${SKILL.name}/SKILL.md`;
+/** The skill's address before it was the one in the repo: still answers, with the same file. */
+const OLD_SKILL_PATH = "/.well-known/agent-skills/kesai-components/SKILL.md";
 
 function normalizeSiteUrl(raw: string): string {
   return raw.replace(/\/+$/, "");
@@ -86,59 +95,11 @@ export function estimateMarkdownTokens(markdown: string): number {
   return Math.max(1, Math.ceil(trimmed.length / 4));
 }
 
+/** The skill in the repo (skills/kesai), pointed at this site and its MCP server. */
 export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
-  const base = normalizeSiteUrl(site.siteUrl);
-  const mcpUrl = site.mcpUrl;
-  return [
-    "---",
-    `name: ${SKILL_NAME}`,
-    `description: ${SKILL_DESCRIPTION}`,
-    "---",
-    "",
-    `# ${site.siteName} Component Discovery Skill`,
-    "",
-    `${site.siteName} (${base}) indexes open-source UI component libraries with live, isolated previews and measured bundle sizes, accessible primitives, licences, and install commands.`,
-    "",
-    "## Connect the Remote MCP Server",
-    "",
-    site.clerkIssuer
-      ? `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see \`${base}/auth.md\`).`
-      : `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP).`,
-    "",
-    "```bash",
-    `claude mcp add --transport http kesai ${mcpUrl}`,
-    "```",
-    "",
-    "## Available MCP Tools",
-    "",
-    "- `compare_components`: Compare measured implementations of a component type (for example `dialog`, `date-picker`, `button`, `tabs`, `table`) with incremental and total gzipped KB, primitive, licence, install command, and static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside live HTML `previewUrl`.",
-    "- `search_components`: Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured previews and indexed libraries, returning static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside `previewUrl`, with optional `maxSizeKb` and `licenceClass` filters.",
-    "- `get_component_source`: Fetch TSX/CSS source files for a measured component with required author/licence attribution (`format`: `bundled`, `files`, or `both`); auto-caps large multi-file bundles (default 24 KB) with a full file manifest (`file`, `files`, `summaryOnly`, `maxChars`) and surfaces React 19 `react-hooks` v7 static lint facts (`lintClean`, `lintNotes`).",
-    "- `list_libraries`: Browse indexed UI component libraries (filter by `featuredOnly`, `hasPreviews`, or `framework`).",
-    "- `get_library`: Inspect a single library's metadata, stars, licence, and measured previews.",
-    "- `get_shortlist`: Load a user-shared Kesai shortlist by share code, including static `imageLight` / `imageDark` preview URLs alongside live HTML `previewUrl`.",
-    "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
-    "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu), returning static `imageLight` / `imageDark` preview URLs alongside `previewUrl`.",
-    "- `find_references`: Find curated real-product reference screens by pattern, mode, theme, and density with measured specs and matched components.",
-    "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
-    '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
-    "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
-    "",
-    "## Workflow",
-    "",
-    "1. Call `compare_components` (or `search_components` with natural-language queries) to inspect measured bundle cost, underlying primitive, and static `imageLight` / `imageDark` previews on `previews.kesai.dev` directly without headless rendering.",
-    "2. Prefer real library components (`isDemo: false`) over demo wrappers when comparing bundle sizes.",
-    '3. Call `get_component_source` with `format: "files"` (or `summaryOnly` / `file` / `files` / `maxChars` for large bundles), review `lintClean` / `lintNotes`, and preserve the licence and attribution header.',
-    "4. Building a screen? Call `get_design_playbook` first (which returns a scoped `kdu_...` upload token), run `run.mjs --theme both --upload --token <kdu_...>`, and finish with `check_design` on the returned `auditId`.",
-    "",
-    "## HTTP Endpoints",
-    "",
-    `- API Catalog (RFC 9727): \`${base}/.well-known/api-catalog\``,
-    `- OpenAPI 3.1 Spec: \`${base}/openapi.json\``,
-    `- Search for Agents (Markdown): \`${base}/.well-known/search?q={query}\``,
-    `- MCP Server Card (SEP-1649): \`${base}/.well-known/mcp/server-card.json\``,
-    "",
-  ].join("\n");
+  return SKILL.markdown
+    .replaceAll("https://mcp.kesai.dev/mcp", site.mcpUrl)
+    .replaceAll("https://kesai.dev", normalizeSiteUrl(site.siteUrl));
 }
 
 async function sha256Hex(text: string): Promise<string> {
@@ -323,85 +284,6 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
   const base = normalizeSiteUrl(site.siteUrl);
   const issuer = site.clerkIssuer?.replace(/\/+$/, "") || null;
   const mcpOrigin = new URL(site.mcpUrl).origin;
-  const tools = [
-    {
-      name: "search_components",
-      description:
-        "Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured UI components and libraries with static imageLight/imageDark preview URLs on previews.kesai.dev, live previewUrl, and optional bundle size and licence filters.",
-    },
-    {
-      name: "compare_components",
-      description:
-        "Compare live measured implementations of a component type across UI libraries, returning static imageLight/imageDark preview URLs on previews.kesai.dev alongside live HTML previewUrl.",
-    },
-    {
-      name: "get_component_source",
-      description:
-        "Retrieve TSX/CSS source files for a measured component with attribution and licence notice; auto-caps large multi-file bundles (default 24 KB) with a file manifest (file, files, summaryOnly, maxChars) and React 19 react-hooks v7 static lint facts (lintClean, lintNotes).",
-    },
-    {
-      name: "list_libraries",
-      description: "List indexed open-source UI component libraries.",
-    },
-    {
-      name: "get_library",
-      description: "Inspect a single UI library's metadata and measured previews.",
-    },
-    {
-      name: "get_shortlist",
-      description:
-        "Fetch a saved Kesai shortlist by share code, including static imageLight/imageDark preview URLs alongside live HTML previewUrl.",
-    },
-    {
-      name: "get_site",
-      description:
-        "List real product UI teardowns on /sites (omit slug) or inspect one product's parts, evidence, and matched components.",
-    },
-    {
-      name: "find_components_like",
-      description:
-        "Find open-source UI components matching a real product UI reference or component type across teardowns, with static imageLight/imageDark preview URLs alongside live HTML previewUrl.",
-    },
-    {
-      name: "find_references",
-      description:
-        "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs and dark-mode companions.",
-    },
-    {
-      name: "get_design_playbook",
-      description:
-        "Playbook v3.12 (kesai-audit/13) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, and an auto-minted scoped 2h kdu_ upload token for zero-401 audit uploads.",
-    },
-    {
-      name: "check_design",
-      description:
-        "Score a rendered page (inline kesai-audit/13 JSON or ephemeral auditId) for AI-slop tells, multi-language primaryAction arrays, visual-appeal, brand-kit specs.shape (controlRadii/containerRadii/radii) drift, and multi-round sessionId progress.",
-    },
-    {
-      name: "send_feedback",
-      description: "Report bottlenecks, missing capabilities, or weak UI outputs to Kesai.",
-    },
-  ] as const;
-  const toolSummaries: Record<string, string> = {
-    search_components:
-      "Search UI components with natural language, size/licence filters, and static preview URLs.",
-    compare_components:
-      "Compare bundle size, primitive, licence, and static preview URLs for a component type.",
-    get_component_source:
-      "Fetch TSX/CSS source (24 KB auto-cap + file manifest), attribution, and React 19 lint facts.",
-    list_libraries: "Browse indexed open-source UI libraries by framework or preview status.",
-    get_library: "Inspect one library's metadata, stars, licence, and measured previews.",
-    get_shortlist: "Load a shared Kesai shortlist by share code with static and live preview URLs.",
-    get_site: "List or inspect real product UI teardowns and matched OSS components.",
-    find_components_like:
-      "Match a real product UI pattern to OSS components with static and live preview URLs.",
-    find_references: "Get diverse real-product reference screens and measured specs by pattern.",
-    get_design_playbook:
-      "Get Playbook v3.12 specs, checks, and a scoped 2h upload token before building UI.",
-    check_design:
-      "Audit a page (kesai-audit/13 or auditId) for slop, visual-appeal, specs.shape, and rounds.",
-    send_feedback: "Send tool friction, bug reports, or missing-capability feedback to Kesai.",
-  };
   return {
     $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
     version: "1.0",
@@ -409,10 +291,9 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     serverInfo: {
       name: "kesai",
       title: `${site.siteName} MCP`,
-      version: "0.1.0",
+      version: SERVER.version,
     },
-    description:
-      "Search, compare, and fetch measured open-source UI components with source and credit.",
+    description: SERVER.description,
     websiteUrl: base,
     repository: {
       url: "https://github.com/saisharan221/kesai",
@@ -440,8 +321,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       resources: { subscribe: false, listChanged: false },
       prompts: { listChanged: false },
     },
-    tools,
-    toolSummaries,
+    tools: MCP_TOOLS.map(({ name, title, description }) => ({ name, title, description })),
+    toolSummaries: TOOL_SUMMARIES,
     resources: [
       "kesai://types",
       "kesai://compare/{type}",
@@ -462,9 +343,9 @@ export async function buildAgentSkillsIndex(site: AgentDiscoverySite) {
     $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
     skills: [
       {
-        name: SKILL_NAME,
+        name: SKILL.name,
         type: "skill-md",
-        description: SKILL_DESCRIPTION,
+        description: SKILL.description,
         url: `${base}${SKILL_PATH}`,
         digest,
       },
@@ -488,10 +369,10 @@ export function buildArdCatalog(site: AgentDiscoverySite) {
         type: "application/mcp-server-card+json",
         url: `${base}/.well-known/mcp/server-card.json`,
         representativeQueries: [
-          "compare React dialog components by bundle size and accessible primitive",
-          "find the lightest MIT-licensed date picker component under 25 KB",
-          "get full TSX source code with attribution for a UI component",
-          "list open-source React UI libraries with live measured previews",
+          "show me how real products lay out a dashboard before I build one",
+          "find a working data table from a real product that I can install",
+          "check my page for signs of AI slop",
+          "compare React date pickers by bundle size and accessible primitive",
         ],
       },
       {
@@ -506,14 +387,14 @@ export function buildArdCatalog(site: AgentDiscoverySite) {
         ],
       },
       {
-        identifier: `urn:air:${host}:skill:${SKILL_NAME}`,
-        displayName: `${site.siteName} Component Selection Skill`,
+        identifier: `urn:air:${host}:skill:${SKILL.name}`,
+        displayName: `${site.siteName} Skill`,
         type: "text/markdown",
         url: `${base}${SKILL_PATH}`,
         representativeQueries: [
-          "how should a coding agent choose a React UI component using Kesai",
+          "how do I make my coding agent's UI look less AI-generated",
+          "how should a coding agent design a dashboard or a settings page",
           "how to connect and use the Kesai MCP server",
-          "compare component libraries before installing npm packages",
         ],
       },
     ],
@@ -536,8 +417,7 @@ export function buildPoppyManifest(site: AgentDiscoverySite) {
       {
         type: "mcp",
         url: site.mcpUrl,
-        description:
-          "Streamable HTTP MCP server for comparing measured open-source UI components, site teardowns, and design playbooks.",
+        description: SERVER.description,
       },
       {
         type: "openapi",
@@ -713,7 +593,7 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
       : []),
     "## Zero-Token Audit Runner",
     "",
-    "Run the local DOM audit runner (`kesai-audit/13`, Playbook v3.12) without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
+    "Run the local DOM audit runner without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
     "",
     `- **Zero-401 OAuth MCP uploads (\`kdu_...\`):** \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 2-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients (Claude Code, Cursor, VS Code, Codex) can upload audits without exporting credentials.`,
     "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
@@ -728,7 +608,7 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
     "```",
     "",
-    'Pass the returned `auditId` to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
+    'Pass the returned `auditId` to `check_design` (it supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
     "",
     "## Data & Privacy",
     "",
@@ -739,144 +619,162 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
   ].join("\n");
 }
 
+const GROUPS: Record<(typeof TELLS)[number]["group"], string> = {
+  text: "Text and copy",
+  marks: "Marks and decoration",
+  structure: "Structure and layout",
+  effects: "Effects",
+  template: "Templates",
+  "type-colour": "Type and colour",
+  motion: "Motion",
+};
+
+/** Every sign of AI slop, as /design/tells shows them. */
+function tellsMarkdown(): string[] {
+  const groups = [...new Set(TELLS.map((t) => t.group))];
+  return [
+    `# ${TELLS.length} signs of AI slop`,
+    "",
+    "What each looks like, why it gives a page away, the fix, and when it is fine.",
+    ...groups.flatMap((group) => [
+      "",
+      `## ${GROUPS[group]}`,
+      ...TELLS.filter((t) => t.group === group).flatMap((t) => [
+        "",
+        `### ${t.name}`,
+        "",
+        `- Looks like: ${t.looks}`,
+        `- Why: ${t.why}`,
+        `- Instead: ${t.instead}`,
+        ...(t.unless ? [`- Fine when: ${t.unless}`] : []),
+      ]),
+    ]),
+  ];
+}
+
 export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite): string {
   const base = normalizeSiteUrl(site.siteUrl);
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const canonical = path === "/" ? `${base}/` : `${base}${path}`;
+  const slugAfter = (prefix: string) => decodeURIComponent(path.slice(prefix.length));
 
-  const frontmatter = [
-    "---",
-    `title: "${site.siteName} — ${site.siteTagline.replace(/[\\"]/g, "\\$&")}"`,
-    `url: "${canonical}"`,
-    "agent:",
-    '  instructions: "Use this search API to find UI component libraries, component types, and measured previews across Kesai instead of crawling individual pages. Results are returned in Markdown."',
-    `  endpoint: "${base}/.well-known/search?q={query}"`,
-    '  method: "GET"',
-    '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
-    "---",
-    "",
-  ];
-
-  if (path.startsWith("/compare/")) {
-    const type = decodeURIComponent(path.slice("/compare/".length));
-    return [
-      ...frontmatter,
-      `# Compare ${type} components — ${site.siteName}`,
+  const page = (title: string, ...body: string[]) =>
+    [
+      "---",
+      `title: "${title.replace(/[\\"]/g, "\\$&")}"`,
+      `url: "${canonical}"`,
+      "agent:",
+      `  instructions: "${AGENT_INSTRUCTIONS.replace(/[\\"]/g, "\\$&")}"`,
+      `  endpoint: "${base}/.well-known/search?q={query}"`,
+      '  method: "GET"',
+      '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+      "---",
       "",
-      `Side-by-side live comparison of \`${type}\` components across open-source UI libraries, measured for gzipped bundle size, underlying accessible primitive, licence, and install command.`,
-      "",
-      `- Live comparison page: ${canonical}`,
-      `- Query structured comparison via MCP: call \`compare_components\` with \`{ "type": "${type}" }\` on \`${site.mcpUrl}\``,
-      `- Search related components: \`${base}/.well-known/search?q=${encodeURIComponent(type)}\``,
+      ...body,
       "",
     ].join("\n");
+
+  if (path.startsWith("/compare/")) {
+    const type = slugAfter("/compare/");
+    return page(
+      `Compare ${type} components | ${site.siteName}`,
+      `# Compare ${type} components`,
+      "",
+      `The same component type, \`${type}\`, live from many open-source libraries side by side, each with its gzipped size, the primitive it is built on, its licence and its install command.`,
+      "",
+      `- Page: ${canonical}`,
+      `- The same data over MCP: call \`compare_components\` with \`{ "type": "${type}" }\` on \`${site.mcpUrl}\``,
+      `- Related components: \`${base}/.well-known/search?q=${encodeURIComponent(type)}\``,
+    );
   }
 
   if (path.startsWith("/libraries/")) {
-    const slug = decodeURIComponent(path.slice("/libraries/".length));
-    return [
-      ...frontmatter,
-      `# ${slug} — ${site.siteName} Library Directory`,
+    const slug = slugAfter("/libraries/");
+    return page(
+      `${slug} | ${site.siteName}`,
+      `# ${slug}`,
       "",
-      `Measured previews, licence, GitHub stars, and component inventory for \`${slug}\`.`,
+      `The licence, GitHub stars and measured components of \`${slug}\`.`,
       "",
-      `- Library page: ${canonical}`,
-      `- Query via MCP: call \`get_library\` with \`{ "slug": "${slug}" }\` on \`${site.mcpUrl}\``,
-      "",
-    ].join("\n");
+      `- Page: ${canonical}`,
+      `- The same data over MCP: call \`get_library\` with \`{ "slug": "${slug}" }\` on \`${site.mcpUrl}\``,
+    );
   }
 
   if (path === "/blog" || path.startsWith("/blog/")) {
-    return [
-      ...frontmatter,
+    return page(
+      `Blog | ${site.siteName}`,
       `# ${site.siteName} Blog`,
       "",
-      "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.",
+      "Guides to open-source UI: which components to pick, what they cost and how accessible they are.",
       "",
       `- Blog: ${base}/blog`,
       `- RSS feed: ${base}/blog/rss.xml`,
-      `- Compare components: ${base}/compare`,
-      "",
-    ].join("\n");
+    );
   }
 
   if (path.startsWith("/c/")) {
-    const id = decodeURIComponent(path.slice("/c/".length));
-    return [
-      ...frontmatter,
-      `# ${id} — ${site.siteName} Measured Component`,
+    const id = slugAfter("/c/");
+    return page(
+      `${id} | ${site.siteName}`,
+      `# ${id}`,
       "",
-      `Isolated live preview, bundle size breakdown, dependencies, and credited source for \`${id}\`.`,
-      "",
-      `- Component page: ${canonical}`,
-      `- Fetch full TSX source via MCP: call \`get_component_source\` with \`{ "id": "${id}" }\` on \`${site.mcpUrl}\``,
-      "",
-    ].join("\n");
-  }
-
-  if (path === "/sites" || path.startsWith("/sites/")) {
-    const slug = path.startsWith("/sites/") ? decodeURIComponent(path.slice("/sites/".length)) : "";
-    return [
-      ...frontmatter,
-      slug
-        ? `# ${slug} UI Teardown — ${site.siteName} Sites`
-        : `# Sites — Real Product UI Teardowns on ${site.siteName}`,
-      "",
-      slug
-        ? `Part-by-part UI teardown of ${slug}, with evidence-backed stack notes and the closest open-source components you can install.`
-        : "Browse real product UI teardowns, part by part, each paired with the closest installable open-source component.",
+      `A live preview of \`${id}\`, with its size, dependencies, licence and credited source.`,
       "",
       `- Page: ${canonical}`,
-      slug
-        ? `- Fetch full teardown via MCP: call \`get_site\` with \`{ "slug": "${slug}" }\` on \`${site.mcpUrl}\``
-        : `- List teardowns via MCP: call \`get_site\` (with no slug) or \`find_components_like\` on \`${site.mcpUrl}\``,
-      "",
-    ].join("\n");
+      `- Its source over MCP: call \`get_component_source\` with \`{ "id": "${id}" }\` on \`${site.mcpUrl}\``,
+    );
   }
 
-  return [
-    ...frontmatter,
-    `# ${site.siteName}`,
-    "",
-    `> ${site.siteTagline}`,
-    "",
-    `${site.siteName} is an open-source directory of UI component libraries with live, isolated previews and measured bundle sizes, accessible primitives, licences, and install commands.`,
-    "",
-    "## Key Pages",
-    "",
-    `- [Compare components](${base}/compare): compare live implementations of the same component type (e.g. [dialog](${base}/compare/dialog), [date picker](${base}/compare/date-picker), [button](${base}/compare/button)) side by side.`,
-    `- [Components](${base}/components): browse component types with measured previews.`,
-    `- [Libraries](${base}/libraries): browse 600+ indexed UI component libraries by framework, licence, and GitHub stars.`,
-    `- [Sites](${base}/sites): real product UI teardowns paired with the closest installable open-source components.`,
-    `- [Methodology](${base}/about/methodology): how previews are installed, bundled, rendered, and measured.`,
-    `- [Submit a library](${base}/submit): submit an open-source UI library, claim a page, or request opt-out.`,
-    `- [Blog](${base}/blog): engineering and UI guides on open-source component libraries, bundle benchmarks, and accessibility (RSS: ${base}/blog/rss.xml).`,
-    "",
-    "## Remote MCP Server",
-    "",
-    site.clerkIssuer
-      ? `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see ${base}/auth.md):`
-      : `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP):`,
-    "",
-    "```bash",
-    `claude mcp add --transport http kesai ${site.mcpUrl}`,
-    "```",
-    "",
-    "Tools: `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `get_design_playbook`, `check_design`, `send_feedback`.",
-    "",
-    "## Agent Discovery",
-    "",
-    `- API Catalog (RFC 9727): ${base}/.well-known/api-catalog`,
-    `- OpenAPI 3.1 Spec: ${base}/openapi.json`,
-    `- MCP Server Card (SEP-1649): ${base}/.well-known/mcp/server-card.json`,
-    `- Agent Skills Index (v0.2.0): ${base}/.well-known/agent-skills/index.json`,
-    `- ARD Capability Manifest: ${base}/.well-known/ai-catalog.json`,
-    `- Personal Agent Protocol (Poppy): ${base}/.well-known/poppy.json`,
-    `- Auth.md (autonomous agent sign-up + OAuth 2.1): ${base}/auth.md`,
-    `- Search for Agents: ${base}/.well-known/search?q={query}`,
-    `- llms.txt: ${base}/llms.txt`,
-    "",
-  ].join("\n");
+  if (path.startsWith("/sites/")) {
+    const slug = slugAfter("/sites/").split("/")[0] ?? "";
+    return page(
+      `${slug} teardown | ${site.siteName}`,
+      `# ${slug} teardown`,
+      "",
+      `The UI of ${slug}, part by part: what each part is, what it is built with and how it behaves.`,
+      "",
+      `- Page: ${canonical}`,
+      `- The whole teardown over MCP: call \`get_site\` with \`{ "slug": "${slug}" }\` on \`${site.mcpUrl}\``,
+      `- Its working parts: call \`find_teardown\` with \`{ "query": "${slug}" }\``,
+    );
+  }
+
+  if (path === "/sites") {
+    return page(
+      `Teardowns | ${site.siteName}`,
+      "# Teardowns",
+      "",
+      "Real products taken apart into working parts, each with its licence and an install command.",
+      "",
+      `- Page: ${canonical}`,
+      `- Over MCP: call \`find_teardown\` with what you are looking for, or \`get_site\` for the list of products, on \`${site.mcpUrl}\``,
+    );
+  }
+
+  if (path === "/design/tells") {
+    return page(`${TELLS.length} signs of AI slop | ${site.siteName}`, ...tellsMarkdown());
+  }
+
+  if (path === "/design") {
+    return page(
+      `How it works | ${site.siteName}`,
+      "# How it works",
+      "",
+      `The page follows one run, from its prompt to the finished dashboard: ${canonical}`,
+      "",
+      "The steps, as `get_design_playbook` gives them to an agent:",
+      "",
+      ...WORKFLOW.map((step, i) => `${i + 1}. ${step.title}: ${step.output}`),
+      "",
+      `Set it up: ${base}/llms.txt`,
+    );
+  }
+
+  return page(
+    `${site.siteName}: ${site.siteTagline}`,
+    buildAgentGuide({ ...site, parts: site.parts ?? 0 }).trimEnd(),
+  );
 }
 
 function respondBody(
@@ -988,7 +886,7 @@ function formatSearchMarkdown(
   }
   for (const hit of hits) {
     const href = hit.url.startsWith("http") ? hit.url : `${base}${hit.url}`;
-    lines.push(`- **[${hit.title}](${href})** (\`${hit.kind}\`) — ${hit.sub}`);
+    lines.push(`- **[${hit.title}](${href})** (\`${hit.kind}\`): ${hit.sub}`);
   }
   lines.push("");
   return lines.join("\n");
@@ -1016,6 +914,7 @@ export async function handleAgentDiscovery(
     path === "/.well-known/mcp/server-card.json" ||
     path === "/.well-known/agent-skills/index.json" ||
     path === SKILL_PATH ||
+    path === OLD_SKILL_PATH ||
     path === "/.well-known/ai-catalog.json" ||
     path === "/.well-known/poppy.json" ||
     path === "/.well-known/oauth-protected-resource" ||
@@ -1053,7 +952,7 @@ export async function handleAgentDiscovery(
       const index = await buildAgentSkillsIndex(site);
       return respondBody(method, JSON.stringify(index, null, 2), "application/json; charset=utf-8");
     }
-    if (path === SKILL_PATH) {
+    if (path === SKILL_PATH || path === OLD_SKILL_PATH) {
       const markdown = buildKesaiSkillMarkdown(site);
       return respondBody(method, markdown, "text/markdown; charset=utf-8", {
         "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
