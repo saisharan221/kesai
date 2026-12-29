@@ -642,4 +642,95 @@ describe("dark-mode reference fallback", () => {
     expect(landing.content[0]?.text).toContain("find_teardown");
     expect(landing.content[0]?.text).toContain("check_design");
   });
+
+  test("bridges landing queries with 0 site screens into curated landing sections with inline images", async () => {
+    const fakeWebp = new Uint8Array([
+      0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38,
+      0x20,
+    ]);
+    const imageFetch = (async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes("/sections/") && url.endsWith(".webp")) {
+        return new Response(fakeWebp, { status: 200 });
+      }
+      return new Response("Not found", { status: 404 });
+    }) as unknown as typeof fetch;
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => fixture(), // 0 landing screens, matching production DB state
+      fetch: imageFetch,
+    });
+    const call = async (args: Record<string, unknown>) => {
+      const res = await app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: { name: "find_references", arguments: args },
+          }),
+        },
+        TEST_ENV,
+      );
+      return (await res.json()) as {
+        result: {
+          content: Array<{ type: string; text?: string; mimeType?: string; data?: string }>;
+          structuredContent: Record<string, unknown>;
+          isError?: boolean;
+        };
+      };
+    };
+
+    // Exact query Opus ran on tryrenn.dev when Kesai previously returned []
+    const res = (
+      await call({
+        pattern: "landing",
+        mode: "website",
+        density: "airy",
+        theme: "light",
+        limit: 5,
+      })
+    ).result;
+    const refs = res.structuredContent.references as Array<{
+      siteName: string;
+      screen: string;
+      mode: string;
+      kesaiUrl: string;
+      sectionKind: string;
+      whyItWorks: string[];
+    }>;
+    expect(refs).toHaveLength(5);
+    expect(new Set(refs.map((r) => r.siteName)).size).toBe(5);
+    expect(res.structuredContent.exactCount as number).toBeGreaterThanOrEqual(20);
+    expect(refs[0]?.mode).toBe("website");
+    expect(refs[0]?.sectionKind).toBe("hero");
+    expect(refs[0]?.kesaiUrl).toContain("/sections/");
+    expect(refs[0]?.whyItWorks.length).toBeGreaterThanOrEqual(2);
+    // Inline images attached (capped at 3)
+    const imgs = res.content.filter((c) => c.type === "image");
+    expect(imgs).toHaveLength(3);
+    expect(imgs[0]?.mimeType).toBe("image/webp");
+
+    // Explicit section kind + query works too
+    const tabsRes = (
+      await call({
+        pattern: "landing",
+        section: "feature-tabs",
+        query: "code tabs",
+        limit: 3,
+        includeImages: false,
+      })
+    ).result;
+    const tabRefs = tabsRes.structuredContent.references as Array<{ sectionKind: string }>;
+    expect(tabRefs.length).toBeGreaterThan(0);
+    expect(tabRefs.every((r) => r.sectionKind === "features")).toBe(true);
+    expect(tabsRes.content.some((c) => c.type === "image")).toBe(false);
+  });
 });

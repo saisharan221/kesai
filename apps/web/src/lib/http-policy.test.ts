@@ -195,6 +195,8 @@ describe("cache control", () => {
       "/sites",
       "/sites/",
       "/sites/grafana",
+      "/sections",
+      "/sections/ghostty-terminal-hero",
       "/design",
       "/design/tells",
       "/about",

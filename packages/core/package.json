@@ -9,7 +9,9 @@
     "./sites": "./src/sites.ts",
     "./kit-hash": "./src/kit-hash.ts",
     "./kit-frame": "./src/kit-frame.ts",
-    "./design-playbook": "./src/design-playbook.ts"
+    "./design-playbook": "./src/design-playbook.ts",
+    "./sections": "./src/sections.ts",
+    "./landing-craft": "./src/landing-craft.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
