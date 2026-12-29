@@ -19,12 +19,12 @@ export function Compare() {
     for (const id of Object.keys(SHOTS[next])) new Image().src = pictureOf(id, theme);
   };
   return (
-    <section aria-labelledby={`${uid}-title`} className="home-section frame">
-      <div className="home-split">
-        <h2 id={`${uid}-title`} className="home-heading">
+    <section aria-labelledby={`${uid}-title`} className="page-section frame">
+      <div className="page-split">
+        <h2 id={`${uid}-title`} className="page-heading">
           Still choosing a library?
         </h2>
-        <p className="home-lede">See the same part in each one, live and side by side.</p>
+        <p className="page-lede">See the same part in each one, live and side by side.</p>
       </div>
       <div className="mt-[clamp(2rem,4vw,3rem)] flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Tabs

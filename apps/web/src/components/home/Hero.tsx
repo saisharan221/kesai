@@ -5,17 +5,17 @@ import type { PartFacts } from "./screens.ts";
 
 export function Hero({ parts }: { parts: Readonly<Record<string, PartFacts>> }) {
   return (
-    <section aria-labelledby="home-title" className="frame home-hero">
-      <div className="home-hero-head">
+    <section aria-labelledby="home-title" className="frame page-hero">
+      <div className="page-hero-head">
         <div>
-          <h1 id="home-title" className="home-title">
+          <h1 id="home-title" className="page-title page-rise">
             Give your coding agent real product UI
           </h1>
-          <p className="home-lede mt-5">
+          <p className="page-lede page-rise mt-5 [--step:1]">
             It studies how good apps solve the screen, installs the code, and checks its own work.
           </p>
         </div>
-        <ConnectBar placement="home_hero" className="home-hero-connect" />
+        <ConnectBar placement="home_hero" className="page-rise [--step:2]" />
       </div>
       <Stage parts={parts} />
     </section>

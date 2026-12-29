@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-prev: var(--chart-prev);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-positive: var(--positive);
+    --color-positive-soft: var(--positive-soft);
+    --color-negative: var(--negative);
+    --color-negative-soft: var(--negative-soft);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Kelpline: one kelp-teal accent, cool neutral surfaces. */
+:root {
+    --background: #f5f7f7;
+    --foreground: #111618;
+    --card: #ffffff;
+    --card-foreground: #111618;
+    --popover: #ffffff;
+    --popover-foreground: #111618;
+    --primary: #0b6e68;
+    --primary-foreground: #ffffff;
+    --secondary: #eef2f2;
+    --secondary-foreground: #111618;
+    --muted: #eef2f2;
+    --muted-foreground: #56636a;
+    --accent: #edf3f2;
+    --accent-foreground: #111618;
+    --destructive: #c62828;
+    --border: #dfe5e6;
+    --input: #cfd8d9;
+    --ring: #0b6e68;
+    /* Chart: visitors and views are two steps of one teal ramp (views always contain visitors);
+       the previous period is a gray, dashed context line. Checked with the dataviz ordinal check. */
+    --chart-1: #0b7a72;
+    --chart-2: #72c2b8;
+    --chart-prev: #7d898e;
+    --chart-text: #66737a;
+    --chart-line: #e6ebec;
+    --map-empty: #e7ecec;
+    /* Change against the previous period: green up, amber down (a drop is not an error). */
+    --positive: #13702f;
+    --positive-soft: #e6f4ea;
+    --negative: #8f4f00;
+    --negative-soft: #fbf0dc;
+    --radius: 0.625rem;
+    --sidebar: #f5f7f7;
+    --sidebar-foreground: #111618;
+    --sidebar-primary: #0b6e68;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #edf3f2;
+    --sidebar-accent-foreground: #111618;
+    --sidebar-border: #dfe5e6;
+    --sidebar-ring: #0b6e68;
+    color-scheme: light;
+}
+
+.dark {
+    --background: #0b0f11;
+    --foreground: #e6ebed;
+    --card: #13181a;
+    --card-foreground: #e6ebed;
+    --popover: #181e21;
+    --popover-foreground: #e6ebed;
+    --primary: #45cbbb;
+    --primary-foreground: #04211e;
+    --secondary: #1c2427;
+    --secondary-foreground: #e6ebed;
+    --muted: #1c2427;
+    --muted-foreground: #95a3a9;
+    --accent: #1d2629;
+    --accent-foreground: #e6ebed;
+    --destructive: #f26b6b;
+    --border: #242d31;
+    --input: #323d42;
+    --ring: #45cbbb;
+    --chart-1: #45cbbb;
+    --chart-2: #1d6e67;
+    --chart-prev: #7a868a;
+    --chart-text: #8a979c;
+    --chart-line: #222b2e;
+    --map-empty: #1d2427;
+    --positive: #63d38a;
+    --positive-soft: rgb(99 211 138 / 0.13);
+    --negative: #f1b552;
+    --negative-soft: rgb(241 181 82 / 0.13);
+    --sidebar: #0b0f11;
+    --sidebar-foreground: #e6ebed;
+    --sidebar-primary: #45cbbb;
+    --sidebar-primary-foreground: #04211e;
+    --sidebar-accent: #1d2629;
+    --sidebar-accent-foreground: #e6ebed;
+    --sidebar-border: #242d31;
+    --sidebar-ring: #45cbbb;
+    color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+}

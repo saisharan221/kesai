@@ -5,8 +5,8 @@
 import { button, Icon, type IconName } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
+import { useOnceSeen } from "../useOnceSeen.ts";
 import { TELL_COUNT, TELL_SWITCHES, type TellSwitch } from "./tell-switches.ts";
-import { useOnceSeen } from "./useOnceSeen.ts";
 
 const ALL = TELL_SWITCHES.map((t) => t.id);
 
@@ -125,13 +125,13 @@ export function AiLook() {
   });
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="frame home-section">
+    <section aria-labelledby={`${uid}-title`} className="frame page-section">
       <div ref={wrap} className="ai-grid">
         <div className="ai-copy">
-          <h2 id={`${uid}-title`} className="home-heading">
+          <h2 id={`${uid}-title`} className="page-heading">
             Switch off the AI look
           </h2>
-          <p className="home-lede mt-4">
+          <p className="page-lede mt-4">
             Kesai checks the finished page for these habits, and your agent fixes what it finds.
           </p>
         </div>

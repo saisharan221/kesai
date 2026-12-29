@@ -1,67 +1,8 @@
 /* The home page (components/home). Plain CSS on @cc/ui's tokens, linked by the home route.
    Nothing here hides content until a script runs: entrances are CSS only, first screen only. */
-
-/* ---------- Type ---------- */
-.home-title {
-  max-width: 13em;
-  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
-  line-height: 1.03;
-  font-weight: 600;
-  letter-spacing: -0.042em;
-}
-.home-heading {
-  max-width: 14em;
-  font-size: clamp(2rem, 3.7vw, 3rem);
-  line-height: 1.06;
-  font-weight: 600;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
-}
-.home-lede {
-  max-width: 44rem;
-  color: var(--fg-muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  text-wrap: balance;
-}
-
-.home-section {
-  padding-top: clamp(6rem, 11vw, 9.5rem);
-}
-
-/* A heading with its line beside it. */
-.home-split {
-  display: grid;
-  gap: 1rem;
-}
-@media (min-width: 60rem) {
-  .home-split {
-    grid-template-columns: minmax(0, 1fr) 25rem;
-    align-items: end;
-    gap: 4rem;
-  }
-}
-
-/* ---------- Hero ---------- */
-.home-hero {
-  padding-top: clamp(2.5rem, 6vw, 5rem);
-}
-.home-hero-head {
-  display: grid;
-  gap: 2rem;
-}
-@media (min-width: 64rem) {
-  .home-hero-head {
-    grid-template-columns: minmax(0, 1fr) 29rem;
-    align-items: end;
-    gap: 4rem;
-  }
-}
+@import "./page.css";
 
 /* ---------- Stage ---------- */
-.home-stage-wrap {
-  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
-}
 .home-stage-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -75,15 +16,6 @@
   margin-inline: calc(var(--frame-x) * -0.6);
   border-radius: 22px;
   background: oklch(0.32 0.09 262);
-}
-.home-stage-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0 0;
 }
 .home-app {
   position: absolute;
@@ -104,13 +36,6 @@
 .home-poster img {
   object-fit: cover;
   object-position: 0 0;
-}
-.only-light,
-:root[data-theme="light"] .only-dark {
-  display: none;
-}
-:root[data-theme="light"] .only-light {
-  display: block;
 }
 .home-frame {
   position: absolute;
@@ -937,7 +862,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 44rem);
     gap: 4rem;
   }
-  .home-questions .home-heading {
+  .home-questions .page-heading {
     padding-top: 0.5rem;
   }
 }
@@ -956,7 +881,7 @@
   background: oklch(0.21 0.05 266);
   color: white;
 }
-.home-connect .home-stage-photo {
+.home-connect .page-photo {
   object-position: 22% 0;
 }
 .home-connect-copy {
@@ -1001,23 +926,8 @@
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .home-title,
-  .home-lede,
-  .home-hero-connect,
-  .home-stage-wrap {
-    animation: home-rise 720ms var(--ease-hero) both;
-  }
-  .home-lede {
-    animation-delay: 60ms;
-  }
-  .home-hero-connect {
-    animation-delay: 120ms;
-  }
-  .home-stage-wrap {
-    animation-delay: 180ms;
-  }
-  .home-stage-photo-in {
-    animation: home-light 900ms ease-out both;
+  .page-photo-in {
+    animation: page-light 900ms ease-out both;
   }
   .home-app-in {
     animation: home-app-in 640ms var(--ease-hero) both;
@@ -1026,7 +936,7 @@
     animation: home-card-in 220ms var(--ease-hero) both;
   }
   .home-swatch-part {
-    animation: home-light 260ms ease-out both;
+    animation: page-light 260ms ease-out both;
   }
 }
 /* Answers open smoothly where the browser can measure them, and at once everywhere else. */
@@ -1053,17 +963,6 @@
   .ai-mock *::before,
   .ai-track::after {
     transition: none;
-  }
-}
-@keyframes home-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-@keyframes home-light {
-  from {
-    opacity: 0;
   }
 }
 @keyframes home-app-in {

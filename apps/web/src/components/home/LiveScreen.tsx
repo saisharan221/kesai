@@ -2,7 +2,7 @@
 // made by tools/kits-demo/scripts/posters.ts: one per theme, with a narrower crop for phones.
 import { cn } from "@cc/ui";
 import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
-import type { SceneHandle } from "./useScene.ts";
+import type { SceneHandle } from "../useScene.ts";
 
 export const posterSrc = (name: string, theme: string, phone = false) =>
   `/media/stage/${name}-${theme}${phone ? "-phone" : ""}.webp`;

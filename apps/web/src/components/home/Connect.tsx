@@ -48,7 +48,7 @@ export function Connect() {
     }
   };
   return (
-    <section id="mcp" aria-labelledby={`${uid}-title`} className="home-section frame scroll-mt-0">
+    <section id="mcp" aria-labelledby={`${uid}-title`} className="page-section frame scroll-mt-0">
       <div className="home-connect">
         <img
           src="/media/stage/night.webp"
@@ -57,10 +57,10 @@ export function Connect() {
           height={1080}
           loading="lazy"
           decoding="async"
-          className="home-stage-photo"
+          className="page-photo"
         />
         <div className="home-connect-copy">
-          <h2 id={`${uid}-title`} className="home-heading">
+          <h2 id={`${uid}-title`} className="page-heading">
             Add it to your agent
           </h2>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/85">

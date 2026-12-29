@@ -8,9 +8,9 @@ import type { QA } from "../../content/faq.ts";
 export function Questions({ items }: { items: readonly QA[] }) {
   const uid = useId();
   return (
-    <section aria-labelledby={`${uid}-title`} className="home-section frame">
+    <section aria-labelledby={`${uid}-title`} className="page-section frame">
       <div className="home-questions">
-        <h2 id={`${uid}-title`} className="home-heading">
+        <h2 id={`${uid}-title`} className="page-heading">
           Questions
         </h2>
         <div className="home-answers">

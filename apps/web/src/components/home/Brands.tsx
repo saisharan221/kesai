@@ -3,8 +3,8 @@
 import { BRANDS, type BrandId } from "@cc/kits-demo/brands";
 import { type CSSProperties, useId, useRef, useState } from "react";
 import { tabKeys } from "../mcp-ui.ts";
+import { useScene, useStartNearby } from "../useScene.ts";
 import { LiveScreen, posterSrc } from "./LiveScreen.tsx";
-import { useScene, useStartNearby } from "./useScene.ts";
 import { WORDMARKS } from "./wordmarks.ts";
 
 const IDS = BRANDS.map((b) => b.id);
@@ -40,14 +40,14 @@ export function Brands() {
     new Image().src = posterSrc(`brand-${next}`, theme, phone);
   };
   return (
-    <section aria-labelledby={`${uid}-title`} className="frame home-section">
+    <section aria-labelledby={`${uid}-title`} className="frame page-section">
       <div
         ref={panel}
         className="home-brands"
         style={{ "--panel": brand.panel, "--on-panel": brand.onPanel } as CSSProperties}
       >
         <div className="home-brands-copy">
-          <h2 id={`${uid}-title`} className="home-heading">
+          <h2 id={`${uid}-title`} className="page-heading">
             Make it look like yours
           </h2>
           <p className="home-brands-line">

@@ -6,7 +6,7 @@
 import { TELLS, type Tell } from "@cc/core/design-playbook";
 import { chip, chipCount, cn, Icon, iconButton, input } from "@cc/ui";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
-import { SPECIMENS } from "../../content/design-bench.ts";
+import { SPECIMENS } from "../../content/tell-specimens.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
 import { useCopied } from "../mcp-ui.ts";
 import { EXAMPLES } from "./examples/index.ts";

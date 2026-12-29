@@ -9,7 +9,9 @@ export type TrackEvent =
   | "copy_skill"
   /** A part's or component's install command, or the prompt that asks an agent for it. */
   | "copy_part"
-  /** Someone used a running screen on the home page. */
+  /** The prompt of the run on /design. */
+  | "copy_prompt"
+  /** Someone used a running screen on the home page or /design. */
   | "try_screen";
 
 /** Where on the site it happened, so the pages and sections can be compared. */

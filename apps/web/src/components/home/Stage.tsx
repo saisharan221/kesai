@@ -9,10 +9,10 @@ import { cn } from "@cc/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { track } from "../../lib/track.ts";
 import { Tabs } from "../Tabs.tsx";
+import { useScene, useStartNearby } from "../useScene.ts";
 import { LiveScreen, posterSrc } from "./LiveScreen.tsx";
 import { PartCard } from "./PartCard.tsx";
 import { type PartFacts, SCREENS, type Screen } from "./screens.ts";
-import { useScene, useStartNearby } from "./useScene.ts";
 
 const FIRST = SCREENS[0] as Screen;
 const TABS = SCREENS.map(({ id, label }) => ({ id, label }));
@@ -65,7 +65,7 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
   const own = screen.parts.every((p) => parts[p.id]?.own);
 
   return (
-    <div className="home-stage-wrap">
+    <div className="page-stage page-rise [--step:3]">
       <Tabs
         items={TABS}
         value={screen.id}
@@ -86,7 +86,7 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
           className="home-stage"
           onPointerEnter={(e) => e.pointerType === "mouse" && start()}
         >
-          {before && <img src={photo(before.light)} alt="" className="home-stage-photo" />}
+          {before && <img src={photo(before.light)} alt="" className="page-photo" />}
           <img
             key={screen.light}
             src={photo(screen.light)}
@@ -94,7 +94,7 @@ export function Stage({ parts }: { parts: Readonly<Record<string, PartFacts>> })
             width={1824}
             height={1080}
             fetchPriority="high"
-            className={cn("home-stage-photo", before && "home-stage-photo-in")}
+            className={cn("page-photo", before && "page-photo-in")}
           />
           <div key={screen.id} className={cn("home-app", before && "home-app-in")}>
             <LiveScreen

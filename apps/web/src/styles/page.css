@@ -1,0 +1,101 @@
+/* What the site's story pages share (the home page and /design): type, section rhythm, photographs
+   and the way the first screen arrives. Imported by each page's own stylesheet. Plain CSS on
+   @cc/ui's tokens. */
+
+/* ---------- Type ---------- */
+.page-title {
+  max-width: 13em;
+  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: -0.042em;
+}
+.page-heading {
+  max-width: 14em;
+  font-size: clamp(2rem, 3.7vw, 3rem);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+.page-lede {
+  max-width: 44rem;
+  color: var(--fg-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.page-section {
+  padding-top: clamp(6rem, 11vw, 9.5rem);
+}
+
+/* A heading with its line beside it. */
+.page-split {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 60rem) {
+  .page-split {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+
+/* ---------- The first screen: words and one action, then the thing itself ---------- */
+.page-hero {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+.page-hero-head {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 64rem) {
+  .page-hero-head {
+    grid-template-columns: minmax(0, 1fr) 29rem;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.page-stage {
+  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+/* ---------- Photographs behind a screen ---------- */
+.page-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* A picture of a screen comes in both themes; only the page's own is shown, and loaded. */
+.only-light,
+:root[data-theme="light"] .only-dark {
+  display: none;
+}
+:root[data-theme="light"] .only-light {
+  display: block;
+}
+
+/* ---------- The first screen arrives ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .page-rise {
+    animation: page-rise 720ms var(--ease-hero) calc(var(--step, 0) * 60ms) both;
+  }
+}
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes page-light {
+  from {
+    opacity: 0;
+  }
+}

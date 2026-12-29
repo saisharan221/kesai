@@ -3,9 +3,9 @@
 import { cn, Icon } from "@cc/ui";
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { track } from "../../lib/track.ts";
+import { useOnceSeen } from "../useOnceSeen.ts";
+import { useScene, useStartNearby } from "../useScene.ts";
 import { LiveScreen } from "./LiveScreen.tsx";
-import { useOnceSeen } from "./useOnceSeen.ts";
-import { useScene, useStartNearby } from "./useScene.ts";
 
 const KEYS = [
   { key: " ", label: "Space, pick up or drop the card" },
@@ -69,7 +69,7 @@ export function Keys() {
       };
       timer.current = window.setTimeout(next, 500);
     },
-    ready,
+    { when: ready },
   );
 
   const use = (key: string) => {
@@ -84,12 +84,12 @@ export function Keys() {
   };
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="home-section">
-      <div className="frame home-split">
-        <h2 id={`${uid}-title`} className="home-heading">
+    <section aria-labelledby={`${uid}-title`} className="page-section">
+      <div className="frame page-split">
+        <h2 id={`${uid}-title`} className="page-heading">
           It works when you use it
         </h2>
-        <p className="home-lede">
+        <p className="page-lede">
           Drag a card, or pick it up with Space and move it with the arrow keys.
         </p>
       </div>
