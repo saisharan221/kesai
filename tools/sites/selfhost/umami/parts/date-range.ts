@@ -72,7 +72,7 @@ const spec: PartSpec = {
   ready: TRIGGER,
   open: openWithPointer,
   // A modal box with a shadow over a dimmed page: keep its edge in the crop.
-  pad: 16,
+  pad: 0,
   selector: () => CONTENT,
   roleSelector: DIALOG,
   states: [

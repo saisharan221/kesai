@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "bookings.bookings-tabs.default.light.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "bookings.bookings-tabs.default.dark.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "bookings.bookings-tabs.default.phone.webp",
       "box": {
-        "x": 0,
-        "y": 0.0533,
-        "w": 1,
-        "h": 0.0569
+        "x": 0.0205,
+        "y": 0.0628,
+        "w": 0.9795,
+        "h": 0.0379
       },
       "rect": {
         "x": 8,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "bookings.bookings-tabs.hover.light.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "bookings.bookings-tabs.hover.dark.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "bookings.bookings-tabs.focus.light.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "bookings.bookings-tabs.focus.dark.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -196,10 +196,10 @@
       "variant": "light",
       "file": "bookings.bookings-tabs.selected.light.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -220,10 +220,10 @@
       "variant": "dark",
       "file": "bookings.bookings-tabs.selected.dark.webp",
       "box": {
-        "x": 0.1667,
-        "y": 0.0989,
-        "w": 0.2834,
-        "h": 0.0533
+        "x": 0.1722,
+        "y": 0.1078,
+        "w": 0.2723,
+        "h": 0.0356
       },
       "rect": {
         "x": 248,
@@ -244,10 +244,10 @@
       "variant": "phone",
       "file": "bookings.bookings-tabs.selected.phone.webp",
       "box": {
-        "x": 0,
-        "y": 0.0533,
-        "w": 1,
-        "h": 0.0569
+        "x": 0.0205,
+        "y": 0.0628,
+        "w": 0.9795,
+        "h": 0.0379
       },
       "rect": {
         "x": 8,
@@ -548,60 +548,60 @@
       {
         "element": "track",
         "rect": {
-          "x": 0.0348,
-          "y": 0.2337,
-          "w": 0.9308,
-          "h": 0.5217
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9895
         },
         "variant": "light"
       },
       {
         "element": "option",
         "rect": {
-          "x": 0.2387,
-          "y": 0.2663,
-          "w": 0.2383,
-          "h": 0.4565
+          "x": 0.2191,
+          "y": 0.0521,
+          "w": 0.2561,
+          "h": 0.875
         },
         "variant": "light"
       },
       {
         "element": "option-on",
         "rect": {
-          "x": 0.0396,
-          "y": 0.2663,
-          "w": 0.1944,
-          "h": 0.4565
+          "x": 0.0051,
+          "y": 0.0521,
+          "w": 0.2089,
+          "h": 0.875
         },
         "variant": "light"
       },
       {
         "element": "track",
         "rect": {
-          "x": 0.0348,
-          "y": 0.2337,
-          "w": 0.9308,
-          "h": 0.5217
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9895
         },
         "variant": "dark"
       },
       {
         "element": "option",
         "rect": {
-          "x": 0.2387,
-          "y": 0.2663,
-          "w": 0.2383,
-          "h": 0.4565
+          "x": 0.2191,
+          "y": 0.0521,
+          "w": 0.2561,
+          "h": 0.875
         },
         "variant": "dark"
       },
       {
         "element": "option-on",
         "rect": {
-          "x": 0.0396,
-          "y": 0.2663,
-          "w": 0.1944,
-          "h": 0.4565
+          "x": 0.0051,
+          "y": 0.0521,
+          "w": 0.2089,
+          "h": 0.875
         },
         "variant": "dark"
       }

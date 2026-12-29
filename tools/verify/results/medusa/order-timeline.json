@@ -31,7 +31,7 @@
     ]
   },
   "visual": {
-    "score": 0.97,
+    "score": 0.96,
     "perState": [
       {
         "state": "default",
@@ -49,16 +49,6 @@
         "score": 0.99
       },
       {
-        "state": "hover",
-        "variant": "light",
-        "score": 1
-      },
-      {
-        "state": "hover",
-        "variant": "dark",
-        "score": 0.98
-      },
-      {
         "state": "focus",
         "variant": "light",
         "score": 0.91
@@ -66,7 +56,7 @@
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.9
+        "score": 0.89
       },
       {
         "state": "open",
@@ -115,30 +105,6 @@
           },
           "original": {
             "w": 318,
-            "h": 200
-          }
-        },
-        {
-          "state": "hover",
-          "variant": "light",
-          "kit": {
-            "w": 392,
-            "h": 200
-          },
-          "original": {
-            "w": 392,
-            "h": 200
-          }
-        },
-        {
-          "state": "hover",
-          "variant": "dark",
-          "kit": {
-            "w": 392,
-            "h": 200
-          },
-          "original": {
-            "w": 392,
             "h": 200
           }
         },
@@ -195,7 +161,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:56:47.013Z",
+  "checkedAt": "2026-12-29T20:53:41.170Z",
   "kitHash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335",
   "renders": [
     {
@@ -212,16 +178,6 @@
       "state": "default",
       "variant": "phone",
       "key": "tools/verify/results/medusa/order-timeline/kit-default-phone.webp"
-    },
-    {
-      "state": "hover",
-      "variant": "light",
-      "key": "tools/verify/results/medusa/order-timeline/kit-hover-light.webp"
-    },
-    {
-      "state": "hover",
-      "variant": "dark",
-      "key": "tools/verify/results/medusa/order-timeline/kit-hover-dark.webp"
     },
     {
       "state": "focus",
@@ -281,14 +237,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T09:56:51.222Z"
+    "checkedAt": "2026-12-29T20:53:45.308Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=medusa/order-timeline",
-      "checkedAt": "2026-12-07T09:56:47.013Z",
+      "url": "http://localhost:3421/demo/?part=medusa/order-timeline",
+      "checkedAt": "2026-12-29T20:53:41.170Z",
       "kitHash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335",
       "behaviour": {
         "passed": 5,
@@ -308,7 +264,7 @@
             "id": "expand-keeps-focus",
             "pass": true,
             "observed": {
-              "focused": "li \"Items fulfilledabout 1 hour agoDec 7, 2026 9:52 AM4 items\""
+              "focused": "li \"Items fulfilledabout 1 hour agoDec 29, 2026 8:49 PM4 items\""
             },
             "kind": "keyboard"
           },
@@ -344,7 +300,7 @@
         ]
       },
       "visual": {
-        "score": 97,
+        "score": 96,
         "perState": [
           {
             "state": "default",
@@ -370,7 +326,7 @@
             "state": "default",
             "variant": "dark",
             "score": 98,
-            "structure": 0.988,
+            "structure": 0.989,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -407,50 +363,10 @@
             "render": "kit-default-phone.webp"
           },
           {
-            "state": "hover",
-            "variant": "light",
-            "score": 100,
-            "structure": 1,
-            "colour": 0.999,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 392,
-                "h": 200
-              },
-              "original": {
-                "w": 392,
-                "h": 200
-              }
-            },
-            "render": "kit-hover-light.webp"
-          },
-          {
-            "state": "hover",
-            "variant": "dark",
-            "score": 98,
-            "structure": 0.988,
-            "colour": 0.997,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 392,
-                "h": 200
-              },
-              "original": {
-                "w": 392,
-                "h": 200
-              }
-            },
-            "render": "kit-hover-dark.webp"
-          },
-          {
             "state": "focus",
             "variant": "light",
             "score": 91,
-            "structure": 0.944,
+            "structure": 0.943,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -469,8 +385,8 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 90,
-            "structure": 0.934,
+            "score": 89,
+            "structure": 0.933,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -551,14 +467,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T09:56:51.202Z"
+        "checkedAt": "2026-12-29T20:53:45.290Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T09:56:51.222Z",
+      "checkedAt": "2026-12-29T20:53:45.308Z",
       "behaviour": {
         "passed": 2,
         "total": 5,

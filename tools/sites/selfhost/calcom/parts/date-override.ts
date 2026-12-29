@@ -34,7 +34,7 @@ const spec: PartSpec = {
     await page.locator(CONTENT).waitFor({ state: "visible" });
     await pause(page, 700);
   },
-  pad: 16,
+  pad: 0,
   selector: () => CONTENT,
   roleSelector: DIALOG,
   states: [

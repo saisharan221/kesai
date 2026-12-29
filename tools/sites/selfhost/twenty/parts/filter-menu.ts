@@ -55,7 +55,7 @@ const spec: PartSpec = {
   route: "/objects/companies",
   ready: TRIGGER,
   open,
-  pad: 16,
+  pad: 0,
   selector: () => MENU,
   axeSelector: MENU,
   states: [

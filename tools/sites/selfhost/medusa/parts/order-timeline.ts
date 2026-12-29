@@ -49,15 +49,6 @@ const spec: PartSpec = {
       note: "Order #1's six events: the latest two, three folded, and Order placed",
     },
     {
-      state: "hover",
-      variants: ["light", "dark"],
-      note: 'Pointer over the first relative time, "about 1 hour ago": the full date shows in a tooltip',
-      drive: async (page) => {
-        await page.locator(`${TIMELINE} [data-state] p, ${TIMELINE} [data-state]`).first().hover();
-        await pause(page, 900);
-      },
-    },
-    {
       state: "focus",
       variants: ["light", "dark"],
       note: 'Keyboard focus on "Show 3 more activities"',

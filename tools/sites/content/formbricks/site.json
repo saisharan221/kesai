@@ -266,8 +266,8 @@
           "summary": "Survey table: name, status pill, counts, type, dates, owner and an options button.",
           "type": "data-table",
           "selector": "[data-kesai-src$=\"list-table.tsx:222\"]",
-          "pad": 8,
-          "box": { "x": 0.1667, "y": 0.2144, "w": 0.8222, "h": 0.4306 },
+          "pad": 0,
+          "box": { "x": 0.1722, "y": 0.2233, "w": 0.8111, "h": 0.4128 },
           "builtWith": {
             "name": "Formbricks SurveysList on ListTable",
             "tag": "confirmed",
@@ -410,8 +410,8 @@
           "summary": "Row menu: edit, rename, preview, duplicate, status, copy, export, delete, archive.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Duplicate\")",
-          "pad": 8,
-          "box": { "x": 0.8935, "y": 0.3748, "w": 0.1065, "h": 0.3844 },
+          "pad": 0,
+          "box": { "x": 0.8991, "y": 0.3837, "w": 0.1009, "h": 0.3667 },
           "builtWith": {
             "name": "Formbricks SurveyDropDownMenu",
             "tag": "confirmed",
@@ -970,8 +970,8 @@
           "summary": "Response filter menu: status, date and tags submenus and an advanced filter row.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
-          "pad": 8,
-          "box": { "x": 0.1944, "y": 0.1263, "w": 0.1556, "h": 0.1061 },
+          "pad": 0,
+          "box": { "x": 0.2, "y": 0.1307, "w": 0.1444, "h": 0.0972 },
           "builtWith": {
             "name": "Formbricks response filter",
             "tag": "confirmed",
@@ -1183,8 +1183,8 @@
           "summary": "Add-question menu: question types grouped under Input, Choice and more, with icons.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Free text\")",
-          "pad": 8,
-          "box": { "x": 0.0481, "y": 0.4709, "w": 0.1885, "h": 0.3055 },
+          "pad": 0,
+          "box": { "x": 0.0537, "y": 0.4782, "w": 0.1774, "h": 0.2909 },
           "builtWith": {
             "name": "Formbricks AddElementToBlockButton",
             "tag": "confirmed",

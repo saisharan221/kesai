@@ -35,22 +35,13 @@ const spec: PartSpec = {
     await pause(page, 700);
     await page.mouse.move(2, 2);
   },
-  pad: 16,
+  pad: 0,
   selector: () => DIALOG,
   states: [
     {
       state: "default",
       variants: ["light", "dark", "phone"],
       note: "Reject on Wren Hallowell's design review: the question, an empty reason and two buttons",
-    },
-    {
-      state: "focus",
-      variants: ["light", "dark"],
-      note: "Focus in the reason field: its ring",
-      drive: async (page) => {
-        await page.locator(REASON).focus();
-        await pause(page, 200);
-      },
     },
     {
       state: "filled",

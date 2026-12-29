@@ -149,7 +149,6 @@ const hover = (sel: string, note: string) => ({
 const popup = (trigger: string) => ({
   open: (page: Page) => pressOn(page, trigger),
   keyboard: overlay(POP, (page) => pressOn(page, trigger), trigger),
-  pad: 12,
 });
 
 const ENTRIES: Entry[] = [
@@ -223,7 +222,6 @@ const ENTRIES: Entry[] = [
       },
       PLUS,
     ),
-    pad: 12,
     note: "The add button pressed",
   },
   {
@@ -328,7 +326,10 @@ const ENTRIES: Entry[] = [
     selector: CARDS,
     ready: "text=Application Identifier",
     source: [`${SRC}/pages/api-keys.tsx`, "ApiKeysPage", /^export function ApiKeysPage\(/],
-    interactive: hover(`${CARDS} button`, "Pointer on the first copy button"),
+    interactive: hover(
+      `${CARDS} button`,
+      "Pointer on the first copy button: only the cursor changes",
+    ),
     keyboard: standing(CARDS),
   },
 ];

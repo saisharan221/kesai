@@ -75,7 +75,8 @@ const spec: PartSpec = {
     await page.waitForTimeout(500);
   },
   // Floats over the canvas with a shadow: keep its edge in the crop.
-  pad: 16,
+  pad: 0,
+  margin: 18,
   selector: () => CONTENT,
   roleSelector: DIALOG,
   states: [

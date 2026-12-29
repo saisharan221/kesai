@@ -64,16 +64,6 @@
         "score": 0.97
       },
       {
-        "state": "hover",
-        "variant": "light",
-        "score": 0.97
-      },
-      {
-        "state": "hover",
-        "variant": "dark",
-        "score": 0.96
-      },
-      {
         "state": "focus",
         "variant": "light",
         "score": 0.97
@@ -105,7 +95,7 @@
       }
     ],
     "size": {
-      "score": 0.997,
+      "score": 0.996,
       "perState": [
         {
           "state": "default",
@@ -121,30 +111,6 @@
         },
         {
           "state": "default",
-          "variant": "dark",
-          "kit": {
-            "w": 832,
-            "h": 654
-          },
-          "original": {
-            "w": 832,
-            "h": 654
-          }
-        },
-        {
-          "state": "hover",
-          "variant": "light",
-          "kit": {
-            "w": 832,
-            "h": 654
-          },
-          "original": {
-            "w": 832,
-            "h": 654
-          }
-        },
-        {
-          "state": "hover",
           "variant": "dark",
           "kit": {
             "w": 832,
@@ -232,7 +198,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:12:00.755Z",
+  "checkedAt": "2026-12-29T20:44:33.933Z",
   "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
   "renders": [
     {
@@ -244,16 +210,6 @@
       "state": "default",
       "variant": "dark",
       "key": "tools/verify/results/documenso/recipients-editor/kit-default-dark.webp"
-    },
-    {
-      "state": "hover",
-      "variant": "light",
-      "key": "tools/verify/results/documenso/recipients-editor/kit-hover-light.webp"
-    },
-    {
-      "state": "hover",
-      "variant": "dark",
-      "key": "tools/verify/results/documenso/recipients-editor/kit-hover-dark.webp"
     },
     {
       "state": "focus",
@@ -344,14 +300,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:12:07.927Z"
+    "checkedAt": "2026-12-29T20:44:41.090Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3496/demo/?part=documenso/recipients-editor&embed",
-      "checkedAt": "2026-12-07T05:12:00.755Z",
+      "url": "http://localhost:3421/demo/?part=documenso/recipients-editor",
+      "checkedAt": "2026-12-29T20:44:33.933Z",
       "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
       "behaviour": {
         "passed": 9,
@@ -468,8 +424,6 @@
               "scanned": [
                 "default.light",
                 "default.dark",
-                "hover.light",
-                "hover.dark",
                 "focus.light",
                 "focus.dark",
                 "open.light",
@@ -487,8 +441,6 @@
               "scanned": [
                 "default.light",
                 "default.dark",
-                "hover.light",
-                "hover.dark",
                 "focus.light",
                 "focus.dark",
                 "open.light",
@@ -508,7 +460,7 @@
             "state": "default",
             "variant": "light",
             "score": 97,
-            "structure": 0.986,
+            "structure": 0.987,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -528,7 +480,7 @@
             "state": "default",
             "variant": "dark",
             "score": 97,
-            "structure": 0.981,
+            "structure": 0.982,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -543,46 +495,6 @@
               }
             },
             "render": "kit-default-dark.webp"
-          },
-          {
-            "state": "hover",
-            "variant": "light",
-            "score": 97,
-            "structure": 0.985,
-            "colour": 0.997,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 832,
-                "h": 654
-              },
-              "original": {
-                "w": 832,
-                "h": 654
-              }
-            },
-            "render": "kit-hover-light.webp"
-          },
-          {
-            "state": "hover",
-            "variant": "dark",
-            "score": 96,
-            "structure": 0.977,
-            "colour": 0.997,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 832,
-                "h": 654
-              },
-              "original": {
-                "w": 832,
-                "h": 654
-              }
-            },
-            "render": "kit-hover-dark.webp"
           },
           {
             "state": "focus",
@@ -608,7 +520,7 @@
             "state": "focus",
             "variant": "dark",
             "score": 93,
-            "structure": 0.959,
+            "structure": 0.96,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -628,7 +540,7 @@
             "state": "open",
             "variant": "light",
             "score": 97,
-            "structure": 0.984,
+            "structure": 0.985,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -648,7 +560,7 @@
             "state": "open",
             "variant": "dark",
             "score": 97,
-            "structure": 0.98,
+            "structure": 0.981,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -668,8 +580,8 @@
             "state": "filled",
             "variant": "light",
             "score": 97,
-            "structure": 0.986,
-            "colour": 0.997,
+            "structure": 0.983,
+            "colour": 0.996,
             "reached": true,
             "size": 0.986,
             "sizes": {
@@ -688,8 +600,8 @@
             "state": "filled",
             "variant": "dark",
             "score": 92,
-            "structure": 0.953,
-            "colour": 0.997,
+            "structure": 0.95,
+            "colour": 0.996,
             "reached": true,
             "size": 0.986,
             "sizes": {
@@ -706,7 +618,7 @@
           }
         ],
         "missing": [],
-        "size": 0.997
+        "size": 0.996
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -752,14 +664,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:12:07.911Z"
+        "checkedAt": "2026-12-29T20:44:41.071Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:12:07.927Z",
+      "checkedAt": "2026-12-29T20:44:41.090Z",
       "behaviour": {
         "passed": 5,
         "total": 9,

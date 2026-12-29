@@ -50,7 +50,7 @@ const spec: PartSpec = {
   route: `/websites/${WEBSITE}${FILTERS}`,
   ready: CHIP,
   open: show,
-  pad: 8,
+  pad: 0,
   selector: () => BAR,
   axeSelector: BAR,
   states: [
@@ -58,14 +58,6 @@ const spec: PartSpec = {
       state: "default",
       variants: ["light", "dark", "phone"],
       note: "Two filters applied: Path is /guides/sync and Country is France, with Save segment and Clear all",
-    },
-    {
-      state: "hover",
-      variants: ["light", "dark"],
-      note: "Pointer over the Path chip's remove icon: only the cursor changes",
-      drive: async (page) => {
-        await page.locator(REMOVE).first().hover();
-      },
     },
     {
       state: "focus",

@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "members.members-table.default.light.webp",
       "box": {
-        "x": 0.2972,
-        "y": 0.2453,
-        "w": 0.6139,
-        "h": 0.4235
+        "x": 0.3028,
+        "y": 0.2542,
+        "w": 0.6028,
+        "h": 0.4057
       },
       "rect": {
         "x": 436,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "members.members-table.default.dark.webp",
       "box": {
-        "x": 0.2972,
-        "y": 0.2453,
-        "w": 0.6139,
-        "h": 0.4235
+        "x": 0.3028,
+        "y": 0.2542,
+        "w": 0.6028,
+        "h": 0.4057
       },
       "rect": {
         "x": 436,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "members.members-table.default.phone.webp",
       "box": {
-        "x": 0.0615,
-        "y": 0.3797,
-        "w": 0.9385,
-        "h": 0.4516
+        "x": 0.0821,
+        "y": 0.3892,
+        "w": 0.9179,
+        "h": 0.4326
       },
       "rect": {
         "x": 32,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "members.members-table.hover.light.webp",
       "box": {
-        "x": 0.2972,
-        "y": 0.2453,
-        "w": 0.6139,
-        "h": 0.4235
+        "x": 0.3028,
+        "y": 0.2542,
+        "w": 0.6028,
+        "h": 0.4057
       },
       "rect": {
         "x": 436,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "members.members-table.hover.dark.webp",
       "box": {
-        "x": 0.2972,
-        "y": 0.2453,
-        "w": 0.6139,
-        "h": 0.4235
+        "x": 0.3028,
+        "y": 0.2542,
+        "w": 0.6028,
+        "h": 0.4057
       },
       "rect": {
         "x": 436,
@@ -282,20 +282,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0163,
-          "y": 0.0375,
-          "w": 0.9673,
-          "h": 0.9252
+          "x": 0,
+          "y": 0.0004,
+          "w": 0.9999,
+          "h": 0.9995
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0163,
-          "y": 0.0375,
-          "w": 0.9673,
-          "h": 0.9252
+          "x": 0,
+          "y": 0.0004,
+          "w": 0.9999,
+          "h": 0.9995
         },
         "variant": "dark"
       }

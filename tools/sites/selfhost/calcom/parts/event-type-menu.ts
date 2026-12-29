@@ -38,7 +38,7 @@ const spec: PartSpec = {
     await page.locator(MENU).waitFor({ state: "visible" });
     await pause(page, 600);
   },
-  pad: 12,
+  pad: 0,
   selector: () => MENU,
   states: [
     {

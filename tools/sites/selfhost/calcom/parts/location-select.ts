@@ -42,7 +42,7 @@ const spec: PartSpec = {
     await pause(page, 500);
     await page.mouse.move(2, 2);
   },
-  pad: 12,
+  pad: 0,
   selector: () => MENU,
   states: [
     {

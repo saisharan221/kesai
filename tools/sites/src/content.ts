@@ -80,6 +80,14 @@ export const captureSchema = z
   .strict();
 export type CaptureConfig = z.infer<typeof captureSchema>;
 
+const px = z.number().int().min(0).max(120);
+export const cropMarginSchema = z.union([
+  px,
+  z.object({ top: px, right: px, bottom: px, left: px }).strict(),
+]);
+/** Image px kept around a box: the same on every side, or one number per side. */
+export type CropMargin = z.infer<typeof cropMarginSchema>;
+
 export const partSchema = z
   .object({
     slug: slugSchema,
@@ -93,6 +101,12 @@ export const partSchema = z
     phoneSelector: selector.optional(),
     /** CSS px added on every side of the measured element; `box` and `boxPhone` include it. */
     pad: z.number().int().min(0).max(40).default(4),
+    /**
+     * Image px a picture of the part keeps around `box`, where the measured element is only the
+     * inside of what people see (a popover's padding, the field over a list). Default: 10 on every
+     * side, or none for `pad: 0`.
+     */
+    margin: cropMarginSchema.optional(),
     box: partBoxSchema.optional(),
     boxPhone: partBoxSchema.optional(),
     builtWith: builtWithClaimSchema.nullable().default(null),

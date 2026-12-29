@@ -26,7 +26,7 @@ const spec = part({
   route: await pagePath("Duty notes"),
   ready: ".ProseMirror p",
   selector: MENU,
-  pad: 12,
+  pad: 0,
   open,
   adapter: {
     trigger: '.ProseMirror[contenteditable="true"] >> nth=-1',

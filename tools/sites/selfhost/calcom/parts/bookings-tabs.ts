@@ -46,7 +46,7 @@ const spec: PartSpec = {
     await ready(page);
     await page.mouse.move(2, 2);
   },
-  pad: 8,
+  pad: 0,
   selector: () => ROOT,
   states: [
     {

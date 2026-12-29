@@ -72,7 +72,7 @@ const spec: PartSpec = {
   route: `/websites/${WEBSITE}${RANGE}`,
   ready: CANVAS,
   open: show,
-  pad: 8,
+  pad: 0,
   selector: () => PANEL,
   axeSelector: PANEL,
   states: [

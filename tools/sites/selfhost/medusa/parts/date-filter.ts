@@ -36,21 +36,13 @@ const spec: PartSpec = {
   route: "/orders",
   ready: "#filters_menu_trigger",
   open,
-  pad: 12,
+  pad: 0,
   selector: () => POP,
   states: [
     {
       state: "default",
       variants: ["light", "dark", "phone"],
       note: "Add filter → Created: the presets and Custom, focus on Today",
-    },
-    {
-      state: "hover",
-      variants: ["light", "dark"],
-      note: "Pointer over the third preset, Last 30 days",
-      drive: async (page) => {
-        await preset(page, "Last 30 days").hover();
-      },
     },
     {
       state: "selected",

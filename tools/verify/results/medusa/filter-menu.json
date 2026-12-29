@@ -51,7 +51,7 @@
     ]
   },
   "visual": {
-    "score": 0.95,
+    "score": 0.98,
     "perState": [
       {
         "state": "default",
@@ -61,22 +61,22 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.97
+        "score": 0.98
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.84
+        "score": 1
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.99
+        "score": 1
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.99
       }
     ],
     "size": {
@@ -147,7 +147,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:57:37.576Z",
+  "checkedAt": "2026-12-29T20:53:04.058Z",
   "kitHash": "kh1:sha256:502c99ae438b6a8999f0c593f95e2022cc4bcf91ac33d3db9ecaff444272a167",
   "renders": [
     {
@@ -236,14 +236,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T09:57:42.251Z"
+    "checkedAt": "2026-12-29T20:53:08.726Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=medusa/filter-menu",
-      "checkedAt": "2026-12-07T09:57:37.576Z",
+      "url": "http://localhost:3421/demo/?part=medusa/filter-menu",
+      "checkedAt": "2026-12-29T20:53:04.058Z",
       "kitHash": "kh1:sha256:502c99ae438b6a8999f0c593f95e2022cc4bcf91ac33d3db9ecaff444272a167",
       "behaviour": {
         "passed": 9,
@@ -293,10 +293,11 @@
               "runs": [
                 "Tag"
               ],
-              "urlBefore": "http://localhost:3431/demo/?part=medusa/filter-menu",
-              "urlAfter": "http://localhost:3431/demo/?part=medusa/filter-menu",
+              "urlBefore": "http://localhost:3421/demo/?part=medusa/filter-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=medusa/filter-menu",
               "pageChanged": true,
-              "nextStep": false
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -347,14 +348,14 @@
         ]
       },
       "visual": {
-        "score": 95,
+        "score": 98,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 95,
-            "structure": 0.972,
-            "colour": 0.994,
+            "structure": 0.977,
+            "colour": 0.993,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -372,8 +373,8 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 97,
-            "structure": 0.987,
+            "score": 98,
+            "structure": 0.993,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -392,9 +393,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 84,
-            "structure": 0.892,
-            "colour": 0.996,
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -412,9 +413,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 99,
-            "structure": 0.995,
-            "colour": 0.998,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -432,9 +433,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.993,
-            "colour": 0.997,
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -481,14 +482,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T09:57:42.238Z"
+        "checkedAt": "2026-12-29T20:53:08.701Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T09:57:42.251Z",
+      "checkedAt": "2026-12-29T20:53:08.726Z",
       "behaviour": {
         "passed": 3,
         "total": 9,

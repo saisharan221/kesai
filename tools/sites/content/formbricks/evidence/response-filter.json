@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "responses.response-filter.default.light.webp",
       "box": {
-        "x": 0.1944,
-        "y": 0.1263,
-        "w": 0.1556,
-        "h": 0.1061
+        "x": 0.2,
+        "y": 0.1307,
+        "w": 0.1444,
+        "h": 0.0972
       },
       "rect": {
         "x": 288,
@@ -52,10 +52,10 @@
       "variant": "light",
       "file": "responses.response-filter.hover.light.webp",
       "box": {
-        "x": 0.1944,
-        "y": 0.1263,
-        "w": 0.1556,
-        "h": 0.1061
+        "x": 0.2,
+        "y": 0.1307,
+        "w": 0.1444,
+        "h": 0.0972
       },
       "rect": {
         "x": 288,
@@ -76,10 +76,10 @@
       "variant": "light",
       "file": "responses.response-filter.focus.light.webp",
       "box": {
-        "x": 0.1944,
-        "y": 0.1263,
-        "w": 0.1556,
-        "h": 0.1061
+        "x": 0.2,
+        "y": 0.1307,
+        "w": 0.1444,
+        "h": 0.0972
       },
       "rect": {
         "x": 288,
@@ -282,20 +282,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0618,
-          "y": 0.0719,
-          "w": 0.8764,
-          "h": 0.8578
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
         },
         "variant": "light"
       },
       {
         "element": "item",
         "rect": {
-          "x": 0.0829,
-          "y": 0.3905,
-          "w": 0.8343,
-          "h": 0.1569
+          "x": 0.0241,
+          "y": 0.3721,
+          "w": 0.952,
+          "h": 0.1832
         },
         "variant": "light"
       }

@@ -76,7 +76,7 @@
     ]
   },
   "visual": {
-    "score": 0.93,
+    "score": 0.94,
     "perState": [
       {
         "state": "default",
@@ -91,7 +91,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.85
+        "score": 0.94
       },
       {
         "state": "hover",
@@ -116,12 +116,12 @@
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.94
+        "score": 0.92
       },
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.94
+        "score": 0.92
       },
       {
         "state": "empty",
@@ -160,7 +160,7 @@
           "state": "default",
           "variant": "phone",
           "kit": {
-            "w": 226,
+            "w": 225,
             "h": 650
           },
           "original": {
@@ -257,7 +257,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:50:24.656Z",
+  "checkedAt": "2026-12-29T20:56:41.524Z",
   "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
   "renders": [
     {
@@ -584,7 +584,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/filter-menu",
-      "checkedAt": "2026-12-07T10:50:24.656Z",
+      "checkedAt": "2026-12-29T20:56:41.524Z",
       "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
       "behaviour": {
         "passed": 14,
@@ -775,13 +775,13 @@
         ]
       },
       "visual": {
-        "score": 93,
+        "score": 94,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 94,
-            "structure": 0.968,
+            "structure": 0.967,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -801,8 +801,8 @@
             "state": "default",
             "variant": "dark",
             "score": 94,
-            "structure": 0.963,
-            "colour": 0.995,
+            "structure": 0.964,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -820,14 +820,14 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 85,
-            "structure": 0.91,
-            "colour": 0.991,
+            "score": 94,
+            "structure": 0.968,
+            "colour": 0.993,
             "reached": true,
-            "size": 1,
+            "size": 0.995,
             "sizes": {
               "kit": {
-                "w": 226,
+                "w": 225,
                 "h": 650
               },
               "original": {
@@ -861,8 +861,8 @@
             "state": "hover",
             "variant": "dark",
             "score": 94,
-            "structure": 0.964,
-            "colour": 0.995,
+            "structure": 0.965,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -881,7 +881,7 @@
             "state": "focus",
             "variant": "light",
             "score": 94,
-            "structure": 0.968,
+            "structure": 0.967,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -901,8 +901,8 @@
             "state": "focus",
             "variant": "dark",
             "score": 94,
-            "structure": 0.963,
-            "colour": 0.995,
+            "structure": 0.964,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -920,9 +920,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 94,
-            "structure": 0.968,
-            "colour": 0.995,
+            "score": 92,
+            "structure": 0.953,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -940,9 +940,9 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 94,
-            "structure": 0.965,
-            "colour": 0.995,
+            "score": 92,
+            "structure": 0.951,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -961,7 +961,7 @@
             "state": "empty",
             "variant": "light",
             "score": 95,
-            "structure": 0.97,
+            "structure": 0.972,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -1020,7 +1020,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T10:50:30.097Z"
+        "checkedAt": "2026-12-29T20:56:46.880Z"
       }
     },
     {

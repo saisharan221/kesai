@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { type RecordedCheck, type SuiteCheck, suiteFor } from "./checks.ts";
 import type { RecordedAxeRule } from "./suite.ts";
+import type { Margin } from "./visual.ts";
 
 export const VERIFY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /** Sites content; `KESAI_CONTENT_DIR` points at another checkout (e.g. an integration branch). */
@@ -35,10 +36,10 @@ export interface OriginalState {
   /** The part's box in that screenshot, relative 0–1. */
   box: Box;
   /**
-   * Image px of margin around the box, as build-sites crops it: none for a part captured flush
-   * (`pad: 0`), else 10. The kit's render gets the same margin.
+   * Image px of margin around the box, as build-sites crops it: the part's own `margin`, else none
+   * for a part captured flush (`pad: 0`), else 10. The kit's render gets the same margin.
    */
-  margin: number;
+  margin: Margin;
   /**
    * CSS px the capture added around the element on each side (`pad`, default 4), clamped at the
    * viewport edge: the box is the element plus this.
@@ -75,8 +76,10 @@ interface RawPart {
   type: string;
   box?: Box;
   boxPhone?: Box;
-  /** Capture padding; build-sites crops with no margin only when it is 0 (default 4). */
+  /** Capture padding; build-sites crops with no margin when it is 0 (default 4)… */
   pad?: number;
+  /** …unless the part says how much its pictures keep around the box. */
+  margin?: Margin;
   states?: { state: string; variants: Variant[]; note?: string; box?: Box; boxPhone?: Box }[];
   a11y?: {
     role: string;
@@ -134,7 +137,7 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
           variant,
           file: shot,
           box,
-          margin: (p.pad ?? 4) === 0 ? 0 : 10,
+          margin: p.margin ?? ((p.pad ?? 4) === 0 ? 0 : 10),
           pad: p.pad ?? 4,
           ...(s.note ? { note: s.note } : {}),
         });

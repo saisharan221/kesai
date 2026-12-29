@@ -46,7 +46,7 @@ const spec: PartSpec = {
   route: `/websites/${WEBSITE}`,
   ready: COUNTRY,
   open: show,
-  pad: 8,
+  pad: 0,
   selector: () => CARD,
   axeSelector: CARD,
   states: [

@@ -56,47 +56,47 @@
     ]
   },
   "visual": {
-    "score": 0.93,
+    "score": 0.95,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.96
+        "score": 1
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.93
+        "score": 1
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.96
+        "score": 1
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.93
+        "score": 1
       },
       {
         "state": "selected",
         "variant": "light",
-        "score": 0.96
+        "score": 1
       },
       {
         "state": "selected",
         "variant": "dark",
-        "score": 0.93
+        "score": 1
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.94
+        "score": 0.78
       },
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.83
+        "score": 0.8
       }
     ],
     "size": {
@@ -203,7 +203,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:27:05.274Z",
+  "checkedAt": "2026-12-29T20:36:40.461Z",
   "kitHash": "kh1:sha256:08fe27191c6afdae680eddf95b53d126cb2ee345ed86684d4114d39f0ac3d57f",
   "renders": [
     {
@@ -308,14 +308,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:27:10.678Z"
+    "checkedAt": "2026-12-29T20:36:45.825Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3441/demo/?part=calcom/command-menu",
-      "checkedAt": "2026-12-07T04:27:05.274Z",
+      "url": "http://localhost:3421/demo/?part=calcom/command-menu",
+      "checkedAt": "2026-12-29T20:36:40.461Z",
       "kitHash": "kh1:sha256:08fe27191c6afdae680eddf95b53d126cb2ee345ed86684d4114d39f0ac3d57f",
       "behaviour": {
         "passed": 10,
@@ -369,9 +369,11 @@
               "runs": [
                 "booking-2"
               ],
-              "urlBefore": "http://localhost:3441/demo/?part=calcom/command-menu",
-              "urlAfter": "http://localhost:3441/demo/?part=calcom/command-menu",
-              "pageChanged": true
+              "urlBefore": "http://localhost:3421/demo/?part=calcom/command-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=calcom/command-menu",
+              "pageChanged": true,
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -436,14 +438,14 @@
         ]
       },
       "visual": {
-        "score": 93,
+        "score": 95,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 96,
-            "structure": 0.977,
-            "colour": 0.995,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -461,9 +463,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.959,
-            "colour": 0.996,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -481,9 +483,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 96,
-            "structure": 0.977,
-            "colour": 0.995,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -501,9 +503,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.958,
-            "colour": 0.996,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -521,9 +523,9 @@
           {
             "state": "selected",
             "variant": "light",
-            "score": 96,
-            "structure": 0.977,
-            "colour": 0.995,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -541,9 +543,9 @@
           {
             "state": "selected",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.958,
-            "colour": 0.996,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -561,9 +563,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 94,
-            "structure": 0.962,
-            "colour": 0.996,
+            "score": 78,
+            "structure": 0.849,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -581,8 +583,8 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 83,
-            "structure": 0.883,
+            "score": 80,
+            "structure": 0.862,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -642,14 +644,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:27:10.653Z"
+        "checkedAt": "2026-12-29T20:36:45.805Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T04:27:10.678Z",
+      "checkedAt": "2026-12-29T20:36:45.825Z",
       "behaviour": {
         "passed": 8,
         "total": 10,

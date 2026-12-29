@@ -26,17 +26,17 @@
     ]
   },
   "visual": {
-    "score": 0.9,
+    "score": 0.91,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.9
+        "score": 0.91
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.88
+        "score": 0.91
       },
       {
         "state": "hover",
@@ -46,11 +46,11 @@
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.89
+        "score": 0.91
       }
     ],
     "size": {
-      "score": 0.999,
+      "score": 0.972,
       "perState": [
         {
           "state": "default",
@@ -61,7 +61,7 @@
           },
           "original": {
             "w": 431,
-            "h": 36
+            "h": 35
           }
         },
         {
@@ -73,7 +73,7 @@
           },
           "original": {
             "w": 431,
-            "h": 36
+            "h": 35
           }
         },
         {
@@ -85,7 +85,7 @@
           },
           "original": {
             "w": 431,
-            "h": 36
+            "h": 35
           }
         },
         {
@@ -97,7 +97,7 @@
           },
           "original": {
             "w": 431,
-            "h": 36
+            "h": 35
           }
         }
       ]
@@ -105,7 +105,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T16:45:54.360Z",
+  "checkedAt": "2026-12-29T20:41:05.235Z",
   "kitHash": "kh1:sha256:9f3acde546429d25ea3470f5109f11a47b7bef1166834d629aeb42d1892af905",
   "renders": [
     {
@@ -162,14 +162,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T16:45:57.947Z"
+    "checkedAt": "2026-12-29T20:41:07.754Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4141/demo/?part=docmost/formatting-toolbar",
-      "checkedAt": "2026-12-07T16:45:54.360Z",
+      "url": "http://localhost:3421/demo/?part=docmost/formatting-toolbar",
+      "checkedAt": "2026-12-29T20:41:05.235Z",
       "kitHash": "kh1:sha256:9f3acde546429d25ea3470f5109f11a47b7bef1166834d629aeb42d1892af905",
       "behaviour": {
         "passed": 4,
@@ -220,16 +220,16 @@
         ]
       },
       "visual": {
-        "score": 90,
+        "score": 91,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 90,
-            "structure": 0.945,
-            "colour": 0.992,
+            "score": 91,
+            "structure": 0.943,
+            "colour": 0.995,
             "reached": true,
-            "size": 0.999,
+            "size": 0.972,
             "sizes": {
               "kit": {
                 "w": 431,
@@ -237,7 +237,7 @@
               },
               "original": {
                 "w": 431,
-                "h": 36
+                "h": 35
               }
             },
             "render": "kit-default-light.webp"
@@ -245,11 +245,11 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 88,
-            "structure": 0.931,
-            "colour": 0.992,
+            "score": 91,
+            "structure": 0.941,
+            "colour": 0.997,
             "reached": true,
-            "size": 0.999,
+            "size": 0.972,
             "sizes": {
               "kit": {
                 "w": 431,
@@ -257,7 +257,7 @@
               },
               "original": {
                 "w": 431,
-                "h": 36
+                "h": 35
               }
             },
             "render": "kit-default-dark.webp"
@@ -266,10 +266,10 @@
             "state": "hover",
             "variant": "light",
             "score": 91,
-            "structure": 0.95,
-            "colour": 0.99,
+            "structure": 0.943,
+            "colour": 0.994,
             "reached": true,
-            "size": 0.999,
+            "size": 0.972,
             "sizes": {
               "kit": {
                 "w": 431,
@@ -277,7 +277,7 @@
               },
               "original": {
                 "w": 431,
-                "h": 36
+                "h": 35
               }
             },
             "render": "kit-hover-light.webp"
@@ -285,11 +285,11 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 89,
-            "structure": 0.939,
-            "colour": 0.99,
+            "score": 91,
+            "structure": 0.94,
+            "colour": 0.997,
             "reached": true,
-            "size": 0.999,
+            "size": 0.972,
             "sizes": {
               "kit": {
                 "w": 431,
@@ -297,14 +297,14 @@
               },
               "original": {
                 "w": 431,
-                "h": 36
+                "h": 35
               }
             },
             "render": "kit-hover-dark.webp"
           }
         ],
         "missing": [],
-        "size": 0.999
+        "size": 0.972
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -317,14 +317,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T16:45:57.355Z"
+        "checkedAt": "2026-12-29T20:41:07.737Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T16:45:57.947Z",
+      "checkedAt": "2026-12-29T20:41:07.754Z",
       "behaviour": {
         "passed": 0,
         "total": 4,

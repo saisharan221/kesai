@@ -61,7 +61,7 @@ const spec: PartSpec = {
   route: `/websites/${WEBSITE}`,
   ready: CARD,
   open: show,
-  pad: 8,
+  pad: 0,
   // The bar, or while its stats load the LoadingPanel column that stands in its place.
   selector: () => SLOT,
   axeSelector: BAR,

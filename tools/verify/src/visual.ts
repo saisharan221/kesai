@@ -43,17 +43,27 @@ export interface Raster {
   height: number;
 }
 
+/** Image px kept around a box: the same on every side, or one number per side. */
+export type Margin = number | { top: number; right: number; bottom: number; left: number };
+export const marginSides = (m: Margin) =>
+  typeof m === "number" ? { top: m, right: m, bottom: m, left: m } : m;
+
 /** `input`, cut to `box` (relative) plus `margin` image px around it when given. */
-export async function rasterOf(input: Buffer | string, box?: Box, margin = 0): Promise<Raster> {
+export async function rasterOf(
+  input: Buffer | string,
+  box?: Box,
+  margin: Margin = 0,
+): Promise<Raster> {
   let img = sharp(input).removeAlpha();
   if (box) {
     const meta = await sharp(input).metadata();
     const W = meta.width ?? 1;
     const H = meta.height ?? 1;
-    const left = Math.max(0, Math.round(box.x * W) - margin);
-    const top = Math.max(0, Math.round(box.y * H) - margin);
-    const right = Math.min(W, Math.round((box.x + box.w) * W) + margin);
-    const bottom = Math.min(H, Math.round((box.y + box.h) * H) + margin);
+    const m = marginSides(margin);
+    const left = Math.max(0, Math.round(box.x * W) - m.left);
+    const top = Math.max(0, Math.round(box.y * H) - m.top);
+    const right = Math.min(W, Math.round((box.x + box.w) * W) + m.right);
+    const bottom = Math.min(H, Math.round((box.y + box.h) * H) + m.bottom);
     const width = Math.max(1, right - left);
     const height = Math.max(1, bottom - top);
     img = sharp(input).removeAlpha().extract({ left, top, width, height });

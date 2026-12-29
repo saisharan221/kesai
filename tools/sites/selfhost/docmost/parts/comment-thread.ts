@@ -15,7 +15,7 @@ const spec = part({
   route: await pagePath("Harbour handbook"),
   ready: 'button[aria-label="Comments"]',
   selector: CSS,
-  pad: 8,
+  pad: 0,
   open,
   adapter: { input: `${CSS} .ProseMirror[contenteditable="true"]` },
   states: [

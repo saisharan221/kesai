@@ -8,7 +8,7 @@ const spec = part({
   route: "/settings/members",
   ready: "table tbody tr",
   selector: TABLE,
-  pad: 8,
+  pad: 0,
   adapter: { item: "table tbody tr" },
   states: [
     {

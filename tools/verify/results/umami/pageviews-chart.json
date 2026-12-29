@@ -51,7 +51,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.99
+        "score": 0.98
       },
       {
         "state": "hover",
@@ -132,7 +132,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-29T18:42:29.835Z",
+  "checkedAt": "2026-12-29T21:00:50.642Z",
   "kitHash": "kh1:sha256:912fe98bc54cbbc3d8265e840468e5b5076711a776db215f1986a1b3ee81e7bb",
   "renders": [
     {
@@ -306,7 +306,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=umami/pageviews-chart",
-      "checkedAt": "2026-12-29T18:42:29.835Z",
+      "checkedAt": "2026-12-29T21:00:50.642Z",
       "kitHash": "kh1:sha256:912fe98bc54cbbc3d8265e840468e5b5076711a776db215f1986a1b3ee81e7bb",
       "behaviour": {
         "passed": 6,
@@ -406,8 +406,8 @@
             "state": "default",
             "variant": "dark",
             "score": 99,
-            "structure": 0.996,
-            "colour": 0.999,
+            "structure": 0.997,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -425,9 +425,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 99,
-            "structure": 0.995,
-            "colour": 0.997,
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -466,7 +466,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 99,
-            "structure": 0.994,
+            "structure": 0.995,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -509,7 +509,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-29T18:42:33.858Z"
+        "checkedAt": "2026-12-29T21:00:54.674Z"
       }
     },
     {

@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "add-step.add-step-menu.default.light.webp",
       "box": {
-        "x": 0.3819,
-        "y": 0.5111,
-        "w": 0.2167,
-        "h": 0.4889
+        "x": 0.3903,
+        "y": 0.5244,
+        "w": 0.2,
+        "h": 0.4756
       },
       "rect": {
         "x": 562,
@@ -52,10 +52,10 @@
       "variant": "light",
       "file": "add-step.add-step-menu.hover.light.webp",
       "box": {
-        "x": 0.3819,
-        "y": 0.5111,
-        "w": 0.2167,
-        "h": 0.4889
+        "x": 0.3903,
+        "y": 0.5244,
+        "w": 0.2,
+        "h": 0.4756
       },
       "rect": {
         "x": 562,
@@ -177,10 +177,10 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0574,
-          "y": 0.0418,
-          "w": 0.8852,
-          "h": 0.9582
+          "x": 0,
+          "y": 0,
+          "w": 0.9999,
+          "h": 1
         },
         "variant": "light"
       }

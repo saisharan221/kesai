@@ -94,16 +94,6 @@
         "score": 0.99
       },
       {
-        "state": "focus",
-        "variant": "light",
-        "score": 0.99
-      },
-      {
-        "state": "focus",
-        "variant": "dark",
-        "score": 0.99
-      },
-      {
         "state": "selected",
         "variant": "light",
         "score": 0.99
@@ -188,30 +178,6 @@
           }
         },
         {
-          "state": "focus",
-          "variant": "light",
-          "kit": {
-            "w": 1211,
-            "h": 804
-          },
-          "original": {
-            "w": 1211,
-            "h": 804
-          }
-        },
-        {
-          "state": "focus",
-          "variant": "dark",
-          "kit": {
-            "w": 1211,
-            "h": 804
-          },
-          "original": {
-            "w": 1211,
-            "h": 804
-          }
-        },
-        {
           "state": "selected",
           "variant": "light",
           "kit": {
@@ -264,7 +230,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:45:12.594Z",
+  "checkedAt": "2026-12-29T20:57:26.035Z",
   "kitHash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2",
   "renders": [
     {
@@ -291,16 +257,6 @@
       "state": "hover",
       "variant": "dark",
       "key": "tools/verify/results/twenty/kanban-board/kit-hover-dark.webp"
-    },
-    {
-      "state": "focus",
-      "variant": "light",
-      "key": "tools/verify/results/twenty/kanban-board/kit-focus-light.webp"
-    },
-    {
-      "state": "focus",
-      "variant": "dark",
-      "key": "tools/verify/results/twenty/kanban-board/kit-focus-dark.webp"
     },
     {
       "state": "selected",
@@ -609,7 +565,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/kanban-board",
-      "checkedAt": "2026-12-07T10:45:12.594Z",
+      "checkedAt": "2026-12-29T20:57:26.035Z",
       "kitHash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2",
       "behaviour": {
         "passed": 12,
@@ -929,8 +885,6 @@
                 "default.phone",
                 "hover.light",
                 "hover.dark",
-                "focus.light",
-                "focus.dark",
                 "selected.light",
                 "selected.dark",
                 "open.light",
@@ -949,8 +903,6 @@
                 "default.phone",
                 "hover.light",
                 "hover.dark",
-                "focus.light",
-                "focus.dark",
                 "selected.light",
                 "selected.dark",
                 "open.light",
@@ -969,8 +921,6 @@
                 "default.phone",
                 "hover.light",
                 "hover.dark",
-                "focus.light",
-                "focus.dark",
                 "selected.light",
                 "selected.dark",
                 "open.light",
@@ -1085,46 +1035,6 @@
             "render": "kit-hover-dark.webp"
           },
           {
-            "state": "focus",
-            "variant": "light",
-            "score": 99,
-            "structure": 0.993,
-            "colour": 0.998,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 1211,
-                "h": 804
-              },
-              "original": {
-                "w": 1211,
-                "h": 804
-              }
-            },
-            "render": "kit-focus-light.webp"
-          },
-          {
-            "state": "focus",
-            "variant": "dark",
-            "score": 99,
-            "structure": 0.995,
-            "colour": 0.999,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 1211,
-                "h": 804
-              },
-              "original": {
-                "w": 1211,
-                "h": 804
-              }
-            },
-            "render": "kit-focus-dark.webp"
-          },
-          {
             "state": "selected",
             "variant": "light",
             "score": 99,
@@ -1229,7 +1139,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T10:45:17.493Z"
+        "checkedAt": "2026-12-29T20:57:30.854Z"
       }
     },
     {
