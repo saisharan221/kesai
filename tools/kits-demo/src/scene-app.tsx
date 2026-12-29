@@ -205,7 +205,7 @@ function SceneApp({
 export async function mount(root: HTMLElement, params: URLSearchParams) {
   const name = params.get("scene") ?? "";
   const load = SCENES.get(name);
-  if (!load) {
+  if (typeof load !== "function") {
     root.textContent = "There is no scene with this name.";
     return;
   }
