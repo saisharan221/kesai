@@ -16,7 +16,7 @@ import {
   useState,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { framed, keepFocusOnPage, listen, tell } from "./frame";
+import { framed, keepFocusOnPage, listen, scrollInsideOnly, tell } from "./frame";
 import { SCENES, type SceneProps, type SceneTheme } from "./scenes";
 import { PART_NAMES, STAGE_SCENES } from "./scenes/names";
 
@@ -204,7 +204,7 @@ function SceneApp({
 
 export async function mount(root: HTMLElement, params: URLSearchParams) {
   const name = params.get("scene") ?? "";
-  const load = SCENES[name];
+  const load = SCENES.get(name);
   if (!load) {
     root.textContent = "There is no scene with this name.";
     return;
@@ -216,6 +216,7 @@ export async function mount(root: HTMLElement, params: URLSearchParams) {
   if (params.has("enter")) document.documentElement.setAttribute("data-enter", "");
   if (params.has("flush")) document.documentElement.setAttribute("data-flush", "");
   keepFocusOnPage();
+  scrollInsideOnly();
   createRoot(root).render(
     <StrictMode>
       <SceneApp

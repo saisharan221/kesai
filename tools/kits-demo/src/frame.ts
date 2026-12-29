@@ -1,5 +1,7 @@
 // Messages between a scene and the page that frames it. The frame is sandboxed, so neither side has
-// an origin to check; both check `source`, and the page also checks which frame a message came from.
+// an origin to check; both check the message's own `source` and the window that it came from.
+
+import { nearest } from "./scenes/nearest";
 
 export interface PageMessage {
   theme?: "light" | "dark";
@@ -25,6 +27,7 @@ export function tell(report: SceneReport) {
 
 export function listen(handler: (message: PageMessage) => void) {
   const receive = (e: MessageEvent) => {
+    if (e.source !== window.parent) return;
     const data = e.data as ({ source?: string } & PageMessage) | null;
     if (data?.source === "kesai-page") handler(data);
   };
@@ -47,5 +50,27 @@ export function keepFocusOnPage() {
   const focus = HTMLElement.prototype.focus;
   HTMLElement.prototype.focus = function (options) {
     if (used) focus.call(this, options);
+  };
+}
+
+/**
+ * The browser's own scrollIntoView moves the page around the frame too, so outlining a part or
+ * moving a card would pull the page from under the pointer. Here only the screen's insides scroll.
+ */
+export function scrollInsideOnly() {
+  if (!framed) return;
+  Element.prototype.scrollIntoView = function (options) {
+    const toTop = typeof options === "object" ? options.block === "start" : options !== false;
+    for (let box = this.parentElement; box; box = box.parentElement) {
+      const el = this.getBoundingClientRect();
+      const page = box === document.documentElement;
+      const at = page ? { left: 0, top: 0 } : box.getBoundingClientRect();
+      const top = at.top + box.clientTop;
+      const left = at.left + box.clientLeft;
+      box.scrollTop += toTop
+        ? el.top - top
+        : nearest(el.top, el.bottom, top, top + box.clientHeight);
+      box.scrollLeft += nearest(el.left, el.right, left, left + box.clientWidth);
+    }
   };
 }
