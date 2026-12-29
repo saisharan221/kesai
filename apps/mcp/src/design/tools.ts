@@ -51,7 +51,7 @@ export const DEFAULT_UPLOAD_URL = "https://mcp.kesai.dev/design/audits";
 
 /** Connect-time instruction line for UI work (covers find_references too). */
 export const DESIGN_INSTRUCTIONS =
-  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens, commit to bold specs + real components, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
+  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens and the parts of them you can install, commit to bold specs, build with those real parts first, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
 
 /** Find the find_references records an agent named (`site/screen`, or a site slug). */
 export async function resolveReferences(

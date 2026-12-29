@@ -264,6 +264,64 @@ describe("find_references", () => {
     ]);
   });
 
+  test("lists the parts of a screen that install, and only published ones", async () => {
+    const kit = (registryUrl: string) => ({
+      kind: "rebuild" as const,
+      licence: "MIT",
+      registryUrl,
+      installCmd: `npx shadcn@latest add ${registryUrl}`,
+      files: ["components/time-range.tsx"],
+      fixes: [],
+      credit: "Rebuilt from Grafana's time range picker.",
+    });
+    const withKit = (registryUrl: string): SitesProvider => ({
+      ...fixture(),
+      listReferences: async () =>
+        (await fixture().listReferences()).map((r) => ({
+          ...r,
+          parts: r.parts.map((p) => ({ ...p, legacy: false, kit: kit(registryUrl) })),
+          // The same product's command menu, on a screen that isn't a reference.
+          kitsElsewhere: r.parts.map((p) => ({
+            ...p,
+            screenSlug: "search",
+            slug: "command-menu",
+            label: "Command menu",
+            componentType: "command-menu",
+            summary: "Not shown: only this screen's parts say what they are.",
+            legacy: false,
+            kit: kit(registryUrl.replace("time-range", "command-menu")),
+          })),
+        })),
+    });
+    const url = "https://kesai.test/r/grafana-time-range.json";
+    const { call } = setup(() => withKit(url));
+    const res = await call({ pattern: "dashboard", density: "dense", limit: 1 });
+    expect(res.structuredContent.references[0].parts).toEqual([
+      {
+        part: "dashboard/time-range",
+        label: "Time range picker",
+        type: "date-picker",
+        installCmd: `npx shadcn@latest add ${url}`,
+        licence: "MIT",
+      },
+      {
+        part: "search/command-menu",
+        label: "Command menu",
+        type: "command-menu",
+        installCmd: `npx shadcn@latest add ${url.replace("time-range", "command-menu")}`,
+        licence: "MIT",
+      },
+    ]);
+    expect(res.content[0].text).toContain(`npx shadcn@latest add ${url}`);
+    expect(res.content[0].text).toContain("Install the parts the brief needs");
+    // A kit served from someone's machine is not something to install, and no kit means no list.
+    for (const provider of [() => withKit("http://localhost:3421/r/x.json"), fixture]) {
+      const none = await setup(provider).call({ pattern: "dashboard", density: "dense", limit: 1 });
+      expect(none.structuredContent.references[0].parts).toBeUndefined();
+      expect(none.content[0].text).not.toContain("Install the parts");
+    }
+  });
+
   test("dark theme returns dark screenshots and crops", async () => {
     const { call } = setup();
     const res = await call({ pattern: "dashboard", theme: "dark" });

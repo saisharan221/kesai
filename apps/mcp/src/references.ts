@@ -1,7 +1,7 @@
 // find_references: whole screens of real products as design references, by screen pattern.
 // Each reference is an approved screen from /sites with reviewed "why it works" notes, measured
-// specs (type, spacing, radius, colours; each value says how it was obtained) and the installable
-// components matched to its parts. Results are picked to differ from each other on purpose: other
+// specs (type, spacing, radius, colours; each value says how it was obtained), the parts of it that
+// install as working code, and the catalog components matched to its parts. Results are picked to differ from each other on purpose: other
 // products, other themes, densities, accents and type, not five takes on one house style.
 //
 // Registered from server.ts with one line, so other tools can be added there without conflicts.
@@ -24,14 +24,15 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { type CatalogProvider, kesaiUrls, previewAssetUrl } from "./data.ts";
 import type { SiteConfig } from "./env.ts";
-import type { ReferenceRecord, SitesProvider } from "./sites.ts";
+import { partIsLegacy, type ReferenceRecord, type SitesProvider } from "./sites.ts";
+import { isLocalRegistry } from "./teardowns/tools.ts";
 
 export const REFERENCE_TOOL_NAMES = ["find_references"] as const;
 export const REFERENCE_RESOURCE_URIS = ["kesai://references/{pattern}"] as const;
 
 /** Appended to the server's connect-time instructions. */
 export const REFERENCE_INSTRUCTIONS =
-  "Before designing a screen (dashboard, table, settings, search, chat, pricing…), call find_references with its pattern: real shipped screens with why-they-work notes, measured specs and matched installable components. Study them for structure and rhythm; never copy their screenshots, logos or brand.";
+  "Before designing a screen (dashboard, table, settings, search, chat, pricing…), call find_references with its pattern: real shipped screens with why-they-work notes, measured specs and the parts of them you can install. Study them for structure and rhythm; never copy their screenshots, logos or brand.";
 
 export const DEFAULT_LIMIT = 4;
 export const MAX_LIMIT = 6;
@@ -248,6 +249,8 @@ async function referenceView(
   q: ReferenceQuery,
   catalog: CatalogProvider,
   site: SiteConfig,
+  /** Products an earlier reference already listed every part of. */
+  listed: ReadonlySet<string>,
 ) {
   const { site: owner, screen, parts } = record;
   const dark = q.theme === "dark" && Boolean(screen.imageDark);
@@ -282,6 +285,22 @@ async function referenceView(
     ];
   });
 
+  // What installs: this screen's parts, then the product's others (a second screen of the same
+  // product doesn't repeat them). A kit on a local registry isn't published.
+  const kits = [...parts, ...(listed.has(owner.slug) ? [] : record.kitsElsewhere)].flatMap((p) => {
+    if (!p.kit || partIsLegacy(p) || isLocalRegistry(p.kit.registryUrl)) return [];
+    return [
+      {
+        part: `${p.screenSlug}/${p.slug}`,
+        label: p.label,
+        type: p.componentType,
+        ...(p.summary && p.screenSlug === screen.slug ? { summary: p.summary } : {}),
+        installCmd: p.kit.installCmd,
+        licence: p.kit.licence,
+      },
+    ];
+  });
+
   const partCrops = parts.flatMap((p) => {
     const imageUrl = asset(dark && p.cropDark ? p.cropDark : p.crop);
     return imageUrl ? [{ label: p.label, type: p.componentType, imageUrl }] : [];
@@ -309,6 +328,7 @@ async function referenceView(
     whyItWorks: screen.why,
     specs: specsView(screen.specs, screen.density),
     digest: specsDigest(screen.specs),
+    ...(kits.length ? { parts: kits } : {}),
     components,
     sourceUrl: screen.sourceUrl,
     ...(builtWith.length ? { builtWith } : {}),
@@ -372,7 +392,17 @@ export async function findReferences(
   const all = await provider.listReferences();
   const available = all.filter((r) => r.screen.patterns.includes(q.pattern)).length;
   const picked = pickReferences(all, q);
-  const references = await Promise.all(picked.map((p) => referenceView(p, q, catalog, site)));
+  const references = await Promise.all(
+    picked.map((p, i) =>
+      referenceView(
+        p,
+        q,
+        catalog,
+        site,
+        new Set(picked.slice(0, i).map((x) => x.record.site.slug)),
+      ),
+    ),
+  );
   const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
   return { references, note: noteFor(q, picked, available, covered), exactCount: available };
 }
@@ -389,6 +419,15 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
       ...r.whyItWorks.map((w) => `   - ${w}`),
     );
     if (r.digest) lines.push(`   Specs: ${r.digest}`);
+    if (r.parts?.length) {
+      lines.push(
+        `   Install from ${r.siteName} (\`site: "${r.site}"\`):`,
+        ...r.parts.map(
+          (p) =>
+            `   - ${p.label} (\`${p.part}\`, ${p.type}, ${p.licence}): \`${p.installCmd}\`${p.summary ? `. ${p.summary}` : ""}`,
+        ),
+      );
+    }
     if (r.components.length) {
       lines.push(
         `   Start from: ${r.components.map((c) => `${c.library}/${c.item}${c.installCmd ? ` (\`${c.installCmd}\`)` : ""}`).join("; ")}`,
@@ -399,7 +438,7 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
   lines.push(
     "",
     USAGE,
-    "Next: start from these specs, fetch matched components with `get_component_source` (or `find_teardown` for interactive parts), then verify the rendered screen with `check_design`.",
+    `Next: start from these specs. ${references.some((r) => r.parts?.length) ? "Install the parts the brief needs instead of writing them (`get_build_kit` has the wiring), and use" : "Use"} \`find_teardown\` for a piece no reference covers and \`get_component_source\` for the matched components. Then check the rendered screen with \`check_design\`.`,
   );
   return lines.join("\n");
 }
@@ -439,7 +478,7 @@ export function registerReferences(
     "find_references",
     {
       title: "Find design references",
-      description: `Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette) and matched installable components. Call before designing a screen. Patterns: ${patternList}.`,
+      description: `Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette), the parts of that product you can install as working code, and matched catalog components. Call before designing a screen. Patterns: ${patternList}.`,
       inputSchema: {
         pattern: z
           .string()

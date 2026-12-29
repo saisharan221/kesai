@@ -5,13 +5,13 @@
     "url": "https://kesai.dev"
   },
   "metadata": {
-    "description": "Kesai for Claude Code: build UI with real references and real open-source components, then audit the rendered page."
+    "description": "Kesai for Claude Code: real product UI your coding agent can build with."
   },
   "plugins": [
     {
       "name": "kesai",
       "source": "./",
-      "description": "The Kesai design skill plus the Kesai remote MCP server: real product references, live comparisons of 600+ open-source UI libraries, component source with credit, and check_design, which audits the rendered page for AI-slop tells.",
+      "description": "The Kesai skill plus the Kesai remote MCP server. Your agent studies screens of shipped products, installs working parts and open-source components with their credit, and checks the rendered page for AI slop.",
       "homepage": "https://kesai.dev",
       "repository": "https://github.com/saisharan221/kesai",
       "license": "MIT",

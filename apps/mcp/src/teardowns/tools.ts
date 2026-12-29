@@ -47,7 +47,7 @@ export const TEARDOWN_PROMPT_NAMES = ["rebuild_like"] as const;
 export const TEARDOWN_RESOURCE_URIS = ["kesai://skills/rebuild-like"] as const;
 
 export const TEARDOWN_INSTRUCTIONS =
-  "To put a part of a real product into the user's app (\"a command menu like Twenty's\"), follow the rebuild_like prompt: find_teardown → get_part_dossier → get_build_kit → install → verify_build until it passes. Never copy code from a copyleft original; use the kit.";
+  'Parts of real products (data tables, filters, charts, command menus, boards, booking calendars) install as working code. While building a screen, call find_teardown for each such part before writing it yourself, then get_build_kit and install. When the user names one ("a command menu like Twenty\'s"), follow the rebuild_like prompt: find_teardown → get_part_dossier → get_build_kit → install → verify_build until it passes. Never copy code from a copyleft original; use the kit.';
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 const partSchema = z
@@ -124,7 +124,8 @@ export function verificationSummary(v: PartVerification | null | undefined) {
     kitHash,
     line: [
       original ? `Original ${original}${recorded ? " (recorded)" : ""}` : null,
-      `Kit ${kit}${kitHash ? ` (kit ${kitHash.slice(0, 8)})` : ""}`,
+      // Hashes are stored as `kh1:sha256:<hex>`; the first characters of the digest name the build.
+      `Kit ${kit}${kitHash ? ` (kit ${(kitHash.split(":").pop() ?? "").slice(0, 8)})` : ""}`,
       visualText,
     ]
       .filter(Boolean)
@@ -228,7 +229,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Find a teardown part",
       description:
-        "Start here when the user wants a part of a real product in their app, e.g. \"command menu like Twenty's but lighter\". Ranks parts across every product Kesai has torn down. Each result has its licence route, whether an installable kit exists, its verification and the reasons it ranked. Next: get_part_dossier with the result's `site` and `part`.",
+        "Working parts of real products you can install: data tables, filters, charts, command menus, boards, booking calendars. Call it for each such part of a screen you are building, before writing it yourself, or when the user names one, e.g. \"command menu like Twenty's but lighter\". Each result has its install command, licence, verification and the reasons it ranked. Next: get_build_kit with the result's `site` and `part` for the wiring; get_part_dossier when you need its states, measurements or keyboard behaviour.",
       inputSchema: {
         query: z.string().min(2).max(200).describe("What to build, in the user's words."),
         componentType: z
@@ -261,7 +262,13 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         componentType: r.part.componentType,
         image: r.part.crop ? previewAssetUrl(site.previewOrigin, r.part.crop) : null,
         licence: licenceRoute(r.site),
-        kit: r.part.kit ? { kind: r.part.kit.kind, licence: r.part.kit.licence } : null,
+        kit: r.part.kit
+          ? {
+              kind: r.part.kit.kind,
+              licence: r.part.kit.licence,
+              installCmd: isLocalRegistry(r.part.kit.registryUrl) ? null : r.part.kit.installCmd,
+            }
+          : null,
         verification: verificationSummary(r.part.verification),
         score: r.score,
         why: r.why,
@@ -285,10 +292,10 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         `Teardown parts for "${args.query}":`,
         ...results.map(
           (r, i) =>
-            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}${r.summary ? `\n   ${r.summary}` : ""}\n   Why: ${r.why.join("; ")}`,
+            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}${r.summary ? `\n   ${r.summary}` : ""}${r.kit?.installCmd ? `\n   Install: \`${r.kit.installCmd}\`` : ""}\n   Why: ${r.why.join("; ")}`,
         ),
         "",
-        "Next: get_part_dossier with the chosen `site` and `part`.",
+        "Next: get_build_kit with the chosen `site` and `part`, before you wire it. get_part_dossier has its states, measurements and keyboard behaviour.",
       ].join("\n");
       return ok(md, { query: args.query, intent: intentOut, results }, provider.configured);
     }),

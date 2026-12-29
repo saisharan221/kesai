@@ -316,7 +316,11 @@ describe("find_teardown", () => {
     expect(top.site).toBe("twenty");
     expect(top.part).toBe("companies/command-menu");
     expect(top.licence.defaultRoute).toBe("rebuild");
-    expect(top.kit).toEqual({ kind: "rebuild", licence: "MIT" });
+    expect(top.kit).toEqual({
+      kind: "rebuild",
+      licence: "MIT",
+      installCmd: "npx shadcn@latest add https://kits.kesai.test/twenty/command-menu.json",
+    });
     expect(top.verification.line).toBe(
       "Original 1/3 · Kit 3/3 · visual 0.93 (0.91–0.95; lowest filled (light) 0.91)",
     );
@@ -482,13 +486,13 @@ describe("get_build_kit", () => {
   test("the published line says when the original's result was recorded, and which kit was checked", () => {
     const v = {
       ...VERIFICATION,
-      kitHash: "3f9a1c0d77e2",
+      kitHash: "kh1:sha256:3f9a1c0d77e2",
       original: VERIFICATION.original ? { ...VERIFICATION.original, recorded: true } : undefined,
     } as typeof VERIFICATION;
     const sum = verificationSummary(v);
     expect(sum?.line).toContain("Original 1/3 (recorded)");
     expect(sum?.line).toContain("Kit 3/3 (kit 3f9a1c0d)");
-    expect(sum).toMatchObject({ recorded: true, kitHash: "3f9a1c0d77e2" });
+    expect(sum).toMatchObject({ recorded: true, kitHash: "kh1:sha256:3f9a1c0d77e2" });
     expect(verificationSummary(VERIFICATION)?.line).not.toContain("recorded");
   });
 

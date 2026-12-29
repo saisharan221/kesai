@@ -1395,7 +1395,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(CHECK_COUNT).toBe(92);
     expect(CHECK_IDS.length).toBe(92);
     expect(AUDIT_VERSION).toBe("kesai-audit/14");
-    expect(PLAYBOOK_VERSION).toBe("2026-12-08.v3.13");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-29.v3.14");
     expect(TELLS.length).toBe(30);
     expect(CHECK_IDS).toContain("visual-appeal");
   });

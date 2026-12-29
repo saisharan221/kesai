@@ -311,7 +311,7 @@
   {
     "name": "find_references",
     "title": "Find design references",
-    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette) and matched installable components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
+    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette), the parts of that product you can install as working code, and matched catalog components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
     "readOnly": true,
     "params": [
       {
@@ -644,7 +644,7 @@
   {
     "name": "find_teardown",
     "title": "Find a teardown part",
-    "description": "Start here when the user wants a part of a real product in their app, e.g. \"command menu like Twenty's but lighter\". Ranks parts across every product Kesai has torn down. Each result has its licence route, whether an installable kit exists, its verification and the reasons it ranked. Next: get_part_dossier with the result's `site` and `part`.",
+    "description": "Working parts of real products you can install: data tables, filters, charts, command menus, boards, booking calendars. Call it for each such part of a screen you are building, before writing it yourself, or when the user names one, e.g. \"command menu like Twenty's but lighter\". Each result has its install command, licence, verification and the reasons it ranked. Next: get_build_kit with the result's `site` and `part` for the wiring; get_part_dossier when you need its states, measurements or keyboard behaviour.",
     "readOnly": true,
     "params": [
       {
