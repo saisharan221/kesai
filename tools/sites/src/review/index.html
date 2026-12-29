@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approve parts</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./page.css" />
+    <script type="module" src="./page.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="col top-row">
+        <label class="pick">
+          <span class="sr">Part</span>
+          <select id="pick"></select>
+        </label>
+        <button type="button" id="prev" class="plain">Back</button>
+        <button type="button" id="next" class="plain">Next</button>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+    </header>
+    <main id="main" class="col" tabindex="-1"></main>
+    <footer class="bar">
+      <div id="bar" class="col"></div>
+    </footer>
+  </body>
+</html>

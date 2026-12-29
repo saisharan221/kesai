@@ -6,6 +6,11 @@ A part may be `approved` only when a person has ticked every item below in its
 `licence` and `version`, or `captureMethod: "self-hosted"`). On older sites it only reports, and
 `bun run audit` shows the per-site picture.
 
+The quick way through is `bun run review`: a local page that shows one part at a time with the
+evidence for each item next to its box, and writes the review below for you once you have ticked
+all of them and signed (see "Approve parts" in [README.md](README.md)). It is for a person. An
+agent may prepare parts and fix what is wrong with them, but never tick or sign.
+
 ```json
 "review": {
   "checklist": { "type-correct": true, "box-tight": true, "...": true },
@@ -132,6 +137,8 @@ pass.
 - [ ] `filled` shows real-looking (synthetic) content. `empty` shows the empty state, not a
       loading flash.
 - [ ] `note` says how you reached the state when it isn't obvious ("type 'ac' in the search").
+- [ ] A state that looks exactly like the default isn't listed. The one exception is a part with
+      no other interactive state: then `note` says that nothing visible changes.
 
 ### `a11y-tried`: keyboard checks done by hand
 

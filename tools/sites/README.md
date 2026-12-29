@@ -35,22 +35,48 @@ bun run check --fix                                             # validate + can
 ```
 
 Then set each part's `status`: `approved` only when the type and the top matches are genuinely
-sensible (on source-traced sites: only after [CHECKLIST.md](CHECKLIST.md)), `hidden` (with a `review` note) when they would mislead, `draft` while no previews of
+sensible (on source-traced sites: only after [CHECKLIST.md](CHECKLIST.md), see "Approve parts"
+below), `hidden` (with a `review` note) when they would mislead, `draft` while no previews of
 that type exist yet. Only approved parts are public.
 
 Parts are measured from DOM selectors at capture time, so a re-capture keeps boxes right. Use a
-manual `box` (relative 0–1) only where no stable selector exists. Set the site's `hero` to the
+manual `box` (relative 0–1) only where no stable selector exists. A box hugs its part (`pad: 0`):
+only a part without an edge of its own gets a few px of the plain surface it sits on. Where the
+selector finds only the inside of what people see (a popover's padding, the field over a list),
+`margin` says how many image px the pictures keep around the box. Set the site's `hero` to the
 `<screen>/<part>` that represents it best: the gallery leads with that part next to its match.
 
-`build-sites` cuts every non-hidden part out of its screenshot (light, and dark when captured)
-with a thin margin of its own surface, and records the edge colour, so pages show each part as
-its own crisp image on a matching stage.
+`build-sites` cuts every non-hidden part out of its screenshot (light, and dark when captured),
+with that margin (10 image px by default, none for `pad: 0`), and records the edge colour, so
+pages show each part as its own crisp image on a matching stage.
 
 Each site has a small `logo.png` next to its `site.json`: the product's own official icon, used
 only to identify it next to its name (16–24px). `bun run src/logo.ts --only <slug>` fetches it
 from the product's site (apple-touch-icon, icon links, then `/favicon.ico`, robots.txt checked),
 resizes it to 128px without recolouring, and records the URL in `logo.source`. Set `logo.from`
 when the icon lives on a different page than `url`. Without a logo the pages show an initial.
+
+## Approve parts
+
+A part goes live only after a person has been through its checklist. This opens a page on your own
+computer that makes it quick:
+
+```bash
+bun run review                 # the shortlist (shortlist.json), best parts first
+bun run review --site umami    # every installable part of one product
+bun run review --all           # every installable part
+```
+
+It shows one part at a time: the original next to what people install in every captured state, the
+part running so you can try it, the keyboard results of both, and the source, licence, sizes and
+matches, each beside the check it belongs to. Tick what you checked yourself, sign with your name,
+and "Approve" writes `status` and `review` into `site.json`. If the machine half of the gate
+disagrees, nothing is saved and it says why. "Not yet" leaves a note for whoever looks next, and
+"Undo" takes the last decision back.
+
+It never ticks or signs for you, so run it yourself: an agent must not. Commit
+`tools/sites/content` when you are done. The parts can be installed from kesai.dev once that is
+merged to `main`.
 
 ## Sites v2: source-traced teardowns
 

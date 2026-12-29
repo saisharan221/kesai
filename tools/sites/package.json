@@ -7,6 +7,7 @@
     "capture": "bun run src/capture.ts",
     "check": "bun run src/check.ts",
     "audit": "bun run src/audit.ts",
+    "review": "bun run src/review.ts",
     "licences": "bun run src/licences.ts",
     "slim": "bun run src/slim.ts",
     "candidates": "bun run src/candidates.ts",
