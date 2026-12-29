@@ -746,6 +746,46 @@ describe("dark-mode reference fallback", () => {
     expect(tabRefs.every((r) => r.sectionKind === "features")).toBe(true);
     expect(tabsRes.content.some((c) => c.type === "image")).toBe(false);
 
+    // Pixel-measured theme counts cover all 35 heroes (no premature 30-item cap) and never misclassify
+    // light Bits UI as dark or dark React Email as light.
+    const darkHeroRes = (
+      await call({
+        pattern: "landing",
+        mode: "website",
+        theme: "dark",
+        limit: 6,
+        includeImages: false,
+      })
+    ).result;
+    const darkHeroes = darkHeroRes.structuredContent.references as Array<{
+      screen: string;
+      theme: string;
+      relaxed?: boolean;
+    }>;
+    expect(darkHeroes.every((r) => r.theme === "dark" && !r.relaxed)).toBe(true);
+    expect(darkHeroes.some((r) => r.screen === "bits-ui-widget-hero")).toBe(false);
+    expect(
+      (res.structuredContent.exactCount as number) +
+        (darkHeroRes.structuredContent.exactCount as number),
+    ).toBe(35);
+
+    const lightCodeRes = (
+      await call({
+        pattern: "landing",
+        mode: "website",
+        section: "code",
+        theme: "light",
+        limit: 6,
+        includeImages: false,
+      })
+    ).result;
+    const lightCode = lightCodeRes.structuredContent.references as Array<{
+      screen: string;
+      theme: string;
+      relaxed?: boolean;
+    }>;
+    expect(lightCode.some((r) => r.screen === "react-email-code-split" && !r.relaxed)).toBe(false);
+
     // mode=platform never bridges into website landing sections
     const platRes = (await call({ pattern: "landing", mode: "platform" })).result;
     expect(platRes.structuredContent.references).toEqual([]);

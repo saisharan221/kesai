@@ -239,7 +239,7 @@ export const LANDING_CRAFT: readonly CraftRule[] = [
   {
     id: "saas-type",
     direction: "product",
-    rule: "The headline has a voice, and calm sans is only one of them. Pick one: calm sans (72–80px, weight 500–600, tight, with a muted second line; 56–64px only with a declared reason), a display serif at weight 400 (80–112px), a heavy wide grotesk (88–112px), mono display (72–88px), uppercase grotesk (72–96px), or light and large (72–96px, weight 300). check_design fails a landing hero under 72px at 1440. Different products must not land on the same 48px Geist with a grey second line. Inter or Geist bold, centred and huge at default tracking is still the generic look.",
+    rule: "The headline has a voice, and calm sans is only one of them. Pick one: calm sans (72–80px, weight 500–600, tight, with a muted second line; 56–64px when the product leads the first screen), a display serif at weight 400 (80–112px), a heavy wide grotesk (88–112px), mono display (72–88px), uppercase grotesk (72–96px), or light and large (72–96px, weight 300). Different products must not land on the same 48px Geist with a grey second line. Inter or Geist bold, centred and huge at default tracking is still the generic look.",
     numbers:
       "Calm 72–80px at −0.03 to −0.05em. Serif 80–112px weight 400. Heavy 88–112px weight 700–800. Mono 72–88px weight 400. Uppercase 72–96px. Light 72–96px weight 300. Body 15–16px.",
     evidence: [
@@ -1359,7 +1359,7 @@ export const CALIBER_CHECKS = [
 
 /** One rule for every product page, whatever the structure. */
 export const VISUAL_DENSITY_RULE =
-  "Every section below the hero carries a real visual covering at least 40% of its area: product UI, a diagram, the signature, an illustration, a big number with a chart, or code. Mark drawn product UI and diagrams with data-mock. Never a heading plus text, or a heading plus one small card. The logo strip right under the hero counts as part of the first screen. check_design's visual-density fails a section under 30% of its content box, counting only visuals whose contents actually paint (an empty figure or a collapsed card counts as nothing).";
+  "Every section below the hero carries a real visual covering at least 40% of its area: product UI, a diagram, the signature, an illustration, a big number with a chart, or code. Mark drawn product UI and diagrams with data-mock. Never a heading plus text, or a heading plus one small card. The logo strip right under the hero counts as part of the first screen. Keep every section's painted visual at 30%+ of its content box (an empty figure or a collapsed card counts as nothing).";
 
 const HERO_SECTION: StructureSection = {
   name: "Hero",

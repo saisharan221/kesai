@@ -208,8 +208,56 @@ function hash(text: string): number {
  * A ready extraction is deliberately not a ranking signal: it would pull every brief to the
  * same handful of sections.
  */
-export function findSections(q: SectionQuery): SectionRecord[] {
-  const limit = Math.max(1, Math.min(q.limit ?? 6, 30));
+export type SectionTheme = "light" | "dark";
+
+/**
+ * Curated sections whose rendered ground is dark (measured from the outer-edge median luminance
+ * of each section's captured `.card.webp` screenshot). Everything else in `SECTIONS` is light.
+ */
+export const DARK_SECTION_SLUGS: ReadonlySet<string> = new Set([
+  "astryx-theme-reel-hero",
+  "cligentic-agent-terminal",
+  "cloudlet-phone-compare",
+  "firefox-kit-purple-hero",
+  "firefox-mascot-pill-closer",
+  "ghostty-terminal-hero",
+  "gleam-terminal-pair",
+  "godot-community-hero",
+  "hextaui-live-block-hero",
+  "honestui-switch-hero",
+  "keyframery-live-board-hero",
+  "keyframery-motion-picker",
+  "klar-closeup-carousel",
+  "launchui-appear-glow-hero",
+  "nuxt-code-tree-hero",
+  "nuxt-showcase-carousel",
+  "payload-feature-accordion",
+  "payload-hover-use-cases",
+  "payload-lit-wordmark-footer",
+  "payload-split-hero",
+  "polar-parallax-panel-hero",
+  "polar-part-switcher-live-figures",
+  "polar-pricing-as-code",
+  "react-email-code-split",
+  "react-email-live-editor",
+  "react-email-ribbon-hero",
+  "react-email-tool-window-tabs",
+  "react-spectrum-adaptivity-bento",
+  "react-spectrum-style-bento",
+  "spell-ui-shader-bento-hero",
+  "thunderbird-chevron-hero",
+]);
+
+/** Measured ground theme for a curated section slug. */
+export function sectionThemeOf(slug: string): SectionTheme {
+  return DARK_SECTION_SLUGS.has(slug) ? "dark" : "light";
+}
+
+/**
+ * Rank all matching curated sections without truncating, spreading across distinct sites first.
+ * Use this before theme partitioning or exact counting so no valid candidates are dropped early.
+ */
+export function rankSections(q: Omit<SectionQuery, "limit">): SectionRecord[] {
   const terms = q.query ? words(q.query) : [];
   const seed = terms.join(" ");
   const scored = SECTIONS.filter((s) => !q.kind || s.kind === q.kind)
@@ -252,7 +300,12 @@ export function findSections(q: SectionQuery): SectionRecord[] {
       first.push(s);
     }
   }
-  return [...first, ...rest].slice(0, limit);
+  return [...first, ...rest];
+}
+
+export function findSections(q: SectionQuery): SectionRecord[] {
+  const limit = Math.max(1, Math.min(q.limit ?? 6, 30));
+  return rankSections(q).slice(0, limit);
 }
 
 /** Kinds a landing page usually needs, in page order, with how many curated sections exist. */

@@ -7,13 +7,14 @@
 // Registered from server.ts with one line, so other tools can be added there without conflicts.
 
 import {
-  findSections,
+  rankSections,
   resolveSectionKind,
   SECTION_KIND_LABELS,
   SECTION_KINDS,
   SECTIONS,
   type SectionKind,
   type SectionRecord,
+  sectionThemeOf,
 } from "@cc/core/sections";
 import {
   PATTERN_LABELS,
@@ -380,44 +381,11 @@ function noteFor(
   return notes.length ? notes.join(" ") : null;
 }
 
-function hexLuminance(hex: string): number {
-  const clean = hex.replace(/^#/, "");
-  const full =
-    clean.length === 3
-      ? `${clean[0]}${clean[0]}${clean[1]}${clean[1]}${clean[2]}${clean[2]}`
-      : clean;
-  const n = Number.parseInt(full, 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-}
-
-/** Estimate whether a curated section's ground is dark or light from its colour spec. */
-function sectionTheme(s: SectionRecord): "light" | "dark" | null {
-  const colour = (s.specs.colour ?? s.specs.color ?? "").toLowerCase();
-  const groundMatch =
-    /(?:ground|background|bg|page|canvas|surface)[^;,.]{0,40}?(#[0-9a-f]{3}(?:[0-9a-f]{3})?|\b(?:white|cream|paper|ivory|light|black|dark|ink|charcoal|obsidian|slate-9\d\d|zinc-9\d\d|neutral-9\d\d)\b)/i.exec(
-      colour,
-    );
-  const token = groundMatch?.[1]?.toLowerCase() ?? /#[0-9a-f]{6}|#[0-9a-f]{3}/i.exec(colour)?.[0];
-  if (token) {
-    if (token.startsWith("#")) return hexLuminance(token) < 0.42 ? "dark" : "light";
-    if (/white|cream|paper|ivory|light/.test(token)) return "light";
-    if (/black|dark|ink|charcoal|obsidian|9\d\d/.test(token)) return "dark";
-  }
-  if (/\blight(?:\s+ground|\s+page|\s+mode|\s+surface|\s+theme)?\b|\bwhite\b/.test(colour))
-    return "light";
-  if (/\bdark(?:\s+ground|\s+page|\s+mode|\s+surface|\s+theme)?\b|\bblack\b|\bink\b/.test(colour))
-    return "dark";
-  return null;
-}
-
 function sectionReferenceView(
   s: SectionRecord,
   q: ReferenceQuery,
   site: SiteConfig,
-  detectedTheme: "light" | "dark" | null,
+  detectedTheme: "light" | "dark",
   relaxed: boolean,
 ): ReferenceView {
   const base = site.siteUrl.replace(/\/+$/, "");
@@ -435,7 +403,7 @@ function sectionReferenceView(
     title: s.name,
     pattern: q.pattern,
     mode: "website",
-    ...(detectedTheme ? { theme: detectedTheme } : {}),
+    theme: detectedTheme,
     imageUrl: `${base}${s.image}`,
     cardUrl: `${base}${s.card}`,
     whyItWorks: [s.whyItWorks, s.technique],
@@ -474,10 +442,10 @@ export async function findReferences(
     (Boolean(q.section) || available === 0);
   if (canBridgeLanding) {
     const kind: SectionKind = q.section ?? "hero";
-    const candidates = findSections({ kind, query: q.query, limit: SECTIONS.length });
+    const candidates = rankSections({ kind, query: q.query });
     const wantedTheme = q.theme && q.theme !== "any" ? q.theme : null;
     const classified = candidates.map((s) => {
-      const theme = sectionTheme(s);
+      const theme = sectionThemeOf(s.slug);
       const exactTheme = !wantedTheme || theme === wantedTheme;
       return { s, theme, exact: exactTheme };
     });

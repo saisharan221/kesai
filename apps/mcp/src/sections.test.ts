@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { memoryRecentLooks } from "@cc/core/landing-craft";
 import { createApp } from "./app.ts";
+import { CHECK_IDS } from "./design/checks.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "./testing.ts";
 
 const ACCEPT = "application/json, text/event-stream";
@@ -88,9 +89,25 @@ describe("start_build", () => {
       expect(text).toContain("72–");
       expect(text).toContain("`visual-appeal`");
       expect(text).toContain("`focal-point`");
-      expect(text).toContain("`rhythm`");
+      expect(text).toContain("`vertical-rhythm`");
       expect(text).not.toContain("specs.typeVoice");
+      expect(text).not.toContain("visual-density fails");
+      expect(text).not.toContain("fails a landing hero under 72px");
       expect(text).not.toContain("Never write an exception for a caliber check");
+      // Every check ID advertised in step 12's `(checking ...)` list must exist in CHECK_IDS.
+      const checkingClause = /\(checking ([^)]+)\)/.exec(text)?.[1] ?? "";
+      const advertisedIds = [...checkingClause.matchAll(/`([a-z0-9-]+)`/g)]
+        .map((m) => m[1])
+        .filter((id): id is string => Boolean(id));
+      expect(advertisedIds.length).toBeGreaterThanOrEqual(4);
+      for (const id of advertisedIds) {
+        expect((CHECK_IDS as readonly string[]).includes(id)).toBe(true);
+      }
+      // Structured craft rules also never promise unregistered check_design failures.
+      const rulesText = (res.structuredContent.craft.rules as Array<{ rule: string }>)
+        .map((r) => r.rule)
+        .join("\n");
+      expect(rulesText).not.toContain("check_design fails");
       if (direction === "product") {
         expect(text).toContain("full strength");
         expect(text).toContain("at least 40% of every section");
