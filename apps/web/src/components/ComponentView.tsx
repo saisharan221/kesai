@@ -8,6 +8,7 @@ import {
   FRAME_HEIGHT,
   followsSystemTheme,
   MIN_STAGE,
+  placePicture,
   type SourceFile,
   THUMB_CAPTURE_WIDTH,
   VIEW_WIDTH,
@@ -23,6 +24,7 @@ import {
   stageTone,
 } from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
+import { closeUp, PHONE_STAGE } from "../lib/stage.ts";
 import { copyText, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { creditOf, LiveCue, loadSourceFiles, previewSrc, useStalled } from "./CompareGrid.tsx";
@@ -36,6 +38,9 @@ const TABS: { value: Tab; label: string; icon: "eye" | "code" }[] = [
   { value: "code", label: "Code", icon: "code" },
 ];
 
+/** Kept free at the sides of the stage, and above what is on it (CSS px). */
+const INSET = 16;
+
 export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   const pageTheme = useDocumentTheme();
   const systemTheme = useSystemTheme();
@@ -47,7 +52,8 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   const [nonce, setNonce] = useState(0);
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
-  const [height, setHeight] = useState<number>(e.height.desktop);
+  /** The height the live preview last reported, for the page it has now. */
+  const [reported, setReported] = useState<number>();
   const [width, setWidth] = useState(0);
   const [files, setFiles] = useState<SourceFile[] | null>(null);
   const [codeError, setCodeError] = useState(false);
@@ -84,7 +90,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
         return;
       }
       if (event.data?.type === "cmp:height" && Number.isFinite(Number(event.data.height))) {
-        setHeight(Number(event.data.height));
+        setReported(Number(event.data.height));
       }
       if (event.data?.type === "cmp:ready") {
         if (e.autoOpen && view === "desktop") {
@@ -105,7 +111,10 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   // A new frame (view, mode or reload) waits for its own ready message.
   useEffect(() => setReady(false), [view, mode, nonce]);
   const stalled = useStalled(live && !ready, `${view}-${mode}-${nonce}`);
-  useEffect(() => setHeight(e.height[view]), [e.height, view]);
+  // On a phone the live preview lays itself out for one, at the size its close-up picture has.
+  const close = view === "desktop" && width > 0 && width <= PHONE_STAGE;
+  const frameView = close ? "phone" : view;
+  useEffect(() => setReported(undefined), [frameView]);
 
   const loadFiles = useCallback(async () => {
     if (files) return files;
@@ -122,13 +131,39 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
     });
   }, [tab, files, loadFiles]);
 
-  const logical = VIEW_WIDTH[view];
-  const scale = width ? Math.min(1, (width - 32) / logical) : 1;
+  const logical = VIEW_WIDTH[frameView];
+  const scale = width ? Math.min(1, (width - 2 * INSET) / logical) : 1;
   // The stage is sized in CSS, against its own width, so the server's page already has the
   // geometry the running one ends up with: nothing moves when the scripts arrive.
-  const scaled = (px: number) => `min(${px}px, (100cqw - 32px) * ${(px / logical).toFixed(4)})`;
-  const stageHeight = Math.min(FRAME_HEIGHT, Math.max(MIN_STAGE + 140, height + 120));
-  const top = `max(16px, ${scaled(Math.round((stageHeight - height) / 2))})`;
+  const scaled = (px: number, page: CompareView = view) =>
+    `min(${px}px, (100cqw - ${2 * INSET}px) * ${(px / VIEW_WIDTH[page]).toFixed(4)})`;
+  const layout = (page: CompareView) => {
+    // What opens by itself on a phone has only been measured closed: it needs a page's room.
+    const measured = e.height[page];
+    const height =
+      (page === frameView && reported) ||
+      (e.autoOpen && page !== view ? Math.max(measured, e.height.desktop) : measured);
+    const room = Math.min(FRAME_HEIGHT, Math.max(MIN_STAGE + 140, height + 120));
+    return { room, top: Math.round((room - height) / 2) };
+  };
+  const wide = layout(view);
+  const content = view === "desktop" ? e.content : undefined;
+  const place = placePicture(content);
+  // A component wider than the page is pictured smaller, with its middle where the live one's is.
+  const down = content ? content.top + content.height / 2 - place.middle : 0;
+  const pictureWidth = view === "phone" ? VIEW_WIDTH.phone : THUMB_CAPTURE_WIDTH * place.scale;
+  const pictureLeft = view === "phone" ? 0 : place.left;
+  const stage: Record<`--${string}`, string> = {
+    "--room": scaled(wide.room),
+    "--top": `max(${INSET}px, ${scaled(Math.round(wide.top + down))})`,
+    "--left": `calc(50% - ${scaled(Math.round(VIEW_WIDTH[view] / 2 - pictureLeft))})`,
+    "--width": scaled(Math.round(pictureWidth)),
+    ...(view === "desktop" && {
+      ...(content && closeUp(content, { inset: INSET, lift: 0 })),
+      "--close-height": scaled(layout("phone").room, "phone"),
+    }),
+  };
+  const top = `max(${INSET}px, ${scaled(layout(frameView).top, frameView)})`;
   const src = previewSrc(e.path, { mode, r: nonce ? String(nonce) : null });
   const openHref = previewSrc(e.path, { mode });
   const pictures = stagePictures(e, view, held);
@@ -177,7 +212,8 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
           <div className="ml-auto flex items-center gap-2">
             <button
               type="button"
-              className={toggle(view === "phone", "md")}
+              // A phone shows the phone's page already.
+              className={toggle(view === "phone", "md", "max-sm:hidden")}
               aria-pressed={view === "phone"}
               onClick={() => setView(view === "phone" ? "desktop" : "phone")}
               data-tip="Preview at 390px"
@@ -200,7 +236,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
             )}
             <button
               type="button"
-              className={iconButton("ghost", "md")}
+              className={iconButton("ghost", "md", "max-sm:hidden")}
               aria-label="Reload preview"
               data-tip="Reload"
               onClick={() => setNonce((n) => n + 1)}
@@ -241,10 +277,10 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
       >
         <div
           className={cn(
-            "group/stage relative overflow-hidden rounded-stage shadow-tile transition-[height] duration-300 ease-out motion-reduce:transition-none",
+            "stage-room group/stage relative overflow-hidden rounded-stage shadow-tile transition-[height] duration-300 ease-out motion-reduce:transition-none",
             tone.className,
           )}
-          style={{ ...tone.style, height: scaled(stageHeight) }}
+          style={{ ...tone.style, ...stage }}
         >
           {pictures.map((p) => (
             <img
@@ -256,14 +292,10 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
               fetchPriority="high"
               decoding="async"
               className={cn(
-                "pointer-events-none absolute left-1/2 max-w-none -translate-x-1/2 text-transparent transition-opacity duration-300",
+                "stage-picture pointer-events-none absolute max-w-none text-transparent transition-opacity duration-300",
                 ready ? "opacity-0" : "opacity-100",
                 p.className,
               )}
-              style={{
-                top,
-                width: scaled(view === "phone" ? logical : THUMB_CAPTURE_WIDTH),
-              }}
             />
           ))}
           {!src && !pictures.length && (

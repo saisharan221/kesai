@@ -39,6 +39,27 @@
   }
 }
 
+/* A preview's stage and the picture on it (geometry in lib/stage.ts): the whole page where there is
+   room for it, and close up on the component where the stage is a phone's. */
+.stage-room {
+  height: var(--room);
+}
+.stage-picture {
+  top: var(--top);
+  left: var(--left);
+  width: var(--width);
+}
+@container (max-width: 26rem) {
+  .stage-room {
+    height: var(--close-height, var(--room));
+  }
+  .stage-picture {
+    top: var(--close-top, var(--top));
+    left: var(--close-left, var(--left));
+    width: var(--close-width, var(--width));
+  }
+}
+
 /* The part inside its product's screenshot (PartHero): a soft blue light rather than a border.
    Layered, tightest first: hairline, halo, bloom, wide ambient, then the dimming of everything
    else underneath. Sizes follow the screenshot (cqw), so a phone gets a smaller bloom. Shadows

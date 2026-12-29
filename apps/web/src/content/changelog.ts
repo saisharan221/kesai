@@ -62,6 +62,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
       "Previews that rendered an empty box, an error or no styles are out of the comparisons until they are rebuilt.",
     details: [
       "- Tiles are as tall as the component in them, and previews follow the page's light or dark theme.",
+      "- On a phone a tile goes in close on its component, about as large as it really is. Try it, and the live preview lays itself out for a phone.",
       "- Hidden components keep their page and their install command.",
       "- The type cards on [/compare](/compare) and [/components](/components) use pictures that show the component.",
     ].join("\n"),

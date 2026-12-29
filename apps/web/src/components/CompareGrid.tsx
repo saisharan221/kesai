@@ -36,6 +36,7 @@ import {
   stageTone,
 } from "../lib/preview-theme.ts";
 import { site } from "../lib/site.ts";
+import { CLOSE_LIFT, closeUp, PHONE_STAGE } from "../lib/stage.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { ShortlistToggle } from "./ShortlistButton.tsx";
@@ -280,7 +281,12 @@ export function CompareGrid({
   const phoneToggle = (
     <button
       type="button"
-      className={toggle(view === "phone", "md", "max-sm:w-10 max-sm:px-0")}
+      // On a phone the tiles are a phone's already. Only a shared link can still ask for the view.
+      className={toggle(
+        view === "phone",
+        "md",
+        view === "phone" ? "max-sm:w-10 max-sm:px-0" : "max-sm:hidden",
+      )}
       aria-pressed={view === "phone"}
       aria-label="Phone"
       onClick={() => update({ view: view === "phone" ? "desktop" : "phone" })}
@@ -716,7 +722,8 @@ export function LiveCue({
   return (
     <button
       type="button"
-      onClick={live ? undefined : onActivate}
+      // Still listening once live: Tab starts the frame, and Enter then opens the stage up.
+      onClick={onActivate}
       tabIndex={live ? -1 : 0}
       aria-label={live ? undefined : "Try this preview live"}
       className={cn(
@@ -899,8 +906,11 @@ function Tile({
     };
   }, [origin, view, e.autoOpen]);
 
-  const logical = VIEW_WIDTH[view];
-  const scale = width ? Math.min(1, width / logical) : 1;
+  // On a phone the live preview lays itself out for one, at the size its close-up picture has.
+  const close = view === "desktop" && width > 0 && width <= PHONE_STAGE;
+  const frameView = close ? "phone" : view;
+  const frameWidth = VIEW_WIDTH[frameView];
+  const scale = width ? Math.min(1, width / frameWidth) : 1;
   const pictures = stagePictures(e, view, held);
   // Phone captures only come in light: their stage does too, until the preview itself is up.
   const tone = stageTone(
@@ -908,31 +918,46 @@ function Tile({
     ready && followsSystemTheme(e.lib) ? running : view === "phone" && !ready ? "light" : held,
   );
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
-  const scaled = (px: number): string =>
-    px < 0 ? `calc(-1 * ${scaled(-px)})` : `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
+  const scaled = (px: number, page = VIEW_WIDTH[view]): string =>
+    px < 0
+      ? `calc(-1 * ${scaled(-px, page)})`
+      : `min(${px}px, ${((px / page) * 100).toFixed(3)}cqw)`;
   // The component goes in the middle of the stage, however tall its row makes it. One that is
   // taller than the stage starts below the padding instead, so its top is never cut off.
-  const settle = (top: number, middle: number) =>
-    `max(${scaled(top)}, calc(${anchor === null ? "50%" : `${anchor / 2}px`} - ${scaled(middle)}))`;
+  const centre = anchor === null ? "50%" : `${anchor / 2}px`;
   const content = view === "desktop" ? e.content : undefined;
-  const page = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
+  const pageMiddle = (shown: CompareView) =>
+    Math.min(FRAME_HEIGHT, Math.max(48, e.height[shown] ?? MIN_STAGE)) / 2;
   const place = placePicture(content);
   const pictureTop = content
-    ? settle(STAGE_PAD / 2 - place.top, place.middle)
-    : settle(0, page / 2);
+    ? `max(${scaled(STAGE_PAD / 2 - place.top)}, calc(${centre} - ${scaled(place.middle)}))`
+    : `max(0px, calc(${centre} - ${scaled(pageMiddle(view))}))`;
   // The live frame is never shrunk to fit: it lays itself out for its own width.
-  const frame = content
-    ? { top: STAGE_PAD / 2 - content.top, middle: content.top + content.height / 2 }
-    : { top: 0, middle: page / 2 };
-  const frameTop = settle(frame.top, frame.middle);
+  const lift = close ? CLOSE_LIFT : 0;
+  const frame =
+    content && !close
+      ? { top: STAGE_PAD / 2 - content.top, middle: content.top + content.height / 2 }
+      : { top: 0, middle: pageMiddle(frameView) };
+  const frameTop = `max(${scaled(frame.top, frameWidth)}, calc(${centre} - ${lift}px - ${scaled(frame.middle, frameWidth)}))`;
   const resting = restingStage(e, view, cap);
   const opened =
     anchor !== null && reported
-      ? Math.max(frame.top, anchor / scale / 2 - frame.middle) + reported + STAGE_PAD / 2
+      ? Math.max(frame.top, (anchor / 2 - lift) / scale - frame.middle) + reported + STAGE_PAD / 2
       : 0;
   const stageH = Math.min(FRAME_HEIGHT, Math.max(resting, opened));
-  const pictureWidth = view === "phone" ? logical : THUMB_CAPTURE_WIDTH * place.scale;
-  const pictureLeft = (view === "phone" ? 0 : place.left) - logical / 2;
+  const pictureWidth = view === "phone" ? VIEW_WIDTH.phone : THUMB_CAPTURE_WIDTH * place.scale;
+  const pictureLeft = (view === "phone" ? 0 : place.left) - VIEW_WIDTH[view] / 2;
+  const stage: Record<`--${string}`, string> = {
+    "--room": `max(7.5rem, ${scaled(stageH)})`,
+    "--top": pictureTop,
+    "--left": `calc(50% + ${scaled(pictureLeft)})`,
+    "--width": scaled(pictureWidth),
+    ...(content && closeUp(content, { centre })),
+  };
+  if (close && opened) {
+    const grown = `${Math.round(Math.min(FRAME_HEIGHT, opened) * scale)}px`;
+    stage["--close-height"] = `max(${grown}, ${stage["--close-height"] ?? "7.5rem"})`;
+  }
   const headless = factsLine(e)[0];
   const openLicence = OPEN_LICENCE.test(e.licence);
 
@@ -991,7 +1016,11 @@ function Tile({
       aria-label={`${e.library}: ${e.title}`}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      onFocus={() => goLive()}
+      // Keyboard only. A tap focuses "Try it" too, and starting the frame then hides the button
+      // before the click it is about to get.
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) goLive();
+      }}
       className={cn(
         // No container-type here: its layout containment would switch the subgrid off.
         "group/tile grid min-w-0 grid-rows-subgrid gap-y-0",
@@ -1036,36 +1065,32 @@ function Tile({
         )}
         style={tone.style}
       >
-        {/* Sets the stage height in the stage's width units; the row stretches it to its tallest. */}
-        <div
-          aria-hidden="true"
-          className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
-          style={{ height: `max(7.5rem, ${scaled(stageH)})` }}
-        />
-        {pictures.map((p) => (
-          <img
-            key={p.src}
-            src={p.src}
-            alt={`${e.library} ${typeLabel.toLowerCase()}`}
-            // Lazy even at the top: the hidden theme's picture is then never downloaded.
-            loading="lazy"
-            fetchPriority={index < 4 ? "high" : "auto"}
-            decoding="async"
-            // Desktop cards are 2× captures; the intrinsic size reserves their ratio before load.
-            {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
-            draggable={false}
-            className={cn(
-              "pointer-events-none absolute h-auto max-w-none text-transparent select-none transition-opacity duration-300",
-              ready ? "opacity-0" : "opacity-100",
-              p.className,
-            )}
-            style={{
-              width: scaled(pictureWidth),
-              left: `calc(50% + ${scaled(pictureLeft)})`,
-              top: pictureTop,
-            }}
+        <div className="contents" style={stage}>
+          {/* Sets the stage height in the stage's width units; the row stretches it to its tallest. */}
+          <div
+            aria-hidden="true"
+            className="stage-room transition-[height] duration-300 ease-out motion-reduce:transition-none"
           />
-        ))}
+          {pictures.map((p) => (
+            <img
+              key={p.src}
+              src={p.src}
+              alt={`${e.library} ${typeLabel.toLowerCase()}`}
+              // Lazy even at the top: the hidden theme's picture is then never downloaded.
+              loading="lazy"
+              fetchPriority={index < 4 ? "high" : "auto"}
+              decoding="async"
+              // Desktop cards are 2× captures; the intrinsic size reserves their ratio before load.
+              {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
+              draggable={false}
+              className={cn(
+                "stage-picture pointer-events-none absolute h-auto max-w-none text-transparent select-none transition-opacity duration-300",
+                ready ? "opacity-0" : "opacity-100",
+                p.className,
+              )}
+            />
+          ))}
+        </div>
         {!pictures.length && !live && (
           <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
             Preview loads on hover
@@ -1085,19 +1110,19 @@ function Tile({
             )}
             style={{
               top: frameTop,
-              width: logical,
+              width: frameWidth,
               height:
                 e.autoOpen && view === "desktop"
                   ? Math.min(FRAME_HEIGHT, Math.max(stageH, 540))
                   : FRAME_HEIGHT,
               transform: `scale(${scale})`,
-              left: width ? Math.max(0, (width - logical * scale) / 2) : 0,
+              left: width ? Math.max(0, (width - frameWidth * scale) / 2) : 0,
             }}
           />
         )}
         {!compact && (
           <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-bg/75 px-2.5 py-1 font-mono text-meta text-fg-muted opacity-0 backdrop-blur-md transition-opacity group-hover/tile:opacity-100">
-            {logical}px{scale < 1 ? `  ${Math.round(scale * 100)}%` : ""}
+            {frameWidth}px{scale < 1 ? `  ${Math.round(scale * 100)}%` : ""}
           </span>
         )}
         {canGoLive && (
