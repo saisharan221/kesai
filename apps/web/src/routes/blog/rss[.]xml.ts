@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BLOG_DESCRIPTION } from "../../lib/blog.ts";
 import { PUBLIC_CACHE_CONTROL } from "../../lib/http-policy.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { type BlogPostSummary, listBlogPosts } from "../../lib/wordpress.server.ts";
 
 const FEED_SIZE = 25;
-const DESCRIPTION =
-  "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.";
 
 function escapeXml(value: string): string {
   return (
@@ -68,7 +67,7 @@ export const Route = createFileRoute("/blog/rss.xml")({
           "  <channel>",
           `    <title>${escapeXml(`${site.SITE_NAME} Blog`)}</title>`,
           `    <link>${escapeXml(blogUrl)}</link>`,
-          `    <description>${escapeXml(DESCRIPTION)}</description>`,
+          `    <description>${escapeXml(BLOG_DESCRIPTION)}</description>`,
           "    <language>en</language>",
           `    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />`,
           ...(newest ? [`    <lastBuildDate>${rfc822(newest)}</lastBuildDate>`] : []),

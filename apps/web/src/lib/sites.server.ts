@@ -11,7 +11,6 @@ import {
   type PartCrop,
   type PartMatch,
   type PartReview,
-  type ScreenPattern,
   type ScreenSpecs,
   type SiteLogo,
   siteCategoryLabel,

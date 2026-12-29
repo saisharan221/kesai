@@ -8,6 +8,7 @@
 // degrades gracefully: with no `CMS_ORIGIN`, or with WordPress unreachable, it returns empty data
 // (and logs one concise warning) instead of throwing.
 
+import { BLOG_DESCRIPTION } from "./blog.ts";
 import type { SitemapEntry } from "./catalog.server.ts";
 import { serverEnv } from "./env.server.ts";
 import { site } from "./site.ts";
@@ -1502,14 +1503,14 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
     if (!data.configured) return null;
     const lines = [
       "---",
-      `title: ${yamlString(`Blog — ${site.SITE_NAME}`)}`,
+      `title: ${yamlString(`${site.SITE_NAME} blog`)}`,
       `url: ${yamlString(`${base}/blog`)}`,
       `rss: ${yamlString(`${base}/blog/rss.xml`)}`,
       "---",
       "",
       `# ${site.SITE_NAME} Blog`,
       "",
-      "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.",
+      BLOG_DESCRIPTION,
       "",
     ];
     if (data.posts.length === 0) {
@@ -1521,7 +1522,7 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
     for (const post of data.posts) {
       const date = post.publishedAt.slice(0, 10);
       lines.push(
-        `- [${post.title.replace(/([[\]])/g, "\\$1")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? ` — ${post.excerpt}` : ""}`,
+        `- [${post.title.replace(/([[\]])/g, "\\$1")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? `: ${post.excerpt}` : ""}`,
       );
     }
     lines.push("", `RSS: ${base}/blog/rss.xml`, "");

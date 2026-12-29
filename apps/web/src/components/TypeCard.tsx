@@ -98,7 +98,7 @@ export function TypeCard({
       )}
       {shown.length > 0 && (
         <span className="pointer-events-none absolute bottom-3 left-3 inline-flex h-7 translate-y-1 items-center rounded-full bg-bg/80 px-3 text-meta font-medium text-fg opacity-0 backdrop-blur-md transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-          {shown.map((t) => t.library).join(" · ")}
+          {shown.map((t) => t.library).join(", ")}
         </span>
       )}
     </div>

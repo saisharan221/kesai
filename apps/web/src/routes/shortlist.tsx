@@ -46,8 +46,7 @@ function Shortlist() {
   );
   return (
     <div className="frame pt-14">
-      <p className="meta-label">Shortlist</p>
-      <h1 className="mt-3 mb-10 text-5xl leading-none font-medium tracking-[-0.045em]">
+      <h1 className="mb-10 text-5xl leading-none font-medium tracking-[-0.045em]">
         {list ? "Shared shortlist" : "Your shortlist"}
       </h1>
       {list ? (

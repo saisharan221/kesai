@@ -92,8 +92,7 @@ function ComponentsHub() {
   return (
     <>
       <div className="frame pt-12 lg:pt-10">
-        <p className="meta-label lg:hidden">Browse</p>
-        <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:mt-0 lg:text-4xl">
+        <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:text-4xl">
           Components
         </h1>
         {types.length > 0 && (

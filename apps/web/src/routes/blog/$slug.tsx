@@ -176,13 +176,10 @@ function Article({ post }: { post: BlogPostDetail }) {
             {post.excerpt}
           </p>
         )}
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line/60 py-4">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line/60 py-4">
           <PostMeta post={post} avatar={28} />
           {updated && (
             <span className="text-meta text-fg-subtle">
-              <span aria-hidden="true" className="mr-2 max-sm:hidden">
-                ·
-              </span>
               Updated{" "}
               <time dateTime={post.updatedAt} className="tabular-nums">
                 {updated}
@@ -240,27 +237,17 @@ function Article({ post }: { post: BlogPostDetail }) {
 function ConversionCard() {
   return (
     <aside className="frame mt-16 max-w-3xl">
-      <div className="relative overflow-hidden rounded-stage bg-surface p-7 shadow-tile sm:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -bottom-28 size-72 rounded-full opacity-70 blur-3xl"
-          style={{ background: "color-mix(in oklab, var(--accent) 24%, transparent)" }}
-        />
-        <div className="relative">
-          <p className="meta-label">{site.SITE_NAME}</p>
-          <p className="mt-2 max-w-xl text-xl leading-snug font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
-            Compare UI components side by side — or query them from your coding agent.
-          </p>
-          <div className={cn(buttonRow, "mt-7")}>
-            <Link to="/compare" className={button("primary", "lg")}>
-              Compare components
-              <Icon name="arrowRight" size={16} />
-            </Link>
-            <Link to="/" hash="mcp" className={button("secondary", "lg")}>
-              <Icon name="terminal" size={16} />
-              Connect MCP
-            </Link>
-          </div>
+      <div className="rounded-stage bg-surface p-7 shadow-tile sm:p-10">
+        <p className="max-w-md text-xl leading-snug font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
+          Give your coding agent real product UI to build with.
+        </p>
+        <div className={cn(buttonRow, "mt-7")}>
+          <Link to="/" hash="mcp" className={button("primary", "lg")}>
+            Connect
+          </Link>
+          <Link to="/design" className={button("secondary", "lg")}>
+            How it works
+          </Link>
         </div>
       </div>
     </aside>

@@ -65,7 +65,7 @@ export function seo({
   article,
 }: SeoInput) {
   const url = canonicalUrl(siteUrl, path);
-  const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+  const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
   const imageUrl = image ?? `${siteUrl.replace(/\/+$/, "")}${OG_IMAGES.main}`;
   const width = image ? imageWidth : 1200;
   const height = image ? imageHeight : 630;
@@ -120,14 +120,62 @@ export function jsonLdScript(data: JsonLd | JsonLd[]) {
   };
 }
 
-export function webSiteJsonLd(siteUrl: string, siteName: string, description?: string): JsonLd {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteName,
-    url: canonicalUrl(siteUrl),
-    ...(description ? { description } : {}),
-  };
+export interface IdentityInput {
+  siteUrl: string;
+  siteName: string;
+  /** The promise, for the website. */
+  description: string;
+  /** What the product is, in full sentences. */
+  about: string;
+  /** `owner/name` on GitHub. */
+  githubRepo: string;
+}
+
+/**
+ * Who is behind the site, the site, and the product: three linked entities, so search engines and
+ * assistants can tell Kesai from the libraries and products it shows.
+ */
+export function identityJsonLd(input: IdentityInput): JsonLd[] {
+  const url = canonicalUrl(input.siteUrl);
+  const repo = `https://github.com/${input.githubRepo}`;
+  const context = "https://schema.org";
+  return [
+    {
+      "@context": context,
+      "@type": "Organization",
+      "@id": `${url}#organization`,
+      name: input.siteName,
+      url,
+      logo: { "@type": "ImageObject", url: `${url}apple-touch-icon.png`, width: 180, height: 180 },
+      sameAs: [repo],
+    },
+    {
+      "@context": context,
+      "@type": "WebSite",
+      "@id": `${url}#website`,
+      name: input.siteName,
+      url,
+      description: input.description,
+      publisher: { "@id": `${url}#organization` },
+      about: { "@id": `${url}#software` },
+    },
+    {
+      "@context": context,
+      "@type": "SoftwareApplication",
+      "@id": `${url}#software`,
+      name: input.siteName,
+      url,
+      description: input.about,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: "https://opensource.org/license/mit",
+      installUrl: `${url}#mcp`,
+      sameAs: [repo],
+      publisher: { "@id": `${url}#organization` },
+    },
+  ];
 }
 
 export function breadcrumbJsonLd(

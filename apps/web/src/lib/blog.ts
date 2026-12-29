@@ -35,6 +35,10 @@ export const DEFAULT_BLOG_AUTHORS: readonly BlogAuthorProfile[] = [
 
 export const DEFAULT_BLOG_BYLINE = "Keenan Arsianto and Saisharan Raja";
 
+/** What the blog is about, on its page, in its feed and in its Markdown. */
+export const BLOG_DESCRIPTION =
+  "Guides to building good UI with coding agents, and to choosing the components to build it from.";
+
 const KEENAN_ALIAS_RE = /^keenan(\s+arsianto|-arsianto)?$/i;
 const SAISHARAN_ALIAS_RE =
   /^(sai(\s*sharan(\s+raja)?)?|saisharan(\s+raja)?|sai-sharan|saisharan-raja)$/i;

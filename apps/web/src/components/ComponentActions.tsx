@@ -201,7 +201,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
             posthog?.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
           }
         }}
-        data-tip="Paste into Claude Code, Cursor or any coding agent — self-onboards Kesai MCP"
+        data-tip="Paste into Claude Code, Cursor or any coding agent"
       >
         <Icon name="sparkle" size={15} />
         Copy agent prompt

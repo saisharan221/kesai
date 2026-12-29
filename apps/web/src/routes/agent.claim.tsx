@@ -97,16 +97,14 @@ function AgentClaimPage() {
 
   return (
     <div className="frame max-w-xl pt-14 pb-20">
-      <p className="meta-label">Auth.md · Agent Claim</p>
-      <h1 className="mt-3 text-4xl leading-tight font-medium tracking-[-0.04em]">
+      <h1 className="text-4xl leading-tight font-medium tracking-[-0.04em]">
         Confirm agent registration
       </h1>
       <p className="mt-3 text-sm text-[var(--fg-muted)]">
-        Bind an autonomous AI agent to your {site.SITE_NAME} account so it can use longer-lived MCP
-        access under your ownership.
+        Link this agent to your {site.SITE_NAME} account so it stays signed in.
       </p>
 
-      <div className="mt-8 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--surface)] p-6">
+      <div className="mt-8 rounded-card bg-surface p-6">
         {loading ? (
           <p className="text-sm text-[var(--fg-muted)]">Checking claim link…</p>
         ) : confirmedId ? (
@@ -114,8 +112,8 @@ function AgentClaimPage() {
             <p className="text-base font-medium">Agent claimed</p>
             <p className="text-sm text-[var(--fg-muted)]">
               Registration <code className="font-mono text-xs">{confirmedId}</code> is now linked to
-              your account. You can return to your agent — it will receive its upgraded token on its
-              next poll.
+              your account. You can return to your agent. It gets its new token the next time it
+              checks.
             </p>
             <div className="pt-2">
               <Link to="/" className={button("secondary")}>

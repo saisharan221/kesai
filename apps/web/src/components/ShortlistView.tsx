@@ -344,8 +344,12 @@ function SavedShortlists({ ids }: { ids: string[] }) {
             <li key={list.id} className="flex flex-wrap items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-fg">{list.title}</p>
-                <p className="text-meta text-fg-subtle">
-                  {list.previewIds.length} components · {list.isPublic ? "Public" : "Private"}
+                <p className="flex gap-x-4 text-meta text-fg-subtle">
+                  <span>
+                    {list.previewIds.length}{" "}
+                    {list.previewIds.length === 1 ? "component" : "components"}
+                  </span>
+                  <span>{list.isPublic ? "Public" : "Private"}</span>
                 </p>
               </div>
               <Link

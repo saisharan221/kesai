@@ -488,7 +488,7 @@ export function LibMark({
         cls,
       )}
     >
-      {letters || "·"}
+      {letters || "?"}
     </span>
   );
 }
@@ -642,7 +642,7 @@ export function useStalled(waiting: boolean, attempt: unknown): boolean {
 
 /**
  * The only chrome on a live-capable stage: "Try it" for touch and keyboard readers before the frame
- * loads, and "Didn't load · Retry" when it stalls. Nothing while it loads or once it's live.
+ * loads, and "Didn't load" with Retry when it stalls. Nothing while it loads or once it's live.
  */
 export function LiveCue({
   live,

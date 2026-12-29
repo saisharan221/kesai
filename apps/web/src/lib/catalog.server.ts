@@ -786,7 +786,7 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
         libraryLicence(l),
       ]
         .filter(Boolean)
-        .join(" · "),
+        .join(", "),
       url: `/libraries/${encodePathSegment(l.slug)}`,
       previewCount: n,
       hasPreviews: n > 0,
@@ -806,7 +806,7 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
           id: `component:${p.id}`,
           kind: "component",
           title: displayTitle(p.title, p.itemName),
-          sub: `${libraryName ?? humanizeSlug(p.librarySlug)} · ${typeLabel(p.componentType)}`,
+          sub: `${typeLabel(p.componentType)} from ${libraryName ?? humanizeSlug(p.librarySlug)}`,
           url: componentPath(p.librarySlug, p.itemName),
         }),
       ),

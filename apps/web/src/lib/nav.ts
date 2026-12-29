@@ -113,14 +113,14 @@ const ITEMS = {
     label: "Blog",
     to: "/blog",
     icon: "list",
-    hint: "Engineering & UI guides",
+    hint: "Guides to building good UI",
   },
   methodology: {
     key: "methodology",
-    label: "Methodology",
+    label: "How previews are made",
     to: "/about/methodology",
     icon: "flask",
-    hint: "How previews are built and measured",
+    hint: "Built from source, then measured",
   },
   submit: {
     key: "submit",

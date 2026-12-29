@@ -95,10 +95,7 @@ function ComponentTypePage() {
     return (
       <div className="frame pt-12 lg:pt-10">
         <Breadcrumb label={label} />
-        <p className="meta-label lg:hidden">Component category</p>
-        <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:mt-0">
-          {label}
-        </h1>
+        <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{label}</h1>
         <div className="hairline mt-10 rounded-stage p-8">
           <h2 className="text-xl font-semibold tracking-[-0.025em]">No previews yet</h2>
           <p className="mt-2 max-w-2xl text-fg-muted">
@@ -123,16 +120,13 @@ function ComponentTypePage() {
         <Breadcrumb label={label} />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0">
-            <p className="meta-label lg:hidden">Component category</p>
-            <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:mt-0">
-              {label}
-            </h1>
+            <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{label}</h1>
             <p className="mt-3 max-w-xl text-ui text-fg-muted lg:hidden">
-              Every live {label.toLowerCase()} preview in the catalog
-              {page.compareCount > 0 ? (
+              Every live {label.toLowerCase()} preview in the catalog.
+              {page.compareCount > 0 && (
                 <>
                   {" "}
-                  — or{" "}
+                  You can also{" "}
                   <Link
                     to="/compare/$type"
                     params={{ type: page.type }}
@@ -142,8 +136,6 @@ function ComponentTypePage() {
                   </Link>
                   .
                 </>
-              ) : (
-                "."
               )}
             </p>
             <p className="mt-3 flex flex-wrap gap-x-5 text-sm text-fg-subtle">

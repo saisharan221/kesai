@@ -30,7 +30,7 @@ const COPY: Record<SubmissionKind, { label: string; title: string; body: string;
   opt_out: {
     label: "Opt out",
     title: "Opt out",
-    body: "Don't want your library compared here? Tell us which repository it is and we'll remove its previews and stop indexing it.",
+    body: "Don't want your library shown here? Tell us which repository it is and we'll remove its previews and stop indexing it.",
     cta: "Request opt-out",
   },
 };
@@ -51,7 +51,8 @@ export const Route = createFileRoute("/submit")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "Submit, claim or opt out",
-      description: "Submit a UI component library, claim its page, or opt out of comparisons.",
+      description:
+        "Add a UI component library to Kesai, claim its page, or ask us to take it down.",
       path: "/submit",
     }),
   component: SubmitPage,
@@ -100,8 +101,7 @@ function SubmitPage() {
 
   return (
     <div className="frame max-w-3xl pt-14">
-      <p className="meta-label">Libraries</p>
-      <h1 className="mt-3 text-5xl leading-none font-medium tracking-[-0.045em]">{copy.title}</h1>
+      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em]">{copy.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted">{copy.body}</p>
 
       <SegmentedControl

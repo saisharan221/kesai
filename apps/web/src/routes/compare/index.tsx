@@ -23,9 +23,9 @@ export const Route = createFileRoute("/compare/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Compare components",
+        title: "Compare UI components across libraries",
         description:
-          "Pick a component type to compare live previews across open-source UI libraries.",
+          "Go beyond your agent's defaults: see the same component live from many open-source libraries, side by side, and copy the one that fits your product.",
         path: "/compare",
       }),
       scripts: sets.length
@@ -64,8 +64,7 @@ function CompareIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <p className="meta-label lg:hidden">Compare</p>
-      <h1 className="mt-3 text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:mt-0 lg:text-4xl lg:tracking-[-0.035em]">
+      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
         Compare components
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">

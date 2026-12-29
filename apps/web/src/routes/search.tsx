@@ -116,8 +116,7 @@ function SearchPage() {
 
   return (
     <div className="frame pt-14 pb-10">
-      <p className="meta-label">Search</p>
-      <h1 className="mt-3 text-4xl leading-[1.05] font-medium tracking-[-0.04em] break-words sm:text-5xl">
+      <h1 className="text-4xl leading-[1.05] font-medium tracking-[-0.04em] break-words sm:text-5xl">
         {q ? (
           <>
             Results for <span className="text-fg-muted">“{q}”</span>
@@ -340,15 +339,15 @@ function summary(groups: {
     groups.indexedLibs.length &&
       plural(groups.indexedLibs.length, "indexed-only library", "indexed-only libraries"),
   ].filter(Boolean);
-  return parts.join(" · ");
+  return parts.join(", ");
 }
 
 /** A library's sub-line without the preview count the badge already shows. */
 function libSub(hit: SearchHit): string {
   return hit.sub
-    .split(" · ")
+    .split(", ")
     .filter((part) => part !== "Indexed only" && !/^[\d,]+ live previews?$/.test(part))
-    .join(" · ");
+    .join(", ");
 }
 
 function Section({

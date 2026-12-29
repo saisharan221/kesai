@@ -10,6 +10,7 @@ import {
   RssIcon,
 } from "../../components/BlogCards.tsx";
 import { fetchBlogIndex } from "../../lib/blog.functions.ts";
+import { BLOG_DESCRIPTION } from "../../lib/blog.ts";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import type { BlogIndexData } from "../../lib/wordpress.server.ts";
@@ -20,9 +21,7 @@ interface BlogSearch {
 }
 
 const CATEGORY_PATTERN = /^[a-z0-9-]{1,120}$/;
-const TITLE = "Engineering & UI Guides";
-const SUBTITLE =
-  "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.";
+const TITLE = "Blog";
 
 export const Route = createFileRoute("/blog/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): BlogSearch => {
@@ -39,14 +38,14 @@ export const Route = createFileRoute("/blog/")({
   head: ({ loaderData }) => {
     const category = loaderData?.categories.find((c) => c.slug === loaderData.activeCategory);
     const page = loaderData?.page ?? 1;
-    const title = category ? `${category.name} · Blog` : page > 1 ? `Blog · Page ${page}` : "Blog";
+    const title = category ? `${category.name} articles` : page > 1 ? `Blog, page ${page}` : "Blog";
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title,
       description: category
-        ? `${category.name} articles from the ${site.SITE_NAME} blog. ${SUBTITLE}`
-        : SUBTITLE,
+        ? `${category.name} articles from the ${site.SITE_NAME} blog. ${BLOG_DESCRIPTION}`
+        : BLOG_DESCRIPTION,
       path: "/blog",
     });
     // Filtered and paged views are variations of /blog: keep them out of the index, follow links.
@@ -95,11 +94,12 @@ function BlogIndexPage() {
     <div className="frame pt-14 pb-4 sm:pt-20">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="min-w-0 max-w-2xl">
-          <p className="meta-label">Blog</p>
-          <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em]">
+          <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em]">
             {TITLE}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">{SUBTITLE}</p>
+          <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">
+            {BLOG_DESCRIPTION}
+          </p>
         </div>
         {data.configured && (
           <a
@@ -227,13 +227,8 @@ function Pagination({ data }: { data: BlogIndexData }) {
 
 function EmptyCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative overflow-hidden rounded-stage bg-surface p-8 shadow-tile sm:p-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full opacity-60 blur-3xl"
-        style={{ background: "color-mix(in oklab, var(--accent) 22%, transparent)" }}
-      />
-      <div className="relative max-w-xl">
+    <div className="rounded-stage bg-surface p-8 shadow-tile sm:p-12">
+      <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">{title}</h2>
         {children}
       </div>
@@ -245,16 +240,14 @@ function ComingSoon() {
   return (
     <EmptyCard title="Articles are on the way.">
       <p className="mt-3 text-base leading-relaxed text-fg-muted">
-        In the meantime, compare live components or connect {site.SITE_NAME} MCP to your coding
-        agent.
+        In the meantime, see how a coding agent builds a screen with {site.SITE_NAME}.
       </p>
       <div className={cn(buttonRow, "mt-8")}>
-        <Link to="/compare" className={button("primary", "lg")}>
-          Compare components
-          <Icon name="arrowRight" size={16} />
+        <Link to="/design" className={button("primary", "lg")}>
+          How it works
         </Link>
         <Link to="/" hash="mcp" className={button("secondary", "lg")}>
-          Connect MCP
+          Connect
         </Link>
       </div>
     </EmptyCard>

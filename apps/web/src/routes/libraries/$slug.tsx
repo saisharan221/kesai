@@ -316,10 +316,10 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
                     <td className="px-5 py-3 text-fg-muted">
                       {item.componentType && item.componentType !== "other"
                         ? typeLabel(item.componentType)
-                        : "—"}
+                        : "Other"}
                     </td>
                     <td className="max-w-[22rem] truncate px-5 py-3 font-mono text-xs text-fg-muted max-md:hidden">
-                      {item.installCmd ?? "—"}
+                      {item.installCmd ?? "None"}
                     </td>
                     <td className="px-5 py-3 text-right text-fg-muted tabular-nums">
                       {item.fileCount}

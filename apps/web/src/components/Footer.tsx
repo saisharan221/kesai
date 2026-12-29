@@ -243,7 +243,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
             </li>
             <li>
               <Link to="/about/methodology" className={linkClass}>
-                Methodology
+                How previews are made
               </Link>
             </li>
             <li>

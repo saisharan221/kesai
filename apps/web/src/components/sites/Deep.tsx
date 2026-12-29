@@ -32,7 +32,7 @@ export function ScreenReaderSteps({ steps }: { steps: readonly SpokenStep[] }) {
         <li key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4">
           <kbd className="font-mono text-meta text-fg">{s.key}</kbd>
           <span className={s.spoken.length ? "text-fg" : "text-fg-muted"}>
-            {s.spoken.length ? s.spoken.join(" · ") : "(nothing)"}
+            {s.spoken.length ? s.spoken.join(", ") : "(nothing)"}
           </span>
         </li>
       ))}

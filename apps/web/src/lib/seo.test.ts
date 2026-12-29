@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { blogPostingJsonLd, seo } from "./seo.ts";
+import { blogPostingJsonLd, identityJsonLd, jsonLdScript, seo } from "./seo.ts";
 
 describe("seo", () => {
   it("emits Open Graph and a large Twitter card with the static share image", () => {
@@ -21,6 +21,11 @@ describe("seo", () => {
     expect(value("og:type")).toBe("website");
     expect(value("twitter:card")).toBe("summary_large_image");
     expect(value("twitter:image")).toMatch(/^https:\/\/kesai\.dev\/og\.png\?v=[0-9a-f]{10}$/);
+  });
+
+  it("sets the site's name off from the page's title", () => {
+    const { meta } = seo({ siteUrl: "https://kesai.dev", siteName: "Kesai", title: "Docs" });
+    expect(meta[0]?.title).toBe("Docs | Kesai");
   });
 
   it("emits article metadata and the article's own image for blog posts", () => {
@@ -57,6 +62,33 @@ describe("seo", () => {
       image: "https://x.test/a.png",
     });
     expect(meta.some((m) => m.property === "og:image:width")).toBe(false);
+  });
+});
+
+describe("identityJsonLd", () => {
+  const input = {
+    siteUrl: "https://kesai.dev///",
+    siteName: "Kesai </script>",
+    description: "Real product UI",
+    about: "What it is.",
+    githubRepo: "saisharan221/kesai",
+  };
+
+  it("links the organisation, the website and the product", () => {
+    const [organisation, website, software] = identityJsonLd(input);
+    expect(organisation?.["@id"]).toBe("https://kesai.dev/#organization");
+    expect(organisation?.sameAs).toEqual(["https://github.com/saisharan221/kesai"]);
+    expect(website?.publisher).toEqual({ "@id": organisation?.["@id"] });
+    expect(website?.about).toEqual({ "@id": software?.["@id"] });
+    expect(software?.publisher).toEqual({ "@id": organisation?.["@id"] });
+    // Nobody has rated it, so nothing here may say so.
+    expect(software).not.toHaveProperty("aggregateRating");
+  });
+
+  it("can't close the script tag it sits in", () => {
+    const { children } = jsonLdScript(identityJsonLd(input));
+    expect(children).not.toContain("</script>");
+    expect(JSON.parse(children)[0].name).toBe("Kesai </script>");
   });
 });
 

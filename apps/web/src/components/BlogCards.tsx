@@ -1,5 +1,5 @@
 // Cards and metadata for the `/blog` pages: the featured lead, grid cards (with a typographic
-// header when a post has no image), category pills and the author · date · reading-time line.
+// header when a post has no image), category pills and the author, date and reading-time line.
 import { button, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import {
@@ -107,7 +107,7 @@ export function resolvePostAuthors(
   return [];
 }
 
-/** `Author · 3 Dec 2026 · 5 min read`. */
+/** The author, the date and the reading time, set apart by space. */
 export function PostMeta({
   post,
   avatar = 22,
@@ -125,26 +125,20 @@ export function PostMeta({
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-meta text-fg-subtle",
+        "flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-meta text-fg-subtle",
         className,
       )}
     >
       {avatarAuthor && byline && (
-        <>
-          <span className="flex min-w-0 items-center gap-2">
-            <AuthorAvatar author={avatarAuthor} size={avatar} />
-            <span className="truncate font-medium text-fg-muted">{byline}</span>
-          </span>
-          <span aria-hidden="true">·</span>
-        </>
+        <span className="flex min-w-0 items-center gap-2">
+          <AuthorAvatar author={avatarAuthor} size={avatar} />
+          <span className="truncate font-medium text-fg-muted">{byline}</span>
+        </span>
       )}
       {date && (
-        <>
-          <time dateTime={post.publishedAt} className="tabular-nums">
-            {date}
-          </time>
-          <span aria-hidden="true">·</span>
-        </>
+        <time dateTime={post.publishedAt} className="tabular-nums">
+          {date}
+        </time>
       )}
       <span className="tabular-nums">{post.readingMinutes} min read</span>
     </div>
@@ -284,7 +278,7 @@ export function AuthorBylineCard({
 }) {
   const profiles = authors.filter((a) => Boolean(a.bio || a.role));
   if (profiles.length === 0) return null;
-  const label = profiles.length === 1 ? "Written by" : "Written by";
+  const label = "Written by";
   return (
     <section aria-label={label} className={className}>
       <p className="meta-label">{label}</p>

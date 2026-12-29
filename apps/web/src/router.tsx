@@ -25,11 +25,11 @@ function StatusPage({
 function NotFound() {
   return (
     <StatusPage title="Page not found" line="There is no page at this address.">
-      <Link to="/sites" className={button("accent", "md")}>
-        All teardowns
+      <Link to="/" className={button("accent", "md")}>
+        Go home
       </Link>
-      <Link to="/compare" className={button("secondary", "md")}>
-        Compare components
+      <Link to="/search" className={button("secondary", "md")}>
+        Search
       </Link>
     </StatusPage>
   );
@@ -41,8 +41,8 @@ function ErrorPage({ reset }: ErrorComponentProps) {
       <button type="button" onClick={reset} className={button("accent", "md")}>
         Try again
       </button>
-      <Link to="/sites" className={button("secondary", "md")}>
-        All teardowns
+      <Link to="/" className={button("secondary", "md")}>
+        Go home
       </Link>
     </StatusPage>
   );
