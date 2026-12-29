@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://www.appsmith.com/apple-touch-icon.png"
   },
+  "hero": "workspace/app-cards",
   "archived": false,
   "builtWith": [
     {

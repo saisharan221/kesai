@@ -16,11 +16,11 @@
     "description": "Fictional seed from selfhost/docmost/seed: a made-up marina workspace (Harbourline) with three spaces, nested pages, five made-up people on .example addresses and one comment thread.",
     "fictional": true
   },
-  "position": 40,
+  "position": 38,
   "logo": {
     "source": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/public/icons/app-icon-512x512.png"
   },
-  "hero": "editor/slash-menu",
+  "hero": "navigation/page-tree",
   "archived": false,
   "builtWith": [],
   "screens": [

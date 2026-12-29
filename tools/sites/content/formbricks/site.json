@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://formbricks.com/favicon/apple-touch-icon.png"
   },
+  "hero": "editor/question-card",
   "archived": false,
   "builtWith": [
     {

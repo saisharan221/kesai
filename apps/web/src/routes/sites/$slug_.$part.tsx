@@ -1,7 +1,7 @@
 // One component of a product (/sites/excalidraw/help-dialog): the kit running live, where it sits
 // in the product, the install command, its licence and checks. Everything else is behind Details.
 // The product's page (/sites/<slug>) is the grid of its components; the breadcrumb leads back.
-import { humanizeSlug } from "@cc/core";
+import { humanizeSlug, midSentence } from "@cc/core";
 import { Icon } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -26,6 +26,7 @@ import { fetchSitePage } from "../../lib/sites.functions.ts";
 import type { PartView } from "../../lib/sites.server.ts";
 import { captureDate, partSlug, sitePath } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
+import { licenceShort } from "../../lib/teardown.ts";
 import { track } from "../../lib/track.ts";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -45,14 +46,15 @@ export const Route = createFileRoute("/sites/$slug_/$part")({
     const label = part?.label ?? humanizeSlug(params.part);
     const path = `${sitePath(params.slug)}/${params.part}`;
     const image = part?.crop ?? null;
+    const kit = part?.teardown?.kit;
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: `${name} ${label.toLowerCase()}`,
-        description: part?.teardown?.kit
-          ? `${name}'s ${label.toLowerCase()}, running live, with a kit to install, its licence and checks.`
-          : `${name}'s ${label.toLowerCase()}: where it sits, its source and checks.`,
+        title: kit ? `${label} from ${name}, with the code` : `${label} from ${name}`,
+        description: kit
+          ? `${name}'s ${midSentence(label)}, running live. Install its code in your React app with one command, under ${licenceShort(kit.licence)}.`
+          : `${name}'s ${midSentence(label)}: where it sits in the product, its source and how it behaves.`,
         path,
         ...(image
           ? { image: image.light, imageWidth: image.width, imageHeight: image.height }

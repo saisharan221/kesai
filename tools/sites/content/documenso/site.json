@@ -16,10 +16,11 @@
     "description": "Fictional seed (selfhost/documenso/overlay/kesai-seed.ts): made-up owner Mara Quell of Harbourline Studio with eight documents and three templates on one generated venue-hire PDF; made-up recipients on .example domains. Mail goes to a JSON transport, never sent.",
     "fictional": true
   },
-  "position": 36,
+  "position": 44,
   "logo": {
     "source": "https://framerusercontent.com/images/n1YjYo5anGvu7ELsJPaFfluXGvE.png"
   },
+  "hero": "documents/documents-table",
   "archived": false,
   "builtWith": [],
   "screens": [

@@ -9,6 +9,7 @@ export const MIN_COMPARED_LIBRARIES = 2;
 
 export interface SitemapEligibility {
   libraryPaths: ReadonlySet<string>;
+  /** Products with an approved part, and the pages of the parts that can be installed. */
   sitePaths: ReadonlySet<string>;
 }
 
@@ -19,6 +20,7 @@ export function filterIndexableSitemapEntries<T extends { path: string }>(
 ): T[] {
   return entries.filter((entry) => {
     if (entry.path.startsWith("/libraries/")) return eligibility.libraryPaths.has(entry.path);
+    if (entry.path === "/sites") return eligibility.sitePaths.size > 0;
     if (entry.path.startsWith("/sites/")) return eligibility.sitePaths.has(entry.path);
     return true;
   });

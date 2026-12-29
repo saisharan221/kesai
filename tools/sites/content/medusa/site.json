@@ -16,10 +16,11 @@
     "description": "Fictional seed from selfhost/medusa/seed: a made-up homewares store, Halden & Moss, with 24 invented products (no images), eight customers on example.com with invented names, and ten orders taken through payment, shipment and delivery.",
     "fictional": true
   },
-  "position": 130,
+  "position": 40,
   "logo": {
     "source": "https://medusajs.com/favicon.png?v=2"
   },
+  "hero": "order/order-summary",
   "archived": false,
   "builtWith": [
     {

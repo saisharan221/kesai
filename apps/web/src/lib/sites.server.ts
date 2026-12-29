@@ -40,7 +40,6 @@ import {
   gradesOf,
   kitPreviewOf,
   kitRendersOf,
-  type PartKit,
   shownGrade,
   stateViews,
   type TeardownPart,
@@ -372,9 +371,9 @@ function legacyOf(part: PartRow): boolean {
   return typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part);
 }
 
-function kitOf(part: PartRow): Pick<PartKit, "kind" | "licence"> | null {
+function kitOf(part: PartRow): TeardownSummary["kit"] {
   const kit = part.kit;
-  return kit ? { kind: kit.kind, licence: kit.licence } : null;
+  return kit ? { kind: kit.kind, licence: kit.licence, cleanRoom: kit.cleanRoom } : null;
 }
 
 function summaryOf(
@@ -385,7 +384,10 @@ function summaryOf(
   if (!site || !part.source) return null;
   const kept = liveMatches(part.matches ?? [], live);
   const top = kept[0];
-  const checks = part.a11y?.keyboard ?? [];
+  const kit = kitOf(part);
+  const ours = kit ? (part.verification?.behaviour.checks ?? []) : [];
+  const keys = ours.filter((c) => (c.kind ?? "keyboard") === "keyboard");
+  const checks = keys.length ? keys : (part.a11y?.keyboard ?? []);
   return {
     grade: top?.grade ? shownGrade(top.grade, top.diff) : null,
     source: part.source,
@@ -397,7 +399,7 @@ function summaryOf(
       ? { pass: checks.filter((c) => c.pass).length, total: checks.length }
       : null,
     graded: kept.filter((m) => m.grade && m.diff).length,
-    kit: kitOf(part),
+    kit,
   };
 }
 
@@ -487,7 +489,11 @@ export function galleryOf(
   const summaries = siteRows.flatMap((s): SiteSummary[] => {
     const own = parts.filter((p) => p.site === s.slug);
     if (!own.length) return [];
-    const hero = own.find((p) => `${s.slug}/${p.key}` === s.hero) ?? own[0] ?? null;
+    const hero =
+      own.find((p) => `${s.slug}/${p.key}` === s.hero) ??
+      own.find((p) => p.teardown?.kit) ??
+      own[0] ??
+      null;
     const teardown = teardownSite(s);
     return [
       {
@@ -540,12 +546,15 @@ async function gallery(db: Database): Promise<SitesGallery> {
   return galleryOf(siteRows, parts, refs, stateCounts, previewAsset);
 }
 
+/**
+ * Every published product and part. A failed read throws: an empty list means nothing is published,
+ * which the page says and which keeps it out of search.
+ */
 export async function listSites(): Promise<SitesGallery> {
+  const none: SitesGallery = { sites: [], parts: [] };
   const live = isDbConfigured()
-    ? await sitesGalleryCache.getOrLoad("gallery", () =>
-        safe("listSites", { sites: [], parts: [] }, (db) => gallery(db)),
-      )
-    : { sites: [], parts: [] };
+    ? await sitesGalleryCache.getOrLoad("gallery", async () => (await withDb(gallery)) ?? none)
+    : none;
   if (!LOCAL_ON) return live;
   // Dev: add the local bundle's sites the database doesn't have (or all of them, without one).
   const local = await localGallery();
@@ -806,15 +815,23 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
   });
 }
 
+/** Every product and every part; `getSitemapEligibility` says which of them are published. */
 export function getSitesSitemapEntries(): Promise<{ path: string; lastmod: string | null }[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
   return sitesSitemapCache.getOrLoad("sites-sitemap", () =>
     safe("getSitesSitemapEntries", [], async (db) => {
       const rows = await db
-        .select({ slug: sites.slug, updatedAt: sites.updatedAt })
+        .select({ slug: sites.slug, part: siteParts.slug, updatedAt: sites.updatedAt })
         .from(sites)
-        .where(and(eq(sites.archived, false), eq(sites.legacy, false)));
-      return rows.map((r) => ({ path: sitePath(r.slug), lastmod: r.updatedAt.toISOString() }));
+        .innerJoin(siteParts, eq(siteParts.siteSlug, sites.slug))
+        .where(and(eq(sites.archived, false), eq(sites.legacy, false)))
+        .orderBy(asc(sites.position), asc(sites.slug), asc(siteParts.position));
+      const entries = new Map<string, string>();
+      for (const r of rows) {
+        const lastmod = r.updatedAt.toISOString();
+        for (const path of [sitePath(r.slug), sitePath(r.slug, r.part)]) entries.set(path, lastmod);
+      }
+      return [...entries].map(([path, lastmod]) => ({ path, lastmod }));
     }),
   );
 }

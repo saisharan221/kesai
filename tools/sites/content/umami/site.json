@@ -21,7 +21,7 @@
   "logo": {
     "source": "https://umami.is/apple-touch-icon.png"
   },
-  "hero": "date-range/date-range",
+  "hero": "overview/pageviews-chart",
   "archived": false,
   "builtWith": [
     {

@@ -200,12 +200,12 @@ export interface TeardownSummary {
   copy: CopyVerdict;
   version: string;
   states: number;
-  /** Keyboard checks that pass, of those run; null when none were run. */
+  /** Keyboard checks passed, of those run: by the code you install, else by the original. */
   keyboard: { pass: number; total: number } | null;
   /** Live matches with a reviewer's grade. */
   graded: number;
   /** The kit, when there is one: what it is and its licence. */
-  kit: Pick<PartKit, "kind" | "licence"> | null;
+  kit: Pick<PartKit, "kind" | "licence" | "cleanRoom"> | null;
 }
 
 /** A product's teardown counts, summed over its parts. */

@@ -1,7 +1,7 @@
 // One component type across real products: every product's version, one row each, with its
-// keyboard score, the product's licence and the kit when there is one. The library side of the
-// same type is /compare/<type>; each page links to the other.
-import { typeLabel, withArticle } from "@cc/core";
+// keyboard score and licence, and whether its code can be installed. The library side of the same
+// type is /compare/<type>; each page links to the other.
+import { midSentence, typeLabel, withArticle } from "@cc/core";
 import { Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
@@ -14,7 +14,7 @@ import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
 import type { GalleryPart } from "../../lib/sites.server.ts";
 import { partSlug } from "../../lib/sites.ts";
-import { licenceShort } from "../../lib/teardown.ts";
+import { licenceShort, type TeardownSummary } from "../../lib/teardown.ts";
 
 const TYPE = /^[a-z0-9-]{1,40}$/;
 
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/sites/patterns/$type")({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
         title: title(label, loaderData?.rows.length ?? 2),
-        description: `How real open-source products build ${withArticle(label.toLowerCase())}: each one's keyboard checks, licence and installable kit, side by side.`,
+        description: `How real open-source products build ${withArticle(midSentence(label))}: each one's look, keyboard checks and licence, side by side, with the code to install.`,
         path,
       }),
       scripts: [
@@ -64,19 +64,23 @@ function title(label: string, n: number): string {
   return `${label} in ${n === 1 ? "a real product" : "real products"}`;
 }
 
-/** A product's part as a card: its kit (or none) and, muted, its keyboard checks and licence. */
+/** How the code to install was made, or that there is none. */
+function origin(kit: TeardownSummary["kit"] | undefined): string {
+  if (!kit) return "To look at only";
+  if (kit.kind === "extracted") return "The product's own code";
+  return kit.cleanRoom ? "Clean-room rebuild" : "Rebuild";
+}
+
+/** What applies to the code to install; without any, the product's own licence. */
+const licenceOf = (t: TeardownSummary) => licenceShort(t.kit?.licence ?? t.licence);
+
+/** A product's part as a card: its licence and origin and, muted, its keyboard checks. */
 function ProductCard({ p, eager }: { p: GalleryPart; eager: boolean }) {
   const t = p.teardown;
-  const kit = t?.kit;
-  const lead = kit
-    ? `${kit.kind === "rebuild" ? "Clean-room rebuild" : "Extracted"} kit, ${licenceShort(kit.licence)}`
-    : "No kit yet";
-  const detail = [
-    t?.keyboard ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass` : null,
-    t ? `${licenceShort(t.licence)} licence` : null,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const lead = t?.kit ? `${licenceOf(t)}, ${midSentence(origin(t.kit))}` : origin(null);
+  const detail = t?.keyboard
+    ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass`
+    : null;
   return (
     <TeardownCard
       slug={p.site}
@@ -85,7 +89,7 @@ function ProductCard({ p, eager }: { p: GalleryPart; eager: boolean }) {
       part={p}
       reviewed={false}
       lead={lead}
-      detail={detail || null}
+      detail={detail}
       eager={eager}
       heading="h2"
       opens="part"
@@ -142,15 +146,11 @@ function ProductRow({ p }: { p: GalleryPart }) {
       </div>
       <div className="col-span-2 min-w-0 lg:col-span-1">
         <CellLabel>Licence</CellLabel>
-        <span className="text-ui text-fg">{t ? licenceShort(t.licence) : "Not checked"}</span>
+        <span className="text-ui text-fg">{t ? licenceOf(t) : "Not checked"}</span>
       </div>
       <div className="col-span-2 min-w-0 lg:col-span-1">
-        <CellLabel>Kit</CellLabel>
-        <span className={kit ? "text-ui text-fg" : "text-ui text-fg-muted"}>
-          {kit
-            ? `${kit.kind === "rebuild" ? "Clean-room rebuild" : "Extracted"}, ${licenceShort(kit.licence)}`
-            : "No kit yet"}
-        </span>
+        <CellLabel>Code</CellLabel>
+        <span className={kit ? "text-ui text-fg" : "text-ui text-fg-muted"}>{origin(kit)}</span>
       </div>
     </li>
   );
@@ -207,7 +207,7 @@ function PatternPage() {
             <span>Product</span>
             <span>Keyboard</span>
             <span>Licence</span>
-            <span>Kit</span>
+            <span>Code</span>
           </div>
           {teardowns.length ? (
             <ul className="flex flex-col gap-8 lg:gap-6">
@@ -216,7 +216,7 @@ function PatternPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-ui text-fg-muted">No teardown of a {label.toLowerCase()} yet.</p>
+            <p className="text-ui text-fg-muted">No {midSentence(label)} here yet.</p>
           )}
         </section>
       )}

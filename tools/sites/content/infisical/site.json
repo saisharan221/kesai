@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://raw.githubusercontent.com/Infisical/infisical/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/public/images/gradientLogo.svg"
   },
+  "hero": "secrets/secrets-table",
   "archived": false,
   "builtWith": [
     {

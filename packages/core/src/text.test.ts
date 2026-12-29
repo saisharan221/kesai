@@ -6,6 +6,7 @@ import {
   distinctTitles,
   domainOf,
   humanizeSlug,
+  midSentence,
   stripEmoji,
   type TitledItem,
   typeLabel,
@@ -23,6 +24,12 @@ describe("@cc/core", () => {
     expect(typeLabel("constructor")).toBe("Constructor");
     expect(typeLabel("toString")).toBe("ToString");
     expect(typeLabel("__proto__")).toBe("__proto__");
+  });
+
+  it("lowers a label inside a sentence, but not an abbreviation", () => {
+    expect(midSentence("Kanban board")).toBe("kanban board");
+    expect(midSentence("API keys")).toBe("API keys");
+    expect(midSentence("OTP input")).toBe("OTP input");
   });
 
   it("humanizes demo slugs and formats compact counts", () => {

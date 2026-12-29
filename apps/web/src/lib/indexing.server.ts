@@ -78,7 +78,10 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
             .filter(
               ({ part }) => !(typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part)),
             )
-            .map((row) => sitePath(row.slug)),
+            .flatMap(({ slug, part }) => [
+              sitePath(slug),
+              ...(part.kit ? [sitePath(slug, part.slug)] : []),
+            ]),
         ),
       };
     });

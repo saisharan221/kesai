@@ -18,8 +18,15 @@ interface SitesSearch {
   pattern?: string;
 }
 
-const DESCRIPTION =
-  "Open-source product UI taken apart, part by part: Twenty's command menu, Excalidraw's help dialog and more, each with its source, states and behaviour checks, and a licence-safe kit you can install.";
+/** For search results: names the first products, so the line stays true as more are published. */
+function describe(list: readonly SiteSummary[]): string {
+  if (!list.length)
+    return "Working UI parts from real open-source products, each with its code and licence. The first ones are in review; try them on the homepage.";
+  const names = list.slice(0, 3).map((s) => s.name);
+  const last = names.pop();
+  const products = names.length ? `${names.join(", ")} and ${last}` : last;
+  return `Working UI parts from ${products}. See each one running, then install its code with one command. Every part names its licence.`;
+}
 
 export const Route = createFileRoute("/sites/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SitesSearch =>
@@ -36,9 +43,10 @@ export const Route = createFileRoute("/sites/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Teardowns: real product UI, part by part",
-        description: DESCRIPTION,
+        title: "Teardowns: UI parts from real products, with the code",
+        description: describe(list),
         path: "/sites",
+        noindex: Boolean(loaderData) && list.length === 0,
       }),
       scripts: [
         jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Teardowns", path: "/sites" }])),
@@ -47,7 +55,7 @@ export const Route = createFileRoute("/sites/")({
               jsonLdScript(
                 itemListJsonLd(
                   site.SITE_URL,
-                  "Product UI, part by part",
+                  "UI parts from real products",
                   list.map((s) => ({ name: s.name, path: `/sites/${s.slug}` })),
                 ),
               ),
@@ -82,24 +90,17 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   );
 }
 
-/**
- * A product's card line, counted over its teardown parts: "3 components, 1 live" (live: it has a
- * kit running on its page), or the one part's name. The checks live on each component's page.
- */
-function cardLines(
-  s: SiteSummary,
-  parts: readonly GalleryPart[],
-): { lead: string; detail: string | null } {
-  const t = teardownTotals(parts);
-  const live = parts.filter((p) => p.teardown?.kit).length;
-  if (t.parts === 1 && s.hero)
-    return { lead: live ? `${s.hero.label}, live` : s.hero.label, detail: null };
-  const count = `${t.parts} components`;
-  return { lead: live ? `${count}, ${live} live` : count, detail: null };
+/** A product's card line: "9 parts to install", "12 parts, 7 to install", or its one part's name. */
+function cardLine(s: SiteSummary, parts: readonly GalleryPart[]): string {
+  const total = teardownTotals(parts).parts;
+  const ready = parts.filter((p) => p.teardown?.kit).length;
+  if (total === 1 && s.hero) return s.hero.label;
+  if (!ready) return `${total} parts`;
+  return ready === total ? `${total} parts to install` : `${total} parts, ${ready} to install`;
 }
 
 function SitesIndex() {
-  const { sites, parts, dbConfigured } = Route.useLoaderData();
+  const { sites, parts } = Route.useLoaderData();
   const { type, pattern } = Route.useSearch();
   // Only component types with a teardown; the count is how many products show one.
   const types = useMemo(() => {
@@ -131,21 +132,22 @@ function SitesIndex() {
         Teardowns
       </h1>
       <p className="mt-4 text-lg text-fg-muted lg:mt-3 lg:text-ui">
-        Real product UI, part by part, with a kit to install.
+        Real open-source products, taken apart into parts your agent can install.
       </p>
 
       {sites.length === 0 ? (
-        <div className="hairline mt-12 flex flex-col items-start gap-4 rounded-stage p-8 sm:p-12">
-          <h2 className="text-2xl font-semibold tracking-[-0.03em]">No sites published yet</h2>
-          <p className="max-w-2xl text-fg-muted">
-            {dbConfigured
-              ? "Sites appear here once their screenshots and reviewed parts are published."
-              : "This deployment has no database configured, so there are no sites to show."}
+        <section className="mt-16 flex max-w-xl flex-col items-start">
+          <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+            The first parts are in review
+          </h2>
+          <p className="mt-3 mb-8 text-fg-muted">
+            A person signs off every part before you can install it. Until then, try them running on
+            the homepage.
           </p>
-          <Link to="/compare" className={button("secondary", "md")}>
-            Compare components
+          <Link to="/" className={button("primary", "md")}>
+            Try them
           </Link>
-        </div>
+        </section>
       ) : (
         <>
           {filter ? (
@@ -188,7 +190,7 @@ function SitesIndex() {
                           part={s.hero}
                           darkPart={darkPartFor(s.hero, own)}
                           reviewed={isVerified(s.teardown.gate)}
-                          {...cardLines(s, own)}
+                          lead={cardLine(s, own)}
                           eager={i === 0}
                           heading="span"
                         />

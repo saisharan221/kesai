@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://raw.githubusercontent.com/novuhq/novu/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/public/favicon-gradient.svg"
   },
+  "hero": "workflows/workflows-table",
   "archived": false,
   "builtWith": [
     {

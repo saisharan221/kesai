@@ -22,6 +22,11 @@ export function humanizeSlug(slug: string): string {
     .replace(/^\w/, (char) => char.toUpperCase());
 }
 
+/** A label inside a sentence: "Kanban board" → "kanban board", but "API keys" stays as it is. */
+export function midSentence(label: string): string {
+  return /^\p{Lu}(?!\p{Lu})/u.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
+}
+
 export function compactNumber(value: number): string {
   if (value >= 1000) {
     const formatted = (value / 1000).toFixed(value >= 10_000 ? 0 : 1).replace(/\.0$/, "");

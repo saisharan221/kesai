@@ -36,16 +36,19 @@ describe("sitemap route eligibility", () => {
   });
 
   test("empty eligibility preserves static index pages and unrelated routes", () => {
-    const entries = [
-      "/libraries",
-      "/sites",
-      "/compare/button",
-      "/libraries/empty",
-      "/sites/empty",
-    ].map((path) => ({ path }));
+    const entries = ["/libraries", "/compare/button", "/libraries/empty", "/sites/empty"].map(
+      (path) => ({ path }),
+    );
     expect(
       filterIndexableSitemapEntries(entries, { libraryPaths: new Set(), sitePaths: new Set() }),
-    ).toEqual(entries.slice(0, 3));
+    ).toEqual(entries.slice(0, 2));
+  });
+
+  test("Teardowns is listed once something is published", () => {
+    const entries = [{ path: "/" }, { path: "/sites" }];
+    const none = { libraryPaths: new Set<string>(), sitePaths: new Set<string>() };
+    expect(filterIndexableSitemapEntries(entries, none)).toEqual([{ path: "/" }]);
+    expect(filterIndexableSitemapEntries(entries, eligibility)).toEqual(entries);
   });
 
   test("preview threshold remains aligned with library robots metadata", async () => {

@@ -16,10 +16,11 @@
     "description": "Fictional seed from selfhost/twenty/seed: 12 companies, 16 people, 14 opportunities, notes, tasks and two views. Twenty's own sample records were deleted.",
     "fictional": true
   },
-  "position": 100,
+  "position": 36,
   "logo": {
     "source": "https://twenty.com/favicon.ico?favicon.32uhsgd5leeaf.ico?dpl=dpl-a54da4eb-47129880394-1"
   },
+  "hero": "opportunities/kanban-board",
   "archived": false,
   "builtWith": [],
   "screens": [
