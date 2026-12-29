@@ -12,8 +12,8 @@ import {
   isRequestEdgeCacheable,
   matchEdgeCache,
   resolveEdgeCacheStore,
+  scheduleEdgeCacheStore,
   shouldSkipClerkMiddleware,
-  storeEdgeCache,
 } from "./lib/edge-cache.ts";
 import {
   cacheControlForPath,
@@ -103,6 +103,12 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
       const cached = await matchEdgeCache(edgeStore, edgeKey, request.method);
       if (cached) return cached;
     }
+    const edgeWaitUntil =
+      edgeKey && request.method === "GET"
+        ? await import("cloudflare:workers")
+            .then((m) => (typeof m.waitUntil === "function" ? m.waitUntil : undefined))
+            .catch(() => undefined)
+        : undefined;
 
     const clerkIssuer = isClerkConfigured()
       ? (clerkOriginsFromPublishableKey(process.env.VITE_CLERK_PUBLISHABLE_KEY)[0] ?? null)
@@ -136,7 +142,7 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
     if (discovery) {
       applySecurity(discovery, request);
       if (edgeKey && request.method === "GET") {
-        await storeEdgeCache(edgeStore, edgeKey, discovery, pathname);
+        scheduleEdgeCacheStore(edgeStore, edgeKey, discovery, pathname, edgeWaitUntil);
         discovery.headers.set("x-edge-cache", "MISS");
       }
       return discovery;
@@ -159,7 +165,7 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
       appendVary(result.response.headers, "Accept");
     }
     if (edgeKey && request.method === "GET" && !hasAuthSession && !handlerNoStore) {
-      await storeEdgeCache(edgeStore, edgeKey, result.response, pathname);
+      scheduleEdgeCacheStore(edgeStore, edgeKey, result.response, pathname, edgeWaitUntil);
       result.response.headers.set("x-edge-cache", "MISS");
     }
     return result;

@@ -1,9 +1,11 @@
 /**
- * Bounded per-isolate TTL cache with in-flight promise deduplication.
+ * Bounded per-isolate TTL cache storing resolved values only.
  *
  * Designed for Cloudflare Workers isolates serving read-mostly catalog data:
- * - Concurrent cold requests for the same key share one upstream DB query.
- * - Rejections or values rejected by `shouldCache` are evicted immediately so
+ * - Stores resolved values (never in-flight `Promise`s) so concurrent requests in
+ *   the same isolate never share an I/O context across requests (Cloudflare Workers
+ *   cancels or hangs cross-request Promises when the initiating request ends).
+ * - Rejections or values rejected by `shouldCache` are never retained so
  *   transient outages or empty fallbacks are never pinned in memory.
  * - Evicts the oldest entry when `maxEntries` is exceeded to keep Worker RAM flat.
  */
@@ -15,7 +17,7 @@ export interface TtlCacheOptions<V> {
 }
 
 interface CacheEntry<V> {
-  promise: Promise<V>;
+  value: V;
   expiresAt: number;
 }
 
@@ -31,32 +33,24 @@ export class TtlCache<V> {
     this.shouldCache = options.shouldCache;
   }
 
-  getOrLoad(key: string, load: () => Promise<V>, now = Date.now()): Promise<V> {
+  async getOrLoad(key: string, load: () => Promise<V>, now = Date.now()): Promise<V> {
     const existing = this.entries.get(key);
     if (existing && now < existing.expiresAt) {
-      return existing.promise;
+      return existing.value;
     }
     if (existing) this.entries.delete(key);
 
-    const promise = load().then(
-      (value) => {
-        if (this.shouldCache && !this.shouldCache(value)) {
-          if (this.entries.get(key)?.promise === promise) this.entries.delete(key);
-        }
-        return value;
-      },
-      (error) => {
-        if (this.entries.get(key)?.promise === promise) this.entries.delete(key);
-        throw error;
-      },
-    );
+    const value = await load();
+    if (this.shouldCache && !this.shouldCache(value)) {
+      return value;
+    }
 
-    if (this.entries.size >= this.maxEntries) {
+    if (!this.entries.has(key) && this.entries.size >= this.maxEntries) {
       const oldest = this.entries.keys().next().value;
       if (oldest !== undefined) this.entries.delete(oldest);
     }
-    this.entries.set(key, { promise, expiresAt: now + this.ttlMs });
-    return promise;
+    this.entries.set(key, { value, expiresAt: now + this.ttlMs });
+    return value;
   }
 
   clear(): void {

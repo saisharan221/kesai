@@ -34,4 +34,5 @@ declare module "cloudflare:workers" {
     readonly SUBMIT_RATE_LIMITER?: RateLimiterBinding;
   }
   export const env: CloudflareEnv;
+  export function waitUntil(promise: Promise<unknown>): void;
 }

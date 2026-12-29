@@ -2,28 +2,56 @@ import { describe, expect, it } from "bun:test";
 import { TtlCache } from "./ttl-cache.ts";
 
 describe("TtlCache", () => {
-  it("deduplicates concurrent in-flight loads and serves cached results until TTL expires", async () => {
+  it("serves resolved cached values until TTL expires without sharing in-flight promises across requests", async () => {
     let calls = 0;
     const cache = new TtlCache<string>({ ttlMs: 1000 });
     const load = async () => {
       calls++;
+      const current = calls;
       await new Promise((r) => setTimeout(r, 10));
-      return `v${calls}`;
+      return `v${current}`;
     };
 
+    // Concurrent cold requests must NOT share one in-flight Promise (Cloudflare Workers I/O context trap).
     const [a, b] = await Promise.all([
       cache.getOrLoad("k", load, 100),
       cache.getOrLoad("k", load, 100),
     ]);
     expect(a).toBe("v1");
-    expect(b).toBe("v1");
-    expect(calls).toBe(1);
-
-    expect(await cache.getOrLoad("k", load, 500)).toBe("v1");
-    expect(calls).toBe(1);
-
-    expect(await cache.getOrLoad("k", load, 1200)).toBe("v2");
+    expect(b).toBe("v2");
     expect(calls).toBe(2);
+
+    // Subsequent reads hit the resolved value until TTL expires.
+    expect(await cache.getOrLoad("k", load, 500)).toBe("v2");
+    expect(calls).toBe(2);
+
+    expect(await cache.getOrLoad("k", load, 1200)).toBe("v3");
+    expect(calls).toBe(3);
+  });
+
+  it("isolates a failing cold request from a concurrent healthy request", async () => {
+    const cache = new TtlCache<string>({ ttlMs: 10_000 });
+    const failing = cache.getOrLoad(
+      "k",
+      async () => {
+        await new Promise((r) => setTimeout(r, 5));
+        throw new Error("request cancelled");
+      },
+      100,
+    );
+    const healthy = cache.getOrLoad(
+      "k",
+      async () => {
+        await new Promise((r) => setTimeout(r, 15));
+        return "ok";
+      },
+      100,
+    );
+
+    const [r1, r2] = await Promise.allSettled([failing, healthy]);
+    expect(r1.status).toBe("rejected");
+    expect(r2).toEqual({ status: "fulfilled", value: "ok" });
+    expect(await cache.getOrLoad("k", async () => "stale", 200)).toBe("ok");
   });
 
   it("evicts entries rejected by shouldCache or failed promises", async () => {

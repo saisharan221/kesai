@@ -1169,17 +1169,16 @@ export function createWordPressClient(options: WordPressClientOptions): WordPres
   const doFetch: FetchLike = options.fetch ?? ((input, init) => fetch(input, init));
   const now = options.now ?? Date.now;
   const log = options.log ?? ((message: string) => console.warn(message));
-  const cache = new Map<string, { expires: number; value: Promise<unknown> }>();
+  // Cache resolved values only (never in-flight Promises across Cloudflare Workers requests).
+  const cache = new Map<string, { expires: number; value: unknown }>();
   let resolved: { base: string; expires: number } | null = null;
 
-  function cached<T>(key: string, load: () => Promise<T>, ttl = CACHE_TTL_MS): Promise<T> {
+  async function cached<T>(key: string, load: () => Promise<T>, ttl = CACHE_TTL_MS): Promise<T> {
     const hit = cache.get(key);
-    if (hit && hit.expires > now()) return hit.value as Promise<T>;
+    if (hit && hit.expires > now()) return hit.value as T;
     if (hit) cache.delete(key);
-    const value = load();
+    const value = await load();
     cache.set(key, { expires: now() + ttl, value });
-    // Failures are never cached: the next request retries.
-    value.catch(() => cache.delete(key));
     while (cache.size > CACHE_MAX) {
       const oldest = cache.keys().next().value;
       if (oldest === undefined) break;

@@ -15,14 +15,24 @@ export function clientRateLimitKey(request: Request): string {
 /**
  * Ask the binding whether this client may proceed.
  * Returns false when no binding is configured (local dev, tests) so those environments stay usable.
+ * On binding errors, follows an explicit policy (`allow` by default, or `deny` for sensitive auth routes)
+ * instead of throwing an unhandled 500.
  */
 export async function rateLimitExceeded(
   limiter: RateLimiter | undefined,
   request: Request,
+  options: { onError?: "allow" | "deny" } = {},
 ): Promise<boolean> {
   if (!limiter) return false;
-  const { success } = await limiter.limit({ key: clientRateLimitKey(request) });
-  return !success;
+  try {
+    const { success } = await limiter.limit({ key: clientRateLimitKey(request) });
+    return !success;
+  } catch (error) {
+    const policy = options.onError ?? "allow";
+    const name = error instanceof Error ? error.name : "Error";
+    console.warn(`[rate-limit] binding failed (${name}); policy=${policy}`);
+    return policy === "deny";
+  }
 }
 
 export function rateLimitedResponse(message: string): Response {

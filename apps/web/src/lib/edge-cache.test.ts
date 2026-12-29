@@ -9,6 +9,7 @@ import {
   isRequestEdgeCacheable,
   isResponseEdgeCacheable,
   matchEdgeCache,
+  scheduleEdgeCacheStore,
   shouldSkipClerkMiddleware,
   storeEdgeCache,
 } from "./edge-cache.ts";
@@ -180,5 +181,44 @@ describe("edge cache policy", () => {
     expect(
       shouldSkipClerkMiddleware(new Request("https://kesai.dev/_serverFn/abc"), "/_serverFn/abc"),
     ).toBe(false);
+  });
+
+  it("schedules edge cache writes via waitUntil without blocking body consumption", async () => {
+    let releasePut: (() => void) | undefined;
+    const putBlocker = new Promise<void>((resolve) => {
+      releasePut = resolve;
+    });
+    const saved = new Map<string, Response>();
+    const store: EdgeCacheStore = {
+      async match(req) {
+        const url = typeof req === "string" ? req : req.url;
+        return saved.get(url)?.clone();
+      },
+      async put(req, res) {
+        await putBlocker;
+        const url = typeof req === "string" ? req : req.url;
+        saved.set(url, res.clone());
+      },
+    };
+    const tracked: Promise<unknown>[] = [];
+    const req = new Request("https://kesai.dev/compare/dialog");
+    const key = buildEdgeCacheKey(req, "/compare/dialog", "b2");
+    const originRes = new Response("<html>streamed</html>", {
+      status: 200,
+      headers: { "content-type": "text/html", "cache-control": PUBLIC_CACHE_CONTROL },
+    });
+
+    const work = scheduleEdgeCacheStore(store, key, originRes, "/compare/dialog", (p) => {
+      tracked.push(p);
+    });
+    expect(tracked).toHaveLength(1);
+    // Caller can immediately consume the live response body while `store.put` is still pending.
+    expect(await originRes.text()).toBe("<html>streamed</html>");
+    expect(saved.size).toBe(0);
+
+    releasePut?.();
+    await work;
+    const hit = await matchEdgeCache(store, key, "GET");
+    expect(await hit?.text()).toBe("<html>streamed</html>");
   });
 });

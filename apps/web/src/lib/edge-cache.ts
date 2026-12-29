@@ -157,3 +157,29 @@ export async function storeEdgeCache(
     // Best effort: never fail a live request because of an edge cache write error.
   }
 }
+
+/**
+ * Schedule an edge cache write off the response hot path.
+ *
+ * `storeEdgeCache` clones `response` synchronously before its first `await`, so the caller can
+ * return and stream `response` immediately while `store.put(...)` completes inside `waitUntil`.
+ */
+export function scheduleEdgeCacheStore(
+  store: EdgeCacheStore | null,
+  key: Request,
+  response: Response,
+  pathname: string,
+  waitUntil?: (promise: Promise<unknown>) => void,
+): Promise<void> {
+  const work = storeEdgeCache(store, key, response, pathname);
+  if (waitUntil) {
+    try {
+      waitUntil(work);
+    } catch {
+      void work;
+    }
+  } else {
+    void work;
+  }
+  return work;
+}
