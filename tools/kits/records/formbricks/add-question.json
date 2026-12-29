@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dropdown-menu"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/add-question.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/add-question.json",
   "registryPath": "r/formbricks/add-question.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/add-question.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/add-question.json",
   "files": [
     "components/formbricks-add-question.tsx",
     "tests/add-question.kesai.spec.ts"

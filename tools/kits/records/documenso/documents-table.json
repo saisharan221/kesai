@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "table"
   },
-  "registryUrl": "http://localhost:3421/r/documenso/documents-table.json",
+  "registryUrl": "https://kesai.dev/r/documenso/documents-table.json",
   "registryPath": "r/documenso/documents-table.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/documents-table.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/documenso/documents-table.json",
   "files": [
     "components/documenso-documents-table.tsx",
     "tests/documents-table.kesai.spec.ts"

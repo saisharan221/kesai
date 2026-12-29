@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/excalidraw/toolbar.json",
+  "registryUrl": "https://kesai.dev/r/excalidraw/toolbar.json",
   "registryPath": "r/excalidraw/toolbar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/toolbar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/excalidraw/toolbar.json",
   "files": [
     "components/excalidraw-toolbar.tsx",
     "components/excalidraw-toolbar-icons.tsx",

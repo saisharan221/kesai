@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dropdown-menu"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/page-actions-menu.json",
+  "registryUrl": "https://kesai.dev/r/docmost/page-actions-menu.json",
   "registryPath": "r/docmost/page-actions-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/page-actions-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/page-actions-menu.json",
   "files": [
     "components/docmost-page-actions-menu.tsx",
     "tests/docmost-page-actions-menu.kesai.spec.ts"

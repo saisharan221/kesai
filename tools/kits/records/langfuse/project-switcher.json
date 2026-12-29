@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/langfuse/project-switcher.json",
+  "registryUrl": "https://kesai.dev/r/langfuse/project-switcher.json",
   "registryPath": "r/langfuse/project-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/project-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/langfuse/project-switcher.json",
   "files": [
     "components/langfuse-ui.tsx",
     "components/langfuse-project-switcher.tsx",

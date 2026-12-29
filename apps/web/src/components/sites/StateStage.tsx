@@ -8,6 +8,7 @@
 // (no teardown) get "On screen" plus one crop.
 import { chip, cn, segment, segmented } from "@cc/ui";
 import { useId, useMemo, useState } from "react";
+import { DEMO_SANDBOX, kitDemoUrl } from "../../lib/kit-demo.ts";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import {
   type PartKit,
@@ -29,7 +30,6 @@ import { type InspectSource, inspectCapture } from "./inspect.ts";
 import { KeyboardReplay } from "./KeyboardReplay.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { kitDemoUrl } from "./useKitDemo.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 export const SCREEN = "on-screen";
@@ -101,7 +101,7 @@ function KitLive({
         key={src}
         src={src}
         title={`The kit's ${label.toLowerCase()}, running`}
-        sandbox="allow-scripts allow-same-origin allow-forms"
+        sandbox={DEMO_SANDBOX}
         onLoad={() => setLoaded(src)}
         className={cn(
           "block w-full rounded-item border-0 bg-surface shadow-tile transition-opacity duration-200",

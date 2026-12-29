@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/omnibar.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/omnibar.json",
   "registryPath": "r/appsmith/omnibar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/omnibar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/omnibar.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-omnibar.tsx",

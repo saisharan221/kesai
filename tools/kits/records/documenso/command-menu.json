@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dialog"
   },
-  "registryUrl": "http://localhost:3421/r/documenso/command-menu.json",
+  "registryUrl": "https://kesai.dev/r/documenso/command-menu.json",
   "registryPath": "r/documenso/command-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/command-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/documenso/command-menu.json",
   "files": [
     "components/documenso-command-menu.tsx",
     "components/documenso-command-menu-data.ts",

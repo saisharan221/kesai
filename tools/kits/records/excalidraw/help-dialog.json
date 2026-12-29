@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/excalidraw/help-dialog.json",
+  "registryUrl": "https://kesai.dev/r/excalidraw/help-dialog.json",
   "registryPath": "r/excalidraw/help-dialog.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/help-dialog.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/excalidraw/help-dialog.json",
   "files": [
     "components/excalidraw-help-dialog.tsx",
     "components/excalidraw-dialog.tsx",

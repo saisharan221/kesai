@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dialog"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/reject-dialog.json",
+  "registryUrl": "https://kesai.dev/r/calcom/reject-dialog.json",
   "registryPath": "r/calcom/reject-dialog.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/reject-dialog.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/reject-dialog.json",
   "files": [
     "components/calcom-reject-dialog.tsx",
     "tests/calcom-reject-dialog.kesai.spec.ts"

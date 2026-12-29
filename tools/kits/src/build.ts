@@ -5,9 +5,12 @@
  *   dist/r/registry.json        index of every item
  *   records/<site>/<part>.json  the part's kit record (`partKitSchema`), merged by the sites build
  *
- *   bun run build-kits                         origin http://localhost:3421
- *   KITS_ORIGIN=https://… bun run build-kits   the production origin (records carry absolute URLs,
- *                                              and a relative registryPath to compose others)
+ * The records carry the address people install from, which is the site itself: apps/web writes the
+ * approved items to /r on every build (apps/web/scripts/parts.ts). To try an install from this
+ * machine, run `bun run serve` and add http://localhost:3421/r/<site>/<part>.json.
+ *
+ *   bun run build-kits                         origin https://kesai.dev
+ *   KITS_ORIGIN=https://… bun run build-kits   another host (don't commit those records)
  *   bun run build-kits --check                 fail if records/ is not what the build would write
  */
 import fs from "node:fs";
@@ -17,7 +20,7 @@ import { type PartKit, partKitSchema } from "@cc/core/sites";
 import { ITEMS_DIR, type KitManifest, type LoadedKit, loadKits } from "./manifest.ts";
 import { provenanceProblems } from "./provenance.ts";
 
-export const DEFAULT_ORIGIN = "http://localhost:3421";
+export const DEFAULT_ORIGIN = "https://kesai.dev";
 const ROOT = path.resolve(import.meta.dir, "..");
 export const DIST_DIR = path.join(ROOT, "dist");
 export const RECORDS_DIR = path.join(ROOT, "records");

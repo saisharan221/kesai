@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dialog"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/date-override.json",
+  "registryUrl": "https://kesai.dev/r/calcom/date-override.json",
   "registryPath": "r/calcom/date-override.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/date-override.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/date-override.json",
   "files": [
     "components/calcom-date-override.tsx",
     "tests/date-override.kesai.spec.ts"

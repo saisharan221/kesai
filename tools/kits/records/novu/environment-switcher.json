@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/novu/environment-switcher.json",
+  "registryUrl": "https://kesai.dev/r/novu/environment-switcher.json",
   "registryPath": "r/novu/environment-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/environment-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/novu/environment-switcher.json",
   "files": [
     "components/novu-ui.tsx",
     "components/novu-environment-switcher.tsx",

@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/triggerdev/more-filters.json",
+  "registryUrl": "https://kesai.dev/r/triggerdev/more-filters.json",
   "registryPath": "r/triggerdev/more-filters.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/more-filters.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/triggerdev/more-filters.json",
   "files": [
     "components/triggerdev-more-filters-icons.tsx",
     "components/triggerdev-more-filters.tsx",

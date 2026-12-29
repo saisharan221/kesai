@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/filter-menu.json",
+  "registryUrl": "https://kesai.dev/r/medusa/filter-menu.json",
   "registryPath": "r/medusa/filter-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/filter-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/filter-menu.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-filter-menu.tsx",

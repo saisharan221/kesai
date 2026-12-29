@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/infisical/environment-select.json",
+  "registryUrl": "https://kesai.dev/r/infisical/environment-select.json",
   "registryPath": "r/infisical/environment-select.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/environment-select.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/infisical/environment-select.json",
   "files": [
     "components/infisical-ui.tsx",
     "components/infisical-environment-select.tsx",

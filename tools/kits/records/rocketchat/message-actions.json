@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/rocketchat/message-actions.json",
+  "registryUrl": "https://kesai.dev/r/rocketchat/message-actions.json",
   "registryPath": "r/rocketchat/message-actions.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/message-actions.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/rocketchat/message-actions.json",
   "files": [
     "components/rocketchat-message-actions.tsx",
     "tests/rocketchat-message-actions.kesai.spec.ts"

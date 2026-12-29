@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "navigation-menu"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/event-setup-nav.json",
+  "registryUrl": "https://kesai.dev/r/calcom/event-setup-nav.json",
   "registryPath": "r/calcom/event-setup-nav.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/event-setup-nav.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/event-setup-nav.json",
   "files": [
     "components/calcom-event-setup-nav.tsx",
     "tests/event-setup-nav.kesai.spec.ts"

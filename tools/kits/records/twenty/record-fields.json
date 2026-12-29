@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "input"
   },
-  "registryUrl": "http://localhost:3421/r/twenty/record-fields.json",
+  "registryUrl": "https://kesai.dev/r/twenty/record-fields.json",
   "registryPath": "r/twenty/record-fields.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/record-fields.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/twenty/record-fields.json",
   "files": [
     "components/twenty-record-fields.tsx",
     "tests/record-fields.kesai.spec.ts"

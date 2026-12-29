@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dialog"
   },
-  "registryUrl": "http://localhost:3421/r/documenso/send-dialog.json",
+  "registryUrl": "https://kesai.dev/r/documenso/send-dialog.json",
   "registryPath": "r/documenso/send-dialog.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/send-dialog.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/documenso/send-dialog.json",
   "files": [
     "components/documenso-send-dialog.tsx",
     "tests/send-dialog.kesai.spec.ts"

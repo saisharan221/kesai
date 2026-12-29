@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/rocketchat/composer.json",
+  "registryUrl": "https://kesai.dev/r/rocketchat/composer.json",
   "registryPath": "r/rocketchat/composer.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/composer.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/rocketchat/composer.json",
   "files": [
     "components/rocketchat-composer.tsx",
     "tests/rocketchat-composer.kesai.spec.ts"

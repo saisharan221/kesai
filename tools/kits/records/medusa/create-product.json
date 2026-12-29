@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/create-product.json",
+  "registryUrl": "https://kesai.dev/r/medusa/create-product.json",
   "registryPath": "r/medusa/create-product.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/create-product.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/create-product.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-create-product.tsx",

@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/umami/world-map.json",
+  "registryUrl": "https://kesai.dev/r/umami/world-map.json",
   "registryPath": "r/umami/world-map.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/world-map.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/umami/world-map.json",
   "files": [
     "components/umami-world-map.tsx",
     "components/umami-world-map-geo.ts",

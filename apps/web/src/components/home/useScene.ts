@@ -1,6 +1,7 @@
 // One screen from tools/kits-demo, running in a sandboxed frame: starting it, keeping its theme in
 // step with the page, and passing messages (tools/kits-demo/src/scene-app.tsx has the other end).
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { DEMO_PATH } from "../../lib/http-policy.ts";
 import { useDocumentTheme } from "../sites/useDocumentTheme.ts";
 
 export type SceneMessage =
@@ -32,7 +33,7 @@ export function useScene(onMessage?: (message: SceneMessage) => void): SceneHand
 
   const show = useCallback((query: Record<string, string>) => {
     setReady(false);
-    setSrc(`/demo/?${new URLSearchParams({ ...query, theme: pageTheme() })}`);
+    setSrc(`${DEMO_PATH}?${new URLSearchParams({ ...query, theme: pageTheme() })}`);
   }, []);
   const send = useCallback((message: Record<string, unknown>) => {
     // The frame's origin is opaque (it is sandboxed), so there is no origin to name.

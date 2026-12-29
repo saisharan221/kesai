@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/search.json",
+  "registryUrl": "https://kesai.dev/r/medusa/search.json",
   "registryPath": "r/medusa/search.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/search.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/search.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-search.tsx",

@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/novu/add-step-menu.json",
+  "registryUrl": "https://kesai.dev/r/novu/add-step-menu.json",
   "registryPath": "r/novu/add-step-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/add-step-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/novu/add-step-menu.json",
   "files": [
     "components/novu-ui.tsx",
     "components/novu-add-step-menu.tsx",

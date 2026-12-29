@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/novu/sidebar.json",
+  "registryUrl": "https://kesai.dev/r/novu/sidebar.json",
   "registryPath": "r/novu/sidebar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/sidebar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/novu/sidebar.json",
   "files": [
     "components/novu-ui.tsx",
     "components/novu-sidebar.tsx",

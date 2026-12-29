@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/langfuse/date-range.json",
+  "registryUrl": "https://kesai.dev/r/langfuse/date-range.json",
   "registryPath": "r/langfuse/date-range.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/date-range.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/langfuse/date-range.json",
   "files": [
     "components/langfuse-ui.tsx",
     "components/langfuse-date-range.tsx",

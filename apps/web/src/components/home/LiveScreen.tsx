@@ -1,6 +1,7 @@
 // A picture of a screen, and the running screen that replaces it once it is drawn. The pictures are
 // made by tools/kits-demo/scripts/posters.ts: one per theme, with a narrower crop for phones.
 import { cn } from "@cc/ui";
+import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
 import type { SceneHandle } from "./useScene.ts";
 
 export const posterSrc = (name: string, theme: string, phone = false) =>
@@ -60,7 +61,7 @@ export function LiveScreen({
           ref={scene.frame}
           src={scene.src}
           title={`${title}, running`}
-          sandbox="allow-scripts allow-forms"
+          sandbox={DEMO_SANDBOX}
           className="home-frame"
           data-ready={scene.ready || undefined}
           tabIndex={scene.ready ? undefined : -1}

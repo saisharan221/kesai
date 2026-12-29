@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "command"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/search-spotlight.json",
+  "registryUrl": "https://kesai.dev/r/docmost/search-spotlight.json",
   "registryPath": "r/docmost/search-spotlight.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/search-spotlight.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/search-spotlight.json",
   "files": [
     "components/docmost-search-spotlight.tsx",
     "tests/docmost-search-spotlight.kesai.spec.ts"

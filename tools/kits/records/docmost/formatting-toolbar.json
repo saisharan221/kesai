@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "toggle-group"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/formatting-toolbar.json",
+  "registryUrl": "https://kesai.dev/r/docmost/formatting-toolbar.json",
   "registryPath": "r/docmost/formatting-toolbar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/formatting-toolbar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/formatting-toolbar.json",
   "files": [
     "components/docmost-formatting-toolbar.tsx",
     "tests/docmost-formatting-toolbar.kesai.spec.ts"

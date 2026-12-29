@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "popover"
   },
-  "registryUrl": "http://localhost:3421/r/twenty/filter-menu.json",
+  "registryUrl": "https://kesai.dev/r/twenty/filter-menu.json",
   "registryPath": "r/twenty/filter-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/filter-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/twenty/filter-menu.json",
   "files": [
     "components/twenty-filter-menu.tsx",
     "components/twenty-filter-menu-data.ts",

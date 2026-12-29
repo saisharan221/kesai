@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/command-bar.json",
+  "registryUrl": "https://kesai.dev/r/medusa/command-bar.json",
   "registryPath": "r/medusa/command-bar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/command-bar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/command-bar.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-command-bar.tsx",

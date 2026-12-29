@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/date-filter.json",
+  "registryUrl": "https://kesai.dev/r/medusa/date-filter.json",
   "registryPath": "r/medusa/date-filter.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/date-filter.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/date-filter.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-date-filter.tsx",

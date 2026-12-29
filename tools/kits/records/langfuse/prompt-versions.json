@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/langfuse/prompt-versions.json",
+  "registryUrl": "https://kesai.dev/r/langfuse/prompt-versions.json",
   "registryPath": "r/langfuse/prompt-versions.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/prompt-versions.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/langfuse/prompt-versions.json",
   "files": [
     "components/langfuse-ui.tsx",
     "components/langfuse-prompt-versions.tsx",

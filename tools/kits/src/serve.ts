@@ -1,7 +1,7 @@
 /**
  * Serve `dist/` locally so `npx shadcn@latest add http://localhost:3421/r/<site>/<part>.json` works,
- * and optionally a built proof app under `/demo/`. Local testing only; production hosting comes
- * later.
+ * and optionally a built proof app under `/demo/`. Local testing only: the site serves approved kits
+ * itself (apps/web/scripts/parts.ts).
  *
  *   bun run serve                         registry on port 3421 (KITS_PORT to change)
  *   bun run serve --demo <app>/dist       also the proof app at /demo/?part=<site>/<part>

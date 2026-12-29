@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/umami/pageviews-chart.json",
+  "registryUrl": "https://kesai.dev/r/umami/pageviews-chart.json",
   "registryPath": "r/umami/pageviews-chart.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/pageviews-chart.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/umami/pageviews-chart.json",
   "files": [
     "components/umami-pageviews-chart.tsx",
     "tests/pageviews-chart.kesai.spec.ts"

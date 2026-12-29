@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/novu/activity-runs.json",
+  "registryUrl": "https://kesai.dev/r/novu/activity-runs.json",
   "registryPath": "r/novu/activity-runs.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/activity-runs.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/novu/activity-runs.json",
   "files": [
     "components/novu-ui.tsx",
     "components/novu-activity-runs.tsx",

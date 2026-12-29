@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dialog"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/share-modal.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/share-modal.json",
   "registryPath": "r/formbricks/share-modal.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/share-modal.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/share-modal.json",
   "files": [
     "components/formbricks-share-modal.tsx",
     "tests/share-modal.kesai.spec.ts"

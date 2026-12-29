@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "radio-group"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/bookings-tabs.json",
+  "registryUrl": "https://kesai.dev/r/calcom/bookings-tabs.json",
   "registryPath": "r/calcom/bookings-tabs.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/bookings-tabs.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/bookings-tabs.json",
   "files": [
     "components/calcom-bookings-tabs.tsx",
     "tests/bookings-tabs.kesai.spec.ts"

@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "table"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/members-table.json",
+  "registryUrl": "https://kesai.dev/r/docmost/members-table.json",
   "registryPath": "r/docmost/members-table.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/members-table.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/members-table.json",
   "files": [
     "components/docmost-members-table.tsx",
     "tests/docmost-members-table.kesai.spec.ts"
