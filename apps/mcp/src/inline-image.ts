@@ -168,24 +168,49 @@ export async function fetchInlineImage(
   }
 }
 
+export interface InlineImageTarget {
+  /** Human-readable identifier attached as a caption before the image block. */
+  label?: string;
+  allowedOrigin: string;
+  paths: readonly string[];
+}
+
+export interface LabeledInlineImage {
+  label?: string;
+  block: InlineImageBlock;
+}
+
 /**
  * Fetch up to `maxCount` inline images in parallel, trying fallback paths per target if the first
- * exceeds `maxBytes` or fails. Silently skips any target that cannot be loaded.
+ * exceeds `maxBytes` or fails. Preserves each target's label so failed fetches never shift images
+ * onto the wrong result.
  */
 export async function fetchInlineImages(
-  targets: readonly { allowedOrigin: string; paths: readonly string[] }[],
+  targets: readonly InlineImageTarget[],
   options: InlineImageOptions & { maxCount?: number } = {},
-): Promise<InlineImageBlock[]> {
+): Promise<LabeledInlineImage[]> {
   const limit = Math.min(options.maxCount ?? MAX_INLINE_IMAGES, MAX_INLINE_IMAGES);
   const picked = targets.slice(0, limit);
   const results = await Promise.all(
-    picked.map(async ({ allowedOrigin, paths }) => {
+    picked.map(async ({ label, allowedOrigin, paths }): Promise<LabeledInlineImage | null> => {
       for (const path of paths) {
         const block = await fetchInlineImage(allowedOrigin, path, options);
-        if (block) return block;
+        if (block) return label ? { label, block } : { block };
       }
       return null;
     }),
   );
-  return results.filter((b): b is InlineImageBlock => b !== null);
+  return results.filter((entry): entry is LabeledInlineImage => entry !== null);
+}
+
+/**
+ * Convert labeled inline images into MCP content blocks, prefixing each image with a short text
+ * caption when a label is present so image-to-result identity survives partial fetch failures.
+ */
+export function inlineImageContent(
+  images: readonly LabeledInlineImage[],
+): Array<{ type: "text"; text: string } | InlineImageBlock> {
+  return images.flatMap(({ label, block }) =>
+    label ? [{ type: "text" as const, text: `Preview: ${label}` }, block] : [block],
+  );
 }

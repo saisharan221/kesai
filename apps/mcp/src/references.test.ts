@@ -702,23 +702,36 @@ describe("dark-mode reference fallback", () => {
       siteName: string;
       screen: string;
       mode: string;
+      theme?: string;
+      specs: Record<string, unknown>;
       kesaiUrl: string;
       sectionKind: string;
       whyItWorks: string[];
+      relaxed?: boolean;
     }>;
     expect(refs).toHaveLength(5);
     expect(new Set(refs.map((r) => r.siteName)).size).toBe(5);
-    expect(res.structuredContent.exactCount as number).toBeGreaterThanOrEqual(20);
+    // Exact theme=light heroes only (never conflates dark heroes as exact light matches)
+    expect(res.structuredContent.exactCount as number).toBeGreaterThanOrEqual(5);
+    expect(refs.every((r) => r.theme === "light")).toBe(true);
+    expect(refs.every((r) => r.relaxed === undefined)).toBe(true);
+    // Density is never fabricated into measured specs when curated sections lack a density tag
+    expect(refs.every((r) => r.specs.density === undefined)).toBe(true);
+    expect(res.structuredContent.note).toContain("density=airy");
     expect(refs[0]?.mode).toBe("website");
     expect(refs[0]?.sectionKind).toBe("hero");
     expect(refs[0]?.kesaiUrl).toContain("/sections/");
     expect(refs[0]?.whyItWorks.length).toBeGreaterThanOrEqual(2);
-    // Inline images attached (capped at 3)
+    // Inline images attached (capped at 3) with explicit Preview captions right before each image
     const imgs = res.content.filter((c) => c.type === "image");
     expect(imgs).toHaveLength(3);
     expect(imgs[0]?.mimeType).toBe("image/webp");
+    const captions = res.content.filter(
+      (c) => c.type === "text" && c.text?.startsWith("Preview: "),
+    );
+    expect(captions).toHaveLength(3);
 
-    // Explicit section kind + query works too
+    // Explicit section kind + query works on pattern=landing
     const tabsRes = (
       await call({
         pattern: "landing",
@@ -732,5 +745,32 @@ describe("dark-mode reference fallback", () => {
     expect(tabRefs.length).toBeGreaterThan(0);
     expect(tabRefs.every((r) => r.sectionKind === "features")).toBe(true);
     expect(tabsRes.content.some((c) => c.type === "image")).toBe(false);
+
+    // mode=platform never bridges into website landing sections
+    const platRes = (await call({ pattern: "landing", mode: "platform" })).result;
+    expect(platRes.structuredContent.references).toEqual([]);
+    expect(platRes.structuredContent.exactCount).toBe(0);
+
+    // section filter on a non-landing pattern is rejected clearly
+    const badSection = (await call({ pattern: "dashboard", section: "hero" })).result;
+    expect(badSection.isError).toBe(true);
+
+    // kesai://references/landing is listed in resources/list when DB is configured
+    const listRes = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "resources/list" }),
+      },
+      TEST_ENV,
+    );
+    const listed = (await listRes.json()) as {
+      result: { resources: Array<{ uri: string }> };
+    };
+    expect(listed.result.resources.some((r) => r.uri === "kesai://references/landing")).toBe(true);
   });
 });

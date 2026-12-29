@@ -328,6 +328,11 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
   const mcpOrigin = new URL(site.mcpUrl).origin;
   const tools = [
     {
+      name: "start_build",
+      description:
+        "Front-door router for any UI request: routes by target (component, landing-page, or app-screen), assigns a non-repeating landing look, and returns the step-by-step workflow.",
+    },
+    {
       name: "search_components",
       description:
         "Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured UI components and libraries with static imageLight/imageDark preview URLs on previews.kesai.dev, live previewUrl, and optional bundle size and licence filters.",
@@ -368,7 +373,17 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "find_references",
       description:
-        "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs and dark-mode companions.",
+        "Find curated real-product reference screens and landing-page sections by pattern, mode, theme, density, or section kind with inline preview images, measured specs, and dark-mode companions.",
+    },
+    {
+      name: "find_sections",
+      description:
+        "Search 98 curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.",
+    },
+    {
+      name: "get_section",
+      description:
+        "Inspect one curated landing-page section: technique, why it works, measured specs, pinned GitHub source lines, brand-strip rules, inline preview, and cleaned React source when available.",
     },
     {
       name: "get_design_playbook",
@@ -386,6 +401,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     },
   ] as const;
   const toolSummaries: Record<string, string> = {
+    start_build:
+      "Route any UI request (component, landing-page, or app-screen) to the right Kesai workflow.",
     search_components:
       "Search UI components with natural language, size/licence filters, and static preview URLs.",
     compare_components:
@@ -398,7 +415,12 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     get_site: "List or inspect real product UI teardowns and matched OSS components.",
     find_components_like:
       "Match a real product UI pattern to OSS components with static and live preview URLs.",
-    find_references: "Get diverse real-product reference screens and measured specs by pattern.",
+    find_references:
+      "Get diverse real-product reference screens and landing sections with inline previews and specs.",
+    find_sections:
+      "Search 98 curated open-source landing-page sections with inline preview thumbnails.",
+    get_section:
+      "Fetch rebuild details, measured specs, pinned source lines, and cleaned code for one section.",
     get_design_playbook:
       "Get Playbook v3.12 specs, checks, and a scoped 2h upload token before building UI.",
     check_design:

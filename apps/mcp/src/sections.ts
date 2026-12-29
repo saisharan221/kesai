@@ -12,7 +12,6 @@
 import {
   assignProductLook,
   CALIBER,
-  CALIBER_CHECKS,
   craftFor,
   inferLandingDirection,
   LANDING_CRAFT_SITES,
@@ -47,7 +46,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { SiteConfig } from "./env.ts";
-import { fetchInlineImages, type InlineImageBlock } from "./inline-image.ts";
+import { fetchInlineImages, inlineImageContent, type LabeledInlineImage } from "./inline-image.ts";
 import { defaultRecentLooks } from "./recent-looks.ts";
 
 export const SECTION_TOOL_NAMES = ["start_build", "find_sections", "get_section"] as const;
@@ -71,10 +70,14 @@ function fail(message: string): CallToolResult {
 function ok(
   text: string,
   data: Record<string, unknown>,
-  images: readonly InlineImageBlock[] = [],
+  images: readonly LabeledInlineImage[] = [],
 ): CallToolResult {
   return {
-    content: [{ type: "text", text }, { type: "text", text: JSON.stringify(data) }, ...images],
+    content: [
+      { type: "text", text },
+      { type: "text", text: JSON.stringify(data) },
+      ...inlineImageContent(images),
+    ],
     structuredContent: data,
   };
 }
@@ -259,22 +262,22 @@ function landingPlan(
     `4. Borrow at most ONE more mechanism from another section (\`find_sections({ kind, query })\` → \`get_section({ slug })\`)${product ? ", ideally one whose `specs.motion` you can follow exactly" : ""}. Follow each \`strip\` list.`,
   ];
   const productSteps = [
-    `5. Type: use this brief's type voice (${look.type.name}: ${look.type.values}). Fonts for it: ${look.type.fonts}; other pairings picked for this brief: ${fontLines(brief, "product")}. Mono only for 10–12px uppercase labels, tabs and indices (01–09), unless the voice is mono display. Bold, centred and huge at default tracking is the generic look, and so is 48px Geist with a grey second line on every product. **Hero headline: 72–112px at 1440** (the voice's own range; check_design fails under ${CALIBER.heroMinPx}px). Only calm sans may go to 56–64px, and only when the product leads the first screen: then pass \`specs.typeVoice: { id: "calm-sans", reason: "<why>" }\` to check_design. Pass \`specs.typeVoice\` with this voice's id either way.`,
+    `5. Type: use this brief's type voice (${look.type.name}: ${look.type.values}). Fonts for it: ${look.type.fonts}; other pairings picked for this brief: ${fontLines(brief, "product")}. Mono only for 10–12px uppercase labels, tabs and indices (01–09), unless the voice is mono display. Bold, centred and huge at default tracking is the generic look, and so is 48px Geist with a grey second line on every product. **Hero headline target: 72–112px at 1440** (or 56–64px for calm sans when the product leads the first screen).`,
     `6. Colour: ${look.palette.name}. ${look.palette.values} Use the accent big once, in the signature, and small everywhere else. Never a purple-to-blue gradient, and never indigo or violet as the signature. Structure with 1px hairlines at 6–10% alpha; lifted cards use a ring shadow. Words: hero ≤30, each section 25–60 (never over ${CALIBER.sectionWords}), no single block over ${CALIBER.wallWords} words outside an FAQ or legal text, about 300–450 in total.`,
-    `7. The first screen: ${look.hero.name}. ${look.hero.layout} A full nav (wordmark, 4–5 links, Log in, primary button). Two things make or break it. (A) **The signature visual: ${look.signature.name}**, built from the recipe above, in a text-free layer marked \`data-signature\` (aria-hidden; pointer-events none unless it reacts to the pointer) so check_design reads its glow, blur and loop as the declared signature, not slop. Build it at full strength: the recipe's own alphas and colours, no extra \`opacity\` on the layer or its parents, no mask that fades it to nothing. The gate measures it: it must change the colour of the ground by at least ${Math.round(CALIBER.signatureTint * 100)}% over at least ${Math.round(CALIBER.signatureCover * 100)}% of the first screen outside the text and the product (its strongest tenth by at least ${Math.round(CALIBER.signatureP90 * 100)}%: a faint wash fails), and at least ${CALIBER.signatureRecur} more \`data-signature\` elements below the hero must be just as visible. The first screen as a whole is the headline, a visual (product plus signature) over at least ${Math.round(CALIBER.firstScreenVisual * 100)}% of it, and never more than ${Math.round(CALIBER.firstScreenBlank * 100)}% blank ground. It must look made for this product, not a background: tie it to the product's world, one per page, then bring it back where the structure in step 8 says, transformed every time (a crop, a new colour, a detail, a new scale), never a copy. (B) The product, built like the reference does: a real app, not a sketch. That means the full shell (sidebar with 6–10 items, toolbar, tabs) and real density (10–20 rows, a chart with axes and values, a table, a detail panel) at 11–13px, with no empty area over 15% of the window at any moment of a loop, and at least 1000px wide at 1440 unless the hero is split or type-led, in which case it leads the next screen at that size. Stage it on the signature or the page ground, never white-on-white, and make it alive: depth layers that drift, or one part running as a coded loop with this product's real nouns and numbers. Then a static row of 5–6 customer logos drawn as simple SVG marks. Still banned: generic blobs (blurred circles behind nothing), purple-to-blue gradients, small cards floating on a photo. Wrap every drawn product window or phone in \`<figure>\` (or give it \`data-mock\`) so check_design judges its small UI text as an illustration, not body copy.`,
+    `7. The first screen: ${look.hero.name}. ${look.hero.layout} A full nav (wordmark, 4–5 links, Log in, primary button). Two things make or break it. (A) **The signature visual: ${look.signature.name}**, built from the recipe above, in a text-free layer (aria-hidden; pointer-events none unless it reacts to the pointer) built at full strength (no extra \`opacity\` on the layer or its parents, no mask that fades it to nothing). Aim for the first screen to have a real focal visual (product plus signature) covering at least ${Math.round(CALIBER.firstScreenVisual * 100)}% of the viewport and never more than ${Math.round(CALIBER.firstScreenBlank * 100)}% blank ground, then bring the signature back transformed (a crop, a new colour, a detail, a new scale) in ${CALIBER.signatureRecur}+ sections below. (B) The product, built like the reference does: a real app, not a sketch. That means the full shell (sidebar with 6–10 items, toolbar, tabs) and real density (10–20 rows, a chart with axes and values, a table, a detail panel) at 11–13px, with no empty area over 15% of the window at any moment of a loop, and at least 1000px wide at 1440 unless the hero is split or type-led, in which case it leads the next screen at that size. Stage it on the signature or the page ground, never white-on-white, and make it alive: depth layers that drift, or one part running as a coded loop with this product's real nouns and numbers. Then a static row of 5–6 customer logos drawn as simple SVG marks. Still banned: generic blobs (blurred circles behind nothing), purple-to-blue gradients, small cards floating on a photo. Wrap every drawn product window or phone in \`<figure>\` (or give it \`data-mock\`) so check_design judges its small UI text as an illustration, not body copy.`,
     `8. The sections: **${look.structure.name}**. ${look.structure.idea} Build these in order; don't fall back to hero, logos, statement, stepper, 4 tiles, quotes, CTA.`,
     ...structureLines(look),
-    `   Visual density: ${VISUAL_DENSITY_RULE} Aim for a visual (product panel, chart, figure, \`data-mock\` window, photo or signature return) over at least ${Math.round(CALIBER.sectionVisualAim * 100)}% of every section below the hero; check_design fails one under ${Math.round(CALIBER.sectionVisual * 100)}%. The visual moments below are recipes for this.`,
+    `   Visual density: ${VISUAL_DENSITY_RULE} Aim for a visual (product panel, chart, figure, \`data-mock\` window, photo or signature return) over at least ${Math.round(CALIBER.sectionVisualAim * 100)}% of every section below the hero (never under ${Math.round(CALIBER.sectionVisual * 100)}%). The visual moments below are recipes for this.`,
     `   Section integrity: no section with an empty band of ${CALIBER.emptyBandPx}px or more. Cards get a min-height of at least 160px and, in a flex row, an explicit min-width; keep their content in flow. Never a layout that only works mid-transition, such as a card that grows from \`flex: 1 1 0\` with absolutely placed children: a full-page capture shows it as a 2px strip.`,
-    "   Rhythm, checked by the gate: at least one section on a different ground (a full-bleed band in another tone or the inverse ground) and at least one full-bleed visual. A page that is hero, logos, three cards, quotes and CTA on one ground fails.",
+    "   Rhythm: include at least one section on a different ground (a full-bleed band in another tone or the inverse ground) and at least one full-bleed visual. A page that is hero, logos, three cards, quotes and CTA on one ground reads flat.",
     "   Each section shows the product doing one thing with real nouns and numbers. Feature cells hold a one-line live strip that wakes on hover or once in view. Carry one cheap recurring mark through most sections (page-edge guide lines with corner ticks, a hairline with a mono index, corner brackets). Section padding 80px on phones, 144px on desktop; container 1152–1280px; hero copy at most 672px wide. The full-bleed and ground-change sections are the page's rhythm: keep them.",
     `9. Motion plan. Write it down before building: each animated element, its trigger and its values. It must include the signature moving, the hero product moving, one live demo section, a once-only reveal on every section, and hover states on every card and button. Budget: 2–3 self-running loops on the whole page (the signature counts as one), never two in one viewport; everything else wakes on scroll, hover or the pointer. Copy values from these recipes: ${MOTION_RECIPES.map((r) => `${r.name} (${r.values})`).join(" · ")}. Every loop pauses off screen and shows its finished state under reduced motion. Never \`transition-all\`. Strip kit defaults: recolour any beam, shimmer or spotlight to neutral plus your accent.`,
     "10. End as the structure's closer says: the signature returning, transformed, behind the hero promise. The giant wordmark cropped by the footer is overused in builds.",
   ];
   const brandSteps = [
-    `5. Type is yours, never the reference's. Start from one of these pairings picked for this brief: ${fontLines(brief, "brand")}. Hero heading 72–128px at 1440 (check_design fails under ${CALIBER.heroMinPx}px): expressive at 96–128px, or 72–80px when the visual leads. Sans at 60px or more: line-height 0.9–1.1, tracking −0.02 to −0.05em; a serif keeps about 1.2. h2 is about half the hero.`,
+    `5. Type is yours, never the reference's. Start from one of these pairings picked for this brief: ${fontLines(brief, "brand")}. Hero heading target: 72–128px at 1440 (expressive at 96–128px, or 72–80px when the visual leads). Sans at 60px or more: line-height 0.9–1.1, tracking −0.02 to −0.05em; a serif keeps about 1.2. h2 is about half the hero.`,
     `6. Colour: one hue in 3–5 steps plus about 4 neutrals, taken from the product's own world (its materials, paperwork, place), with a line on where it comes from. The accent appears in about 3 places; any other colour lives inside imagery. Words: hero ≤30, each section 25–60, no block over ${CALIBER.wallWords} words outside an FAQ, about 160–450 on the whole page.`,
-    `7. Art direction before layout. (a) The recurring mark: one cheap, ownable device from the product's world, about 20 lines of CSS or SVG, used in at least 70% of sections. (b) The art moments: heavy art (a photo series, a drawn object, a cropped-huge product fragment) in the hero, one mid-page moment and the closer, all made one way, with only the subject changing. (c) The proof between them: the real product built in code. Mark the hero art and each return of the recurring mark with \`data-signature\`, at full strength (no extra opacity): check_design needs it visible on the first screen and at least ${CALIBER.signatureRecur} more times below, a visual in every section, one change of ground and one full-bleed section. Test it by hiding the logo: if the page could belong to any company in the category, the world is too weak.`,
+    `7. Art direction before layout. (a) The recurring mark: one cheap, ownable device from the product's world, about 20 lines of CSS or SVG, used in at least 70% of sections. (b) The art moments: heavy art (a photo series, a drawn object, a cropped-huge product fragment) in the hero, one mid-page moment and the closer, all made one way, with only the subject changing. (c) The proof between them: the real product built in code. Keep the hero art visible on the first screen and bring the recurring mark back at least ${CALIBER.signatureRecur} more times below, with a real visual in every section, one change of ground and one full-bleed section. Test it by hiding the logo: if the page could belong to any company in the category, the world is too weak.`,
     "8. The first screen: a full nav, a headline of at most 8 words, a subhead and two buttons, the hero art moment across at least half the screen, then a quiet proof strip. Photography must allow commercial use (Unsplash, Pexels): check the URL loads and credit it in an HTML comment. Never an AI-generated or illustrated person, or small cards floating on an image. Put something human or physical inside the product shot instead.",
     "9. Structure: one way to separate sections (1px hairlines, alternating bands, one shaped divider, or large rounded sheets), almost no shadows. Section padding from one token: 40–64px on phones, 96–128px on desktop. A 1200–1440px frame and a 700–760px reading column.",
     `10. Motion is part of the design here too: the hero art moves once (a slow reveal, a parallax at 0.4× scroll, or a small ambient drift of about 4px over 20s), every section reveals once, and cards and buttons have hover states. Recipes: ${MOTION_RECIPES.filter(
@@ -291,7 +294,7 @@ function landingPlan(
     ...(product ? ["", ...lookLines(look)] : []),
     ...(product ? productSteps : brandSteps),
     "11. Start from code, best source first. (a) A curated section with a cleaned extraction ('source ready' in `find_sections`): `get_section({ slug, includeSource: true })` and adapt that code instead of redrawing it. (b) Every standard part (tabs, table, chart, code block, command menu, carousel, accordion): `compare_components({ type })` → `get_component_source({ id })`. (c) Hand-write only what neither has, such as the signature and the visual moments.",
-    `12. Render desktop and phone, scroll the whole page and watch the motion play: is it alive but calm, does every loop pause off screen, is it distinct? Then the reference test: download the lead section image (\`imageUrl\` from get_section), screenshot your first screen at 1440×900, and look at them side by side. If yours is sparser, smaller, flatter or emptier than the reference (fewer rows, more blank space, no backdrop, a sketch where they show a real app), it reads as AI-made: fix it before anything else. Fix all that, then run \`check_design\` with \`pattern: "landing"\`, \`specs.typeVoice\`, and the section slugs you used as \`references\`. Run it again after every fix until it passes, caliber checks included (${CALIBER_CHECKS.map((c) => `\`${c}\``).join(", ")}): they are the landing gate. Never write an exception for a caliber check: check_design drops them and says so, so fix the page instead.`,
+    '12. Render desktop and phone, scroll the whole page and watch the motion play: is it alive but calm, does every loop pause off screen, is it distinct? Then the reference test: inspect the inline preview image from `get_section`, screenshot your first screen at 1440×900, and compare them side by side. If yours is sparser, smaller, flatter or emptier than the reference (fewer rows, more blank space, no backdrop, a sketch where they show a real app), it reads as AI-made: fix it before anything else. Fix all that, then run `check_design` with `pattern: "landing"`, `mode: "website"`, your committed `specs`, and the section slugs you used as `references` (checking `visual-appeal`, `focal-point`, `rhythm`, `image-scale`, `text-economy` and the anti-slop tells) until it passes.',
     "Avoid novelty themes (retro, 8-bit, pixel fonts, OS-window chrome, hand-drawn gimmicks) and the template look: a dark gradient with an italic-serif accent word, an eyebrow pill, three icon cards, purple-to-blue gradient blobs, a glow behind every card.",
     `These rules are measured from ${LANDING_CRAFT_SITES.length} shipped homepages and UI kits, read from their open-source code (${LANDING_CRAFT_SITES.map((x) => x.name).join(", ")}). The evidence for each is in this result's \`craft\` field.`,
     "",
@@ -594,7 +597,11 @@ export function registerSectionTools(
       }
       const images = args.includeImages
         ? await fetchInlineImages(
-            matched.map((s) => ({ allowedOrigin: siteUrl, paths: [s.card, s.image] })),
+            matched.map((s) => ({
+              label: `${s.site.name}: ${s.name} (\`${s.slug}\`)`,
+              allowedOrigin: siteUrl,
+              paths: [s.card, s.image],
+            })),
             { fetch: deps.fetch, maxCount: 4 },
           )
         : [];
@@ -643,10 +650,19 @@ export function registerSectionTools(
       const d = sectionDetail(s, siteUrl);
       const src = args.includeSource && s.extracted ? getSectionSource(s.extracted) : undefined;
       const images = args.includeImage
-        ? await fetchInlineImages([{ allowedOrigin: siteUrl, paths: [s.image, s.card] }], {
-            fetch: deps.fetch,
-            maxCount: 1,
-          })
+        ? await fetchInlineImages(
+            [
+              {
+                label: `${s.site.name}: ${s.name} (\`${s.slug}\`)`,
+                allowedOrigin: siteUrl,
+                paths: [s.image, s.card],
+              },
+            ],
+            {
+              fetch: deps.fetch,
+              maxCount: 1,
+            },
+          )
         : [];
       const lines = [
         `# ${s.name}`,

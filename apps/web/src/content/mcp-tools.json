@@ -682,7 +682,7 @@
         "name": "references",
         "type": "string[]",
         "required": false,
-        "description": "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`)."
+        "description": "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`), or curated landing section slugs from find_sections / get_section (e.g. `ghostty-terminal-hero`)."
       },
       {
         "name": "states",

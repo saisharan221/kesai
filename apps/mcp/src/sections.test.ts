@@ -73,11 +73,10 @@ describe("start_build", () => {
     expect(quiet.structuredContent.landingStyle).toBe("quiet");
     const text: string = quiet.content[0].text;
     expect(text.startsWith("The user asked for a **quiet** page")).toBe(true);
-    expect(text).toContain('landingStyle: "quiet"');
     expect(text).toContain("no walls of text");
   });
 
-  test("the landing plan asks for what the caliber gate checks", async () => {
+  test("the landing plan names real craft targets and registered check_design checks", async () => {
     const { call } = setup();
     for (const direction of ["product", "brand"]) {
       const res = await call("start_build", {
@@ -87,14 +86,15 @@ describe("start_build", () => {
       });
       const text: string = res.content[0].text;
       expect(text).toContain("72–");
-      expect(text).toContain("data-signature");
-      expect(text).toContain("full strength");
+      expect(text).toContain("`visual-appeal`");
+      expect(text).toContain("`focal-point`");
+      expect(text).toContain("`rhythm`");
+      expect(text).not.toContain("specs.typeVoice");
+      expect(text).not.toContain("Never write an exception for a caliber check");
       if (direction === "product") {
-        expect(text).toContain("specs.typeVoice");
+        expect(text).toContain("full strength");
         expect(text).toContain("at least 40% of every section");
         expect(text).toContain("min-height of at least 160px");
-        expect(text).toContain("Never write an exception for a caliber check");
-        expect(text).toContain("`hero-scale`");
       }
     }
   });
@@ -225,7 +225,6 @@ describe("start_build", () => {
     expect(text).toContain("## The look for this brief");
     expect(text).toContain(`Signature visual: ${look.signature.name}`);
     expect(text).toContain(look.signature.recipe);
-    expect(text).toContain("data-signature");
     expect(text).toContain(`Hero: ${look.hero.name}`);
     expect(text).toContain(`Type voice: ${look.type.name}`);
     // The old blanket ban is gone; the generic purple look stays banned.

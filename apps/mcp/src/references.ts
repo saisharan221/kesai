@@ -33,7 +33,12 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { type CatalogProvider, kesaiUrls, previewAssetUrl } from "./data.ts";
 import type { SiteConfig } from "./env.ts";
-import { fetchInlineImages, type InlineImageBlock } from "./inline-image.ts";
+import {
+  fetchInlineImages,
+  type InlineImageTarget,
+  inlineImageContent,
+  type LabeledInlineImage,
+} from "./inline-image.ts";
 import type { ReferenceRecord, SitesProvider } from "./sites.ts";
 
 export const REFERENCE_TOOL_NAMES = ["find_references"] as const;
@@ -375,17 +380,45 @@ function noteFor(
   return notes.length ? notes.join(" ") : null;
 }
 
-function sectionThemeHint(s: SectionRecord, requested?: ThemeFilter): "light" | "dark" {
+function hexLuminance(hex: string): number {
+  const clean = hex.replace(/^#/, "");
+  const full =
+    clean.length === 3
+      ? `${clean[0]}${clean[0]}${clean[1]}${clean[1]}${clean[2]}${clean[2]}`
+      : clean;
+  const n = Number.parseInt(full, 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+/** Estimate whether a curated section's ground is dark or light from its colour spec. */
+function sectionTheme(s: SectionRecord): "light" | "dark" | null {
   const colour = (s.specs.colour ?? s.specs.color ?? "").toLowerCase();
-  if (/\bdark\b|#0[0-9a-f]{5}|#1[0-9a-f]{5}|ink|black|charcoal/.test(colour)) return "dark";
-  if (/\blight\b|#f[0-9a-f]{5}|#e[0-9a-f]{5}|white|cream|paper/.test(colour)) return "light";
-  return requested === "dark" ? "dark" : "light";
+  const groundMatch =
+    /(?:ground|background|bg|page|canvas|surface)[^;,.]{0,40}?(#[0-9a-f]{3}(?:[0-9a-f]{3})?|\b(?:white|cream|paper|ivory|light|black|dark|ink|charcoal|obsidian|slate-9\d\d|zinc-9\d\d|neutral-9\d\d)\b)/i.exec(
+      colour,
+    );
+  const token = groundMatch?.[1]?.toLowerCase() ?? /#[0-9a-f]{6}|#[0-9a-f]{3}/i.exec(colour)?.[0];
+  if (token) {
+    if (token.startsWith("#")) return hexLuminance(token) < 0.42 ? "dark" : "light";
+    if (/white|cream|paper|ivory|light/.test(token)) return "light";
+    if (/black|dark|ink|charcoal|obsidian|9\d\d/.test(token)) return "dark";
+  }
+  if (/\blight(?:\s+ground|\s+page|\s+mode|\s+surface|\s+theme)?\b|\bwhite\b/.test(colour))
+    return "light";
+  if (/\bdark(?:\s+ground|\s+page|\s+mode|\s+surface|\s+theme)?\b|\bblack\b|\bink\b/.test(colour))
+    return "dark";
+  return null;
 }
 
 function sectionReferenceView(
   s: SectionRecord,
   q: ReferenceQuery,
   site: SiteConfig,
+  detectedTheme: "light" | "dark" | null,
+  relaxed: boolean,
 ): ReferenceView {
   const base = site.siteUrl.replace(/\/+$/, "");
   const specDigest = Object.entries(s.specs)
@@ -402,11 +435,11 @@ function sectionReferenceView(
     title: s.name,
     pattern: q.pattern,
     mode: "website",
-    theme: sectionThemeHint(s, q.theme),
+    ...(detectedTheme ? { theme: detectedTheme } : {}),
     imageUrl: `${base}${s.image}`,
     cardUrl: `${base}${s.card}`,
     whyItWorks: [s.whyItWorks, s.technique],
-    specs: { ...s.specs, ...(q.density ? { density: q.density } : {}), measured: "source" },
+    specs: { ...s.specs, measured: "source" },
     digest: specDigest || null,
     components: [],
     sourceUrl: s.site.url,
@@ -414,6 +447,7 @@ function sectionReferenceView(
     sectionKind: s.kind,
     extractability: s.extractability,
     sourceReady: Boolean(s.extracted),
+    ...(relaxed ? { relaxed: true } : {}),
   } as ReferenceView;
 }
 
@@ -426,28 +460,55 @@ export async function findReferences(
   references: ReferenceView[];
   note: string | null;
   exactCount: number;
-  imageTargets: { allowedOrigin: string; paths: string[] }[];
+  imageTargets: InlineImageTarget[];
 }> {
   const all = await provider.listReferences();
   const available = all.filter((r) => r.screen.patterns.includes(q.pattern)).length;
-  // When a landing query (or explicit section kind) has no approved site_screens yet, serve
-  // curated real landing-page sections from @cc/core/sections so landing queries never come back empty.
-  if (provider.configured && (q.section || (q.pattern === "landing" && available === 0))) {
+  // When a website/unspecified landing query (or explicit landing section filter) has no approved
+  // site_screens yet, serve curated landing-page sections from @cc/core/sections. Never bridge
+  // `mode: "platform"` into website landing sections.
+  const canBridgeLanding =
+    provider.configured &&
+    q.mode !== "platform" &&
+    q.pattern === "landing" &&
+    (Boolean(q.section) || available === 0);
+  if (canBridgeLanding) {
     const kind: SectionKind = q.section ?? "hero";
-    const themeQuery =
-      q.theme && q.theme !== "any" ? [q.query, q.theme].filter(Boolean).join(" ") : q.query;
-    const matched = findSections({ kind, query: themeQuery, limit: q.limit });
-    const totalKind = SECTIONS.filter((s) => s.kind === kind).length;
-    const references = matched.map((s) => sectionReferenceView(s, q, site));
+    const candidates = findSections({ kind, query: q.query, limit: SECTIONS.length });
+    const wantedTheme = q.theme && q.theme !== "any" ? q.theme : null;
+    const classified = candidates.map((s) => {
+      const theme = sectionTheme(s);
+      const exactTheme = !wantedTheme || theme === wantedTheme;
+      return { s, theme, exact: exactTheme };
+    });
+    const exactPool = classified.filter((c) => c.exact);
+    const relaxedPool = classified.filter((c) => !c.exact);
+    const chosen = [...exactPool, ...relaxedPool].slice(0, q.limit);
+    const references = chosen.map((c) => sectionReferenceView(c.s, q, site, c.theme, !c.exact));
     const kindLabel = SECTION_KIND_LABELS[kind].toLowerCase();
-    const note =
-      `Served from Kesai's curated landing-page sections library (${totalKind} ${kindLabel} sections, ${SECTIONS.length} total across shipped open-source sites). ` +
-      "Call `find_sections({ kind, query })` or `get_section({ slug })` for full specs, pinned source lines and cleaned code, or `start_build` for a full landing-page plan.";
+    const relaxedCount = chosen.filter((c) => !c.exact).length;
+    const noteParts = [
+      `Served from Kesai's curated landing-page sections library (${exactPool.length} exact ${wantedTheme ? `${wantedTheme} ` : ""}${kindLabel} section${exactPool.length === 1 ? "" : "s"}, ${SECTIONS.length} total across shipped open-source sites).`,
+    ];
+    if (relaxedCount > 0 && wantedTheme) {
+      noteParts.push(
+        `${chosen.length - relaxedCount} of ${chosen.length} match theme=${wantedTheme}; the remaining ${relaxedCount} are marked relaxed.`,
+      );
+    }
+    if (q.density) {
+      noteParts.push(
+        `Curated landing sections do not carry a density tag, so \`density=${q.density}\` was not filtered.`,
+      );
+    }
+    noteParts.push(
+      "Call `find_sections({ kind, query })` or `get_section({ slug })` for full specs, pinned source lines and cleaned code, or `start_build` for a full landing-page plan.",
+    );
     return {
       references,
-      note,
-      exactCount: totalKind,
-      imageTargets: matched.map((s) => ({
+      note: noteParts.join(" "),
+      exactCount: exactPool.length,
+      imageTargets: chosen.map(({ s }) => ({
+        label: `${s.site.name}: ${s.name} (\`${s.slug}\`)`,
         allowedOrigin: site.siteUrl,
         paths: [s.card, s.image],
       })),
@@ -456,9 +517,13 @@ export async function findReferences(
   const picked = pickReferences(all, q);
   const references = await Promise.all(picked.map((p) => referenceView(p, q, catalog, site)));
   const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
-  const imageTargets = references
+  const imageTargets: InlineImageTarget[] = references
     .filter((r) => typeof r.imageUrl === "string" && r.imageUrl.length > 0)
-    .map((r) => ({ allowedOrigin: site.previewOrigin, paths: [r.imageUrl as string] }));
+    .map((r) => ({
+      label: `${r.siteName}: ${r.title} (\`${r.site}/${r.screen}\`)`,
+      allowedOrigin: site.previewOrigin,
+      paths: [r.imageUrl as string],
+    }));
   return {
     references,
     note: noteFor(q, picked, available, covered),
@@ -505,7 +570,7 @@ function result(
   markdownText: string,
   data: Record<string, unknown>,
   configured: boolean,
-  images: readonly InlineImageBlock[] = [],
+  images: readonly LabeledInlineImage[] = [],
 ) {
   const payload = configured ? data : { ...data, dbConfigured: false, note: NOT_CONFIGURED };
   const text = configured ? markdownText : `${markdownText}\n\n> ${NOT_CONFIGURED}`;
@@ -513,7 +578,7 @@ function result(
     content: [
       { type: "text" as const, text },
       { type: "text" as const, text: JSON.stringify(payload) },
-      ...images,
+      ...inlineImageContent(images),
     ],
     structuredContent: payload,
   } satisfies CallToolResult;
@@ -586,6 +651,11 @@ export function registerReferences(
         if (args.section && !section) {
           return fail(`Unknown section kind "${args.section}". Use one of: ${sectionKindList}.`);
         }
+        if (section && (pattern !== "landing" || args.mode === "platform")) {
+          return fail(
+            '`section` only applies to `pattern: "landing"` (with `mode: "website"` or omitted). Call `find_sections({ kind })` directly for curated landing-page sections.',
+          );
+        }
         const q: ReferenceQuery = {
           pattern,
           mode: args.mode,
@@ -619,8 +689,10 @@ export function registerReferences(
       list: async () => {
         const all = await provider.listReferences();
         return {
-          resources: SCREEN_PATTERNS.filter((p) =>
-            all.some((r) => r.screen.patterns.includes(p)),
+          resources: SCREEN_PATTERNS.filter(
+            (p) =>
+              all.some((r) => r.screen.patterns.includes(p)) ||
+              (p === "landing" && provider.configured),
           ).map((p) => ({
             uri: `kesai://references/${p}`,
             name: `${PATTERN_LABELS[p]} references`,

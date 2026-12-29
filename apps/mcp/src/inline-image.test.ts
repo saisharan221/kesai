@@ -4,6 +4,7 @@ import {
   encodeBase64,
   fetchInlineImage,
   fetchInlineImages,
+  inlineImageContent,
   pinnedImageUrl,
 } from "./inline-image.ts";
 
@@ -90,9 +91,12 @@ describe("fetchInlineImage", () => {
     ).toBeNull();
   });
 
-  test("fetchInlineImages falls back to card thumbnail when full image is oversized", async () => {
+  test("fetchInlineImages falls back to card thumbnail and preserves label captions on partial failures", async () => {
     const mockFetch = (async (input: string | URL | Request) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.endsWith("missing.webp")) {
+        return new Response("Not found", { status: 404 });
+      }
       if (url.endsWith(".card.webp")) {
         return new Response(FAKE_WEBP, { status: 200 });
       }
@@ -102,6 +106,12 @@ describe("fetchInlineImage", () => {
     const blocks = await fetchInlineImages(
       [
         {
+          label: "Missing First",
+          allowedOrigin: "https://kesai.dev",
+          paths: ["/sections/missing.webp"],
+        },
+        {
+          label: "Ghostty Hero",
           allowedOrigin: "https://kesai.dev",
           paths: ["/sections/full.webp", "/sections/full.card.webp"],
         },
@@ -109,6 +119,12 @@ describe("fetchInlineImage", () => {
       { fetch: mockFetch, maxBytes: 100 },
     );
     expect(blocks).toHaveLength(1);
-    expect(blocks[0]?.mimeType).toBe("image/webp");
+    expect(blocks[0]?.label).toBe("Ghostty Hero");
+    expect(blocks[0]?.block.mimeType).toBe("image/webp");
+
+    const content = inlineImageContent(blocks);
+    expect(content).toHaveLength(2);
+    expect(content[0]).toEqual({ type: "text", text: "Preview: Ghostty Hero" });
+    expect(content[1]?.type).toBe("image");
   });
 });

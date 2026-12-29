@@ -1090,7 +1090,7 @@ export const TYPE_VOICES: readonly TypeVoice[] = [
     id: "calm-sans",
     name: "Calm sans",
     values:
-      '72–80px, weight 500–600 at −0.03 to −0.05em, line-height 1.0–1.05, a muted second line. Smaller (56–64px) only when the product leads the first screen: declare it with `specs.typeVoice: { id: "calm-sans", reason }` or check_design fails hero-scale.',
+      "72–80px, weight 500–600 at −0.03 to −0.05em, line-height 1.0–1.05, a muted second line. Smaller (56–64px) only when the product leads the first screen.",
     fonts: "Geist, Inter Tight, Onest, Host Grotesk",
     evidence: "Linear 64px/510/−0.022em, Attio 64px/600, Raycast 64px/600.",
   },
@@ -1345,7 +1345,7 @@ export const QUIET_RELAXED_CHECKS = [
 
 /** The plan note for a quiet landing (start_build `landingStyle: "quiet"`). */
 export const QUIET_LANDING_NOTE =
-  'The user asked for a **quiet** page (minimal, editorial or type-led), so the visual quantity rules relax: the signature, a visual in every section, the full-bleed band and a visual-heavy first screen become optional. Quality does not relax: the headline at display scale, one strong first-screen idea (the product, a big type moment or one image), no empty or collapsed sections, no walls of text, generous and deliberate spacing. Pass `landingStyle: "quiet"` to check_design so it grades the page this way. Only use this when the user asked for it.';
+  "The user asked for a **quiet** page (minimal, editorial or type-led), so the visual quantity targets relax: the signature, a visual in every section, the full-bleed band and a visual-heavy first screen become optional. Quality does not relax: the headline at display scale, one strong first-screen idea (the product, a big type moment or one image), no empty or collapsed sections, no walls of text, generous and deliberate spacing. If `check_design` warns on visual density or rhythm, keep it with an explicit exception citing the quiet brief. Only use this when the user asked for it.";
 
 export const CALIBER_CHECKS = [
   "hero-scale",
