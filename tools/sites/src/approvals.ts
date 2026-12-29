@@ -34,13 +34,19 @@ export interface Found {
   part: Part;
 }
 
-/** Every part that can be installed, by `<site>/<part>`, with its kit and verification attached. */
-export function installableParts(sites: readonly Site[] = loadTeardowns()): Map<string, Found> {
+/**
+ * Every part that can be installed, by `<site>/<part>`, with its kit and verification attached.
+ * Hidden ones only when asked for.
+ */
+export function installableParts(
+  sites: readonly Site[] = loadTeardowns(),
+  { hidden = false } = {},
+): Map<string, Found> {
   const found = new Map<string, Found>();
   for (const site of [...sites].sort((a, b) => a.position - b.position)) {
     for (const screen of site.screens) {
       for (const part of screen.parts) {
-        if (part.kit && part.status !== "hidden") {
+        if (part.kit && (hidden || part.status !== "hidden")) {
           found.set(`${site.slug}/${part.slug}`, { site, screen, part });
         }
       }

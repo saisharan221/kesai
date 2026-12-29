@@ -21,5 +21,5 @@ export const PART_NAMES: Record<string, string> = {
   "docmost/comment-thread": "Comment thread",
 };
 
-/** The scenes on the landing page's stage, in its order (the others are for local use). */
+/** The scenes on the landing page's stage, in its order ("brand" and "board" are further down). */
 export const STAGE_SCENES = ["analytics", "crm", "projects", "scheduling", "orders", "docs"];

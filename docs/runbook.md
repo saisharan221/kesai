@@ -65,11 +65,15 @@ other value means enabled. Pages keep serving the last published rows.
 
 **Takedown.** A product asks to be removed (or a screenshot shows something it shouldn't):
 
-1. Hide it now, without a deploy: `update app.sites set archived = true where slug = '<slug>';`
+1. Hide its pages now, without a deploy: `update app.sites set archived = true where slug = '<slug>';`
    Archived sites disappear from `/sites`, search, the sitemap, the "Seen in" strips and MCP.
    Publishing never un-archives a site, so this holds until someone clears it by hand.
-2. Make it permanent in git: set `"archived": true` in `tools/sites/content/<slug>/site.json`, or
-   delete the folder (the next publish then deletes its rows).
+2. Take the running parts and their code down too. They are static files in the web Worker, so the
+   database can't hide them: they stay up until a deploy without them. In one commit, set
+   `"archived": true` in `tools/sites/content/<slug>/site.json` (or delete the folder; the next publish
+   then deletes its rows), which removes them from `/demo` and `/r`. If the homepage or `/design`
+   shows the product (`PART_NAMES` in `tools/kits-demo/src/scenes/names.ts`, `RUN_PARTS` in
+   `apps/web/src/content/run.ts`), take those screens out as well. Merge.
 3. Delete the R2 prefix `sites/<slug>/`.
 
 To take one screen out of MCP `find_references` without removing it from `/sites`, set its

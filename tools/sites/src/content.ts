@@ -445,7 +445,10 @@ export function formatSite(site: Site): string {
 
 export function saveSite(site: Site, contentDir = CONTENT_DIR): void {
   const valid = parseSite(site, site.slug);
-  fs.writeFileSync(siteFile(site.slug, contentDir), formatSite(valid));
+  // Written next to it and moved into place, so nothing ever reads half a file.
+  const file = siteFile(site.slug, contentDir);
+  fs.writeFileSync(`${file}.tmp`, formatSite(valid));
+  fs.renameSync(`${file}.tmp`, file);
 }
 
 export interface ContentProblem {

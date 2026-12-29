@@ -28,18 +28,30 @@ import {
 import { cropMargin, cropRect } from "./build.ts";
 import { stateSourceFile } from "./content.ts";
 import { CACHE_DIR, CONTENT_DIR, flagValue, hasFlag, REPO_ROOT, SITES_DIR } from "./paths.ts";
+import { loadTeardowns } from "./records.ts";
 import page from "./review/index.html";
 
 const DEMO_DIR = path.join(REPO_ROOT, "tools/kits-demo");
 const DEMO_OUT = path.join(CACHE_DIR, "review-demo");
 /** What the running parts are built from; the rest of kits-demo/src is generated from it. */
 const DEMO_SOURCES = [
+  path.join(REPO_ROOT, "bun.lock"),
   path.join(REPO_ROOT, "tools/kits/items"),
   path.join(REPO_ROOT, "tools/kits/proof/app"),
-  path.join(DEMO_DIR, "scripts"),
-  path.join(DEMO_DIR, "src/part-app.tsx"),
-  path.join(DEMO_DIR, "src/base.css"),
-  path.join(DEMO_DIR, "src/parts.css"),
+  ...[
+    "index.html",
+    "vite.config.ts",
+    "scripts",
+    "src/base.css",
+    "src/components/ui",
+    "src/fonts.css",
+    "src/frame.ts",
+    "src/lib",
+    "src/main.tsx",
+    "src/part-app.tsx",
+    "src/parts.css",
+    "src/shadcn.css",
+  ].map((file) => path.join(DEMO_DIR, file)),
 ];
 
 /** When the newest file under these paths was changed. */
@@ -110,10 +122,16 @@ const picture = (data: Uint8Array<ArrayBuffer>, width: number, box?: unknown) =>
   });
 const missing = () => new Response("Not here", { status: 404 });
 
-export function createReview(ids: readonly string[], approvals = new Approvals()) {
-  let parts = installableParts();
-  /** What was decided since the start; a hidden part is no longer among the installable ones. */
-  const decided = new Map<string, QueueItem>();
+/** The parts as the files have them now, with the hidden ones: a part can be hidden here too. */
+const readParts = () => installableParts(loadTeardowns(), { hidden: true });
+
+export function createReview(
+  ids: readonly string[],
+  approvals = new Approvals(),
+  read: () => Map<string, Found> = readParts,
+) {
+  // Read again when the page loads and after a decision, so an edit to a file shows as well.
+  let parts = read();
 
   const json = (data: unknown, status = 200) => Response.json(data, { status });
   const get = (id: string): Found => {
@@ -121,7 +139,12 @@ export function createReview(ids: readonly string[], approvals = new Approvals()
     if (!found || !ids.includes(id)) throw new Refused([`${id} is not in this list.`]);
     return found;
   };
-  const queue = () => ids.map((id) => decided.get(id) ?? queueItem(id, get(id)));
+  /** Without the parts whose record went away since the start. */
+  const queue = (): QueueItem[] =>
+    ids.flatMap((id) => {
+      const found = parts.get(id);
+      return found ? [queueItem(id, found)] : [];
+    });
 
   return {
     async fetch(req: Request): Promise<Response> {
@@ -136,17 +159,16 @@ export function createReview(ids: readonly string[], approvals = new Approvals()
           if (!parsed.success) throw new Refused(parsed.error.issues.map((i) => i.message));
           get(parsed.data.id);
           const item = await approvals.decide(parsed.data);
-          decided.set(item.id, item);
+          parts = read();
           return json({ item, queue: queue() });
         }
         if (req.method !== "GET") return missing();
         if (url.pathname === "/api/queue") {
-          // Asked for when the page loads: pick up what was changed in the files meanwhile.
-          parts = new Map([...parts, ...installableParts()]);
+          parts = read();
           return json(queue());
         }
         if (url.pathname === "/api/part") {
-          return json({ ...evidence(id, get(id)), ...decided.get(id) });
+          return json(evidence(id, get(id)));
         }
         if (url.pathname === "/picture") {
           const found = get(id);

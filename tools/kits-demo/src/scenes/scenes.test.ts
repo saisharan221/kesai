@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { loadKits } from "@cc/kits-tool/manifest";
 import { THEMES } from "./brand-themes.ts";
 import { BRANDS } from "./brands.ts";
@@ -31,6 +33,22 @@ test("the contrast sum is right at both ends", () => {
 test("every named part is a kit in the repo", () => {
   const kits = new Set(loadKits().map((k) => `${k.manifest.site}/${k.manifest.part}`));
   expect(Object.keys(PART_NAMES).filter((id) => !kits.has(id))).toEqual([]);
+});
+
+test("the screens use no part that isn't named", () => {
+  const files = new Set(
+    loadKits()
+      .filter((k) => `${k.manifest.site}/${k.manifest.part}` in PART_NAMES)
+      .flatMap((k) => k.manifest.files.map((f) => path.basename(f.path).replace(/\.tsx?$/, ""))),
+  );
+  const used = readdirSync(import.meta.dir)
+    .filter((f) => f.endsWith(".tsx"))
+    .flatMap((f) => [
+      ...readFileSync(path.join(import.meta.dir, f), "utf8").matchAll(/"@\/components\/([\w-]+)"/g),
+    ])
+    .map((m) => m[1] as string);
+  expect(used.length).toBeGreaterThan(10);
+  expect(used.filter((name) => !files.has(name))).toEqual([]);
 });
 
 test("each made-up business keeps its text readable, on the page and in both themes", () => {

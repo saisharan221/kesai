@@ -132,6 +132,23 @@ describe("the local page", () => {
       }),
     );
 
+  it("shows what the files say, not what was decided before", async () => {
+    const status = (to: "draft" | "approved" | "hidden") => {
+      const found = parts.get(ID);
+      if (!found) throw new Error(`${ID} is gone`);
+      return new Map([[ID, { ...found, part: { ...found.part, status: to } }]]);
+    };
+    let now = status("draft");
+    const page = createReview([ID], new Approvals(), () => now);
+    const queue = async () =>
+      (await page.fetch(new Request("http://localhost:3425/api/queue"))).json();
+    expect(await queue()).toMatchObject([{ id: ID, status: "draft" }]);
+    now = status("hidden");
+    expect(await queue()).toMatchObject([{ id: ID, status: "hidden" }]);
+    now = new Map();
+    expect(await queue()).toEqual([]);
+  });
+
   it("takes decisions only from itself", async () => {
     const type = { "content-type": "application/json" };
     expect((await post({ ...type, origin: "https://example.com" })).status).toBe(404);

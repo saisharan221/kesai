@@ -9,13 +9,12 @@ export interface SceneProps {
 
 type SceneModule = { default: (props: SceneProps) => JSX.Element };
 
-/** Full product screens built from the kits, for the landing page. Each loads on demand. */
+/** The landing page's product screens, built from the parts. Each loads on demand. */
 export const SCENES: Record<string, () => Promise<SceneModule>> = {
   analytics: () => import("./analytics"),
   crm: () => import("./crm"),
   projects: () => import("./projects"),
   scheduling: () => import("./scheduling"),
-  booking: () => import("./booking"),
   orders: () => import("./orders"),
   docs: () => import("./docs"),
   brand: () => import("./brand"),
