@@ -13,8 +13,8 @@ import {
   benchShotPhone,
   buildSrc,
 } from "../../content/design-bench.ts";
-import { HeroAgent } from "../landing/HeroAgent.tsx";
-import { tabKeys, useCopied } from "../landing/mcp-ui.ts";
+import { ConnectBar } from "../ConnectBar.tsx";
+import { tabKeys, useCopied } from "../mcp-ui.ts";
 import { LiveBuild } from "./LiveBuild.tsx";
 
 const ASK = "Build the analytics dashboard. Make it not look AI-generated.";
@@ -44,14 +44,7 @@ export function DesignHero({ checkCount }: { checkCount: number }) {
             An MCP for Claude Code, Cursor and Codex: real product references, matching components
             and {checkCount} checks on the rendered page. Free.
           </p>
-          <HeroAgent
-            title="Add it to your agent."
-            note="Free sign-in, no API key."
-            more={null}
-            reveal={false}
-            frosted={false}
-            className="mt-8"
-          />
+          <ConnectBar placement="design" className="mt-8" />
           <p className="mt-4 text-meta leading-relaxed text-fg-muted">
             Then ask: <q className="text-fg">{ASK}</q>{" "}
             <button

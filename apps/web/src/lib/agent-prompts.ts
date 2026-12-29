@@ -25,6 +25,16 @@ export function withOnboardingFallback(prompt: string, cfg: PromptSiteConfig): s
   return `${prompt.trimEnd()}\n\n${connectFallback(cfg)}`;
 }
 
+/** A rule for AGENTS.md or CLAUDE.md, so an agent uses Kesai without being asked. */
+export const AGENTS_RULE = [
+  "## UI (Kesai MCP)",
+  "Before building or changing a screen, call `get_design_playbook`, study what",
+  "`find_references` returns, and install the parts that fit instead of writing",
+  "them. Finish with `check_design` on the rendered page. Before adding a UI",
+  "library or a common component, use `compare_components` (measured gzip size,",
+  "headless primitives, licence), then `get_component_source`.",
+].join("\n");
+
 /** Hero & #mcp onboarding prompt: connects the remote MCP server, installs the skill, and verifies. */
 export function agentOnboardingPrompt(cfg: PromptSiteConfig): string {
   const llmsUrl = `${baseSiteUrl(cfg.siteUrl)}/llms.txt`;
@@ -33,7 +43,7 @@ export function agentOnboardingPrompt(cfg: PromptSiteConfig): string {
     `Read ${llmsUrl} and set up Kesai for this project:`,
     `1. Connect the remote Kesai MCP server (${cfg.mcpUrl}, Streamable HTTP, free OAuth sign-in) for my current coding agent.`,
     `2. Install the Kesai design skill (npx skills add ${repo}).`,
-    "3. Verify the connection by calling list_libraries and tell me when it's ready.",
+    '3. Check it works by calling find_references with the pattern "dashboard", then ask me which screen to build first.',
   ].join("\n");
 }
 

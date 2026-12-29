@@ -8,7 +8,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { DesignReference } from "../../lib/sites.server.ts";
 import { captureDate } from "../../lib/sites.ts";
-import { tabKeys } from "../landing/mcp-ui.ts";
+import { tabKeys } from "../mcp-ui.ts";
 import { Palette } from "../sites/ScreenNotes.tsx";
 import { RefMark, Shot, specLines } from "./refs.tsx";
 

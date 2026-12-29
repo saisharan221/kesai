@@ -1,6 +1,7 @@
 // Kesai MCP docs: one Markdown page per task. Rendered at /docs/<slug> and served raw at
 // /docs/<slug>.md for agents. Fenced code blocks (```lang) get a copy button on the page.
 // The tool reference (/docs/tools) is generated from the server; see apps/mcp/src/tool-docs.ts.
+import { AGENTS_RULE } from "../lib/agent-prompts.ts";
 
 export type DocGroup = "Start" | "Connect" | "Use";
 
@@ -16,6 +17,8 @@ export interface DocPage {
 export interface DocContext {
   mcpUrl: string;
   siteUrl: string;
+  /** How many product parts can be installed today: the docs only offer them when there are some. */
+  parts: number;
 }
 
 const fence = (lang: string, code: string) => `\`\`\`${lang}\n${code}\n\`\`\``;
@@ -36,7 +39,7 @@ function client(opts: {
       [
         opts.steps(ctx),
         "## Check it works",
-        `Ask your agent: _"Use Kesai to compare date pickers."_ It should call \`compare_components\` and return previews. If it can't see the tools, see [Troubleshooting](/docs/troubleshooting).`,
+        `Ask your agent: _"Use Kesai to show me how real products lay out a dashboard."_ It should call \`find_references\` and return screenshots. If it can't see the tools, see [Troubleshooting](/docs/troubleshooting).`,
       ].join("\n\n"),
   };
 }
@@ -46,21 +49,31 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "quickstart",
     group: "Start",
     title: "Quickstart",
-    summary: "Connect Kesai to your coding agent and run your first comparison.",
-    body: ({ mcpUrl }) =>
+    summary: "Connect Kesai to your coding agent and build your first screen.",
+    body: ({ mcpUrl, parts }) =>
       [
-        `Kesai is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP). Your agent gets the Kesai catalog, real product teardowns and the design workflow as tools. Sign-in is a free Kesai account over OAuth; no snippet ever carries a key.`,
-        "## 1. Add the server",
+        `Kesai gives your coding agent real product UI to build with: screens to study${parts > 0 ? ", parts to install" : ""}, open-source components to compare, and checks on the page it built. It is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP). Sign-in is a free Kesai account over OAuth, so no snippet ever carries a key.`,
+        "## Add the server",
         "Pick your client in the sidebar. For Claude Code it is one command:",
         fence("bash", `claude mcp add --transport http kesai ${mcpUrl}`),
-        "## 2. Sign in",
+        "## Sign in",
         "The first call opens Kesai sign-in in your browser. Approve it and the client stores the token. See [Sign-in and OAuth](/docs/auth).",
-        "## 3. Ask for something real",
+        "## Build a screen",
+        "Ask for the screen the way you normally would.",
         [
-          '- _"Find me an accessible date range picker under 10 KB."_ → `search_components`',
-          '- _"Compare comboboxes across libraries."_ → `compare_components`',
-          '- _"Redesign this settings page."_ → `get_design_playbook`, `find_references`, then `check_design` on the result',
+          '- _"Build the bookings page for our app."_ The agent reads the playbook (`get_design_playbook`), studies real screens (`find_references`) and checks the page it built (`check_design`).',
+          ...(parts > 0
+            ? [
+                '- _"Add a command menu like Twenty\'s."_ It finds the part (`find_teardown`) and installs its code (`get_build_kit`).',
+              ]
+            : []),
+          '- _"Find an accessible date range picker under 10 KB."_ It searches the catalogue (`search_components`) and compares what it finds (`compare_components`).',
         ].join("\n"),
+        "## Make it a habit",
+        "An agent only uses the tools it is told about. Add this to `AGENTS.md` or `CLAUDE.md`:",
+        fence("markdown", AGENTS_RULE),
+        "Or install the skill, which teaches any agent the same steps:",
+        fence("bash", "npx skills add saisharan221/kesai"),
         "Every tool and parameter is in the [tool reference](/docs/tools).",
       ].join("\n\n"),
   },

@@ -1,17 +1,12 @@
 import { button } from "@cc/ui";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/tanstack-react-start";
+import { Show, SignInButton, UserButton } from "@clerk/tanstack-react-start";
 
 /**
- * Log-in / sign-up / account controls. Renders nothing unless Clerk is fully configured, so no
- * Clerk component (or hook) ever runs outside `<ClerkProvider>`.
+ * Log in, or the signed-in person's account. Signing up is one link away in the log-in dialog, and
+ * happens by itself when someone connects an agent. Renders nothing unless Clerk is fully
+ * configured, so no Clerk component (or hook) ever runs outside `<ClerkProvider>`.
  */
-export function AuthControls({
-  clerkEnabled,
-  compact = false,
-}: {
-  clerkEnabled: boolean;
-  compact?: boolean;
-}) {
+export function AuthControls({ clerkEnabled }: { clerkEnabled: boolean }) {
   if (!clerkEnabled) return null;
   return (
     <>
@@ -19,20 +14,11 @@ export function AuthControls({
         <UserButton />
       </Show>
       <Show when="signed-out">
-        <div className="flex items-center gap-1.5">
-          <SignInButton mode="modal">
-            <button type="button" className={button("outline", "sm", "h-9 px-4")}>
-              Log in
-            </button>
-          </SignInButton>
-          {!compact && (
-            <SignUpButton mode="modal">
-              <button type="button" className={button("primary", "sm", "h-9 px-4")}>
-                Sign up
-              </button>
-            </SignUpButton>
-          )}
-        </div>
+        <SignInButton mode="modal">
+          <button type="button" className={button("outline", "sm", "h-9 px-4")}>
+            Log in
+          </button>
+        </SignInButton>
       </Show>
     </>
   );

@@ -3,7 +3,7 @@
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { DOGFOOD } from "../../content/design-bench.ts";
-import { HeroAgent } from "../landing/HeroAgent.tsx";
+import { ConnectBar } from "../ConnectBar.tsx";
 
 export function Closing({ githubRepo }: { githubRepo: string }) {
   const links = [
@@ -22,14 +22,7 @@ export function Closing({ githubRepo }: { githubRepo: string }) {
           <p className="mt-6 max-w-md text-lg leading-relaxed text-fg-muted">
             Checked at {DOGFOOD.viewports}, light and dark, on {DOGFOOD.date}.
           </p>
-          <HeroAgent
-            title="Add it to your agent."
-            note="Free sign-in, no API key."
-            more={null}
-            reveal={false}
-            frosted={false}
-            className="mt-10"
-          />
+          <ConnectBar placement="design" className="mt-10 max-w-xl" />
           <nav aria-label="More about the MCP" className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
             {links.map((l) =>
               l.internal ? (

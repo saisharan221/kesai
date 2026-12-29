@@ -2,13 +2,12 @@ import { THEME_COLOR } from "@cc/ui";
 import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
 import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
 import { ConsentBanner } from "../components/ConsentBanner.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { Header, RouteProgress, usePathname } from "../components/Header.tsx";
-import { isPlatformPath } from "../components/Rail.tsx";
 import { ShortlistTray } from "../components/ShortlistTray.tsx";
 import { THEME_BOOT_SCRIPT } from "../components/ThemeToggle.tsx";
 import { Toaster } from "../components/Toaster.tsx";
@@ -19,6 +18,7 @@ import {
   type ConsentRecord,
   hasAnalyticsConsent,
 } from "../lib/consent.ts";
+import { isPlatformPath, type NavFlags } from "../lib/nav.ts";
 import {
   onPostHogReady,
   POSTHOG_OPTIONS,
@@ -202,7 +202,9 @@ function PostHogIdentity() {
 function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEnabled: boolean }) {
   const { chrome, navTypes, libraryFacets } = Route.useLoaderData();
   const platform = isPlatformPath(usePathname());
-  const cmsEnabled = Boolean(chrome.cmsOrigin);
+  const blog = Boolean(chrome.cmsOrigin);
+  const teardowns = chrome.teardownCount > 0;
+  const flags = useMemo<NavFlags>(() => ({ blog, teardowns }), [blog, teardowns]);
   useEffect(() => registerWebMcpTools(), []);
   return (
     // The theme boot script sets data-theme before hydration.
@@ -233,12 +235,12 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
           // The platform is an app: on desktop a full-height sidebar replaces the header and the
           // page uses the full width. Phones keep the header and its drawer.
           <div className="app-shell flex min-h-dvh flex-col">
-            <Header clerkEnabled={clerkEnabled} cmsEnabled={cmsEnabled} className="lg:hidden" />
+            <Header clerkEnabled={clerkEnabled} flags={flags} className="lg:hidden" />
             <AppSidebar
               types={navTypes}
               facets={libraryFacets}
               clerkEnabled={clerkEnabled}
-              cmsEnabled={cmsEnabled}
+              flags={flags}
             />
             {/* No footer on desktop, so the page itself keeps room below its last section. */}
             <main id="main" className="flex-1 lg:pb-32">
@@ -251,14 +253,14 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
         ) : (
           // The website (landing, about): the header and footer.
           <div className="flex min-h-dvh flex-col">
-            <Header clerkEnabled={clerkEnabled} cmsEnabled={cmsEnabled} />
+            <Header clerkEnabled={clerkEnabled} flags={flags} />
             <main id="main" className="flex-1">
               {children}
             </main>
             <Footer data={chrome} />
           </div>
         )}
-        <CommandMenu cmsEnabled={cmsEnabled} />
+        <CommandMenu flags={flags} />
         <ConsentBanner platform={platform} />
         <ShortlistTray />
         <Toaster />

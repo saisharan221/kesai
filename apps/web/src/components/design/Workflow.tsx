@@ -7,7 +7,7 @@ import { cn } from "@cc/ui";
 import { type ReactNode, useState } from "react";
 import { BENCH } from "../../content/design-bench.ts";
 import type { DesignReference } from "../../lib/sites.server.ts";
-import { tabKeys } from "../landing/mcp-ui.ts";
+import { tabKeys } from "../mcp-ui.ts";
 import { RefMark, Shot, specLines } from "./refs.tsx";
 
 type StepId = "brief" | "references" | "specs" | "components" | "check" | "fix";

@@ -8,6 +8,7 @@ import { cn, Icon, type IconName, kbd } from "@cc/ui";
 import { useRouter } from "@tanstack/react-router";
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SearchHit, SearchKind } from "../lib/catalog.server.ts";
+import { hasPage, type NavFlags, type NavKey } from "../lib/nav.ts";
 import { recents } from "../lib/store.ts";
 import { SiteLogo } from "./sites/SiteLogo.tsx";
 
@@ -36,7 +37,7 @@ const GROUP_LABEL: Record<GroupKey, (searching: boolean) => string> = {
   compare: () => "Comparisons",
   library: () => "Libraries",
   component: () => "Components",
-  site: () => "Sites",
+  site: () => "Teardowns",
   nav: (searching) => (searching ? "Pages" : "Quick navigation"),
   all: () => "",
 };
@@ -82,6 +83,46 @@ const POPULAR: Hit[] = (
 
 const QUICK_NAV: Hit[] = [
   {
+    id: "nav:mcp",
+    group: "nav",
+    title: "Connect your agent",
+    sub: "Add Kesai to Claude Code, Cursor, Codex and more",
+    url: "/#mcp",
+    icon: "terminal",
+    badge: "MCP",
+    keywords: "ai agent claude cursor codex mcp server install oauth skill model context protocol",
+  },
+  {
+    id: "nav:design",
+    group: "nav",
+    title: "How it works",
+    sub: "What your agent does with Kesai",
+    url: "/design",
+    icon: "eye",
+    badge: "Page",
+    keywords: "design workflow references playbook check_design ai slop not ai looking",
+  },
+  {
+    id: "nav:docs",
+    group: "nav",
+    title: "Docs",
+    sub: "Setup, every tool, troubleshooting",
+    url: "/docs",
+    icon: "book",
+    badge: "Page",
+    keywords: "documentation quickstart mcp tools reference troubleshooting auth",
+  },
+  {
+    id: "nav:sites",
+    group: "nav",
+    title: "Teardowns",
+    sub: "Real product UI, part by part",
+    url: "/sites",
+    icon: "desktop",
+    badge: "Site",
+    keywords: "teardown real products twenty cal.com umami plane medusa docmost parts install",
+  },
+  {
     id: "nav:compare",
     group: "nav",
     title: "Compare components",
@@ -112,45 +153,15 @@ const QUICK_NAV: Hit[] = [
     keywords: "directory design systems",
   },
   {
-    id: "nav:sites",
-    group: "nav",
-    title: "Teardowns",
-    sub: "Real product UI, taken apart",
-    url: "/sites",
-    icon: "desktop",
-    badge: "Site",
-    keywords: "teardown real products grafana gitlab plausible built with",
-  },
-  {
-    id: "nav:design",
-    group: "nav",
-    title: "Design workflow",
-    sub: "References, tells and check_design for your agent",
-    url: "/design",
-    icon: "eye",
-    badge: "MCP",
-    keywords: "ai slop generated design playbook check_design tells references not ai looking",
-  },
-  {
     id: "nav:tells",
     group: "nav",
-    title: "Tells of AI-generated UI",
-    sub: `${TELLS.length} patterns, each with the AI default and the fix`,
+    title: "AI slop signs",
+    sub: `${TELLS.length} of them, each beside its fix`,
     url: "/design/tells",
-    icon: "eye",
+    icon: "check",
     badge: "Page",
     keywords:
       "ai slop tells catalogue dots accent stripe eyebrow icon tiles gradient generated ui examples",
-  },
-  {
-    id: "nav:mcp",
-    group: "nav",
-    title: "Connect MCP (OAuth 2.1)",
-    sub: "Use Kesai from Claude, Cursor and other agents",
-    url: "/#mcp",
-    icon: "terminal",
-    badge: "MCP",
-    keywords: "ai agent claude cursor oauth model context protocol",
   },
   {
     id: "nav:blog",
@@ -211,12 +222,12 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
 }
 
-/** Pages offered in ⌘K: the blog entry only exists when a CMS is configured. */
-function quickNav(cmsEnabled: boolean): Hit[] {
-  return cmsEnabled ? QUICK_NAV : QUICK_NAV.filter((h) => h.id !== "nav:blog");
+/** Pages offered in ⌘K: only the ones this deployment has. */
+function quickNav(flags: NavFlags): Hit[] {
+  return QUICK_NAV.filter((h) => hasPage(h.id.replace("nav:", "") as NavKey, flags));
 }
 
-export function CommandMenu({ cmsEnabled = false }: { cmsEnabled?: boolean }) {
+export function CommandMenu({ flags }: { flags: NavFlags }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -327,7 +338,7 @@ export function CommandMenu({ cmsEnabled = false }: { cmsEnabled?: boolean }) {
           }),
         ),
         ...POPULAR,
-        ...quickNav(cmsEnabled),
+        ...quickNav(flags),
       ];
     } else {
       order = SEARCH_ORDER;
@@ -337,7 +348,7 @@ export function CommandMenu({ cmsEnabled = false }: { cmsEnabled?: boolean }) {
       const localCompare = POPULAR.filter((h) => matches(h, q) && !seen.has(h.url)).map(
         (h): Hit => ({ ...h, group: "compare" }),
       );
-      const pages = quickNav(cmsEnabled).filter((h) => matches(h, q));
+      const pages = quickNav(flags).filter((h) => matches(h, q));
       const term = query.trim();
       const all: Hit = {
         id: "all:search",
@@ -351,7 +362,7 @@ export function CommandMenu({ cmsEnabled = false }: { cmsEnabled?: boolean }) {
     return order
       .map((group) => ({ group, hits: hits.filter((h) => h.group === group) }))
       .filter((g) => g.hits.length);
-  }, [q, query, results, recentTerms, cmsEnabled]);
+  }, [q, query, results, recentTerms, flags]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.hits), [groups]);
   /** Rows that are actual matches (everything but the "See all results" row). */

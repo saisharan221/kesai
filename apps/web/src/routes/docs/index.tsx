@@ -12,7 +12,7 @@ export const Route = createFileRoute("/docs/")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "Kesai MCP docs",
-      description: `Connect the ${site.SITE_NAME} MCP server to Claude Code, Cursor, Antigravity, Kiro, OpenCode and more, sign in, and use every tool.`,
+      description: `Connect ${site.SITE_NAME} to Claude Code, Cursor, Codex, VS Code, Antigravity, Kiro or OpenCode, then build your first screen from real product UI.`,
       path: "/docs",
     }),
   component: () => (page ? <DocPageView page={page} /> : null),

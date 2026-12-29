@@ -21,7 +21,7 @@ describe("agent-prompts", () => {
     expect(prompt).not.toContain("kesai.dev//llms.txt");
     expect(prompt).toContain(CFG.mcpUrl);
     expect(prompt).toContain("npx skills add saisharan221/kesai");
-    expect(prompt).toContain("list_libraries");
+    expect(prompt).toContain("find_references");
     expect(prompt.toLowerCase()).not.toMatch(/bearer|authorization/);
   });
 

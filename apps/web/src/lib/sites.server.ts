@@ -23,6 +23,7 @@ import {
   eq,
   ilike,
   inArray,
+  isNotNull,
   libraries,
   or,
   previews,
@@ -66,6 +67,11 @@ const sitePageCache = new TtlCache<SitePage | null>({
 const seenInCache = new TtlCache<SeenInPart[]>({
   ttlMs: SITES_TTL_MS,
   maxEntries: 64,
+});
+const teardownCountCache = new TtlCache<number>({
+  ttlMs: SITES_TTL_MS,
+  maxEntries: 1,
+  shouldCache: (n) => n > 0,
 });
 const sitesSitemapCache = new TtlCache<{ path: string; lastmod: string | null }[]>({
   ttlMs: SITES_SITEMAP_TTL_MS,
@@ -549,6 +555,31 @@ export async function listSites(): Promise<SitesGallery> {
     sites: [...live.sites, ...local.sites.filter((s) => !have.has(s.slug))],
     parts: [...live.parts, ...local.parts.filter((p) => !have.has(p.site))],
   };
+}
+
+/** Products with at least one published part: every page's menus link Teardowns only then. */
+export async function countTeardowns(): Promise<number> {
+  const live = isDbConfigured()
+    ? await teardownCountCache.getOrLoad("count", () =>
+        safe("countTeardowns", 0, async (db) => {
+          const [row] = await db
+            .select({ n: sql<number>`count(distinct ${siteParts.siteSlug})::int` })
+            .from(siteParts)
+            .innerJoin(sites, eq(siteParts.siteSlug, sites.slug))
+            .where(
+              and(
+                eq(siteParts.status, "approved"),
+                eq(siteParts.legacy, false),
+                isNotNull(siteParts.crop),
+                eq(sites.archived, false),
+                eq(sites.legacy, false),
+              ),
+            );
+          return row?.n ?? 0;
+        }),
+      )
+    : 0;
+  return LOCAL_ON ? Math.max(live, (await localGallery()).sites.length) : live;
 }
 
 /** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */

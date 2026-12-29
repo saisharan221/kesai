@@ -11,10 +11,10 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { componentParams } from "../components/landing/primitives.tsx";
 import { SiteLogo } from "../components/sites/SiteLogo.tsx";
 import { fetchSearchResults } from "../lib/catalog.functions.ts";
 import type { SearchHit } from "../lib/catalog.server.ts";
+import { componentParams } from "../lib/preview-id.ts";
 import { seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { recents } from "../lib/store.ts";

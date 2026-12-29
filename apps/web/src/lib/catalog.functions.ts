@@ -10,7 +10,6 @@ import {
   getCompareHubData,
   getComponentDetail,
   getComponentTypePageData,
-  getLandingData,
   getLibraryDetail,
   getLibraryFacets,
   getOverviewStats,
@@ -26,6 +25,7 @@ import { isDbConfigured } from "./db.server.ts";
 import { getClerkPublishableKey, serverEnv } from "./env.server.ts";
 import { getComparisonPageForRoute } from "./indexing.server.ts";
 import { previewIdsInput } from "./schemas.ts";
+import { countTeardowns } from "./sites.server.ts";
 
 const slugSchema = z.string().trim().min(1).max(200);
 
@@ -83,14 +83,18 @@ export interface ChromeData extends ChromeSummary {
   githubRepo: string;
   /** Where the blog lives, when a CMS is configured; null hides blog links. */
   cmsOrigin: string | null;
+  /** Products with published parts; 0 hides links to Teardowns. */
+  teardownCount: number;
 }
 
 /** Header, rail and footer data (counts, popular comparisons, top libraries). */
 export const fetchChromeSummary = createServerFn({ method: "GET" }).handler(
   async (): Promise<ChromeData> => {
     const env = serverEnv();
+    const [summary, teardownCount] = await Promise.all([getChromeSummary(), countTeardowns()]);
     return {
-      ...(await getChromeSummary()),
+      ...summary,
+      teardownCount,
       githubRepo: env.GITHUB_REPO,
       cmsOrigin:
         env.CMS_ORIGIN ??
@@ -99,24 +103,20 @@ export const fetchChromeSummary = createServerFn({ method: "GET" }).handler(
   },
 );
 
-export const fetchLandingData = createServerFn({ method: "GET" }).handler(async () => ({
-  ...(await getLandingData()),
-  dbConfigured: isDbConfigured(),
-}));
-
 export const fetchCompareHub = createServerFn({ method: "GET" }).handler(async () => ({
   dbConfigured: isDbConfigured(),
   sets: await getCompareHubData(),
 }));
 
-/** Root shell payload (auth key, chrome summary, sidebar nav, library facets) in one RPC + one DB call. */
+/** Root shell payload (auth key, chrome summary, sidebar nav, library facets) in one RPC. */
 export const fetchRootShell = createServerFn({ method: "GET" }).handler(async () => {
   const env = serverEnv();
-  const shell = await getRootShellData();
+  const [shell, teardownCount] = await Promise.all([getRootShellData(), countTeardowns()]);
   return {
     clerkPublishableKey: getClerkPublishableKey(env),
     chrome: {
       ...shell.chrome,
+      teardownCount,
       githubRepo: env.GITHUB_REPO,
       cmsOrigin:
         env.CMS_ORIGIN ??

@@ -1,11 +1,10 @@
-// Small drawn previews for the header menus: one scene per page, built from the site's own tokens
-// so it stays sharp at any size, follows the theme, and shows exactly one idea per page instead of
-// a cropped screenshot. Each scene is static (nothing repaints) and decorative: the row beside it
-// is the accessible link, so every scene is aria-hidden.
+// Small drawn previews for the Browse menu: one scene per page, built from the site's own tokens so
+// it stays sharp at any size, follows the theme, and shows exactly one idea per page instead of a
+// cropped screenshot. Each scene is static (nothing repaints) and decorative: the row beside it is
+// the accessible link, so every scene is aria-hidden.
 import { cn, Icon } from "@cc/ui";
 import type { ReactNode } from "react";
 import type { NavItem } from "../lib/nav.ts";
-import { ClientMark } from "./landing/ClientMark.tsx";
 
 const frame = "rounded-item bg-bg";
 
@@ -153,121 +152,32 @@ function LibrariesVisual() {
   );
 }
 
-/** Product UI taken apart: a real product's control, then the open-source part that builds it. */
-function SitesVisual() {
+/** A product's own control, then the line that installs it. */
+function TeardownsVisual() {
+  const ranges = ["Today", "Last 7 days", "Last 30 days", "This year"];
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className={cn(frame, "flex-1 p-2.5")}>
-        <p className="text-2xs font-medium text-fg">Grafana</p>
-        <div className="mt-2 rounded-mini bg-surface px-2 py-1 text-2xs text-fg">Last 24 hours</div>
-        <ul className="mt-1 space-y-0.5 text-2xs text-fg-subtle">
-          <li className="px-2">Last 6 hours</li>
-          <li className="rounded-mini bg-surface-2 px-2 text-fg">Last 7 days</li>
-          <li className="px-2">Last 30 days</li>
-        </ul>
-      </div>
-      <div className="flex items-center gap-2 px-1">
-        <Icon name="arrowRight" size={12} className="rotate-90 text-fg-subtle" />
-        <span className={caption}>Built with</span>
-      </div>
-      <div className={cn(frame, "flex items-center justify-between px-2.5 py-2")}>
-        <span className="text-xs font-medium text-fg">Time range picker</span>
-        <span className={caption}>Ballmac UI</span>
-      </div>
-    </div>
-  );
-}
-
-/** What the design workflow produces: a dashboard whose numbers lead, not a template. */
-function DesignVisual() {
-  const bars = [62, 30, 26, 80, 86, 78, 72, 34, 28, 82, 88, 58];
-  return (
-    <div className="flex h-full flex-col gap-2.5">
-      <p className="text-2xs font-medium text-fg">Support overview</p>
-      <div className="grid grid-cols-3 gap-1.5">
-        {[
-          ["11 min", "First reply"],
-          ["1,284", "Tickets"],
-          ["212", "Backlog"],
-        ].map(([value, label]) => (
-          <div key={label} className={cn(frame, "px-2 py-1.5")}>
-            <p className="text-xs font-semibold text-fg tabular-nums">{value}</p>
-            <p className={caption}>{label}</p>
-          </div>
+      <p className="flex items-baseline justify-between">
+        <span className="text-xs font-medium text-fg">Date filter</span>
+        <span className={caption}>Umami</span>
+      </p>
+      <ul className={cn(frame, "flex flex-1 flex-col justify-center gap-0.5 p-2 text-2xs")}>
+        {ranges.map((range) => (
+          <li
+            key={range}
+            className={cn(
+              "flex items-center justify-between rounded-mini px-2 py-1",
+              range === "Last 7 days" ? "bg-surface-2 text-fg" : "text-fg-muted",
+            )}
+          >
+            {range}
+            {range === "Last 7 days" && <Icon name="check" size={11} />}
+          </li>
         ))}
-      </div>
-      <div className={cn(frame, "flex flex-1 items-end gap-1 px-2.5 pt-3 pb-2.5")}>
-        {bars.map((h, i) => (
-          <span
-            key={i}
-            className={cn("flex-1 rounded-t-mini", i === 10 ? "bg-accent" : "bg-surface-3")}
-            style={{ height: `${h}%` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** A tell and its fix: status dots that need a legend, then plain words. */
-function TellsVisual() {
-  const rows = [
-    { name: "checkout-api", up: true },
-    { name: "search", up: false },
-    { name: "webhooks", up: true },
-  ];
-  return (
-    <div className="grid h-full grid-cols-2 gap-2">
-      {[false, true].map((fixed) => (
-        <div key={String(fixed)} className="flex flex-col gap-1">
-          <span className={cn(caption, "flex items-center gap-1")}>
-            <Icon name={fixed ? "check" : "x"} size={11} />
-            {fixed ? "Fixed" : "AI default"}
-          </span>
-          <ul className={cn(frame, "flex flex-1 flex-col justify-center gap-1.5 px-2.5")}>
-            {rows.map((r) => (
-              <li key={r.name} className="flex items-center gap-1.5 text-2xs text-fg">
-                {!fixed && (
-                  <span
-                    className={cn("size-1.5 shrink-0 rounded-full", r.up ? "bg-ok" : "bg-danger")}
-                  />
-                )}
-                <span className="min-w-0 flex-1 truncate">{r.name}</span>
-                {fixed && (
-                  <span className={r.up ? "text-fg-subtle" : "font-medium text-warn"}>
-                    {r.up ? "Up" : "Down"}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** One command connects the agent; the clients it works with. */
-function McpVisual() {
-  return (
-    <div className="flex h-full flex-col gap-2">
-      <div className={cn(frame, "flex-1 p-2.5 font-mono text-2xs leading-relaxed")}>
-        <p className="text-fg">
-          <span className="text-fg-subtle">$ </span>claude mcp add kesai
-        </p>
-        <p className="break-all text-fg-subtle">https://mcp.kesai.dev/mcp</p>
-        <p className="mt-2 flex items-center gap-1 text-fg-muted">
-          <Icon name="check" size={11} />
-          Connected
-        </p>
-      </div>
-      <div className="flex items-center gap-1.5 px-1">
-        <ClientMark id="claude-code" size={16} className="rounded-mini" />
-        <ClientMark id="cursor" size={16} className="rounded-mini" />
-        <ClientMark id="codex" size={16} className="rounded-mini" />
-        <ClientMark id="vscode" size={16} className="rounded-mini" />
-        <span className={cn(caption, "ml-1")}>and more</span>
-      </div>
+      </ul>
+      <p className={cn(frame, "truncate px-2.5 py-2 font-mono text-2xs text-fg-muted")}>
+        shadcn add umami/date-filter
+      </p>
     </div>
   );
 }
@@ -276,10 +186,7 @@ const VISUALS: Partial<Record<NavItem["key"], () => ReactNode>> = {
   compare: CompareVisual,
   components: ComponentsVisual,
   libraries: LibrariesVisual,
-  sites: SitesVisual,
-  design: DesignVisual,
-  tells: TellsVisual,
-  mcp: McpVisual,
+  sites: TeardownsVisual,
 };
 
 export function hasNavVisual(item: NavItem): boolean {

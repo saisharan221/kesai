@@ -8,7 +8,7 @@ import { chip, chipCount, cn, Icon, iconButton, input } from "@cc/ui";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import { SPECIMENS } from "../../content/design-bench.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
-import { useCopied } from "../landing/mcp-ui.ts";
+import { useCopied } from "../mcp-ui.ts";
 import { EXAMPLES } from "./examples/index.ts";
 import { MEASURED, TELL_GROUPS, tellAnchor } from "./groups.ts";
 import { SpecimenPair } from "./Specimen.tsx";
