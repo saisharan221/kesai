@@ -44,7 +44,7 @@ The full loop `get_design_playbook` returns over MCP, step by step. Tool names r
 
 ## 6. Commit to specs
 
-- Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (each reference lists installable `parts` and `components`).
+- Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (a reference may list `parts` and `components` that install).
 - Each value gets a reason tied to the brief or a reference ('14px body: dense daily table, matches <reference>'). 'Library default' is not a reason; 'the default fits because…' is.
 - Include `specs.character`, `shape`, `composition`, and `protectedBrand`. On `bold`/`overhaul` redesigns, show 2–3 named directions for user sign-off (`approvedBy: 'user'`) before coding.
 
@@ -52,7 +52,7 @@ The full loop `get_design_playbook` returns over MCP, step by step. Tool names r
 
 ## 7. Build with real parts
 
-- Real product parts first: a reference's `parts` install as working code. Install the ones the brief needs instead of writing them, then give them your tokens and data (`get_build_kit` has the wiring). No part? `find_teardown({ query })`.
+- Real product parts first. When a reference lists `parts`, install the ones the brief needs instead of writing them, then give them your tokens and data (`get_build_kit` has the wiring). `find_teardown({ query })` searches the rest.
 - Then project primitives, then measured catalog components (`compare_components`, `search_components`, `get_component_source`; keep the credit header).
 - A pattern on two sibling screens is one shared component, not two copies.
 

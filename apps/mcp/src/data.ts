@@ -6,6 +6,7 @@ import {
   type Adapter,
   displayTitle,
   humanizeSlug,
+  isCompareExcluded,
   type LicenceClass,
   licenceLabel,
   type PreviewFacts,
@@ -112,6 +113,8 @@ export interface CompareRecord {
 export interface LibraryDetailRecord {
   library: LibraryRecord;
   previews: ComponentRecord[];
+  /** Components that install but whose captures don't show them, so they aren't in `previews`. */
+  withoutPreview?: number;
 }
 
 export interface ShortlistRecord {
@@ -798,14 +801,18 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           when ${synonymTypeMatch} or (${titleAnyGroup}) then 4
           else 5 end`;
 
+        // A component whose preview came out empty is still installable: it comes last, unless the
+        // query is its name (and not just a type, which others show better).
+        const named = sql`(lower(coalesce(${previews.title}, '')) = ${search.query.trim().toLowerCase()} or ${previews.itemName} = ${slug})`;
+        const upfront = sql`(${shownPreview()} or (${named} and not ${exactSlugMatch}))`;
+
         const tier1Rows = await db
           .select({ preview: previews, library: libraries })
           .from(previews)
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(...groupConditions, ...filterConditions))
-          // A component whose preview came out empty is still installable: listed last, not hidden.
           .orderBy(
-            desc(shownPreview()),
+            desc(upfront),
             asc(rank),
             desc(libraries.featured),
             desc(libraries.rankingScore),
@@ -834,7 +841,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(or(...groupConditions), notInTier1, ...filterConditions))
           .orderBy(
-            desc(shownPreview()),
+            desc(upfront),
             desc(matchedCountSql),
             asc(rank),
             desc(libraries.featured),
@@ -853,11 +860,14 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .from(compareSets)
           .where(eq(compareSets.type, type))
           .limit(1);
+        // Standalone icons and video lightboxes are told apart by name, which the query can't do.
+        const trueToType = (e: ComponentRecord) =>
+          !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib);
         let entries: ComponentRecord[] = [];
         let source: CompareRecord["source"] = "type";
         if (set?.entryIds.length) {
           entries = (await componentsByIds(db, set.entryIds, comparablePreview())).filter(
-            (e) => !adapter || e.adapter === adapter,
+            (e) => (!adapter || e.adapter === adapter) && trueToType(e),
           );
           source = "compare_set";
         }
@@ -874,8 +884,8 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
               ),
             )
             .orderBy(desc(libraries.featured), desc(libraries.rankingScore), asc(previews.id))
-            .limit(limit);
-          entries = rows.map((r) => toComponentRecord(r.preview, r.library));
+            .limit(limit * 2);
+          entries = rows.map((r) => toComponentRecord(r.preview, r.library)).filter(trueToType);
           source = "type";
         }
         if (!set && !entries.length) return null;
@@ -951,13 +961,15 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             .orderBy(asc(previews.componentType), asc(previews.itemName))
             .limit(limit),
           db
-            .select({ n: count() })
+            .select({ all: count(), shown: sql<number>`count(*) filter (where ${shownPreview()})` })
             .from(previews)
-            .where(and(eq(previews.librarySlug, slug), shownPreview())),
+            .where(eq(previews.librarySlug, slug)),
         ]);
+        const shown = Number(total?.shown ?? 0);
         return {
-          library: toLibraryRecord(lib, Number(total?.n ?? 0)),
+          library: toLibraryRecord(lib, shown),
           previews: rows.map((p) => toComponentRecord(p, lib)),
+          withoutPreview: Number(total?.all ?? 0) - shown,
         };
       }),
 

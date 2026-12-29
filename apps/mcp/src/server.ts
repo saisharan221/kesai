@@ -52,7 +52,7 @@ import {
   TEARDOWN_TOOL_NAMES,
 } from "./teardowns/tools.ts";
 
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 export const TOOL_NAMES = [
   "search_components",
@@ -108,8 +108,8 @@ export interface ServerDeps {
   fetch?: SourceFetchOptions["fetch"];
 }
 
-const INSTRUCTIONS = `Kesai (kesai.dev) gives you real product UI to build with: shipped screens to study, parts of them to install, components from open-source libraries with everything measured (gzip size, primitives like Radix/React Aria, packages, licence), and a check on the page you rendered.
-Choosing one component: compare_components for its type → pick by constraints → get_component_source; search_components for free text, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. Always cite the kesaiUrl and keep the credit header when reusing source.
+const INSTRUCTIONS = `Kesai (kesai.dev) gives you real product UI to build with: shipped screens to study, working parts of them to install where they are open, components from open-source libraries with everything measured (gzip size, primitives like Radix/React Aria, packages, licence), and a check on the page you rendered.
+Choosing one component: compare_components for its type → pick by constraints → get_component_source; search_components for free text, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. Cite the kesaiUrl an answer gives you, and keep the credit header when reusing source.
 If a user's request needs a capability this server doesn't have, call get_more_tools (when listed) or send_feedback with feedbackType="missing_capability". For bottlenecks, unclear rules, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
@@ -1165,6 +1165,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         author: detail.library.author,
         archived: detail.library.archived,
       };
+      const { withoutPreview = 0 } = detail;
       const items = detail.previews.map((p) => {
         const v = componentView(p, site);
         return {
@@ -1182,15 +1183,24 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       const md = [
         `**${library.name}** (\`${library.slug}\`) · ${library.adapter} · ${library.licence} · ${library.kesaiUrl}`,
         library.description ?? null,
-        `${items.length} of ${library.previewCount} previews:`,
+        library.previewCount
+          ? `${items.length} of ${library.previewCount} previews:`
+          : "No previews to show yet.",
         ...items.map((i) => {
           const imgs = formatImageLinks(i);
           return `- ${i.title} (\`${i.id}\`) · ${i.componentType} · ${kb(i.sizeKB)}${imgs ? ` · ${imgs}` : ""}`;
         }),
+        withoutPreview
+          ? `${withoutPreview} ${library.previewCount ? "more " : ""}component${withoutPreview === 1 ? " installs but has no picture that shows it" : "s install but have no picture that shows them"}: \`search_components\` finds ${withoutPreview === 1 ? "it" : "them"} by name.`
+          : null,
       ]
         .filter((l) => l !== null)
         .join("\n");
-      return ok(md, { library, previews: items }, catalog);
+      return ok(
+        md,
+        { library, previews: items, ...(withoutPreview ? { withoutPreview } : {}) },
+        catalog,
+      );
     }),
   );
 

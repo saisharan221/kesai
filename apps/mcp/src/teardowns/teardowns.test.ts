@@ -357,6 +357,23 @@ describe("find_teardown", () => {
     expect(res.structuredContent.results).toEqual([]);
     expect(res.content[0]?.text).toContain("`command-menu`");
   });
+
+  test("says so when no part is open yet, without reading every product", async () => {
+    const sites = fixture();
+    const { call } = setup(() => ({
+      ...sites,
+      listSites: async (scope) => (scope === "teardowns" ? [] : sites.listSites()),
+      getSite: async () => {
+        throw new Error("nothing to read");
+      },
+    }));
+    const res = await call("find_teardown", { query: "command menu like Twenty's" });
+    expect(res.isError).toBeFalsy();
+    expect(res.structuredContent.results).toEqual([]);
+    expect(res.structuredContent.intent.namedProducts).toEqual(["twenty"]);
+    expect(res.content[0]?.text).toContain("No product parts can be installed yet");
+    expect(res.content[0]?.text).toContain("find_references");
+  });
 });
 
 describe("get_part_dossier", () => {

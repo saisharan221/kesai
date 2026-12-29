@@ -3,11 +3,12 @@
 import { describe, expect, test } from "bun:test";
 import type { ScreenSpecs } from "@cc/core/sites";
 import { createApp } from "./app.ts";
-import { MAX_LIMIT, pickReferences } from "./references.ts";
+import { MAX_LIMIT, MAX_PARTS, pickReferences } from "./references.ts";
 import {
   createMemorySites,
   emptySites,
   type MemorySitesData,
+  type PartRecord,
   type SitesProvider,
 } from "./sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "./testing.ts";
@@ -314,11 +315,51 @@ describe("find_references", () => {
     ]);
     expect(res.content[0].text).toContain(`npx shadcn@latest add ${url}`);
     expect(res.content[0].text).toContain("Install the parts the brief needs");
+    expect(res.structuredContent.references[0].kesaiUrl).toBe("https://kesai.test/sites/grafana");
     // A kit served from someone's machine is not something to install, and no kit means no list.
     for (const provider of [() => withKit("http://localhost:3421/r/x.json"), fixture]) {
       const none = await setup(provider).call({ pattern: "dashboard", density: "dense", limit: 1 });
       expect(none.structuredContent.references[0].parts).toBeUndefined();
       expect(none.content[0].text).not.toContain("Install the parts");
+      expect(none.content[0].text).not.toContain("find_teardown");
+    }
+  });
+
+  test("lists the first parts of a product and counts the rest", async () => {
+    const { call } = setup(() => ({
+      ...fixture(),
+      listReferences: async () =>
+        (await fixture().listReferences()).map((r) => ({
+          ...r,
+          kitsElsewhere: Array.from({ length: MAX_PARTS + 3 }, (_, i) => ({
+            ...(r.parts[0] as PartRecord),
+            slug: `part-${i}`,
+            legacy: false,
+            kit: {
+              kind: "rebuild" as const,
+              licence: "MIT",
+              registryUrl: `https://kesai.test/r/part-${i}.json`,
+              installCmd: `npx shadcn@latest add https://kesai.test/r/part-${i}.json`,
+              files: [],
+              fixes: [],
+              credit: "",
+            },
+          })),
+        })),
+    }));
+    const res = await call({ pattern: "dashboard", density: "dense", limit: 1 });
+    const [ref] = res.structuredContent.references;
+    expect(ref.parts).toHaveLength(MAX_PARTS);
+    expect(ref.moreParts).toBe(3);
+    expect(res.content[0].text).toContain("3 more: `find_teardown`");
+  });
+
+  test("links to a product's page only when it has one", async () => {
+    const { call } = setup();
+    const res = await call({ pattern: "dashboard" });
+    for (const ref of res.structuredContent.references) {
+      expect(ref.kesaiUrl).toBeUndefined();
+      expect(ref.sourceUrl).toBeString();
     }
   });
 
@@ -696,8 +737,7 @@ describe("dark-mode reference fallback", () => {
     const landing = await call({ pattern: "landing", mode: "website" });
     expect(landing.structuredContent.exactCount).toBe(1);
     expect(landing.structuredContent.note).toContain("<3");
-    expect(landing.content[0]?.text).toContain("get_component_source");
-    expect(landing.content[0]?.text).toContain("find_teardown");
+    expect(landing.content[0]?.text).toContain("compare_components");
     expect(landing.content[0]?.text).toContain("check_design");
   });
 });

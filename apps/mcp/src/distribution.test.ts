@@ -28,6 +28,6 @@ describe("distribution manifests", () => {
       readme.indexOf("## How it is built"),
     );
     const named = [...table.matchAll(/^\| `([a-z_]+)`/gm)].map((match) => match[1] as string);
-    expect(named.toSorted()).toEqual(tools.map((tool) => tool.name).toSorted());
+    expect(named.sort()).toEqual(tools.map((tool) => tool.name).sort());
   });
 });

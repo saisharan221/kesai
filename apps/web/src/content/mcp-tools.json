@@ -311,7 +311,7 @@
   {
     "name": "find_references",
     "title": "Find design references",
-    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette), the parts of that product you can install as working code, and matched catalog components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
+    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, why-it-works notes and measured specs (type sizes, spacing, radius, accent count, palette). Where a product's parts are open it also has `parts`, which install as working code, with their crops and matched catalog components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
     "readOnly": true,
     "params": [
       {
@@ -644,7 +644,7 @@
   {
     "name": "find_teardown",
     "title": "Find a teardown part",
-    "description": "Working parts of real products you can install: data tables, filters, charts, command menus, boards, booking calendars. Call it for each such part of a screen you are building, before writing it yourself, or when the user names one, e.g. \"command menu like Twenty's but lighter\". Each result has its install command, licence, verification and the reasons it ranked. Next: get_build_kit with the result's `site` and `part` for the wiring; get_part_dossier when you need its states, measurements or keyboard behaviour.",
+    "description": "Searches the working parts of real products you can install: data tables, filters, charts, command menus, boards, booking calendars. Call it when a screen needs one that no reference lists under `parts`, before writing it yourself, or when the user names one, e.g. \"command menu like Twenty's but lighter\". Each result has its install command, licence, verification and the reasons it ranked. Next: get_build_kit with the result's `site` and `part` for the wiring; get_part_dossier when you need its states, measurements or keyboard behaviour.",
     "readOnly": true,
     "params": [
       {
@@ -671,7 +671,7 @@
   {
     "name": "get_part_dossier",
     "title": "Get part dossier",
-    "description": "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
+    "description": "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call it when you adapt or rebuild a part, or need its states, measurements or keyboard behaviour; installing one as it is needs only get_build_kit.",
     "readOnly": true,
     "params": [
       {
@@ -684,14 +684,14 @@
         "name": "part",
         "type": "string",
         "required": true,
-        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+        "description": "Part as `<screen>/<part>` (from a reference's `parts` or find_teardown), a part slug, or words from its label."
       }
     ]
   },
   {
     "name": "get_build_kit",
     "title": "Get build kit",
-    "description": "The installable kit for a part: kind (extracted or clean-room rebuild), its licence and what that means for a closed-source app, the install command, files, the original's failures it fixes, and the credit to keep. For a copyleft original, says why the default is a rebuild. Call after get_part_dossier, then run `installCmd` and verify_build.",
+    "description": "The installable kit for a part: kind (extracted or clean-room rebuild), its licence and what that means for a closed-source app, the install command, files, the original's failures it fixes, and the credit to keep. For a copyleft original, says why the default is a rebuild. Takes the `site` and `part` a reference or find_teardown gave you. Then run `installCmd`, wire it and call verify_build.",
     "readOnly": true,
     "params": [
       {
@@ -704,7 +704,7 @@
         "name": "part",
         "type": "string",
         "required": true,
-        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+        "description": "Part as `<screen>/<part>` (from a reference's `parts` or find_teardown), a part slug, or words from its label."
       }
     ]
   },
@@ -724,7 +724,7 @@
         "name": "part",
         "type": "string",
         "required": true,
-        "description": "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label."
+        "description": "Part as `<screen>/<part>` (from a reference's `parts` or find_teardown), a part slug, or words from its label."
       },
       {
         "name": "url",

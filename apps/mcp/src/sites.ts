@@ -171,6 +171,11 @@ export interface ReferenceRecord {
   kitsElsewhere: PartRecord[];
 }
 
+/** Whether the product has a page on kesai.dev/sites: that takes an approved, non-legacy part. */
+export function hasTeardownPage(r: Pick<ReferenceRecord, "parts" | "kitsElsewhere">): boolean {
+  return [...r.parts, ...r.kitsElsewhere].some((p) => !partIsLegacy(p));
+}
+
 export interface SiteDetailRecord {
   site: SiteRecord;
   screens: DetailScreenRecord[];

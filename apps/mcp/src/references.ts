@@ -1,8 +1,9 @@
 // find_references: whole screens of real products as design references, by screen pattern.
 // Each reference is an approved screen from /sites with reviewed "why it works" notes, measured
-// specs (type, spacing, radius, colours; each value says how it was obtained), the parts of it that
-// install as working code, and the catalog components matched to its parts. Results are picked to differ from each other on purpose: other
-// products, other themes, densities, accents and type, not five takes on one house style.
+// specs (type, spacing, radius, colours; each value says how it was obtained), and, once a person
+// has approved them, the parts of it that install as working code and the catalog components
+// matched to those. Results are picked to differ from each other on purpose: other products, other
+// themes, densities, accents and type, not five takes on one house style.
 //
 // Registered from server.ts with one line, so other tools can be added there without conflicts.
 
@@ -24,7 +25,13 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { type CatalogProvider, kesaiUrls, previewAssetUrl } from "./data.ts";
 import type { SiteConfig } from "./env.ts";
-import { partIsLegacy, type ReferenceRecord, type SitesProvider } from "./sites.ts";
+import {
+  hasTeardownPage,
+  type PartRecord,
+  partIsLegacy,
+  type ReferenceRecord,
+  type SitesProvider,
+} from "./sites.ts";
 import { isLocalRegistry } from "./teardowns/tools.ts";
 
 export const REFERENCE_TOOL_NAMES = ["find_references"] as const;
@@ -32,10 +39,12 @@ export const REFERENCE_RESOURCE_URIS = ["kesai://references/{pattern}"] as const
 
 /** Appended to the server's connect-time instructions. */
 export const REFERENCE_INSTRUCTIONS =
-  "Before designing a screen (dashboard, table, settings, search, chat, pricing…), call find_references with its pattern: real shipped screens with why-they-work notes, measured specs and the parts of them you can install. Study them for structure and rhythm; never copy their screenshots, logos or brand.";
+  "Before designing a screen (dashboard, table, settings, search, chat, pricing…), call find_references with its pattern: real shipped screens with why-they-work notes, measured specs and any parts of them you can install. Study them for structure and rhythm; never copy their screenshots, logos or brand.";
 
 export const DEFAULT_LIMIT = 4;
 export const MAX_LIMIT = 6;
+/** Installable parts listed per reference; the rest are counted (find_teardown searches them). */
+export const MAX_PARTS = 6;
 
 const USAGE =
   "References for study: structure, hierarchy, spacing and type. Don't ship these screenshots, logos, copy or brand colours; adapt the mechanisms to your own tokens. Screens are credited to their products (sourceUrl).";
@@ -244,6 +253,10 @@ function specsView(specs: ScreenSpecs | null, density: ScreenDensity | null) {
   return out;
 }
 
+/** A part someone can install: a published kit, not one on a registry on this machine. */
+const installs = (p: PartRecord): boolean =>
+  Boolean(p.kit) && !partIsLegacy(p) && !isLocalRegistry(p.kit?.registryUrl ?? "");
+
 async function referenceView(
   { record, exact, companionRole }: Picked,
   q: ReferenceQuery,
@@ -286,9 +299,12 @@ async function referenceView(
   });
 
   // What installs: this screen's parts, then the product's others (a second screen of the same
-  // product doesn't repeat them). A kit on a local registry isn't published.
-  const kits = [...parts, ...(listed.has(owner.slug) ? [] : record.kitsElsewhere)].flatMap((p) => {
-    if (!p.kit || partIsLegacy(p) || isLocalRegistry(p.kit.registryUrl)) return [];
+  // product doesn't repeat them).
+  const installable = [...parts, ...(listed.has(owner.slug) ? [] : record.kitsElsewhere)].filter(
+    installs,
+  );
+  const kits = installable.slice(0, MAX_PARTS).flatMap((p) => {
+    if (!p.kit) return [];
     return [
       {
         part: `${p.screenSlug}/${p.slug}`,
@@ -329,10 +345,13 @@ async function referenceView(
     specs: specsView(screen.specs, screen.density),
     digest: specsDigest(screen.specs),
     ...(kits.length ? { parts: kits } : {}),
+    ...(installable.length > kits.length ? { moreParts: installable.length - kits.length } : {}),
     components,
     sourceUrl: screen.sourceUrl,
     ...(builtWith.length ? { builtWith } : {}),
-    kesaiUrl: `${site.siteUrl.replace(/\/+$/, "")}/sites/${encodeURIComponent(owner.slug)}`,
+    ...(hasTeardownPage(record)
+      ? { kesaiUrl: `${site.siteUrl.replace(/\/+$/, "")}/sites/${encodeURIComponent(owner.slug)}` }
+      : {}),
     ...(exact ? {} : { relaxed: true }),
     ...(companionRole ? { companionRole } : {}),
   };
@@ -375,7 +394,7 @@ function noteFor(
   }
   if (available > 0 && available < 3) {
     notes.push(
-      `Only ${available} exact ${q.pattern} reference${available === 1 ? "" : "s"} exist (<3); treat specs as a loose signal rather than a template (check_design skips reference spec-drift below 3 exact matches).`,
+      `Only ${available} exact ${q.pattern} reference${available === 1 ? " exists" : "s exist"} (<3); treat specs as a loose signal rather than a template (check_design skips reference spec-drift below 3 exact matches).`,
     );
   } else if (available && available < q.limit) {
     notes.push(`Only ${available} ${q.pattern} references exist so far.`);
@@ -388,7 +407,13 @@ export async function findReferences(
   catalog: CatalogProvider,
   site: SiteConfig,
   q: ReferenceQuery,
-): Promise<{ references: ReferenceView[]; note: string | null; exactCount: number }> {
+): Promise<{
+  references: ReferenceView[];
+  note: string | null;
+  exactCount: number;
+  /** Some product has a part to install, listed here or not. */
+  partsExist: boolean;
+}> {
   const all = await provider.listReferences();
   const available = all.filter((r) => r.screen.patterns.includes(q.pattern)).length;
   const picked = pickReferences(all, q);
@@ -404,10 +429,39 @@ export async function findReferences(
     ),
   );
   const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
-  return { references, note: noteFor(q, picked, available, covered), exactCount: available };
+  return {
+    references,
+    note: noteFor(q, picked, available, covered),
+    exactCount: available,
+    partsExist: all.some((r) => [...r.parts, ...r.kitsElsewhere].some(installs)),
+  };
 }
 
-function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note: string | null) {
+/** What to do with these references: names a tool only when it has something to give. */
+function nextSteps(references: readonly ReferenceView[], partsExist: boolean): string {
+  return [
+    "Next:",
+    references.length ? "Start from these specs." : null,
+    references.some((r) => r.parts?.length)
+      ? "Install the parts the brief needs instead of writing them (`get_build_kit` has the wiring); `find_teardown` searches the parts of every product."
+      : partsExist
+        ? "`find_teardown` searches the working parts of real products you can install."
+        : null,
+    references.some((r) => r.components.length)
+      ? "Fetch a matched component with `get_component_source`."
+      : "Pick components with `compare_components`.",
+    "Then check the rendered screen with `check_design`.",
+  ]
+    .filter((s) => s !== null)
+    .join(" ");
+}
+
+function markdown(
+  q: ReferenceQuery,
+  references: readonly ReferenceView[],
+  note: string | null,
+  partsExist: boolean,
+) {
   const lines = [
     `${references.length} ${patternLabel(q.pattern).toLowerCase()} reference${references.length === 1 ? "" : "s"} from real products${note ? ` (${note})` : ""}:`,
   ];
@@ -426,6 +480,9 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
           (p) =>
             `   - ${p.label} (\`${p.part}\`, ${p.type}, ${p.licence}): \`${p.installCmd}\`${p.summary ? `. ${p.summary}` : ""}`,
         ),
+        ...(r.moreParts
+          ? [`   - ${r.moreParts} more: \`find_teardown\` with what you need and "${r.siteName}"`]
+          : []),
       );
     }
     if (r.components.length) {
@@ -435,11 +492,7 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
     }
     lines.push(`   Source: ${r.sourceUrl}`);
   }
-  lines.push(
-    "",
-    USAGE,
-    `Next: start from these specs. ${references.some((r) => r.parts?.length) ? "Install the parts the brief needs instead of writing them (`get_build_kit` has the wiring), and use" : "Use"} \`find_teardown\` for a piece no reference covers and \`get_component_source\` for the matched components. Then check the rendered screen with \`check_design\`.`,
-  );
+  lines.push("", USAGE, nextSteps(references, partsExist));
   return lines.join("\n");
 }
 
@@ -478,7 +531,7 @@ export function registerReferences(
     "find_references",
     {
       title: "Find design references",
-      description: `Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette), the parts of that product you can install as working code, and matched catalog components. Call before designing a screen. Patterns: ${patternList}.`,
+      description: `Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, why-it-works notes and measured specs (type sizes, spacing, radius, accent count, palette). Where a product's parts are open it also has \`parts\`, which install as working code, with their crops and matched catalog components. Call before designing a screen. Patterns: ${patternList}.`,
       inputSchema: {
         pattern: z
           .string()
@@ -508,9 +561,14 @@ export function registerReferences(
           theme: args.theme,
           limit: args.limit,
         };
-        const { references, note, exactCount } = await findReferences(provider, catalog, site, q);
+        const { references, note, exactCount, partsExist } = await findReferences(
+          provider,
+          catalog,
+          site,
+          q,
+        );
         const data = { references, exactCount, ...(note ? { note } : {}), usage: USAGE };
-        return result(markdown(q, references, note), data, provider.configured);
+        return result(markdown(q, references, note, partsExist), data, provider.configured);
       } catch (error) {
         return fail(error instanceof Error ? error.message : "Unexpected error.");
       }
