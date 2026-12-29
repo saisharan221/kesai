@@ -65,6 +65,16 @@ describe("closeUp", () => {
     expect(table.bottom).toBeLessThanOrEqual(table.height - 48 + 0.01);
   });
 
+  test("lets one that would be a line of specks run off, from its start or its middle", () => {
+    const slider = drawn(centred(1024, 32), 350, { from: "start" });
+    expect(slider.scale).toBeCloseTo(350 / VIEW_WIDTH.phone);
+    expect(slider.left).toBeCloseTo(12);
+    expect(slider.right).toBeGreaterThan(350);
+    const dropzone = drawn(centred(1024, 128), 350, { from: "middle" });
+    expect(dropzone.left + dropzone.right).toBeCloseTo(350);
+    expect(dropzone.left).toBeLessThan(0);
+  });
+
   test("shows the top of one that is taller than a stage gets", () => {
     const tall = drawn(centred(300, 900), 350);
     expect(tall.height).toBe(480);

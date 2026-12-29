@@ -15,6 +15,7 @@ import {
 } from "@cc/core";
 import { button, cn, Icon, iconButton, toggle } from "@cc/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { runsOff } from "../lib/collage.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
 import {
   heldMode,
@@ -159,7 +160,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
     "--left": `calc(50% - ${scaled(Math.round(VIEW_WIDTH[view] / 2 - pictureLeft))})`,
     "--width": scaled(Math.round(pictureWidth)),
     ...(view === "desktop" && {
-      ...(content && closeUp(content, { inset: INSET, lift: 0 })),
+      ...(content && closeUp(content, { inset: INSET, lift: 0, from: runsOff(e) })),
       "--close-height": scaled(layout("phone").room, "phone"),
     }),
   };

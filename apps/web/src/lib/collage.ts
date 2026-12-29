@@ -18,13 +18,26 @@ export interface PreviewPicture {
   tone: { light: string; dark: string } | null;
   /** Null for captures nobody measured; those fill their tile as they are. */
   size: PictureSize | null;
-  /** For a wide, low component: the part of it to show at a size people can read. */
-  runsOff?: "start" | "middle";
+  runsOff?: RunsOff;
 }
+
+/** The part of a component that is wider than its tile to show. */
+export type RunsOff = "start" | "middle" | undefined;
 
 /** Wide, low components with their content in the middle, besides every dropzone. */
 const CENTRED = new Set(["interior/tag-input", "magicui/scroll-progress-demo"]);
 const DROPZONE_HEIGHT = 100;
+
+/**
+ * A slider or an input as wide as its page would shrink to a line of specks in a small tile. These
+ * are drawn at a size people can read instead, and run off its side. Undefined for the rest.
+ */
+export function runsOff(e: Pick<CompareEntry, "id" | "componentType" | "content">): RunsOff {
+  const { width, height } = e.content ?? { width: 0, height: 0 };
+  if (width < 520 || height >= width * 0.18) return undefined;
+  const dropzone = e.componentType === "file-upload" && height >= DROPZONE_HEIGHT;
+  return dropzone || CENTRED.has(e.id) ? "middle" : "start";
+}
 
 /** An entry's card capture. The plain thumbnail stands in where a library has no cards. */
 export function pictureOf(
@@ -33,21 +46,13 @@ export function pictureOf(
   const { card, cardDark, light, dark } = e.thumbs;
   const width = e.content?.width;
   const size = card && e.content && width ? { w: width, h: e.content.height } : null;
-  const centred =
-    CENTRED.has(e.id) ||
-    (e.componentType === "file-upload" && (e.content?.height ?? 0) >= DROPZONE_HEIGHT);
   return {
     light: card || light,
     dark: (card ? cardDark : dark) ?? "",
     tone: e.tone ?? null,
     size,
-    ...(size && isLong(size) && { runsOff: centred ? "middle" : "start" }),
+    runsOff: size ? runsOff(e) : undefined,
   };
-}
-
-/** So wide and low that, fitted to a card, it would be a line of specks. */
-function isLong({ w, h }: PictureSize): boolean {
-  return w >= 520 && h < w * 0.18;
 }
 
 const CARD = { w: 1280, h: 800 } as const;
@@ -70,7 +75,7 @@ export function pictureWidth(size: PictureSize, zoom: number, fit = 0.84): strin
 }
 
 /** Close to its real size, from its start or its middle, running off the sides of the tile. */
-export function longPicture(size: PictureSize, from: "start" | "middle", inset = 24) {
+export function longPicture(size: PictureSize, from: NonNullable<RunsOff>, inset = 24) {
   const scale = cardScale(size);
   const down = (CARD.h / (size.h * scale)) * 84 * (CARD.w / CARD.h);
   const width = `min(${((CARD.w / scale) * 0.9).toFixed(1)}px, ${down.toFixed(1)}cqh)`;

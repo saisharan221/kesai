@@ -26,6 +26,7 @@ import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { Children, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
+import { runsOff } from "../lib/collage.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
 import {
@@ -949,7 +950,7 @@ function Tile({
     "--top": pictureTop,
     "--left": `calc(50% + ${scaled(pictureLeft)})`,
     "--width": scaled(pictureWidth),
-    ...(content && closeUp(content, { centre })),
+    ...(content && closeUp(content, { centre, from: runsOff(e) })),
   };
   if (close && opened) {
     const grown = `${Math.round(Math.min(FRAME_HEIGHT, opened) * scale)}px`;
