@@ -216,7 +216,7 @@ function Article({ post }: { post: BlogPostDetail }) {
           {post.tags.slice(0, 12).map((t) => (
             <li
               key={t.slug}
-              className="inline-flex h-7 items-center rounded-full bg-surface px-3 text-meta text-fg-muted"
+              className="inline-flex h-7 items-center rounded-full bg-surface-2 px-3 text-meta text-fg-muted"
             >
               #{t.name}
             </li>

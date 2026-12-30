@@ -268,10 +268,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
           </h2>
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {shownPreviews.map((p, i) => (
-              <div
-                key={p.id}
-                className="min-w-0 [contain-intrinsic-size:auto_320px] [content-visibility:auto]"
-              >
+              <div key={p.id} className="lazy-cell [contain-intrinsic-size:auto_320px]">
                 <PreviewCard entry={p} showLibrary={false} eager={i < 3} />
               </div>
             ))}
@@ -294,7 +291,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
               {l.itemCount > items.length ? `${items.length} of ${l.itemCount}` : items.length}
             </span>
           </h2>
-          <div className="overflow-x-auto rounded-card bg-surface">
+          <div className="overflow-x-auto rounded-card bg-surface shadow-tile">
             <table className="w-full text-left text-sm">
               <thead className="text-meta text-fg-subtle">
                 <tr>

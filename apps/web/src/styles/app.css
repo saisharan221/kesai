@@ -39,6 +39,16 @@
   }
 }
 
+/* A card in a long list, painted only when it nears the screen. The browser cuts such a card off
+   at its box, so the box reaches past the card far enough to keep its edge and shadow. At most the
+   smallest gap between cards (gap-3), or it would cover the next one. */
+.lazy-cell {
+  min-width: 0;
+  margin: -0.75rem;
+  padding: 0.75rem;
+  content-visibility: auto;
+}
+
 /* A preview's stage and the picture on it (geometry in lib/stage.ts): the whole page where there is
    room for it, and close up on the component where the stage is a phone's. */
 .stage-room {

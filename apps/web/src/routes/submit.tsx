@@ -125,7 +125,7 @@ function SubmitPage() {
       />
 
       {status.state === "done" ? (
-        <div className="mt-8 rounded-stage bg-surface p-8">
+        <div className="mt-8 rounded-stage bg-surface p-8 shadow-tile">
           <h2 className="text-xl font-semibold tracking-[-0.025em]">Thanks, we&apos;ve got it</h2>
           <p className="mt-2 text-fg-muted">
             Requests are reviewed by hand. We&apos;ll follow up through the repository if we need
@@ -146,7 +146,7 @@ function SubmitPage() {
         </div>
       ) : (
         <form
-          className="mt-8 space-y-6 rounded-stage bg-surface p-6 sm:p-8"
+          className="mt-8 space-y-6 rounded-stage bg-surface p-6 shadow-tile sm:p-8"
           onSubmit={onSubmit}
           noValidate
           toolname="submit_library_request"

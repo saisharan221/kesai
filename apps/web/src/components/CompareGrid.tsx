@@ -340,7 +340,9 @@ export function CompareGrid({
 
       {!stage && (
         <div className="tips-below top-[var(--header-h)] max-sm:static sm:sticky z-30 -mx-[var(--frame-x)] mb-8 bg-bg/85 px-[var(--frame-x)] py-3 backdrop-blur-xl">
-          <div className="flex flex-wrap items-center gap-3">
+          {/* One line where it fits. On a small laptop the link button gives up its label for that,
+              and below that the sources take a line of their own, as they do on a phone. */}
+          <div className="@container flex flex-wrap items-center gap-3">
             {openToggle}
             {phoneToggle}
             <button
@@ -357,7 +359,7 @@ export function CompareGrid({
               <span className="max-sm:sr-only">Dark</span>
             </button>
             <fieldset
-              className="flex items-center gap-2 max-lg:order-last max-lg:-mx-[var(--frame-x)] max-lg:w-[calc(100%+var(--frame-x)*2)] max-lg:overflow-x-auto max-lg:px-[var(--frame-x)] max-lg:[scrollbar-width:none] lg:ml-4"
+              className="flex min-w-0 items-center gap-2 @max-[56rem]:order-last @max-[56rem]:-mx-[var(--frame-x)] @max-[56rem]:w-[calc(100%+var(--frame-x)*2)] @max-[56rem]:overflow-x-auto @max-[56rem]:px-[var(--frame-x)] @max-[56rem]:[scrollbar-width:none] @min-[56rem]:ml-4"
               aria-label="Filter by source"
             >
               {FILTERS.filter((f) => f.value === "all" || counts[f.value]).map((f) => (
@@ -388,13 +390,17 @@ export function CompareGrid({
               />
               <button
                 type="button"
-                className={button("secondary", "md", "tip-end max-sm:w-10 max-sm:px-0")}
+                className={button(
+                  "secondary",
+                  "md",
+                  "tip-end max-sm:w-10 max-sm:px-0 @min-[56rem]:@max-[62rem]:w-10 @min-[56rem]:@max-[62rem]:px-0",
+                )}
                 onClick={copyLink}
                 data-tip="Copy a link with this view and your picks"
                 aria-label="Copy link"
               >
                 <Icon name="link" size={15} />
-                <span className="max-sm:hidden">Copy link</span>
+                <span className="max-sm:hidden @min-[56rem]:@max-[62rem]:hidden">Copy link</span>
               </button>
             </div>
           </div>
@@ -447,7 +453,7 @@ export function CompareGrid({
         />
       )}
       {!visible.length && (
-        <div className="flex flex-col items-center gap-4 rounded-card bg-surface py-20 text-center">
+        <div className="flex flex-col items-center gap-4 rounded-card bg-surface py-20 text-center shadow-tile">
           <p className="text-ui text-fg-muted">
             {only ? "Nothing shortlisted here yet" : "No entries for this filter"}
           </p>
@@ -641,7 +647,7 @@ export function creditOf(e: CompareEntry) {
 
 const OPEN_LICENCE = /MIT|Apache|BSD|ISC|MPL/i;
 const factPill =
-  "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface px-2.5 text-meta leading-6";
+  "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface-2 px-2.5 text-meta leading-6";
 
 /** How long a live preview may load before we offer Retry instead of waiting forever. */
 export const STALL_MS = 10_000;
@@ -1177,7 +1183,7 @@ function Tile({
                   />
                 </span>
               </summary>
-              <div className="mt-3 rounded-tile bg-surface p-4">
+              <div className="mt-3 rounded-tile bg-surface p-4 shadow-tile">
                 <EntryFacts entry={e} />
                 <button
                   type="button"

@@ -342,7 +342,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
       </div>
 
       {tab === "code" && (
-        <div className="min-h-[420px] overflow-hidden rounded-stage bg-surface">
+        <div className="min-h-[420px] overflow-hidden rounded-stage bg-surface shadow-tile">
           {!files && (
             <p className="p-6 text-sm text-fg-subtle">
               {codeError ? "Couldn't load the code." : "Loading code…"}
@@ -351,7 +351,7 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
           {files && (
             <>
               <fieldset
-                className="flex gap-1.5 overflow-x-auto px-3 pt-3 [scrollbar-width:none]"
+                className="flex min-w-0 gap-1.5 overflow-x-auto px-3 pt-3 [scrollbar-width:none]"
                 aria-label="Files"
               >
                 {files.map((f, i) => (

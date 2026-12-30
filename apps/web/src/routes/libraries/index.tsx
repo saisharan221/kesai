@@ -278,7 +278,7 @@ function LibrariesIndex() {
               </fieldset>
             </div>
             <fieldset
-              className="-mx-[var(--frame-x)] flex gap-2 overflow-x-auto px-[var(--frame-x)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:hidden"
+              className="-mx-[var(--frame-x)] flex min-w-0 gap-2 overflow-x-auto px-[var(--frame-x)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:hidden"
               aria-label="Filter by source and licence"
             >
               <button
@@ -345,10 +345,7 @@ function LibrariesIndex() {
           </div>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((lib) => (
-              <li
-                key={lib.slug}
-                className="[contain-intrinsic-size:auto_180px] [content-visibility:auto]"
-              >
+              <li key={lib.slug} className="lazy-cell [contain-intrinsic-size:auto_180px]">
                 <LibraryCard lib={lib} />
               </li>
             ))}

@@ -33,7 +33,7 @@ const CLOSE_DELAY = 180;
 export const barItem =
   "inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors";
 export const barItemState = (active: boolean) =>
-  active ? "bg-surface text-fg" : "text-fg-muted hover:bg-surface/60 hover:text-fg";
+  active ? "bg-surface-2 text-fg" : "text-fg-muted hover:bg-surface-2/70 hover:text-fg";
 
 /* Latest posts: fetched once per page load, the first time anything shows intent (idle after
    load on desktop, a hover or focus on Resources, opening the drawer), then shared. */

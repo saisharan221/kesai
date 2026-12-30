@@ -128,7 +128,7 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
   return (
     <div className="space-y-12">
       {entries.length === 0 ? (
-        <div className="flex flex-col items-center gap-5 rounded-stage bg-surface px-6 py-24 text-center">
+        <div className="flex flex-col items-center gap-5 rounded-stage bg-surface px-6 py-24 text-center shadow-tile">
           <Icon name="star" size={28} className="text-fg-subtle" />
           <p className="max-w-sm text-ui text-fg-muted">
             {error
@@ -222,7 +222,10 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
 /** Only rendered when Clerk is configured (inside `<ClerkProvider>`). */
 function AccountShortlists({ ids }: { ids: string[] }) {
   return (
-    <section aria-labelledby="saved-shortlists" className="rounded-stage bg-surface p-6 sm:p-8">
+    <section
+      aria-labelledby="saved-shortlists"
+      className="rounded-stage bg-surface p-6 shadow-tile sm:p-8"
+    >
       <h2 id="saved-shortlists" className="text-xl font-semibold tracking-[-0.025em]">
         Saved to your account
       </h2>
@@ -423,7 +426,7 @@ export function PublicShortlistView({ slug }: { slug: string }) {
   }
   if (state.status === "missing") {
     return (
-      <div className="flex flex-col items-center gap-5 rounded-stage bg-surface px-6 py-24 text-center">
+      <div className="flex flex-col items-center gap-5 rounded-stage bg-surface px-6 py-24 text-center shadow-tile">
         <p className="max-w-sm text-ui text-fg-muted">
           This shortlist doesn&apos;t exist or isn&apos;t public.
         </p>

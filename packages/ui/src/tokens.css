@@ -13,8 +13,8 @@
   /* Base: near-black with the faintest blue, never flat black */
   --bg: oklch(0.142 0.005 268);
   --bg-raised: oklch(0.168 0.006 268);
-  --surface: oklch(0.192 0.007 268); /* cards, tiles, chips */
-  --surface-2: oklch(0.232 0.009 268); /* hover, inputs, secondary buttons */
+  --surface: oklch(0.192 0.007 268); /* cards, tiles */
+  --surface-2: oklch(0.232 0.009 268); /* hover, inputs, chips, secondary buttons */
   --surface-3: oklch(0.285 0.011 268); /* pressed, selected */
   --stage: oklch(0.122 0.005 268); /* behind previews */
 

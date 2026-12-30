@@ -69,7 +69,7 @@ export function chip(active = false, extra?: string): string {
     "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 touch:h-11 text-meta font-medium transition-colors duration-150",
     active
       ? "bg-primary text-primary-fg"
-      : "bg-surface text-fg-muted hover:bg-surface-2 hover:text-fg",
+      : "bg-surface-2 text-fg-muted hover:bg-surface-3 hover:text-fg",
     extra,
   );
 }

@@ -104,7 +104,7 @@ function AgentClaimPage() {
         Link this agent to your {site.SITE_NAME} account so it stays signed in.
       </p>
 
-      <div className="mt-8 rounded-card bg-surface p-6">
+      <div className="mt-8 rounded-card bg-surface p-6 shadow-tile">
         {loading ? (
           <p className="text-sm text-[var(--fg-muted)]">Checking claim link…</p>
         ) : confirmedId ? (
