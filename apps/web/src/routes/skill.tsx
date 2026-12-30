@@ -2,12 +2,13 @@
 // server too.
 import { createFileRoute } from "@tanstack/react-router";
 import { Questions } from "../components/Questions.tsx";
-import { Choice, Command, Reader, Results, skillStylesheet } from "../components/skill/index.ts";
+import { Choice, Command, Reader, Results } from "../components/skill/index.ts";
 import { SKILL_FAQ, SKILL_RESULTS } from "../content/skill-page.ts";
 import { preloadScreen } from "../lib/preload.ts";
 import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { OPEN_PARTS } from "../parts.gen.ts";
+import skillStylesheet from "../styles/skill.css?url";
 
 const TITLE = "UI design skill for Claude Code, Cursor and Codex";
 const DESCRIPTION =

@@ -45,7 +45,7 @@ export function ViewMenu({ only, onOnly, picks, theme, onTheme }: ViewMenuProps)
       <button
         ref={triggerRef}
         type="button"
-        className={button("secondary", "md", "tip-end max-sm:w-10 max-sm:px-0")}
+        className={button("secondary", "md", "tip-end max-sm:aspect-square max-sm:px-0")}
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={active ? `View, ${active} on` : "View"}

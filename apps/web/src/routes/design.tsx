@@ -2,20 +2,14 @@
 // the order it happened. The run is content/run.ts; its record is in tools/design/eval/runs.
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import {
-  Again,
-  Checked,
-  Installed,
-  Prompted,
-  runStylesheet,
-  Studied,
-} from "../components/run/index.ts";
+import { Again, Checked, Installed, Prompted, Studied } from "../components/run/index.ts";
 import { TELLS_PATH } from "../components/tells/groups.ts";
 import { OG_IMAGES } from "../lib/og-images.ts";
 import { preloadScreen } from "../lib/preload.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { PARTS } from "../parts.gen.ts";
+import runStylesheet from "../styles/run.css?url";
 
 const TITLE = "How Claude Code designs a dashboard with Kesai";
 const DESCRIPTION =

@@ -1,13 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  AiLook,
-  Brands,
-  Compare,
-  Connect,
-  Hero,
-  homeStylesheet,
-  Keys,
-} from "../components/home/index.ts";
+import { AiLook, Brands, Compare, Connect, Hero, Keys } from "../components/home/index.ts";
 import { Questions } from "../components/Questions.tsx";
 import { FAQ } from "../content/faq.ts";
 import { DESCRIPTION, PROMISE, WHAT_IT_IS } from "../content/purpose.ts";
@@ -15,6 +7,7 @@ import { preloadScreen } from "../lib/preload.ts";
 import { faqPageJsonLd, identityJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { PARTS } from "../parts.gen.ts";
+import homeStylesheet from "../styles/home.css?url";
 
 export const Route = createFileRoute("/")({
   head: () => {

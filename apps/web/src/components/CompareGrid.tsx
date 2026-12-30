@@ -286,7 +286,7 @@ export function CompareGrid({
       className={toggle(
         view === "phone",
         "md",
-        view === "phone" ? "max-sm:w-10 max-sm:px-0" : "max-sm:hidden",
+        view === "phone" ? "max-sm:aspect-square max-sm:px-0" : "max-sm:hidden",
       )}
       aria-pressed={view === "phone"}
       aria-label="Phone"
@@ -347,7 +347,7 @@ export function CompareGrid({
             {phoneToggle}
             <button
               type="button"
-              className={toggle(dark, "md", "max-sm:w-10 max-sm:px-0")}
+              className={toggle(dark, "md", "max-sm:aspect-square max-sm:px-0")}
               aria-pressed={dark}
               aria-label="Dark"
               onClick={() => update({ mode: dark ? "light" : "dark" })}
@@ -393,7 +393,7 @@ export function CompareGrid({
                 className={button(
                   "secondary",
                   "md",
-                  "tip-end max-sm:w-10 max-sm:px-0 @min-[56rem]:@max-[62rem]:w-10 @min-[56rem]:@max-[62rem]:px-0",
+                  "tip-end max-sm:aspect-square max-sm:px-0 @min-[56rem]:@max-[62rem]:aspect-square @min-[56rem]:@max-[62rem]:px-0",
                 )}
                 onClick={copyLink}
                 data-tip="Copy a link with this view and your picks"

@@ -1,5 +1,4 @@
-// The sections of /skill. The route links `skillStylesheet` in its head.
-export { default as skillStylesheet } from "../../styles/skill.css?url";
+// The sections of /skill. The route links their styles itself (see components/home/index.ts).
 export { Choice } from "./Choice.tsx";
 export { Command } from "./Command.tsx";
 export { Reader } from "./Reader.tsx";

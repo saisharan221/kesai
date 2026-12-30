@@ -1,5 +1,5 @@
-// The home page's sections. The home route links `homeStylesheet` in its head.
-export { default as homeStylesheet } from "../../styles/home.css?url";
+// The home page's sections. Their styles are linked by the route itself: what a route's head imports
+// is in the script of every page, and through this file that would be all of them.
 export { AiLook } from "./AiLook.tsx";
 export { Brands } from "./Brands.tsx";
 export { Compare } from "./Compare.tsx";
