@@ -50,6 +50,9 @@ describe("docs and changelog content", () => {
       { id: "check-it-works", title: "Check it works" },
       { id: "401-errors", title: "401 errors" },
     ]);
+    expect(
+      outline("## One\n\n```markdown\n## In the code\n```\n\n## Two").map((e) => e.id),
+    ).toEqual(["one", "two"]);
   });
 
   it("has unique slugs and ids, newest changelog entry first", () => {

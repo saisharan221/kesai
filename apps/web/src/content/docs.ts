@@ -282,12 +282,14 @@ export function splitFences(markdown: string): DocSegment[] {
   return out;
 }
 
-/** `## Heading` lines → on-page outline entries with stable ids. */
+/** `## Heading` lines → on-page outline entries with stable ids. Those in a code block are its text. */
 export function outline(markdown: string): { id: string; title: string }[] {
-  return [...markdown.matchAll(/^## (.+)$/gm)].map((m) => ({
-    id: slugify(m[1] ?? ""),
-    title: (m[1] ?? "").replace(/`/g, ""),
-  }));
+  return splitFences(markdown)
+    .flatMap((part) => (part.kind === "md" ? [...part.text.matchAll(/^## (.+)$/gm)] : []))
+    .map((m) => ({
+      id: slugify(m[1] ?? ""),
+      title: (m[1] ?? "").replace(/`/g, ""),
+    }));
 }
 
 export function slugify(text: string): string {
