@@ -60,7 +60,7 @@ Coding agents design from memory, so their screens come out looking alike. Kesai
 
 ## Assets
 
-Real screenshots of kesai.dev, dark theme, 1440 wide at 2×, WebP, taken 2026-12-29 (`screenshots/`):
+Real screenshots of kesai.dev, dark theme, 1440 wide at 2×, WebP, taken 2026-12-29 and 30 (`screenshots/`):
 
 | File                            | Use                                                                                          |
 | ------------------------------- | -------------------------------------------------------------------------------------------- |

@@ -38,7 +38,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/hero-dark.webp" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/hero-light.webp" />
-    <img alt="The Kesai homepage, with a working screen made of parts from a real product" src="./docs/assets/hero-dark.webp" width="100%" />
+    <img alt="The Kesai homepage: the page is cut open onto a landscape of real product screens, with an example app in front of it" src="./docs/assets/hero-dark.webp" width="100%" />
   </picture>
 </a>
 

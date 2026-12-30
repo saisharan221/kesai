@@ -164,7 +164,10 @@
 .page-hole {
   --ground: rgb(13 17 38);
   --hole: url("/media/stage/hole-dark-phone.webp");
-  --lies: 3px 5px 10px rgb(2 4 14 / 0.4), 10px 18px 44px rgb(2 4 14 / 0.45);
+  /* Its edge catches the light the paper is in, which comes from the upper left. */
+  --lies:
+    -0.5px -1px 0 0.5px rgb(150 172 255 / 0.3), 3px 5px 10px rgb(2 4 14 / 0.4),
+    10px 18px 44px rgb(2 4 14 / 0.45);
   position: relative;
   isolation: isolate;
   overflow: hidden;
