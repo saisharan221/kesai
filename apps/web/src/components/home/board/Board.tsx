@@ -2,7 +2,14 @@
 // page and its cards of paper. The keys below it are the ones the board answers to. The line beside
 // them is what it tells a screen reader.
 import { cn, Icon } from "@cc/ui";
-import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 import { reduceMotion } from "../../../lib/motion.ts";
 import { track } from "../../../lib/track.ts";
@@ -36,6 +43,8 @@ const SHOWN: readonly { key: Key; after: number }[] = [
   { key: " ", after: 1000 },
 ];
 const PRESSED = 170;
+/** How far a mouse goes before somebody means the board by it (px). */
+const REACHES = 12;
 
 export function Board() {
   const stage = useRef<HTMLDivElement>(null);
@@ -49,7 +58,10 @@ export function Board() {
   /** The keys on the page do the moving, rather than those of a keyboard, or a pointer. */
   const byPage = useRef(false);
   const timers = useRef<number[]>([]);
+  /** Somebody has been here, so it doesn't play anything by itself any more. */
+  const taken = useRef(false);
   const used = useRef(false);
+  const reached = useRef(0);
 
   const later = (run: () => void, wait: number) => {
     timers.current.push(window.setTimeout(run, wait));
@@ -132,14 +144,31 @@ export function Board() {
       list.scrollTo({ left: left - inset, behavior: reduceMotion() ? "auto" : "smooth" });
   };
 
-  /** Somebody is at it: from here on it only does what they do. */
   const use = () => {
-    stop();
     if (used.current) return;
     used.current = true;
     track("try_screen", { screen: "board" });
   };
+  const takeOver = () => {
+    taken.current = true;
+    stop();
+  };
+  /** Somebody comes with a pointer or with Tab. No card can be dragged while another is in the air,
+      so the one it still holds is laid down first. */
+  const layDown = () => {
+    takeOver();
+    const held = stage.current?.querySelector<HTMLElement>("[data-picked]")?.dataset.value;
+    if (!held) return;
+    card.current = held;
+    press(" ");
+  };
+  /** A mouse that rests while the board is scrolled under it moves by nothing. */
+  const reach = (e: PointerEvent) => {
+    reached.current += Math.abs(e.movementX) + Math.abs(e.movementY);
+    if (reached.current > REACHES) layDown();
+  };
   const pressed = (key: Key) => {
+    takeOver();
     use();
     // An arrow does nothing to a card that lies in its place, so it is picked up first.
     const lies = !stage.current?.querySelector("[data-picked]");
@@ -151,6 +180,7 @@ export function Board() {
     if (!isKey(e.key) || !e.nativeEvent.isTrusted) return;
     const { key } = e;
     byPage.current = false;
+    takeOver();
     use();
     setDown((was) => {
       const next = new Set(was);
@@ -163,7 +193,7 @@ export function Board() {
   useOnceSeen(
     stage,
     () => {
-      if (used.current) return;
+      if (taken.current) return;
       setPlaying(true);
       let at = 0;
       for (const { key, after } of SHOWN) {
@@ -199,12 +229,17 @@ export function Board() {
         data-kesai-reproduction="plane/kanban-board"
         // What it plays by itself is not for a screen reader to call out.
         aria-hidden={playing || undefined}
-        onPointerEnter={playing ? use : undefined}
-        onPointerDown={() => {
+        onPointerMove={playing ? reach : undefined}
+        onPointerDownCapture={() => {
+          layDown();
           byPage.current = false;
-          use();
         }}
-        onFocus={playing ? use : undefined}
+        onPointerUp={use}
+        // A finger that only scrolls past. It has not used the board, and may still see it play.
+        onPointerCancel={() => {
+          taken.current = used.current;
+        }}
+        onFocus={playing ? layDown : undefined}
         onKeyDownCapture={mirror}
         onKeyUpCapture={mirror}
       >
