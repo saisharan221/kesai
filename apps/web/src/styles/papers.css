@@ -230,10 +230,10 @@
     gap: 1.75rem;
   }
 }
-/* One below the other, the words beside each. */
+/* One below the other, the words beside each. Beside the calendar they keep 12.5rem. */
 @media (max-width: 61.99rem) {
   .papers {
-    --page: 23rem;
+    --page: min(23rem, 100vw - 25.5rem);
     --beside: calc(var(--frame-x) + 7rem);
     display: block;
     padding-block: 5rem 3rem;
@@ -264,7 +264,7 @@
     right: 6rem;
   }
 }
-@media (max-width: 47.99rem) {
+@media (max-width: 45.99rem) {
   .papers {
     --page: min(100vw - 2 * var(--frame-x) - 2rem, 23rem);
     --beside: calc(var(--frame-x) + 1rem);

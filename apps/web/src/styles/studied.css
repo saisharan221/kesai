@@ -43,15 +43,6 @@
   object-fit: cover;
 }
 
-/* These lie on the landscape, so they are see-through. */
-.studied-list {
-  --over: oklch(1 0 0 / 0.04);
-  --chosen: oklch(1 0 0 / 0.09);
-}
-:root[data-theme="light"] .studied-list {
-  --over: oklch(1 0 0 / 0.4);
-  --chosen: oklch(1 0 0 / 0.75);
-}
 .studied-list img {
   border-radius: 10px;
 }
@@ -115,10 +106,17 @@
   :root[data-theme="light"] .studied {
     --fg-muted: oklch(0.34 0.07 268);
   }
+  /* Here they lie on the landscape, so they are see-through. */
   .studied-list {
+    --over: oklch(1 0 0 / 0.04);
+    --chosen: oklch(1 0 0 / 0.09);
     grid-row: 2;
     max-width: 22rem;
     grid-template-columns: none;
+  }
+  :root[data-theme="light"] .studied-list {
+    --over: oklch(1 0 0 / 0.4);
+    --chosen: oklch(1 0 0 / 0.75);
   }
   .studied-list,
   .world[data-world="still"] .studied-list {

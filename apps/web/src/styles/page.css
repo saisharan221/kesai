@@ -361,9 +361,15 @@
 .page-questions a:hover {
   text-decoration-color: currentColor;
 }
+/* The words stand in the column and the hole goes past it, without leaving a narrow window. */
 .page-answers {
-  --inside: 1.75rem;
+  --inside: 1rem;
   margin-inline: calc(var(--inside) * -1) -1rem;
+}
+@media (min-width: 64rem) {
+  .page-answers {
+    --inside: 1.75rem;
+  }
 }
 .page-answers details {
   position: relative;
@@ -471,11 +477,6 @@
   }
 }
 @media (max-width: 39.99rem) {
-  .page-answers {
-    --inside: 1.125rem;
-    margin-inline: calc(var(--frame-x) * -0.6);
-    margin-inline-start: calc(var(--inside) * -1);
-  }
   .page-answers summary {
     gap: 1.25rem;
     padding-block: 1rem;
