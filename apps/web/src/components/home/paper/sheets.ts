@@ -136,7 +136,9 @@ void main() {
 }`;
 
 export interface Press {
-  picture: (image: HTMLImageElement) => Picture | undefined;
+  picture: (image: ImageBitmap | ImageData) => Picture | undefined;
+  /** Lets go of a picture that isn't needed for now. */
+  drop: (picture: Picture) => void;
   draw: (sheets: readonly Sheet[], day: boolean) => void;
   free: () => void;
 }
@@ -178,8 +180,9 @@ export function press(canvas: HTMLCanvasElement): Press | undefined {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return { texture, w: image.naturalWidth, h: image.naturalHeight };
+      return { texture, w: image.width, h: image.height };
     },
+    drop: (picture) => gl.deleteTexture(picture.texture),
     draw(sheets, day) {
       const dots = Math.min(window.devicePixelRatio || 1, 2);
       const [w, h] = [canvas.clientWidth, canvas.clientHeight];
@@ -189,12 +192,17 @@ export function press(canvas: HTMLCanvasElement): Press | undefined {
         canvas.height = rows;
       }
       gl.viewport(0, 0, cols, rows);
+      gl.disable(gl.SCISSOR_TEST);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST);
       gl.uniform2f(at.View as WebGLUniformLocation, w, h);
       gl.uniform1f(at.Dots as WebGLUniformLocation, dots);
       gl.uniform1f(at.Day as WebGLUniformLocation, day ? 1 : 0);
       for (const s of sheets) {
+        // No further than it can reach to the sides, with its shadow and what is rolled up.
+        const reach = 2 * (s.off + s.r) + Math.abs(s.turn) * s.h + 28;
+        gl.scissor(Math.floor((s.x - reach) * dots), 0, Math.ceil((s.w + 2 * reach) * dots), rows);
         gl.bindTexture(gl.TEXTURE_2D, s.picture.texture);
         gl.uniform1f(at.Dense as WebGLUniformLocation, s.picture.w / s.w);
         gl.uniform4f(at.Box as WebGLUniformLocation, s.x, s.y, s.w, s.h);

@@ -4,8 +4,8 @@ import { reduceMotion } from "../../../lib/motion.ts";
 import { track } from "../../../lib/track.ts";
 import { useOnceSeen } from "../../useOnceSeen.ts";
 import { useNear } from "../examples/useOnScreen.ts";
-import { type Printer, printer } from "./moves.ts";
-import { LICENCE, PAPERS, type Papers, RECEIPT_W } from "./papers.ts";
+import { LICENCE, PAPERS, RECEIPT_W, type Papers as Record } from "./papers.ts";
+import { type Printer, printer } from "./printer.ts";
 
 const pictureOf = (id: string) => `/media/home/receipt-${id}.webp`;
 
@@ -83,7 +83,7 @@ export function Receipt() {
     machine.current?.letGo();
     if (click) next();
   };
-  const papers = PAPERS[at] as Papers;
+  const papers = PAPERS[at] as Record;
 
   return (
     <div className="papers-desk">

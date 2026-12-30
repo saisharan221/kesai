@@ -12,4 +12,15 @@
 @import "./ailook.css";
 @import "./board.css";
 @import "./papers.css";
+@import "./compare.css";
 @import "./connect.css";
+
+/* The same space lies between any two sections: half of it below the one, half above the next. */
+:root {
+  --half: 7rem;
+}
+@media (max-width: 63.99rem) {
+  :root {
+    --half: 4.5rem;
+  }
+}

@@ -32,12 +32,12 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     summary:
       "Your agent studies real screens, builds with their parts and checks the page it made. The site and the MCP server now start there.",
     details: [
-      "- The [homepage](/) runs six screens made of parts from Umami, Cal.com, Twenty and others. Use them, change the look, switch the AI habits on and off.",
+      "- The [homepage](/) is new. Pick a day in one booking page and see it in the look of four made-up brands, carry a card across a board by keyboard, and switch eight AI habits on and off.",
       "- [How it works](/design) follows one run from its prompt to the finished dashboard, with the prompt, the code and what the check found.",
       "- `get_design_playbook` tells agents to install a real part before writing one, and `find_references` lists the parts of every screen it returns.",
       "- [The skill](/skill) has a page of its own, where you can read every file before you add it.",
       "- [30 signs of AI slop](/design/tells) draws each one next to its fix.",
-      "- Comparing libraries stays: it is under Browse, at [/compare](/compare).",
+      "- Comparing component libraries stays. It has its own section on the homepage, and every comparison is at [/compare](/compare).",
     ].join("\n"),
   },
   {

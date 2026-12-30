@@ -17,7 +17,7 @@
 .board {
   position: relative;
   overflow: clip;
-  padding-block: 7rem 6rem;
+  padding-block: var(--half);
 }
 .board-stage {
   position: relative;
@@ -440,9 +440,6 @@
   }
 }
 @media (max-width: 63.99rem) {
-  .board {
-    padding-block: 5rem 4rem;
-  }
   /* The longest one takes two lines, and the room for the first is above. */
   .board-heard p {
     align-self: end;

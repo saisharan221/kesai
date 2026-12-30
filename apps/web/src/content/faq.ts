@@ -40,8 +40,8 @@ export const FAQ: readonly QA[] = [
     a: "Yes, and you don't need an account, an API key or a card to use the site or connect your agent. A free sign-in raises the request limit and saves your shortlists.",
   },
   {
-    q: "Can I still compare component libraries?",
-    a: "Yes. Pick a component and see it from many libraries side by side, live, with its size, its licence and what it is built on.",
+    q: "Which component libraries can I compare?",
+    a: "shadcn/ui, MUI, Mantine, Chakra UI, Ant Design, HeroUI, Radix Themes, React Aria and many smaller ones. Pick a component and see it from many of them side by side, live, with its size, its licence and what it is built on.",
     more: { to: "/compare", label: "Compare components" },
   },
 ];

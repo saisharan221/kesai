@@ -3,7 +3,7 @@
 .ailook {
   position: relative;
   overflow: clip;
-  padding-block: 7rem 6rem;
+  padding-block: var(--half);
 }
 .ailook-words {
   display: grid;
@@ -590,9 +590,6 @@
 
 /* ---------- On a narrow window ---------- */
 @media (max-width: 63.99rem) {
-  .ailook {
-    padding-block: 5rem 4rem;
-  }
   .inv {
     padding-inline: 1.5rem;
   }

@@ -8,15 +8,15 @@ Real product UI for your coding agent.
 
 ## Short bio (under 160 characters)
 
-Kesai gives Claude Code, Cursor and Codex real product UI to build with: screens to learn from, code to install and a check for the AI look. Free MCP and skill.
+Kesai gives Claude Code, Cursor and Codex real product UI: screens to study, component libraries to compare and a check for the AI look. Free MCP and skill.
 
 ## Description
 
-Kesai shows a coding agent how shipped products solve a screen, gives it the code to build with, and checks the finished page for signs of AI slop. It is free and open source, and works as an MCP server and as a skill.
+Kesai shows a coding agent how shipped products solve a screen, gives it the code to build with, and checks the finished page for signs of AI slop. It also compares open-source component libraries, live and side by side. It is free and open source, and works as an MCP server and as a skill.
 
 ## Longer description
 
-Coding agents design from memory, so their screens come out looking alike. Kesai gives them something real to work from. The agent studies screens from products people use every day, with measured type, spacing and colours. It installs working parts of those products, such as tables, filters, charts and calendars, with their licence and credit. For everything else it compares components from open-source libraries by size, primitive and licence. Then it checks the page it built for 30 signs of AI slop, accessibility basics and drift from its own specs. The site needs no account. Connecting an agent takes one free sign-in, with no API key.
+Coding agents design from memory, so their screens come out looking alike. Kesai gives them something real to work from. The agent studies screens from products people use every day, with measured type, spacing and colours. It installs working parts of those products, such as tables, filters, charts and calendars, with their licence and credit. For everything else it compares components from open-source libraries by size, primitive and licence. Then it checks the page it built for 30 signs of AI slop, accessibility basics and drift from its own specs. Neither the site nor the MCP server needs an account or an API key; a free sign-in raises the request limit.
 
 ## Words we use
 

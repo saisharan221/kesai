@@ -1,46 +1,37 @@
-/* "It comes with its papers" and "Still choosing a library?" (components/home/papers): paper out of
-   a slot in the page, and a calendar to tear pages off. Both fall into a slot below. */
+/* "It comes with its papers" (components/home/papers): paper out of a slot in the page. It falls
+   into another, as the pages do in the section after it (compare.css). */
 .papers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto auto auto;
-  column-gap: 4rem;
-  padding-block: 7rem 6rem;
-  --page: 25rem;
-  /* What the canvas of the calendar has beside and below the pad. */
-  --beside: 4.5rem;
-  --below: 0rem;
-}
-.papers > section {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-}
-/* Two beside each other, each a step smaller than the one heading of a section. */
-.papers .section-heading {
-  font-size: clamp(2rem, 2.6vw, 2.25rem);
-  letter-spacing: -0.036em;
+  grid-template-columns: 33rem minmax(0, 1fr);
+  column-gap: 5rem;
+  align-items: center;
+  padding-block: var(--half);
 }
 .papers .section-lede {
-  max-width: 30rem;
+  max-width: 26rem;
 }
-.papers .section-lede a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color 150ms;
-}
-.papers .section-lede a:hover {
-  text-decoration-color: currentColor;
-}
-.papers canvas {
+/* A page that falls, and its shadow, reach past the paper: up to the edge of the window. */
+.papers canvas,
+.pads canvas {
   position: absolute;
-  inset: 0 -3.5rem;
-  width: calc(100% + 7rem);
+  inset: 0 calc(var(--beside) * -1);
+  width: calc(100% + 2 * var(--beside));
   height: 100%;
   pointer-events: none;
+}
+.papers,
+.compare {
+  --beside: var(--frame-x);
+}
+@media (min-width: 46rem) {
+  .papers {
+    --beside: 3.5rem;
+  }
+}
+@media (min-width: 84rem) {
+  .compare {
+    --beside: 3.5rem;
+  }
 }
 .slot {
   position: absolute;
@@ -52,12 +43,10 @@
   background: var(--deep);
   box-shadow: var(--walls);
 }
-
-/* ---------- The printer ---------- */
 .papers-desk {
   display: flex;
+  order: -1;
   gap: 2.75rem;
-  margin-top: 3.5rem;
 }
 .printer {
   position: relative;
@@ -100,187 +89,32 @@
   border-radius: 7px;
 }
 
-/* ---------- The calendar ---------- */
-.pad {
-  position: relative;
-  width: calc(var(--page) + 2rem);
-  height: 38.5rem;
-  margin-top: 3.5rem;
-}
-/* A page falls past the names. While none moves, the canvas ends where the pad does. */
-.pad canvas:not([data-moves]) {
-  clip-path: inset(0 var(--beside) var(--below) 0);
-}
-.pad-stack {
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  width: var(--page);
-  height: calc(var(--page) * 1.3);
-  border-radius: 1px;
-  background: #fff;
-  box-shadow:
-    1px 1px 0 #c5ccdd,
-    2px 2px 0 #eef1f8,
-    3px 3px 0 #b7bfd3,
-    4px 4px 0 #e6eaf4,
-    5px 5px 0 #a9b2c9,
-    6px 6px 0 #dbe0ee,
-    7px 7px 0 #98a2bc,
-    14px 22px 30px rgb(2 4 14 / 0.6),
-    34px 56px 80px rgb(2 4 14 / 0.6);
-}
-.pad-stack img {
-  width: 100%;
-  height: 100%;
-}
-.pad-band {
-  position: absolute;
-  top: -0.25rem;
-  left: calc(1rem - 3px);
-  width: calc(var(--page) + 6px);
-  height: 2.25rem;
-  border-radius: 5px 5px 2px 2px;
-  background: linear-gradient(100deg, #4a72f2, #2a4ccb 60%, #2443b4);
-  box-shadow:
-    inset 1px 1.5px 0 rgb(255 255 255 / 0.32),
-    2px 4px 6px rgb(2 4 14 / 0.35),
-    6px 14px 18px rgb(2 4 14 / 0.18);
-}
-.pad-hand {
-  position: absolute;
-  top: 2rem;
-  left: 1rem;
-  width: var(--page);
-  height: calc(var(--page) * 1.3 - 2rem);
-  cursor: pointer;
-  touch-action: pan-y;
-}
-.pad-tabs {
-  position: absolute;
-  top: 4.5rem;
-  left: calc(var(--page) + 1rem);
-  display: grid;
-  gap: 0.5rem;
-  justify-items: start;
-}
-.pad-tabs button {
-  height: 2.75rem;
-  margin-left: -1.25rem;
-  padding: 0 1rem 0 2.25rem;
-  border-radius: 0 9px 9px 0;
-  background: #2745b8;
-  box-shadow:
-    inset -1px 1px 0 rgb(255 255 255 / 0.22),
-    3px 5px 9px rgb(2 4 14 / 0.4);
-  color: rgb(226 233 255);
-  font-size: 0.9375rem;
-  font-weight: 550;
-  white-space: nowrap;
-  transition:
-    margin 260ms var(--ease-out),
-    background-color 200ms,
-    color 200ms;
-}
-.pad-tabs button[aria-pressed="true"] {
-  margin-left: -0.5rem;
-  background: #fff;
-  color: #12141c;
-}
-
-/* ---------- By day ---------- */
-:root[data-theme="light"] .pad-stack {
-  box-shadow:
-    1px 1px 0 #cbd4ea,
-    2px 2px 0 #fff,
-    3px 3px 0 #bfcae5,
-    4px 4px 0 #f3f6fd,
-    5px 5px 0 #b3c0df,
-    6px 6px 0 #e9eefa,
-    7px 7px 0 #a7b6da,
-    12px 18px 24px rgb(30 58 140 / 0.19),
-    20px 34px 48px rgb(30 58 140 / 0.14),
-    32px 56px 80px rgb(30 58 140 / 0.17);
-}
-:root[data-theme="light"] .pad-tabs button {
-  background: #3a62e6;
-  box-shadow:
-    inset -1px 1px 0 rgb(255 255 255 / 0.3),
-    3px 5px 9px rgb(30 58 140 / 0.19);
-  color: rgb(var(--on-blue));
-}
-:root[data-theme="light"] .pad-tabs button[aria-pressed="true"] {
-  background: #fff;
-  color: #12141c;
-}
-:root[data-theme="light"] .pad-band {
-  box-shadow:
-    inset 1px 1.5px 0 rgb(255 255 255 / 0.32),
-    2px 4px 6px rgb(30 58 140 / 0.22),
-    6px 14px 18px rgb(30 58 140 / 0.12);
-}
-
-/* ---------- On a narrow window ---------- */
 @media (max-width: 74.99rem) {
   .papers {
-    --page: 20rem;
-    column-gap: 3rem;
+    grid-template-columns: 30rem minmax(0, 1fr);
+    column-gap: 3.5rem;
   }
   .papers-desk {
     gap: 1.75rem;
   }
 }
-/* One below the other, the words beside each. Beside the calendar they keep 12.5rem. */
 @media (max-width: 61.99rem) {
   .papers {
-    --page: min(23rem, 100vw - 25.5rem);
-    --beside: calc(var(--frame-x) + 7rem);
-    display: block;
-    padding-block: 5rem 3rem;
-  }
-  .papers canvas {
-    inset: 0 calc(var(--frame-x) * -1);
-    width: calc(100% + 2 * var(--frame-x));
-  }
-  .papers > section {
-    grid-template: auto 1fr / minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     column-gap: 2.5rem;
   }
-  .papers > section + section {
-    margin-top: 5rem;
-  }
-  .papers-desk,
-  .pad {
-    grid-area: 1 / 2 / 3 / 3;
-    margin-top: 0;
-  }
   .papers .printer {
-    width: 22rem;
-  }
-  .pad {
-    width: calc(var(--page) + 8rem);
-  }
-  .pad .slot {
-    right: 6rem;
+    width: 21rem;
   }
 }
 @media (max-width: 45.99rem) {
   .papers {
-    --page: min(100vw - 2 * var(--frame-x) - 2rem, 23rem);
-    --beside: calc(var(--frame-x) + 1rem);
-    --below: 8rem;
-  }
-  .papers > section {
-    grid-template: auto / minmax(0, 1fr);
-  }
-  .papers-desk,
-  .pad {
-    grid-area: auto;
-    margin-top: 2rem;
+    display: block;
   }
   .papers-desk {
     flex-direction: column;
     gap: 1.25rem;
+    margin-top: 2.5rem;
   }
   .papers-keys {
     grid-auto-flow: column;
@@ -288,50 +122,5 @@
   }
   .papers .printer {
     width: 100%;
-  }
-  /* The names are on the lower edge, where its shadow would cover them. */
-  .pad {
-    width: calc(var(--page) + 2rem);
-    height: calc(var(--page) * 1.3 + 8rem);
-  }
-  .pad .slot {
-    right: 0;
-  }
-  .pad-stack {
-    z-index: -1;
-  }
-  .pad-tabs {
-    top: calc(var(--page) * 1.3);
-    left: 1.75rem;
-    grid-auto-flow: column;
-    gap: 0.25rem;
-  }
-  .pad-tabs button {
-    height: 2.75rem;
-    margin: -0.25rem 0 0;
-    padding: 0.5rem 0.75rem 0;
-    border-radius: 0 0 9px 9px;
-    font-size: 0.875rem;
-    transition:
-      margin 260ms var(--ease-out),
-      background-color 200ms,
-      color 200ms;
-  }
-  .pad-tabs button[aria-pressed="true"] {
-    margin: 0.125rem 0 0;
-  }
-}
-@media (max-width: 22.49rem) {
-  .pad-tabs {
-    left: 0.5rem;
-    gap: 0.125rem;
-  }
-  .pad-tabs button {
-    padding-inline: 0.5rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pad-tabs button {
-    transition: none;
   }
 }

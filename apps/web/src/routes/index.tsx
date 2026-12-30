@@ -4,9 +4,10 @@ import {
   Apart,
   Board,
   Brands,
+  Compare,
   Connect,
   Hero,
-  PapersAndPad,
+  Papers,
   Studied,
   World,
 } from "../components/home/index.ts";
@@ -61,7 +62,8 @@ function Home() {
       <Brands />
       <AiLook />
       <Board />
-      <PapersAndPad />
+      <Papers />
+      <Compare />
       <Questions items={FAQ} />
       <Connect />
     </>

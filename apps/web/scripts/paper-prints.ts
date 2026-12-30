@@ -2,23 +2,17 @@
  * Prints what is on the papers of the home page (components/home/papers). Writes
  *
  *   public/media/home/receipt-*.webp    the papers a part comes with, from its record
- *   public/media/home/calendar-*.webp   the same month, as four libraries draw it: photographed
- *                                       from their live previews
+ *   public/media/home/compare/*.webp    the pages of the pads: one component, as a library draws it,
+ *                                       photographed from its live preview
  *
- *   bun run apps/web/scripts/paper-prints.ts [receipts|calendars]
+ *   bun run apps/web/scripts/paper-prints.ts [receipts|pads|<component>]
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import type { Browser } from "playwright";
-import {
-  LIBRARIES,
-  LICENCE,
-  PAGE,
-  PAPERS,
-  type Papers,
-  RECEIPT_W,
-} from "../src/components/home/papers/papers.ts";
+import { DRAWN, PAGE, PARTS } from "../src/components/home/compare/parts.ts";
+import { LICENCE, PAPERS, type Papers, RECEIPT_W } from "../src/components/home/papers/papers.ts";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const { chromium } = createRequire(`${root}tools/kits/package.json`)("playwright");
@@ -100,41 +94,137 @@ const receipt = ({ name, product, code, own, fixed, checksum }: Papers) => `
     <p class="sum">${[...checksum].map((c) => `<span>${c}</span>`).join("")}</p>
   </div>`;
 
-/* ---------- The calendar ---------- */
+/* ---------- The pages of the pads ---------- */
 /** The previews show today's month; this keeps every page on the same one. */
 const TODAY = new Date("2026-05-12T10:00:00");
-async function calendar(browser: Browser, library: string) {
+/** These open first: closed, one is as good as another. */
+const OPENS = new Set(["date-picker", "dropdown-menu", "combobox", "select", "dialog"]);
+/** How wide the window is. The first two want more room than a page has, and run off its edge; what
+    opens has its shadow round it; a toast keeps 16px from the sides, everything else 32px. */
+const ROOM: Record<string, number> = { "data-table": 720, sidebar: 660, toast: 368 };
+/** What opens a preview, the likeliest first (as tools/previews/pipeline/runtime/bridge.ts has it). */
+const TRIGGERS = [
+  'main button[aria-haspopup]:not([aria-haspopup="false"])',
+  'main [aria-haspopup]:not([aria-haspopup="false"])',
+  'main button[aria-expanded="false"]',
+  "main button",
+  'main [role="combobox"]',
+  'main input:not([type="hidden"])',
+];
+const HEAD = 112;
+
+/** What a library draws: a picture as wide as a page, or a dialog's panel by itself. */
+async function drawn(browser: Browser, type: string, library: string) {
+  const width = ROOM[type] ?? (OPENS.has(type) ? 440 : PAGE.w);
   const page = await browser.newPage({
-    viewport: { width: 1000, height: 900 },
-    deviceScaleFactor: 4,
+    viewport: { width, height: 640 },
+    deviceScaleFactor: SCALE,
     reducedMotion: "reduce",
     colorScheme: "light",
   });
   await page.clock.setFixedTime(TODAY);
-  const res = await page.goto(`${PREVIEWS}/${library}/p/calendar.html?mode=light`, {
+  const res = await page.goto(`${PREVIEWS}/${library}/p/${type}.html?mode=light`, {
     waitUntil: "networkidle",
   });
-  if (!res?.ok()) throw new Error(`${library}: HTTP ${res?.status()}`);
+  if (!res?.ok()) throw new Error(`${library}/${type}: HTTP ${res?.status()}`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(800);
-  const full = await page.screenshot();
-  await page.close();
-  const corner = await sharp(full)
+  await page.waitForTimeout(500);
+  if (OPENS.has(type)) {
+    for (const trigger of TRIGGERS) {
+      const first = page.locator(trigger).filter({ visible: true }).first();
+      if (!(await first.count())) continue;
+      await first.click();
+      break;
+    }
+    await page.mouse.move(1, 639);
+    await page.waitForTimeout(700);
+    if (type === "dialog")
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  }
+  const full = sharp(await page.screenshot());
+  const corner = await full
+    .clone()
     .extract({ left: 0, top: 0, width: 1, height: 1 })
     .removeAlpha()
     .raw()
     .toBuffer();
   const ground = `rgb(${[...corner].join(",")})`;
-  const cut = await sharp(full).trim({ background: ground, threshold: 6 }).png().toBuffer();
-  return { ground, src: `data:image/png;base64,${cut.toString("base64")}` };
+  const panel = type === "dialog" && (await panelOf(page));
+  await page.close();
+  const src = async (image: import("sharp").Sharp) =>
+    `data:image/png;base64,${(await image.png().toBuffer()).toString("base64")}`;
+  if (panel) {
+    const [left, top, w, h] = panel.box.map((v) => Math.round(v * SCALE)) as [
+      number,
+      number,
+      number,
+      number,
+    ];
+    return {
+      ground: "#fff",
+      panel,
+      src: await src(full.extract({ left, top, width: w, height: h })),
+    };
+  }
+  // As wide as the page: in the middle of it, or from its margin on.
+  const { info } = await full
+    .clone()
+    .trim({ background: ground, threshold: 6 })
+    .toBuffer({ resolveWithObject: true });
+  const [x, y] = [-(info.trimOffsetLeft ?? 0), -(info.trimOffsetTop ?? 0)];
+  const paper = PAGE.w * SCALE;
+  const room = 400 * SCALE;
+  const wide = info.width > (PAGE.w - 28) * SCALE;
+  const left = Math.round(wide ? x - 32 * SCALE : x + info.width / 2 - paper / 2);
+  const cut = await full
+    .extend({ top: room, bottom: room, left: room, right: room, background: ground })
+    .png()
+    .toBuffer();
+  return {
+    ground,
+    src: await src(
+      sharp(cut).extract({
+        left: left + room,
+        top: y + room - 12 * SCALE,
+        width: paper,
+        height: (PAGE.h - HEAD) * SCALE,
+      }),
+    ),
+  };
 }
-const sheet = (name: string, { ground, src }: { ground: string; src: string }) => `
+
+/** Where the dialog is, and what is round its corners. */
+const panelOf = (page: import("playwright").Page) =>
+  page.evaluate(() => {
+    const all = document.querySelectorAll<HTMLElement>(
+      '[role="dialog"], [role="alertdialog"], dialog[open], [role="dialog"] *',
+    );
+    for (const el of all) {
+      const [r, css] = [el.getBoundingClientRect(), getComputedStyle(el)];
+      const plain = css.backgroundColor === "rgba(0, 0, 0, 0)";
+      if (r.width < 200 || r.height < 90 || r.height > innerHeight - 8 || plain) continue;
+      return { box: [r.x, r.y, r.width, r.height], radius: css.borderRadius };
+    }
+  });
+
+const sheet = async (
+  { name, logo }: { name: string; logo: string },
+  { ground, src, panel }: Awaited<ReturnType<typeof drawn>>,
+) => `
   <style>${STYLE}
-    .paper { display: grid; width: ${PAGE.w}px; height: ${PAGE.h}px; padding: 56px 36px 0; grid-template-rows: 36px 1fr; background: ${ground}; }
-    h1 { font: 500 30px/36px Manrope; letter-spacing: -0.035em; }
-    img { max-width: 328px; max-height: 350px; margin-top: 30px; justify-self: center; align-self: start; }
+    .paper { position: relative; width: ${PAGE.w}px; height: ${PAGE.h}px; background: ${ground}; }
+    h1 { position: absolute; top: 58px; left: 32px; display: flex; align-items: center; gap: 12px; font: 500 26px/28px Manrope; letter-spacing: -0.03em; }
+    h1 img { width: 28px; height: 28px; border-radius: 7px; }
+    .drawn { position: absolute; top: ${HEAD}px; left: 0; width: ${PAGE.w}px; }
+    .panel { position: absolute; top: ${HEAD + 12}px; left: 50%; max-width: ${PAGE.w - 48}px; translate: -50% 0; border-radius: ${panel ? panel.radius : 0}; box-shadow: 0 0 0 1px rgb(20 26 48 / .07), 0 18px 40px -8px rgb(20 26 48 / .22), 0 4px 12px rgb(20 26 48 / .08); }
   </style>
-  <div class="paper"><h1>${name}</h1><img src="${src}"></div>`;
+  <div class="paper"><h1><img src="${logo}">${name}</h1><img class="${panel ? "panel" : "drawn"}" src="${src}"></div>`;
+
+const logoOf = async (library: string) => {
+  const res = await fetch(`${PREVIEWS}/logos/128/${library}.png`);
+  if (!res.ok) throw new Error(`${library}: no logo`);
+  return `data:image/png;base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
+};
 
 const browser: Browser = await chromium.launch();
 try {
@@ -154,9 +244,15 @@ try {
   };
   if (!only || only === "receipts")
     for (const papers of PAPERS) await print(`receipt-${papers.id}`, receipt(papers));
-  if (!only || only === "calendars")
-    for (const { id, name } of LIBRARIES)
-      await print(`calendar-${id}`, sheet(name, await calendar(browser, id)));
+  if (only !== "receipts")
+    for (const { type, pads } of PARTS.filter((p) => !only || only === "pads" || only === p.type))
+      for (const library of pads.flat()) {
+        const of = { name: DRAWN[library], logo: await logoOf(library) };
+        await print(
+          `compare/${type}-${library}`,
+          await sheet(of, await drawn(browser, type, library)),
+        );
+      }
 } finally {
   await browser.close();
 }

@@ -6,19 +6,19 @@ This kit has the copy, facts, assets and listing targets for getting Kesai (kesa
 
 The counts come from the catalogue as this release shows it. Look at the live site before you quote one.
 
-| Fact                      | Value                                                                                  | Source                        |
-| ------------------------- | -------------------------------------------------------------------------------------- | ----------------------------- |
-| Signs of AI slop          | 30 (28 measured on the rendered page, 2 judged on a screenshot)                        | kesai.dev/design/tells        |
-| Checks on a finished page | 92                                                                                     | kesai.dev/llms.txt            |
-| Products taken apart      | 15; only the parts a person has approved are public                                    | kesai.dev/sites               |
-| Component comparisons     | 44 types                                                                               | kesai.dev/compare             |
-| Live previews             | 1,333 from 129 libraries                                                               | kesai.dev/about               |
-| Libraries listed          | 745 ("over 700" in copy)                                                               | kesai.dev/libraries           |
-| Date picker comparison    | 31 libraries                                                                           | kesai.dev/compare/date-picker |
-| Button comparison         | 24 libraries                                                                           | kesai.dev/compare/button      |
-| MCP endpoint              | `https://mcp.kesai.dev/mcp`, Streamable HTTP, free Clerk OAuth 2.1 sign-in, no API key | kesai.dev/auth.md             |
-| MCP tools                 | 17, listed with one line each                                                          | kesai.dev/docs/tools          |
-| Licence                   | MIT (components from other projects keep their own licence)                            | LICENSE                       |
+| Fact                      | Value                                                                      | Source                        |
+| ------------------------- | -------------------------------------------------------------------------- | ----------------------------- |
+| Signs of AI slop          | 30 (28 measured on the rendered page, 2 judged on a screenshot)            | kesai.dev/design/tells        |
+| Checks on a finished page | 92                                                                         | kesai.dev/llms.txt            |
+| Products taken apart      | 15; only the parts a person has approved are public                        | kesai.dev/sites               |
+| Component comparisons     | 44 types                                                                   | kesai.dev/compare             |
+| Live previews             | 1,333 from 129 libraries                                                   | kesai.dev/about               |
+| Libraries listed          | 745 ("over 700" in copy)                                                   | kesai.dev/libraries           |
+| Date picker comparison    | 31 libraries                                                               | kesai.dev/compare/date-picker |
+| Button comparison         | 24 libraries                                                               | kesai.dev/compare/button      |
+| MCP endpoint              | `https://mcp.kesai.dev/mcp`, Streamable HTTP, no account or API key needed | kesai.dev/auth.md             |
+| MCP tools                 | 17, listed with one line each                                              | kesai.dev/docs/tools          |
+| Licence                   | MIT (components from other projects keep their own licence)                | LICENSE                       |
 
 Don't claim that pages built with Kesai look better: nobody has compared them blind yet. Don't quote a number of installable parts until they show on kesai.dev/sites.
 
@@ -33,10 +33,10 @@ The sentences come from [`docs/product-identity.md`](../product-identity.md), wh
 **Tagline (≤100 chars, also the MCP Registry description):** Real product UI for your coding agent: screens to study, parts to install, checks on the result
 
 **Short description (≤200 chars):**
-Kesai gives Claude Code, Cursor and Codex real product UI to build with: screens to learn from, code to install and a check for the AI look. Free MCP and skill.
+Kesai gives Claude Code, Cursor and Codex real product UI: screens to study, component libraries to compare and a check for the AI look. Free MCP and skill.
 
 **Long description (~120 words):**
-Coding agents design from memory, so their screens come out looking alike. Kesai gives them something real to work from. The agent studies screens from products people use every day, with measured type, spacing and colours. It installs working parts of those products, such as tables, filters, charts and calendars, with their licence and credit. For everything else it compares components from open-source libraries by size, primitive and licence. Then it checks the page it built for 30 signs of AI slop, accessibility basics and drift from its own specs. Kesai is free and open source, and works as an MCP server and as a skill. The site needs no account. Connecting an agent takes one free sign-in, with no API key.
+Coding agents design from memory, so their screens come out looking alike. Kesai gives them something real to work from. The agent studies screens from products people use every day, with measured type, spacing and colours. It installs working parts of those products, such as tables, filters, charts and calendars, with their licence and credit. For everything else it compares components from open-source libraries by size, primitive and licence. Then it checks the page it built for 30 signs of AI slop, accessibility basics and drift from its own specs. Kesai is free and open source, and works as an MCP server and as a skill. Neither the site nor the MCP server needs an account or an API key; a free sign-in raises the request limit.
 
 **How it differs** (for forms that ask): screenshot libraries show an agent what good UI looks like and stop there. Kesai also hands over the code, with its licence, and checks the finished page.
 

@@ -1,6 +1,5 @@
-// What is printed on the papers of three parts, taken from their records (tools/kits/records), and
-// the calendar pages beside them. scripts/paper-prints.ts prints both; papers.test.ts keeps what is
-// said here the same as in the records.
+// What is printed on the papers of three parts, taken from their records (tools/kits/records).
+// scripts/paper-prints.ts prints them; papers.test.ts keeps what is said here the same as there.
 
 export interface Papers {
   /** `<product>/<part>`, as the record is called. */
@@ -66,13 +65,4 @@ export const PAPERS: readonly Papers[] = [
   },
 ];
 
-/** Every page of the calendar is the same month, as another library draws it. */
-export const LIBRARIES = [
-  { id: "shadcn", name: "shadcn/ui" },
-  { id: "mui", name: "MUI" },
-  { id: "mantine", name: "Mantine" },
-  { id: "heroui", name: "HeroUI" },
-] as const;
-
 export const RECEIPT_W = 328;
-export const PAGE = { w: 400, h: 520 };

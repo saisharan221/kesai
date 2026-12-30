@@ -46,7 +46,7 @@
 
 <br />
 
-Kesai shows a coding agent how shipped products solve a screen, gives it the code to build with, and checks the finished page for signs of AI slop. It is free and open source, and works as an MCP server and as a skill.
+Kesai shows a coding agent how shipped products solve a screen, gives it the code to build with, and checks the finished page for signs of AI slop. It also compares open-source component libraries, live and side by side. It is free and open source, and works as an MCP server and as a skill.
 
 ## Connect your agent
 
