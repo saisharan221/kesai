@@ -1,0 +1,56 @@
+import { expect, test } from "bun:test";
+import {
+  BEST,
+  CHANGE,
+  contents,
+  done,
+  euros,
+  measure,
+  ORDERS,
+  PLACED,
+  PRINTED,
+  SHEET,
+  SOLD,
+  stateOf,
+} from "./data.ts";
+
+const boxes = PLACED.map((p) => ({ ...p, ...measure(p.size) }));
+
+test("every print lies on the sheet, with white paper around it", () => {
+  for (const [i, a] of boxes.entries()) {
+    expect(a.x).toBeGreaterThanOrEqual(SHEET.gap);
+    expect(a.y).toBeGreaterThanOrEqual(SHEET.gap);
+    expect(a.x + a.w).toBeLessThanOrEqual(SHEET.w - SHEET.gap);
+    expect(a.y + a.h).toBeLessThanOrEqual(SHEET.h - SHEET.gap);
+    for (const b of boxes.slice(i + 1)) {
+      const apart = Math.max(b.x - a.x - a.w, a.x - b.x - b.w, b.y - a.y - a.h, a.y - b.y - b.h);
+      expect(apart).toBeGreaterThanOrEqual(SHEET.gap);
+    }
+  }
+});
+
+test("every order is on the sheet, and the sheet has no other prints", () => {
+  const ids = ORDERS.map((o) => o.id as string);
+  expect([...new Set(PLACED.map((p) => p.order as string))].sort()).toEqual(ids);
+  for (const id of ids) expect(contents(id).price).toBeGreaterThan(0);
+  expect(contents("2053").title).toBe("Moonrise and Koi");
+  expect(contents("2055").title).toBe("Dunes, 3 prints");
+});
+
+test("the states follow from how far the printer is", () => {
+  const at = (cm: number) => ORDERS.map((o) => stateOf(o, cm, ["2051"]));
+  expect(at(PRINTED)).toEqual([
+    ...["packed", "ready", "ready", "ready", "printing", "stuck", "waiting", "waiting"],
+  ] as never);
+  expect(done(PRINTED)).toBe(5);
+  expect(done(SHEET.w)).toBe(PLACED.length);
+});
+
+test("today's sales, their change and the week's best add up", () => {
+  const sheet = ORDERS.reduce((sum, o) => sum + contents(o.id).price, 0);
+  expect(sheet).toBeLessThan(SOLD.today);
+  expect(CHANGE).toBe(18);
+  expect(euros(SOLD.today)).toBe("€1,284");
+  const sold = BEST.map((b) => b.sold as number);
+  expect([...sold].sort((a, b) => b - a)).toEqual(sold);
+});

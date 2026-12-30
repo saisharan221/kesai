@@ -87,7 +87,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
             <button
               type="button"
               onClick={openCommandMenu}
-              className="flex h-11 w-[19rem] max-w-full items-center gap-3 rounded-full bg-surface px-4.5 text-sm text-fg-subtle shadow-tile transition-colors hover:bg-surface-2 hover:text-fg-muted max-sm:w-full"
+              className="flex h-11 w-[21rem] max-w-full items-center gap-3 whitespace-nowrap rounded-full bg-surface px-4.5 text-sm text-fg-subtle shadow-tile transition-colors hover:bg-surface-2 hover:text-fg-muted max-sm:w-full"
             >
               <Icon name="search" size={16} />
               <span>
@@ -272,8 +272,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
         </div>
       </div>
 
-      {/* Wider than the text frame, so the switches are big enough to read as switches. */}
-      <Switchboard className="mx-auto mt-24 w-[min(100%-var(--frame-x)*2,108rem)]" />
+      <Switchboard className="mt-24" />
 
       <div className="frame mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-meta text-fg-subtle">
         <p>{updated ? `Updated ${updated}` : `© ${new Date().getFullYear()} ${site.SITE_NAME}`}</p>

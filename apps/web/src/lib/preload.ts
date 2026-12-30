@@ -35,3 +35,10 @@ export function preloadScreen(src: string) {
     image(`${src}-${theme}-phone.webp`, `(max-width: 39.99rem) and ${inTheme(theme)}`),
   ]);
 }
+
+/** Pictures only a phone opens on, where a larger screen draws the scene itself. */
+export function preloadPhone(src: string, upTo: string) {
+  return (["dark", "light"] as const).map((theme) =>
+    image(`${src}-${theme}-phone.webp`, `(max-width: ${upTo}) and ${inTheme(theme)}`),
+  );
+}

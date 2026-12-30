@@ -1,12 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AiLook, Brands, Compare, Connect, Hero, Keys } from "../components/home/index.ts";
+import {
+  AiLook,
+  Apart,
+  Board,
+  Brands,
+  Connect,
+  Hero,
+  PapersAndPad,
+  Studied,
+  World,
+} from "../components/home/index.ts";
 import { Questions } from "../components/Questions.tsx";
 import { FAQ } from "../content/faq.ts";
 import { DESCRIPTION, PROMISE, WHAT_IT_IS } from "../content/purpose.ts";
-import { preloadScreen } from "../lib/preload.ts";
+import { preloadPhone } from "../lib/preload.ts";
 import { faqPageJsonLd, identityJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
-import { PARTS } from "../parts.gen.ts";
 import homeStylesheet from "../styles/home.css?url";
 
 export const Route = createFileRoute("/")({
@@ -22,7 +31,7 @@ export const Route = createFileRoute("/")({
       links: [
         ...meta.links,
         { rel: "stylesheet", href: homeStylesheet },
-        ...preloadScreen("/media/stage/analytics"),
+        ...preloadPhone("/media/home/opening", "47.99rem"),
       ],
       scripts: [
         jsonLdScript([
@@ -44,11 +53,15 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <Hero parts={PARTS} />
+      <World>
+        <Hero />
+        <Studied />
+      </World>
+      <Apart />
       <Brands />
-      <Keys />
       <AiLook />
-      <Compare />
+      <Board />
+      <PapersAndPad />
       <Questions items={FAQ} />
       <Connect />
     </>

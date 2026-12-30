@@ -1,23 +1,24 @@
-// The promise, the one action, and the proof: a real screen you can use before reading anything.
+// The promise, the one action, and the proof: a screen an agent builds while you watch, above the
+// real products it learned from.
 import { ConnectBar } from "../ConnectBar.tsx";
-import { Stage } from "./Stage.tsx";
-import type { PartFacts } from "./screens.ts";
+import { Examples } from "./examples/Examples.tsx";
 
-export function Hero({ parts }: { parts: Readonly<Record<string, PartFacts>> }) {
+export function Hero() {
   return (
-    <section aria-labelledby="home-title" className="frame page-hero">
-      <div className="page-hero-head">
-        <div>
-          <h1 id="home-title" className="page-title page-rise">
-            Give your coding agent real product UI
-          </h1>
-          <p className="page-lede page-rise mt-5 [--step:1]">
-            It studies how good apps solve the screen, installs the code, and checks its own work.
-          </p>
-        </div>
-        <ConnectBar placement="home_hero" className="page-rise [--step:2]" />
+    <section aria-labelledby="home-title" className="hero">
+      <div className="frame hero-head">
+        <h1 id="home-title" className="hero-title">
+          Give your coding agent <br className="hidden sm:block" />
+          real product UI
+        </h1>
+        <p className="hero-lede">
+          It studies how good apps solve the screen, installs the code, and checks its own work.
+        </p>
+        <ConnectBar placement="home_hero" className="hero-connect" />
       </div>
-      <Stage parts={parts} />
+      <div className="frame hero-stage">
+        <Examples />
+      </div>
     </section>
   );
 }

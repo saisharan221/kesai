@@ -1,0 +1,181 @@
+/* "It studies real products first" (components/home/Studied.tsx): the landscape behind the page
+   (world.css), from close by. */
+
+/* The heading of a section, and its line. */
+.section-heading {
+  max-width: 14em;
+  font-size: clamp(2.125rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.section-lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--fg-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.studied-frame {
+  display: grid;
+  padding-block: 4.5rem 2rem;
+}
+/* On a phone the picture runs from edge to edge, between the words and what to pick. */
+.studied-stage {
+  position: relative;
+  height: min(121vw, 36rem);
+  margin: 1.25rem calc(var(--frame-x) * -1) 0;
+}
+.studied-pictures {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.studied-pictures > div {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 420ms ease,
+    visibility 0s 420ms;
+}
+.studied-pictures > [data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+.studied-pictures :is(picture, img) {
+  width: 100%;
+  height: 100%;
+}
+.studied-pictures img {
+  display: block;
+  max-width: none;
+  object-fit: cover;
+}
+
+.studied-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem -0.875rem 0;
+}
+.studied-choice {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem;
+  border-radius: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 240ms ease;
+}
+.studied-choice img {
+  border-radius: 10px;
+}
+.studied-name,
+.studied-lesson {
+  display: block;
+}
+.studied-name {
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.studied-lesson {
+  margin-top: 0.125rem;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  line-height: 1.375rem;
+}
+.studied-choice:hover {
+  background: oklch(1 0 0 / 0.04);
+}
+.studied-choice[aria-pressed="true"] {
+  background: oklch(1 0 0 / 0.09);
+}
+:root[data-theme="light"] .studied-choice:hover {
+  background: oklch(1 0 0 / 0.4);
+}
+:root[data-theme="light"] .studied-choice[aria-pressed="true"] {
+  background: oklch(1 0 0 / 0.75);
+}
+
+@media (min-width: 48rem) {
+  .studied-frame {
+    padding-block: 7rem 6rem;
+  }
+  .studied-stage {
+    width: 40rem;
+    height: 34rem;
+    margin: 1rem auto 0;
+  }
+  .world:not([data-world="still"]) .studied-pictures {
+    display: none;
+  }
+  /* Beside the next screen in the distance. */
+  .studied-head .section-lede {
+    max-width: 23rem;
+  }
+  .studied-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 8rem;
+  }
+  /* A picture runs from edge to edge. */
+  .world[data-world="still"] .studied-stage {
+    width: auto;
+    height: 45rem;
+    margin-inline: calc(var(--frame-x) * -1);
+  }
+  .world[data-world="still"] .studied-list {
+    margin-top: 1rem;
+  }
+  .studied-pictures img {
+    object-position: 100% 50%;
+  }
+}
+@media (min-width: 64rem) {
+  .studied-frame {
+    min-height: 67rem;
+    grid-template-columns: 22.5rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 2.5rem;
+    /* Below it the page closes again. */
+    padding-block: 0 9rem;
+  }
+  .studied-head {
+    grid-row: 1;
+    align-self: end;
+  }
+  .studied-list {
+    grid-row: 2;
+    max-width: 22rem;
+    grid-template-columns: none;
+  }
+  .studied-list,
+  .world[data-world="still"] .studied-list {
+    margin: 2.75rem 0 0 -0.875rem;
+  }
+  /* A little out of the frame: the island's shore needs room beside the words. */
+  .studied-stage,
+  .world[data-world="still"] .studied-stage {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    width: auto;
+    height: auto;
+    margin: 5rem -5rem 5rem 5rem;
+  }
+  /* The picture is of the whole section, from edge to edge (scripts/world-pictures.ts). */
+  .studied-pictures {
+    inset: -6rem auto -11rem calc(-30rem - (100vw - min(100vw - 2 * var(--frame-x), 76rem)) / 2);
+    width: 100vw;
+  }
+  .studied-pictures img {
+    object-position: 50% 100%;
+  }
+}

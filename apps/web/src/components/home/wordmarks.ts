@@ -1,7 +1,7 @@
 // The four made-up businesses' names, drawn as outlines in the typeface each one uses (Figtree,
 // Bricolage Grotesque, Source Serif 4 and Instrument Sans, all under the Open Font License), so the
 // page shows them without loading four more fonts. 100 units to the em, baseline at y = 0.
-import type { BrandId } from "@cc/kits-demo/brands";
+import type { BrandId } from "./brands/brands.ts";
 
 export const WORDMARKS: Record<BrandId, { width: number; path: string }> = {
   fennel: {

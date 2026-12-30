@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync } from "node:fs";
 import { SKILL_RESULTS } from "../content/skill-page.ts";
-import { preloadPicture, preloadPreview, preloadScreen } from "./preload.ts";
+import { preloadPhone, preloadPicture, preloadPreview, preloadScreen } from "./preload.ts";
 
 const thumbs = { light: "/a-light.webp", dark: "/a-dark.webp", phone: "" };
 const asked = (links: { href: string; media?: string }[]) => links.map((l) => [l.href, l.media]);
@@ -24,8 +24,12 @@ describe("preloading what a page opens on", () => {
   });
 
   it("names screens that exist, in both themes and for a phone", () => {
-    const opening = ["/media/stage/analytics", "/media/run/built", SKILL_RESULTS[0]?.picture ?? ""];
-    for (const { href } of opening.flatMap(preloadScreen)) {
+    const opening = ["/media/run/built", SKILL_RESULTS[0]?.picture ?? ""];
+    const links = [
+      ...opening.flatMap(preloadScreen),
+      ...preloadPhone("/media/home/opening", "47.99rem"),
+    ];
+    for (const { href } of links) {
       expect(existsSync(new URL(`../../public${href}`, import.meta.url)), href).toBe(true);
     }
   });

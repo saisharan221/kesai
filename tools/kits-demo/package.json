@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./board": "./src/scenes/kanban.ts",
+    "./booker": "./src/scenes/booker.ts",
     "./brands": "./src/scenes/brands.ts",
     "./names": "./src/scenes/names.ts"
   },

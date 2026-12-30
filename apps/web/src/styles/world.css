@@ -1,0 +1,89 @@
+/* The landscape behind the first screen and the studies (components/home/world): one canvas that
+   moves along with the window, or pictures of it where that never runs. */
+
+.world {
+  --bar: 3.5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* It runs on below the site's header. */
+  margin-top: calc(-1px - var(--bar));
+  padding-top: calc(1px + var(--bar));
+}
+.world-ground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+.world-ground canvas {
+  display: block;
+  width: 100%;
+}
+/* On a phone the page is cut open above its first words. */
+.world-picture {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 15rem;
+  pointer-events: none;
+}
+.world-picture img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 15rem;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* On a larger screen beside them. The picture is as wide as most windows and stays with the page's
+   middle, where the words and the app are. */
+@media (min-width: 48rem) {
+  .world:not([data-world="still"]) .world-ground {
+    display: block;
+  }
+  .world-picture {
+    display: none;
+    inset: 0 auto auto 50%;
+    width: 120rem;
+    height: 88.75rem;
+    margin-left: -60rem;
+  }
+  .world-picture img {
+    height: 88.75rem;
+  }
+  .world[data-world="still"] .world-picture {
+    display: block;
+  }
+  @media (scripting: none) {
+    .world-picture {
+      display: block;
+    }
+  }
+}
+@media (min-width: 64rem) {
+  .world {
+    --bar: 4rem;
+  }
+}
+@media (min-width: 120rem) {
+  .world-picture {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 16rem), transparent);
+  }
+}
+/* The header only becomes a bar once the page moves under it. */
+@supports (animation-timeline: scroll()) {
+  body:has(.world) .site-header {
+    animation: world-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5rem;
+  }
+}
+@keyframes world-bar {
+  from {
+    border-color: transparent;
+    background-color: transparent;
+    backdrop-filter: blur(0) saturate(100%);
+  }
+}

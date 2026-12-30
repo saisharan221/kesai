@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -31,6 +32,12 @@ export default defineConfig({
   // Read the monorepo-root .env and expose VITE_* / SITE_* / PREVIEW_* (public, non-secret) to client code.
   envDir: "../..",
   envPrefix: ["VITE_", "SITE_", "PREVIEW_"],
+  // Where a part expects the class helper of the project it is installed in, it gets ours.
+  resolve: {
+    alias: {
+      "@/lib/utils": fileURLToPath(new URL("../../packages/ui/src/cn.ts", import.meta.url)),
+    },
+  },
   plugins: [
     demoHeaders,
     cloudflare({ viteEnvironment: { name: "ssr" } }),

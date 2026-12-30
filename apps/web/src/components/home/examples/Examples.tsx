@@ -1,0 +1,77 @@
+// What an agent makes with Kesai, shown on three companies that don't exist: pick one, and it is
+// asked again and builds that one while you watch.
+import { lazy, Suspense, useId, useState } from "react";
+import { tabKeys } from "../../mcp-ui.ts";
+import { useWorld } from "../world/World.tsx";
+import { Deckle } from "./deckle/Deckle.tsx";
+import { DECKLE, SKERRY } from "./example.ts";
+
+const Skerry = lazy(() => import("./skerry/Skerry.tsx"));
+
+const EXAMPLES = [
+  { ...DECKLE, App: Deckle },
+  { ...SKERRY, App: Skerry },
+] as const;
+
+type Id = (typeof EXAMPLES)[number]["id"];
+
+export function Examples() {
+  const { app } = useWorld();
+  const uid = useId();
+  const [id, setId] = useState<Id>("deckle");
+  const [take, setTake] = useState(0);
+  const { App } = EXAMPLES.find((e) => e.id === id) ?? EXAMPLES[0];
+  const again = () => setTake((n) => n + 1);
+  const pick = (next: Id) => {
+    setId(next);
+    again();
+  };
+  return (
+    <div className="ex">
+      <div className="ex-head">
+        <div
+          role="tablist"
+          aria-label="Examples of what an agent builds"
+          className="ex-tabs"
+          onKeyDown={(e) =>
+            tabKeys(
+              e,
+              EXAMPLES.map((x) => x.id),
+              id,
+              pick,
+            )
+          }
+        >
+          {EXAMPLES.map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              role="tab"
+              id={`${uid}-${e.id}`}
+              data-tab={e.id}
+              aria-selected={e.id === id}
+              aria-controls={`${uid}-app`}
+              tabIndex={e.id === id ? 0 : -1}
+              className="ex-tab"
+              onClick={() => pick(e.id)}
+            >
+              {e.tab}
+            </button>
+          ))}
+        </div>
+        <p className="ex-note">Examples. The companies are made up.</p>
+      </div>
+      <div
+        ref={app}
+        id={`${uid}-app`}
+        role="tabpanel"
+        aria-labelledby={`${uid}-${id}`}
+        className="ex-frame"
+      >
+        <Suspense fallback={<div className="ex-app" />}>
+          <App key={take} take={take} onAgain={again} />
+        </Suspense>
+      </div>
+    </div>
+  );
+}

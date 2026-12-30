@@ -1,13 +1,13 @@
-// The site's main action: pick your agent, copy the line that adds Kesai to it. On the home page
-// #mcp lists every client; /docs has a guide for each.
+// The site's main action, in one capsule: pick your agent by its icon, copy the line that adds Kesai
+// to it. On the home page #mcp lists every client; /docs has a guide for each.
 import { button, cn, Icon } from "@cc/ui";
 import { useId, useState } from "react";
 import { type McpClientId, mcpClients } from "../lib/mcp-clients.ts";
 import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { type Placement, track } from "../lib/track.ts";
-import { useCopied } from "./mcp-ui.ts";
-import { Tabs } from "./Tabs.tsx";
+import { ClientMark } from "./ClientMark.tsx";
+import { tabKeys, useCopied } from "./mcp-ui.ts";
 
 const clients = mcpClients(site.MCP_URL, {
   siteUrl: site.SITE_URL,
@@ -45,56 +45,87 @@ export function ConnectBar({ placement, className }: { placement: Placement; cla
       posthog.capture(event, { surface: placement, client: choice });
     }
   };
+  const pick = (id: Choice) => {
+    setChoice(id);
+    reset();
+  };
   return (
-    <div className={cn("w-full min-w-0", className)}>
-      <Tabs
-        items={CHOICES}
-        value={choice}
-        onChange={(id) => {
-          setChoice(id);
-          reset();
-        }}
-        label="Your agent"
-        panelId={`${uid}-panel`}
-        idPrefix={uid}
-      />
-      <div
-        id={`${uid}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${uid}-${choice}`}
-        // As round as a pill on one line. What people copy is never cut off, so it can take two.
-        className="mt-2 flex min-h-14 items-center gap-3 rounded-[1.75rem] bg-surface-2 py-1.5 pr-2 pl-6"
-      >
-        <code
-          className={cn(
-            "min-w-0 flex-1 text-fg [overflow-wrap:anywhere]",
-            client.lang === "shell"
-              ? "font-mono text-meta"
-              : "font-sans text-caption leading-snug text-balance",
-          )}
+    <div className={cn("connect", className)}>
+      <div className="connect-bar">
+        <div
+          role="tablist"
+          aria-label="Your agent"
+          className="connect-agents tips-below"
+          onKeyDown={(e) =>
+            tabKeys(
+              e,
+              CHOICES.map((c) => c.id),
+              choice,
+              pick,
+            )
+          }
         >
-          {SHOWN[choice] ?? client.code}
-        </code>
-        {client.install ? (
-          <a href={client.install.href} onClick={report} className={button("primary", "md")}>
-            {client.install.label}
-          </a>
-        ) : (
-          <button
-            type="button"
-            className={button("primary", "md", "min-w-24")}
-            aria-label={
-              choice === "prompt" ? "Copy the prompt" : `Copy the command for ${client.name}`
-            }
-            onClick={() => {
-              copy(choice, client.code, client.toast);
-              report();
-            }}
+          {CHOICES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              id={`${uid}-${c.id}`}
+              data-tab={c.id}
+              data-tip={c.label}
+              aria-label={c.label}
+              aria-selected={c.id === choice}
+              aria-controls={`${uid}-panel`}
+              tabIndex={c.id === choice ? 0 : -1}
+              onClick={() => pick(c.id)}
+              className="connect-agent"
+            >
+              {c.id === "skill" ? (
+                <span className="connect-skill">
+                  <Icon name="book" size={16} />
+                </span>
+              ) : (
+                <ClientMark id={c.id === "prompt" ? "agents" : c.id} size={28} />
+              )}
+            </button>
+          ))}
+        </div>
+        <div
+          id={`${uid}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${uid}-${choice}`}
+          className="connect-line"
+        >
+          <code
+            key={choice}
+            className={cn(
+              "connect-code",
+              client.lang === "shell" ? "font-mono text-meta" : "font-sans text-ui",
+            )}
           >
-            {copied === choice && <Icon name="check" size={15} />}
-            <span aria-live="polite">{copied === choice ? "Copied" : "Copy"}</span>
-          </button>
-        )}
+            {SHOWN[choice] ?? client.code}
+          </code>
+          {client.install ? (
+            <a href={client.install.href} onClick={report} className={button("primary", "md")}>
+              {client.install.label}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className={button("primary", "md", "min-w-24")}
+              aria-label={
+                choice === "prompt" ? "Copy the prompt" : `Copy the command for ${client.name}`
+              }
+              onClick={() => {
+                copy(choice, client.code, client.toast);
+                report();
+              }}
+            >
+              {copied === choice && <Icon name="check" size={15} />}
+              <span aria-live="polite">{copied === choice ? "Copied" : "Copy"}</span>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

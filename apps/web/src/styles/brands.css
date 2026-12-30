@@ -1,0 +1,418 @@
+/* "Make it look like yours" (components/home/brands): the page is cut open onto four sheets of
+   coloured paper with one booking page across them. */
+/* Their typefaces, only the letters needed here; the browser asks for them when they are near. */
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "Instrument Sans Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+.brands {
+  position: relative;
+}
+.brands-words {
+  padding-block: 5rem 1.5rem;
+}
+.brands-words .section-lede {
+  max-width: 46rem;
+}
+.brands-stage {
+  position: relative;
+  container-type: inline-size;
+}
+/* Its pictures and typefaces are only asked for when it is near. */
+.brands-hole {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: var(--high);
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--high);
+}
+.brands-sheets {
+  position: absolute;
+  inset: 16px 0;
+  overflow: clip;
+}
+.brands-sheet {
+  position: absolute;
+  inset: -16px 0;
+  pointer-events: none;
+}
+.brands-sheet[data-now] {
+  pointer-events: auto;
+}
+/* A sheet up to where it is torn, and what is printed on it, which stays where it is when the
+   sheet is drawn out of the window. */
+.brands-cut,
+.brands-print,
+.brands-tear {
+  position: absolute;
+}
+.brands-print {
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: var(--high);
+  background: var(--panel);
+  color: var(--on-panel);
+}
+.brands-app {
+  position: absolute;
+  top: var(--top);
+  left: calc(50cqw - var(--wide) / 2);
+  width: var(--wide);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.4);
+}
+.brands-app img {
+  display: block;
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brands-cut,
+  .brands-tear,
+  .brands-print {
+    transition: transform 1300ms cubic-bezier(0.65, 0, 0.15, 1);
+  }
+  /* Faster for a visitor who asked for it, and for one who only points at a sheet. */
+  .brands-stage[data-picked] :is(.brands-cut, .brands-tear, .brands-print) {
+    transition-duration: 900ms;
+    transition-timing-function: cubic-bezier(0.35, 0, 0.1, 1);
+  }
+  .brands-stage[data-at="torn"][data-over] :is(.brands-cut, .brands-tear, .brands-print) {
+    transition-duration: 350ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* ---------- The page around it ---------- */
+.brands-edge {
+  --edge: url("/media/home/page-above-dark.webp");
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 150px;
+  background: var(--edge) 50% 0 / 1600px 150px;
+  pointer-events: none;
+}
+.brands-edge[data-below] {
+  --edge: url("/media/home/page-below-dark.webp");
+  inset: auto 0 0;
+}
+:root[data-theme="light"] .brands-edge {
+  --edge: url("/media/home/page-above-light.webp");
+}
+:root[data-theme="light"] .brands-edge[data-below] {
+  --edge: url("/media/home/page-below-light.webp");
+}
+
+/* ---------- On a wide window ---------- */
+/* The tears run from top to bottom, and the names are printed on the sheets. */
+@media (min-width: 1080px) {
+  .brands-stage {
+    --wide: 1040px;
+    --high: 52rem;
+    --top: 11.25rem;
+    /* Where the sheets are torn, from the middle. */
+    --t0: -262px;
+    --t1: -38px;
+    --t2: 226px;
+    /* Each name stands over what begins there: the details, the days on both sides, the times. */
+    --from-0: -496px;
+    --from-1: -216px;
+    --from-2: 10px;
+    --from-3: 260px;
+  }
+  .brands-sheet[data-brand="halden"] {
+    --at: calc(50cqw + var(--t0));
+  }
+  .brands-sheet[data-brand="voltline"] {
+    --at: calc(50cqw + var(--t1));
+  }
+  .brands-sheet[data-brand="fennel"] {
+    --at: calc(50cqw + var(--t2));
+  }
+  /* Just out of the window, with the shadow. */
+  .brands-sheet[data-gone="before"] {
+    --go: calc(var(--at) * -1 - 90px);
+  }
+  .brands-sheet[data-gone="after"] {
+    --go: calc(100cqw - var(--at) + 40px);
+  }
+  .brands-cut {
+    top: 0;
+    left: calc(var(--at) - 4000px);
+    width: 4100px;
+    height: 100%;
+    clip-path: var(--beside);
+  }
+  .brands-cut .brands-print {
+    left: calc(4000px - var(--at));
+    transform: translateX(calc(var(--go, calc(var(--leans) * 12px)) * -1));
+  }
+  /* The paper it was torn from, below it, with its shadow on the next one. */
+  .brands-tear {
+    top: 0;
+    left: calc(var(--at) - 34px);
+    width: 120px;
+    height: 1100px;
+    background: var(--tear) 0 0 / 100% 100%;
+  }
+  .brands-cut,
+  .brands-tear {
+    transform: translateX(var(--go, calc(var(--leans) * 12px)));
+  }
+
+  .brands-wordmark {
+    box-sizing: content-box;
+    position: absolute;
+    top: 6.5rem;
+    left: calc(50cqw + var(--from) - 1.125rem);
+    height: 2.375rem;
+    width: calc(var(--width) * 2.375rem);
+    padding: 0.5rem 1.125rem;
+    border-radius: 999px;
+    overflow: visible;
+  }
+  .brands-sheet[data-now] .brands-wordmark[data-on] {
+    background: color-mix(in oklab, var(--on-panel) 13%, transparent);
+  }
+  /* A button is as large as its sheet, and only as high as the names when one fills the window.
+     Its own name lies over the printed one, to show where the keyboard or the pointer is. */
+  .brands-names button {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: calc(50cqw + var(--l, -50cqw));
+    right: calc(50cqw - var(--r, 50cqw));
+    cursor: pointer;
+    outline: none;
+  }
+  .brands-stage:not([data-at="torn"]) .brands-names button {
+    bottom: auto;
+    height: var(--top);
+  }
+  .brands-names button:nth-child(1) {
+    --r: var(--t0);
+  }
+  .brands-names button:nth-child(2) {
+    --l: var(--t0);
+    --r: var(--t1);
+  }
+  .brands-names button:nth-child(3) {
+    --l: var(--t1);
+    --r: var(--t2);
+  }
+  .brands-names button:nth-child(4) {
+    --l: var(--t2);
+  }
+  .brands-names .brands-wordmark {
+    left: calc(var(--from) - var(--l, -50cqw) - 1.125rem);
+    color: transparent;
+  }
+  .brands-names button:focus-visible .brands-wordmark {
+    outline: 2px solid #fff;
+    box-shadow: 0 0 0 4px rgb(12 14 26);
+  }
+  .brands-stage:not([data-at="torn"]) .brands-names [aria-pressed="false"]:hover svg {
+    background: rgb(128 128 128 / 0.18);
+  }
+}
+@media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
+  .brands-wordmark {
+    transition: background-color 300ms;
+  }
+  .brands-sheet[data-now] .brands-wordmark[data-on] {
+    transition-delay: 450ms;
+  }
+}
+
+/* ---------- On a narrow window ---------- */
+/* The part is one column there, so the sheets are torn below each other, and their names stand
+   above them. */
+@media (max-width: 1079.98px) {
+  .brands-stage {
+    --wide: min(100cqw - 2.5rem, 27rem);
+    --day: calc((var(--wide) - 64px) / 7);
+    --high: calc(39.75rem + 5 * var(--day));
+    --top: 6.5rem;
+    /* Where the sheets are torn, from the top. */
+    --t0: calc(var(--top) + 177px);
+    --t1: calc(var(--top) + 292px);
+    --t2: calc(var(--top) + 414px + 2 * var(--day));
+  }
+  .brands-sheet[data-brand="halden"] {
+    --at: var(--t0);
+  }
+  .brands-sheet[data-brand="voltline"] {
+    --at: var(--t1);
+  }
+  .brands-sheet[data-brand="fennel"] {
+    --at: var(--t2);
+  }
+  .brands-sheet[data-gone="before"] {
+    --go: calc(var(--at) * -1 - 90px);
+  }
+  .brands-sheet[data-gone="after"] {
+    --go: calc(var(--high) - var(--at) + 40px);
+  }
+  .brands-cut {
+    top: calc(var(--at) - 2000px);
+    left: calc(50cqw - 550px);
+    width: 1100px;
+    height: 2100px;
+    clip-path: var(--below);
+  }
+  .brands-cut .brands-print {
+    top: calc(2000px - var(--at));
+    left: calc(550px - 50cqw);
+    transform: translateY(calc(var(--go, 0px) * -1));
+  }
+  .brands-tear {
+    top: calc(var(--at) - 34px);
+    left: calc(50cqw - 550px);
+    width: 1100px;
+    height: 120px;
+    background: var(--tear-flat) 0 0 / 100% 100%;
+  }
+  .brands-cut,
+  .brands-tear {
+    transform: translateY(var(--go, 0px));
+  }
+
+  /* Only what fits: the details and the month. The text is two lines high for all four, so that
+     their days lie on each other. */
+  .brands .kbk .kbk-desc {
+    height: 40px;
+  }
+  .brands .kbk .kbk-slots,
+  .brands-print .brands-wordmark {
+    display: none;
+  }
+  .brands-names {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    width: min(100% - 2 * var(--frame-x), 48rem);
+    margin: 0.5rem auto 1rem;
+  }
+  .brands-names button {
+    display: grid;
+    place-items: center;
+    height: 3.25rem;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--on-panel);
+    cursor: pointer;
+    outline-offset: 3px;
+  }
+  .brands-names button[aria-pressed="true"] {
+    outline: 2px solid var(--fg);
+  }
+  .brands-names button:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+  .brands-names .brands-wordmark {
+    height: 1.625rem;
+    width: calc(var(--width) * 1.625rem);
+  }
+}
+
+/* ---------- What the four have in their stylesheets ---------- */
+/* The same in both of our themes: a brand has its own. scripts/paper-edges.ts reads each --panel. */
+.brands [data-brand="halden"] {
+  --tear: url("/media/home/tear-halden.webp");
+  --tear-flat: url("/media/home/tear-halden-flat.webp");
+  --panel: oklch(0.42 0.1 30);
+  --on-panel: oklch(0.96 0.02 70);
+  --font-sans: "Source Serif 4 Variable", serif;
+  --background: oklch(0.215 0.022 38);
+  --foreground: oklch(0.94 0.015 70);
+  --muted: oklch(0.28 0.026 38);
+  --muted-foreground: oklch(0.75 0.03 60);
+  --secondary: oklch(0.335 0.036 38);
+  --secondary-foreground: oklch(0.95 0.015 70);
+  --border: oklch(0.33 0.026 38);
+  --primary: oklch(0.79 0.09 50);
+  --primary-foreground: oklch(0.23 0.04 35);
+}
+.brands [data-brand="voltline"] {
+  --tear: url("/media/home/tear-voltline.webp");
+  --tear-flat: url("/media/home/tear-voltline-flat.webp");
+  --panel: oklch(0.92 0.195 110);
+  --on-panel: oklch(0.2 0.03 110);
+  --font-sans: "Bricolage Grotesque Variable", sans-serif;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.19 0.012 110);
+  --muted: oklch(0.96 0.006 110);
+  --muted-foreground: oklch(0.5 0.012 110);
+  --secondary: oklch(0.955 0.006 110);
+  --secondary-foreground: oklch(0.2 0.012 110);
+  --border: oklch(0.905 0.006 110);
+  --primary: oklch(0.92 0.195 110);
+  --primary-foreground: oklch(0.19 0.02 110);
+}
+.brands [data-brand="fennel"] {
+  --tear: url("/media/home/tear-fennel.webp");
+  --tear-flat: url("/media/home/tear-fennel-flat.webp");
+  --panel: oklch(0.43 0.092 160);
+  --on-panel: oklch(0.98 0.02 130);
+  --font-sans: "Figtree Variable", sans-serif;
+  --background: oklch(0.205 0.028 162);
+  --foreground: oklch(0.95 0.018 140);
+  --muted: oklch(0.27 0.032 160);
+  --muted-foreground: oklch(0.74 0.035 150);
+  --secondary: oklch(0.32 0.045 160);
+  --secondary-foreground: oklch(0.95 0.02 140);
+  --border: oklch(0.32 0.03 160);
+  --primary: oklch(0.82 0.15 150);
+  --primary-foreground: oklch(0.2 0.05 160);
+}
+.brands [data-brand="osprey"] {
+  --panel: oklch(0.78 0.09 234);
+  --on-panel: oklch(0.24 0.07 255);
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --background: oklch(0.995 0.003 240);
+  --foreground: oklch(0.24 0.045 255);
+  --muted: oklch(0.955 0.012 240);
+  --muted-foreground: oklch(0.49 0.04 250);
+  --secondary: oklch(0.945 0.022 236);
+  --secondary-foreground: oklch(0.29 0.07 252);
+  --border: oklch(0.9 0.015 240);
+  --primary: oklch(0.38 0.11 254);
+  --primary-foreground: oklch(0.99 0.005 240);
+}
+.brands-sheet {
+  --accent: var(--muted);
+  --ring: var(--primary);
+}
