@@ -11,7 +11,9 @@
     "./kit-frame": "./src/kit-frame.ts",
     "./design-playbook": "./src/design-playbook.ts",
     "./sections": "./src/sections.ts",
-    "./landing-craft": "./src/landing-craft.ts"
+    "./landing-craft": "./src/landing-craft.ts",
+    "./product-screens": "./src/product-screens.ts",
+    "./ux-rules": "./src/ux-rules.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

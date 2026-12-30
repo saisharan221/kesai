@@ -270,12 +270,16 @@ describe("find_references", () => {
     const res = await call({ pattern: "dashboard", theme: "dark" });
     const refs = res.structuredContent.references;
     const exact = refs.filter((r: { relaxed?: boolean }) => !r.relaxed);
-    expect(slugs(exact).sort()).toEqual(["grafana/dashboard", "plausible/dashboard"].sort());
+    // Exact dark DB teardowns lead, followed by exact dark curated dashboards (no relaxed light fill).
+    expect(slugs(exact.slice(0, 2)).sort()).toEqual(
+      ["grafana/dashboard", "plausible/dashboard"].sort(),
+    );
+    expect(exact).toHaveLength(4);
     const grafana = refs.find((r: { site: string }) => r.site === "grafana");
     expect(grafana.theme).toBe("dark");
     expect(grafana.imageUrl).toContain("-dark-");
     expect(grafana.partCrops[0].imageUrl).toContain("crop-dark");
-    expect(res.structuredContent.note).toContain("theme=dark");
+    expect(res.structuredContent.exactCount).toBeGreaterThanOrEqual(6);
   });
 
   test("filters first, then fills with relaxed picks and says so", async () => {
@@ -301,9 +305,11 @@ describe("find_references", () => {
 
   test("says when a pattern has no references yet", async () => {
     const { call } = setup();
-    const res = await call({ pattern: "chat" });
+    const res = await call({ pattern: "calendar" });
     expect(res.structuredContent.references).toEqual([]);
-    expect(res.structuredContent.note).toContain("No approved chat references yet");
+    expect(res.structuredContent.note).toContain(
+      "No approved calendar and scheduling references yet",
+    );
   });
 
   test("works without a database", async () => {
@@ -319,7 +325,11 @@ describe("find_references", () => {
     const uris = list.resources.map((r: { uri: string }) => r.uri);
     expect(uris).toContain("kesai://references/dashboard");
     expect(uris).toContain("kesai://references/form");
-    expect(uris).not.toContain("kesai://references/chat");
+    expect(uris).toContain("kesai://references/chat");
+    expect(uris).toContain("kesai://references/search");
+    expect(uris).toContain("kesai://references/auth");
+    expect(uris).toContain("kesai://references/pricing");
+    expect(uris).not.toContain("kesai://references/calendar");
     const read = await rpc("resources/read", { uri: "kesai://references/dashboard" });
     const data = JSON.parse(read.contents[0].text);
     expect(data.pattern).toBe("dashboard");
@@ -561,7 +571,7 @@ describe("dark-mode reference fallback", () => {
     expect(res.content[0].text).toContain("dark-surface companion");
   });
 
-  test("pricing + website + dark returns pricing structure ref plus dark website companions when no dark pricing exists", async () => {
+  test("pricing + website + dark prefers exact curated dark pricing screens over cross-pattern companions", async () => {
     const { call } = setup(() => darkFallbackFixture());
     const res = await call({ pattern: "pricing", mode: "website", theme: "dark" });
     const refs = res.structuredContent.references as Array<{
@@ -574,26 +584,12 @@ describe("dark-mode reference fallback", () => {
       relaxed?: boolean;
       companionRole?: string;
     }>;
-    expect(refs).toHaveLength(3);
-    expect(refs[0]).toMatchObject({
-      site: "cal",
-      screen: "pricing",
-      pattern: "pricing",
-      theme: "light",
-      relaxed: true,
-    });
-    const companions = refs.slice(1);
-    expect(companions).toHaveLength(2);
-    expect(new Set(companions.map((r) => r.site)).size).toBe(2);
-    for (const c of companions) {
-      expect(c.mode).toBe("website");
-      expect(c.theme).toBe("dark");
-      expect(c.imageUrl).toContain("-dark-");
-      expect(c.relaxed).toBe(true);
-      expect(c.companionRole).toBe("dark-surface");
-    }
-    expect(res.structuredContent.note).toContain("No dark-mode pricing");
-    expect(res.structuredContent.note).toContain("dark-mode website screens");
+    expect(refs.length).toBe(4);
+    expect(refs.every((r) => r.companionRole === undefined)).toBe(true);
+    const exactDark = refs.filter((r) => r.theme === "dark" && !r.relaxed);
+    expect(exactDark.length).toBeGreaterThanOrEqual(3);
+    expect(res.structuredContent.exactCount).toBeGreaterThanOrEqual(3);
+    expect(res.structuredContent.uxRules?.length).toBeGreaterThan(0);
   });
 
   test("when a dark landing or pricing screen exists, picks it first as exact without fallback companions", async () => {
@@ -814,5 +810,158 @@ describe("dark-mode reference fallback", () => {
       result: { resources: Array<{ uri: string }> };
     };
     expect(listed.result.resources.some((r) => r.uri === "kesai://references/landing")).toBe(true);
+  });
+
+  test("bridges product patterns (chat, search, auth, onboarding) into curated OSS product screens with UX rules and inline images", async () => {
+    const fakeWebp = new Uint8Array([
+      0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38,
+      0x20,
+    ]);
+    const customFetch = (async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes("/screens/") && url.endsWith(".webp")) {
+        return new Response(fakeWebp, { status: 200, headers: { "content-type": "image/webp" } });
+      }
+      return new Response("not found", { status: 404 });
+    }) as typeof fetch;
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites({ sites: [], screens: [], parts: [] }),
+      fetch: customFetch,
+    });
+
+    const call = async (args: Record<string, unknown>) => {
+      const res = await app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: { name: "find_references", arguments: args },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(res.status).toBe(200);
+      return (await res.json()) as {
+        result: {
+          content: Array<{ type: string; text?: string; mimeType?: string }>;
+          structuredContent: Record<string, unknown>;
+        };
+      };
+    };
+
+    const chat = (await call({ pattern: "chat", limit: 3 })).result;
+    const chatRefs = chat.structuredContent.references as Array<{
+      screen: string;
+      kesaiUrl: string;
+      uxMechanics: string[];
+    }>;
+    expect(chatRefs.length).toBe(3);
+    expect(chatRefs.every((r) => r.kesaiUrl.startsWith("https://kesai.test/screens/"))).toBe(true);
+    expect(chatRefs.every((r) => r.uxMechanics.length >= 2)).toBe(true);
+    expect(chat.content.filter((c) => c.type === "image").length).toBe(3);
+    expect((chat.structuredContent.uxRules as unknown[]).length).toBeGreaterThanOrEqual(3);
+
+    // "onboarding" AND its playbook alias "form" both resolve into curated onboarding screens + onboarding UX rules
+    for (const pat of ["onboarding", "form"]) {
+      const onboarding = (await call({ pattern: pat, limit: 3, includeImages: false })).result;
+      const onboardRefs = onboarding.structuredContent.references as Array<{ screen: string }>;
+      expect(onboardRefs.length).toBe(3);
+      expect(
+        (onboarding.structuredContent.uxRules as Array<{ id: string }>).some((u) =>
+          u.id.startsWith("onboarding-"),
+        ),
+      ).toBe(true);
+    }
+
+    // "search" + "auth" both have exact matches now
+    const search = (await call({ pattern: "search", limit: 4, includeImages: false })).result;
+    expect((search.structuredContent.references as unknown[]).length).toBe(4);
+    const auth = (await call({ pattern: "auth", limit: 4, includeImages: false })).result;
+    expect((auth.structuredContent.references as unknown[]).length).toBe(4);
+  });
+
+  test("mixed-source ranking: exact curated dark matches beat relaxed light DB results at limit 1 and limit 2", async () => {
+    const oneLightDash = createMemorySites({
+      sites: [site("umami", 10)],
+      screens: [
+        screen(
+          "umami",
+          "overview",
+          reference({
+            patterns: ["dashboard"],
+            mode: "platform",
+            density: "balanced",
+            themes: ["light"],
+          }),
+          false,
+        ),
+      ],
+      parts: [],
+    });
+    const { call } = setup(() => oneLightDash);
+    const r1 = await call({ pattern: "dashboard", theme: "dark", limit: 1, includeImages: false });
+    const refs1 = r1.structuredContent.references as Array<{ theme: string; relaxed?: boolean }>;
+    expect(refs1).toHaveLength(1);
+    expect(refs1[0]?.theme).toBe("dark");
+    expect(refs1[0]?.relaxed).toBeUndefined();
+    expect(r1.structuredContent.exactCount).toBeGreaterThanOrEqual(5);
+
+    const r2 = await call({ pattern: "dashboard", theme: "dark", limit: 2, includeImages: false });
+    const refs2 = r2.structuredContent.references as Array<{ theme: string; relaxed?: boolean }>;
+    expect(refs2).toHaveLength(2);
+    expect(refs2.every((r) => r.theme === "dark" && !r.relaxed)).toBe(true);
+    expect(r2.structuredContent.exactCount).toBe(r1.structuredContent.exactCount);
+  });
+
+  test("pickReferences never lets a relaxed screen displace an exact match and exactCount honors imageDark", async () => {
+    const sites = createMemorySites({
+      sites: [site("alpha", 10), site("beta", 20)],
+      screens: [
+        // Three exact dark calendar screens on one product + one light calendar screen on another
+        screen("alpha", "cal-1", reference({ patterns: ["calendar"], themes: ["light"] }), true),
+        screen("alpha", "cal-2", reference({ patterns: ["calendar"], themes: ["dark"] }), true),
+        screen("alpha", "cal-3", reference({ patterns: ["calendar"], themes: ["dark"] }), true),
+        screen(
+          "beta",
+          "cal-light",
+          reference({ patterns: ["calendar"], themes: ["light"] }),
+          false,
+        ),
+      ],
+      parts: [],
+    });
+    const all = await sites.listReferences();
+    const picked = pickReferences(all, { pattern: "calendar", theme: "dark", limit: 3 });
+    expect(picked).toHaveLength(3);
+    expect(picked.every((p) => p.exact && p.record.site.slug === "alpha")).toBe(true);
+
+    // A screen with imageDark but themes: ["light"] still counts as exact dark in exactCount
+    const { call } = setup(() =>
+      createMemorySites({
+        sites: [site("alpha", 10)],
+        screens: [
+          screen(
+            "alpha",
+            "cal-dark-img",
+            reference({ patterns: ["calendar"], themes: ["light"] }),
+            true,
+          ),
+        ],
+        parts: [],
+      }),
+    );
+    const res = await call({ pattern: "calendar", theme: "dark", limit: 2, includeImages: false });
+    expect(res.structuredContent.references).toHaveLength(1);
+    expect(res.structuredContent.references[0]?.relaxed).toBeUndefined();
+    expect(res.structuredContent.exactCount).toBe(1);
   });
 });
