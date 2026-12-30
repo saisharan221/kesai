@@ -122,6 +122,16 @@ const QUICK_NAV: Hit[] = [
     keywords: "teardown real products grafana gitlab plausible built with",
   },
   {
+    id: "nav:screens",
+    group: "nav",
+    title: "App screens",
+    sub: "Product UI screens & UX rules, traced to source",
+    url: "/screens",
+    icon: "grid",
+    keywords:
+      "product ui dashboard chat search table settings auth pricing onboarding empty state ux rules",
+  },
+  {
     id: "nav:sections",
     group: "nav",
     title: "Sections",

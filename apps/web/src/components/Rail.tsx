@@ -9,6 +9,7 @@ export const PLATFORM_PREFIXES = [
   "/components",
   "/libraries",
   "/sites",
+  "/screens",
   "/sections",
   "/c",
   "/shortlist",

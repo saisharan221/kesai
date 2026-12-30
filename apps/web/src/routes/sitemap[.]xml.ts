@@ -1,3 +1,4 @@
+import { PRODUCT_SCREENS } from "@cc/core/product-screens";
 import { createFileRoute } from "@tanstack/react-router";
 import { DOC_PAGES } from "../content/docs.ts";
 import { getSitemapEntries, type SitemapEntry } from "../lib/catalog.server.ts";
@@ -15,6 +16,7 @@ const STATIC_PATHS = [
   "/components",
   "/libraries",
   "/sites",
+  "/screens",
   "/sections",
   "/design",
   "/design/tells",
@@ -60,6 +62,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = filterIndexableSitemapEntries(
           [
             ...STATIC_PATHS.map((path) => ({ path, lastmod: null })),
+            ...PRODUCT_SCREENS.map((s) => ({ path: `/screens/${s.slug}`, lastmod: null })),
             ...blog,
             ...siteEntries,
             ...dynamic,

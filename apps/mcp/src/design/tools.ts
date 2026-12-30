@@ -12,7 +12,12 @@ import {
   type Pattern,
   PLAYBOOK_VERSION,
 } from "@cc/core/design-playbook";
-import { getSection } from "@cc/core/sections";
+import {
+  getProductScreen,
+  PRODUCT_SCREENS,
+  productScreenPatternFor,
+} from "@cc/core/product-screens";
+import { getSection, SECTIONS as LANDING_SECTIONS } from "@cc/core/sections";
 import { resolvePattern, type ScreenPattern } from "@cc/core/sites";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -72,7 +77,25 @@ export function sectionSlugOf(raw: string): string | null {
   return tail && getSection(tail) ? tail : null;
 }
 
-/** Find the find_references or curated section records an agent named (`site/screen`, `slug`, or URL). */
+/**
+ * Resolve a curated product-screen slug from a `references` entry: accepts `<slug>`,
+ * `screens/<slug>`, `<product>/<slug>`, or a `/screens/<slug>` URL.
+ */
+export function productScreenSlugOf(raw: string): string | null {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/[^/]+/, "")
+    .replace(/[?#].*$/, "")
+    .replace(/^\/+|\/+$/g, "");
+  if (!cleaned) return null;
+  if (getProductScreen(cleaned)) return cleaned;
+  const parts = cleaned.split(/[/:\s]+/).filter(Boolean);
+  const tail = parts[parts.length - 1];
+  return tail && getProductScreen(tail) ? tail : null;
+}
+
+/** Find the find_references, curated product screen, or curated section records an agent named. */
 export async function resolveReferences(
   provider: SitesProvider | undefined,
   names: readonly string[],
@@ -91,12 +114,18 @@ export async function resolveReferences(
   const hasDb = Boolean(preloadedAll || provider?.configured);
   const all: readonly ReferenceRecord[] =
     preloadedAll ?? (provider?.configured ? await provider.listReferences() : []);
-  const exactPatternCount =
-    hasDb && pattern
-      ? all.filter((r) =>
-          r.screen.patterns.includes(pattern as ReferenceRecord["screen"]["patterns"][number]),
-        ).length
-      : undefined;
+  const resolvedPat = pattern ? resolvePattern(pattern) : null;
+  const curatedPat = resolvedPat ? productScreenPatternFor(resolvedPat) : null;
+  const curatedPatternCount = !hasDb
+    ? 0
+    : resolvedPat === "landing"
+      ? LANDING_SECTIONS.length
+      : curatedPat
+        ? PRODUCT_SCREENS.filter((s) => s.pattern === curatedPat).length
+        : 0;
+  const dbPatternCount =
+    hasDb && resolvedPat ? all.filter((r) => r.screen.patterns.includes(resolvedPat)).length : 0;
+  const exactPatternCount = hasDb && pattern ? dbPatternCount + curatedPatternCount : undefined;
   const resolved: ResolvedRef[] = [];
   const unknown: string[] = [];
   const base = siteUrl.replace(/\/+$/, "");
@@ -130,6 +159,19 @@ export async function resolveReferences(
       });
       continue;
     }
+    const screenSlug = productScreenSlugOf(raw);
+    const prodScreen = screenSlug ? getProductScreen(screenSlug) : undefined;
+    if (prodScreen) {
+      if (!resolved.some((r) => r.id === `screens/${prodScreen.slug}`)) {
+        resolved.push({
+          id: `screens/${prodScreen.slug}`,
+          name: `${prodScreen.product.name} ${prodScreen.name}`,
+          url: `${base}/screens/${encodeURIComponent(prodScreen.slug)}`,
+          specs: { density: prodScreen.density },
+        });
+      }
+      continue;
+    }
     const secSlug = sectionSlugOf(raw);
     const sec = secSlug ? getSection(secSlug) : undefined;
     if (sec) {
@@ -151,7 +193,9 @@ export async function resolveReferences(
     resolved,
     unknown,
     ...(exactPatternCount !== undefined ? { exactPatternCount } : {}),
-    ...(hasDb ? { totalRefCount: all.length } : {}),
+    ...(hasDb
+      ? { totalRefCount: all.length + PRODUCT_SCREENS.length + LANDING_SECTIONS.length }
+      : {}),
   };
 }
 

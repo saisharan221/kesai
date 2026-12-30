@@ -273,6 +273,7 @@ export function cacheControlForPath(pathname: string): string | null {
     path === "/components" ||
     path === "/libraries" ||
     path === "/sites" ||
+    path === "/screens" ||
     path === "/sections" ||
     path === "/design" ||
     path === "/about" ||
@@ -290,6 +291,7 @@ export function cacheControlForPath(pathname: string): string | null {
     path.startsWith("/components/") ||
     path.startsWith("/libraries/") ||
     path.startsWith("/sites/") ||
+    path.startsWith("/screens/") ||
     path.startsWith("/sections/") ||
     path.startsWith("/design/") ||
     path.startsWith("/about/") ||

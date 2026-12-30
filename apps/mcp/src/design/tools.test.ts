@@ -1264,4 +1264,42 @@ describe("design tools on MCP", () => {
       "sections/ghostty-terminal-hero",
     ]);
   });
+
+  test("get_design_playbook supports section:ux and check_design resolves curated product screen slugs", async () => {
+    const { call } = setup();
+    const uxPlaybook = await call("get_design_playbook", { pattern: "chat", section: "ux" });
+    expect(uxPlaybook.isError).toBeFalsy();
+    const uxText = uxPlaybook.content?.[0]?.text ?? "";
+    expect(uxText).toContain("## UX interaction rules (chat + global)");
+    expect(uxText).toContain("Sticky auto-scroll");
+    expect(uxText).toContain("Optimistic updates with undo");
+
+    const { resolveReferences } = await import("./tools.ts");
+    const direct = await resolveReferences(
+      createMemorySites(SITES),
+      [
+        "assistant-ui-tool-call-thread",
+        "assistant-ui/assistant-ui-tool-call-thread",
+        "https://kesai.dev/screens/shadcn-command-menu-docs",
+      ],
+      "https://kesai.dev",
+      "chat",
+    );
+    expect(direct.unknown).toEqual([]);
+    expect(direct.resolved.map((r) => r.id)).toEqual([
+      "screens/assistant-ui-tool-call-thread",
+      "screens/shadcn-command-menu-docs",
+    ]);
+    expect(direct.exactPatternCount).toBeGreaterThanOrEqual(7);
+
+    // Onboarding alias counts curated onboarding screens instead of reporting 0
+    const onboardingCheck = await resolveReferences(
+      createMemorySites(SITES),
+      ["actual-start-options"],
+      "https://kesai.dev",
+      "onboarding",
+    );
+    expect(onboardingCheck.unknown).toEqual([]);
+    expect(onboardingCheck.exactPatternCount).toBeGreaterThanOrEqual(5);
+  });
 });

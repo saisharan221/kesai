@@ -7,6 +7,7 @@ export type NavKey =
   | "components"
   | "libraries"
   | "sites"
+  | "screens"
   | "sections"
   | "design"
   | "tells"
@@ -26,6 +27,7 @@ export interface NavItem {
     | "/components"
     | "/libraries"
     | "/sites"
+    | "/screens"
     | "/sections"
     | "/design"
     | "/design/tells"
@@ -72,6 +74,13 @@ const ITEMS = {
     to: "/sites",
     icon: "desktop",
     hint: "Real product UI, taken apart",
+  },
+  screens: {
+    key: "screens",
+    label: "App screens",
+    to: "/screens",
+    icon: "grid",
+    hint: "Product UI screens & UX rules, traced to source",
   },
   sections: {
     key: "sections",
@@ -162,7 +171,14 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     key: "browse",
     label: "Browse",
-    items: [ITEMS.compare, ITEMS.components, ITEMS.libraries, ITEMS.sites, ITEMS.sections],
+    items: [
+      ITEMS.compare,
+      ITEMS.components,
+      ITEMS.libraries,
+      ITEMS.sites,
+      ITEMS.screens,
+      ITEMS.sections,
+    ],
   },
   { key: "agents", label: "Agents", items: [ITEMS.design, ITEMS.tells, ITEMS.mcp, ITEMS.docs] },
   // Reading: the blog, how Kesai works, and every content hub added later (guides, comparisons).

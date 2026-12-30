@@ -6,6 +6,13 @@
 //
 // Registered from server.ts with one line, so other tools can be added there without conflicts.
 
+import { isComponentType } from "@cc/core";
+import {
+  PRODUCT_SCREENS,
+  type ProductScreenRecord,
+  productScreenPatternFor,
+  rankProductScreens,
+} from "@cc/core/product-screens";
 import {
   rankSections,
   resolveSectionKind,
@@ -29,6 +36,7 @@ import {
   type ScreenSpecs,
   specsDigest,
 } from "@cc/core/sites";
+import { uxRulesForPattern } from "@cc/core/ux-rules";
 import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -175,9 +183,13 @@ export function pickReferences(records: readonly ReferenceRecord[], q: Reference
   while (picked.length < q.limit) {
     const left = pool.filter((c) => !picked.includes(c));
     if (!left.length) break;
+    // Exhaust exact matches before considering relaxed candidates so cumulative diversity
+    // penalties never let a relaxed screen displace an exact match.
+    const leftExact = left.filter((c) => c.exact);
+    const candidates = leftExact.length > 0 ? leftExact : left;
     const looks = picked.map((p) => p.look);
-    const best = left
-      .map((c) => ({ c, score: c.relevance + (c.exact ? 10 : 0) - sameness(c.look, looks) }))
+    const best = candidates
+      .map((c) => ({ c, score: c.relevance - sameness(c.look, looks) }))
       .sort(
         // Ties keep the curated order: site position, then screen position.
         (a, b) => b.score - a.score || a.c.order - b.c.order,
@@ -419,6 +431,81 @@ function sectionReferenceView(
   } as ReferenceView;
 }
 
+async function productScreenReferenceView(
+  s: ProductScreenRecord,
+  q: ReferenceQuery,
+  catalog: CatalogProvider,
+  site: SiteConfig,
+  relaxed: boolean,
+): Promise<ReferenceView> {
+  const base = site.siteUrl.replace(/\/+$/, "");
+  const asset = (path: string | null | undefined) => previewAssetUrl(site.previewOrigin, path);
+  const urls = kesaiUrls(site.siteUrl);
+  const specDigest = Object.entries(s.specs)
+    .slice(0, 4)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join(" · ");
+
+  // Match up to 3 Kesai component taxonomy types from this product screen to real measured OSS components.
+  const matchedComponents: Array<{
+    library: string;
+    item: string;
+    title: string;
+    installCmd: string | null;
+    url: string;
+    imageLight?: string;
+    imageDark?: string;
+  }> = [];
+  if (catalog.configured && s.components.length > 0) {
+    const seen = new Set<string>();
+    const supportedTypes = s.components.filter(isComponentType).slice(0, 3);
+    const lookups = await Promise.all(
+      supportedTypes.map((t) => catalog.compare(t, { limit: 1 }).catch(() => null)),
+    );
+    for (const res of lookups) {
+      const top = res?.entries?.[0];
+      if (!top) continue;
+      const key = `${top.lib}/${top.item}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const imageLight = asset(top.cardLight ?? top.thumbLight);
+      const imageDark = asset(top.cardDark ?? top.thumbDark);
+      matchedComponents.push({
+        library: top.lib,
+        item: top.item,
+        title: top.title,
+        installCmd: top.installCmd,
+        url: urls.component(top.lib, top.item),
+        ...(imageLight ? { imageLight } : {}),
+        ...(imageDark ? { imageDark } : {}),
+      });
+    }
+  }
+
+  return {
+    site: s.product.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    siteName: s.product.name,
+    screen: s.slug,
+    title: s.name,
+    pattern: q.pattern,
+    mode: s.mode,
+    theme: s.theme,
+    imageUrl: `${base}${s.image}`,
+    cardUrl: `${base}${s.card}`,
+    whyItWorks: [s.whyItWorks, ...s.uxMechanics.slice(0, 2)],
+    uxMechanics: s.uxMechanics,
+    specs: { ...s.specs, density: s.density, measured: "source" },
+    digest: specDigest || null,
+    components: matchedComponents,
+    sourceUrl: s.product.url,
+    kesaiUrl: `${base}/screens/${encodeURIComponent(s.slug)}`,
+    ...(relaxed ? { relaxed: true } : {}),
+  } as ReferenceView;
+}
+
 export async function findReferences(
   provider: SitesProvider,
   catalog: CatalogProvider,
@@ -483,20 +570,171 @@ export async function findReferences(
     };
   }
   const picked = pickReferences(all, q);
-  const references = await Promise.all(picked.map((p) => referenceView(p, q, catalog, site)));
-  const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
-  const imageTargets: InlineImageTarget[] = references
+  const dbExactTotal = all.filter(
+    (r) => r.screen.patterns.includes(q.pattern) && matchesFilters(r, q),
+  ).length;
+  const dbReferences = await Promise.all(picked.map((p) => referenceView(p, q, catalog, site)));
+  const dbImageTargets: InlineImageTarget[] = dbReferences
     .filter((r) => typeof r.imageUrl === "string" && r.imageUrl.length > 0)
     .map((r) => ({
       label: `${r.siteName}: ${r.title} (\`${r.site}/${r.screen}\`)`,
       allowedOrigin: site.previewOrigin,
       paths: [r.imageUrl as string],
     }));
+
+  // Bridge curated open-source product UI screens (@cc/core/product-screens) ranked alongside
+  // DB site_screens so exact curated matches ALWAYS beat relaxed DB results before truncating
+  // to q.limit, and exactCount reflects both sources consistently.
+  const curatedPattern = productScreenPatternFor(q.pattern);
+  if (provider.configured && curatedPattern && PRODUCT_SCREENS.length > 0) {
+    const rankedCurated = rankProductScreens({
+      pattern: curatedPattern,
+      mode: q.mode,
+      density: q.density,
+      theme: q.theme,
+      query: q.query,
+    });
+    if (rankedCurated.length > 0) {
+      const curatedExactPool = rankedCurated.filter((c) => c.exact);
+      const curatedRelaxedPool = rankedCurated.filter((c) => !c.exact);
+      const totalExact = dbExactTotal + curatedExactPool.length;
+
+      type Slot =
+        | { kind: "db"; idx: number; siteKey: string }
+        | { kind: "curated"; entry: (typeof rankedCurated)[number]; siteKey: string };
+
+      const dbExactSlots: Slot[] = [];
+      const dbRelaxedSlots: Slot[] = [];
+      const dbCompanionSlots: Slot[] = [];
+      for (let i = 0; i < picked.length; i++) {
+        const p = picked[i];
+        const ref = dbReferences[i];
+        if (!p || !ref) continue;
+        const slot: Slot = { kind: "db", idx: i, siteKey: ref.site.toLowerCase() };
+        if (p.companionRole) dbCompanionSlots.push(slot);
+        else if (p.exact) dbExactSlots.push(slot);
+        else dbRelaxedSlots.push(slot);
+      }
+
+      const siteKeyOf = (name: string) =>
+        name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      const chosenSlots: Slot[] = [];
+      const usedSites = new Set<string>();
+      const pushCurated = (pool: typeof rankedCurated) => {
+        const fresh = pool.filter((c) => !usedSites.has(siteKeyOf(c.screen.product.name)));
+        const repeat = pool.filter((c) => usedSites.has(siteKeyOf(c.screen.product.name)));
+        for (const entry of [...fresh, ...repeat]) {
+          if (chosenSlots.length >= q.limit) break;
+          const siteKey = siteKeyOf(entry.screen.product.name);
+          chosenSlots.push({ kind: "curated", entry, siteKey });
+          usedSites.add(siteKey);
+        }
+      };
+
+      // Priority order: 1. exact DB -> 2. exact curated -> 3. relaxed DB -> 4. relaxed curated -> 5. dark companions
+      for (const s of dbExactSlots) {
+        if (chosenSlots.length >= q.limit) break;
+        chosenSlots.push(s);
+        usedSites.add(s.siteKey);
+      }
+      pushCurated(curatedExactPool);
+      for (const s of dbRelaxedSlots) {
+        if (chosenSlots.length >= q.limit) break;
+        chosenSlots.push(s);
+        usedSites.add(s.siteKey);
+      }
+      pushCurated(curatedRelaxedPool);
+      if (totalExact === 0) {
+        for (const s of dbCompanionSlots) {
+          if (chosenSlots.length >= q.limit) break;
+          chosenSlots.push(s);
+          usedSites.add(s.siteKey);
+        }
+      }
+
+      const usedCurated = chosenSlots.some((s) => s.kind === "curated");
+      if (usedCurated) {
+        const combined: ReferenceView[] = [];
+        const combinedTargets: InlineImageTarget[] = [];
+        let dbCount = 0;
+        let curatedCount = 0;
+        for (const slot of chosenSlots) {
+          if (slot.kind === "db") {
+            const ref = dbReferences[slot.idx];
+            if (ref) {
+              combined.push(ref);
+              dbCount++;
+              if (typeof ref.imageUrl === "string" && ref.imageUrl.length > 0) {
+                combinedTargets.push({
+                  label: `${ref.siteName}: ${ref.title} (\`${ref.site}/${ref.screen}\`)`,
+                  allowedOrigin: site.previewOrigin,
+                  paths: [ref.imageUrl],
+                });
+              }
+            }
+          } else {
+            const { screen: s, exact } = slot.entry;
+            combined.push(await productScreenReferenceView(s, q, catalog, site, !exact));
+            curatedCount++;
+            combinedTargets.push({
+              label: `${s.product.name}: ${s.name} (\`${s.slug}\`)`,
+              allowedOrigin: site.siteUrl,
+              paths: [s.card, s.image],
+            });
+          }
+        }
+        const relaxedCount = combined.filter((r) => r.relaxed).length;
+        const noteParts = [
+          dbCount > 0
+            ? `Includes ${dbCount} self-hosted teardown${dbCount === 1 ? "" : "s"} and ${curatedCount} curated open-source product screen${curatedCount === 1 ? "" : "s"} (${totalExact} exact ${q.pattern} match${totalExact === 1 ? "" : "es"} across Kesai).`
+            : `Served from Kesai's curated open-source product UI library (${totalExact} exact ${q.pattern} screen${totalExact === 1 ? "" : "s"}, ${PRODUCT_SCREENS.length} total across shipped open-source apps).`,
+        ];
+        if (relaxedCount > 0 && (q.theme || q.density || q.mode)) {
+          noteParts.push(
+            `${combined.length - relaxedCount} of ${combined.length} match every requested filter; the remaining ${relaxedCount} are marked relaxed.`,
+          );
+        }
+        if (totalExact === 0) {
+          noteParts.push("No exact filter matches; showing the closest available screens.");
+        }
+        return {
+          references: combined,
+          note: noteParts.join(" "),
+          exactCount: totalExact,
+          imageTargets: combinedTargets,
+        };
+      }
+      // Even when DB exact slots filled q.limit, still report honest totalExact across both sources.
+      const covered = SCREEN_PATTERNS.filter((p) => {
+        if (all.some((r) => r.screen.patterns.includes(p))) return true;
+        if (!provider.configured) return false;
+        const mapped = productScreenPatternFor(p);
+        return Boolean(mapped && PRODUCT_SCREENS.some((s) => s.pattern === mapped));
+      });
+      return {
+        references: dbReferences,
+        note: noteFor(q, picked, totalExact, covered),
+        exactCount: totalExact,
+        imageTargets: dbImageTargets,
+      };
+    }
+  }
+
+  const covered = SCREEN_PATTERNS.filter((p) => {
+    if (all.some((r) => r.screen.patterns.includes(p))) return true;
+    if (!provider.configured) return false;
+    const mapped = productScreenPatternFor(p);
+    return Boolean(mapped && PRODUCT_SCREENS.some((s) => s.pattern === mapped));
+  });
   return {
-    references,
+    references: dbReferences,
     note: noteFor(q, picked, available, covered),
-    exactCount: available,
-    imageTargets,
+    exactCount: dbExactTotal,
+    imageTargets: dbImageTargets,
   };
 }
 
@@ -643,8 +881,27 @@ export function registerReferences(
           args.includeImages && provider.configured
             ? await fetchInlineImages(imageTargets, { fetch: deps.fetch, maxCount: 3 })
             : [];
-        const data = { references, exactCount, ...(note ? { note } : {}), usage: USAGE };
-        return result(markdown(q, references, note), data, provider.configured, images);
+        const uxPattern = productScreenPatternFor(pattern) ?? pattern;
+        const uxRules = uxRulesForPattern(
+          uxPattern as Parameters<typeof uxRulesForPattern>[0],
+          false,
+        ).map((r) => ({ id: r.id, title: r.title, rule: r.rule, avoid: r.avoid }));
+        const data = {
+          references,
+          exactCount,
+          ...(uxRules.length ? { uxRules } : {}),
+          ...(note ? { note } : {}),
+          usage: USAGE,
+        };
+        const uxBlock = uxRules.length
+          ? `\n\nUX interaction rules (${pattern}):\n${uxRules.map((u) => `- **${u.title}**: ${u.rule}`).join("\n")}`
+          : "";
+        return result(
+          `${markdown(q, references, note)}${uxBlock}`,
+          data,
+          provider.configured,
+          images,
+        );
       } catch (error) {
         return fail(error instanceof Error ? error.message : "Unexpected error.");
       }
@@ -657,11 +914,13 @@ export function registerReferences(
       list: async () => {
         const all = await provider.listReferences();
         return {
-          resources: SCREEN_PATTERNS.filter(
-            (p) =>
-              all.some((r) => r.screen.patterns.includes(p)) ||
-              (p === "landing" && provider.configured),
-          ).map((p) => ({
+          resources: SCREEN_PATTERNS.filter((p) => {
+            if (all.some((r) => r.screen.patterns.includes(p))) return true;
+            if (!provider.configured) return false;
+            if (p === "landing") return true;
+            const mapped = productScreenPatternFor(p);
+            return Boolean(mapped && PRODUCT_SCREENS.some((s) => s.pattern === mapped));
+          }).map((p) => ({
             uri: `kesai://references/${p}`,
             name: `${PATTERN_LABELS[p]} references`,
             mimeType: "application/json",

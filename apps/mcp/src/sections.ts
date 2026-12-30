@@ -312,8 +312,8 @@ function appScreenPlan(brief: string | undefined): string {
   return [
     "# Building an app screen",
     brief ? `Brief: ${brief}` : null,
-    "1. `get_design_playbook({ pattern })` for the screen (`dashboard`, `settings`, `table`, `detail`, `onboarding`, `auth`, `search`, `chat`, `empty-state`, `pricing`, `docs`) and follow every step.",
-    "2. `find_references({ pattern })` for real shipped screens of that kind; carry over mechanisms, not skins.",
+    '1. `get_design_playbook({ pattern })` for the screen (`dashboard`, `settings`, `table`, `detail`, `onboarding`, `auth`, `search`, `chat`, `empty-state`, `pricing`, `docs`) and follow every step (use `section: "ux"` for interaction behavior rules).',
+    "2. `find_references({ pattern })` for real shipped open-source product screens with inline visual previews, UX interaction mechanics, and matched OSS components; carry over mechanisms, not skins.",
     "3. Build with real components (`compare_components` → `get_component_source`), render every state, and run `check_design` until it passes.",
   ]
     .filter(Boolean)

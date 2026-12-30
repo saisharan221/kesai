@@ -272,6 +272,39 @@ function McpVisual() {
   );
 }
 
+/** Real product UI screens: sidebar + workspace + UX interaction rule badge. */
+function ScreensVisual() {
+  return (
+    <div className="flex h-full flex-col gap-2">
+      <div className={cn(frame, "grid flex-1 grid-cols-[2.25rem_1fr] gap-2 p-2.5")}>
+        <div className="flex flex-col gap-1.5 rounded-mini bg-surface p-1.5">
+          <span className="h-1.5 w-full rounded-full bg-fg" />
+          <span className="h-1 w-4/5 rounded-full bg-fg-subtle/60" />
+          <span className="h-1 w-3/5 rounded-full bg-fg-subtle/40" />
+          <span className="h-1 w-4/5 rounded-full bg-fg-subtle/40" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between rounded-mini bg-surface px-2 py-1">
+            <span className="h-1.5 w-12 rounded-full bg-fg" />
+            <span className="rounded-full bg-accent-soft px-1.5 py-0.5 text-[9px] text-accent-ink">
+              ⌘K
+            </span>
+          </div>
+          <div className="flex-1 rounded-mini bg-surface-2 p-2">
+            <span className="block h-1.5 w-2/3 rounded-full bg-fg/80" />
+            <span className="mt-1.5 block h-1 w-4/5 rounded-full bg-fg-subtle/50" />
+            <span className="mt-1 block h-1 w-1/2 rounded-full bg-fg-subtle/40" />
+          </div>
+        </div>
+      </div>
+      <div className={cn(frame, "flex items-center justify-between px-2.5 py-2")}>
+        <span className="text-xs font-medium text-fg">App screens</span>
+        <span className={caption}>11 patterns + UX rules</span>
+      </div>
+    </div>
+  );
+}
+
 /** A landing page as stacked sections, one picked out and traced to its source lines. */
 function SectionsVisual() {
   return (
@@ -301,6 +334,7 @@ const VISUALS: Partial<Record<NavItem["key"], () => ReactNode>> = {
   components: ComponentsVisual,
   libraries: LibrariesVisual,
   sites: SitesVisual,
+  screens: ScreensVisual,
   sections: SectionsVisual,
   design: DesignVisual,
   tells: TellsVisual,

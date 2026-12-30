@@ -21,6 +21,7 @@ import {
   type Tell,
   WORKFLOW,
 } from "@cc/core/design-playbook";
+import { UX_RULES, uxRulesForPattern } from "@cc/core/ux-rules";
 import { AUDIT_SCRIPT } from "./audit.ts";
 import { checkCatalogue } from "./checks.ts";
 
@@ -28,6 +29,7 @@ export const SECTIONS = [
   "start",
   "tells",
   "patterns",
+  "ux",
   "checks",
   "audit",
   "calibration",
@@ -81,21 +83,39 @@ function dials(): string {
   ).join("\n");
 }
 
-function patternSection(p: Pattern): string {
+function patternSection(p: Pattern, compact = false): string {
   const g = PATTERN_GUIDES[p];
   const avoid = g.avoid
     .map((id) => TELLS.find((t) => t.id === id))
     .filter((t): t is Tell => !!t)
     .map((t) => `\`${t.id}\` ${t.name.toLowerCase()}`)
     .join(", ");
+  const ux = uxRulesForPattern(p, false);
   return [
     `## Pattern: ${p}`,
     `Job: ${g.job}`,
     `Keep: ${g.keep} Your Character decision works inside this structure, never replaces it.`,
     ...g.structure.map((s) => `- ${s}`),
+    ...(ux.length && !compact
+      ? [
+          "UX interaction rules:",
+          ...ux.map((u) => `- **${u.title}**: ${u.rule} _(Avoid: ${u.avoid})_`),
+        ]
+      : []),
     `Watch for: ${avoid}.`,
     `States to render: ${g.states.join(", ")}.`,
     `References: \`find_references({ pattern: "${g.refs.pattern ?? p}", mode: "${g.refs.mode}"${g.refs.density ? `, density: "${g.refs.density}"` : ""} })\`. Components to compare: ${g.components.map((c) => `\`${c}\``).join(", ")}.`,
+  ].join("\n");
+}
+
+function uxSection(pattern?: Pattern): string {
+  const rules = pattern ? uxRulesForPattern(pattern, true) : UX_RULES;
+  return [
+    pattern ? `## UX interaction rules (${pattern} + global)` : "## UX interaction rules",
+    "Visual polish fails if interaction mechanics feel sloppy. Implement these behaviors alongside visual specs:",
+    ...rules.map(
+      (r) => `- **${r.title}** (\`${r.scope}\`): ${r.rule} Why: ${r.why} Avoid: ${r.avoid}`,
+    ),
   ].join("\n");
 }
 
@@ -255,8 +275,9 @@ export function renderPlaybook(args: PlaybookArgs): string {
         `Other patterns: ${PATTERNS.filter((p) => p !== args.pattern).join(", ")}. Omit \`pattern\` to list all.`,
       ].join("\n\n");
     }
-    return [head, ...PATTERNS.map(patternSection), elementPatterns()].join("\n\n");
+    return [head, ...PATTERNS.map((p) => patternSection(p)), elementPatterns()].join("\n\n");
   }
+  if (section === "ux") return [head, uxSection(args.pattern)].join("\n\n");
   if (section === "checks") return [head, checksSection()].join("\n\n");
   if (section === "audit")
     return [
@@ -307,7 +328,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
     block("Dials (set from the brief; never leave on default)", [dials()]),
     mode ? modeSection(mode) : modesBoth(),
     args.pattern
-      ? patternSection(args.pattern)
+      ? patternSection(args.pattern, !full)
       : `## Patterns\nCall again with \`pattern\` for one of: ${PATTERNS.join(", ")}.`,
     full
       ? elementPatterns()
@@ -335,9 +356,10 @@ export function renderPlaybook(args: PlaybookArgs): string {
       args.uploadToken,
       args.anonymousMode,
     ),
+    full ? uxSection(args.pattern) : null,
     full
       ? checksSection()
-      : 'What each check measures: `section: "checks"`. Judgment cases: `section: "calibration"`.',
+      : 'More: `section: "ux"` (UX rules), `section: "checks"` (check list), `section: "calibration"` (judgment cases).',
   ]
     .filter(Boolean)
     .join("\n\n");
