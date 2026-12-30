@@ -2,25 +2,18 @@
 // page and its cards of paper. The keys below it are the ones the board answers to. The line beside
 // them is what it tells a screen reader.
 import { cn, Icon } from "@cc/ui";
-import {
-  type KeyboardEvent,
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { reduceMotion } from "../../../lib/motion.ts";
 import { track } from "../../../lib/track.ts";
 import { useOnceSeen } from "../../useOnceSeen.ts";
 import { useNear } from "../examples/useOnScreen.ts";
+import { Later, later } from "../Later.tsx";
 import { Braille } from "./Braille.tsx";
 import { carry } from "./carry.ts";
 import { CARDS, COLUMNS, FIRST, MEMBERS } from "./work.ts";
 
-const KanbanBoard = lazy(() =>
+const KanbanBoard = later(() =>
   import("@cc/kits-demo/board").then((m) => ({ default: m.KanbanBoard })),
 );
 
@@ -213,7 +206,7 @@ export function Board() {
         onKeyUpCapture={mirror}
       >
         {near ? (
-          <Suspense fallback={<Trays />}>
+          <Later until={<Trays />}>
             <KanbanBoard
               theme="host"
               columns={COLUMNS}
@@ -225,7 +218,7 @@ export function Board() {
               }}
             />
             <Then run={() => setReady(true)} />
-          </Suspense>
+          </Later>
         ) : (
           <Trays />
         )}

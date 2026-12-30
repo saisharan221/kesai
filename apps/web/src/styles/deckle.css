@@ -278,7 +278,7 @@
 /* ---------- The packing slip ---------- */
 .dk-slip {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: min(7.5rem, 34cqw) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 1.25rem;
   overflow: hidden;
@@ -345,6 +345,8 @@
 }
 .dk-label {
   display: flex;
+  min-width: 0;
+  overflow: hidden;
   height: 2.25rem;
   align-items: stretch;
   gap: 1.75px;

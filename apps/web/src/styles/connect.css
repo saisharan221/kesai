@@ -11,7 +11,8 @@
   --hole-walls:
     inset 1px 1.5px 0 rgb(38 60 158), inset 2px 3px 0 rgb(22 36 104), 1px 1.5px 0 rgb(84 120 240);
   overflow: clip;
-  padding-block: 7rem;
+  /* The questions above it end without any room of their own. */
+  padding-block: 13rem 7rem;
 }
 :root[data-theme="light"] .plug-in {
   --deep: rgb(120 154 232);
@@ -253,7 +254,7 @@
 @media (max-width: 59.99rem) {
   .plug-in {
     --socket: 7rem;
-    padding-block: 5rem;
+    padding-block: 9rem 5rem;
   }
   .plug-field {
     margin-top: 3rem;

@@ -14,6 +14,8 @@
   gap: 0.25rem;
 }
 .ex-note {
+  /* In line with the words above it, where it has a row of its own. */
+  margin-left: 0.25rem;
   color: var(--fg-subtle);
   font-size: var(--text-caption);
 }
@@ -72,6 +74,23 @@
   .ex-app {
     height: 45rem;
   }
+}
+/* Room for the agent beside the app's own name, on the smallest phones. */
+@container (max-width: 19rem) {
+  .ex-app :is(.dk-brand, .sk-brand) {
+    gap: 0.375rem;
+    margin-left: -0.25rem;
+    font-size: 0.9375rem;
+  }
+}
+.ex-missing {
+  display: grid;
+  min-height: 20rem;
+  place-items: start center;
+  padding: 7rem 2rem 2rem;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  text-align: center;
 }
 /* ---------- The agent ---------- */
 /* A capsule on top of the screen: what the agent is doing, and at the end, a way to see it again. */

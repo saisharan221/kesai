@@ -95,7 +95,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
                   ? `Search ${data.previewCount.toLocaleString("en")} previews`
                   : "Search components and libraries"}
               </span>
-              <span className="ml-auto flex gap-1">
+              <span className="ml-auto flex gap-1 max-sm:hidden">
                 <kbd className={kbd}>⌘</kbd>
                 <kbd className={kbd}>K</kbd>
               </span>

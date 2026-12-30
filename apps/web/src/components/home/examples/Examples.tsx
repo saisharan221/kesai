@@ -1,13 +1,14 @@
 // What an agent makes with Kesai, shown on two companies that don't exist: pick one, and it is
 // asked again and builds that one while you watch.
-import { lazy, Suspense, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { track } from "../../../lib/track.ts";
 import { tabKeys } from "../../mcp-ui.ts";
+import { Later, later } from "../Later.tsx";
 import { useWorld } from "../world/World.tsx";
 import { Deckle } from "./deckle/Deckle.tsx";
 import { DECKLE, SKERRY } from "./example.ts";
 
-const Skerry = lazy(() => import("./skerry/Skerry.tsx"));
+const Skerry = later(() => import("./skerry/Skerry.tsx"));
 
 const EXAMPLES = [
   { ...DECKLE, App: Deckle },
@@ -75,9 +76,17 @@ export function Examples() {
         aria-labelledby={`${uid}-${id}`}
         className="ex-frame"
       >
-        <Suspense fallback={<div className="ex-app" />}>
+        <Later
+          key={id}
+          until={<div className="ex-app" />}
+          instead={
+            <div className="ex-app ex-missing">
+              This example didn't load. Reload the page to see it.
+            </div>
+          }
+        >
           <App key={take} take={take} onAgain={again} />
-        </Suspense>
+        </Later>
       </div>
     </div>
   );

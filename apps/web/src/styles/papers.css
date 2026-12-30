@@ -360,6 +360,15 @@
     margin: 0.125rem 0 0;
   }
 }
+@media (max-width: 22.49rem) {
+  .pad-tabs {
+    left: 0.5rem;
+    gap: 0.125rem;
+  }
+  .pad-tabs button {
+    padding-inline: 0.5rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .papers-key > span,
   .pad-tabs button {

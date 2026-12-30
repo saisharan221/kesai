@@ -20,7 +20,7 @@
 
 .studied-frame {
   display: grid;
-  padding-block: 4.5rem 2rem;
+  padding-block: 4.5rem 5.5rem;
 }
 /* On a phone the picture runs from edge to edge, between the words and what to pick. */
 .studied-stage {
@@ -110,10 +110,11 @@
   .studied-frame {
     padding-block: 7rem 6rem;
   }
+  /* Far enough below the words for the screen behind this one, which looks out above it. */
   .studied-stage {
     width: 40rem;
     height: 34rem;
-    margin: 1rem auto 0;
+    margin: 9.5rem auto 0;
   }
   .world:not([data-world="still"]) .studied-pictures {
     display: none;
@@ -129,13 +130,13 @@
   }
   .studied-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 8rem;
+    margin-top: 10.5rem;
   }
   /* A picture runs from edge to edge. */
   .world[data-world="still"] .studied-stage {
     width: auto;
     height: 45rem;
-    margin-inline: calc(var(--frame-x) * -1);
+    margin: 1rem calc(var(--frame-x) * -1) 0;
   }
   .world[data-world="still"] .studied-list {
     margin-top: 1rem;
@@ -156,6 +157,10 @@
   .studied-head {
     grid-row: 1;
     align-self: end;
+  }
+  /* By day the words stand on the blue of the ground, where grey is too faint. */
+  :root[data-theme="light"] .studied {
+    --fg-muted: oklch(0.34 0.07 268);
   }
   .studied-list {
     grid-row: 2;

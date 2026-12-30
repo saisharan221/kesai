@@ -43,8 +43,10 @@ export function useWorld(): Landscape {
 const mayFly = () =>
   typeof window !== "undefined" && matchMedia("(min-width: 48rem)").matches && !reduceMotion();
 
+/** Its script, or nothing if it didn't come. */
+const load = () => import("./world.ts").catch(() => null);
 // Asked for as soon as the page's script runs, so the page opens while the agent is still reading.
-const early = mayFly() ? import("./world.ts") : null;
+const early = mayFly() ? load() : undefined;
 
 /** What the first screen opens onto, where the camera doesn't fly (scripts/world-pictures.ts). */
 function Opening() {
@@ -83,16 +85,17 @@ export function World({ children }: { children: ReactNode }) {
       return;
     }
     let gone = false;
-    void (early ?? import("./world.ts")).then(({ startWorld }) => {
+    void (early ?? load()).then((script) => {
       if (gone) return;
-      flight.current = startWorld(el, {
-        page: whole,
-        app: screen,
-        stage: room,
-        at: at.current,
-        onReady: () => setState("live"),
-        onLost: () => setLost(true),
-      });
+      flight.current =
+        script?.startWorld(el, {
+          page: whole,
+          app: screen,
+          stage: room,
+          at: at.current,
+          onReady: () => setState("live"),
+          onLost: () => setLost(true),
+        }) ?? null;
       if (!flight.current) setState("still");
     });
     return () => {

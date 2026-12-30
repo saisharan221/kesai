@@ -746,6 +746,18 @@
     margin-top: 1.75rem;
   }
 }
+@media (max-width: 22.49rem) {
+  .inv {
+    padding-inline: 0.875rem;
+  }
+  .inv-title {
+    font-size: 1.375rem;
+  }
+  .inv-button {
+    padding-inline: 0.625rem;
+    font-size: 0.75rem;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .inv *,

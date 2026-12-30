@@ -1,23 +1,16 @@
 // "Make it look like yours": the page is cut open onto four sheets of coloured paper, torn, with one
 // booking page across all of them. It is the same part four times, in four themes, so a day picked
 // in one is picked in the others. Choosing a brand pulls the other sheets out of the window.
-import {
-  type CSSProperties,
-  lazy,
-  type ReactNode,
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { reduceMotion } from "../../../lib/motion.ts";
 import { track } from "../../../lib/track.ts";
 import { useNear, useOnScreen } from "../examples/useOnScreen.ts";
+import { Later, later } from "../Later.tsx";
 import { WORDMARKS } from "../wordmarks.ts";
 import { BRANDS, type Brand } from "./brands.ts";
 import { TEAR, TEARS } from "./tears.ts";
 
-const Booker = lazy(() => import("@cc/kits-demo/booker").then((m) => ({ default: m.Booker })));
+const Booker = later(() => import("@cc/kits-demo/booker").then((m) => ({ default: m.Booker })));
 
 /** The four together. */
 const TORN = -1;
@@ -102,7 +95,7 @@ export function Brands() {
                 leans={at === TORN && over !== undefined ? leansBy(n, over) : 0}
               >
                 {near ? (
-                  <Suspense>
+                  <Later instead={<Picture of={brand} />}>
                     <Booker
                       theme="host"
                       event={brand.event}
@@ -113,10 +106,10 @@ export function Brands() {
                       availability={times}
                       stackedHeight="auto"
                     />
-                  </Suspense>
+                  </Later>
                 ) : (
                   <noscript>
-                    <img src={`/media/home/part-${brand.look}.webp`} alt="" />
+                    <Picture of={brand} />
                   </noscript>
                 )}
               </Sheet>
@@ -129,6 +122,11 @@ export function Brands() {
     </section>
   );
 }
+
+/** The page where it can't run: the same part, in no theme of its own. */
+const Picture = ({ of: { look } }: { of: Brand }) => (
+  <img src={`/media/home/part-${look}.webp`} alt="" />
+);
 
 /** The two tears beside the sheet under the pointer give way to it. */
 const leansBy = (n: number, over: number) => (n === over ? 1 : n === over - 1 ? -1 : 0);
