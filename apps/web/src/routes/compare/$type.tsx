@@ -386,6 +386,63 @@ function CompareType() {
               </p>
             </div>
           </section>
+          {type === "badge" && (
+            <section
+              className="frame mt-24 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
+              aria-labelledby="badge-selection"
+            >
+              <h2 id="badge-selection" className="text-xl font-semibold tracking-[-0.025em]">
+                How to choose a React badge component
+              </h2>
+              <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
+                <p>
+                  Choose a badge for the information it communicates: a status, category, count or
+                  short label. Start with an implementation that fits your existing styling and
+                  dependencies, then compare readability and behaviour in the contexts where it
+                  will appear.
+                </p>
+                <ul className="list-disc space-y-3 pl-5">
+                  <li>
+                    <b>For a Base UI project:</b> inspect the Coss and ReUI entries, whose details
+                    list Base UI packages. Check their versions and styling conventions against
+                    your app.
+                  </li>
+                  <li>
+                    <b>For a static status or category:</b> start with a plain text badge. Add
+                    motion only when it helps communicate a change, rather than to make a routine
+                    label more prominent.
+                  </li>
+                  <li>
+                    <b>For an editable or removable label:</b> inspect the source and test its
+                    controls with a keyboard. A badge’s visual appearance does not establish that
+                    it behaves like a button. Compare{" "}
+                    <a
+                      href="/compare/button"
+                      className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                    >
+                      button components
+                    </a>{" "}
+                    when the primary purpose is an action.
+                  </li>
+                </ul>
+                <h3 className="mb-3 font-semibold text-fg">
+                  Check meaning, dependencies and licence
+                </h3>
+                <p>
+                  Test long labels, counts and light and dark backgrounds. Keep status text
+                  explicit instead of relying on colour alone. For changing counts or statuses,
+                  decide whether the update needs to be announced to assistive technology and test
+                  that behaviour in your app.
+                </p>
+                <p>
+                  Compare the listed packages alongside the gzipped size, then measure the result
+                  in your production build. Open the source link and review the licence for the
+                  specific entry before reuse. Entries do not all have identical licence terms,
+                  and the comparison order is not a best-to-worst ranking.
+                </p>
+              </div>
+            </section>
+          )}
         </>
       )}
 
