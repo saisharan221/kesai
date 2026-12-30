@@ -637,17 +637,22 @@ const SOURCE = String.raw`(() => {
 
   // Focus visibility (last: it moves focus) ------------------------------------------------------
   const snap = (el) => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderTopColor, s.backgroundColor, s.textDecorationLine].join("|"); };
+  // The ring may also be the outline of a ::before or ::after laid over more than the control, or
+  // stand around the row or the card the control is the only one in.
+  const ringOf = (el) => ["::before", "::after"].map((p) => { const s = getComputedStyle(el, p); return s.outlineStyle === "none" ? "" : [s.outlineStyle, s.outlineWidth, s.outlineColor].join(" "); }).join("|");
+  const around = (el) => { const up = []; for (let p = el.parentElement; p && p !== document.body && up.length < 4; p = p.parentElement) { if (up.length && interactive.some((o) => o !== el && p.contains(o) && !el.contains(o))) break; up.push(p); } return up; };
+  const look = (el, up) => [snap(el), ringOf(el), ...up.map(snap)].join("/");
   const hasCssFocus = (el) => fvSels.some((q) => { try { return el.matches(q); } catch { return false; } });
   const prev = document.activeElement, sx = scrollX, sy = scrollY;
   let tested = 0, noRing = 0, unv = 0, fv = false; const focusEx = [], unvEx = [];
   for (const el of interactive.slice(0, 40)) {
-    const parent = el.parentElement, b0 = snap(el), p0 = parent ? snap(parent) : "";
+    const up = around(el), before = look(el, up);
     try { el.focus({ preventScroll: true, focusVisible: true }); } catch { el.focus({ preventScroll: true }); }
     if (document.activeElement !== el) continue;
     tested++;
     const matchedFv = el.matches(":focus-visible");
     if (matchedFv) fv = true;
-    if (snap(el) === b0 && (!parent || snap(parent) === p0)) {
+    if (look(el, up) === before) {
       if (hasCssFocus(el)) { fv = true; }
       else if (!matchedFv) { unv++; ex2(unvEx, at(el)); }
       else { noRing++; ex(focusEx, el); }

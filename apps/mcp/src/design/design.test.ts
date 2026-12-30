@@ -578,6 +578,19 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(clip.chartCollide).toBe(0);
   });
 
+  test("a focus ring can stand around the row or the card a control stands for", () => {
+    // Real Chromium, six controls with no outline of their own. Two are alone in a row that gets the
+    // ring, one draws it with an ::after laid over its card. Two share a row, so its ring doesn't say
+    // which of them is meant, and the last one only shows a tip.
+    const { focus } = JSON.parse(audit("focus-rows", "desktop"));
+    expect(focus.tested).toBe(6);
+    expect(focus.examples).toEqual([
+      'button "Canyon"',
+      'button "Delete Canyon"',
+      'button "Move up"',
+    ]);
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
