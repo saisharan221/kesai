@@ -17,7 +17,8 @@
       "!apps/web/public/media/design/builds",
       "!tools/kits/records",
       "!skills/**/SKILL.md",
-      "!apps/web/src/content/mcp-tools.json"
+      "!apps/web/src/content/mcp-tools.json",
+      "!packages/core/src/sections-data.ts"
     ]
   },
   "formatter": {

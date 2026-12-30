@@ -1212,4 +1212,56 @@ describe("design tools on MCP", () => {
     expect(excepted?.status).toBe("pass");
     expect(excepted?.exception).toBe("Intentional ops overview layout for NOC display");
   });
+
+  test("check_design resolves curated landing section slugs (bare and site/slug) without unknownRefs", async () => {
+    const { call } = setup();
+    const res = await call("check_design", {
+      audits: [fixture("strong-landing.desktop"), fixture("strong-landing.phone")],
+      pattern: "landing",
+      mode: "website",
+      references: [
+        "astryx-theme-reel-hero",
+        "astryx/astryx-theme-reel-hero",
+        "ghostty-terminal-hero",
+      ],
+      specs: {
+        character: {
+          decision: "Crisp dark hero with one warm accent on the primary CTA.",
+          accent: "#e11d48",
+        },
+        shape: { style: "soft", controlRadii: [8], containerRadii: [12] },
+        composition: [
+          {
+            decision: "Interactive product frame leads above the fold beside the headline.",
+            from: "astryx-theme-reel-hero",
+          },
+          {
+            decision: "Centered terminal frame sits below the single primary action.",
+            from: "ghostty-terminal-hero",
+          },
+        ],
+      },
+      decisions: [
+        "Hero scale → large display heading → instant value prop",
+        "Product stage → real interactive frame → visitors see the tool",
+        "Single accent → reserved for primary CTA → clear scan path",
+      ],
+    });
+    expect(res.isError).toBeFalsy();
+    const missing = (res.structuredContent?.missing ?? []) as string[];
+    expect(missing.some((m) => /astryx|ghostty|unknown reference/i.test(m))).toBe(false);
+    // Explicitly test resolveReferences directly too (both bare slug and site/slug)
+    const { resolveReferences } = await import("./tools.ts");
+    const direct = await resolveReferences(
+      createMemorySites(SITES),
+      ["astryx-theme-reel-hero", "astryx/astryx-theme-reel-hero", "ghostty-terminal-hero"],
+      "https://kesai.dev",
+      "landing",
+    );
+    expect(direct.unknown).toEqual([]);
+    expect(direct.resolved.map((r) => r.id)).toEqual([
+      "sections/astryx-theme-reel-hero",
+      "sections/ghostty-terminal-hero",
+    ]);
+  });
 });

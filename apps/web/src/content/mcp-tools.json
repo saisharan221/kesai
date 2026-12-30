@@ -311,14 +311,14 @@
   {
     "name": "find_references",
     "title": "Find design references",
-    "description": "Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette) and matched installable components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
+    "description": "Real shipped screens and curated landing-page sections for a screen pattern, picked to differ from each other (products, themes, density, type). Returns inline visual previews, image URLs, part crops, why-it-works notes, measured specs (type sizes, spacing, radius, accent count, palette) and matched installable components. Call before designing a screen. Patterns: dashboard, analytics, table, detail, settings, search, editor, calendar, docs, form, auth, pricing, landing, empty-state, chat, feed, gallery, navigation.",
     "readOnly": true,
     "params": [
       {
         "name": "pattern",
         "type": "string",
         "required": true,
-        "description": "Screen pattern, e.g. `dashboard`, `table`, `settings` (aliases accepted)."
+        "description": "Screen pattern, e.g. `dashboard`, `landing`, `table`, `settings` (aliases accepted)."
       },
       {
         "name": "mode",
@@ -353,11 +353,185 @@
         ]
       },
       {
+        "name": "section",
+        "type": "string",
+        "required": false,
+        "description": "Optional landing-page section kind (hero, bento, features, showcase, code, demo, scroll-story, testimonials, stats, faq, cta, footer; aliases like `feature-tabs` or `social-proof` work) to pull curated website sections directly."
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "description": "Optional brief/technique keywords used to rank curated landing-page sections (e.g. `minimal mac app`, `code tabs`, `terminal`)."
+      },
+      {
         "name": "limit",
         "type": "integer",
         "required": false,
         "description": "",
         "default": 4
+      },
+      {
+        "name": "includeImages",
+        "type": "boolean",
+        "required": false,
+        "description": "Attach inline preview images for up to 3 returned references so you can inspect visual taste directly. Set false for text-only output.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "start_build",
+    "title": "Start a UI build",
+    "description": "Call first for any UI request. Routes by target: `component` (one UI piece), `landing-page` (a marketing page or website built from sections) or `app-screen` (dashboard, settings, table…). Without `target` it infers one when the brief names it (\"landing page\", \"homepage\", \"dashboard\", \"date picker\"), and only returns the question to ask the user when it's truly unclear. Returns the step-by-step plan and tools for that target.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "target",
+        "type": "string",
+        "required": false,
+        "description": "What is being built: `component`, `landing-page` or `app-screen` (plain words like `landing`, `website`, `dashboard` work). Omit if the user hasn't made it clear."
+      },
+      {
+        "name": "brief",
+        "type": "string",
+        "required": false,
+        "description": "The user's request in a sentence, e.g. `landing page for an open-source email API`."
+      },
+      {
+        "name": "direction",
+        "type": "enum",
+        "required": false,
+        "description": "Landing pages only. `product` for software (the modern SaaS look, animated and product-led); `brand` for consumer or physical products (an ownable visual world). Inferred from the brief when omitted.",
+        "values": [
+          "product",
+          "brand"
+        ]
+      },
+      {
+        "name": "landingStyle",
+        "type": "enum",
+        "required": false,
+        "description": "Landing pages only. `quiet` when the user asked for a minimal, editorial or type-led page; it relaxes the visual quantity rules (not the quality ones). Default `bold`. Don't pick `quiet` yourself.",
+        "values": [
+          "bold",
+          "quiet"
+        ]
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "description": "Same as `target`."
+      },
+      {
+        "name": "kind",
+        "type": "string",
+        "required": false,
+        "description": "Same as `target`."
+      },
+      {
+        "name": "what",
+        "type": "string",
+        "required": false,
+        "description": "Same as `target`."
+      },
+      {
+        "name": "buildTarget",
+        "type": "string",
+        "required": false,
+        "description": "Same as `target`."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Same as `brief`."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "Same as `brief`."
+      },
+      {
+        "name": "request",
+        "type": "string",
+        "required": false,
+        "description": "Same as `brief`."
+      }
+    ]
+  },
+  {
+    "name": "find_sections",
+    "title": "Find landing-page sections",
+    "description": "Curated sections of real, open-source homepages (333 today), each traced to its source at a pinned commit: what it is, why it works, an image, extractability, and whether a cleaned React extraction is ready. Results differ by site. Kinds: hero, bento, features, showcase, code, demo, scroll-story, testimonials, stats, faq, cta, footer. Use for landing pages and marketing sites; follow with get_section for the build details.",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "kind",
+        "type": "string",
+        "required": false,
+        "description": "Section kind, e.g. `hero`, `bento`, `features`, `testimonials`, `cta` (aliases like `carousel` work)."
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "description": "Free text: the audience and product (`physiotherapists booking app`) or a technique (`code editor`, `scroll`). With `kind` it only ranks, so pass the brief's words to get picks for this product."
+      },
+      {
+        "name": "extractability",
+        "type": "enum",
+        "required": false,
+        "description": "Only sections at most this hard to lift (`clean` = 1–2 files, common libraries).",
+        "values": [
+          "clean",
+          "moderate",
+          "hard"
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "default": 6
+      },
+      {
+        "name": "includeImages",
+        "type": "boolean",
+        "required": false,
+        "description": "Attach inline preview thumbnails for up to 4 returned sections so you can inspect visual taste directly. Set false for text-only output.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "get_section",
+    "title": "Get section details",
+    "description": "Everything to rebuild one curated section: how it's built, why it works, measured specs (layout, type, colour, motion), GitHub links to the exact source lines, dependencies, what brand material to strip, the licence credit, an inline visual preview, and the cleaned React source when one is ready (`includeSource`).",
+    "readOnly": true,
+    "params": [
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "Slug from find_sections."
+      },
+      {
+        "name": "includeSource",
+        "type": "boolean",
+        "required": false,
+        "description": "Include the cleaned React extraction when the section has one.",
+        "default": true
+      },
+      {
+        "name": "includeImage",
+        "type": "boolean",
+        "required": false,
+        "description": "Attach an inline visual preview of the section. Set false for text-only output.",
+        "default": true
       }
     ]
   },
@@ -508,7 +682,7 @@
         "name": "references",
         "type": "string[]",
         "required": false,
-        "description": "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`)."
+        "description": "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`), or curated landing section slugs from find_sections / get_section (e.g. `ghostty-terminal-hero`)."
       },
       {
         "name": "states",

@@ -12,6 +12,7 @@ import {
   type Pattern,
   PLAYBOOK_VERSION,
 } from "@cc/core/design-playbook";
+import { getSection } from "@cc/core/sections";
 import { resolvePattern, type ScreenPattern } from "@cc/core/sites";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -53,7 +54,25 @@ export const DEFAULT_UPLOAD_URL = "https://mcp.kesai.dev/design/audits";
 export const DESIGN_INSTRUCTIONS =
   'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens, commit to bold specs + real components, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
 
-/** Find the find_references records an agent named (`site/screen`, or a site slug). */
+/**
+ * Resolve a curated landing-section slug from a `references` entry: accepts `<slug>`,
+ * `sections/<slug>`, `<site>/<slug>` (as returned by `find_references`), or a `/sections/<slug>` URL.
+ */
+export function sectionSlugOf(raw: string): string | null {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/[^/]+/, "")
+    .replace(/[?#].*$/, "")
+    .replace(/^\/+|\/+$/g, "");
+  if (!cleaned) return null;
+  if (getSection(cleaned)) return cleaned;
+  const parts = cleaned.split(/[/:\s]+/).filter(Boolean);
+  const tail = parts[parts.length - 1];
+  return tail && getSection(tail) ? tail : null;
+}
+
+/** Find the find_references or curated section records an agent named (`site/screen`, `slug`, or URL). */
 export async function resolveReferences(
   provider: SitesProvider | undefined,
   names: readonly string[],
@@ -66,18 +85,21 @@ export async function resolveReferences(
   exactPatternCount?: number;
   totalRefCount?: number;
 }> {
-  if (!names.length || (!preloadedAll && !provider?.configured)) {
+  if (!names.length) {
     return { resolved: [], unknown: [] };
   }
+  const hasDb = Boolean(preloadedAll || provider?.configured);
   const all: readonly ReferenceRecord[] =
     preloadedAll ?? (provider?.configured ? await provider.listReferences() : []);
-  const exactPatternCount = pattern
-    ? all.filter((r) =>
-        r.screen.patterns.includes(pattern as ReferenceRecord["screen"]["patterns"][number]),
-      ).length
-    : undefined;
+  const exactPatternCount =
+    hasDb && pattern
+      ? all.filter((r) =>
+          r.screen.patterns.includes(pattern as ReferenceRecord["screen"]["patterns"][number]),
+        ).length
+      : undefined;
   const resolved: ResolvedRef[] = [];
   const unknown: string[] = [];
+  const base = siteUrl.replace(/\/+$/, "");
   for (const raw of names) {
     const key = raw
       .trim()
@@ -88,29 +110,49 @@ export async function resolveReferences(
       all.find((r) => r.site.slug === siteKey && r.screen.slug === screenKey) ??
       (screenKey ? undefined : all.find((r) => r.site.slug === siteKey)) ??
       all.find((r) => `${r.site.name} ${r.screen.title}`.toLowerCase() === key);
-    if (!hit) {
-      unknown.push(raw);
+    if (hit) {
+      const s = hit.screen.specs;
+      const specs: Specs | null = s
+        ? {
+            typeSizes: s.typeSizes,
+            spacing: s.spacing,
+            radius: s.radius,
+            accentCount: s.accentCount,
+            fontFamilies: s.fonts,
+            density: hit.screen.density ?? undefined,
+          }
+        : null;
+      resolved.push({
+        id: `${hit.site.slug}/${hit.screen.slug}`,
+        name: `${hit.site.name} ${hit.screen.title}`,
+        url: `${base}/sites/${encodeURIComponent(hit.site.slug)}`,
+        specs,
+      });
       continue;
     }
-    const s = hit.screen.specs;
-    const specs: Specs | null = s
-      ? {
-          typeSizes: s.typeSizes,
-          spacing: s.spacing,
-          radius: s.radius,
-          accentCount: s.accentCount,
-          fontFamilies: s.fonts,
-          density: hit.screen.density ?? undefined,
-        }
-      : null;
-    resolved.push({
-      id: `${hit.site.slug}/${hit.screen.slug}`,
-      name: `${hit.site.name} ${hit.screen.title}`,
-      url: `${siteUrl.replace(/\/+$/, "")}/sites/${encodeURIComponent(hit.site.slug)}`,
-      specs,
-    });
+    const secSlug = sectionSlugOf(raw);
+    const sec = secSlug ? getSection(secSlug) : undefined;
+    if (sec) {
+      if (!resolved.some((r) => r.id === `sections/${sec.slug}`)) {
+        resolved.push({
+          id: `sections/${sec.slug}`,
+          name: `${sec.site.name} ${sec.name}`,
+          url: `${base}/sections/${encodeURIComponent(sec.slug)}`,
+          specs: null,
+        });
+      }
+      continue;
+    }
+    if (hasDb) {
+      unknown.push(raw);
+    }
   }
-  return { resolved, unknown, exactPatternCount, totalRefCount: all.length };
+  return {
+    resolved,
+    unknown,
+    ...(exactPatternCount !== undefined ? { exactPatternCount } : {}),
+    ...(hasDb ? { totalRefCount: all.length } : {}),
+  };
 }
 
 const SCREEN_TO_PLAYBOOK_PATTERN: Record<ScreenPattern, Pattern> = {
@@ -590,10 +632,10 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           ),
         references: z
           .array(z.string().min(1).max(120))
-          .max(4)
+          .max(8)
           .optional()
           .describe(
-            "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
+            "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`), or curated landing section slugs from find_sections / get_section (e.g. `ghostty-terminal-hero`).",
           ),
         states: z
           .union([
