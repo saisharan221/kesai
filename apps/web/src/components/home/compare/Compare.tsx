@@ -32,12 +32,13 @@ export function Compare() {
     use();
     setPart(to);
   };
-  // Once, another component comes up by itself, so that it shows what it is.
+  // Once, another component comes up by itself, so that it shows what it is. It doesn't for somebody
+  // whose pointer lies on a word.
   useOnceSeen(
     desk,
     () => {
       window.setTimeout(() => {
-        if (!used.current) setPart(THEN);
+        if (!used.current && !desk.current?.querySelector("a:hover")) setPart(THEN);
       }, 2600);
     },
     { when: live, threshold: 0.5 },

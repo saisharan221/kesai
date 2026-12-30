@@ -102,6 +102,8 @@ const OPENS = new Set(["date-picker", "dropdown-menu", "combobox", "select", "di
 /** How wide the window is. The first two want more room than a page has, and run off its edge; what
     opens has its shadow round it; a toast keeps 16px from the sides, everything else 32px. */
 const ROOM: Record<string, number> = { "data-table": 720, sidebar: 660, toast: 368 };
+/** As long as a page, with a button in the corner that is lifted: drawn smaller, as if in this width. */
+const LONG: Record<string, number> = { "form-ant-design": 440 };
 /** What opens a preview, the likeliest first (as tools/previews/pipeline/runtime/bridge.ts has it). */
 const TRIGGERS = [
   'main button[aria-haspopup]:not([aria-haspopup="false"])',
@@ -115,10 +117,11 @@ const HEAD = 112;
 
 /** What a library draws: a picture as wide as a page, or a dialog's panel by itself. */
 async function drawn(browser: Browser, type: string, library: string) {
-  const width = ROOM[type] ?? (OPENS.has(type) ? 440 : PAGE.w);
+  const long = LONG[`${type}-${library}`];
+  const width = long ?? ROOM[type] ?? (OPENS.has(type) ? 440 : PAGE.w);
   const page = await browser.newPage({
     viewport: { width, height: 640 },
-    deviceScaleFactor: SCALE,
+    deviceScaleFactor: long ? (SCALE * (PAGE.w - 64)) / (long - 64) : SCALE,
     reducedMotion: "reduce",
     colorScheme: "light",
   });

@@ -44,7 +44,7 @@ export const PARTS: readonly Part[] = [
     type: "form",
     name: "Form",
     pads: [
-      ["mantine", "ant-design", "chakra-ui"],
+      ["mantine", "chakra-ui", "ant-design"],
       ["mui", "heroui", "react-aria-components"],
     ],
   },
