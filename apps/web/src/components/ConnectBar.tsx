@@ -1,10 +1,9 @@
 // The site's main action: pick your agent, copy the line that adds Kesai to it. On the home page
 // #mcp lists every client; /docs has a guide for each.
 import { button, cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { useId, useState } from "react";
 import { type McpClientId, mcpClients } from "../lib/mcp-clients.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { type Placement, track } from "../lib/track.ts";
 import { useCopied } from "./mcp-ui.ts";
@@ -34,7 +33,6 @@ const SHOWN: Partial<Record<Choice, string>> = {
 
 export function ConnectBar({ placement, className }: { placement: Placement; className?: string }) {
   const uid = useId();
-  const posthog = usePostHog();
   const [choice, setChoice] = useState<Choice>("prompt");
   const { copied, copy, reset } = useCopied();
   const client = clients[choice];
@@ -44,7 +42,7 @@ export function ConnectBar({ placement, className }: { placement: Placement; cla
     else track("copy_mcp", { client: asked, placement });
     if (POSTHOG_ENABLED) {
       const event = choice === "prompt" ? "agent_prompt_copied" : "mcp_setup_copied";
-      posthog?.capture(event, { surface: placement, client: choice });
+      posthog.capture(event, { surface: placement, client: choice });
     }
   };
   return (

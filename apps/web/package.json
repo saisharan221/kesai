@@ -20,7 +20,6 @@
     "@clerk/tanstack-react-start": "catalog:",
     "@fontsource-variable/geist-mono": "catalog:",
     "@fontsource-variable/manrope": "catalog:",
-    "@posthog/react": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
     "posthog-js": "catalog:",

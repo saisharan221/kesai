@@ -1,6 +1,5 @@
 import { plural, typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
@@ -12,7 +11,7 @@ import { pictureOf } from "../../lib/collage.ts";
 import { componentTypeMetadata } from "../../lib/compare-metadata.ts";
 import { componentName } from "../../lib/component-copy.ts";
 import { MIN_INDEXABLE_TYPE_PREVIEWS } from "../../lib/indexing.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { preloadPicture } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
@@ -94,7 +93,6 @@ export const Route = createFileRoute("/components/$type")({
 function ComponentTypePage() {
   const { type } = Route.useParams();
   const { page } = Route.useLoaderData();
-  const posthog = usePostHog();
   const [adapter, setAdapter] = useState<string>("all");
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -114,7 +112,7 @@ function ComponentTypePage() {
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "components_type_page",
         component_type: type,
       });

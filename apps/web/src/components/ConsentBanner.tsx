@@ -81,8 +81,8 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
             <h2 className="text-sm font-medium text-fg">Cookies &amp; analytics</h2>
           </div>
           <p className="mt-2 text-meta leading-relaxed text-fg-muted">
-            Essential cookies keep sign-in and theme working. Optional analytics help us see which
-            component comparisons are useful. No ad tracking.
+            Essential cookies keep sign-in and theme working. Optional analytics show us which pages
+            and parts people use. No ad tracking.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" className="flex-1" onClick={() => commit(false)}>
@@ -168,8 +168,8 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
                 Analytics
               </label>
               <p className="mt-1 text-meta text-fg-muted">
-                Helps us understand page views and which libraries or comparisons people use most
-                via Google Analytics and PostHog (EU).
+                Shows us which pages and parts people use, through Google Analytics and PostHog
+                (EU).
               </p>
             </div>
             <button

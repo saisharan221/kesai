@@ -1,9 +1,8 @@
 import { bundleSource, type CompareEntry, type SourceFile } from "@cc/core";
 import { button, cn, Icon, iconButton, menuItem } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { useEffect, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
@@ -23,7 +22,6 @@ export function mcpPrompt(e: Pick<CompareEntry, "lib" | "item" | "library" | "ti
  * Shortlist.
  */
 export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
-  const posthog = usePostHog();
   const ids = shortlist.use();
   const picked = ids.includes(e.id);
   const [busy, setBusy] = useState(false);
@@ -79,13 +77,13 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
         copyText(bundleSource(credit, f, site.SITE_NAME, lang), "Code copied with credit");
         taken();
         if (POSTHOG_ENABLED) {
-          posthog?.capture("component_source_copied", { ...eventProps, copy_type: "source" });
+          posthog.capture("component_source_copied", { ...eventProps, copy_type: "source" });
         }
       });
     }
     copyText(e.install, "Install command copied");
     taken();
-    if (POSTHOG_ENABLED) posthog?.capture("component_install_copied", eventProps);
+    if (POSTHOG_ENABLED) posthog.capture("component_install_copied", eventProps);
   };
 
   const star = (
@@ -98,7 +96,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
       onClick={() => {
         const added = shortlist.toggle(e.id);
         if (POSTHOG_ENABLED) {
-          posthog?.capture(added ? "shortlist_item_added" : "shortlist_item_removed", eventProps);
+          posthog.capture(added ? "shortlist_item_added" : "shortlist_item_removed", eventProps);
         }
         toast(added ? "Shortlisted" : "Removed", "ok");
       }}
@@ -165,7 +163,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                     );
                     taken();
                     if (POSTHOG_ENABLED) {
-                      posthog?.capture("component_source_copied", {
+                      posthog.capture("component_source_copied", {
                         ...eventProps,
                         copy_type: "source",
                       });
@@ -187,7 +185,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                   copyText(forClaude(f), "Prompt copied for Claude");
                   taken();
                   if (POSTHOG_ENABLED) {
-                    posthog?.capture("component_source_copied", {
+                    posthog.capture("component_source_copied", {
                       ...eventProps,
                       copy_type: "agent_prompt",
                     });
@@ -208,8 +206,8 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
           copyText(mcpPrompt(e), "Agent prompt copied");
           taken();
           if (POSTHOG_ENABLED) {
-            posthog?.capture("component_mcp_prompt_copied", eventProps);
-            posthog?.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
+            posthog.capture("component_mcp_prompt_copied", eventProps);
+            posthog.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
           }
         }}
         data-tip="Paste into Claude Code, Cursor or any coding agent"

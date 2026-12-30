@@ -1,11 +1,10 @@
 import type { CompareEntry } from "@cc/core";
 import { cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { pictureOf } from "../lib/collage.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
@@ -22,7 +21,6 @@ export function PreviewCard({
   showLibrary?: boolean;
   eager?: boolean;
 }) {
-  const posthog = usePostHog();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -39,7 +37,7 @@ export function PreviewCard({
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 1800);
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "preview_card",
         lib: e.lib,
         item: e.item,

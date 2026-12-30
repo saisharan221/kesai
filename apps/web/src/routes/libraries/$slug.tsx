@@ -1,6 +1,5 @@
 import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
 import { Badge, button, card, chip, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -14,7 +13,7 @@ import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchLibraryDetail } from "../../lib/catalog.functions.ts";
 import type { LibraryDetail } from "../../lib/catalog.server.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
   canonicalUrl,
@@ -109,7 +108,6 @@ function LibraryDetailPage() {
 
 function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   const { library: l, previews, items, compareTypes } = detail;
-  const posthog = usePostHog();
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(promptTimer.current), []);
@@ -126,7 +124,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "library_page",
         lib: l.slug,
       });

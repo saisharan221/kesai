@@ -22,12 +22,11 @@ import {
   VIEW_WIDTH,
 } from "@cc/core";
 import { button, chip, chipCount, cn, Icon, toggle } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { Children, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { runsOff } from "../lib/collage.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
 import {
   heldMode,
@@ -777,7 +776,6 @@ function Tile({
   typeLabel,
   compact = false,
 }: TileProps) {
-  const posthog = usePostHog();
   const ref = useRef<HTMLLIElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -1002,7 +1000,7 @@ function Tile({
     if (!(await copyText(prompt, "Agent prompt copied"))) return;
     taken();
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "component_card",
         lib: e.lib,
         item: e.item,

@@ -1,8 +1,8 @@
 import { THEME_COLOR } from "@cc/ui";
 import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
 import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
-import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import type { PostHog } from "posthog-js";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
@@ -21,12 +21,7 @@ import {
   hasAnalyticsConsent,
 } from "../lib/consent.ts";
 import { isPlatformPath, type NavFlags } from "../lib/nav.ts";
-import {
-  onPostHogReady,
-  POSTHOG_OPTIONS,
-  POSTHOG_TOKEN,
-  syncPostHogConsent,
-} from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { registerWebMcpTools } from "../lib/webmcp.ts";
 import appCss from "../styles/app.css?url";
@@ -116,60 +111,54 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const { clerkPublishableKey } = Route.useLoaderData();
+  const clerkEnabled = Boolean(clerkPublishableKey);
   const app = (
-    <RootDocument clerkEnabled={Boolean(clerkPublishableKey)}>
-      <Outlet />
-    </RootDocument>
-  );
-  const appWithPostHog = POSTHOG_TOKEN ? (
-    <PostHogProvider apiKey={POSTHOG_TOKEN} options={POSTHOG_OPTIONS}>
-      <PostHogBridge clerkEnabled={Boolean(clerkPublishableKey)} />
-      {app}
-    </PostHogProvider>
-  ) : (
-    app
+    <>
+      {POSTHOG_ENABLED && <PostHogBridge clerkEnabled={clerkEnabled} />}
+      <RootDocument clerkEnabled={clerkEnabled}>
+        <Outlet />
+      </RootDocument>
+    </>
   );
 
   return clerkPublishableKey ? (
     <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
-      {appWithPostHog}
+      {app}
     </ClerkProvider>
   ) : (
-    appWithPostHog
+    app
   );
 }
 
+/** Tells PostHog what the visitor chose, and who they are once they have accepted and logged in. */
 function PostHogBridge({ clerkEnabled }: { clerkEnabled: boolean }) {
-  const posthog = usePostHog();
-  const [ready, setReady] = useState(false);
+  const [client, setClient] = useState<PostHog | null>(null);
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
 
   useEffect(() => {
-    setAnalyticsConsent(hasAnalyticsConsent());
-    const unsubscribeReady = onPostHogReady(() => {
-      setReady(true);
-    });
+    const apply = (allowed: boolean) => {
+      setAnalyticsConsent(allowed);
+      void posthog.applyConsent(allowed);
+    };
     const onConsentChange = (event: Event) => {
       const detail = (event as CustomEvent<ConsentRecord | undefined>).detail;
-      const allowed =
-        typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent();
-      setAnalyticsConsent(allowed);
-      if (posthog) syncPostHogConsent(posthog, allowed);
+      apply(typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent());
     };
+    const unsubscribeReady = posthog.onReady(setClient);
     window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    apply(hasAnalyticsConsent());
     return () => {
       unsubscribeReady();
       window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
     };
-  }, [posthog]);
+  }, []);
 
-  if (!ready || !clerkEnabled || !analyticsConsent) return null;
-  return <PostHogIdentity />;
+  if (!client || !clerkEnabled || !analyticsConsent) return null;
+  return <PostHogIdentity client={client} />;
 }
 
-function PostHogIdentity() {
+function PostHogIdentity({ client }: { client: PostHog }) {
   const { isLoaded, user } = useUser();
-  const posthog = usePostHog();
   const identifiedUserId = useRef<string | null>(null);
   const userId = user?.id;
   const email = user?.primaryEmailAddress?.emailAddress;
@@ -177,13 +166,13 @@ function PostHogIdentity() {
   const username = user?.username;
 
   useEffect(() => {
-    if (!isLoaded || !posthog || !hasAnalyticsConsent()) return;
+    if (!isLoaded || !hasAnalyticsConsent()) return;
 
     const resetPreservingConsent = () => {
-      posthog.reset();
+      client.reset();
       if (hasAnalyticsConsent()) {
         // `reset()` restores the default opted-out state under `opt_out_capturing_by_default`.
-        posthog.opt_in_capturing({ captureEventName: false });
+        client.opt_in_capturing({ captureEventName: false });
       }
     };
 
@@ -196,13 +185,13 @@ function PostHogIdentity() {
     if (identifiedUserId.current === userId) return;
     if (identifiedUserId.current) resetPreservingConsent();
 
-    posthog.identify(userId, {
+    client.identify(userId, {
       ...(email ? { email } : {}),
       ...(name ? { name } : {}),
       ...(username ? { username } : {}),
     });
     identifiedUserId.current = userId;
-  }, [email, isLoaded, name, posthog, userId, username]);
+  }, [client, email, isLoaded, name, userId, username]);
 
   return null;
 }

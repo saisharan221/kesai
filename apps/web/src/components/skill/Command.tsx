@@ -1,14 +1,12 @@
 // The page's one action: the command that adds the skill.
 import { button, cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { SKILL_COMMAND } from "../../content/skill-page.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { track } from "../../lib/track.ts";
 import { useCopied } from "../mcp-ui.ts";
 
 /** Copies the command and counts it, from wherever on the page it is asked for. */
 export function useSkillCommand() {
-  const posthog = usePostHog();
   const { copied, copy } = useCopied();
   return {
     copied: copied === "skill",
@@ -16,7 +14,7 @@ export function useSkillCommand() {
       copy("skill", SKILL_COMMAND, "Skill command copied");
       track("copy_skill", { placement: "skill" });
       if (POSTHOG_ENABLED) {
-        posthog?.capture("mcp_setup_copied", { surface: "skill", client: "skill" });
+        posthog.capture("mcp_setup_copied", { surface: "skill", client: "skill" });
       }
     },
   };

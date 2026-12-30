@@ -1,5 +1,4 @@
-import type { PostHogConfig } from "posthog-js";
-import { hasAnalyticsConsent } from "./consent.ts";
+import type { LogAttributes, PostHog, PostHogConfig, Properties } from "posthog-js";
 
 export interface PostHogConsentClient {
   has_opted_in_capturing: () => boolean;
@@ -41,21 +40,6 @@ export const POSTHOG_COOKIELESS_MODE = parseCookielessMode(
  */
 export const POSTHOG_CAMPAIGN_PARAMS = ["ref", "via", "source"];
 
-const readyListeners = new Set<() => void>();
-let postHogLoaded = false;
-
-/** Subscribe to PostHog client initialization so consent & identity never race `posthog.init()`. */
-export function onPostHogReady(listener: () => void): () => void {
-  if (postHogLoaded) {
-    listener();
-    return () => {};
-  }
-  readyListeners.add(listener);
-  return () => {
-    readyListeners.delete(listener);
-  };
-}
-
 /**
  * Sync PostHog capturing/persistence with Kesai's stored consent (`kesai-consent-v1`).
  * Never opts in until the visitor has explicitly accepted analytics.
@@ -91,10 +75,72 @@ export const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
     environment: import.meta.env.MODE,
   },
   tracing_headers: typeof window !== "undefined" ? [window.location.hostname] : [],
-  loaded: (ph) => {
-    postHogLoaded = true;
-    syncPostHogConsent(ph, hasAnalyticsConsent());
-    for (const listener of readyListeners) listener();
-    readyListeners.clear();
-  },
 };
+
+/**
+ * Starts PostHog only for visitors it may count. The library is large and counts nothing without
+ * consent, so it is downloaded once somebody accepts analytics (right away in cookieless mode).
+ * Until then the browser does not contact PostHog at all.
+ */
+export function createPostHog(
+  load: () => Promise<{ default: Pick<PostHog, "init"> }>,
+  token: string | undefined,
+  options: Partial<PostHogConfig> = POSTHOG_OPTIONS,
+) {
+  let client: PostHog | null = null;
+  let loading = false;
+  // The last choice is kept here as well: private browsing can refuse to store it.
+  let allowed = false;
+  // What a visitor does between accepting and PostHog's first moment.
+  let waiting: [event: string, properties?: Properties][] = [];
+  const listeners = new Set<(client: PostHog) => void>();
+  const mayCount = () => allowed || Boolean(options.cookieless_mode);
+
+  async function start(token: string): Promise<void> {
+    loading = true;
+    try {
+      const { default: library } = await load();
+      // They may have changed their mind while it was downloading.
+      if (!mayCount()) return;
+      client = library.init(token, options);
+      syncPostHogConsent(client, allowed);
+      for (const [event, properties] of waiting) client.capture(event, properties);
+      for (const listener of listeners) listener(client);
+      listeners.clear();
+    } catch {
+      // Blocked or offline. Nothing on the page depends on it.
+    } finally {
+      loading = false;
+      waiting = [];
+    }
+  }
+
+  return {
+    /** Call with the visitor's choice on every page load and whenever it changes. */
+    async applyConsent(next: boolean): Promise<void> {
+      allowed = next;
+      if (client) syncPostHogConsent(client, allowed);
+      else if (!mayCount()) waiting = [];
+      else if (token && !loading) await start(token);
+    },
+    /** Calls back with the running client, now or once it runs. */
+    onReady(listener: (client: PostHog) => void): () => void {
+      if (client) listener(client);
+      else listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    /** Counts an event. Does nothing for a visitor who has not accepted analytics. */
+    capture(event: string, properties?: Properties): void {
+      if (client) client.capture(event, properties);
+      else if (loading && mayCount()) waiting.push([event, properties]);
+    },
+    /** Writes a line to PostHog's logs, under the same rule. */
+    info(message: string, attributes?: LogAttributes): void {
+      client?.logger.info(message, attributes);
+    },
+  };
+}
+
+export const posthog = createPostHog(() => import("posthog-js"), POSTHOG_TOKEN);

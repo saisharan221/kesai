@@ -1,11 +1,10 @@
 // Where the page ends: the same dunes as the hero, now at night, and every agent Kesai works with,
 // each one click away. #mcp is linked from the header, the docs and the agent-readable files.
 import { button, cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import { type McpClientId, mcpClients } from "../../lib/mcp-clients.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { site } from "../../lib/site.ts";
 import { track } from "../../lib/track.ts";
 import { ClientMark } from "../ClientMark.tsx";
@@ -34,7 +33,6 @@ const LINK =
 
 export function Connect() {
   const uid = useId();
-  const posthog = usePostHog();
   const { copied, copy } = useCopied();
   const report = (id: McpClientId) => {
     if (id === "skill") track("copy_skill", { placement: "home_setup" });
@@ -44,7 +42,7 @@ export function Connect() {
         placement: "home_setup",
       });
     if (POSTHOG_ENABLED) {
-      posthog?.capture(id === "prompt" ? "agent_prompt_copied" : "mcp_setup_copied", {
+      posthog.capture(id === "prompt" ? "agent_prompt_copied" : "mcp_setup_copied", {
         surface: "home_setup",
         client: id,
       });

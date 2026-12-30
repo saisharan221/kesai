@@ -8,7 +8,6 @@ import {
   typeLabel,
 } from "@cc/core";
 import { avatar, button, chip, chipCount, cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import {
   createFileRoute,
   Link,
@@ -27,7 +26,7 @@ import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
 import { comparisonFacts, comparisonMetadata } from "../../lib/compare-metadata.ts";
 import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { preloadPreview } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
@@ -220,7 +219,6 @@ function CompareType() {
   const { page, dbConfigured, seenIn } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const posthog = usePostHog();
   const label = page?.label ?? typeLabel(type);
   const entries = page?.entries ?? [];
   const libCount = page?.libraryCount ?? 0;
@@ -240,7 +238,7 @@ function CompareType() {
     clearTimeout(promptTimer.current);
     promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "compare_page",
         component_type: type,
         library_count: libCount,

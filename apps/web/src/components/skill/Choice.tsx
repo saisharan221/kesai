@@ -2,10 +2,9 @@
 // brings, line by line, and under each column the way to add it.
 import { CHECK_COUNT, TELLS } from "@cc/core/design-playbook";
 import { button, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { useId } from "react";
 import { mcpClients } from "../../lib/mcp-clients.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { site } from "../../lib/site.ts";
 import { track } from "../../lib/track.ts";
 import { useCopied } from "../mcp-ui.ts";
@@ -34,7 +33,6 @@ function rows(parts: number): readonly Row[] {
 
 export function Choice({ parts }: { parts: number }) {
   const uid = useId();
-  const posthog = usePostHog();
   const skill = useSkillCommand();
   const { copied, copy } = useCopied();
   return (
@@ -87,7 +85,7 @@ export function Choice({ parts }: { parts: number }) {
             copy("both", both.code, both.toast);
             track("copy_mcp", { client: "onboarding_prompt", placement: "skill" });
             if (POSTHOG_ENABLED) {
-              posthog?.capture("agent_prompt_copied", { surface: "skill", client: "prompt" });
+              posthog.capture("agent_prompt_copied", { surface: "skill", client: "prompt" });
             }
           }}
         >
