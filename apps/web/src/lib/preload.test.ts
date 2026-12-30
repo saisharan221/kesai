@@ -24,7 +24,7 @@ describe("preloading what a page opens on", () => {
   });
 
   it("names screens that exist, in both themes and for a phone", () => {
-    const opening = ["/media/run/built", SKILL_RESULTS[0]?.picture ?? ""];
+    const opening = ["/media/run/built", "/media/stage/hole", SKILL_RESULTS[0]?.picture ?? ""];
     const links = [
       ...opening.flatMap(preloadScreen),
       ...preloadPhone("/media/home/opening", "47.99rem"),

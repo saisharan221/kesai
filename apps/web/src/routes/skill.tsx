@@ -29,6 +29,7 @@ export const Route = createFileRoute("/skill")({
         ...meta.links,
         { rel: "stylesheet", href: skillStylesheet },
         ...preloadScreen(SKILL_RESULTS[0]?.picture ?? ""),
+        ...preloadScreen("/media/stage/hole"),
       ],
       scripts: [
         jsonLdScript([

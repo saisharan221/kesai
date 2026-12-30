@@ -33,6 +33,7 @@ export const Route = createFileRoute("/design")({
         ...meta.links,
         { rel: "stylesheet", href: runStylesheet },
         ...preloadScreen("/media/run/built"),
+        ...preloadScreen("/media/stage/hole"),
       ],
       scripts: [
         jsonLdScript([
