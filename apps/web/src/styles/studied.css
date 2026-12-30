@@ -118,6 +118,11 @@
   .world:not([data-world="still"]) .studied-pictures {
     display: none;
   }
+  @media (scripting: none) {
+    .world:not([data-world="still"]) .studied-pictures {
+      display: block;
+    }
+  }
   /* Beside the next screen in the distance. */
   .studied-head .section-lede {
     max-width: 23rem;

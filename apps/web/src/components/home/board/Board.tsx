@@ -200,6 +200,7 @@ export function Board() {
       <div
         ref={stage}
         className="board-stage"
+        data-near={near || undefined}
         // What it plays by itself is not for a screen reader to call out.
         aria-hidden={playing || undefined}
         onPointerEnter={playing ? use : undefined}

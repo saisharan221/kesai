@@ -86,6 +86,16 @@
 .apart-paper {
   font-family: var(--font-sans);
 }
+/* The finished part's picture, where no script tells the drawing to get it (sheets.tsx). */
+@media (scripting: none) {
+  .apart-sheet[data-n="0"]::after {
+    content: "";
+    position: absolute;
+    inset: 164.5px 165.5px 166px;
+    border-radius: 7px;
+    background: url("/media/home/part-dark.webp") 0 0 / 100% 100%;
+  }
+}
 .apart-stage[data-at="apart"] .apart-shade {
   opacity: 0.6;
 }

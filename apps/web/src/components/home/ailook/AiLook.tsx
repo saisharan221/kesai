@@ -6,6 +6,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { reduceMotion } from "../../../lib/motion.ts";
+import { track } from "../../../lib/track.ts";
 import { useOnceSeen } from "../../useOnceSeen.ts";
 import { flight, scrapsOf } from "./flight.ts";
 import { HABITS, type Habit, TELL_COUNT } from "./habits.ts";
@@ -28,6 +29,11 @@ export function AiLook() {
 
   const stop = () => {
     for (const t of timers.current.splice(0)) window.clearTimeout(t);
+  };
+  const use = () => {
+    if (touched.current) return;
+    touched.current = true;
+    track("try_screen", { screen: "ai_look" });
   };
   useEffect(() => stop, []);
 
@@ -94,7 +100,7 @@ export function AiLook() {
                   aria-checked={on.has(id)}
                   className="ailook-switch"
                   onClick={() => {
-                    touched.current = true;
+                    use();
                     stop();
                     set(id, !now.current.has(id));
                   }}
@@ -121,7 +127,7 @@ export function AiLook() {
             type="button"
             className={button("primary", "md", "min-w-32")}
             onClick={() => {
-              touched.current = true;
+              use();
               setAll(on.size === 0, PACE.asked);
             }}
           >

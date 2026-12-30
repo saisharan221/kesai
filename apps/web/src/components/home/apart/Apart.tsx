@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { reduceMotion } from "../../../lib/motion.ts";
-import { useOnScreen } from "../examples/useOnScreen.ts";
+import { useNear, useOnScreen } from "../examples/useOnScreen.ts";
 import { OUTLINES, SHEET } from "./outlines.ts";
 import {
   Code,
@@ -28,7 +28,7 @@ import {
 interface Layer {
   name: string;
   lesson: string;
-  Drawing: ComponentType;
+  Drawing: ComponentType<{ near: boolean }>;
   Under?: ComponentType;
   Over?: ComponentType;
 }
@@ -72,6 +72,7 @@ const TOUR = [
 export function Apart() {
   const stage = useRef<HTMLDivElement>(null);
   const seen = useOnScreen(stage, 0.55);
+  const near = useNear(stage);
   const [picked, setPicked] = useState<number>();
   // Without a script, or for someone who asked for less motion, it is apart from the start.
   const [stop, setStop] = useState(TOUR.length - 1);
@@ -121,7 +122,7 @@ export function Apart() {
                 style={{ "--i": i } as CSSProperties}
               >
                 <Sheet n={i} under={Under && <Under />} over={Over && <Over />}>
-                  <Drawing />
+                  <Drawing near={near} />
                 </Sheet>
               </div>
             ))}

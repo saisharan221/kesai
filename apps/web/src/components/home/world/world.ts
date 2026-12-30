@@ -74,6 +74,9 @@ const LENS = { hover: 26, from: 150, stiff: 120, damp: 17, near: 150 };
 const SWAY = { turn: 0.045, tilt: 0.03 };
 /** How long the page takes to open (ms). */
 const OPENS = 1900;
+/** The paper's edges move a little, as water does. When nobody has done anything for this long, that
+    comes to rest and the computer with it: nothing is drawn until somebody does (ms). */
+const REST = { after: 12_000, takes: 3_000 };
 
 type Theme = "dark" | "light";
 const theme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
@@ -326,14 +329,16 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   if (opt.still !== undefined) return { go: () => {}, read: () => {}, stop: () => {} };
 
   // ---------- The flight ----------
-  let busyUntil = 0;
+  let busyUntil = performance.now();
   const busy = (ms: number) => {
     busyUntil = Math.max(busyUntil, performance.now() + ms);
   };
   const step = (dt: number) => {
     if (shown === undefined) return;
+    const idle = performance.now() - busyUntil - REST.after;
+    if (idle > REST.takes) return;
     const s = dt / 1000;
-    clock += s;
+    clock += s * (1 - smooth(within(idle / REST.takes)));
     open = Math.min(1, open + dt / OPENS);
     const to = PLATES[going] ?? start;
     // A spring that arrives without swinging past it, so another choice can come in mid-flight.

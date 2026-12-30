@@ -1,6 +1,7 @@
-// What an agent makes with Kesai, shown on three companies that don't exist: pick one, and it is
+// What an agent makes with Kesai, shown on two companies that don't exist: pick one, and it is
 // asked again and builds that one while you watch.
-import { lazy, Suspense, useId, useState } from "react";
+import { lazy, Suspense, useId, useRef, useState } from "react";
+import { track } from "../../../lib/track.ts";
 import { tabKeys } from "../../mcp-ui.ts";
 import { useWorld } from "../world/World.tsx";
 import { Deckle } from "./deckle/Deckle.tsx";
@@ -21,13 +22,19 @@ export function Examples() {
   const [id, setId] = useState<Id>("deckle");
   const [take, setTake] = useState(0);
   const { App } = EXAMPLES.find((e) => e.id === id) ?? EXAMPLES[0];
+  const used = useRef(false);
+  const use = () => {
+    if (used.current) return;
+    used.current = true;
+    track("try_screen", { screen: "example" });
+  };
   const again = () => setTake((n) => n + 1);
   const pick = (next: Id) => {
     setId(next);
     again();
   };
   return (
-    <div className="ex">
+    <div className="ex" onClickCapture={use}>
       <div className="ex-head">
         <div
           role="tablist"

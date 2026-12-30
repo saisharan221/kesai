@@ -82,6 +82,7 @@ export function Sheet({
             {places.map((p) => (
               <img
                 key={p.x * 100 + p.y}
+                loading="lazy"
                 src={`/media/home/prints/${p.print}.webp`}
                 alt=""
                 style={p.style}

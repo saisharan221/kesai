@@ -23,6 +23,18 @@
   position: relative;
   margin-top: 1.5rem;
 }
+/* The picture of the trays is a large one, so it waits until the board is near. */
+.board-stage[data-near] {
+  --trays: url("/media/home/trays-dark.webp");
+}
+:root[data-theme="light"] .board-stage[data-near] {
+  --trays: url("/media/home/trays-light.webp");
+}
+@media (scripting: none) {
+  .board-stage {
+    --trays: url("/media/home/trays-dark.webp");
+  }
+}
 /* A window that is touched has no keys but the ones on the page. */
 .board-touch {
   display: none;
@@ -91,8 +103,8 @@
   z-index: -1;
   inset: calc(var(--unit) * -4);
   background:
-    url("/media/home/trays-dark.webp") calc(var(--unit) * var(--n, 0) * -356) 0 /
-    calc(var(--unit) * 1768) calc(var(--unit) * 584) no-repeat;
+    var(--trays, none) calc(var(--unit) * var(--n, 0) * -356) 0 / calc(var(--unit) * 1768)
+    calc(var(--unit) * 584) no-repeat;
 }
 .board .kkb-col:nth-of-type(2) {
   --n: 1;
@@ -433,9 +445,6 @@
   --kkb-medium: oklch(0.7 0.15 76);
   --kkb-low: oklch(0.6 0.13 250);
   --kkb-unlit: oklch(0.2 0.02 264 / 0.16);
-}
-:root[data-theme="light"] .board .kkb-col::before {
-  background-image: url("/media/home/trays-light.webp");
 }
 :root[data-theme="light"] .board :is(.kkb-card[data-picked], .kkb-drop) {
   box-shadow: inset 2px 4px 7px rgb(30 58 140 / 0.16);

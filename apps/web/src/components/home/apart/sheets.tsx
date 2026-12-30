@@ -78,14 +78,15 @@ export function Sheet({ n, under, over, children }: SheetProps) {
 }
 
 /* ---------- The finished part ---------- */
-export function Finished() {
+/** A drawing can't wait for its picture by itself, so it only names one once the section is near. */
+export function Finished({ near }: { near: boolean }) {
   return (
     <>
       {(["dark", "light"] as const).map((theme) => (
         <image
           key={theme}
           className={`only-${theme}`}
-          href={`/media/home/part-${theme}.webp`}
+          href={near ? `/media/home/part-${theme}.webp` : undefined}
           x={9.5}
           y={9}
           width={749}

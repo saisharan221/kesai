@@ -16,7 +16,7 @@ export function Slip({ order, state, onPack }: { order: Order; state: State; onP
     <section aria-label="Packing slip" className="dk-part dk-slip ex-part" data-lands={2}>
       <div className="dk-art" key={order.id} data-pile={pile.length}>
         {pile.map((p) => (
-          <img key={p.x} src={`/media/home/prints/${p.print}.webp`} alt="" />
+          <img key={p.x} loading="lazy" src={`/media/home/prints/${p.print}.webp`} alt="" />
         ))}
       </div>
       <div className="dk-about">

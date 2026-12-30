@@ -2,7 +2,7 @@
 // to one of three real screens. Picking another flies there, and a lens lies on what the agent took
 // from it. Once the section is in view it calls at all three by itself, until the visitor picks one.
 import { useEffect, useState } from "react";
-import { useOnScreen } from "./examples/useOnScreen.ts";
+import { useNear, useOnScreen } from "./examples/useOnScreen.ts";
 import { STUDIES } from "./studies.ts";
 import { useWorld } from "./world/World.tsx";
 
@@ -12,6 +12,7 @@ const STAYS = 5200;
 export function Studied() {
   const { stage, state, go } = useWorld();
   const seen = useOnScreen(stage, 0.7);
+  const near = useNear(stage);
   const [at, setAt] = useState(0);
   const [touring, setTouring] = useState(true);
   const last = at === STUDIES.length - 1;
@@ -38,7 +39,7 @@ export function Studied() {
           </p>
         </div>
         <div ref={stage} className="studied-stage">
-          <Pictures at={at} />
+          <Pictures at={at} all={near} />
         </div>
         <ul className="studied-list">
           {STUDIES.map((s, i) => (
@@ -69,11 +70,12 @@ export function Studied() {
   );
 }
 
-/** What the camera would see, where it doesn't fly (scripts/world-pictures.ts). */
-function Pictures({ at }: { at: number }) {
+/** What the camera would see, where it doesn't fly (scripts/world-pictures.ts). The first one will
+    do until the section is near. */
+function Pictures({ at, all }: { at: number; all: boolean }) {
   return (
     <div className="studied-pictures">
-      {STUDIES.map((s, i) => (
+      {STUDIES.slice(0, all ? undefined : 1).map((s, i) => (
         <div key={s.id} data-on={i === at || undefined}>
           {(["dark", "light"] as const).map((theme) => (
             <picture key={theme} className={`only-${theme}`}>

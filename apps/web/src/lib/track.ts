@@ -15,9 +15,7 @@ export type TrackEvent =
 /** Where on the site it happened, so the pages and sections can be compared. */
 export type Placement =
   | "home_hero"
-  | "home_stage"
   | "home_setup"
-  | "home_closing"
   | "design"
   | "skill"
   | "docs"

@@ -43,6 +43,7 @@ export function Orders({
                 onClick={() => onChoose(order.id)}
               >
                 <img
+                  loading="lazy"
                   src={`/media/home/prints/${items[0]?.print}.webp`}
                   alt=""
                   width={36}
