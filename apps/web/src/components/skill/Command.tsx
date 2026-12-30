@@ -20,13 +20,18 @@ export function useSkillCommand() {
   };
 }
 
+/** The one long word of the command may only break here, after its slash. */
+const BREAK = SKILL_COMMAND.indexOf("/") + 1;
+
 export function Command({ className }: { className?: string }) {
   const { copied, copy } = useSkillCommand();
   return (
     <div className={cn("min-w-0", className)}>
       <div className="flex min-h-14 items-center gap-3 rounded-[1.75rem] bg-surface-2 py-1.5 pr-2 pl-6">
         <code className="min-w-0 flex-1 font-mono text-meta text-fg [overflow-wrap:anywhere]">
-          {SKILL_COMMAND}
+          {SKILL_COMMAND.slice(0, BREAK)}
+          <wbr />
+          {SKILL_COMMAND.slice(BREAK)}
         </code>
         <button
           type="button"

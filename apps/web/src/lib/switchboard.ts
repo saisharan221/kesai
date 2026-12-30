@@ -50,8 +50,10 @@ export function boardSize(words: readonly string[]): { cols: number; rows: numbe
 
 /** Split a camel-cased name into one word per line ("CompareComponents" → two lines). */
 export function wordmarkLines(name: string): string[] {
+  // Not split with a look-behind: Safari before 16.4 can't read one, and stops at the whole file.
   return name
-    .split(/(?<=[a-z])(?=[A-Z])|\s+/)
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .split(/\s+/)
     .map((w) => w.replace(/[^A-Za-z]/g, ""))
     .filter(Boolean);
 }

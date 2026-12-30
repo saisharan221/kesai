@@ -50,8 +50,10 @@
 .apart-stage[data-at="4"] .apart-pile {
   --look: 4;
 }
+/* The order says the same as the depth: Safari draws by it wherever it leaves the depth out. */
 .apart-sheet {
   position: absolute;
+  z-index: calc(5 - var(--i));
   inset: 0;
   transform: translate3d(0, 0, calc((var(--look) - var(--i)) * var(--gap))) rotateX(0deg)
     rotateZ(0deg);
