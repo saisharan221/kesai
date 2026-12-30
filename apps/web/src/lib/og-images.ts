@@ -2,6 +2,6 @@
 // Each path carries a content hash so share sites fetch the new card after a change.
 export const OG_IMAGES = {
   main: "/og.png?v=56da039a37",
-  design: "/og-design.png?v=07e3be4ead",
+  design: "/og-design.png?v=a1f72663d4",
   tells: "/og-tells.png?v=add068a24c",
 } as const;

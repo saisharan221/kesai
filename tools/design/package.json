@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "mcp": "bun run src/mcp.ts",
     "publish-builds": "bun run src/publish-builds.ts",
+    "proof": "bun run src/proof.ts",
     "judge-set": "bun run src/judge-set.ts",
     "human-set": "bun run src/human-set.ts",
     "skill:build": "bun run src/skill-references.ts",

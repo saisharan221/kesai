@@ -1,0 +1,92 @@
+/* /design. Linked by that route only. Two things live here: the before/after split in the hero and
+   the blue pencil that circles tells (in the hero and in the game). Colours are the site's tokens;
+   the pencil is the accent. */
+
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 54.5%;
+}
+
+/* The split is one number. Wide screens cut left to right; phones cut top to bottom, so each build
+   keeps its full width there. */
+.proof {
+  --split: 46%;
+  --stage-h: calc(100vw * 680 / 390);
+}
+.proof-after {
+  clip-path: inset(var(--split) 0 0 0);
+}
+.proof-line {
+  top: var(--split);
+  left: 0;
+  right: 0;
+}
+@media (min-width: 40rem) {
+  .proof {
+    --split: 54.5%;
+    --stage-h: clamp(32rem, 54vw, 64rem);
+    --shot-w: 116%;
+  }
+  .proof-after {
+    clip-path: inset(0 0 0 var(--split));
+  }
+  .proof-line {
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    right: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .proof {
+    --shot-w: 100%;
+  }
+}
+
+.pencil {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On load: the whole AI build, its tells circled one by one, then the line sweeps across to the
+   With Kesai build. CSS only, so it plays before the page hydrates; it stops the moment someone
+   takes the handle. Without motion the page starts at the end state. */
+@media (prefers-reduced-motion: no-preference) {
+  .proof:not([data-held]) {
+    animation: proof-sweep 1.4s cubic-bezier(0.7, 0, 0.2, 1) 2.1s backwards;
+  }
+  .pencil[data-draw] {
+    stroke-dasharray: 1;
+    animation: pencil-draw 0.5s cubic-bezier(0.3, 0, 0.3, 1) backwards;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.32s);
+  }
+  .pencil-note {
+    animation: fade-in 0.25s ease-out backwards;
+    animation-delay: calc(0.65s + var(--i, 0) * 0.32s);
+  }
+  .tell-miss {
+    animation: tell-miss 0.35s ease-out;
+  }
+}
+@keyframes proof-sweep {
+  from {
+    --split: 100%;
+  }
+}
+@keyframes pencil-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes tell-miss {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}

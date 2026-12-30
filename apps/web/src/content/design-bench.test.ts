@@ -2,12 +2,14 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { TELLS } from "@cc/core/design-playbook";
+import { DECOYS, SPECIMEN_HTML, SPOTS } from "../components/design/spot-specimen.ts";
 import {
   BENCH,
   benchShot,
-  benchShotPhone,
   buildSrc,
-  PALETTE_DEMO,
+  PROOF,
+  PROOF_BUILDS,
+  PROOF_SHOTS,
   SPECIMENS,
 } from "./design-bench.ts";
 
@@ -39,7 +41,7 @@ describe("/design content", () => {
   test("every screenshot and specimen ships with the page", () => {
     for (const b of BENCH)
       for (const arm of ["baseline", "kesai"] as const)
-        for (const shot of [benchShot(b.id, arm), benchShotPhone(b.id, arm), buildSrc(b.id, arm)])
+        for (const shot of [benchShot(b.id, arm), buildSrc(b.id, arm)])
           expect(existsSync(join(PUBLIC, shot))).toBe(true);
     for (const s of Object.values(SPECIMENS)) expect(existsSync(join(PUBLIC, s.src))).toBe(true);
   });
@@ -52,13 +54,42 @@ describe("/design content", () => {
     }
   });
 
-  test("the palette demo ships, loads nothing remote and only takes known palettes from its parent", () => {
-    const html = readFileSync(join(PUBLIC, PALETTE_DEMO.src), "utf8");
-    expect(html).not.toMatch(/(?:src|href)="https?:\/\//);
-    expect(html).not.toContain("fonts.googleapis.com");
-    expect(html).toContain("e.source===parent");
-    for (const p of PALETTE_DEMO.palettes) expect(html).toContain(`"${p.id}":"${p.swatch}"`);
-    for (const f of Object.values(PALETTE_DEMO.poster))
-      expect(existsSync(join(PUBLIC, f))).toBe(true);
+  test("the hero's With Kesai build is the agent's file, changed only in how fonts load", () => {
+    const run = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-04-v8/kesai");
+    const href = PROOF_BUILDS[1].href;
+    const published = readFileSync(join(PUBLIC, href), "utf8");
+    const original = readFileSync(join(run, "dashboard-soft.html"), "utf8");
+    const plain = (html: string) =>
+      html
+        .replace(/<style data-fonts="[^"]*">[\s\S]*?<\/style>\n/, "")
+        .replace(
+          /<link\b[^>]*\bhref="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\s*/g,
+          "",
+        );
+    expect(published).not.toContain("fonts.googleapis.com");
+    expect(plain(published)).toBe(plain(original));
+  });
+
+  test("the hero circles only what the checker flagged, and its files ship", () => {
+    const flagged = new Set([...PROOF.promptOnly.fails, ...PROOF.promptOnly.warns]);
+    for (const view of [PROOF.marks.desktop, PROOF.marks.phone]) {
+      expect(view.length).toBeGreaterThan(0);
+      for (const m of view) expect(flagged.has(m.check)).toBe(true);
+    }
+    for (const shots of Object.values(PROOF_SHOTS))
+      for (const f of Object.values(shots)) expect(existsSync(join(PUBLIC, f))).toBe(true);
+    for (const b of PROOF_BUILDS) expect(existsSync(join(PUBLIC, b.href))).toBe(true);
+  });
+
+  test("the game hides real tells once each, and every spot is named without its answer", () => {
+    const names = new Map(TELLS.map((t) => [t.id, t.name.toLowerCase()]));
+    const drawn = [...SPECIMEN_HTML.matchAll(/data-t="([^"]+)"/g)].map((m) => m[1] ?? "");
+    const decoys = [...SPECIMEN_HTML.matchAll(/data-ok="([^"]+)"/g)].map((m) => m[1] ?? "");
+    expect(drawn.sort()).toEqual(Object.keys(SPOTS).sort());
+    expect(decoys.sort()).toEqual(Object.keys(DECOYS).sort());
+    for (const [id, label] of Object.entries(SPOTS)) {
+      expect(names.has(id)).toBe(true);
+      expect(label.toLowerCase()).not.toContain(names.get(id) ?? "");
+    }
   });
 });

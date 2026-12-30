@@ -1,0 +1,77 @@
+{
+  "checkedOn": "2026-12-30",
+  "playbook": "2026-12-08.v3.13",
+  "promptOnly": {
+    "fails": ["accent-stripe", "type-scale", "min-text-size", "contrast", "targets", "label-gap"],
+    "warns": [
+      "primary-action",
+      "eyebrow",
+      "explainers",
+      "subtitle-stack",
+      "gradient-text",
+      "spacing-scale",
+      "tasteful-default",
+      "type-details",
+      "clipping",
+      "entity-marks"
+    ]
+  },
+  "withKesai": {
+    "fails": [],
+    "warns": ["spacing-scale", "heading-breaks"]
+  },
+  "marks": {
+    "desktop": [
+      {
+        "id": "eyebrow",
+        "check": "eyebrow",
+        "fontSize": 11,
+        "lines": [[150, 28, 284, 14]]
+      },
+      {
+        "id": "accent-word",
+        "check": "gradient-text",
+        "fontSize": 40,
+        "lines": [[488, 47, 96, 49]]
+      },
+      {
+        "id": "small-label",
+        "check": "min-text-size",
+        "fontSize": 11,
+        "lines": [[435, 178, 161, 14]]
+      },
+      {
+        "id": "explainer",
+        "check": "explainers",
+        "fontSize": 13.5,
+        "lines": [[150, 352, 480, 18], [150, 373, 76, 18]]
+      }
+    ],
+    "phone": [
+      {
+        "id": "eyebrow",
+        "check": "eyebrow",
+        "fontSize": 11,
+        "lines": [[16, 20, 284, 14]]
+      },
+      {
+        "id": "accent-word",
+        "check": "gradient-text",
+        "fontSize": 26,
+        "lines": [[240, 40, 64, 32]]
+      },
+      {
+        "id": "small-label",
+        "check": "min-text-size",
+        "fontSize": 11,
+        "lines": [[199, 188, 161, 14]]
+      },
+      {
+        "id": "explainer",
+        "check": "explainers",
+        "fontSize": 13.5,
+        "lines": [[16, 473, 353, 18], [16, 493, 203, 18]]
+      }
+    ]
+  }
+}

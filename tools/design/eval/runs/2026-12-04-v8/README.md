@@ -10,17 +10,9 @@ One With Kesai build, used to test playbook v3.5. It isn't part of any blind vot
 
 `kesai/dashboard-soft.html` is the agent's file as written.
 
-## On /design: one build, any palette
+## On /design: the With Kesai side of the first screen
 
-`apps/web/public/media/design/builds/palette/dashboard.html` is this build, changed by us in exactly
-four ways:
-
-1. **Fonts:** inlined, as for every live build.
-2. **Colours:** every colour value, plus the few hard-coded blues in its markup and scripts, moved
-   into CSS variables. There are five palettes (tangerine, ink, Kesai cobalt, berry and the agent's
-   periwinkle), with tangerine shown first.
-3. **Chart:** it reads its colours from those variables, so it redraws in the chosen palette.
-4. **Palette messages:** a small listener takes the palette chosen on /design, only from its parent
-   page and only by name from the list.
-
-Layout, type, copy and data are unchanged.
+`bun run publish-builds` copies this file to `apps/web/public/media/design/builds/2026-12-04-v8/` with
+its fonts inlined and nothing else changed. `bun run proof` scores it with the current checker, beside
+the prompt-only dashboard from `../2026-12-04`, and takes the screenshots. The page says that this
+build got the extra line of direction above.
