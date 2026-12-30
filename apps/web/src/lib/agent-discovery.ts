@@ -22,6 +22,8 @@ export interface AgentDiscoverySite {
   mcpUrl: string;
   /** Clerk OAuth 2.1 / OIDC issuer origin (e.g. `https://clerk.kesai.dev`), when Clerk auth is enabled. */
   clerkIssuer?: string | null;
+  /** True only when `MCP_AUTH_MODE=required` is explicitly set (defaults to zero-auth optional OAuth). */
+  mcpAuthRequired?: boolean;
 }
 
 export interface AgentSearchHit {
@@ -103,7 +105,9 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "## Connect the Remote MCP Server",
     "",
     site.clerkIssuer
-      ? `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see \`${base}/auth.md\`).`
+      ? site.mcpAuthRequired
+        ? `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see \`${base}/auth.md\`).`
+        : `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP, works immediately with zero sign-in; optional free Clerk OAuth 2.1 raises rate limits and unlocks audit uploads — see \`${base}/auth.md\`).`
       : `Endpoint: \`${mcpUrl}\` (stateless Streamable HTTP).`,
     "",
     "```bash",
@@ -124,8 +128,8 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `find_references`: Find curated real-product reference screens and landing-page sections by pattern, mode, theme, density, or section kind with inline preview images, measured specs, and matched components.",
     `- \`find_sections\`: Search ${SECTIONS.length} curated landing-page sections from real open-source homepages (heroes, bentos, features, code showcases, interactive demos, testimonials, FAQ, CTA, footers) with inline preview thumbnails.`,
     "- `get_section`: Fetch full rebuild details for one curated section: technique, why it works, measured specs, pinned GitHub source lines, brand-strip rules, inline preview, and cleaned React source when available.",
-    "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
-    '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
+    "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); returns inline audit commands for zero-auth callers and also mints a scoped 8h `kdu_...` upload token for signed-in callers. Call before building or redesigning UI.",
+    '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON for zero-auth callers, or ephemeral `auditId` for signed-in uploads) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across signed-in rounds to track progress.',
     "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
     "",
     "## Workflow",
@@ -133,7 +137,7 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "1. Call `compare_components` (or `search_components` with natural-language queries) to inspect measured bundle cost, underlying primitive, and static `imageLight` / `imageDark` previews on `previews.kesai.dev` directly without headless rendering.",
     "2. Prefer real library components (`isDemo: false`) over demo wrappers when comparing bundle sizes.",
     '3. Call `get_component_source` with `format: "files"` (or `summaryOnly` / `file` / `files` / `maxChars` for large bundles), review `lintClean` / `lintNotes`, and preserve the licence and attribution header.',
-    "4. Building a screen? Call `get_design_playbook` first (which returns a scoped `kdu_...` upload token), run `run.mjs --theme both --upload --token <kdu_...>`, and finish with `check_design` on the returned `auditId`.",
+    "4. Building a screen? Call `get_design_playbook` first. For zero-auth sessions, run `run.mjs --theme both --json` and pass the returned JSON strings inline as `audits` to `check_design`. For signed-in OAuth sessions, pass `--upload --token <kdu_...>` (minted by `get_design_playbook`) and finish with `check_design` on the returned `auditId`.",
     "",
     "## HTTP Endpoints",
     "",
@@ -388,7 +392,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "get_design_playbook",
       description:
-        "Playbook v3.12 (kesai-audit/13) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, and an auto-minted scoped 2h kdu_ upload token for zero-401 audit uploads.",
+        "Playbook v3.12 (kesai-audit/13) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, inline zero-auth audit instructions, and an 8h kdu_ upload token for signed-in callers.",
     },
     {
       name: "check_design",
@@ -421,7 +425,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     get_section:
       "Fetch rebuild details, measured specs, pinned source lines, and cleaned code for one section.",
     get_design_playbook:
-      "Get Playbook v3.12 specs, checks, and a scoped 2h upload token before building UI.",
+      "Get Playbook v3.12 specs, checks, inline audit flow, and an 8h upload token when signed in.",
     check_design:
       "Audit a page (kesai-audit/13 or auditId) for slop, visual-appeal, specs.shape, and rounds.",
     send_feedback: "Send tool friction, bug reports, or missing-capability feedback to Kesai.",
@@ -451,7 +455,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     remotes: [{ type: "streamable-http", url: site.mcpUrl }],
     authentication: issuer
       ? {
-          required: true,
+          required: Boolean(site.mcpAuthRequired),
+          ...(site.mcpAuthRequired ? {} : { optional: true }),
           type: "oauth2",
           authorizationServers: [issuer],
           protectedResourceMetadata: `${mcpOrigin}/.well-known/oauth-protected-resource`,
@@ -656,7 +661,9 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     "## Access Model",
     "",
     `- **Public web catalog (${base}):** Free to browse and search with no account required.`,
-    `- **Remote MCP server (${site.mcpUrl}):** Supports **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) as well as interactive **OAuth 2.1** sign-in for human IDE clients.`,
+    site.mcpAuthRequired
+      ? `- **Remote MCP server (${site.mcpUrl}):** Supports **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) as well as interactive **OAuth 2.1** sign-in for human IDE clients.`
+      : `- **Remote MCP server (${site.mcpUrl}):** Works immediately with **zero sign-in required** for all read-only tools and inline \`check_design\` audits (30 req/min per IP). Optional **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) or interactive **OAuth 2.1** sign-in raises rate limits to 120 req/min and unlocks hosted \`POST ${mcpOrigin}/design/audits\` uploads and server-side \`sessionId\` persistence.`,
     "",
     "## Step 1 — Discover",
     "",
@@ -723,9 +730,11 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     "",
     ...(clerk
       ? [
-          "## Interactive IDE / MCP Clients (Clerk OAuth 2.1)",
+          "## Interactive IDE / MCP Clients (Optional Clerk OAuth 2.1)",
           "",
-          `MCP clients with browser OAuth support (Claude Code, Cursor, VS Code, Codex) automatically discover \`${mcpOrigin}/.well-known/oauth-protected-resource\`, open Clerk sign-in/sign-up with PKCE (\`S256\`), and attach the resulting Bearer token:`,
+          site.mcpAuthRequired
+            ? `MCP clients with browser OAuth support (Claude Code, Cursor, VS Code, Codex) automatically discover \`${mcpOrigin}/.well-known/oauth-protected-resource\`, open Clerk sign-in/sign-up with PKCE (\`S256\`), and attach the resulting Bearer token:`
+            : `MCP clients (Claude Code, Cursor, VS Code, Codex) connect immediately without signing in. When you want higher rate limits (120 req/min) or hosted audit uploads, clients with OAuth 2.1 support can authenticate via \`${mcpOrigin}/.well-known/oauth-protected-resource\` using PKCE (\`S256\`):`,
           "",
           "```bash",
           `claude mcp add --transport http -s user kesai ${site.mcpUrl}`,
@@ -735,16 +744,20 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
           "",
         ]
       : []),
-    "## Zero-Token Audit Runner",
+    "## Local DOM Audit Runner (`kesai-audit/13`, Playbook v3.12)",
     "",
-    "Run the local DOM audit runner (`kesai-audit/13`, Playbook v3.12) without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
+    "Run the local DOM audit runner without sending source code or screenshots off your machine. Zero-auth sessions pass the runner's compact JSON strings inline to `check_design`; signed-in sessions can also upload compact metrics to receive a short `auditId`.",
     "",
-    `- **Zero-401 OAuth MCP uploads (\`kdu_...\`):** \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 2-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients (Claude Code, Cursor, VS Code, Codex) can upload audits without exporting credentials.`,
-    "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
+    "- **Zero-auth inline mode (default, no sign-in required):** Run `run.mjs <url> --theme both --json` (without `--upload`) and pass the resulting JSON strings inline as `audits` to `check_design`.",
+    `- **Signed-in OAuth MCP uploads (\`kdu_...\`):** When authenticated, \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 8-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients can upload audits without exporting credentials.`,
+    "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate hosted uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
     "- **Automatic browser fallback:** `run.mjs` and `@kesai/audit` automatically fall back to cached Playwright Chromium builds or installed system Chrome, Chromium, or Edge channels (`--browser-path` / `--channel` optional) when the pinned Chromium revision is not installed.",
     "",
     "```bash",
-    "# OAuth MCP clients — pass the scoped kdu_... upload token from get_design_playbook",
+    "# Zero-auth default — run locally and pass the compact JSON strings inline to check_design({ audits })",
+    `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --theme both --json`,
+    "",
+    "# Signed-in OAuth MCP clients — pass the scoped 8h kdu_... upload token from get_design_playbook",
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --theme both --upload --token <kdu_...>`,
     "",
     "# Headless CLI / agents with KESAI_TOKEN (ksm_...)",
@@ -752,13 +765,13 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
     "```",
     "",
-    'Pass the returned `auditId` to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
+    'Pass inline `audits` (zero-auth) or the returned `auditId` (signed-in) to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Signed-in Round 1 calls also return a `sessionId` for multi-round progression tracking.',
     "",
     "## Data & Privacy",
     "",
     "- **Stays on your machine:** Source code, screenshots, assets, and full local DOM/HTML never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
     `- **Reaches \`${mcpOrigin}\`:** Compact audit JSON from \`audit.js\` sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\` — layout/style metrics, sanitized page origin + pathname (URL query strings and fragments are stripped before upload), document title, visible headings, button labels, and short text excerpts flagged by checks — plus any console error strings or design brief/specs/decisions you submit to \`check_design\` (or \`--check\`), and any optional text sent via \`send_feedback\`.`,
-    "- **24-hour automatic expiry, scoped upload tokens & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. Scoped `kdu_...` upload tokens expire after 2 hours, are stored only as SHA-256 hashes (`utok_<32hex>`), are rejected on `/mcp`, and are excluded from telemetry. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, upload tokens, console text, URLs, or IDs.",
+    "- **24-hour automatic expiry, scoped upload tokens & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. Scoped `kdu_...` upload tokens expire after 8 hours, are stored only as SHA-256 hashes (`utok_<32hex>`), are rejected on `/mcp`, and are excluded from telemetry. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, upload tokens, console text, URLs, or IDs.",
     "",
   ].join("\n");
 }
@@ -879,14 +892,16 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
     "## Remote MCP Server",
     "",
     site.clerkIssuer
-      ? `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see ${base}/auth.md):`
+      ? site.mcpAuthRequired
+        ? `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP, free Clerk OAuth 2.1 sign-in — see ${base}/auth.md):`
+        : `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP, works immediately with zero sign-in; optional free OAuth 2.1 raises rate limits — see ${base}/auth.md):`
       : `Connect coding agents directly to \`${site.mcpUrl}\` (stateless Streamable HTTP):`,
     "",
     "```bash",
     `claude mcp add --transport http kesai ${site.mcpUrl}`,
     "```",
     "",
-    "Tools: `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `get_design_playbook`, `check_design`, `send_feedback`.",
+    "Tools: `start_build`, `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `find_sections`, `get_section`, `get_design_playbook`, `check_design`, `send_feedback`.",
     "",
     "## Agent Discovery",
     "",

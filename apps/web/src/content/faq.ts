@@ -11,7 +11,7 @@ const NAME = site.SITE_NAME;
 export const FAQ: readonly QA[] = [
   {
     q: "Is it free?",
-    a: `Yes. Browsing, searching, comparing and sharing a shortlist link need no account. Connecting the hosted MCP server to your agent, or saving shortlists to an account, uses a free ${NAME} sign-in (OAuth, opened by your client on first use — no API key or credit card).`,
+    a: `Yes. Browsing, searching, comparing, sharing a shortlist link, and connecting the hosted MCP server all work with zero sign-in or API key. Optional free ${NAME} OAuth sign-in raises MCP rate limits and unlocks saved shortlists and audit uploads.`,
   },
   {
     q: "Do all listed libraries have live previews?",
@@ -31,7 +31,7 @@ export const FAQ: readonly QA[] = [
   },
   {
     q: "Can I use it with Claude, Cursor or another AI tool?",
-    a: `Yes. Connect the hosted MCP server (${site.MCP_URL}) in Claude Code, Cursor, Codex, or VS Code — it opens a free OAuth sign-in automatically, with no manual API key. ${NAME} also publishes /llms.txt, /auth.md, and /.well-known/mcp/server-card.json.`,
+    a: `Yes. Connect the hosted MCP server (${site.MCP_URL}) in Claude Code, Cursor, Codex, or VS Code — no sign-in or API key required to search components, teardowns, and landing sections. Optional free OAuth sign-in raises rate limits and enables audit uploads. ${NAME} also publishes /llms.txt, /auth.md, and /.well-known/mcp/server-card.json.`,
   },
   {
     q: "Which licences do you show?",

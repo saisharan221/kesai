@@ -82,9 +82,10 @@ function AboutPage() {
           still listed, marked as indexed only.
         </p>
         <p>
-          Star the ones you like to build a shortlist, then share it with one link. Browsing is free
-          and needs no account; connecting your AI agent over MCP uses a free OAuth sign-in. We are
-          not affiliated with any listed library.
+          Star the ones you like to build a shortlist, then share it with one link. Browsing and
+          connecting your AI agent over MCP are free and need no account (optional OAuth sign-in
+          raises MCP rate limits and saves shortlists). We are not affiliated with any listed
+          library.
         </p>
       </div>
 

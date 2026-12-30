@@ -46,6 +46,8 @@ export interface PlaybookArgs {
   uploadUrl?: string;
   /** Scoped short-lived upload token (`kdu_...`) for POST /design/audits. */
   uploadToken?: string;
+  /** True when the caller is unauthenticated on a Clerk-configured server (use inline `audits`, not `--upload`). */
+  anonymousMode?: boolean;
   /** The user's style direction ("soft, very rounded, calm"), when they gave one. */
   direction?: string;
   /** How aggressively to refactor/de-slop the UI (`subtle` | `bold` [default] | `overhaul`). */
@@ -119,8 +121,16 @@ function deriveSiblingUrl(auditUrl: string, pathname: string): string {
   }
 }
 
-function buildAuditRunCmd(url: string, runnerUrl?: string, uploadToken?: string): string {
+function buildAuditRunCmd(
+  url: string,
+  runnerUrl?: string,
+  uploadToken?: string,
+  anonymousMode?: boolean,
+): string {
   const runner = runnerUrl ?? deriveSiblingUrl(url, "/design/run.mjs");
+  if (anonymousMode && !uploadToken) {
+    return `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --json`;
+  }
   return uploadToken
     ? `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload --token ${uploadToken}`
     : `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`;
@@ -131,11 +141,17 @@ function quickStartBlock(
   url: string,
   runnerUrl?: string,
   uploadToken?: string,
+  anonymousMode?: boolean,
 ): string {
-  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken);
-  const checkCall = pattern
-    ? `check_design({ auditIds, pattern: "${pattern}" })`
-    : "check_design({ auditIds })";
+  const useInline = Boolean(anonymousMode && !uploadToken);
+  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken, anonymousMode);
+  const checkCall = useInline
+    ? pattern
+      ? `check_design({ audits, pattern: "${pattern}" })`
+      : "check_design({ audits })"
+    : pattern
+      ? `check_design({ auditIds, pattern: "${pattern}" })`
+      : "check_design({ auditIds })";
   return [
     "## Quick start",
     "1. Audit rendered page:",
@@ -146,8 +162,14 @@ function quickStartBlock(
       ? [
           `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients and cross-origin browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
         ]
-      : []),
-    `2. Verify now: \`${checkCall}\` (baseline first, then iterate with \`{ sessionId, auditIds }\` until pass).`,
+      : useInline
+        ? [
+            "Zero-auth mode: pass the runner's compact JSON strings inline to `check_design` (no sign-in needed). Sign in via OAuth 2.1 to unlock hosted `--upload` (`auditIds`) and server-side `sessionId`.",
+          ]
+        : []),
+    useInline
+      ? `2. Verify now: \`${checkCall}\` (baseline first, then re-run with updated \`audits\` until pass).`
+      : `2. Verify now: \`${checkCall}\` (baseline first, then iterate with \`{ sessionId, auditIds }\` until pass).`,
   ].join("\n");
 }
 
@@ -157,14 +179,18 @@ function auditSection(
   runnerUrl?: string,
   uploadUrl?: string,
   uploadToken?: string,
+  anonymousMode?: boolean,
 ): string {
   const upload = uploadUrl ?? deriveSiblingUrl(url, "/design/audits");
-  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken);
+  const useInline = Boolean(anonymousMode && !uploadToken);
+  const runCmd = buildAuditRunCmd(url, runnerUrl, uploadToken, anonymousMode);
   const lines = [
     "## Audit script",
     ...(inline
       ? [
-          `Zero-token upload (\`npx @kesai/audit\` or hosted runner → compact \`auditIds\`):`,
+          useInline
+            ? "Local CLI runner (`npx @kesai/audit` or hosted runner → inline `audits` JSON strings, no sign-in needed):"
+            : "Zero-token upload (`npx @kesai/audit` or hosted runner → compact `auditIds`):",
           "```bash",
           runCmd,
           "```",
@@ -172,10 +198,16 @@ function auditSection(
             ? [
                 `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
               ]
-            : []),
+            : useInline
+              ? [
+                  `Signed-in callers also get an 8h \`kdu_...\` token for hosted \`POST ${upload}\` uploads (\`--upload --token <kdu_...>\`).`,
+                ]
+              : []),
         ]
       : []),
-    `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
+    useInline
+      ? `Or fetch ${url} in Playwright and pass \`audits\` inline to \`check_design\` (sign in via OAuth 2.1 to use hosted \`POST ${upload}\`):`
+      : `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
     "```js",
     `const script = await (await fetch("${url}")).text();`,
     "const consoleErrors = []; // before page.goto",
@@ -186,7 +218,9 @@ function auditSection(
     "  audits.push(await page.evaluate(script));",
     "}",
     "```",
-    "Call `check_design({ auditIds, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Later rounds: pass `{ sessionId, auditIds }`.",
+    useInline
+      ? "Call `check_design({ audits, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`."
+      : "Call `check_design({ auditIds, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Later rounds: pass `{ sessionId, auditIds }`.",
   ];
   if (inline) lines.push("", "Inline copy:", "```js", AUDIT_SCRIPT, "```");
   return lines.join("\n");
@@ -227,7 +261,14 @@ export function renderPlaybook(args: PlaybookArgs): string {
   if (section === "audit")
     return [
       head,
-      auditSection(args.auditUrl, true, args.runnerUrl, args.uploadUrl, args.uploadToken),
+      auditSection(
+        args.auditUrl,
+        true,
+        args.runnerUrl,
+        args.uploadUrl,
+        args.uploadToken,
+        args.anonymousMode,
+      ),
     ].join("\n\n");
   if (section === "calibration")
     return [
@@ -249,7 +290,13 @@ export function renderPlaybook(args: PlaybookArgs): string {
   return [
     head,
     "Follow every step in order; don't skip references, states or the check. Steps 1–3 come before any UI code.",
-    quickStartBlock(args.pattern, args.auditUrl, args.runnerUrl, args.uploadToken),
+    quickStartBlock(
+      args.pattern,
+      args.auditUrl,
+      args.runnerUrl,
+      args.uploadToken,
+      args.anonymousMode,
+    ),
     aggressivenessBlock(aggressiveness),
     direction ? directionBlock(direction) : null,
     block(
@@ -280,7 +327,14 @@ export function renderPlaybook(args: PlaybookArgs): string {
       "Self-check before you report",
       SELF_CHECK.map((q) => `- ${q}`),
     ),
-    auditSection(args.auditUrl, false, args.runnerUrl, args.uploadUrl, args.uploadToken),
+    auditSection(
+      args.auditUrl,
+      false,
+      args.runnerUrl,
+      args.uploadUrl,
+      args.uploadToken,
+      args.anonymousMode,
+    ),
     full
       ? checksSection()
       : 'What each check measures: `section: "checks"`. Judgment cases: `section: "calibration"`.',

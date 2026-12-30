@@ -442,6 +442,7 @@ export interface RegisterDesignDeps {
   sites?: SitesProvider;
   siteUrl?: string;
   designState?: DesignStateProvider;
+  authConfigured?: boolean;
   principalId?: string;
 }
 
@@ -551,6 +552,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       const minted = shouldMintToken
         ? await tryMintUploadToken(deps.designState, deps.principalId)
         : null;
+      const isAnonymousOnAuthedServer = Boolean(deps.authConfigured && !deps.principalId?.trim());
       const text = renderPlaybook({
         pattern: resolvedPattern,
         mode: args.mode,
@@ -560,6 +562,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         runnerUrl,
         uploadUrl,
         uploadToken: minted?.token,
+        anonymousMode: isAnonymousOnAuthedServer,
         direction: args.direction,
       });
       return {
@@ -826,9 +829,15 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           : null;
 
       // 1. Resolve uploaded auditIds (if provided) and combine with any inline audits.
+      const isAnonymousOnAuthedServer = Boolean(deps.authConfigured && !deps.principalId?.trim());
+      const canUseStateStorage = Boolean(stateProvider?.configured && !isAnonymousOnAuthedServer);
       const resolvedAudits: string[] = [];
       if (auditIds?.length) {
-        if (!stateProvider?.configured) {
+        if (isAnonymousOnAuthedServer) {
+          extraMissing.push(
+            "Uploaded `auditIds` require signing in via OAuth 2.1; pass `audits` JSON strings inline for zero-auth checks.",
+          );
+        } else if (!stateProvider?.configured) {
           extraMissing.push(
             "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
           );
@@ -879,7 +888,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       let sessionReset = false;
 
       const sessionWork = (async () => {
-        if (stateProvider?.configured && (requestedSessionId || hasSessionPatch)) {
+        if (canUseStateStorage && stateProvider && (requestedSessionId || hasSessionPatch)) {
           try {
             const saved = await stateProvider.upsertSession(
               requestedSessionId,
@@ -903,6 +912,10 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
               );
             }
           }
+        } else if (requestedSessionId && isAnonymousOnAuthedServer) {
+          extraMissing.push(
+            `sessionId \`${requestedSessionId}\` requires signing in via OAuth 2.1; pass pattern/specs/references inline for zero-auth checks.`,
+          );
         } else if (requestedSessionId && !stateProvider?.configured) {
           extraMissing.push(
             `sessionId \`${requestedSessionId}\` requires server storage; pass pattern/specs/references inline on this instance.`,

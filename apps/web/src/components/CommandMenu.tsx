@@ -154,7 +154,7 @@ const QUICK_NAV: Hit[] = [
   {
     id: "nav:mcp",
     group: "nav",
-    title: "Connect MCP (OAuth 2.1)",
+    title: "Connect MCP (No sign-in needed)",
     sub: "Use Kesai from Claude, Cursor and other agents",
     url: "/#mcp",
     icon: "terminal",

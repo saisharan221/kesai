@@ -49,30 +49,31 @@ export const DOC_PAGES: readonly DocPage[] = [
     summary: "Connect Kesai to your coding agent and run your first comparison.",
     body: ({ mcpUrl }) =>
       [
-        `Kesai is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP). Your agent gets the Kesai catalog, real product teardowns and the design workflow as tools. Sign-in is a free Kesai account over OAuth; no snippet ever carries a key.`,
+        `Kesai is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP). Your agent gets the Kesai catalog, 333+ curated landing-page sections, real product teardowns, and the design workflow as tools — **no sign-in or API key required**. Optional free OAuth sign-in raises rate limits and enables hosted audit uploads.`,
         "## 1. Add the server",
         "Pick your client in the sidebar. For Claude Code it is one command:",
         fence("bash", `claude mcp add --transport http kesai ${mcpUrl}`),
-        "## 2. Sign in",
-        "The first call opens Kesai sign-in in your browser. Approve it and the client stores the token. See [Sign-in and OAuth](/docs/auth).",
-        "## 3. Ask for something real",
+        "## 2. Ask for something real",
         [
           '- _"Find me an accessible date range picker under 10 KB."_ → `search_components`',
           '- _"Compare comboboxes across libraries."_ → `compare_components`',
+          '- _"Find dark hero inspiration for a developer tool landing page."_ → `find_sections`',
           '- _"Redesign this settings page."_ → `get_design_playbook`, `find_references`, then `check_design` on the result',
         ].join("\n"),
+        "## Optional: Sign in for higher rate limits",
+        "Anonymous requests work immediately at 30 req/min. Sign in with a free Kesai account over OAuth for 120 req/min and hosted `POST /design/audits` uploads. See [Sign-in and OAuth](/docs/auth).",
         "Every tool and parameter is in the [tool reference](/docs/tools).",
       ].join("\n\n"),
   },
   client({
     slug: "claude-code",
     title: "Claude Code",
-    summary: "One command, then /mcp to sign in.",
+    summary: "One command — ready immediately with no sign-in required.",
     steps: ({ mcpUrl }) =>
       [
         "Run once. `-s user` makes Kesai available in every project; drop it to add it to this project only.",
         fence("bash", `claude mcp add --transport http -s user kesai ${mcpUrl}`),
-        "Start Claude Code, type `/mcp` and pick **kesai** to log in. Your browser opens Kesai sign-in.",
+        "Restart Claude Code and start calling Kesai tools immediately — no sign-in or API key required. Optional: type `/mcp` and pick **kesai** to sign in for higher rate limits (120 req/min) and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -83,38 +84,38 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Add it to `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for every project):",
         fence("json", json({ mcpServers: { kesai: { url: mcpUrl } } })),
-        "Cursor opens Kesai sign-in for you the first time it connects. The [home page](/#mcp) also has an **Add to Cursor** button that installs it in one click.",
+        "Kesai tools work immediately with no sign-in required. The [home page](/#mcp) also has an **Add to Cursor** button that installs it in one click.",
       ].join("\n\n"),
   }),
   client({
     slug: "antigravity",
     title: "Antigravity",
-    summary: "serverUrl in mcp_config.json, then Authenticate.",
+    summary: "serverUrl in mcp_config.json — works immediately.",
     steps: ({ mcpUrl }) =>
       [
         "From the Antigravity CLI:",
         fence("bash", `agy mcp add kesai ${mcpUrl}`),
         "Or add it to `~/.gemini/config/mcp_config.json` (every workspace) or `.agents/mcp_config.json` (this workspace). In the Antigravity app, use **Copy Config File Path** under MCP Servers to find the file.",
         fence("json", json({ mcpServers: { kesai: { serverUrl: mcpUrl } } })),
-        "Sign in: in the CLI run `/mcp`, select **kesai** (marked `[Auth Needed]`) and choose **Authenticate**. In the app: **Customizations → Installed → MCP Servers → Authenticate**.",
-        "Older setups that wrap Kesai in the mcp-remote package still work, but the native `serverUrl` entry is simpler and handles sign-in itself.",
+        "Tools work immediately with zero sign-in. Optional: run `/mcp` and choose **Authenticate** (or **Customizations → Installed → MCP Servers → Authenticate** in the app) for higher rate limits and hosted audit uploads.",
+        "Older setups that wrap Kesai in the mcp-remote package still work, but the native `serverUrl` entry is simpler.",
       ].join("\n\n"),
   }),
   client({
     slug: "kiro",
     title: "Kiro",
-    summary: "url in .kiro/settings/mcp.json; Kiro opens sign-in.",
+    summary: "url in .kiro/settings/mcp.json — works immediately.",
     steps: ({ mcpUrl }) =>
       [
         "Add Kesai to `.kiro/settings/mcp.json` (this workspace) or `~/.kiro/settings/mcp.json` (every workspace). Workspace settings win when both exist.",
         fence("json", json({ mcpServers: { kesai: { url: mcpUrl } } })),
-        "Saving the file connects the server. Kiro opens Kesai sign-in in your browser; in the Kiro CLI, `/mcp auth` signs in again and `/mcp logout` signs out.",
+        "Saving the file connects the server with no sign-in required. Optional: in the Kiro CLI, `/mcp auth` signs in for higher rate limits and hosted audit uploads, and `/mcp logout` signs out.",
       ].join("\n\n"),
   }),
   client({
     slug: "opencode",
     title: "OpenCode",
-    summary: "opencode mcp add, then opencode mcp auth kesai.",
+    summary: "opencode mcp add — ready immediately.",
     steps: ({ mcpUrl }) =>
       [
         "Add it from the CLI (`--global` for every project):",
@@ -127,7 +128,7 @@ export const DOC_PAGES: readonly DocPage[] = [
             mcp: { servers: { kesai: { type: "remote", url: mcpUrl } } },
           }),
         ),
-        "Sign in:",
+        "All read tools work immediately without logging in. Optional sign-in for higher rate limits and hosted audit uploads:",
         fence("bash", "opencode mcp auth kesai"),
         "Or run `/mcps` inside OpenCode and pick Kesai. Over SSH, paste the failed `127.0.0.1` callback URL into the sign-in prompt.",
       ].join("\n\n"),
@@ -135,11 +136,11 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "codex",
     title: "Codex",
-    summary: "codex mcp add; Codex opens the browser for you.",
+    summary: "codex mcp add — works immediately with no sign-in.",
     steps: ({ mcpUrl }) =>
       [
         fence("bash", `codex mcp add kesai --url ${mcpUrl}`),
-        "Codex opens Kesai sign-in in your browser and stores the token.",
+        "Start calling Kesai tools immediately — no sign-in or API key required. Optional OAuth sign-in is available if you want higher rate limits and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -154,7 +155,7 @@ export const DOC_PAGES: readonly DocPage[] = [
         ),
         "Or commit it for the team in `.vscode/mcp.json`:",
         fence("json", json({ servers: { kesai: { type: "http", url: mcpUrl } } })),
-        "VS Code asks you to sign in the first time it starts the server.",
+        "Kesai tools work immediately with no sign-in required.",
       ].join("\n\n"),
   }),
   client({
@@ -165,7 +166,7 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Open **Settings → Connectors → Add custom connector**, name it **Kesai** and paste:",
         fence("text", mcpUrl),
-        "Click **Connect** and sign in. The connector works in Claude Desktop and on claude.ai.",
+        "Click **Connect** — no sign-in required to start using tools. Works in Claude Desktop and on claude.ai.",
       ].join("\n\n"),
   }),
   {
@@ -176,10 +177,9 @@ export const DOC_PAGES: readonly DocPage[] = [
     body: ({ mcpUrl, siteUrl }) => {
       const origin = new URL(mcpUrl).origin;
       return [
-        "Kesai is free. The MCP server needs a Kesai account so usage stays tied to a person or a registered agent.",
-        "## Clients with a browser (OAuth 2.1)",
-        `Claude Code, Cursor, Antigravity, Kiro, OpenCode, Codex and VS Code all do this for you. The first unauthenticated request gets a \`401\` pointing at \`${origin}/.well-known/oauth-protected-resource\`; the client registers itself (Dynamic Client Registration), opens Kesai sign-in with PKCE and sends the token as \`Authorization: Bearer …\` from then on.`,
-        "That first `401` is expected: it is how sign-in starts, not an error.",
+        "Kesai is free and works immediately with **no sign-in required** for all read tools (30 req/min per IP, inline `check_design` audits included). Sign in with a free Kesai account over OAuth 2.1 when you want higher rate limits (120 req/min), hosted `POST /design/audits` uploads, or multi-round server-side `sessionId` persistence.",
+        "## Clients with a browser (Optional OAuth 2.1)",
+        `Claude Code, Cursor, Antigravity, Kiro, OpenCode, Codex and VS Code connect immediately without signing in. If you choose to sign in (or connect when strict auth is enabled), OAuth 2.1 metadata lives at \`${origin}/.well-known/oauth-protected-resource\` with Dynamic Client Registration and PKCE.`,
         "## Headless agents",
         `Agents without a browser can register and get a token (\`ksm_…\`, scope \`mcp:read\`, 24 hours) directly:`,
         fence(

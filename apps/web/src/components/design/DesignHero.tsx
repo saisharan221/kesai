@@ -46,7 +46,7 @@ export function DesignHero({ checkCount }: { checkCount: number }) {
           </p>
           <HeroAgent
             title="Add it to your agent."
-            note="Free sign-in, no API key."
+            note="No sign-in or API key required."
             more={null}
             reveal={false}
             frosted={false}

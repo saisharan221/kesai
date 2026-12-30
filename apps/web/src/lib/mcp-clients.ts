@@ -87,7 +87,7 @@ export function mcpClients(
       where: "Streamable HTTP",
       code: mcpUrl,
       lang: "url",
-      hint: "Paste into any MCP client that speaks Streamable HTTP; sign-in opens on first use.",
+      hint: "Paste into any MCP client that speaks Streamable HTTP — works immediately with no sign-in or API key.",
       toast: "MCP endpoint copied",
     },
     cursor: {
@@ -98,7 +98,7 @@ export function mcpClients(
       where: ".cursor/mcp.json",
       code: json({ mcpServers: { kesai: { url: mcpUrl } } }),
       lang: "json",
-      hint: "Add to Cursor installs it in one click, or paste this into .cursor/mcp.json. Cursor opens the sign-in for you.",
+      hint: "Add to Cursor installs it in one click, or paste this into .cursor/mcp.json. Ready immediately — no sign-in needed.",
       install: { href: cursorInstallUrl(mcpUrl), label: "Add to Cursor" },
       toast: "Cursor config copied",
     },
@@ -110,7 +110,7 @@ export function mcpClients(
       where: "Terminal",
       code: `claude mcp add --transport http kesai ${mcpUrl}`,
       lang: "shell",
-      hint: "Run once, then type /mcp in Claude Code and pick kesai to log in.",
+      hint: "Run once and start calling Kesai tools immediately — no sign-in or API key required.",
       toast: "Claude Code command copied",
     },
     "claude-desktop": {
@@ -121,7 +121,7 @@ export function mcpClients(
       where: "Settings → Connectors → Add custom connector",
       code: mcpUrl,
       lang: "url",
-      hint: "Name it Kesai, paste the URL, then Connect. Works the same on claude.ai.",
+      hint: "Name it Kesai, paste the URL, then Connect. Works immediately on Claude Desktop and claude.ai.",
       toast: "Connector URL copied",
     },
     codex: {
@@ -132,7 +132,7 @@ export function mcpClients(
       where: "Terminal",
       code: `codex mcp add kesai --url ${mcpUrl}`,
       lang: "shell",
-      hint: "Run once; Codex opens the sign-in in your browser and stores the token for you.",
+      hint: "Run once and start calling Kesai tools immediately — no sign-in or API key required.",
       toast: "Codex command copied",
     },
     vscode: {
@@ -155,7 +155,7 @@ export function mcpClients(
       where: "~/.gemini/config/mcp_config.json",
       code: json({ mcpServers: { kesai: { serverUrl: mcpUrl } } }),
       lang: "json",
-      hint: "Paste into mcp_config.json (or run agy mcp add kesai in the CLI), then authenticate under MCP Servers.",
+      hint: "Paste into mcp_config.json (or run agy mcp add kesai in the CLI) — works immediately with no sign-in needed.",
       toast: "Antigravity config copied",
     },
     agents: {

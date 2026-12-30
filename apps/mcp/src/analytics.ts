@@ -113,10 +113,15 @@ export function createPostHogClient(config: PostHogConfig, fetchFn?: typeof fetc
  * Scrub private or oversized tool payloads in `@posthog/mcp`'s `beforeSend` hook while keeping
  * every canonical `$mcp_*` property intact for PostHog's MCP Analytics dashboards.
  */
-export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): McpCaptureEvent {
+export function sanitizeMcpEvent(
+  event: McpCaptureEvent,
+  meta: RequestMeta,
+  principal?: AuthenticatedPrincipal,
+): McpCaptureEvent {
   const props = { ...event.properties };
   props.service = "kesai-mcp";
   props.server_version = SERVER_VERSION;
+  props.auth_type = principal ? principal.tokenType : "anonymous";
 
   const country = cleanStr(meta.country, 8);
   const userAgent = cleanStr(meta.userAgent, 120);
@@ -246,7 +251,7 @@ export function instrumentMcpServer(
           },
         }
       : null,
-    beforeSend: (event) => sanitizeMcpEvent(event, meta),
+    beforeSend: (event) => sanitizeMcpEvent(event, meta, principal),
   });
 }
 

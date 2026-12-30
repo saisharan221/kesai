@@ -98,6 +98,8 @@ export interface ServerDeps {
   designState?: DesignStateProvider;
   /** Recent landing looks for start_build's rotation; the runtime default when not given. */
   recentLooks?: RecentLooksStore;
+  /** True when Clerk OAuth is configured on this deployment (gates anonymous DB writes). */
+  authConfigured?: boolean;
   /** Authenticated principal context for feedback/design-state attribution (never raw tokens). */
   principalId?: string;
   clientId?: string;
@@ -1390,12 +1392,14 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     sites: deps.sites ?? emptySites,
     siteUrl: site.siteUrl,
     designState: deps.designState,
+    authConfigured: deps.authConfigured,
     principalId: deps.principalId,
   });
 
   // Agent feedback & bottleneck reporting (feedback.ts) ---------------------------------------
   registerFeedbackTools(server, {
     feedback: deps.feedback,
+    authConfigured: deps.authConfigured,
     principalId: deps.principalId,
     clientId: deps.clientId,
     userAgent: deps.userAgent,

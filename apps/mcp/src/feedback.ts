@@ -93,6 +93,7 @@ export function createDbFeedback(env: Env): FeedbackProvider {
 
 export interface RegisterFeedbackDeps {
   feedback?: FeedbackProvider;
+  authConfigured?: boolean;
   principalId?: string;
   clientId?: string;
   userAgent?: string;
@@ -177,10 +178,13 @@ export function registerFeedbackTools(server: McpServer, deps: RegisterFeedbackD
       };
 
       let saved: FeedbackResult = { id: null, stored: false };
-      try {
-        saved = await provider.record(entry);
-      } catch (err) {
-        console.error("[mcp] feedback persistence failed", safeErrorTag(err));
+      const allowDbWrite = !deps.authConfigured || Boolean(deps.principalId?.trim());
+      if (allowDbWrite) {
+        try {
+          saved = await provider.record(entry);
+        } catch (err) {
+          console.error("[mcp] feedback persistence failed", safeErrorTag(err));
+        }
       }
 
       if (deps.onFeedback) {
