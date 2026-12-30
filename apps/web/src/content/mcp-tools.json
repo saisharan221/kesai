@@ -465,7 +465,7 @@
   {
     "name": "find_sections",
     "title": "Find landing-page sections",
-    "description": "Curated sections of real, open-source homepages (219 today), each traced to its source at a pinned commit: what it is, why it works, an image, extractability, and whether a cleaned React extraction is ready. Results differ by site. Kinds: hero, bento, features, showcase, code, demo, scroll-story, testimonials, stats, faq, cta, footer. Use for landing pages and marketing sites; follow with get_section for the build details.",
+    "description": "Curated sections of real, open-source homepages (333 today), each traced to its source at a pinned commit: what it is, why it works, an image, extractability, and whether a cleaned React extraction is ready. Results differ by site. Kinds: hero, bento, features, showcase, code, demo, scroll-story, testimonials, stats, faq, cta, footer. Use for landing pages and marketing sites; follow with get_section for the build details.",
     "readOnly": true,
     "params": [
       {
