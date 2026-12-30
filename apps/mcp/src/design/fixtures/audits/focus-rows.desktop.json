@@ -11,13 +11,13 @@
     "h": 900
   },
   "theme": "light",
-  "elements": 26,
+  "elements": 29,
   "truncated": false,
-  "textChars": 95,
+  "textChars": 114,
   "type": {
-    "sizes": [[16, 89], [32, 6]],
-    "weights": [[400, 89], [700, 6]],
-    "families": [["system-ui", 95]],
+    "sizes": [[16, 108], [32, 6]],
+    "weights": [[400, 108], [700, 6]],
+    "families": [["system-ui", 114]],
     "bodyPx": 16,
     "h1Px": 32,
     "small": 0,
@@ -60,7 +60,7 @@
     "hype": [],
     "fake": [],
     "emDash": 0,
-    "words": 16
+    "words": 20
   },
   "color": {
     "families": []
@@ -105,12 +105,12 @@
     "radiusExamples": {}
   },
   "spacing": {
-    "values": [[8, 12], [24, 8], [21, 2]],
+    "values": [[8, 14], [24, 8], [21, 2]],
     "distinct": 3,
-    "off4": 90.9,
+    "off4": 83.3,
     "off": [[21, 2]],
-    "total": 22,
-    "all": [[8, 12], [24, 8], [21, 2]],
+    "total": 24,
+    "all": [[8, 14], [24, 8], [21, 2]],
     "off4Examples": ["h1 [40,40 1360×48] marginTop=21px", "h1 [40,40 1360×48] marginBottom=21px"]
   },
   "frames": {
@@ -164,7 +164,7 @@
     "mixedCols": 0
   },
   "contrast": {
-    "checked": 11,
+    "checked": 12,
     "fails": 0,
     "greyOnTint": 0,
     "worst": [],
@@ -175,14 +175,14 @@
     }
   },
   "targets": {
-    "n": 6,
+    "n": 7,
     "under24": 0,
     "under44": 0,
     "examples": [],
     "examples44": []
   },
   "focus": {
-    "tested": 6,
+    "tested": 7,
     "none": 3,
     "fv": true,
     "unverified": 0,
@@ -235,7 +235,7 @@
     "crushedExamples": []
   },
   "overlap": {
-    "sampled": 33,
+    "sampled": 36,
     "text": 0,
     "textExamples": [],
     "floatingBars": 0,
@@ -318,7 +318,7 @@
       "examples": []
     },
     "disclosure": {
-      "n": 0,
+      "n": 1,
       "vague": 0,
       "examples": []
     },
@@ -386,9 +386,9 @@
     "ghostFields": 0,
     "ghostExamples": [],
     "rhythm": {
-      "gaps": [30, 46, 46, 36],
-      "near": 1,
-      "examples": ["32px vs 36px"]
+      "gaps": [30, 46, 46, 30, 30],
+      "near": 0,
+      "examples": []
     },
     "thumbs": 0,
     "thumbExamples": [],
@@ -415,8 +415,8 @@
     }
   },
   "coverage": {
-    "textElements": 11,
-    "contrastChecked": 11
+    "textElements": 12,
+    "contrastChecked": 12
   },
   "shadowRoots": 0
 }

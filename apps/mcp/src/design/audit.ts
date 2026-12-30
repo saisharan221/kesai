@@ -637,11 +637,11 @@ const SOURCE = String.raw`(() => {
 
   // Focus visibility (last: it moves focus) ------------------------------------------------------
   const snap = (el) => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderTopColor, s.backgroundColor, s.textDecorationLine].join("|"); };
-  // The ring may also be the outline of a ::before or ::after laid over more than the control, or
-  // stand around the row or the card the control is the only one in.
+  // The ring may also stand around the row or the card the control is the only one in, and on each of
+  // them it can be the outline of a ::before or ::after.
   const ringOf = (el) => ["::before", "::after"].map((p) => { const s = getComputedStyle(el, p); return s.outlineStyle === "none" ? "" : [s.outlineStyle, s.outlineWidth, s.outlineColor].join(" "); }).join("|");
   const around = (el) => { const up = []; for (let p = el.parentElement; p && p !== document.body && up.length < 4; p = p.parentElement) { if (up.length && interactive.some((o) => o !== el && p.contains(o) && !el.contains(o))) break; up.push(p); } return up; };
-  const look = (el, up) => [snap(el), ringOf(el), ...up.map(snap)].join("/");
+  const look = (el, up) => [el, ...up].map((e) => snap(e) + ringOf(e)).join("/");
   const hasCssFocus = (el) => fvSels.some((q) => { try { return el.matches(q); } catch { return false; } });
   const prev = document.activeElement, sx = scrollX, sy = scrollY;
   let tested = 0, noRing = 0, unv = 0, fv = false; const focusEx = [], unvEx = [];

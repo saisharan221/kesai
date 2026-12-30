@@ -579,11 +579,12 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
   });
 
   test("a focus ring can stand around the row or the card a control stands for", () => {
-    // Real Chromium, six controls with no outline of their own. Two are alone in a row that gets the
-    // ring, one draws it with an ::after laid over its card. Two share a row, so its ring doesn't say
-    // which of them is meant, and the last one only shows a tip.
+    // Real Chromium, seven controls with no outline of their own. Two are alone in a row that gets
+    // the ring, one draws it with an ::after laid over its card, and a question has it around the
+    // sign beside it, a ::before of its <details>. Two share a row, so its ring doesn't say which of
+    // them is meant, and the last one only shows a tip.
     const { focus } = JSON.parse(audit("focus-rows", "desktop"));
-    expect(focus.tested).toBe(6);
+    expect(focus.tested).toBe(7);
     expect(focus.examples).toEqual([
       'button "Canyon"',
       'button "Delete Canyon"',
