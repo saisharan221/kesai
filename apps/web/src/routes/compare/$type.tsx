@@ -386,6 +386,62 @@ function CompareType() {
               </p>
             </div>
           </section>
+          {type === "chart" && (
+            <section
+              className="frame mt-24 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
+              aria-labelledby="chart-selection"
+            >
+              <h2 id="chart-selection" className="text-xl font-semibold tracking-[-0.025em]">
+                How to choose a React chart component
+              </h2>
+              <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
+                <p>
+                  Choose a chart component by the data you need to explain, the interactions your
+                  users need and the dependencies already in your app. Use the live comparisons to
+                  inspect presentation, then open each entry’s details to compare its engine,
+                  packages, files, licence and install command.
+                </p>
+                <ul className="list-disc space-y-3 pl-5">
+                  <li>
+                    <b className="font-medium text-fg">For an existing Recharts app:</b> compare the
+                    shadcn/ui, Hexta UI and Ballmac entries. Their listed packages include Recharts;
+                    check the package versions against your project before installing.
+                  </li>
+                  <li>
+                    <b className="font-medium text-fg">For a simpler visual:</b> inspect entries such
+                    as Evil Charts or Panelo, whose details list no additional packages. Read the
+                    source to check that the chart supports your actual data and interaction
+                    requirements.
+                  </li>
+                  <li>
+                    <b className="font-medium text-fg">For a dashboard:</b> test labels, tooltips,
+                    resizing and empty states with realistic data. Provide a text summary or a{" "}
+                    <a
+                      href="/compare/data-table"
+                      className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                    >
+                      data table
+                    </a>{" "}
+                    so the chart is not the only way to understand the result.
+                  </li>
+                </ul>
+                <h3 className="mb-3 font-semibold text-fg">
+                  Read size and dependency details together
+                </h3>
+                <p>
+                  The displayed gzipped size is a comparison input, not a prediction of your app’s
+                  final bundle. Check the listed packages and source files, then measure a
+                  production build in your own project. A small demo and a full charting integration
+                  may serve different purposes.
+                </p>
+                <p>
+                  Before adopting an entry, follow its source link, review its licence and confirm
+                  the data formats and interactions you need. The comparison order is not a
+                  recommendation that the first entry is the best chart for your project.
+                </p>
+              </div>
+            </section>
+          )}
         </>
       )}
 
