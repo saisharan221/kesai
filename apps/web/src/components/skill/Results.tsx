@@ -22,7 +22,7 @@ export function Results() {
   const [shown, setShown] = useState<SkillResult>(FIRST);
   const { copied, copy, reset } = useCopied();
   return (
-    <div className="page-stage page-rise [--step:3]">
+    <div className="page-stage">
       <Tabs
         items={SKILL_RESULTS}
         value={shown.id}

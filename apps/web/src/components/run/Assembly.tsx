@@ -70,7 +70,7 @@ export function Assembly() {
   const built = state === "built";
   const live = built && !moving && scene.ready;
   return (
-    <div className="page-stage page-rise [--step:3]">
+    <div className="page-stage">
       <div
         ref={stage}
         className="run-stage page-hole"
