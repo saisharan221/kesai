@@ -27,48 +27,67 @@ export interface Build {
   root: RefObject<HTMLDivElement | null>;
   /** Someone can see it. */
   running: boolean;
+  /** Enough of it shows to see the parts land. */
+  watched: boolean;
   /** The agent is still at work. */
   building: boolean;
   /** The visitor has started to use what is there. */
   finish: () => void;
 }
 
+/** Its upper end has come this far up the window by then. */
+const WATCHED = "0px 0px -25%";
+
 export function useBuild(take: number): Build {
   const root = useRef<HTMLDivElement>(null);
   const running = useOnScreen(root);
+  const watched = useOnScreen(root, 0, WATCHED);
   const [building, setBuilding] = useState(true);
   useEffect(() => {
     // Where the build doesn't play by itself, there is nothing to wait for.
     if (reduceMotion() || (take === 0 && matchMedia("(max-width: 40rem)").matches))
       setBuilding(false);
   }, [take]);
-  return { root, running, building, finish: () => setBuilding(false) };
+  return { root, running, watched, building, finish: () => setBuilding(false) };
 }
 
 export function Room({
   example,
-  build: { root, running, building, finish },
+  build: { root, running, watched, building, finish },
   take,
   onAgain,
   className,
   children,
 }: AppProps & { example: Example; build: Build; className: string; children: ReactNode }) {
   const { read } = useWorld();
-  // While the agent studies a product, that product's screen rises from the landscape.
+  // The first window shows only its upper end. There the agent studies, and it builds once somebody
+  // can see it.
+  const [wait, setWait] = useState<"on" | "over">();
+  useEffect(() => {
+    if (wait === "on" && watched) setWait("over");
+  }, [wait, watched]);
+  // While the agent studies a product, that product's screen rises from the landscape, and it lies
+  // down again for somebody who scrolls on.
   const studies = (e: AnimationEvent) => {
     const { capture } = (e.target as HTMLElement).dataset;
-    if (e.animationName === "ex-pop" && capture)
+    if (e.animationName === "ex-pop" && capture && running)
       read(SCREENS.findIndex((s) => s.capture === capture));
     if (e.animationName === "ex-land") read(null);
   };
-  useEffect(() => () => read(null), [read]);
+  useEffect(() => (running ? () => read(null) : undefined), [running, read]);
+  const last = example.studied.at(-1)?.capture;
+  const studied = (e: AnimationEvent) => {
+    if ((e.target as HTMLElement).dataset.capture === last && !watched) setWait("on");
+  };
   return (
     <div
       ref={root}
       className={cn("ex-app", className)}
       data-building={building ? (take === 0 ? "first" : "again") : undefined}
       data-running={running || undefined}
+      data-wait={building ? wait : undefined}
       onAnimationStart={studies}
+      onAnimationEnd={studied}
     >
       {children}
       {building && <span className="ex-lens" aria-hidden="true" />}

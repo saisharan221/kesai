@@ -1,7 +1,8 @@
 import { type RefObject, useEffect, useState } from "react";
 
-/** Whether something can be seen, so nothing moves for nobody. `share` is how much must show. */
-export function useOnScreen(el: RefObject<HTMLElement | null>, share = 0): boolean {
+/** Whether something can be seen, so nothing moves for nobody. `share` is how much must show, and
+    `margin` is what doesn't count of the window. */
+export function useOnScreen(el: RefObject<HTMLElement | null>, share = 0, margin = "0px"): boolean {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const target = el.current;
@@ -10,11 +11,11 @@ export function useOnScreen(el: RefObject<HTMLElement | null>, share = 0): boole
       (entries) => {
         setSeen(entries.some((e) => e.isIntersecting && e.intersectionRatio >= share));
       },
-      { threshold: share },
+      { threshold: share, rootMargin: margin },
     );
     watch.observe(target);
     return () => watch.disconnect();
-  }, [el, share]);
+  }, [el, share, margin]);
   return seen;
 }
 

@@ -161,7 +161,7 @@ ${tears.map((t) => `  {\n    beside: "${t.beside}",\n    below: "${t.below}",\n 
 
 /* ---------- The page around them ---------- */
 /** One picture is laid side by side with itself, so its ends have to meet. */
-const EDGE = { w: 1600, h: 150, at: 36, meet: 320 };
+const EDGE = { w: 1600, h: 128, at: 32, meet: 320 };
 const around =
   (field: Field): Field =>
   (x, y) => {
@@ -190,8 +190,8 @@ if (!only || only === "brands") {
   for (const side of ["above", "below"] as const) {
     const height = around((x, out) => {
       const seed = side === "above" ? 131.7 : 71.2;
-      const bend = fbm(x * 0.0046 + seed, 8.3, 3) * 44;
-      const h = falls(out - EDGE.at - bend, 40);
+      const bend = fbm(x * 0.0046 + seed, 8.3, 3) * 36;
+      const h = falls(out - EDGE.at - bend, 26);
       const near = smooth(-0.98, -0.5, h);
       return (
         h +
@@ -215,7 +215,7 @@ if (!only || only === "brands") {
         },
         shade: day ? 0.34 : 1,
         lit: day ? [0, 0.1] : [0, 0.85],
-        shadow: { off: 20, soft: 26, dark: day ? 0.36 : 0.62, tone: rgb(6, 9, 24) },
+        shadow: { off: 16, soft: 22, dark: day ? 0.3 : 0.5, tone: rgb(6, 9, 24) },
       });
     }
   }

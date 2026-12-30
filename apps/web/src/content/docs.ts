@@ -98,7 +98,7 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Add it to `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for every project):",
         fence("json", json({ mcpServers: { kesai: { url: mcpUrl } } })),
-        "Kesai tools work immediately with no sign-in required. The [home page](/#mcp) also has an **Add to Cursor** button that installs it in one click.",
+        "Kesai tools work immediately with no sign-in required. Or pick Cursor on the [home page](/#mcp) and press **Add**, which installs it in one click.",
       ].join("\n\n"),
   }),
   client({

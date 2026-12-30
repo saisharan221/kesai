@@ -3,6 +3,8 @@
 
 .world {
   --bar: 3.5rem;
+  /* Where the app on the first screen begins, from the top of the page. */
+  --opens: clamp(38rem, 100svh - 10rem, 50rem);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -54,14 +56,15 @@
       #000 26rem
     );
     display: none;
-    inset: 0 auto auto 50%;
+    /* The app begins 50rem down in it. */
+    inset: calc(var(--opens) - 50rem) auto auto 50%;
     width: 120rem;
-    height: 88.75rem;
+    height: 105.5rem;
     margin-left: -60rem;
     mask-image: var(--ends-below);
   }
   .world-picture img {
-    height: 88.75rem;
+    height: 105.5rem;
   }
   .world[data-world="still"] .world-picture {
     display: block;

@@ -43,7 +43,6 @@ export function Slip({ order, state, onPack }: { order: Order; state: State; onP
       <div className="dk-foot" data-packed={packed || undefined}>
         <span className="dk-label" aria-hidden="true">
           {bars(order.id).map((w, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: the bars of one label never move.
             <i key={i} style={{ width: `${w}px` }} />
           ))}
         </span>

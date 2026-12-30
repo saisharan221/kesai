@@ -68,7 +68,7 @@ export function Brands() {
         data-over={over !== undefined || undefined}
         data-picked={picked !== undefined || undefined}
       >
-        <div className="brands-names">
+        <div className="brands-names" data-brand={BRANDS[at]?.id}>
           {BRANDS.map(({ id, name }, i) => (
             <button
               key={id}

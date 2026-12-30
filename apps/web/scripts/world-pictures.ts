@@ -131,11 +131,11 @@ const FIRST: readonly Picture[] = [
   {
     // Beside the words and behind the app, as a large screen shows it: centred, like the page.
     file: "opening",
-    ...{ w: 1920, h: 1420, ratio: 1.25, quality: 62 },
+    ...{ w: 1920, h: 1688, ratio: 1.25, quality: 62 },
     // It ends in the page by its mask (world.css): a fade in the picture would come out in bands.
     still: { view: "high", fade: [0.001, 0.001], shore: 9000 },
-    app: [352, 534, 1216, 720],
-    stage: [832, 1600, 816, 768],
+    app: [352, 800, 1216, 720],
+    stage: [832, 1900, 816, 768],
   },
   {
     // Above the words, for a phone.
@@ -146,7 +146,7 @@ const FIRST: readonly Picture[] = [
       fade: [0.001, 40],
       edge: [1500, 60, -1 / 200],
       shore: 9000,
-      high: { x: 360, y: 120, ahead: 1000, right: 330, tilt: 0.82, away: 3000 },
+      high: { x: 360, y: 120, ahead: 1280, right: 380, tilt: 0.82, away: 3000 },
     },
     app: [0, 300, 720, 100],
     stage: [0, 400, 720, 100],

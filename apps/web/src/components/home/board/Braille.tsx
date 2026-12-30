@@ -25,12 +25,7 @@ export function Braille({ text }: { text: string }) {
     // Its pins are not the dots Kesai's own design check looks for.
     <span ref={row} className="braille" data-kesai-ignore="">
       {Array.from({ length: CELLS }, (_, cell) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: a display has its cells where they are.
-          key={cell}
-          className="braille-cell"
-          style={{ "--i": cell } as CSSProperties}
-        >
+        <span key={cell} className="braille-cell" style={{ "--i": cell } as CSSProperties}>
           {PINS.map((pin) => (
             <i key={pin} data-up={((line[cell] ?? 0) & pin) > 0 || undefined} />
           ))}

@@ -116,7 +116,7 @@ async function mainCard(browser) {
         fade: [0.001, 0.001],
         shore: 9000,
         edge: [480, -20, 0.0033],
-        high: { x: 884, y: 330, ahead: 1300, right: 560, tilt: 0.8, away: 2650 },
+        high: { x: 884, y: 330, ahead: 1520, right: 520, tilt: 0.78, away: 2560 },
       },
       app: [-10, 664, 1000, 80],
       stage: [0, 2000, 816, 768],

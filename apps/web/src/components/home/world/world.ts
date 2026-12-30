@@ -1,6 +1,7 @@
 // Flies over the landscape of places.ts (WebGL2, no library; drawn by shaders.ts). The page starts
 // high above it, on the left side of the first screen. As the page scrolls, the camera comes down to
 // the screen the visitor looks at, and from there it flies on to the ones they pick.
+import { bitmap } from "../bitmap.ts";
 import { STUDIES } from "../studies.ts";
 import { animate, type Box, density, NOWHERE, openCanvas, program, surveyor } from "./gl.ts";
 import { ATLAS, CLOSE, HIGH, LENSES, PLATES, place } from "./places.ts";
@@ -27,7 +28,7 @@ export interface WorldOptions {
   at: number;
   /** Everything is there and the first picture is drawn. */
   onReady?: () => void;
-  /** The browser took the canvas away again. */
+  /** The browser took the canvas away again, or its pictures didn't come. */
   onLost?: () => void;
   /** One picture and no motion, for scripts/world-pictures.ts. */
   still?: Still;
@@ -51,7 +52,7 @@ export interface Still {
 }
 
 /** The part of the landscape that ever shows, and how finely it is surveyed. */
-const LAND: Box = [-2100, -5900, 6300, 7100];
+const LAND: Box = [-2100, -4900, 6900, 6100];
 const CELL = 3.4;
 /** As wide as a screen looks on the stage, in the landscape's units. */
 const ACROSS = 960;
@@ -61,12 +62,15 @@ const WIDE = 1060;
 const SPARE = 120;
 /** The page's own sheet: how far it reaches beside its words, how far above the app its edge turns
     left, and over how much of the page that takes. */
-const EDGE = { right: 752, low: -110, turns: 640, room: 150, ends: 560, margin: 72 };
+const EDGE = { right: 840, low: -110, turns: 640, room: 150, ends: 560, margin: 72 };
 /** Below the studies the page goes on: how far below them its edge is, and how much around it is
     surveyed. */
 const SHORE = { below: 48, around: 304 };
 /** Where words stand on it: it goes on behind the lower end of the app, and ends this far below them. */
 const WHOLE = { behind: 120, below: 88 };
+/** Where on the first screen the camera looks: between the page's edge and the window's, and between
+    the top of the page and the app. */
+const LOOKS = { across: 0.46, down: 0.445 };
 /** Which part of the way to the studies the camera needs to come down, and how much slower than the
     page the landscape moves until then. */
 const DESCENT = { from: 0.06, to: 0.97, slower: 0.8 };
@@ -103,16 +107,12 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   let shown: Theme | undefined;
   let large = 0;
   let stopped = false;
-  const picture = async (name: string) => {
-    const img = new Image();
-    img.src = `${opt.still?.media ?? "/media/home/"}${name}.webp`;
-    await img.decode();
-    return img;
-  };
-  const hang = (img: HTMLImageElement, i: number) => {
+  const picture = (name: string) => bitmap(`${opt.still?.media ?? "/media/home/"}${name}.webp`);
+  const hang = (img: ImageBitmap, i: number) => {
     gl.activeTexture(gl.TEXTURE2 + i);
     gl.bindTexture(gl.TEXTURE_2D, textures[i] ?? null);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    img.close();
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -268,8 +268,8 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     // Where on the page the camera looks. High up that place moves slower than the page.
     const beside = corner.x + EDGE.right;
     const middle = {
-      x: high.x ?? mix(beside, size.w, 0.46),
-      y: (high.y ?? 330) + scroll * (1 - DESCENT.slower),
+      x: high.x ?? mix(beside, size.w, LOOKS.across),
+      y: (high.y ?? corner.y * LOOKS.down) + scroll * (1 - DESCENT.slower),
     };
     const centre = { x: mix(middle.x, stage.x, down), y: mix(middle.y, stage.y, down) - top };
     const turn = mix(high.turn, CLOSE.turn, down) + hand.x * SWAY.turn;
@@ -334,8 +334,10 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
 
   measure();
   scrolled();
-  void load(theme());
-  if (opt.still !== undefined) return { go: () => {}, read: () => {}, stop: () => {} };
+  if (opt.still !== undefined) {
+    void load(theme());
+    return { go: () => {}, read: () => {}, stop: () => {} };
+  }
 
   // ---------- The flight ----------
   let busyUntil = performance.now();
@@ -401,11 +403,17 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     hand.toY = (e.clientY / window.innerHeight - 0.5) * 2;
     busy(200);
   };
-  const lost = (e: Event) => {
-    e.preventDefault();
+  const lose = () => {
+    if (stopped) return;
     stop();
     opt.onLost?.();
   };
+  const lost = (e: Event) => {
+    e.preventDefault();
+    lose();
+  };
+  // Without the small pictures there is nothing to fly over. The large ones can be missing.
+  const look = () => load(theme()).catch(() => shown !== theme() && lose());
   const rest = animate(canvas, {
     draw: step,
     busy: () => performance.now() < busyUntil,
@@ -421,7 +429,7 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   };
   const resized = new ResizeObserver(again);
   const themed = new MutationObserver(() => {
-    if (shown !== undefined && shown !== theme()) void load(theme());
+    if (shown !== undefined && shown !== theme()) look();
   });
   const stop = () => {
     stopped = true;
@@ -439,6 +447,7 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   window.addEventListener("resize", again, { passive: true });
   window.addEventListener("pointermove", point, { passive: true });
   canvas.addEventListener("webglcontextlost", lost);
+  look();
 
   return {
     go: (study) => {

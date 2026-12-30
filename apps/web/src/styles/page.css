@@ -215,7 +215,7 @@
 }
 .connect-bar {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.875rem;
 }
 .connect-agents {
   display: flex;
@@ -260,7 +260,7 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-@container (min-width: 44rem) {
+@container (min-width: 40rem) {
   .connect-bar {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;

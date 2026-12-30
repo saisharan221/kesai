@@ -17,9 +17,9 @@ export const CLOSE: Camera = { turn: 0.35, tilt: 0.66, away: 1500 };
 export const HIGH: Camera & { ahead: number; right: number } = {
   turn: 0.35,
   tilt: 0.99,
-  away: 3300,
-  ahead: 1660,
-  right: 420,
+  away: 2700,
+  ahead: 1680,
+  right: 260,
 };
 
 /** Where a place is on the ground. */
@@ -34,21 +34,17 @@ export const SCREEN = { w: 1440, h: 900 };
 /** Where the screens lie. The captures are in tools/sites/content, by the same names. */
 export const SCREENS = [
   { capture: "plane/work-items", ahead: 0, right: 0, scale: 0.62 },
-  { capture: "umami/overview", ahead: 930, right: 170, scale: 0.62 },
-  { capture: "calcom/booker", ahead: 1800, right: 60, scale: 0.62 },
-  { capture: "medusa/order", ahead: 1290, right: 1330, scale: 0.62 },
-  { capture: "twenty/opportunities", ahead: 2660, right: 190, scale: 0.64 },
-  { capture: "excalidraw/canvas", ahead: 2190, right: 1210, scale: 0.6 },
-  { capture: "plane/board", ahead: 400, right: 1220, scale: 0.58 },
-  { capture: "langfuse/traces", ahead: 3560, right: 60, scale: 0.62 },
-  { capture: "rocketchat/room", ahead: 3090, right: 1330, scale: 0.62 },
-  { capture: "docmost/editor", ahead: 3980, right: 1210, scale: 0.6 },
-  { capture: "calcom/event-types", ahead: 1740, right: 2470, scale: 0.6 },
-  { capture: "infisical/secrets", ahead: 2640, right: 2390, scale: 0.62 },
-  { capture: "documenso/fields", ahead: 3560, right: 2480, scale: 0.6 },
-  { capture: "medusa/product", ahead: 4480, right: 2360, scale: 0.6 },
-  { capture: "twenty/people", ahead: 4460, right: 170, scale: 0.6 },
-  { capture: "umami/website-settings", ahead: 760, right: 2440, scale: 0.6 },
+  { capture: "umami/overview", ahead: 1210, right: 220, scale: 0.62 },
+  { capture: "calcom/booker", ahead: 2340, right: 80, scale: 0.62 },
+  { capture: "medusa/order", ahead: 1680, right: 1730, scale: 0.62 },
+  { capture: "twenty/opportunities", ahead: 3460, right: 250, scale: 0.64 },
+  { capture: "excalidraw/canvas", ahead: 2850, right: 1570, scale: 0.6 },
+  { capture: "plane/board", ahead: 520, right: 1590, scale: 0.58 },
+  { capture: "langfuse/traces", ahead: 4630, right: 80, scale: 0.62 },
+  { capture: "rocketchat/room", ahead: 4020, right: 1730, scale: 0.62 },
+  { capture: "calcom/event-types", ahead: 2260, right: 3210, scale: 0.6 },
+  { capture: "infisical/secrets", ahead: 3430, right: 3110, scale: 0.62 },
+  { capture: "umami/website-settings", ahead: 990, right: 3170, scale: 0.6 },
 ] as const;
 
 /** The small pictures of all of them, in one: this many side by side, each this wide (px). */
@@ -75,14 +71,14 @@ export const LENSES = STUDIES.map(({ part, lens }, i) => {
 
 /** Rocks between them: ahead, right, two radii, turn, height. */
 const ROCKS = [
-  [-330, 700, 70, 50, 0.4, 1.3],
-  [560, -520, 74, 46, -0.3, 1.26],
-  [1500, -400, 76, 50, 0.4, 1.28],
-  [2460, -620, 90, 60, 0, 1.3],
-  [900, -1300, 120, 80, 0.3, 1.32],
-  [1900, -1400, 120, 90, -0.3, 1.32],
-  [3300, -760, 130, 90, 0.2, 1.34],
-  [860, 2100, 110, 80, 0.2, 1.34],
+  [-430, 910, 70, 50, 0.4, 1.3],
+  [730, -680, 74, 46, -0.3, 1.26],
+  [1950, -520, 76, 50, 0.4, 1.28],
+  [3200, -810, 90, 60, 0, 1.3],
+  [1170, -1690, 120, 80, 0.3, 1.32],
+  [2470, -1820, 120, 90, -0.3, 1.32],
+  [4290, -990, 130, 90, 0.2, 1.34],
+  [1120, 2730, 110, 80, 0.2, 1.34],
 ] as const;
 
 const glsl = (n: number) => (Number.isInteger(n) ? `${n}.` : n.toFixed(4));

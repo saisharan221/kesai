@@ -272,7 +272,6 @@
   }
   .ex-app[data-building] .ex-mark b + b {
     animation-delay: -440ms;
-    animation-iteration-count: 17;
   }
   .ex-app[data-building] .ex-say {
     visibility: visible;
@@ -318,7 +317,18 @@
     animation-delay: calc(var(--study) + 700ms);
   }
   .ex-app[data-building] .ex-studied img:nth-child(3) {
-    animation-delay: calc(var(--study) + 1140ms);
+    animation-delay: calc(var(--study) + 1100ms);
+  }
+  /* It has studied, and nobody can see the rest yet. */
+  .ex-app[data-wait="on"] * {
+    /* biome-ignore lint/complexity/noImportantStyles: beats every step of this timeline. */
+    animation-play-state: paused !important;
+  }
+  .ex-app[data-wait="on"] .ex-mark b {
+    animation: none;
+  }
+  .ex-app[data-wait="over"] .ex-mark b {
+    animation-iteration-count: 10;
   }
   .ex-app[data-building] .ex-again {
     animation: ex-pop 460ms var(--spring) calc(var(--done) + 200ms) backwards;
