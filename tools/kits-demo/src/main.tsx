@@ -1,16 +1,6 @@
-// One page, two uses, chosen by the address:
-//
-//   /demo/?scene=analytics       a whole screen, for the landing page
-//   /demo/?part=umami/date-filter  one part, for its Teardowns page
-//
-// ?theme=dark|light sets the theme (else the system's); see scene-app.tsx and part-app.tsx.
-const params = new URLSearchParams(location.search);
+// One part, running on its own page: /demo/?part=umami/date-filter. The part's Teardowns page frames
+// it. ?theme=dark|light sets the theme (else the system's); part-app.tsx has the rest.
+import { mount } from "./part-app";
+
 const root = document.getElementById("root");
-
-if (root && params.has("scene")) {
-  void import("./scene-app").then((m) => m.mount(root, params));
-} else if (root) {
-  void import("./part-app").then((m) => m.mount(root, params));
-}
-
-export {};
+if (root) void mount(root, new URLSearchParams(location.search));

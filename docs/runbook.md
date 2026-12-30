@@ -53,8 +53,8 @@ publish, `/sites` shows its empty state and nothing else changes.
 **Running parts and their install files.** The web build writes them into the Worker's static assets
 (`apps/web/scripts/parts.ts`): `/demo` runs the parts in a sandbox, `/r` is the shadcn registry that
 `npx shadcn add https://kesai.dev/r/…` reads. Both hold approved parts only, so nothing has to be
-uploaded and rolling back the Worker rolls them back too. The homepage's own screens are the one
-exception: `tools/kits-demo/src/scenes` builds them from parts, approved or not.
+uploaded and rolling back the Worker rolls them back too. The homepage is the one exception: it runs
+two parts itself, approved or not (`tools/kits-demo/src/home`: Plane's board and Cal.com's booker).
 
 **Republish now.** Actions → Publish sites → Run workflow (or
 `gh workflow run "Publish sites" --repo saisharan221/kesai`).
@@ -71,9 +71,11 @@ other value means enabled. Pages keep serving the last published rows.
 2. Take the running parts and their code down too. They are static files in the web Worker, so the
    database can't hide them: they stay up until a deploy without them. In one commit, set
    `"archived": true` in `tools/sites/content/<slug>/site.json` (or delete the folder; the next publish
-   then deletes its rows), which removes them from `/demo` and `/r`. If the homepage or `/design`
-   shows the product (`PART_NAMES` in `tools/kits-demo/src/scenes/names.ts`, `RUN_PARTS` in
-   `apps/web/src/content/run.ts`), take those screens out as well. Merge.
+   then deletes its rows), which removes them from `/demo` and `/r`. Take it off the homepage and
+   `/design` as well, if it is there: the screens in the homepage's landscape
+   (`src/components/home/world/places.ts` and `studies.ts` in `apps/web`, then
+   `scripts/world-pictures.ts`), the two parts it runs (`tools/kits-demo/src/home`), the papers it
+   prints (`src/components/home/papers/papers.ts`) and `RUN_PARTS` in `src/content/run.ts`. Merge.
 3. Delete the R2 prefix `sites/<slug>/`.
 
 To take one screen out of MCP `find_references` without removing it from `/sites`, set its

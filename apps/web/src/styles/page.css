@@ -377,8 +377,3 @@
     transform: translateY(12px);
   }
 }
-@keyframes page-light {
-  from {
-    opacity: 0;
-  }
-}

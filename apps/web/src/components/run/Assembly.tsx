@@ -30,7 +30,7 @@ export function Assembly() {
   const [scale, setScale] = useState(0);
   const touched = useRef(false);
   const timer = useRef(0);
-  const scene = useScene(undefined, RUN.build);
+  const scene = useScene(RUN.build);
   const tried = useTried(scene.frame, "run");
 
   const go = (next: State) => {
@@ -56,7 +56,7 @@ export function Assembly() {
   );
 
   useStartNearby(stage, () => {
-    if ((stage.current?.clientWidth ?? 0) >= LIVE_FROM) scene.show({});
+    if ((stage.current?.clientWidth ?? 0) >= LIVE_FROM) scene.start();
   });
   const loads = scene.src !== null;
   useEffect(() => {

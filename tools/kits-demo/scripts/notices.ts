@@ -11,7 +11,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { type LoadedKit, loadKits } from "@cc/kits-tool/manifest";
 import { publicParts } from "@cc/kits-tool/public";
-import { PART_NAMES } from "../src/scenes/names.ts";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const FILE = path.join(ROOT, "dist/licences.md");
@@ -74,11 +73,6 @@ export function stylesheetNotices(listed: string): string {
     .join("\n---\n\n");
 }
 
-/** Whether a part is in this build: people can open it, or a screen on the homepage has it. */
-export function isBundled(id: string, shown: ReadonlySet<string>, all = false): boolean {
-  return all || shown.has(id) || id in PART_NAMES;
-}
-
 /** The notice in a file's header: from its SPDX line to where the header says what was ported. */
 export function notice(source: string): string | null {
   const lines = source.split("\n");
@@ -118,9 +112,8 @@ export function partNotices(kits: Pick<LoadedKit, "manifest" | "contents">[]): s
 if (import.meta.main) {
   const packages = fs.readFileSync(FILE, "utf8");
   const shown = publicParts();
-  const kits = loadKits().filter(({ manifest: m }) =>
-    isBundled(`${m.site}/${m.part}`, shown, process.env.KITS_ALL === "1"),
-  );
+  const all = process.env.KITS_ALL === "1";
+  const kits = loadKits().filter(({ manifest: m }) => all || shown.has(`${m.site}/${m.part}`));
   fs.writeFileSync(
     FILE,
     [

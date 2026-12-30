@@ -5,26 +5,28 @@ import { Link } from "@tanstack/react-router";
 import { type CSSProperties, useId } from "react";
 import { RUN_PARTS } from "../../content/run.ts";
 import { track } from "../../lib/track.ts";
-import type { PartFacts } from "../home/screens.ts";
 import { useCopied } from "../mcp-ui.ts";
 
 const ADD = "npx shadcn@latest add ";
 
+/** Each part's install command, or null while it is in review (src/parts.gen.ts). */
+type Installs = Readonly<Record<string, string | null>>;
+
 /** One command for all of them, as the agent ran it, or null while any is still in review. */
-function installAll(facts: Readonly<Record<string, PartFacts>>): string | null {
+function installAll(installs: Installs): string | null {
   const urls: string[] = [];
   for (const { id } of RUN_PARTS) {
-    const install = facts[id]?.install;
+    const install = installs[id];
     if (!install) return null;
     urls.push(install.replace(ADD, ""));
   }
   return ADD + urls.join(" ");
 }
 
-export function Installed({ parts }: { parts: Readonly<Record<string, PartFacts>> }) {
+export function Installed({ installs }: { installs: Installs }) {
   const uid = useId();
   const { copied, copy } = useCopied();
-  const command = installAll(parts);
+  const command = installAll(installs);
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
       <div className="page-split">
@@ -65,7 +67,7 @@ export function Installed({ parts }: { parts: Readonly<Record<string, PartFacts>
                 }
               />
               <h3>
-                {parts[p.id]?.install ? (
+                {installs[p.id] ? (
                   <Link
                     to="/sites/$slug/$part"
                     params={{ slug: site, part }}

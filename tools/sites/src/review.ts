@@ -45,7 +45,6 @@ const DEMO_SOURCES = [
     "src/base.css",
     "src/components/ui",
     "src/fonts.css",
-    "src/frame.ts",
     "src/lib",
     "src/main.tsx",
     "src/part-app.tsx",

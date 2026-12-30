@@ -92,10 +92,10 @@ export function Results() {
 function App({ result }: { result: SkillResult }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
-  const scene = useScene(undefined, result.build);
+  const scene = useScene(result.build);
   useTried(scene.frame, `skill_${result.id}`);
   useStartNearby(box, () => {
-    if ((box.current?.parentElement?.clientWidth ?? 0) >= LIVE_FROM) scene.show({});
+    if ((box.current?.parentElement?.clientWidth ?? 0) >= LIVE_FROM) scene.start();
   });
   const loads = scene.src !== null;
   useEffect(() => {

@@ -1,12 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { loadKits } from "@cc/kits-tool/manifest";
-import {
-  isBundled,
-  notice,
-  partNotices,
-  stylesheetNotices,
-  stylesheetPackages,
-} from "./notices.ts";
+import { notice, partNotices, stylesheetNotices, stylesheetPackages } from "./notices.ts";
 
 describe("licence notices", () => {
   test("a notice ends where the header starts to describe the port", () => {
@@ -33,15 +27,6 @@ import * as React from "react";`;
     }
     expect(text).toContain("Umami Software");
     expect(text).toContain("The above copyright notice");
-  });
-
-  test("only parts that are in the build are named", () => {
-    const shown = new Set(["langfuse/command-menu"]);
-    expect(isBundled("langfuse/command-menu", shown)).toBe(true);
-    // On the homepage's screen, approved or not.
-    expect(isBundled("umami/metrics-bar", shown)).toBe(true);
-    expect(isBundled("novu/api-keys", shown)).toBe(false);
-    expect(isBundled("novu/api-keys", shown, true)).toBe(true);
   });
 
   test("packages only a stylesheet uses are found, with their licence", () => {

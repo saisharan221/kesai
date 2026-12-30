@@ -8,7 +8,7 @@ import { OG_IMAGES } from "../lib/og-images.ts";
 import { preloadScreen } from "../lib/preload.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
-import { PARTS } from "../parts.gen.ts";
+import { INSTALLS } from "../parts.gen.ts";
 import runStylesheet from "../styles/run.css?url";
 
 const TITLE = "How Claude Code designs a dashboard with Kesai";
@@ -59,7 +59,7 @@ function DesignPage() {
     <>
       <Prompted />
       <Studied />
-      <Installed parts={PARTS} />
+      <Installed installs={INSTALLS} />
       <Checked />
       <Again />
     </>

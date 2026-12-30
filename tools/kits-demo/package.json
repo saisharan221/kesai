@@ -4,29 +4,21 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./board": "./src/scenes/kanban.ts",
-    "./booker": "./src/scenes/booker.ts",
-    "./brands": "./src/scenes/brands.ts",
-    "./names": "./src/scenes/names.ts"
+    "./board": "./src/home/board.ts",
+    "./booker": "./src/home/booker.ts"
   },
   "scripts": {
     "sync": "bun run scripts/sync.ts",
     "dev": "bun run scripts/sync.ts && vite dev --port 3422",
     "build": "bun run scripts/sync.ts && NODE_ENV=production vite build && bun run scripts/notices.ts",
     "typecheck": "bun run scripts/sync.ts --all && tsc --noEmit",
-    "test": "bun test scripts src/scenes",
-    "posters": "bun run scripts/posters.ts",
-    "libraries": "bun run scripts/libraries.ts"
+    "test": "bun test scripts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
     "@cc/kits-tool": "workspace:*",
-    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
-    "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource-variable/geist": "^5.2.8",
-    "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource-variable/source-serif-4": "^6.0.2",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/inter": "4.5.15",
@@ -60,8 +52,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "playwright": "^1.56.0",
-    "sharp": "^0.35.5",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
