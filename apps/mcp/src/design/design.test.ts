@@ -501,6 +501,14 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
   });
 
+  test("the words in a marked reproduction aren't the page's own", () => {
+    // Real Chromium: a file shown as it is ("Supercharge, seamless…", "John Doe", a <code> in it),
+    // and one hype word in the page's own line above it.
+    const { text } = JSON.parse(audit("reproduction-copy", "desktop"));
+    expect(text.hype).toEqual(["effortless"]);
+    expect(text.fake).toEqual([]);
+  });
+
   test("a specimen on a mat is shown whole without counting as letterboxed (audit/10)", () => {
     const marked = checkDesign({ audits: [audit("specimen-marked", "desktop")], verbose: true });
     const unmarked = checkDesign({
@@ -548,6 +556,26 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     // other really is covered by its ::after.
     const { contrast } = JSON.parse(audit("tooltip-hidden", "desktop"));
     expect(contrast.worst.map((w: { t: string }) => w.t)).toEqual(["Covered"]);
+  });
+
+  test("what is only read out has no box to run out of, and a row of buttons isn't a row of cards", () => {
+    // Real Chromium: a list in words inside .sr-only, a 60px line holding 97px of text, and four
+    // 180×52 pills with an icon each.
+    const { layout, grids } = JSON.parse(audit("visually-hidden", "desktop"));
+    expect(layout.overflowTextExamples).toEqual(["p.narrow [40,109 60×24] content 97px in 60px"]);
+    expect(grids).toEqual([]);
+  });
+
+  test("a name stretched over its line is as big to press as the line", () => {
+    // Real Chromium: four 20px names in 56px lines. Two cover their line with an ::after, one has
+    // an ::after that presses fall through, one has none. Below them a drawing marked
+    // data-kesai-ignore, where one sheet lies on the words of another.
+    const { targets, clip } = JSON.parse(audit("stretched-names", "phone"));
+    expect(targets.examples44).toEqual([
+      '78×20 button "Only a ring"',
+      '99×20 button "Only its name"',
+    ]);
+    expect(clip.chartCollide).toBe(0);
   });
 
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {

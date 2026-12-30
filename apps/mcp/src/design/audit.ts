@@ -134,17 +134,22 @@ const SOURCE = String.raw`(() => {
   const REPRO = "[data-kesai-reproduction]";
   const reproRoots = Array.from(document.querySelectorAll(REPRO)).filter((el) => !el.parentElement?.closest(REPRO) && el.getBoundingClientRect().width >= 1);
   let reproChars = 0;
-  const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !reproRoots.length || !el.closest(REPRO));
+  // What is marked data-kesai-ignore is left out like that too, but not reported.
+  const OUT = REPRO + ",[data-kesai-ignore]", anyOut = !!document.querySelector(OUT);
+  const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !anyOut || !el.closest(OUT));
+  // Visually hidden (sr-only: a skip link, a table caption, a list in words of what a picture shows):
+  // read by assistive tech, not seen, and neither is anything inside it.
+  const unseen = new Set();
   const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   for (const el of all.slice(0, MAX)) {
     if (el.shadowRoot) shadowRoots++;
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
     if (el.closest("[data-kesai-ignore]")) continue;
+    if (unseen.has(el.parentElement)) { unseen.add(el); continue; }
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     if (reproRoots.length && el.closest(REPRO)) { for (const n of el.childNodes) if (n.nodeType === 3) reproChars += n.nodeValue.trim().length; continue; }
-    // Visually hidden (sr-only: a skip link, a table caption): read by assistive tech, not seen.
-    if (r.width <= 1 && r.height <= 1) continue;
+    if (r.width <= 1 && r.height <= 1) { if (st(el).overflow !== "visible") unseen.add(el); continue; }
     // Inside a closed <details> (but not its summary): laid out by Chrome, never shown.
     if (el.closest("details:not([open]) > :not(summary)")) continue;
     const s = st(el);
@@ -449,7 +454,8 @@ const SOURCE = String.raw`(() => {
   for (const p of visible) {
     const kids = Array.from(p.children).filter((k) => rects.has(k));
     if (kids.length < 3) continue;
-    const cards = kids.filter((k) => { const s = st(k), r = rects.get(k); return r.width * r.height >= 8000 && px(s.borderTopLeftRadius) >= 4 && (frames.has(k) || rgba(s.backgroundColor) || s.boxShadow !== "none"); });
+    // A pill to press is no card, however wide it is.
+    const cards = kids.filter((k) => { const s = st(k), r = rects.get(k); return r.width * r.height >= 8000 && !(r.height < 64 && k.matches("button,a,[role=button],[role=tab]")) && px(s.borderTopLeftRadius) >= 4 && (frames.has(k) || rgba(s.backgroundColor) || s.boxShadow !== "none"); });
     if (cards.length < 3) continue;
     const r0 = rects.get(cards[0]);
     const same = cards.filter((k) => { const r = rects.get(k); return Math.abs(r.width - r0.width) <= 4 && Math.abs(r.height - r0.height) <= 4; });
@@ -515,8 +521,23 @@ const SOURCE = String.raw`(() => {
   // Targets -------------------------------------------------------------------------------------
   const interactive = visible.filter((el) => el.matches("a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[tabindex]:not([tabindex='-1'])"));
   let under24 = 0, under44 = 0; const targetEx = [], target44Ex = [];
+  // Where a press on it lands: its own box, and that of a ::before or ::after laid over more than
+  // that (the name in a row or a card whose ::after covers all of it).
+  const hits = new Map();
   for (const el of interactive) {
-    const r = rects.get(el), s = st(el);
+    const r = rects.get(el); let l = r.left, t = r.top, rr = r.right, b = r.bottom;
+    for (const p of ["::before", "::after"]) {
+      const ps = getComputedStyle(el, p);
+      if (ps.content === "none" || ps.display === "none" || ps.position !== "absolute" || ps.pointerEvents === "none" || ps.visibility === "hidden") continue;
+      let n = el; while (n && n !== root && st(n).position === "static" && st(n).transform === "none") n = n.parentElement;
+      if (!n || n === root) continue;
+      const q = n.getBoundingClientRect(), x = q.left + n.clientLeft + px(ps.left) + px(ps.marginLeft), y = q.top + n.clientTop + px(ps.top) + px(ps.marginTop);
+      l = Math.min(l, x); t = Math.min(t, y); rr = Math.max(rr, x + px(ps.width)); b = Math.max(b, y + px(ps.height));
+    }
+    hits.set(el, { left: l, top: t, width: rr - l, height: b - t });
+  }
+  for (const el of interactive) {
+    const r = hits.get(el), s = st(el);
     // WCAG 2.5.8 inline exception: a link inside a sentence (any inline-level display, e.g. an
     // inline-flex link with an icon) is sized by the line it sits in.
     const block = el.parentElement && el.parentElement.closest("p,li,dd,td,figcaption,blockquote,span,div");
@@ -525,7 +546,7 @@ const SOURCE = String.raw`(() => {
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
     // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
     const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
-    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); continue; } }
+    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(hits.get(o))[0] - x, cxy(hits.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); continue; } }
     // The 44px touch size is for controls (a spaced 20px icon button too); links and chips in
     // running content follow the 24px rule.
     if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) { under44++; ex(target44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
@@ -533,10 +554,11 @@ const SOURCE = String.raw`(() => {
 
   // Copy ----------------------------------------------------------------------------------------
   // The page's own voice: quoted or literal text (q, code, samp, kbd, pre) is left out, so a page
-  // that quotes examples of generated copy isn't scored as writing it.
+  // that quotes examples of generated copy isn't scored as writing it. Neither is a marked copy.
   let text = (scopeEl ? scopeEl.innerText : "").slice(0, 200000);
-  for (const q of mine(QUOTED)) {
-    if (q.parentElement && q.parentElement.closest(QUOTED)) continue;
+  const NOT_OWN = QUOTED + "," + OUT;
+  for (const q of (scopeEl || document).querySelectorAll(NOT_OWN)) {
+    if (q.parentElement && q.parentElement.closest(NOT_OWN)) continue;
     const qt = q.innerText;
     if (qt) text = text.replace(qt, " ");
   }
