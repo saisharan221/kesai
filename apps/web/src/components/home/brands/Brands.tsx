@@ -58,7 +58,8 @@ export function Brands() {
           Make it look like yours
         </h2>
         <p className="section-lede">
-          One booking page on four made-up brands. It takes its colours and type from their theme.
+          One booking page on four <span className="whitespace-nowrap">made-up</span> brands. It
+          takes its colours and type from their theme.
         </p>
       </div>
       <div

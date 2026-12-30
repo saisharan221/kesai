@@ -41,7 +41,6 @@
 }
 .plug-in .section-lede {
   max-width: 44rem;
-  text-wrap: balance;
 }
 .plug-in .section-lede a {
   color: var(--fg);

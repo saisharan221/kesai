@@ -105,9 +105,10 @@ void main() {
   shade *= smoothstep(0., 10., p.y - uCut.x) * smoothstep(0., 6., uCut.y - p.y);
   o = vec4(mix(vec3(.008, .012, .04), vec3(.1, .2, .5), uDay) * shade, shade);
 
-  float lost = (1. - mix(.1, .05, uDay) * dot(p / uView, vec2(.4, .6))) * mix(.955, 1., uDay);
-  if (uTorn < .5) lost *= mix(.5, 1., smoothstep(-2., 20., p.y - uCut.x));
-  lost *= mix(.35, 1., smoothstep(0., 26., uCut.y - p.y));
+  vec3 lost = vec3(1. - mix(.1, .05, uDay) * dot(p / uView, vec2(.4, .6))) * mix(.955, 1., uDay);
+  // It gets darker into a slot: by day only as dark, and as blue, as the slot itself.
+  if (uTorn < .5) lost *= mix(mix(vec3(.5), vec3(.6, .69, .9), uDay), vec3(1.), smoothstep(-2., 20., p.y - uCut.x));
+  lost *= mix(mix(vec3(.35), vec3(.46, .57, .85), uDay), vec3(1.), smoothstep(0., 26., uCut.y - p.y));
   float grain = fract(sin(dot(floor(p * uDots), vec2(12.9898, 78.233))) * 43758.5453) - .5;
 
   for (float side = 0.; side < 2.; side++) {

@@ -16,6 +16,7 @@
   color: var(--fg-muted);
   font-size: 1.0625rem;
   line-height: 1.55;
+  text-wrap: balance;
 }
 
 .studied-frame {
