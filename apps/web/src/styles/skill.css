@@ -7,15 +7,11 @@
 .skill-stage {
   --canvas: 374;
   --u: calc(100cqw / var(--canvas));
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   container-type: inline-size;
   aspect-ratio: 374 / 600;
   margin-top: 0.875rem;
   margin-inline: calc(var(--frame-x) * -0.6);
   border-radius: 22px;
-  background: oklch(0.42 0.05 250);
 }
 .skill-app {
   position: absolute;
@@ -26,9 +22,7 @@
   overflow: hidden;
   border-radius: 14px 14px 0 0;
   background: var(--bg);
-  box-shadow:
-    0 0 0 1px oklch(0 0 0 / 22%),
-    0 24px 70px -12px oklch(0 0 0 / 50%);
+  box-shadow: var(--lies);
 }
 .skill-app img {
   width: 100%;

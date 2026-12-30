@@ -6,8 +6,9 @@
  *   public/media/home/tear-*.webp            the paper below each of those tears
  *   public/media/home/page-*.webp            the edge of the page around them
  *   public/media/home/trays-*.webp           the trays the board's cards lie in, side by side
+ *   public/media/stage/hole-*.webp           the hole a whole app lies in, on /design and /skill
  *
- *   bun run apps/web/scripts/paper-edges.ts [apart|brands|trays]
+ *   bun run apps/web/scripts/paper-edges.ts [apart|brands|trays|hole]
  */
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -38,7 +39,7 @@ const picture = async (file: string, relief: Relief) => {
   const { data, info } = paint(relief, 2);
   const { size } = await sharp(data, { raw: info })
     .webp({ quality: 80, alphaQuality: 90, smartSubsample: true, effort: 6 })
-    .toFile(`${root}apps/web/public/media/home/${file}.webp`);
+    .toFile(`${root}apps/web/public/media/${file}.webp`);
   console.log(`${file}.webp`, `${(size / 1024).toFixed(1)} KB`);
 };
 const list = (paths: readonly string[]) => `[\n${paths.map((d) => `  "${d}",`).join("\n")}\n]`;
@@ -139,8 +140,8 @@ if (!only || only === "brands") {
     } as const;
     const beside = { w: TEAR.wide, h: TEAR.long, height: (x: number, y: number) => height(y, x) };
     const under = { w: TEAR.long, h: TEAR.wide, height };
-    await picture(`tear-${id}`, { ...paper, ...beside });
-    await picture(`tear-${id}-flat`, { ...paper, ...under });
+    await picture(`home/tear-${id}`, { ...paper, ...beside });
+    await picture(`home/tear-${id}-flat`, { ...paper, ...under });
     tears.push({
       beside: steps(simpler(contour((x, y) => -beside.height(x, y), beside)), 1),
       below: steps(simpler(contour((x, y) => under.height(x, y), under)), 1),
@@ -202,7 +203,7 @@ if (!only || only === "brands") {
     for (const theme of ["dark", "light"] as const) {
       const { ground, shore, rim } = PAGE[theme];
       const day = theme === "light";
-      await picture(`page-${side}-${theme}`, {
+      await picture(`home/page-${side}-${theme}`, {
         w: EDGE.w,
         h: EDGE.h,
         height: side === "above" ? height : (x, y) => height(x, EDGE.h - y),
@@ -256,7 +257,7 @@ if (!only || only === "trays") {
   for (const theme of ["dark", "light"] as const) {
     const { rim, shore } = PAGE[theme];
     const day = theme === "light";
-    await picture(`trays-${theme}`, {
+    await picture(`home/trays-${theme}`, {
       ...size,
       height,
       sheets: [
@@ -276,5 +277,69 @@ if (!only || only === "trays") {
       },
       shadow: { off: 0, soft: 1, dark: 0, tone: rgb(6, 9, 24) },
     });
+  }
+}
+
+/* ---------- The hole an app lies in ---------- */
+/** As large as the stages in styles/run.css and styles/skill.css, or nearly: they stretch it a
+    little. `reach` is how far the torn sheets come in at the sides, above and below, counted from
+    those of a tray; below they come over the app, which is longer than the hole. `turns` is over how
+    much of the sides one goes over into the other (px). */
+const HOLES = [
+  {
+    ...{ file: "", w: 1216, h: 796, round: 28, turns: 190 },
+    reach: { sides: 1.75, above: 1.75, below: 3.6 },
+  },
+  {
+    ...{ file: "-phone", w: 374, h: 610, round: 22, turns: 64 },
+    reach: { sides: 0.42, above: 0.6, below: 2.7 },
+  },
+];
+if (!only || only === "hole") {
+  for (const { file, w, h, round, turns, reach } of HOLES) {
+    /** How far in from the rim. */
+    const into: Field = (x, y) => {
+      const dx = Math.abs(x - w / 2) - w / 2 + round;
+      const dy = Math.abs(y - h / 2) - h / 2 + round;
+      return round - Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) - Math.min(Math.max(dx, dy), 0);
+    };
+    /** The same as if it were a tray. */
+    const wide: Field = (x, y) => {
+      const above = mix(reach.sides, reach.above, smooth(120, 12, y));
+      return mix(above, reach.below, smooth(turns, turns / 14, h - y));
+    };
+    const height: Field = (x, y) => {
+      const k = wide(x, y);
+      const d = into(x, y) / k;
+      if (d < 0) return -d / 40;
+      const torn = smooth(0.4, 8, d) * smooth(60, 22, d);
+      const f = 0.016 / Math.max(k, 1) ** 0.6;
+      const off = fbm(x * f + 71, y * f + 8, 4) * 24 + fbm(x * f * 4.2 + 3, y * f * 4.2, 3) * 6;
+      return -Math.max(d + off * torn, d * 0.4) / 40;
+    };
+    const turned: Field = (x, y) => {
+      const out = [into(x + 1, y) - into(x - 1, y), into(x, y + 1) - into(x, y - 1)] as const;
+      return -(out[0] * 0.56 + out[1] * 0.83) / 2;
+    };
+    const DEEP = [1.1, 3.1, 5.6, 8.6, 12.2, 16.4];
+    for (const theme of ["dark", "light"] as const) {
+      const { rim, shore } = PAGE[theme];
+      const day = theme === "light";
+      await picture(`stage/hole-${theme}${file}`, {
+        ...{ w, h, height },
+        sheets: DEEP.map((d, i) => ({
+          down: d / 40,
+          tone: COBALT[theme](0.02 + (i / DEEP.length) * 0.66),
+        })),
+        top: { tone: () => shore, rim, there: (x, y) => smooth(-2.5, -0.5, into(x, y)) },
+        shade: day ? 0.5 : 1,
+        lit: day ? [0, 0.12] : [0, 0.85],
+        reached: (x, y) => {
+          const wall = smooth(44, 20, into(x, y) / wide(x, y)) * turned(x, y);
+          return day ? 1 + wall * 0.09 : 1 + wall * (wall < 0 ? 0.62 : 0.3);
+        },
+        shadow: { off: 15, soft: 20, dark: day ? 0.34 : 0.66, tone: rgb(6, 9, 24) },
+      });
+    }
   }
 }

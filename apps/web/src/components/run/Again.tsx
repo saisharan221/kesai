@@ -11,15 +11,6 @@ export function Again() {
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
       <div className="run-again theme-dark">
-        <img
-          src="/media/stage/night.webp"
-          alt=""
-          width={1824}
-          height={1080}
-          loading="lazy"
-          decoding="async"
-          className="page-photo"
-        />
         <div>
           <h2 id={`${uid}-title`} className="page-heading">
             Try the same prompt
@@ -32,7 +23,7 @@ export function Again() {
             <CopyPrompt variant="secondary" />
           </div>
         </div>
-        <ConnectBar placement="design" className="run-again-connect" />
+        <ConnectBar placement="design" />
       </div>
       <p className="run-facts">
         {RUN.agent} with {RUN.model}, {RUN.date}, {RUN.price} at list price.{" "}

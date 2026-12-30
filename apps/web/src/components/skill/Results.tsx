@@ -38,17 +38,8 @@ export function Results() {
         id={`${uid}-stage`}
         role="tabpanel"
         aria-labelledby={`${uid}-tab-${shown.id}`}
-        className="skill-stage"
+        className="skill-stage page-hole"
       >
-        <img
-          key={shown.light}
-          src={`/media/stage/${shown.light}.webp`}
-          alt=""
-          width={1824}
-          height={1080}
-          fetchPriority="high"
-          className="page-photo"
-        />
         <App key={shown.id} result={shown} />
       </div>
       <div className="skill-made">

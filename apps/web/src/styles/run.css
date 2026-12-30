@@ -41,14 +41,10 @@
   --became: url("/media/run/built-dark-phone.webp");
   --card: #14181b;
   --page: #0b0f10;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   container-type: inline-size;
   aspect-ratio: 374 / 620;
   margin-inline: calc(var(--frame-x) * -0.6);
   border-radius: 22px;
-  background: oklch(0.38 0.05 190);
 }
 :root[data-theme="light"] .run-stage {
   --came: url("/media/run/parts-light-phone.webp");
@@ -77,9 +73,7 @@
 }
 .run-app {
   background: var(--page);
-  box-shadow:
-    0 0 0 1px oklch(0 0 0 / 22%),
-    0 24px 70px -12px oklch(0 0 0 / 50%);
+  box-shadow: var(--lies);
   opacity: var(--t);
   transform: translateY(calc((1 - var(--t)) * 3rem));
 }
@@ -637,32 +631,29 @@
 }
 
 /* ---------- Your turn ---------- */
+/* The page is open here too, the way it is under a question's answer (page.css). */
 .run-again {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  --deep: rgb(12 16 38);
+  --walls:
+    inset 0 0 0 1px rgb(94 132 250), inset 1px 2px 0 2.5px rgb(66 98 214),
+    inset 3px 5px 0 5px rgb(38 60 158), inset 5px 9px 0 7px rgb(22 36 104),
+    inset 10px 20px 22px rgb(3 5 16 / 0.85);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  gap: 2.25rem;
   margin-inline: calc(var(--frame-x) * -0.6);
   border-radius: 22px;
-  padding: 11rem 0.5rem 0.5rem;
-  background: oklch(0.21 0.05 266);
+  padding: 2.75rem 1rem 1.25rem 1.375rem;
+  background: var(--deep);
+  box-shadow: var(--walls);
   color: white;
 }
-/* The home page's closing photo, turned round so that the words lie on its dark side. */
-.run-again .page-photo {
-  object-position: 100% 0;
-  transform: scaleX(-1);
-}
-.run-again > div:first-of-type {
-  padding-inline: 0.75rem;
-}
-.run-again-connect {
-  border-radius: 20px;
-  padding: 0.75rem;
-  background: var(--bg);
-  box-shadow: 0 24px 70px -12px oklch(0 0 0 / 50%);
+:root[data-theme="light"] .run-again {
+  --deep: rgb(52 84 184);
+  --walls:
+    inset 0 0 0 1px rgb(206 220 252), inset 1px 2px 0 2.5px rgb(166 191 247),
+    inset 3px 5px 0 5px rgb(124 155 236), inset 5px 9px 0 7px rgb(88 121 216),
+    inset 10px 20px 22px rgb(20 40 116 / 0.5);
 }
 .run-facts {
   margin-top: 1.25rem;
@@ -685,18 +676,15 @@
   .run-again {
     margin-inline: 0;
     border-radius: var(--radius-stage);
-    padding: 14rem 1.5rem 1.5rem;
+    padding: 3.5rem 2rem 2.25rem;
   }
 }
 @media (min-width: 60rem) {
   .run-again {
-    grid-template-columns: minmax(0, 1fr) 31rem;
-    align-items: end;
-    gap: 3rem;
-    padding: 15rem 2rem 2rem;
-  }
-  .run-again > div:first-of-type {
-    padding: 0 0 0.5rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr) 33rem;
+    align-items: center;
+    gap: 4rem;
+    padding: 5rem 3.5rem;
   }
 }
 

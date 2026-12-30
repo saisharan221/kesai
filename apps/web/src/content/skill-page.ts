@@ -14,8 +14,6 @@ export interface SkillResult {
   build: string;
   picture: string;
   alt: string;
-  /** The photo it stands on (public/media/stage). */
-  light: string;
   prompt: readonly string[];
 }
 
@@ -27,7 +25,6 @@ export const SKILL_RESULTS: readonly SkillResult[] = [
     build: "/media/design/builds/2026-12-29/members.html",
     picture: "/media/run/members",
     alt: "Northstar's Members page: seats in use, search and a role filter above a list of people with their role and when they were last active",
-    light: "dawn",
     prompt: [
       "Build the Members page in the settings of Northstar, a CRM for small sales teams. An admin opens it to add people, change what they can do, and remove those who left.",
       "It needs: the list of members with role and last active; inviting people by email with a role; changing a role; removing someone, with a confirmation; pending invites that can be resent or cancelled; and search. It sits inside the app's settings, next to pages like Profile, Workspace, Billing and API keys.",
@@ -41,7 +38,6 @@ export const SKILL_RESULTS: readonly SkillResult[] = [
     build: RUN.build,
     picture: "/media/run/built",
     alt: "Kelpline's dashboard: five numbers with their change, a bar chart of the last 30 days, top pages and a map of visitors by country",
-    light: "overcast",
     prompt: RUN_PROMPT,
   },
 ];

@@ -73,19 +73,11 @@ export function Assembly() {
     <div className="page-stage page-rise [--step:3]">
       <div
         ref={stage}
-        className="run-stage"
+        className="run-stage page-hole"
         data-state={state}
         data-moving={moving || undefined}
         data-live={live || undefined}
       >
-        <img
-          src="/media/stage/overcast.webp"
-          alt=""
-          width={1824}
-          height={1080}
-          fetchPriority="high"
-          className="page-photo"
-        />
         <div className="run-app">
           {(["dark", "light"] as const).map((theme) => (
             <picture key={theme} className={theme === "dark" ? "only-dark" : "only-light"}>
