@@ -22,16 +22,19 @@
   display: grid;
   padding-block: 4.5rem 5.5rem;
 }
-/* On a phone the picture runs from edge to edge, between the words and what to pick. */
+/* On a phone the picture runs from edge to edge, between the words and what to pick, and is as high
+   as it was drawn (scripts/world-pictures.ts). */
 .studied-stage {
   position: relative;
-  height: min(121vw, 36rem);
-  margin: 1.25rem calc(var(--frame-x) * -1) 0;
+  height: 128.8vw;
+  margin: 0 calc(var(--frame-x) * -1);
 }
 .studied-pictures {
   position: absolute;
   z-index: -1;
   inset: 0;
+  /* The page goes on where a picture ends. */
+  mask-image: linear-gradient(transparent, #000 1rem calc(100% - 1.5rem), transparent);
 }
 .studied-pictures > div {
   position: absolute;
@@ -106,6 +109,16 @@
   background: oklch(1 0 0 / 0.75);
 }
 
+/* From here on it is the picture of the whole island. */
+@media (min-width: 30rem) {
+  .studied-stage {
+    height: 94vw;
+    margin-top: 1rem;
+  }
+  .studied-pictures img {
+    object-position: 100% 50%;
+  }
+}
 @media (min-width: 48rem) {
   .studied-frame {
     padding-block: 7rem 6rem;
@@ -140,9 +153,6 @@
   }
   .world[data-world="still"] .studied-list {
     margin-top: 1rem;
-  }
-  .studied-pictures img {
-    object-position: 100% 50%;
   }
 }
 @media (min-width: 64rem) {
@@ -184,6 +194,8 @@
   .studied-pictures {
     inset: -6rem auto -11rem calc(-30rem - (100vw - min(100vw - 2 * var(--frame-x), 76rem)) / 2);
     width: 100vw;
+    /* On a wide screen its upper edge is out of the frame, and with it the picture's own fade. */
+    mask-image: linear-gradient(transparent, #000 11rem calc(100% - 1.5rem), transparent);
   }
   .studied-pictures img {
     object-position: 50% 100%;

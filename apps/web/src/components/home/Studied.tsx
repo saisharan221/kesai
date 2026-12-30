@@ -80,7 +80,7 @@ function Pictures({ at, all }: { at: number; all: boolean }) {
           {(["dark", "light"] as const).map((theme) => (
             <picture key={theme} className={`only-${theme}`}>
               <source
-                media="(min-width: 48rem)"
+                media="(min-width: 30rem)"
                 srcSet={`/media/home/island-${s.id}-${theme}.webp`}
               />
               <img

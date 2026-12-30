@@ -44,11 +44,21 @@
     display: block;
   }
   .world-picture {
+    /* Behind the lower half of the app it ends in the page. */
+    --ends-below: linear-gradient(
+      0deg,
+      transparent,
+      rgb(0 0 0 / 0.16) 6.5rem,
+      rgb(0 0 0 / 0.5) 13rem,
+      rgb(0 0 0 / 0.84) 19.5rem,
+      #000 26rem
+    );
     display: none;
     inset: 0 auto auto 50%;
     width: 120rem;
     height: 88.75rem;
     margin-left: -60rem;
+    mask-image: var(--ends-below);
   }
   .world-picture img {
     height: 88.75rem;
@@ -69,7 +79,12 @@
 }
 @media (min-width: 120rem) {
   .world-picture {
-    mask-image: linear-gradient(90deg, #000 calc(100% - 16rem), transparent);
+    /* In a window wider than the picture both of its sides do so too. */
+    --ends: min(16rem, 100vw - 120rem);
+    mask-image:
+      var(--ends-below),
+      linear-gradient(90deg, transparent, #000 var(--ends) calc(100% - var(--ends)), transparent);
+    mask-composite: intersect;
   }
 }
 /* The header only becomes a bar once the page moves under it. */

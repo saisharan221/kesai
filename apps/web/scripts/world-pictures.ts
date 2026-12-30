@@ -140,7 +140,8 @@ const FIRST: readonly View[] = [
     // Beside the words and behind the app, as a large screen shows it: centred, like the page.
     file: "opening",
     ...{ w: 1920, h: 1420, ratio: 1.25, quality: 62 },
-    still: { view: "high", fade: [0.001, 420], shore: 9000 },
+    // It ends in the page by its mask (world.css): a fade in the picture would come out in bands.
+    still: { view: "high", fade: [0.001, 0.001], shore: 9000 },
     app: [352, 534, 1216, 720],
     stage: [832, 1600, 816, 768],
   },
@@ -171,10 +172,10 @@ const CLOSER = (id: string): readonly View[] => [
   },
   {
     file: `island-${id}-phone`,
-    ...{ w: 430, h: 520, ratio: 2.2, quality: 68 },
-    still: { view: "lens", fade: [0.001, 0.001], edge: [900, -60, 1 / 240], shore: 462 },
+    ...{ w: 430, h: 554, ratio: 2.2, quality: 68 },
+    still: { view: "lens", fade: [0.001, 0.001], edge: [900, -38, 1 / 240], shore: 484 },
     app: [0, 0, 430, 10],
-    stage: [-105, 262, 640, 0],
+    stage: [-105, 284, 640, 0],
   },
 ];
 
