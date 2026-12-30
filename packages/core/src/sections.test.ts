@@ -78,7 +78,11 @@ describe("sections catalogue", () => {
     // Last, or past the 30-result cap once there are more than 30 heroes.
     expect(heroes.slice(0, -1)).not.toContain("payload-split-hero");
     const showcases = slugs("showcase", "coffee subscription");
-    expect(showcases.indexOf("republic-ui-timeline-scrubber")).toBe(showcases.length - 1);
+    // Sinks to the bottom of the first-per-site pass (only repeat-site showcases may trail it).
+    const distinctShowcaseSites = new Set(
+      SECTIONS.filter((s) => s.kind === "showcase").map((s) => s.site.repo),
+    ).size;
+    expect(showcases.indexOf("republic-ui-timeline-scrubber")).toBe(distinctShowcaseSites - 1);
     // A brief that names the mechanism still gets it first.
     expect(slugs("showcase", "timeline scrubber ruler odometer")[0]).toBe(
       "republic-ui-timeline-scrubber",
