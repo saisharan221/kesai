@@ -8,12 +8,12 @@
  *
  *   bun run apps/web/scripts/world-pictures.ts [screens] [views]
  */
-import { readFileSync, statSync } from "node:fs";
+import { statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { STUDIES } from "../src/components/home/studies.ts";
 import { ATLAS, SCREEN, SCREENS } from "../src/components/home/world/places.ts";
-import type { Still } from "../src/components/home/world/world.ts";
+import { openLandscape, type View } from "./landscape.ts";
 
 const from = createRequire(new URL("../../../tools/sites/package.json", import.meta.url));
 const { chromium } = from("playwright") as typeof import("playwright");
@@ -122,20 +122,12 @@ if (wanted("screens")) {
 }
 
 // ---------- What the camera sees of it ----------
-interface View {
+interface Picture extends View {
   file: string;
-  /** How large it is on the page (px), and its pixels for each of the page's. */
-  w: number;
-  h: number;
-  ratio: number;
   quality: number;
-  still: Pick<Still, "view" | "fade" | "edge" | "shore" | "high">;
-  /** Where the app on the first screen begins, and where a study lies: left, top, width, height. */
-  app: readonly [number, number, number, number];
-  stage: readonly [number, number, number, number];
 }
 
-const FIRST: readonly View[] = [
+const FIRST: readonly Picture[] = [
   {
     // Beside the words and behind the app, as a large screen shows it: centred, like the page.
     file: "opening",
@@ -162,7 +154,7 @@ const FIRST: readonly View[] = [
 ];
 
 /** A study: the whole section, and for a phone what the lens lies on, through a hole in the page. */
-const CLOSER = (id: string): readonly View[] => [
+const CLOSER = (id: string): readonly Picture[] => [
   {
     file: `island-${id}`,
     ...{ w: 1600, h: 1040, ratio: 1.2, quality: 70 },
@@ -180,73 +172,17 @@ const CLOSER = (id: string): readonly View[] => [
 ];
 
 if (wanted("views")) {
-  const built = await Bun.build({
-    entrypoints: [fileURLToPath(new URL("../src/components/home/world/world.ts", import.meta.url))],
-    target: "browser",
-    define: { "import.meta.env.DEV": "true" },
-  });
-  const script = await built.outputs[0]?.text();
-  if (!script) throw new Error("world.ts did not build");
-  const tokens = readFileSync(
-    new URL("../../../packages/ui/src/tokens.css", import.meta.url),
-    "utf8",
-  );
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
-    const page = await browser.newPage({ viewport: { width: 2000, height: 1500 } });
-    page.on("console", (m) => m.type() === "error" && console.error(m.text()));
-    await page.route("http://world.local/**", (route) => {
-      const name = new URL(route.request().url()).pathname.slice(1);
-      if (name.endsWith(".js"))
-        return route.fulfill({ contentType: "text/javascript", body: script });
-      if (name.endsWith(".webp"))
-        return route.fulfill({ contentType: "image/webp", body: readFileSync(OUT + name) });
-      const body = `<!doctype html><style>${tokens}</style><body style="background: var(--bg)">`;
-      return route.fulfill({ contentType: "text/html", body });
-    });
-    await page.goto("http://world.local/");
+    const shoot = await openLandscape(browser);
+    const views = [
+      ...FIRST.map((view) => ({ view, at: 0 })),
+      ...STUDIES.flatMap((s, at) => CLOSER(s.id).map((view) => ({ view, at }))),
+    ];
     for (const theme of THEMES) {
-      const views = [
-        ...FIRST.map((view) => ({ view, at: 0 })),
-        ...STUDIES.flatMap((s, at) => CLOSER(s.id).map((view) => ({ view, at }))),
-      ];
       for (const { view, at } of views) {
-        const url = await page.evaluate(
-          async ({ view: v, at, theme }) => {
-            document.documentElement.dataset.theme = theme;
-            const place = (el: HTMLElement, [x, y, w, h]: readonly number[]) => {
-              el.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-              return el;
-            };
-            const make = () => document.createElement("div");
-            const whole = place(make(), [0, 0, v.w, v.h]);
-            const [app, stage] = [place(make(), v.app), place(make(), v.stage)];
-            const canvas = document.createElement("canvas");
-            canvas.style.cssText = "display:block;width:100%";
-            whole.append(canvas, app, stage);
-            document.body.style.margin = "0";
-            document.body.replaceChildren(whole);
-            const { startWorld } = await import("http://world.local/world.js" as string);
-            await new Promise<void>((onReady, fail) => {
-              const still = { ...v.still, ratio: v.ratio, media: "http://world.local/" };
-              if (!startWorld(canvas, { page: whole, app, stage, at, still, onReady }))
-                fail("WebGL2 did not start");
-            });
-            // On the page's own ground: seeing through it would cost most of the picture's size.
-            const flat = document.createElement("canvas");
-            flat.width = canvas.width;
-            flat.height = canvas.height;
-            const ink = flat.getContext("2d");
-            if (!ink) throw new Error("no canvas");
-            ink.fillStyle = getComputedStyle(document.body).backgroundColor;
-            ink.fillRect(0, 0, flat.width, flat.height);
-            ink.drawImage(canvas, 0, 0);
-            return flat.toDataURL("image/png");
-          },
-          { view, at, theme },
-        );
         const file = `${OUT}${view.file.replace(/(-phone)?$/, `-${theme}$1`)}.webp`;
-        await sharp(Buffer.from(url.split(",")[1] ?? "", "base64"))
+        await sharp(await shoot(view, theme, at))
           .removeAlpha()
           .webp({ quality: view.quality, effort: 6, smartSubsample: true })
           .toFile(file);

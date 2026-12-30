@@ -304,7 +304,7 @@ if (!only || only === "hole") {
       return round - Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) - Math.min(Math.max(dx, dy), 0);
     };
     /** The same as if it were a tray. */
-    const wide: Field = (x, y) => {
+    const wide: Field = (_, y) => {
       const above = mix(reach.sides, reach.above, smooth(120, 12, y));
       return mix(above, reach.below, smooth(turns, turns / 14, h - y));
     };
