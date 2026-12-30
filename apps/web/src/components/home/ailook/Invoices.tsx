@@ -165,14 +165,17 @@ export function Invoices({ on, ref }: { on: ReadonlySet<Habit>; ref: Ref<HTMLDiv
                 <span className="inv-to">
                   {to}
                   <span className="inv-meta">
-                    {id}
-                    {on.has("dots") ? (
-                      <Scrap of="dots" className="inv-sep">
-                        •
-                      </Scrap>
-                    ) : (
-                      ", "
-                    )}
+                    <span className="inv-id">
+                      {id}
+                      {on.has("dots") ? (
+                        <Scrap of="dots" className="inv-sep">
+                          •
+                        </Scrap>
+                      ) : (
+                        ", "
+                      )}
+                      {state !== "Paid" && "due "}
+                    </span>
                     {when}
                   </span>
                 </span>

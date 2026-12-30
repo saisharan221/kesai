@@ -10,12 +10,12 @@ export const STATS = [
 ] as const;
 
 export const INVOICES = [
-  { to: "Marlow Bakery", mark: "loaf", id: "INV-2041", when: "due 4 Jan", state: "Due", sum: 1240 },
+  { to: "Marlow Bakery", mark: "loaf", id: "INV-2041", when: "4 Jan", state: "Due", sum: 1240 },
   {
     to: "Tessel Studio",
     mark: "tiles",
     id: "INV-2040",
-    when: "due 2 Jan",
+    when: "2 Jan",
     state: "Due",
     sum: 2120,
   },
@@ -23,7 +23,7 @@ export const INVOICES = [
     to: "Fenwick Cycles",
     mark: "wheel",
     id: "INV-2037",
-    when: "due 22 Dec",
+    when: "22 Dec",
     state: "Overdue",
     sum: 760,
   },
