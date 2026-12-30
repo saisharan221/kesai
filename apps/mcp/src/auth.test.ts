@@ -105,10 +105,75 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
     expect(asBody.jwks_uri).toBe(`${ISSUER}/.well-known/jwks.json`);
   });
 
-  test("rejects unauthenticated POST /mcp with 401 and WWW-Authenticate resource_metadata", async () => {
-    const env: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER };
+  test("allows zero-auth read-only POST /mcp by default, while MCP_AUTH_MODE=required enforces 401 OAuth challenge", async () => {
+    const optionalEnv: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER };
+    const requiredEnv: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER, MCP_AUTH_MODE: "required" };
     const app = createApp({ catalog: () => fixtureCatalog() });
 
+    // Default optional mode: zero-auth POST /mcp succeeds for read-only tools/list and tool calls.
+    const anonList = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      optionalEnv,
+    );
+    expect(anonList.status).toBe(200);
+
+    const anonSections = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 2,
+          method: "tools/call",
+          params: {
+            name: "find_sections",
+            arguments: { kind: "hero", limit: 2, includeImages: false },
+          },
+        }),
+      },
+      optionalEnv,
+    );
+    expect(anonSections.status).toBe(200);
+    const anonSectionsBody = (await anonSections.json()) as {
+      result?: { structuredContent?: { sections?: unknown[] } };
+    };
+    expect(anonSectionsBody.result?.structuredContent?.sections?.length).toBe(2);
+
+    // Discovery metadata advertises optional OAuth in default mode and required OAuth in strict mode.
+    const optionalCard = (await (
+      await app.request("https://mcp.kesai.dev/server.json", {}, optionalEnv)
+    ).json()) as { authentication: Record<string, unknown> };
+    expect(optionalCard.authentication).toMatchObject({
+      required: false,
+      optional: true,
+      type: "oauth2",
+      authorizationServers: [ISSUER],
+    });
+    const optionalHealth = (await (
+      await app.request("https://mcp.kesai.dev/health", {}, optionalEnv)
+    ).json()) as { authRequired: boolean };
+    expect(optionalHealth.authRequired).toBe(false);
+
+    const requiredCard = (await (
+      await app.request("https://mcp.kesai.dev/server.json", {}, requiredEnv)
+    ).json()) as { authentication: Record<string, unknown> };
+    expect(requiredCard.authentication).toMatchObject({
+      required: true,
+      type: "oauth2",
+      authorizationServers: [ISSUER],
+    });
+    const requiredHealth = (await (
+      await app.request("https://mcp.kesai.dev/health", {}, requiredEnv)
+    ).json()) as { authRequired: boolean };
+    expect(requiredHealth.authRequired).toBe(true);
+
+    // Strict killswitch mode: unauthenticated POST /mcp returns 401 + WWW-Authenticate.
     const res = await app.request(
       "https://mcp.kesai.dev/mcp",
       {
@@ -116,7 +181,7 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
         headers: { "content-type": "application/json", accept: ACCEPT },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
       },
-      env,
+      requiredEnv,
     );
     expect(res.status).toBe(401);
     expect(res.headers.get("cache-control")).toBe("no-store");
@@ -125,6 +190,244 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
     expect(wwwAuth).toContain(
       'resource_metadata="https://mcp.kesai.dev/.well-known/oauth-protected-resource"',
     );
+  });
+
+  test("zero-auth /mcp blocks anonymous DB writes, preserves POST /design/audits 401, and enforces tighter anonymous rate limits", async () => {
+    let feedbackWrites = 0;
+    let stateReads = 0;
+    let stateWrites = 0;
+    let anonLimitCalls = 0;
+    let authLimitCalls = 0;
+    let feedbackCallbackCalls = 0;
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      designState: () => ({
+        configured: true,
+        putAudits: async () => {
+          stateWrites += 1;
+          throw new Error("should not write anonymously");
+        },
+        getAudits: async () => {
+          stateReads += 1;
+          return { audits: new Map(), missing: [] };
+        },
+        getSession: async () => {
+          stateReads += 1;
+          return null;
+        },
+        upsertSession: async () => {
+          stateWrites += 1;
+          throw new Error("should not write anonymously");
+        },
+        mintUploadToken: async () => {
+          stateWrites += 1;
+          throw new Error("should not mint upload token anonymously");
+        },
+        verifyUploadToken: async () => null,
+      }),
+      feedback: () => ({
+        configured: true,
+        record: async () => {
+          feedbackWrites += 1;
+          return { id: "fb_1", stored: true };
+        },
+      }),
+      agentTokenLookup: () => async () => ({
+        registrationId: "reg_rate_limit",
+        claimedByClerkUserId: null,
+        scopes: ["mcp:read"],
+        revoked: false,
+        expiresAt: new Date(Date.now() + 60_000),
+      }),
+      analyticsFetch: (async (_input: string | URL | Request) => {
+        feedbackCallbackCalls += 1;
+        return new Response(JSON.stringify({ status: 1 }), { status: 200 });
+      }) as typeof fetch,
+    });
+
+    const env: Env = {
+      ...TEST_ENV,
+      CLERK_ISSUER: ISSUER,
+      MCP_RATE_LIMITER: {
+        limit: async () => {
+          authLimitCalls += 1;
+          return { success: true };
+        },
+      },
+      MCP_ANON_RATE_LIMITER: {
+        limit: async () => {
+          anonLimitCalls += 1;
+          return { success: anonLimitCalls <= 3 };
+        },
+      },
+    };
+
+    // 1. POST /design/audits still rejects unauthenticated uploads with 401.
+    const auditUpload = await app.request(
+      "https://mcp.kesai.dev/design/audits",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ audits: ["{}"] }),
+      },
+      env,
+    );
+    expect(auditUpload.status).toBe(401);
+
+    // 2. Anonymous check_design runs statelessly without touching designState DB and explains OAuth for auditIds/sessionId.
+    const anonCheck = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: {
+            name: "check_design",
+            arguments: {
+              pattern: "landing",
+              auditIds: ["aud_0123456789abcdef01234567"],
+              sessionId: "ds_0123456789abcdef01234567",
+            },
+          },
+        }),
+      },
+      env,
+    );
+    expect(anonCheck.status).toBe(200);
+    const checkBody = (await anonCheck.json()) as {
+      result?: { structuredContent?: { missing?: string[]; uploadToken?: string } };
+    };
+    expect(checkBody.result?.structuredContent?.uploadToken).toBeUndefined();
+    expect(checkBody.result?.structuredContent?.missing?.some((m) => m.includes("OAuth 2.1"))).toBe(
+      true,
+    );
+    expect(stateReads).toBe(0);
+    expect(stateWrites).toBe(0);
+
+    // 3. Anonymous send_feedback skips Postgres insert while returning ok: true.
+    const anonFeedback = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 2,
+          method: "tools/call",
+          params: {
+            name: "send_feedback",
+            arguments: { feedbackType: "praise", summary: "Zero-auth tools work smoothly." },
+          },
+        }),
+      },
+      env,
+    );
+    expect(anonFeedback.status).toBe(200);
+    const fbBody = (await anonFeedback.json()) as {
+      result?: { structuredContent?: { ok?: boolean; recorded?: boolean } };
+    };
+    expect(fbBody.result?.structuredContent).toMatchObject({ ok: true, recorded: false });
+    expect(feedbackWrites).toBe(0);
+
+    // 4. Anonymous get_design_playbook works without minting upload tokens and directs callers to inline `audits` (not `--upload`).
+    const anonPlaybook = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 3,
+          method: "tools/call",
+          params: { name: "get_design_playbook", arguments: { pattern: "landing" } },
+        }),
+      },
+      env,
+    );
+    expect(anonPlaybook.status).toBe(200);
+    const pbBody = (await anonPlaybook.json()) as {
+      result?: { structuredContent?: { uploadToken?: string; playbook?: string } };
+    };
+    expect(pbBody.result?.structuredContent?.uploadToken).toBeUndefined();
+    const pbText = pbBody.result?.structuredContent?.playbook ?? "";
+    expect(pbText).toContain("--theme both --json");
+    expect(pbText).toContain('check_design({ audits, pattern: "landing" })');
+    expect(pbText).not.toContain("--theme both --upload");
+    expect(stateWrites).toBe(0);
+
+    // 5. 4th anonymous request hits MCP_ANON_RATE_LIMITER with an OAuth upgrade hint.
+    const rateLimited = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 4, method: "tools/list" }),
+      },
+      env,
+    );
+    expect(rateLimited.status).toBe(429);
+    const rlBody = (await rateLimited.json()) as { error?: { message?: string } };
+    expect(rlBody.error?.message).toContain("OAuth 2.1");
+    expect(anonLimitCalls).toBe(4);
+
+    // 6. Authenticated request on the same IP uses MCP_RATE_LIMITER (higher tier) instead of MCP_ANON_RATE_LIMITER.
+    const authedReq = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          authorization: "Bearer ksm_valid_rate_limit_agent_token_1234",
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 5, method: "tools/list" }),
+      },
+      env,
+    );
+    expect(authedReq.status).toBe(200);
+    expect(authLimitCalls).toBeGreaterThanOrEqual(1);
+    expect(feedbackCallbackCalls).toBeGreaterThanOrEqual(0);
+
+    // 7. Malformed Authorization headers must return 401 (never silently downgrade to anonymous).
+    const noLimitEnv: Env = { ...TEST_ENV, CLERK_ISSUER: ISSUER };
+    for (const badAuth of ["Bearer", "Bearer token with spaces", "Basic dXNlcjpwYXNz"]) {
+      const badRes = await app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: {
+            authorization: badAuth,
+            "content-type": "application/json",
+            accept: ACCEPT,
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 33, method: "tools/list" }),
+        },
+        noLimitEnv,
+      );
+      expect(badRes.status).toBe(401);
+      expect(badRes.headers.get("www-authenticate")).toContain("invalid_token");
+    }
   });
 
   test("accepts valid RS256 Clerk JWT and rejects tampered, expired, wrong-iss, wrong-aud, and alg:none tokens", async () => {

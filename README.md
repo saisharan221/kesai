@@ -56,7 +56,7 @@ The quickest way is to ask the agent. Paste this into Claude Code, Cursor, Codex
 Read https://kesai.dev/llms.txt and set up Kesai for this project.
 ```
 
-Or add the MCP server yourself. It runs at `https://mcp.kesai.dev/mcp`, and the sign-in is free, with no API key.
+Or add the MCP server yourself. It runs at `https://mcp.kesai.dev/mcp` and needs no account or API key.
 
 <p>
   <a href="https://cursor.com/install-mcp?name=kesai&config=eyJ1cmwiOiJodHRwczovL21jcC5rZXNhaS5kZXYvbWNwIn0%3D"><img alt="Add to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32" /></a>
@@ -157,6 +157,7 @@ agy mcp add kesai https://mcp.kesai.dev/mcp
 
 | Tool                   | What it does                                                                                 |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
+| `start_build`          | The way in for any request: a component, a landing page or an app screen                     |
 | `get_design_playbook`  | The method, step by step, and a checklist for the screen being built                         |
 | `find_references`      | Real product screens for a pattern: measured specs, why they work and the parts in them      |
 | `get_design_md`        | A product's design system as `DESIGN.md`, taken from its theme source                        |
@@ -166,6 +167,8 @@ agy mcp add kesai https://mcp.kesai.dev/mcp
 | `verify_build`         | Checks that the installed part behaves like the published one                                |
 | `get_site`             | One product's teardown: its screens, their parts and what each is built with                 |
 | `find_components_like` | The open-source components closest to a part of a real product                               |
+| `find_sections`        | Landing-page sections of real open-source sites: heroes, bento grids, showcases, footers     |
+| `get_section`          | How one section is built: its specs, its source lines and what to change before reuse        |
 | `compare_components`   | One component type across libraries: size, primitive, licence, install command               |
 | `search_components`    | Finds components by name, type, size, primitive or licence                                   |
 | `get_component_source` | A component's source and install command, with its licence and credit                        |
@@ -177,14 +180,14 @@ agy mcp add kesai https://mcp.kesai.dev/mcp
 
 The server also offers two prompts (`design_ui`, `pick_component`) and resources for the playbook, the audit script, references, comparisons and single components. [The tool reference](https://kesai.dev/docs/tools) has every parameter.
 
-`check_design` needs no access to your code. A small script measures the page in the browser and sends sizes, spacing, colours and short bits of text such as button labels. They expire after a day.
+`check_design` needs no access to your code. A small script measures the page in the browser and sends sizes, spacing, colours and short bits of text such as button labels. None of it is kept longer than a day.
 
 ## How it is built
 
 ```mermaid
 flowchart LR
   User["Browser or AI agent"] -->|HTTPS + CSP| Web["apps/web\nTanStack Start Worker\n(kesai.dev)"]
-  User -->|Streamable HTTP\nOAuth 2.1| MCP["apps/mcp\nHono MCP Worker\n(mcp.kesai.dev)"]
+  User -->|Streamable HTTP| MCP["apps/mcp\nHono MCP Worker\n(mcp.kesai.dev)"]
   User -.->|Sandboxed iframe| Previews["Cloudflare R2\nIsolated preview origin\n(previews.kesai.dev)"]
 
   Web -->|Static assets| Parts["/demo: running parts, sandboxed\n/r: their shadcn registry"]
@@ -204,13 +207,13 @@ flowchart LR
 | Database (`packages/db`)                        | Supabase Postgres through [Drizzle ORM](https://orm.drizzle.team) (`app` schema) and Cloudflare Hyperdrive |
 | Product parts (`tools/kits`, `tools/kits-demo`) | shadcn registry items, built with Vite and served by the website                                           |
 | Library previews (`tools/previews`)             | Isolated Vite and Playwright builds, hosted on Cloudflare R2                                               |
-| Sign-in                                         | [Clerk](https://clerk.com) OAuth 2.1 (optional: everything runs locally without keys)                      |
+| Sign-in (optional)                              | [Clerk](https://clerk.com) OAuth 2.1; everything runs locally without keys                                 |
 
 ### Security
 
 - **Previews run on their own origin.** Third-party component code builds in CI jobs without credentials ([`build-previews.yml`](.github/workflows/build-previews.yml)) and only runs on `https://previews.kesai.dev`, inside sandboxed iframes.
 - **Product parts run in a sandbox.** They are served with a `sandbox` content security policy, so they can't reach the site's cookies, storage or pages.
-- **The MCP server checks every request.** Clerk OAuth 2.1 with RS256 JWKS verification, strict `Origin` validation, rate limits before the body is read, a 256 KiB body limit, and source fetches that are pinned to one origin and never follow redirects.
+- **The MCP server checks every request.** Strict `Origin` validation, rate limits before the body is read, a 256 KiB body limit, and source fetches that are pinned to one origin and never follow redirects. Signing in is optional; a token that is sent is always verified (Clerk OAuth 2.1, RS256 JWKS).
 - **The database is private.** Every table lives in the `app` schema (never `public`) with least-privilege grants and migrations that CI verifies.
 - **The supply chain is watched.** CodeQL, dependency review with a copyleft licence gate, OpenSSF Scorecard, Dependabot, and secret scanning with push protection.
 

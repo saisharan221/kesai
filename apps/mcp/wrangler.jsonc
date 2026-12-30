@@ -19,11 +19,17 @@
     "CLERK_ISSUER": "https://clerk.kesai.dev"
   },
   // Workers Rate Limiting, keyed by client IP (429 + Retry-After: 60 when exceeded).
+  // Authenticated requests get 120 req/min; unauthenticated `/mcp` requests get 30 req/min.
   "ratelimits": [
     {
       "name": "MCP_RATE_LIMITER",
       "namespace_id": "1001",
       "simple": { "limit": 120, "period": 60 }
+    },
+    {
+      "name": "MCP_ANON_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 30, "period": 60 }
     }
   ],
   // Supabase Postgres via Hyperdrive (`kesai-mcp-ro`, read-only role `kesai_mcp_ro`, session pooler

@@ -8,6 +8,16 @@
 // Registered from server.ts with one line, so other tools can be added there without conflicts.
 
 import {
+  rankSections,
+  resolveSectionKind,
+  SECTION_KIND_LABELS,
+  SECTION_KINDS,
+  SECTIONS,
+  type SectionKind,
+  type SectionRecord,
+  sectionThemeOf,
+} from "@cc/core/sections";
+import {
   PATTERN_LABELS,
   patternLabel,
   resolvePattern,
@@ -25,6 +35,12 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { type CatalogProvider, kesaiUrls, previewAssetUrl } from "./data.ts";
 import type { SiteConfig } from "./env.ts";
+import {
+  fetchInlineImages,
+  type InlineImageTarget,
+  inlineImageContent,
+  type LabeledInlineImage,
+} from "./inline-image.ts";
 import {
   hasTeardownPage,
   type PartRecord,
@@ -56,6 +72,8 @@ export interface ReferenceQuery {
   mode?: ScreenMode;
   density?: ScreenDensity;
   theme?: ThemeFilter;
+  section?: SectionKind;
+  query?: string;
   limit: number;
 }
 
@@ -402,6 +420,44 @@ function noteFor(
   return notes.length ? notes.join(" ") : null;
 }
 
+function sectionReferenceView(
+  s: SectionRecord,
+  q: ReferenceQuery,
+  site: SiteConfig,
+  detectedTheme: "light" | "dark",
+  relaxed: boolean,
+): ReferenceView {
+  const base = site.siteUrl.replace(/\/+$/, "");
+  const specDigest = Object.entries(s.specs)
+    .slice(0, 4)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join(" · ");
+  return {
+    site: s.site.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    siteName: s.site.name,
+    screen: s.slug,
+    title: s.name,
+    pattern: q.pattern,
+    mode: "website",
+    theme: detectedTheme,
+    imageUrl: `${base}${s.image}`,
+    cardUrl: `${base}${s.card}`,
+    whyItWorks: [s.whyItWorks, s.technique],
+    specs: { ...s.specs, measured: "source" },
+    digest: specDigest || null,
+    components: [],
+    sourceUrl: s.site.url,
+    kesaiUrl: `${base}/sections/${encodeURIComponent(s.slug)}`,
+    sectionKind: s.kind,
+    extractability: s.extractability,
+    sourceReady: Boolean(s.extracted),
+    ...(relaxed ? { relaxed: true } : {}),
+  } as ReferenceView;
+}
+
 export async function findReferences(
   provider: SitesProvider,
   catalog: CatalogProvider,
@@ -413,9 +469,61 @@ export async function findReferences(
   exactCount: number;
   /** Some product has a part to install, listed here or not. */
   partsExist: boolean;
+  imageTargets: InlineImageTarget[];
 }> {
   const all = await provider.listReferences();
   const available = all.filter((r) => r.screen.patterns.includes(q.pattern)).length;
+  // When a website/unspecified landing query (or explicit landing section filter) has no approved
+  // site_screens yet, serve curated landing-page sections from @cc/core/sections. Never bridge
+  // `mode: "platform"` into website landing sections.
+  const canBridgeLanding =
+    provider.configured &&
+    q.mode !== "platform" &&
+    q.pattern === "landing" &&
+    (Boolean(q.section) || available === 0);
+  if (canBridgeLanding) {
+    const kind: SectionKind = q.section ?? "hero";
+    const candidates = rankSections({ kind, query: q.query });
+    const wantedTheme = q.theme && q.theme !== "any" ? q.theme : null;
+    const classified = candidates.map((s) => {
+      const theme = sectionThemeOf(s.slug);
+      const exactTheme = !wantedTheme || theme === wantedTheme;
+      return { s, theme, exact: exactTheme };
+    });
+    const exactPool = classified.filter((c) => c.exact);
+    const relaxedPool = classified.filter((c) => !c.exact);
+    const chosen = [...exactPool, ...relaxedPool].slice(0, q.limit);
+    const references = chosen.map((c) => sectionReferenceView(c.s, q, site, c.theme, !c.exact));
+    const kindLabel = SECTION_KIND_LABELS[kind].toLowerCase();
+    const relaxedCount = chosen.filter((c) => !c.exact).length;
+    const noteParts = [
+      `Served from Kesai's curated landing-page sections library (${exactPool.length} exact ${wantedTheme ? `${wantedTheme} ` : ""}${kindLabel} section${exactPool.length === 1 ? "" : "s"}, ${SECTIONS.length} total across shipped open-source sites).`,
+    ];
+    if (relaxedCount > 0 && wantedTheme) {
+      noteParts.push(
+        `${chosen.length - relaxedCount} of ${chosen.length} match theme=${wantedTheme}; the remaining ${relaxedCount} are marked relaxed.`,
+      );
+    }
+    if (q.density) {
+      noteParts.push(
+        `Curated landing sections do not carry a density tag, so \`density=${q.density}\` was not filtered.`,
+      );
+    }
+    noteParts.push(
+      "Call `find_sections({ kind, query })` or `get_section({ slug })` for full specs, pinned source lines and cleaned code, or `start_build` for a full landing-page plan.",
+    );
+    return {
+      references,
+      note: noteParts.join(" "),
+      exactCount: exactPool.length,
+      partsExist: all.some((r) => [...r.parts, ...r.kitsElsewhere].some(installs)),
+      imageTargets: chosen.map(({ s }) => ({
+        label: `${s.site.name}: ${s.name} (\`${s.slug}\`)`,
+        allowedOrigin: site.siteUrl,
+        paths: [s.card, s.image],
+      })),
+    };
+  }
   const picked = pickReferences(all, q);
   const references = await Promise.all(
     picked.map((p, i) =>
@@ -429,11 +537,19 @@ export async function findReferences(
     ),
   );
   const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
+  const imageTargets: InlineImageTarget[] = references
+    .filter((r) => typeof r.imageUrl === "string" && r.imageUrl.length > 0)
+    .map((r) => ({
+      label: `${r.siteName}: ${r.title} (\`${r.site}/${r.screen}\`)`,
+      allowedOrigin: site.previewOrigin,
+      paths: [r.imageUrl as string],
+    }));
   return {
     references,
     note: noteFor(q, picked, available, covered),
     exactCount: available,
     partsExist: all.some((r) => [...r.parts, ...r.kitsElsewhere].some(installs)),
+    imageTargets,
   };
 }
 
@@ -503,13 +619,19 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const NOT_CONFIGURED =
   "The Kesai database is not configured on this server (dbConfigured: false), so there are no references.";
 
-function result(markdownText: string, data: Record<string, unknown>, configured: boolean) {
+function result(
+  markdownText: string,
+  data: Record<string, unknown>,
+  configured: boolean,
+  images: readonly LabeledInlineImage[] = [],
+) {
   const payload = configured ? data : { ...data, dbConfigured: false, note: NOT_CONFIGURED };
   const text = configured ? markdownText : `${markdownText}\n\n> ${NOT_CONFIGURED}`;
   return {
     content: [
       { type: "text" as const, text },
       { type: "text" as const, text: JSON.stringify(payload) },
+      ...inlineImageContent(images),
     ],
     structuredContent: payload,
   } satisfies CallToolResult;
@@ -520,10 +642,11 @@ function fail(message: string): CallToolResult {
 }
 
 const patternList = SCREEN_PATTERNS.join(", ");
+const sectionKindList = SECTION_KINDS.join(", ");
 
 export function registerReferences(
   server: McpServer,
-  deps: { sites: SitesProvider; catalog: CatalogProvider; site: SiteConfig },
+  deps: { sites: SitesProvider; catalog: CatalogProvider; site: SiteConfig; fetch?: typeof fetch },
 ): void {
   const { sites: provider, catalog, site } = deps;
 
@@ -531,20 +654,43 @@ export function registerReferences(
     "find_references",
     {
       title: "Find design references",
-      description: `Real shipped screens for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an image URL, why-it-works notes and measured specs (type sizes, spacing, radius, accent count, palette). Where a product's parts are open it also has \`parts\`, which install as working code, with their crops and matched catalog components. Call before designing a screen. Patterns: ${patternList}.`,
+      description: `Real shipped screens and curated landing-page sections for a screen pattern, picked to differ from each other (products, themes, density, type). Each has an inline preview, an image URL, why-it-works notes and measured specs (type sizes, spacing, radius, accent count, palette). Where a product's parts are open it also has \`parts\`, which install as working code, with their crops and matched catalog components. Call before designing a screen. Patterns: ${patternList}.`,
       inputSchema: {
         pattern: z
           .string()
           .min(2)
           .max(40)
-          .describe("Screen pattern, e.g. `dashboard`, `table`, `settings` (aliases accepted)."),
+          .describe(
+            "Screen pattern, e.g. `dashboard`, `landing`, `table`, `settings` (aliases accepted).",
+          ),
         mode: z
           .enum(SCREEN_MODES)
           .optional()
           .describe("`platform` (app UI) or `website` (public pages)."),
         density: z.enum(SCREEN_DENSITIES).optional(),
         theme: z.enum(["light", "dark", "any"]).optional(),
+        section: z
+          .string()
+          .min(2)
+          .max(40)
+          .optional()
+          .describe(
+            `Optional landing-page section kind (${sectionKindList}; aliases like \`feature-tabs\` or \`social-proof\` work) to pull curated website sections directly.`,
+          ),
+        query: z
+          .string()
+          .max(200)
+          .optional()
+          .describe(
+            "Optional brief/technique keywords used to rank curated landing-page sections (e.g. `minimal mac app`, `code tabs`, `terminal`).",
+          ),
         limit: z.number().int().min(1).max(MAX_LIMIT).default(DEFAULT_LIMIT),
+        includeImages: z
+          .boolean()
+          .default(true)
+          .describe(
+            "Attach inline preview images for up to 3 returned references so you can inspect visual taste directly. Set false for text-only output.",
+          ),
       },
       annotations: { title: "Find design references", ...READ_ONLY, openWorldHint: false },
     },
@@ -554,21 +700,36 @@ export function registerReferences(
         if (!pattern) {
           return fail(`Unknown pattern "${args.pattern}". Use one of: ${patternList}.`);
         }
+        const section = args.section ? resolveSectionKind(args.section) : undefined;
+        if (args.section && !section) {
+          return fail(`Unknown section kind "${args.section}". Use one of: ${sectionKindList}.`);
+        }
+        if (section && (pattern !== "landing" || args.mode === "platform")) {
+          return fail(
+            '`section` only applies to `pattern: "landing"` (with `mode: "website"` or omitted). Call `find_sections({ kind })` directly for curated landing-page sections.',
+          );
+        }
         const q: ReferenceQuery = {
           pattern,
           mode: args.mode,
           density: args.density,
           theme: args.theme,
+          section: section ?? undefined,
+          query: args.query,
           limit: args.limit,
         };
-        const { references, note, exactCount, partsExist } = await findReferences(
+        const { references, note, exactCount, partsExist, imageTargets } = await findReferences(
           provider,
           catalog,
           site,
           q,
         );
+        const images =
+          args.includeImages && provider.configured
+            ? await fetchInlineImages(imageTargets, { fetch: deps.fetch, maxCount: 3 })
+            : [];
         const data = { references, exactCount, ...(note ? { note } : {}), usage: USAGE };
-        return result(markdown(q, references, note, partsExist), data, provider.configured);
+        return result(markdown(q, references, note, partsExist), data, provider.configured, images);
       } catch (error) {
         return fail(error instanceof Error ? error.message : "Unexpected error.");
       }
@@ -581,8 +742,10 @@ export function registerReferences(
       list: async () => {
         const all = await provider.listReferences();
         return {
-          resources: SCREEN_PATTERNS.filter((p) =>
-            all.some((r) => r.screen.patterns.includes(p)),
+          resources: SCREEN_PATTERNS.filter(
+            (p) =>
+              all.some((r) => r.screen.patterns.includes(p)) ||
+              (p === "landing" && provider.configured),
           ).map((p) => ({
             uri: `kesai://references/${p}`,
             name: `${PATTERN_LABELS[p]} references`,

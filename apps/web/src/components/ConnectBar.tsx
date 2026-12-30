@@ -28,7 +28,7 @@ type Choice = (typeof CHOICES)[number]["id"];
 /** What the bar shows; the prompt is long, so it is shown as what it asks for. */
 const SHOWN: Partial<Record<Choice, string>> = {
   prompt: `Read ${host}/llms.txt and set up Kesai`,
-  cursor: "One click, then sign in",
+  cursor: "Opens Cursor and adds Kesai",
 };
 
 export function ConnectBar({ placement, className }: { placement: Placement; className?: string }) {

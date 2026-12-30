@@ -117,6 +117,7 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
     const clerkIssuer = isClerkConfigured()
       ? (clerkOriginsFromPublishableKey(process.env.VITE_CLERK_PUBLISHABLE_KEY)[0] ?? null)
       : null;
+    const mcpAuthRequired = process.env.MCP_AUTH_MODE?.trim().toLowerCase() === "required";
 
     const discovery = await handleAgentDiscovery(request, pathname, {
       site: {
@@ -127,6 +128,7 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
         clerkIssuer,
         githubRepo: site.GITHUB_REPO,
         parts: OPEN_PARTS,
+        mcpAuthRequired,
       },
       isSearchRateLimited: async (req) => {
         const [{ env: cfEnv }, { rateLimitExceeded }] = await Promise.all([

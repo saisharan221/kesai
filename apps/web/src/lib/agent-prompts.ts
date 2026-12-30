@@ -41,7 +41,7 @@ export function agentOnboardingPrompt(cfg: PromptSiteConfig): string {
   const repo = cfg.githubRepo?.trim() || DEFAULT_REPO;
   return [
     `Read ${llmsUrl} and set up Kesai for this project:`,
-    `1. Connect the remote Kesai MCP server (${cfg.mcpUrl}, Streamable HTTP, free OAuth sign-in) for my current coding agent.`,
+    `1. Connect the remote Kesai MCP server (${cfg.mcpUrl}, Streamable HTTP, no account or API key needed) for my current coding agent.`,
     `2. Install the Kesai design skill (npx skills add ${repo}).`,
     '3. Check it works by calling find_references with the pattern "dashboard", then ask me which screen to build first.',
   ].join("\n");

@@ -27,7 +27,7 @@ function rows(parts: number): readonly Row[] {
       : []),
     { label: "Components compared by size and licence", skill: false, server: true },
     { label: `${CHECK_COUNT} checks on the finished page`, skill: false, server: true },
-    { label: "Account", skill: "None", server: "One free sign-in" },
+    { label: "Works without an account", skill: true, server: true },
   ];
 }
 

@@ -21,8 +21,8 @@ const clients = mcpClients(site.MCP_URL, {
   githubRepo: site.GITHUB_REPO,
 });
 const host = site.SITE_URL.replace(/^https?:\/\//, "").replace(/\/+$/, "");
-const TERMINAL = "Run this in a terminal, then sign in";
-const CLICK = "One click, then sign in";
+const TERMINAL = "Run this in a terminal";
+const CLICK = "One click";
 
 interface Agent {
   id: McpClientId;
@@ -152,7 +152,7 @@ export function Connect() {
             Add it to your agent
           </h2>
           <p className="section-lede">
-            Free, with one sign-in and no API key. The <Link to="/docs">setup guides</Link> go step
+            Free, with no account and no API key. The <Link to="/docs">setup guides</Link> go step
             by step.
           </p>
         </div>

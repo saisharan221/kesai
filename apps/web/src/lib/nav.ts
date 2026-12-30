@@ -7,6 +7,7 @@ export type NavKey =
   | "components"
   | "libraries"
   | "sites"
+  | "sections"
   | "design"
   | "tells"
   | "skill"
@@ -26,6 +27,7 @@ export interface NavItem {
     | "/components"
     | "/libraries"
     | "/sites"
+    | "/sections"
     | "/design"
     | "/design/tells"
     | "/skill"
@@ -72,6 +74,13 @@ const ITEMS = {
     to: "/sites",
     icon: "desktop",
     hint: "Real product UI, part by part",
+  },
+  sections: {
+    key: "sections",
+    label: "Sections",
+    to: "/sections",
+    icon: "menu",
+    hint: "Landing pages, traced to source",
   },
   design: {
     key: "design",
@@ -169,7 +178,7 @@ export const PAGES: readonly NavItem[] = [ITEMS.design, ITEMS.docs];
 export const BROWSE: NavGroup = {
   key: "browse",
   label: "Browse",
-  items: [ITEMS.sites, ITEMS.compare, ITEMS.components, ITEMS.libraries],
+  items: [ITEMS.sites, ITEMS.sections, ITEMS.compare, ITEMS.components, ITEMS.libraries],
 };
 export const RESOURCES: NavGroup = {
   key: "resources",
@@ -211,6 +220,7 @@ const PLATFORM_PREFIXES = [
   "/components",
   "/libraries",
   "/sites",
+  "/sections",
   "/c",
   "/shortlist",
   "/submit",

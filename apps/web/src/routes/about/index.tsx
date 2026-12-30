@@ -112,8 +112,7 @@ function AboutPage() {
       <Section title="Who makes it">
         <p>
           Keenan Arsianto and Saisharan Raja, at Videntic. {site.SITE_NAME} is free and open source
-          under the MIT licence. Browsing needs no account, and connecting an agent takes a free
-          sign-in.
+          under the MIT licence. Neither browsing nor connecting an agent needs an account.
         </p>
         <p>
           <a

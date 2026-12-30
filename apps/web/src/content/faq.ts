@@ -33,11 +33,11 @@ export const FAQ: readonly QA[] = [
   },
   {
     q: "Does Kesai see my code?",
-    a: "No. The check sends measurements of the page: sizes, spacing, colours and short bits of text such as button labels. They expire after a day.",
+    a: "No. The check sends measurements of the page: sizes, spacing, colours and short bits of text such as button labels. None of it is kept longer than a day.",
   },
   {
     q: "Is it free?",
-    a: "Yes. The site needs no account. Connecting your agent takes one free sign-in, with no API key or card.",
+    a: "Yes, and you don't need an account, an API key or a card to use the site or connect your agent. A free sign-in raises the request limit and saves your shortlists.",
   },
   {
     q: "Can I still compare component libraries?",

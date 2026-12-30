@@ -9,6 +9,7 @@ import {
   type SourceFile,
   typeLabel,
 } from "@cc/core";
+import type { RecentLooksStore } from "@cc/core/landing-craft";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
@@ -43,6 +44,7 @@ import {
   registerFeedbackTools,
 } from "./feedback.ts";
 import { REFERENCE_RESOURCE_URIS, REFERENCE_TOOL_NAMES, registerReferences } from "./references.ts";
+import { registerSectionTools, START_INSTRUCTIONS } from "./sections.ts";
 import { emptySites, registerSiteTools, SITE_TOOL_NAMES, type SitesProvider } from "./sites.ts";
 import {
   registerTeardownTools,
@@ -55,6 +57,7 @@ import {
 export const SERVER_VERSION = "0.2.0";
 
 export const TOOL_NAMES = [
+  "start_build",
   "search_components",
   "compare_components",
   "get_component_source",
@@ -64,6 +67,8 @@ export const TOOL_NAMES = [
   ...SITE_TOOL_NAMES,
   ...TEARDOWN_TOOL_NAMES,
   ...REFERENCE_TOOL_NAMES,
+  "find_sections",
+  "get_section",
   ...DESIGN_TOOL_NAMES,
   ...FEEDBACK_TOOL_NAMES,
 ] as const;
@@ -91,6 +96,10 @@ export interface ServerDeps {
   feedback?: FeedbackProvider;
   /** Ephemeral design state store (`auditIds` + `sessionId`); optional. */
   designState?: DesignStateProvider;
+  /** Recent landing looks for start_build's rotation; the runtime default when not given. */
+  recentLooks?: RecentLooksStore;
+  /** True when Clerk OAuth is configured on this deployment (gates anonymous DB writes). */
+  authConfigured?: boolean;
   /** Authenticated principal context for feedback/design-state attribution (never raw tokens). */
   principalId?: string;
   clientId?: string;
@@ -109,7 +118,7 @@ export interface ServerDeps {
 }
 
 const INSTRUCTIONS = `Kesai (kesai.dev) gives you real product UI to build with: shipped screens to study, working parts of them to install where they are open, components from open-source libraries with everything measured (gzip size, primitives like Radix/React Aria, packages, licence), and a check on the page you rendered.
-Choosing one component: compare_components for its type → pick by constraints → get_component_source; search_components for free text, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. Cite the kesaiUrl an answer gives you, and keep the credit header when reusing source.
+Choosing one component: compare_components for its type → pick by constraints → get_component_source; search_components for free text, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. Landing pages: find_sections returns sections of real open-source homepages with their previews, get_section how one is built and its source. Cite the kesaiUrl an answer gives you, and keep the credit header when reusing source.
 If a user's request needs a capability this server doesn't have, call get_more_tools (when listed) or send_feedback with feedbackType="missing_capability". For bottlenecks, unclear rules, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
@@ -728,7 +737,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     {
       // One line for all UI work: the playbook routes agents to find_references, so
       // REFERENCE_INSTRUCTIONS would repeat it.
-      instructions: `${INSTRUCTIONS}\n${TEARDOWN_INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
+      instructions: `${START_INSTRUCTIONS}\n${INSTRUCTIONS}\n${TEARDOWN_INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
       // Workers forbid `eval`/`new Function`, so never fall back to AJV code generation.
       jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
       maxToolInputElements: 256,
@@ -1252,7 +1261,17 @@ export function createMcpServer(deps: ServerDeps): McpServer {
 
   // 7–8. get_site, find_components_like ----------------------------------------------------
   registerSiteTools(server, { sites: deps.sites ?? emptySites, catalog, site });
-  registerReferences(server, { sites: deps.sites ?? emptySites, catalog, site });
+  registerReferences(server, {
+    sites: deps.sites ?? emptySites,
+    catalog,
+    site,
+    ...(deps.fetch ? { fetch: deps.fetch as typeof fetch } : {}),
+  });
+  registerSectionTools(server, {
+    site,
+    recentLooks: deps.recentLooks,
+    ...(deps.fetch ? { fetch: deps.fetch as typeof fetch } : {}),
+  });
 
   // Resources ---------------------------------------------------------------------------------
   const json = (uri: string, data: unknown) => ({
@@ -1383,12 +1402,14 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     sites: deps.sites ?? emptySites,
     siteUrl: site.siteUrl,
     designState: deps.designState,
+    authConfigured: deps.authConfigured,
     principalId: deps.principalId,
   });
 
   // Agent feedback & bottleneck reporting (feedback.ts) ---------------------------------------
   registerFeedbackTools(server, {
     feedback: deps.feedback,
+    authConfigured: deps.authConfigured,
     principalId: deps.principalId,
     clientId: deps.clientId,
     userAgent: deps.userAgent,

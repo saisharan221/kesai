@@ -163,6 +163,15 @@ const QUICK_NAV: Hit[] = [
     keywords: "directory design systems",
   },
   {
+    id: "nav:sections",
+    group: "nav",
+    title: "Sections",
+    sub: "Landing-page sections, traced to source",
+    url: "/sections",
+    icon: "menu",
+    keywords: "landing page hero bento footer testimonials cta source extract",
+  },
+  {
     id: "nav:tells",
     group: "nav",
     title: "AI slop signs",

@@ -1,7 +1,7 @@
 // How each AI client connects to the hosted Kesai MCP server. One source of truth for the setup bar
 // and the #mcp section, so a command shown in one place can never drift from the other. Every client
-// reaches the same Streamable HTTP endpoint; OAuth 2.1 (Clerk, with Dynamic Client Registration)
-// opens in the browser on first use, so no snippet ever carries an API key.
+// reaches the same Streamable HTTP endpoint, which answers without a sign-in. Signing in (OAuth 2.1,
+// Clerk) only raises the limits, so no snippet ever carries an API key.
 
 import { AGENTS_RULE, agentOnboardingPrompt } from "./agent-prompts.ts";
 

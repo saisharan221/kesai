@@ -4,6 +4,7 @@
  * In the order an agent meets them.
  */
 export const TOOL_SUMMARIES: Record<string, string> = {
+  start_build: "The way in for any request: a component, a landing page or an app screen.",
   get_design_playbook: "The method, step by step, and a checklist for the screen you are building.",
   find_references:
     "Real product screens for a pattern: measured specs, why they work and the parts in them.",
@@ -15,6 +16,10 @@ export const TOOL_SUMMARIES: Record<string, string> = {
     "Everything known about one part: its states, measurements, keyboard behaviour and source.",
   verify_build: "Checks that the part you installed behaves like the published one.",
   get_design_md: "A product's design system as DESIGN.md, taken from its theme source.",
+  find_sections:
+    "Landing-page sections of real open-source sites: heroes, bento grids, code showcases, footers.",
+  get_section:
+    "How one section is built: its specs, its source lines and what to change before reuse.",
   compare_components:
     "One component type across libraries, side by side: size, primitive, licence, install command.",
   search_components: "Finds components by name, type, size, primitive or licence.",

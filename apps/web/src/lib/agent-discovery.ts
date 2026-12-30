@@ -35,6 +35,8 @@ export interface AgentDiscoverySite {
   githubRepo?: string;
   /** How many product parts can be installed today. */
   parts?: number;
+  /** True only when `MCP_AUTH_MODE=required` is explicitly set (defaults to zero-auth optional OAuth). */
+  mcpAuthRequired?: boolean;
 }
 
 export interface AgentSearchHit {
@@ -317,7 +319,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     remotes: [{ type: "streamable-http", url: site.mcpUrl }],
     authentication: issuer
       ? {
-          required: true,
+          required: Boolean(site.mcpAuthRequired),
+          ...(site.mcpAuthRequired ? {} : { optional: true }),
           type: "oauth2",
           authorizationServers: [issuer],
           protectedResourceMetadata: `${mcpOrigin}/.well-known/oauth-protected-resource`,
@@ -521,7 +524,9 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     "## Access Model",
     "",
     `- **Public web catalog (${base}):** Free to browse and search with no account required.`,
-    `- **Remote MCP server (${site.mcpUrl}):** Supports **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) as well as interactive **OAuth 2.1** sign-in for human IDE clients.`,
+    site.mcpAuthRequired
+      ? `- **Remote MCP server (${site.mcpUrl}):** Supports **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) as well as interactive **OAuth 2.1** sign-in for human IDE clients.`
+      : `- **Remote MCP server (${site.mcpUrl}):** Works immediately with **zero sign-in required** for all read-only tools and inline \`check_design\` audits (30 req/min per IP). Optional **autonomous agent sign-up** via Auth.md (\`POST ${base}/api/agent/auth\`, scope \`mcp:read\`) or interactive **OAuth 2.1** sign-in raises rate limits to 120 req/min and unlocks hosted \`POST ${mcpOrigin}/design/audits\` uploads and server-side \`sessionId\` persistence.`,
     "",
     "## Step 1 — Discover",
     "",
@@ -588,9 +593,11 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     "",
     ...(clerk
       ? [
-          "## Interactive IDE / MCP Clients (Clerk OAuth 2.1)",
+          "## Interactive IDE / MCP Clients (Optional Clerk OAuth 2.1)",
           "",
-          `MCP clients with browser OAuth support (Claude Code, Cursor, VS Code, Codex) automatically discover \`${mcpOrigin}/.well-known/oauth-protected-resource\`, open Clerk sign-in/sign-up with PKCE (\`S256\`), and attach the resulting Bearer token:`,
+          site.mcpAuthRequired
+            ? `MCP clients with browser OAuth support (Claude Code, Cursor, VS Code, Codex) automatically discover \`${mcpOrigin}/.well-known/oauth-protected-resource\`, open Clerk sign-in/sign-up with PKCE (\`S256\`), and attach the resulting Bearer token:`
+            : `MCP clients (Claude Code, Cursor, VS Code, Codex) connect immediately without signing in. When you want higher rate limits (120 req/min) or hosted audit uploads, clients with OAuth 2.1 support can authenticate via \`${mcpOrigin}/.well-known/oauth-protected-resource\` using PKCE (\`S256\`):`,
           "",
           "```bash",
           `claude mcp add --transport http -s user kesai ${site.mcpUrl}`,
@@ -600,16 +607,20 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
           "",
         ]
       : []),
-    "## Zero-Token Audit Runner",
+    "## Local DOM Audit Runner (`kesai-audit/13`, Playbook v3.12)",
     "",
-    "Run the local DOM audit runner without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
+    "Run the local DOM audit runner without sending source code or screenshots off your machine. Zero-auth sessions pass the runner's compact JSON strings inline to `check_design`; signed-in sessions can also upload compact metrics to receive a short `auditId`.",
     "",
-    `- **Zero-401 OAuth MCP uploads (\`kdu_...\`):** \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 2-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients (Claude Code, Cursor, VS Code, Codex) can upload audits without exporting credentials.`,
-    "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
+    "- **Zero-auth inline mode (default, no sign-in required):** Run `run.mjs <url> --theme both --json` (without `--upload`) and pass the resulting JSON strings inline as `audits` to `check_design`.",
+    `- **Signed-in OAuth MCP uploads (\`kdu_...\`):** When authenticated, \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 8-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients can upload audits without exporting credentials.`,
+    "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate hosted uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
     "- **Automatic browser fallback:** `run.mjs` and `@kesai/audit` automatically fall back to cached Playwright Chromium builds or installed system Chrome, Chromium, or Edge channels (`--browser-path` / `--channel` optional) when the pinned Chromium revision is not installed.",
     "",
     "```bash",
-    "# OAuth MCP clients — pass the scoped kdu_... upload token from get_design_playbook",
+    "# Zero-auth default — run locally and pass the compact JSON strings inline to check_design({ audits })",
+    `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --theme both --json`,
+    "",
+    "# Signed-in OAuth MCP clients — pass the scoped 8h kdu_... upload token from get_design_playbook",
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --theme both --upload --token <kdu_...>`,
     "",
     "# Headless CLI / agents with KESAI_TOKEN (ksm_...)",
@@ -617,13 +628,13 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
     "```",
     "",
-    'Pass the returned `auditId` to `check_design` (it supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
+    'Pass inline `audits` (zero-auth) or the returned `auditId` (signed-in) to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Signed-in Round 1 calls also return a `sessionId` for multi-round progression tracking.',
     "",
     "## Data & Privacy",
     "",
     "- **Stays on your machine:** Source code, screenshots, assets, and full local DOM/HTML never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
     `- **Reaches \`${mcpOrigin}\`:** Compact audit JSON from \`audit.js\` sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\` — layout/style metrics, sanitized page origin + pathname (URL query strings and fragments are stripped before upload), document title, visible headings, button labels, and short text excerpts flagged by checks — plus any console error strings or design brief/specs/decisions you submit to \`check_design\` (or \`--check\`), and any optional text sent via \`send_feedback\`.`,
-    "- **24-hour automatic expiry, scoped upload tokens & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. Scoped `kdu_...` upload tokens expire after 2 hours, are stored only as SHA-256 hashes (`utok_<32hex>`), are rejected on `/mcp`, and are excluded from telemetry. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, upload tokens, console text, URLs, or IDs.",
+    "- **24-hour automatic expiry, scoped upload tokens & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. Scoped `kdu_...` upload tokens expire after 8 hours, are stored only as SHA-256 hashes (`utok_<32hex>`), are rejected on `/mcp`, and are excluded from telemetry. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, upload tokens, console text, URLs, or IDs.",
     "",
   ].join("\n");
 }

@@ -44,7 +44,7 @@ export function buildAgentGuide(input: AgentGuideInput): string {
     `   - Antigravity, in \`mcp_config.json\`: ${inline({ mcpServers: { kesai: { serverUrl: mcpUrl } } })}`,
     `   - Claude Desktop: Settings, Connectors, Add custom connector, then \`${mcpUrl}\``,
     `   - Kiro, OpenCode and others: [setup guides](${base}/docs)`,
-    `3. Ask the person to finish the free sign-in in their browser. In Claude Code that is \`/mcp\`, then kesai. There is no API key. An agent without a browser can [register itself](${base}/auth.md).`,
+    `3. Nothing to sign in to: the tools work without an account or an API key. A free sign-in raises the limit from 30 to 120 requests a minute ([how](${base}/docs/auth)), and an agent without a browser can [register itself](${base}/auth.md) for it.`,
     "4. Check that it works: call `find_references` with the pattern `dashboard`. Then ask which screen to build first.",
     "",
     "## Build a screen with it",
@@ -68,6 +68,7 @@ export function buildAgentGuide(input: AgentGuideInput): string {
           `- [Teardowns](${base}/sites): real products taken apart into parts you can try and install ([shadcn registry](${base}/r/registry.json))`,
         ]
       : []),
+    `- [Sections](${base}/sections): landing-page sections of real open-source sites, each with its specs and source lines`,
     `- [Compare components](${base}/compare): one component type, such as a [date picker](${base}/compare/date-picker) or a [dialog](${base}/compare/dialog), live from many libraries side by side`,
     `- [Components](${base}/components): every component type with live previews`,
     `- [Libraries](${base}/libraries): open-source component libraries with licence, stars and framework`,

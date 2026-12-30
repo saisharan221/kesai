@@ -14,7 +14,7 @@ Generated UI looks the same everywhere because agents design from memory: the sa
 
 ## 1. Connect the Kesai MCP server (once)
 
-Check whether tools such as `get_design_playbook`, `find_references` and `check_design` are available. If not, ask the user to add the server (free sign-in, no API key):
+Check whether tools such as `get_design_playbook`, `find_references` and `check_design` are available. If not, ask the user to add the server (no account or API key needed):
 
 - Claude Code: `claude mcp add --transport http kesai https://mcp.kesai.dev/mcp`
 - Codex: `codex mcp add kesai --url https://mcp.kesai.dev/mcp`
