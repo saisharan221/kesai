@@ -525,7 +525,7 @@ describe("Full @posthog/mcp integration", () => {
       POSTHOG_API_KEY: "phc_auth_key",
     };
 
-    // Missing token on /mcp -> 401 + mcp_auth_challenge (normal RFC 9728 OAuth 2.1 discovery probe)
+    // Missing token on /mcp in default optional mode -> 200 + auth_type: "anonymous"
     {
       const { ctx, flush } = createExecCtx();
       const res = await app.fetch(
@@ -539,6 +539,26 @@ describe("Full @posthog/mcp integration", () => {
           body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
         }),
         env,
+        ctx,
+      );
+      await flush();
+      expect(res.status).toBe(200);
+    }
+
+    // Missing token on /mcp in strict MCP_AUTH_MODE=required -> 401 + mcp_auth_challenge
+    {
+      const { ctx, flush } = createExecCtx();
+      const res = await app.fetch(
+        new Request("https://mcp.kesai.dev/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: ACCEPT,
+            "cf-connecting-ip": "198.51.100.5",
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        }),
+        { ...env, MCP_AUTH_MODE: "required" },
         ctx,
       );
       await flush();
@@ -590,6 +610,11 @@ describe("Full @posthog/mcp integration", () => {
       await flush();
       expect(res.status).toBe(200);
     }
+
+    const anonToolsListEvt = recorder.events.find(
+      (e) => e.event === PostHogMCPAnalyticsEvent.ToolsList,
+    );
+    expect(anonToolsListEvt?.properties?.auth_type).toBe("anonymous");
 
     const authChallengeEvt = recorder.events.find((e) => e.event === "mcp_auth_challenge");
     expect(authChallengeEvt?.properties).toMatchObject({

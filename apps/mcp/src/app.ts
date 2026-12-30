@@ -47,6 +47,7 @@ import {
   type Env,
   isAllowedOrigin,
   isLoopbackHost,
+  mcpAuthMode,
   posthogConfig,
   siteConfig,
 } from "./env.ts";
@@ -112,6 +113,7 @@ export function buildServerCard(env: Env, requestUrl: string) {
   const site = siteConfig(env);
   const endpoint = publicEndpoint(requestUrl);
   const auth = clerkAuthConfig(env);
+  const authRequired = Boolean(auth && mcpAuthMode(env) === "required");
   return {
     $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
     name: "dev.kesai/mcp",
@@ -127,7 +129,8 @@ export function buildServerCard(env: Env, requestUrl: string) {
     remotes: [{ type: "streamable-http" as const, url: endpoint }],
     authentication: auth
       ? {
-          required: true,
+          required: authRequired,
+          ...(authRequired ? {} : { optional: true }),
           type: "oauth2" as const,
           authorizationServers: [auth.issuer],
           protectedResourceMetadata: protectedResourceMetadataUrl(requestUrl),
@@ -304,6 +307,7 @@ export function createApp(options: AppOptions = {}) {
     const site = siteConfig(c.env);
     const endpoint = publicEndpoint(c.req.url);
     const auth = clerkAuthConfig(c.env);
+    const authRequired = Boolean(auth && mcpAuthMode(c.env) === "required");
     return c.json(
       {
         name: "Kesai MCP",
@@ -315,7 +319,8 @@ export function createApp(options: AppOptions = {}) {
         transport: "streamable-http (stateless, JSON responses)",
         authentication: auth
           ? {
-              required: true,
+              required: authRequired,
+              ...(authRequired ? {} : { optional: true }),
               type: "oauth2",
               authorizationServer: auth.issuer,
               protectedResourceMetadata: protectedResourceMetadataUrl(c.req.url),
@@ -387,26 +392,33 @@ export function createApp(options: AppOptions = {}) {
   app.get(AUDIT_PATH, () => auditScriptResponse());
   app.get(RUNNER_PATH, (c) => runnerScriptResponse(new URL(publicEndpoint(c.req.url)).origin));
 
-  app.get("/health", (c) =>
-    c.json(
+  app.get("/health", (c) => {
+    const auth = clerkAuthConfig(c.env);
+    const authRequired = Boolean(auth && mcpAuthMode(c.env) === "required");
+    return c.json(
       {
         ok: true,
         service: "kesai-mcp",
         dbConfigured: connectionString(c.env) !== null,
-        authRequired: clerkAuthConfig(c.env) !== null,
+        authRequired,
         analyticsConfigured: posthogConfig(c.env) !== null,
       },
       200,
       { "cache-control": "no-store" },
-    ),
-  );
+    );
+  });
 
   type AppEnv = { Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } };
   // Shared IP rate limit and Bearer auth middleware for `/mcp` (JSON-RPC) and `/design/audits` (REST).
   const rateLimitMiddleware =
     (isRpc: boolean): MiddlewareHandler<AppEnv> =>
     async (c, next) => {
-      const limiter = c.env?.MCP_RATE_LIMITER;
+      const hasBearer = extractBearerToken(c.req.header("authorization")) !== null;
+      const isAnonRpc = isRpc && !hasBearer && mcpAuthMode(c.env) === "optional";
+      const limiter =
+        isAnonRpc && c.env?.MCP_ANON_RATE_LIMITER
+          ? c.env.MCP_ANON_RATE_LIMITER
+          : c.env?.MCP_RATE_LIMITER;
       if (limiter) {
         const key = c.req.header("cf-connecting-ip") ?? "unknown";
         let success = true;
@@ -429,6 +441,7 @@ export function createApp(options: AppOptions = {}) {
                   distinctId,
                   {
                     http_status: 429,
+                    auth_type: hasBearer ? "bearer" : "anonymous",
                     country: meta.country,
                     user_agent: meta.userAgent?.slice(0, 120),
                   },
@@ -437,7 +450,10 @@ export function createApp(options: AppOptions = {}) {
               ),
             );
           }
-          const msg = "Rate limit exceeded. Retry in 60 seconds.";
+          const msg =
+            isAnonRpc && clerkAuthConfig(c.env)
+              ? "Anonymous rate limit exceeded. Sign in via OAuth 2.1 for higher limits, or retry in 60 seconds."
+              : "Rate limit exceeded. Retry in 60 seconds.";
           return c.json(isRpc ? jsonRpcError(-32000, msg) : { error: msg }, 429, {
             "Retry-After": "60",
           });
@@ -450,7 +466,9 @@ export function createApp(options: AppOptions = {}) {
     (isRpc: boolean): MiddlewareHandler<AppEnv> =>
     async (c, next) => {
       const auth = clerkAuthConfig(c.env);
-      const token = extractBearerToken(c.req.header("authorization"));
+      const rawAuthHeader = c.req.header("authorization");
+      const hasAuthHeader = Boolean(rawAuthHeader?.trim());
+      const token = extractBearerToken(rawAuthHeader);
       // Enforce upload-token scope unconditionally on `/mcp`, even when Clerk OAuth is unconfigured.
       if (isRpc && token && isUploadBearerToken(token)) {
         const description =
@@ -464,6 +482,46 @@ export function createApp(options: AppOptions = {}) {
       const ph = posthogConfig(c.env);
       const authPath = isRpc ? MCP_PATH : DESIGN_AUDITS_PATH;
       if (!token) {
+        // Reject any present, malformed Authorization header (e.g. "Bearer", "Bearer a b", "Basic ...")
+        // with 401 instead of silently downgrading to anonymous access.
+        if (hasAuthHeader) {
+          const description =
+            "Malformed Authorization header. Expected 'Authorization: Bearer <token>'.";
+          if (ph) {
+            const meta = readRequestMeta((name) => c.req.header(name));
+            scheduleBackground(
+              c,
+              anonymousDistinctId(meta.ip).then((distinctId) =>
+                captureEdgeEvent(
+                  ph,
+                  "mcp_auth_failed",
+                  distinctId,
+                  {
+                    http_status: 401,
+                    reason: "invalid_token",
+                    detail: "malformed",
+                    token_kind: "malformed_header",
+                    path: authPath,
+                    country: meta.country,
+                    user_agent: meta.userAgent?.slice(0, 120),
+                  },
+                  analyticsFetch,
+                ),
+              ),
+            );
+          }
+          const msg = `Unauthorized: ${description}`;
+          return c.json(isRpc ? jsonRpcError(-32001, msg) : { error: msg }, 401, {
+            "WWW-Authenticate": buildWwwAuthenticateHeader(c.req.url, "invalid_token", description),
+            "Cache-Control": "no-store",
+          });
+        }
+        // Zero-auth read-only MCP: allow unauthenticated POST /mcp when MCP_AUTH_MODE !== "required".
+        // POST /design/audits always requires authentication, and any supplied Bearer token on /mcp
+        // is still strictly verified below.
+        if (isRpc && mcpAuthMode(c.env) === "optional") {
+          return next();
+        }
         if (ph) {
           const meta = readRequestMeta((name) => c.req.header(name));
           // Unauthenticated POST /mcp is the standard RFC 9728 OAuth 2.1 discovery challenge
@@ -782,6 +840,7 @@ export function createApp(options: AppOptions = {}) {
         feedback: makeFeedback(c.env),
         designState: makeDesignState(c.env),
         recentLooks: options.recentLooks,
+        authConfigured: clerkAuthConfig(c.env) !== null,
         principalId: principal?.userId,
         clientId: principal?.clientId,
         userAgent: meta.userAgent,

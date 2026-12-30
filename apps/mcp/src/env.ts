@@ -13,10 +13,18 @@ export interface Env {
   DATABASE_URL?: string;
   /** Cloudflare Hyperdrive binding to Supabase Postgres (preferred when bound). */
   HYPERDRIVE?: { readonly connectionString: string };
-  /** Workers Rate Limiting binding, keyed by client IP. */
+  /** Workers Rate Limiting binding, keyed by client IP (authenticated / default traffic). */
   MCP_RATE_LIMITER?: RateLimiter;
-  /** Clerk OAuth 2.1 / OIDC issuer URL (e.g. `https://clerk.kesai.dev`). Enables Bearer auth on `/mcp`. */
+  /** Optional tighter Workers Rate Limiting binding for unauthenticated `/mcp` requests. */
+  MCP_ANON_RATE_LIMITER?: RateLimiter;
+  /** Clerk OAuth 2.1 / OIDC issuer URL (e.g. `https://clerk.kesai.dev`). Enables Bearer auth verification. */
   CLERK_ISSUER?: string;
+  /**
+   * `/mcp` auth policy when `CLERK_ISSUER` is configured:
+   * - `"optional"` (default): read-only tools work with zero sign-in; valid Bearer tokens raise limits and enable server-side audit/session persistence; invalid Bearer tokens still return 401.
+   * - `"required"`: every `POST /mcp` requires a valid Bearer token (401 OAuth challenge otherwise).
+   */
+  MCP_AUTH_MODE?: string;
   /** Clerk Backend API secret key (`wrangler secret put CLERK_SECRET_KEY`), used to verify opaque OAuth tokens. */
   CLERK_SECRET_KEY?: string;
   /** Optional Clerk Backend API base URL override (defaults to `https://api.clerk.com`, used in tests). */
@@ -94,6 +102,13 @@ export function dbCacheScope(env: Env | undefined): string {
   } catch {
     return "db:custom";
   }
+}
+
+export type McpAuthMode = "optional" | "required";
+
+/** Normalized `/mcp` auth policy (`"optional"` by default; `"required"` enforces OAuth on every call). */
+export function mcpAuthMode(env: Env | undefined): McpAuthMode {
+  return env?.MCP_AUTH_MODE?.trim().toLowerCase() === "required" ? "required" : "optional";
 }
 
 /** Returns normalized Clerk OAuth configuration when `CLERK_ISSUER` is configured, else null. */

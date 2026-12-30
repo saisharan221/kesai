@@ -87,6 +87,22 @@ describe("agent-discovery endpoints", () => {
     expect(toolByName.check_design).toContain("kesai-audit/13");
     expect(toolByName.check_design).toContain("visual-appeal");
     expect(toolByName.check_design).toContain("specs.shape");
+
+    // Server card defaults to optional OAuth (`required: false, optional: true`) and mirrors `mcpAuthRequired` rollback.
+    const cardWithAuth = card as unknown as { authentication?: Record<string, unknown> };
+    expect(cardWithAuth.authentication).toMatchObject({
+      required: false,
+      optional: true,
+      type: "oauth2",
+    });
+    const strictRes = await handleAgentDiscovery(req, "/.well-known/mcp/server-card.json", {
+      site: { ...SITE, mcpAuthRequired: true },
+    });
+    const strictCard = (await strictRes?.json()) as { authentication?: Record<string, unknown> };
+    expect(strictCard.authentication).toMatchObject({
+      required: true,
+      type: "oauth2",
+    });
   });
 
   it("negotiates Markdown for /sites and /sites/<slug>", async () => {
@@ -405,8 +421,13 @@ describe("agent-discovery endpoints", () => {
     expect(authMd).toContain("https://kesai.dev/oauth/token");
     expect(authMd).toContain("https://kesai.dev/oauth/revoke");
     expect(authMd).toContain("https://mcp.kesai.dev/.well-known/oauth-protected-resource");
-    expect(authMd).toContain("## Zero-Token Audit Runner");
+    expect(authMd).toContain("zero sign-in required");
+    expect(authMd).toContain("## Local DOM Audit Runner");
+    expect(authMd).toContain("8-hour TTL");
     expect(authMd).toContain("npx @kesai/audit");
+    expect(authMd).toContain(
+      "curl -fsSL https://mcp.kesai.dev/design/run.mjs | node - <url> --theme both --json",
+    );
     expect(authMd).toContain(
       "curl -fsSL https://mcp.kesai.dev/design/run.mjs | node - <url> --upload",
     );

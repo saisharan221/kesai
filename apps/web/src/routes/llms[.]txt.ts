@@ -32,7 +32,7 @@ export const Route = createFileRoute("/llms.txt")({
           "",
           "## MCP",
           "",
-          `- [Remote MCP server](${site.MCP_URL}): Streamable HTTP endpoint (free Clerk OAuth 2.1 sign-in). Tools: ${MCP_TOOLS.map((t) => `\`${t.name}\``).join(", ")}`,
+          `- [Remote MCP server](${site.MCP_URL}): Streamable HTTP endpoint (no sign-in required for read tools; optional free Clerk OAuth 2.1 for higher rate limits & audit uploads). Tools: ${MCP_TOOLS.map((t) => `\`${t.name}\``).join(", ")}`,
           `- [MCP docs](${url("/docs")}): setup for Claude Code, Cursor, Antigravity, Kiro, OpenCode, Codex, VS Code and Claude Desktop, sign-in, troubleshooting, and the [tool reference](${url("/docs/tools")}) generated from the server ([all docs as one Markdown file](${url("/docs.md")}))`,
           `- [Changelog](${url("/changelog")}): what shipped, newest first ([RSS](${url("/changelog/rss.xml")}))`,
           `- Claude Code: \`claude mcp add --transport http kesai ${site.MCP_URL}\``,
