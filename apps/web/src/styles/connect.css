@@ -150,15 +150,14 @@
 :root[data-theme="light"] .plug-what p {
   color: rgb(var(--on-blue) / 0.9);
 }
+/* What gets copied is always shown whole: without the room for one line it takes two. */
 .plug-what code {
   display: block;
   margin-top: 0.125rem;
-  overflow: hidden;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .plug-what code.font-mono {
   font-family: var(--font-mono);
@@ -233,6 +232,7 @@
     margin: 2.25rem auto 0;
   }
   .plug-line {
+    min-height: 6rem;
     margin-top: 7.75rem;
   }
 }
@@ -258,8 +258,6 @@
   }
   .plug-what code {
     margin-top: 0.25rem;
-    overflow-wrap: anywhere;
-    white-space: normal;
   }
   .plug-key {
     width: 100%;
