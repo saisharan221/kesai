@@ -68,13 +68,13 @@
 }
 @media (min-width: 48rem) {
   .studied-frame {
-    padding-block: 7rem 5.25rem;
+    padding-block: 2.5rem 5.25rem;
   }
-  /* Far enough below the words for the screen behind this one, which looks out above it. */
+  /* Far enough below the words for the edge the page has there (WHOLE in world.ts). */
   .studied-stage {
     width: 40rem;
     height: 34rem;
-    margin: 9.5rem auto 0;
+    margin: 10.5rem auto 0;
   }
   .world:not([data-world="still"]) .studied-pictures {
     display: none;
@@ -83,10 +83,6 @@
     .world:not([data-world="still"]) .studied-pictures {
       display: block;
     }
-  }
-  /* Beside the next screen in the distance. */
-  .studied-head .section-lede {
-    max-width: 23rem;
   }
   .studied-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -25,6 +25,8 @@ interface Landscape {
   app: RefObject<HTMLDivElement | null>;
   /** Where the chosen study lies. */
   stage: RefObject<HTMLDivElement | null>;
+  /** What is said about the studies. */
+  words: RefObject<HTMLDivElement | null>;
   /** Look at this study. */
   go: (study: number) => void;
   /** The agent reads this screen now (its place in places.ts), or none of them. */
@@ -73,6 +75,7 @@ export function World({ children }: { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const app = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   // Read when the flight starts, which can be after the visitor has already picked a study.
   const at = useRef(0);
@@ -92,6 +95,7 @@ export function World({ children }: { children: ReactNode }) {
           page: whole,
           app: screen,
           stage: room,
+          words: words.current ?? undefined,
           at: at.current,
           onReady: () => setState("live"),
           onLost: () => setLost(true),
@@ -109,6 +113,7 @@ export function World({ children }: { children: ReactNode }) {
       state,
       app,
       stage,
+      words,
       go: (study) => {
         at.current = study;
         flight.current?.go(study);

@@ -2,7 +2,7 @@
 // high above it, on the left side of the first screen. As the page scrolls, the camera comes down to
 // the screen the visitor looks at, and from there it flies on to the ones they pick.
 import { STUDIES } from "../studies.ts";
-import { animate, type Box, density, openCanvas, program, surveyor } from "./gl.ts";
+import { animate, type Box, density, NOWHERE, openCanvas, program, surveyor } from "./gl.ts";
 import { ATLAS, CLOSE, HIGH, LENSES, PLATES, place } from "./places.ts";
 import { CUT, SEEN, SURVEY } from "./shaders.ts";
 
@@ -21,6 +21,8 @@ export interface WorldOptions {
   app: HTMLElement;
   /** Where the chosen study shall lie: its middle, and about as wide. */
   stage: HTMLElement;
+  /** What is said about the studies. Above the stage it stands on the page, which is whole there. */
+  words?: HTMLElement;
   /** Which study the visitor sees first. */
   at: number;
   /** Everything is there and the first picture is drawn. */
@@ -63,6 +65,8 @@ const EDGE = { right: 752, low: -110, turns: 640, room: 150, ends: 560, margin: 
 /** Below the studies the page goes on: how far below them its edge is, and how much around it is
     surveyed. */
 const SHORE = { below: 48, around: 304 };
+/** Where words stand on it: it goes on behind the lower end of the app, and ends this far below them. */
+const WHOLE = { behind: 120, below: 88 };
 /** Which part of the way to the studies the camera needs to come down, and how much slower than the
     page the landscape moves until then. */
 const DESCENT = { from: 0.06, to: 0.97, slower: 0.8 };
@@ -173,12 +177,17 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
       1 / EDGE.turns,
     ];
     const shore = (opt.still?.shore ?? s.bottom - p.top + SHORE.below) - corner.y;
-    const from = Math.min(shore - SHORE.around, end - margin);
+    const words = opt.words?.getBoundingClientRect();
+    const whole =
+      words && words.bottom <= s.top
+        ? ([a.height - WHOLE.behind, words.bottom - a.top + WHOLE.below] as const)
+        : NOWHERE;
+    const from = Math.min(shore - SHORE.around, end - margin, whole[0] - SHORE.around);
     const low: Box = [x, from, w, end + margin - from];
-    if ([...box, ...edge, ...low].join() === surveyed) return;
-    surveyed = [...box, ...edge, ...low].join();
+    if ([...box, ...edge, ...low, ...whole].join() === surveyed) return;
+    surveyed = [...box, ...edge, ...low, ...whole].join();
     const cell = Math.max(1, Math.sqrt((w * (box[3] + low[3])) / 2_400_000));
-    cutOut = surveyPage([box, low], cell, { edge, shore });
+    cutOut = surveyPage([box, low], cell, { edge, shore, whole });
   };
 
   const at = Object.fromEntries(

@@ -50,6 +50,7 @@ uniform float uCell;   // how much of it one texel covers
 uniform vec3 uEdge;    // how far the page reaches beside its words, from where on its edge turns
                        // left, and one over how far that takes: downwards, or upwards under 0
 uniform float uShore;  // where the page goes on again, below the landscape
+uniform vec2 uWhole;   // between which heights it is whole all the way across, for words to stand on
 out vec4 o;            // height, its slope across and down, how much light there is
 
 ${NOISE}
@@ -85,7 +86,8 @@ export const SURVEY = SURVEYS(
 );
 
 /** The page: whole on the left, where its words stand. It ends beside them, and behind the app; on a
-    phone it ends above them. Below the studies it goes on. */
+    phone it ends above them. On a tablet it is whole around the words of the studies too, and below
+    the studies it goes on. */
 export const CUT = SURVEYS(
   `  vec2 q = p + vec2(fbm(p*.0052 + 3., 4), fbm(p*.0052 + 19., 4)) * 150.;
   float u = clamp((q.y - uEdge.y) * uEdge.z, 0., 1.);
@@ -93,6 +95,7 @@ export const CUT = SURVEYS(
   float steep = 1750. * 6. * u * (1. - u) * uEdge.z;
   float d = (x - q.x) / sqrt(1. + steep * steep);
   d = max(d, q.y - uShore - 34. * sin(q.x * .0052 + 1.2) - 20. * sin(q.x * .0129));
+  d = max(d, min(q.y - uWhole.x, uWhole.y - q.y) + 16. * sin(q.x * .0104 + 4.1));
   float h = -.98 + (d < 0. ? .98 * exp(d / 74.) : min(.98 + d * .011, 2.6));
   float near = smoothstep(-.62, .05, h);
   h += fbm(p*.0060 + 40., 3) * .34 * smoothstep(-.96, -.7, h);

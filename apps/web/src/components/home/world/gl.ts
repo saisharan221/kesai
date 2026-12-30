@@ -10,6 +10,9 @@ export interface Program {
 /** A part of the world: left, top, width, height. */
 export type Box = readonly [number, number, number, number];
 
+/** Between no heights at all. */
+export const NOWHERE = [1e6, -1e6] as const;
+
 /** WebGL2 with one triangle that covers the canvas, or null where that isn't there or slow. */
 export function openCanvas(canvas: HTMLCanvasElement, keep: boolean) {
   const gl = canvas.getContext("webgl2", {
@@ -71,7 +74,15 @@ export function surveyor(gl: WebGL2RenderingContext, survey: Program, unit = 0) 
   return (
     parts: readonly Box[],
     cell: number,
-    { edge = [0, 0, 0], shore = 0 }: { edge?: readonly [number, number, number]; shore?: number },
+    {
+      edge = [0, 0, 0],
+      shore = 0,
+      whole = NOWHERE,
+    }: {
+      edge?: readonly [number, number, number];
+      shore?: number;
+      whole?: readonly [number, number];
+    },
   ): { boxes: Box[]; split: number } => {
     const w = Math.ceil((parts[0]?.[2] ?? 0) / cell);
     const rows = parts.map(([, , , height]) => Math.ceil(height / cell));
@@ -85,6 +96,7 @@ export function surveyor(gl: WebGL2RenderingContext, survey: Program, unit = 0) 
     gl.uniform1f(survey.at("uCell"), cell);
     gl.uniform3f(survey.at("uEdge"), ...edge);
     gl.uniform1f(survey.at("uShore"), shore);
+    gl.uniform2f(survey.at("uWhole"), ...whole);
     let from = 0;
     const boxes = parts.map(([x, y], i): Box => {
       const h = rows[i] ?? 0;

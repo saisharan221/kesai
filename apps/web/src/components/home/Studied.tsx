@@ -11,7 +11,7 @@ import { useWorld } from "./world/World.tsx";
 const STAYS = 5200;
 
 export function Studied() {
-  const { stage, state, go } = useWorld();
+  const { stage, words, state, go } = useWorld();
   const seen = useOnScreen(stage, 0.7);
   const near = useNear(stage);
   const [at, setAt] = useState(0);
@@ -31,7 +31,7 @@ export function Studied() {
       onFocus={() => setTouring(false)}
     >
       <div className="frame studied-frame">
-        <div className="studied-head">
+        <div ref={words} className="studied-head">
           <h2 id="studied-title" className="section-heading">
             It studies real products first
           </h2>
