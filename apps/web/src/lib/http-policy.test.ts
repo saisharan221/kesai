@@ -253,6 +253,8 @@ describe("agent discovery headers and markdown negotiation", () => {
     expect(isAgentPagePath("/sites/grafana")).toBe(true);
     expect(isAgentPagePath("/sites/grafana/filter-bar")).toBe(true);
     expect(isAgentPagePath("/sites/grafana/design.md")).toBe(false);
+    expect(isAgentPagePath("/sections")).toBe(true);
+    expect(isAgentPagePath("/sections/ghostty-terminal-hero")).toBe(true);
     expect(isAgentPagePath("/about/methodology")).toBe(true);
     expect(isAgentPagePath("/blog")).toBe(true);
     expect(isAgentPagePath("/blog/")).toBe(true);

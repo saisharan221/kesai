@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { ExtractabilityBadge, SectionCard } from "../../components/sections/SectionCard.tsx";
 import { fetchSection } from "../../lib/sections.functions.ts";
+import { fileLines, specLabel } from "../../lib/sections.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { shortUrl } from "../../lib/sites.ts";
@@ -68,11 +69,6 @@ function Inline({ text }: { text: string }) {
       part
     ),
   );
-}
-
-function sentenceCase(key: string): string {
-  const words = key.replace(/[-_]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
-  return words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
 }
 
 /** The cleaned extraction: each file in its own block, with a copy button. */
@@ -173,7 +169,7 @@ function SectionPage() {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-[7rem_1fr]">
             {Object.entries(s.specs).map(([key, value]) => (
               <div key={key} className="contents">
-                <dt className="text-meta font-medium text-fg sm:pt-0.5">{sentenceCase(key)}</dt>
+                <dt className="text-meta font-medium text-fg sm:pt-0.5">{specLabel(key)}</dt>
                 <dd className={`${prose} max-sm:-mt-4`}>
                   <Inline text={value} />
                 </dd>
@@ -195,11 +191,7 @@ function SectionPage() {
                   <span className="font-mono text-meta break-all text-fg underline decoration-line-strong underline-offset-4 group-hover:decoration-fg">
                     {f.path}
                   </span>
-                  <span className="shrink-0 text-meta text-fg-subtle">
-                    {f.lines
-                      ? `${f.lines.includes("-") ? "lines" : "line"} ${f.lines.replace("-", " to ")}`
-                      : "whole file"}
-                  </span>
+                  <span className="shrink-0 text-meta text-fg-subtle">{fileLines(f)}</span>
                 </a>
               </li>
             ))}

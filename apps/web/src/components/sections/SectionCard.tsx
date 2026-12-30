@@ -3,12 +3,7 @@
 import { cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { SectionCard as SectionCardData } from "../../lib/sections.functions.ts";
-
-export const EXTRACTABILITY_LABELS: Record<SectionCardData["extractability"], string> = {
-  clean: "Easy to reuse",
-  moderate: "Some rework",
-  hard: "Hard to reuse",
-};
+import { EXTRACTABILITY_LABELS } from "../../lib/sections.ts";
 
 /** How much work reuse takes, as one quiet label. */
 export function ExtractabilityBadge({

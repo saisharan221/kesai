@@ -2,6 +2,7 @@
 // `Accept: text/markdown`), so /compare/date-picker answers with the comparison itself, not with a
 // note about where to find it. Which page loads what is in page-markdown.server.ts.
 import { type CompareEntry, midSentence, plural, repoUrl } from "@cc/core";
+import type { SectionKind, SectionRecord, SectionSource } from "@cc/core/sections";
 import type {
   ComparePageData,
   CompareSetSummary,
@@ -13,6 +14,7 @@ import type {
 } from "./catalog.server.ts";
 import { comparisonFacts } from "./compare-metadata.ts";
 import { componentAbout, componentName } from "./component-copy.ts";
+import { EXTRACTABILITY_LABELS, fileLines, specLabel } from "./sections.ts";
 import type { PartView, SitePage, SitesGallery } from "./sites.server.ts";
 import { partSlug, sitePath } from "./sites.ts";
 
@@ -29,6 +31,8 @@ export interface MarkdownContext {
 
 /** Rows a table may have: a type page has up to 240, which no agent needs to read at once. */
 const MAX_ROWS = 60;
+/** Sections under each kind on /sections, which has more than three hundred. */
+const MAX_OF_A_KIND = 12;
 
 const cell = (text: string) => text.replace(/\s+/g, " ").replace(/[\\|]/g, "\\$&").trim();
 const code = (text: string) => (text ? `\`${cell(text)}\`` : "");
@@ -338,6 +342,100 @@ export function patternPage(
       ),
       "",
       `The open-source components of this type: ${ctx.siteUrl}/compare/${type}`,
+    ),
+  };
+}
+
+export interface SectionsOfKind {
+  kind: SectionKind;
+  label: string;
+  sections: readonly SectionRecord[];
+}
+
+export function sectionsPage(kinds: readonly SectionsOfKind[], ctx: MarkdownContext): PageMarkdown {
+  const page = `${ctx.siteUrl}/sections`;
+  return {
+    title: "Landing-page sections",
+    body: lines(
+      "# Landing-page sections",
+      "",
+      "Real sections from shipped open-source sites, each with how it is built, its measurements and its source lines.",
+      "",
+      `Over MCP, \`find_sections\` on ${ctx.mcpUrl} finds the ones that suit a page.`,
+      ...kinds.flatMap(({ kind, label, sections }) => [
+        "",
+        `## ${label}`,
+        "",
+        ...sections
+          .slice(0, MAX_OF_A_KIND)
+          .map((s) => `- ${link(s.name, `${page}/${s.slug}`)}, ${s.site.name}`),
+        rest(MAX_OF_A_KIND, sections.length, `${page}?kind=${kind}`),
+      ]),
+    ),
+  };
+}
+
+export function sectionPage(
+  s: SectionRecord,
+  { kindLabel, source }: { kindLabel: string; source: SectionSource | null },
+  ctx: MarkdownContext,
+): PageMarkdown {
+  const { site } = s;
+  const needs = source ? [...source.deps, ...(source.tailwind ? ["Tailwind CSS"] : [])] : [];
+  return {
+    title: `${s.name}, from ${site.name}`,
+    body: lines(
+      `# ${s.name}`,
+      "",
+      fact("Site", link(site.name, site.url)),
+      fact("Kind", kindLabel),
+      fact("Reuse", EXTRACTABILITY_LABELS[s.extractability]),
+      fact("Licence", `${site.licence}. Keep its notice when you reuse the code.`),
+      fact("Code", `https://github.com/${site.repo}/tree/${site.sha}`),
+      fact("Picture", `${ctx.siteUrl}${s.image}`),
+      "",
+      "## Why it works",
+      "",
+      s.whyItWorks,
+      "",
+      "## How it's built",
+      "",
+      s.technique,
+      "",
+      "## Specs",
+      "",
+      ...Object.entries(s.specs).map(([key, value]) => fact(specLabel(key), value)),
+      "",
+      "## Source files",
+      "",
+      ...s.files.map((f) => `- ${link(f.path, f.url)}, ${fileLines(f)}`),
+      "",
+      "## Dependencies",
+      "",
+      ...(s.deps.length
+        ? s.deps.map((d) => `- ${d}`)
+        : ["None beyond the framework it is written in."]),
+      "",
+      "## What to strip",
+      "",
+      s.extractabilityWhy,
+      ...(s.strip.length ? ["", ...s.strip.map((item) => `- ${item}`)] : []),
+      ...(source
+        ? [
+            "",
+            "## Cleaned source",
+            "",
+            `The mechanism with the brand material removed.${needs.length ? ` Needs ${needs.join(", ")}.` : ""}`,
+            ...source.files.flatMap((f) => [
+              "",
+              `### ${f.path}`,
+              "",
+              `\`\`\`${f.path.split(".").pop()}`,
+              f.code.trimEnd(),
+              "```",
+            ]),
+          ]
+        : []),
     ),
   };
 }

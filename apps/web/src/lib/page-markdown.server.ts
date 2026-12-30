@@ -20,6 +20,8 @@ import {
   partPage,
   patternPage,
   productPage,
+  sectionPage,
+  sectionsPage,
   teardownsPage,
   typePage,
   typesPage,
@@ -69,7 +71,23 @@ async function sites([slug, second, ...more]: string[], ctx: MarkdownContext): P
   return part ? partPage(page, part, ctx) : null;
 }
 
-const SECTIONS: Record<string, (rest: string[], ctx: MarkdownContext) => Promise<Found>> = {
+/** The sections of landing pages. They are part of the build, so this needs no catalogue. */
+async function sections([slug, ...more]: string[], ctx: MarkdownContext): Promise<Found> {
+  const core = await import("@cc/core/sections");
+  if (!slug) {
+    const kinds = core
+      .sectionKindCounts()
+      .filter((k) => k.count > 0)
+      .map((k) => ({ ...k, sections: core.SECTIONS.filter((s) => s.kind === k.kind) }));
+    return sectionsPage(kinds, ctx);
+  }
+  const section = more.length ? undefined : core.getSection(slug);
+  if (!section) return null;
+  const source = section.extracted ? (core.getSectionSource(section.extracted) ?? null) : null;
+  return sectionPage(section, { kindLabel: core.SECTION_KIND_LABELS[section.kind], source }, ctx);
+}
+
+const FROM_CATALOGUE: Record<string, (rest: string[], ctx: MarkdownContext) => Promise<Found>> = {
   compare,
   components,
   libraries,
@@ -85,7 +103,8 @@ export async function pageMarkdown(
   path: string,
   ctx: MarkdownContext,
 ): Promise<PageMarkdown | null | undefined> {
-  const [section = "", ...rest] = path.slice(1).split("/").map(decodeURIComponent);
-  const read = SECTIONS[section];
+  const [first = "", ...rest] = path.slice(1).split("/").map(decodeURIComponent);
+  if (first === "sections") return sections(rest, ctx);
+  const read = FROM_CATALOGUE[first];
   return read && isDbConfigured() ? read(rest, ctx) : undefined;
 }

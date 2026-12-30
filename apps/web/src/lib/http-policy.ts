@@ -324,6 +324,7 @@ const PAGE_PREFIXES = [
   "/components",
   "/libraries",
   "/sites",
+  "/sections",
   "/c",
   "/about",
   "/submit",

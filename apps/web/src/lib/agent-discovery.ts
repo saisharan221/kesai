@@ -865,6 +865,7 @@ function missingMarkdown(path: string, base: string): string {
     components: ["component type", "/components"],
     docs: ["docs page", "/docs"],
     libraries: ["library", "/libraries"],
+    sections: ["section", "/sections"],
     sites: ["teardown", "/sites"],
   }[section] ?? ["page", "/llms.txt"];
   return `# Not found\n\nThere is no ${what} at ${base}${path}. All of them are listed at ${base}${where}\n`;

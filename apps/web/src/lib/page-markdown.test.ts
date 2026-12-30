@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { CompareEntry } from "@cc/core";
+import { getSection, getSectionSource, SECTIONS } from "@cc/core/sections";
 import type { ComponentDetail, LibraryDetail } from "./catalog.server.ts";
 import {
   comparisonPage,
@@ -8,6 +9,8 @@ import {
   partPage,
   patternPage,
   productPage,
+  sectionPage,
+  sectionsPage,
   teardownsPage,
 } from "./page-markdown.ts";
 import type { PartView, SitePage, SitesGallery } from "./sites.server.ts";
@@ -159,6 +162,50 @@ describe("libraryPage", () => {
     expect(body).toContain("| [Dialog](https://kesai.dev/c/one/dialog) |");
     expect(body).toContain("## Also in this library\n\n`sheet`");
     expect(hasBrokenList(body)).toBe(false);
+  });
+});
+
+describe("landing-page sections", () => {
+  const page = (slug: string) => {
+    const section = getSection(slug);
+    if (!section) throw new Error(`No section ${slug}`);
+    const source = section.extracted ? (getSectionSource(section.extracted) ?? null) : null;
+    return sectionPage(section, { kindLabel: "Hero", source }, CTX);
+  };
+
+  it("lists some of each kind, and says where the others are", () => {
+    const heroes = SECTIONS.filter((s) => s.kind === "hero");
+    const { body } = sectionsPage(
+      [
+        { kind: "hero", label: "Hero", sections: heroes },
+        { kind: "faq", label: "FAQ", sections: SECTIONS.filter((s) => s.kind === "faq") },
+      ],
+      CTX,
+    );
+    const [first] = heroes;
+    expect(body).toContain(`](https://kesai.dev/sections/${first?.slug}), ${first?.site.name}`);
+    expect(body).toContain(`${heroes.length - 12} more on https://kesai.dev/sections?kind=hero.`);
+    expect(body).not.toContain("?kind=faq");
+  });
+
+  it("says how a section is built, where its code is and what to credit", () => {
+    const { title, body } = page("ghostty-terminal-hero");
+    expect(title).toEndWith(", from Ghostty");
+    expect(body).toContain("- Reuse: Easy to reuse");
+    expect(body).toContain("- Licence: MIT. Keep its notice when you reuse the code.");
+    expect(body).toContain("/src/app/page.tsx#L1-L16), lines 1 to 16");
+    expect(body).toContain("### terminal-ascii-hero.tsx\n\n```tsx\n");
+  });
+
+  it("reads well for every section there is", () => {
+    for (const { slug } of SECTIONS) {
+      const { body } = page(slug);
+      const [notes = ""] = body.split("\n## Cleaned source\n");
+      expect(hasBrokenList(notes), slug).toBe(false);
+      expect(notes.includes("undefined"), slug).toBe(false);
+      // A code block that isn't closed would swallow the rest.
+      expect((body.match(/^```/gm) ?? []).length % 2, slug).toBe(0);
+    }
   });
 });
 
