@@ -176,6 +176,7 @@
 }
 .inv-actions {
   display: flex;
+  flex-shrink: 0;
   gap: 0.75rem;
 }
 .inv-button {
@@ -641,9 +642,6 @@
   }
   .inv-sub {
     font-size: 0.8125rem;
-  }
-  .inv-actions {
-    flex-shrink: 0;
   }
   .inv-actions > :first-child,
   .inv-stats > .inv-stat,

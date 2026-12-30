@@ -487,14 +487,23 @@
   }
 }
 
+/* The wider the sheet, the higher it is, and the fewer orders fit below it. */
+@container (min-width: 52rem) {
+  .dk-orders li:nth-child(n + 7) {
+    display: none;
+  }
+}
+@container (min-width: 64rem) {
+  .dk-orders li:nth-child(n + 6) {
+    display: none;
+  }
+}
+
 /* ---------- A desk's room ---------- */
 @container (min-width: 72rem) {
   .dk {
     grid-template-areas: "bar bar bar" "sheet sheet sheet" "orders slip sold";
     grid-template-columns: 26.5rem minmax(0, 1fr) 22rem;
-  }
-  .dk-orders li:nth-child(n + 6) {
-    display: none;
   }
   .dk-nav {
     display: inline-flex;
