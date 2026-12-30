@@ -94,10 +94,12 @@ export function displayTitle(raw: string | null | undefined, item: string): stri
   let title = raw && !/^[a-z0-9]+([-_][a-z0-9]+)+$/.test(raw) ? raw : humanizeSlug(item);
   title = title.replace(/[A-Za-z]+/g, (word) => GLUED.get(word.toLowerCase()) ?? word);
   title = title
-    .replace(/^[B-Z]\s+(?=[a-z])/, "") // stray single-letter prefixes ("P date picker")
-    .replace(/[\s_-]+(demo|example|preview)(\s*\d+)?$/i, "")
-    .replace(/\s+\d+$/, "")
+    // Spaces first, so that what follows looks for one and not for a run of any length, which takes
+    // far longer on a title full of them.
     .replace(/\s+/g, " ")
+    .replace(/^[B-Z] (?=[a-z])/, "") // stray single-letter prefixes ("P date picker")
+    .replace(/(?: [_-] ?|[ _-])(?:demo|example|preview)(?: ?\d+)?$/i, "")
+    .replace(/ \d+$/, "")
     .trim();
   if (!title) title = humanizeSlug(item);
   return title.charAt(0).toUpperCase() + title.slice(1);

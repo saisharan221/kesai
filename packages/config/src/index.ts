@@ -78,7 +78,8 @@ export function buildPreviewUrl(
   relativePath: string,
   params?: Record<string, string>,
 ): string {
-  const base = new URL(`${previewOrigin.replace(/\/+$/, "")}/`);
+  const base = new URL(previewOrigin);
+  if (!base.pathname.endsWith("/")) base.pathname += "/";
   const normalized = relativePath.replace(/^\/+/, "");
   const url = new URL(normalized, base);
   if (url.origin !== base.origin) {
