@@ -12,10 +12,10 @@ export function Again() {
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
       <div className="run-again theme-dark">
         <div>
-          <h2 id={`${uid}-title`} className="page-heading">
+          <h2 id={`${uid}-title`} className="section-heading">
             Try the same prompt
           </h2>
-          <p className="mt-4 max-w-md text-[1.0625rem] leading-relaxed text-white/85">
+          <p className="section-lede">
             The skill teaches your agent the method. The MCP adds the screens, the parts and the
             check.
           </p>

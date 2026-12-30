@@ -22,7 +22,8 @@ export function Braille({ text }: { text: string }) {
     };
   }, [text]);
   return (
-    <span ref={row} className="braille">
+    // Its pins are not the dots Kesai's own design check looks for.
+    <span ref={row} className="braille" data-kesai-ignore="">
       {Array.from({ length: CELLS }, (_, cell) => (
         <span
           // biome-ignore lint/suspicious/noArrayIndexKey: a display has its cells where they are.

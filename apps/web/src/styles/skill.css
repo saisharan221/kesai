@@ -86,32 +86,19 @@
   background: var(--surface);
 }
 .skill-files {
-  display: grid;
+  --over: color-mix(in oklab, var(--surface-2) 60%, transparent);
   align-content: start;
-  gap: 0.25rem;
+  margin: 0;
   padding: 0.75rem;
 }
-.skill-file {
-  width: 100%;
+.skill-files .choice {
   border-radius: var(--radius-item);
-  padding: 0.75rem 0.875rem;
-  color: var(--fg);
-  font-size: var(--text-ui);
-  line-height: 1.45;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 150ms ease;
 }
-.skill-file:hover {
-  background: color-mix(in oklab, var(--surface-2) 60%, transparent);
-}
-.skill-file[aria-current] {
-  background: var(--surface-2);
-}
+/* On a phone the text starts where the page's does. */
 .skill-page {
   overflow-y: auto;
   height: 32rem;
-  padding: 0.5rem 1.25rem 3rem;
+  padding: 0.5rem calc(var(--frame-x) * 0.6) 3rem;
 }
 .skill-page:focus-visible {
   outline-offset: -4px;
@@ -134,12 +121,12 @@
 }
 .skill-text .skill-h1 {
   margin-top: 1.75rem;
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1.25;
 }
 .skill-text .skill-h2 {
   margin-top: 2.25rem;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 .skill-text .skill-h3 {

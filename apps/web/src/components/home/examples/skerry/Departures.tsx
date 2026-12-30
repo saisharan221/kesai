@@ -22,28 +22,34 @@ export function Departures({
         {SAILINGS.map((s, i) => {
           const total = seats(s.vessel);
           return (
-            <li key={s.id} style={{ "--i": i } as CSSProperties}>
+            <li
+              key={s.id}
+              className="sk-sailing"
+              data-chosen={s.id === chosen.id || undefined}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <span className="sk-time">{s.time}</span>
               <button
                 type="button"
-                className="sk-sailing"
+                className="sk-to"
+                aria-label={`${s.time} to ${s.to}`}
                 aria-pressed={s.id === chosen.id}
                 onClick={() => onChoose(s)}
               >
-                <span className="sk-time">{s.time}</span>
-                <span className="sk-to">{s.to}</span>
-                <span className="sk-note" data-state={s.state}>
-                  {s.note}
-                </span>
-                <span className="sk-vessel">{VESSELS[s.vessel].name}</span>
-                <Capsules
-                  booked={s.booked}
-                  aboard={s.state === "boarding" ? aboard : s.aboard}
-                  seats={total}
-                />
-                <span className="sr-only">
-                  {s.booked} of {total} seats booked
-                </span>
+                {s.to}
               </button>
+              <span className="sk-note" data-state={s.state}>
+                {s.note}
+              </span>
+              <span className="sk-vessel">{VESSELS[s.vessel].name}</span>
+              <Capsules
+                booked={s.booked}
+                aboard={s.state === "boarding" ? aboard : s.aboard}
+                seats={total}
+              />
+              <span className="sr-only">
+                {s.booked} of {total} seats booked
+              </span>
             </li>
           );
         })}

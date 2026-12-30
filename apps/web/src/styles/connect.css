@@ -2,11 +2,6 @@
    and its cable, and the line that connects it. */
 .plug-in {
   --socket: 6.5rem;
-  --deep: rgb(12 16 38);
-  --walls:
-    inset 0 0 0 1px rgb(94 132 250), inset 1px 1.5px 0 2px rgb(66 98 214),
-    inset 2px 3.5px 0 3.5px rgb(38 60 158), inset 3px 6px 0 4.5px rgb(22 36 104),
-    inset 6px 12px 12px rgb(3 5 16 / 0.85);
   --hole: rgb(1 2 7);
   --hole-walls:
     inset 1px 1.5px 0 rgb(38 60 158), inset 2px 3px 0 rgb(22 36 104), 1px 1.5px 0 rgb(84 120 240);
@@ -15,11 +10,6 @@
   padding-block: 13rem 7rem;
 }
 :root[data-theme="light"] .plug-in {
-  --deep: rgb(120 154 232);
-  --walls:
-    inset 0 0 0 1px rgb(214 226 252), inset 1px 1.5px 0 2px rgb(190 209 250),
-    inset 2px 3.5px 0 3.5px rgb(164 191 246), inset 3px 6px 0 4.5px rgb(140 172 240),
-    inset 6px 12px 12px rgb(40 74 164 / 0.45);
   --hole: rgb(28 48 120);
   --hole-walls:
     inset 1px 1.5px 0 rgb(92 126 212), inset 2px 3px 0 rgb(66 98 186), 1px 1.5px 0 rgb(206 220 252);
@@ -28,6 +18,13 @@
   display: grid;
   justify-items: center;
   text-align: center;
+}
+/* Nothing the cable does comes over words. */
+.plug-words,
+.plug-line,
+.sockets label > span {
+  position: relative;
+  z-index: 2;
 }
 .plug-in :is(.section-lede, .plug-what) a {
   text-decoration: underline;
@@ -121,7 +118,7 @@
   width: calc(var(--socket) * 0.79);
   height: calc(var(--socket) * 0.81);
   border-radius: calc(var(--socket) * 0.22);
-  background: linear-gradient(150deg, #fff, #d9dde8);
+  background: var(--cap);
   box-shadow:
     inset 1px 1.5px 0 #fff,
     8px 14px 18px rgb(2 4 14 / 0.5);
@@ -130,7 +127,6 @@
 
 /* ---------- The line ---------- */
 .plug-line {
-  position: relative;
   display: flex;
   max-width: 50rem;
   min-height: 5.75rem;
@@ -142,32 +138,24 @@
   background: var(--deep);
   box-shadow: var(--walls);
 }
-/* Deeper by day, so that white is read on it. */
-:root[data-theme="light"] .plug-line {
-  --deep: rgb(52 84 184);
-  --walls:
-    inset 0 0 0 1px rgb(206 220 252), inset 1px 1.5px 0 2px rgb(166 191 247),
-    inset 2px 3.5px 0 3.5px rgb(124 155 236), inset 3px 6px 0 4.5px rgb(88 121 216),
-    inset 6px 12px 12px rgb(20 40 116 / 0.5);
-}
 .plug-what {
   min-width: 0;
   flex: 1;
-  color: #fff;
+  color: rgb(var(--on-blue));
 }
 .plug-what p {
-  color: rgb(255 255 255 / 0.7);
+  color: rgb(var(--on-blue) / 0.72);
   font-size: 0.9375rem;
 }
 :root[data-theme="light"] .plug-what p {
-  color: rgb(255 255 255 / 0.86);
+  color: rgb(var(--on-blue) / 0.9);
 }
 .plug-what code {
   display: block;
   margin-top: 0.125rem;
   overflow: hidden;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -176,57 +164,21 @@
   font-family: var(--font-mono);
   font-size: 0.9375rem;
 }
+/* It lies in a hole already, so its own is only a shadow. */
 .plug-key {
-  flex-shrink: 0;
+  --deep: rgb(2 4 14 / 0.4);
+  --walls: none;
   width: 7.5rem;
   height: 4.25rem;
-  padding: 5px;
-  border-radius: 20px;
-  background: rgb(2 4 14 / 0.4);
-}
-.plug-key > span {
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  border-radius: 15px;
-  background: linear-gradient(150deg, #fff, #d9dde8);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 1px rgb(2 4 14 / 0.4),
-    4px 8px 10px rgb(2 4 14 / 0.6);
-  color: oklch(0.25 0.03 264);
   font-size: 1rem;
   font-weight: 600;
-  transform: translate(-1px, -3px);
-  transition:
-    transform 160ms cubic-bezier(0.3, 1.5, 0.5, 1),
-    box-shadow 160ms;
-}
-.plug-key:active > span {
-  background: linear-gradient(150deg, #e9ecf4, #ced3e0);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 1px rgb(2 4 14 / 0.4),
-    1px 2px 2px rgb(2 4 14 / 0.6);
-  transform: translate(1px, 2px);
-  transition-duration: 50ms;
 }
 :root[data-theme="light"] .plug-key {
-  background: rgb(14 30 92 / 0.4);
-}
-:root[data-theme="light"] .plug-key > span {
-  background: linear-gradient(150deg, #fff, #eef1f8);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 2px rgb(10 24 80 / 0.4),
-    4px 8px 10px rgb(10 24 80 / 0.45);
+  --deep: rgb(14 30 92 / 0.4);
 }
 /* Where the cable comes out. */
 .plug-gland {
   position: absolute;
-  z-index: 2;
   top: -0.625rem;
   left: 50%;
   width: 2.25rem;
@@ -241,7 +193,8 @@
 :root[data-theme="light"] .plug-gland {
   box-shadow:
     inset 1px 1.5px 0 #fff,
-    3px 6px 9px rgb(30 52 120 / 0.4);
+    2px 4px 5px rgb(24 44 108 / 0.3),
+    4px 8px 12px rgb(24 44 108 / 0.19);
 }
 
 @media (max-width: 71.99rem) {

@@ -37,14 +37,12 @@ export function Choice({ parts }: { parts: number }) {
   const { copied, copy } = useCopied();
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
-      <div className="page-split">
-        <h2 id={`${uid}-title`} className="page-heading">
-          On its own, or with the server
-        </h2>
-        <p className="page-lede">
-          The skill is the method. The MCP server brings the material and the measuring.
-        </p>
-      </div>
+      <h2 id={`${uid}-title`} className="section-heading">
+        On its own, or with the server
+      </h2>
+      <p className="section-lede">
+        The skill is the method. The MCP server brings the material and the measuring.
+      </p>
       <table className="skill-table" aria-labelledby={`${uid}-title`}>
         <thead>
           <tr>

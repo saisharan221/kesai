@@ -8,9 +8,9 @@ const most = BEST[0].sold;
 export function Sold() {
   return (
     <section aria-labelledby="dk-sold" className="dk-part dk-sold ex-part" data-lands={3}>
-      <h3 id="dk-sold" className="dk-title">
+      <p id="dk-sold" className="dk-title">
         Sold today
-      </h3>
+      </p>
       <p className="dk-figure">
         {euros(SOLD.today)}
         <span className="dk-change">

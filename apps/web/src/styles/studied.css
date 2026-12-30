@@ -1,27 +1,9 @@
 /* "It studies real products first" (components/home/Studied.tsx): the landscape behind the page
    (world.css), from close by. */
 
-/* The heading of a section, and its line. */
-.section-heading {
-  max-width: 14em;
-  font-size: clamp(2.125rem, 3.5vw, 3rem);
-  line-height: 1.05;
-  font-weight: 500;
-  letter-spacing: -0.042em;
-  text-wrap: balance;
-}
-.section-lede {
-  max-width: 34rem;
-  margin-top: 1.25rem;
-  color: var(--fg-muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  text-wrap: balance;
-}
-
 .studied-frame {
   display: grid;
-  padding-block: 4.5rem 5.5rem;
+  padding-block: 4.5rem 5.25rem;
 }
 /* On a phone the picture runs from edge to edge, between the words and what to pick, and is as high
    as it was drawn (scripts/world-pictures.ts). */
@@ -61,53 +43,17 @@
   object-fit: cover;
 }
 
+/* These lie on the landscape, so they are see-through. */
 .studied-list {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0.5rem -0.875rem 0;
+  --over: oklch(1 0 0 / 0.04);
+  --chosen: oklch(1 0 0 / 0.09);
 }
-.studied-choice {
-  display: grid;
-  width: 100%;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding: 0.875rem;
-  border-radius: 20px;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 240ms ease;
+:root[data-theme="light"] .studied-list {
+  --over: oklch(1 0 0 / 0.4);
+  --chosen: oklch(1 0 0 / 0.75);
 }
-.studied-choice img {
+.studied-list img {
   border-radius: 10px;
-}
-.studied-name,
-.studied-lesson {
-  display: block;
-}
-.studied-name {
-  font-size: 1.0625rem;
-  line-height: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-.studied-lesson {
-  margin-top: 0.125rem;
-  color: var(--fg-muted);
-  font-size: var(--text-ui);
-  line-height: 1.375rem;
-}
-.studied-choice:hover {
-  background: oklch(1 0 0 / 0.04);
-}
-.studied-choice[aria-pressed="true"] {
-  background: oklch(1 0 0 / 0.09);
-}
-:root[data-theme="light"] .studied-choice:hover {
-  background: oklch(1 0 0 / 0.4);
-}
-:root[data-theme="light"] .studied-choice[aria-pressed="true"] {
-  background: oklch(1 0 0 / 0.75);
 }
 
 /* From here on it is the picture of the whole island. */
@@ -122,7 +68,7 @@
 }
 @media (min-width: 48rem) {
   .studied-frame {
-    padding-block: 7rem 6rem;
+    padding-block: 7rem 5.25rem;
   }
   /* Far enough below the words for the screen behind this one, which looks out above it. */
   .studied-stage {

@@ -2,6 +2,7 @@
 // to one of three real screens. Picking another flies there, and a lens lies on what the agent took
 // from it. Once the section is in view it calls at all three by itself, until the visitor picks one.
 import { useEffect, useState } from "react";
+import { Choice } from "../Choice.tsx";
 import { useNear, useOnScreen } from "./examples/useOnScreen.ts";
 import { STUDIES } from "./studies.ts";
 import { useWorld } from "./world/World.tsx";
@@ -41,15 +42,15 @@ export function Studied() {
         <div ref={stage} className="studied-stage">
           <Pictures at={at} all={near} />
         </div>
-        <ul className="studied-list">
+        <ul className="choices studied-list">
           {STUDIES.map((s, i) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                className="studied-choice"
-                aria-pressed={i === at}
-                onClick={() => setAt(i)}
-              >
+            <Choice
+              key={s.id}
+              name={s.name}
+              lesson={s.lesson}
+              chosen={i === at}
+              onChoose={() => setAt(i)}
+              picture={
                 <img
                   src={`/media/home/logo-${s.id}.webp`}
                   alt=""
@@ -57,12 +58,8 @@ export function Studied() {
                   height={40}
                   loading="lazy"
                 />
-                <span>
-                  <span className="studied-name">{s.name}</span>
-                  <span className="studied-lesson">{s.lesson}</span>
-                </span>
-              </button>
-            </li>
+              }
+            />
           ))}
         </ul>
       </div>

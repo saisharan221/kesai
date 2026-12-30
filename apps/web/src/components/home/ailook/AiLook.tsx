@@ -120,7 +120,12 @@ export function AiLook() {
               </li>
             ))}
           </ul>
-          <div ref={air} className="ailook-air" aria-hidden="true" />
+          <div
+            ref={air}
+            className="ailook-air"
+            aria-hidden="true"
+            data-kesai-reproduction="the AI look"
+          />
         </div>
         <div className="ailook-actions">
           <button

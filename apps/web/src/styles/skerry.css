@@ -180,7 +180,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
@@ -238,21 +238,19 @@
   padding: 0 0.875rem 0.625rem;
 }
 .sk-sailing {
+  position: relative;
   display: grid;
-  width: 100%;
   grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.125rem 0.25rem;
   padding: 0.6875rem 0.875rem;
   border-radius: 12px;
-  text-align: left;
-  cursor: pointer;
   transition: background-color 160ms ease;
 }
 .sk-sailing:hover {
   background: var(--sk-row-hover);
 }
-.sk-sailing[aria-pressed="true"] {
+.sk-sailing[data-chosen] {
   background: var(--sk-row);
 }
 .sk-time,
@@ -265,8 +263,13 @@
 .sk-time {
   color: var(--fg-muted);
 }
-.sk-sailing[aria-pressed="true"] .sk-time {
+.sk-sailing[data-chosen] .sk-time {
   color: var(--fg);
+}
+.sk-to {
+  text-align: left;
+  outline: none;
+  cursor: pointer;
 }
 .sk-note,
 .sk-vessel {
@@ -510,7 +513,7 @@
     margin: 0;
   }
   .sk-list li:nth-child(n + 5) {
-    display: block;
+    display: grid;
   }
   .sk-people {
     display: none;

@@ -340,7 +340,10 @@ export async function pad(
       top.waits <= 0 &&
       rests(top.x, to[0] as number, 0.0004) &&
       rests(top.y, to[1] as number, 0.0004);
-    return !still || leaving.length > 0;
+    const moves = !still || leaving.length > 0;
+    // Only then does it lie over the names (papers.css).
+    canvas.toggleAttribute("data-moves", moves);
+    return moves;
   });
 
   return {

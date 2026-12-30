@@ -185,7 +185,7 @@ export function Connect() {
             <i />
             <i />
           </i>
-          <div className="plug-line">
+          <div className="plug-line deeper">
             <i className="plug-gland" />
             <div key={agent.id} className="plug-what">
               <p>{agent.how}</p>
@@ -196,7 +196,7 @@ export function Connect() {
             {client.install ? (
               <a
                 href={client.install.href}
-                className="plug-key"
+                className="keycap plug-key"
                 onClick={() => {
                   report(agent.id);
                   machine.current?.send();
@@ -207,7 +207,7 @@ export function Connect() {
             ) : (
               <button
                 type="button"
-                className="plug-key"
+                className="keycap plug-key"
                 aria-label={copied === agent.id ? undefined : `Copy the setup for ${agent.name}`}
                 onClick={() => {
                   copy(agent.id, client.code, client.toast);

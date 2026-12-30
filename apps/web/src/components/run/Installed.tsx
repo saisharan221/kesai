@@ -29,31 +29,27 @@ export function Installed({ installs }: { installs: Installs }) {
   const command = installAll(installs);
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
-      <div className="page-split">
-        <h2 id={`${uid}-title`} className="page-heading">
-          Then it installs the parts
-        </h2>
-        <div>
-          <p className="page-lede">
-            Umami's own code, MIT licensed, with its accessibility already fixed.
-            {!command && " Each part opens for install once a person has reviewed it."}
-          </p>
-          {command && (
-            <button
-              type="button"
-              className={button("secondary", "md", "mt-5")}
-              title={command}
-              onClick={() => {
-                copy("all", command, "Install command copied");
-                track("copy_part", { part: "run", placement: "design" });
-              }}
-            >
-              {copied && <Icon name="check" size={15} />}
-              <span aria-live="polite">{copied ? "Copied" : "Copy command"}</span>
-            </button>
-          )}
-        </div>
-      </div>
+      <h2 id={`${uid}-title`} className="section-heading">
+        Then it installs the parts
+      </h2>
+      <p className="section-lede">
+        Umami's own code, MIT licensed, with its accessibility already fixed.
+        {!command && " Each part opens for install once a person has reviewed it."}
+      </p>
+      {command && (
+        <button
+          type="button"
+          className={button("secondary", "md", "mt-5")}
+          title={command}
+          onClick={() => {
+            copy("all", command, "Install command copied");
+            track("copy_part", { part: "run", placement: "design" });
+          }}
+        >
+          {copied && <Icon name="check" size={15} />}
+          <span aria-live="polite">{copied ? "Copied" : "Copy command"}</span>
+        </button>
+      )}
       <ul className="run-parts">
         {RUN_PARTS.map((p) => {
           const [site, part] = p.id.split("/") as [string, string];

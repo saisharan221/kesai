@@ -1,32 +1,25 @@
 /* "It comes with its papers" and "Still choosing a library?" (components/home/papers): paper out of
    a slot in the page, and a calendar to tear pages off. Both fall into a slot below. */
 .papers {
-  --deep: rgb(12 16 38);
-  --walls:
-    inset 0 0 0 1px rgb(94 132 250), inset 1px 1.5px 0 2px rgb(66 98 214),
-    inset 2px 3.5px 0 3.5px rgb(38 60 158), inset 3px 6px 0 4.5px rgb(22 36 104),
-    inset 6px 12px 12px rgb(3 5 16 / 0.85);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: auto auto auto;
   column-gap: 4rem;
   padding-block: 7rem 6rem;
   --page: 25rem;
-}
-:root[data-theme="light"] .papers {
-  --deep: rgb(120 154 232);
-  --walls:
-    inset 0 0 0 1px rgb(214 226 252), inset 1px 1.5px 0 2px rgb(190 209 250),
-    inset 2px 3.5px 0 3.5px rgb(164 191 246), inset 3px 6px 0 4.5px rgb(140 172 240),
-    inset 6px 12px 12px rgb(40 74 164 / 0.45);
+  /* What the canvas of the calendar has beside and below the pad. */
+  --beside: 4.5rem;
+  --below: 0rem;
 }
 .papers > section {
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
 }
+/* Two beside each other, each a step smaller than the one heading of a section. */
 .papers .section-heading {
-  font-size: clamp(2rem, 3.4vw, 2.625rem);
+  font-size: clamp(2rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.036em;
 }
 .papers .section-lede {
   max-width: 30rem;
@@ -102,36 +95,9 @@
 .papers-key {
   width: 3.75rem;
   height: 3.75rem;
-  padding: 5px;
-  border-radius: 18px;
-  background: var(--deep);
-  box-shadow: var(--walls);
-}
-.papers-key > span {
-  display: grid;
-  height: 100%;
-  place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(150deg, #fff, #d9dde8);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 1px rgb(2 4 14 / 0.4),
-    4px 8px 10px rgb(2 4 14 / 0.6);
-  transform: translate(-1px, -3px);
-  transition:
-    transform 160ms cubic-bezier(0.3, 1.5, 0.5, 1),
-    box-shadow 160ms;
 }
 .papers-key img {
   border-radius: 7px;
-}
-.papers-key:is([aria-pressed="true"], :active) > span {
-  background: linear-gradient(150deg, #e9ecf4, #ced3e0);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 1px rgb(2 4 14 / 0.4),
-    1px 2px 2px rgb(2 4 14 / 0.6);
-  transform: translate(1px, 2px);
 }
 
 /* ---------- The calendar ---------- */
@@ -140,6 +106,10 @@
   width: calc(var(--page) + 2rem);
   height: 38.5rem;
   margin-top: 3.5rem;
+}
+/* A page falls past the names. While none moves, the canvas ends where the pad does. */
+.pad canvas:not([data-moves]) {
+  clip-path: inset(0 var(--beside) var(--below) 0);
 }
 .pad-stack {
   position: absolute;
@@ -208,7 +178,7 @@
   font-weight: 550;
   white-space: nowrap;
   transition:
-    margin 260ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    margin 260ms var(--ease-out),
     background-color 200ms,
     color 200ms;
 }
@@ -219,19 +189,6 @@
 }
 
 /* ---------- By day ---------- */
-:root[data-theme="light"] .papers-key > span {
-  background: linear-gradient(150deg, #fff, #eef1f8);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    0 1px 2px rgb(30 52 120 / 0.3),
-    4px 8px 10px rgb(30 52 120 / 0.35);
-}
-:root[data-theme="light"] .papers-key:is([aria-pressed="true"], :active) > span {
-  background: linear-gradient(150deg, #f4f6fb, #e2e7f2);
-  box-shadow:
-    inset 1px 1.5px 0 #fff,
-    1px 1px 2px rgb(30 52 120 / 0.4);
-}
 :root[data-theme="light"] .pad-stack {
   box-shadow:
     1px 1px 0 #cbd4ea,
@@ -241,15 +198,16 @@
     5px 5px 0 #b3c0df,
     6px 6px 0 #e9eefa,
     7px 7px 0 #a7b6da,
-    12px 18px 26px rgb(30 58 140 / 0.24),
-    30px 50px 70px rgb(30 58 140 / 0.24);
+    12px 18px 24px rgb(30 58 140 / 0.19),
+    20px 34px 48px rgb(30 58 140 / 0.14),
+    32px 56px 80px rgb(30 58 140 / 0.17);
 }
 :root[data-theme="light"] .pad-tabs button {
   background: #3a62e6;
   box-shadow:
     inset -1px 1px 0 rgb(255 255 255 / 0.3),
-    3px 5px 9px rgb(30 58 140 / 0.24);
-  color: #fff;
+    3px 5px 9px rgb(30 58 140 / 0.19);
+  color: rgb(var(--on-blue));
 }
 :root[data-theme="light"] .pad-tabs button[aria-pressed="true"] {
   background: #fff;
@@ -276,8 +234,9 @@
 @media (max-width: 61.99rem) {
   .papers {
     --page: 23rem;
+    --beside: calc(var(--frame-x) + 7rem);
     display: block;
-    padding-block: 5rem 4rem;
+    padding-block: 5rem 3rem;
   }
   .papers canvas {
     inset: 0 calc(var(--frame-x) * -1);
@@ -299,15 +258,17 @@
     width: 22rem;
   }
   .pad {
-    width: calc(var(--page) + 7rem);
+    width: calc(var(--page) + 8rem);
   }
   .pad .slot {
-    right: 5rem;
+    right: 6rem;
   }
 }
 @media (max-width: 47.99rem) {
   .papers {
     --page: min(100vw - 2 * var(--frame-x) - 2rem, 23rem);
+    --beside: calc(var(--frame-x) + 1rem);
+    --below: 8rem;
   }
   .papers > section {
     grid-template: auto / minmax(0, 1fr);
@@ -352,7 +313,7 @@
     border-radius: 0 0 9px 9px;
     font-size: 0.875rem;
     transition:
-      margin 260ms cubic-bezier(0.3, 1.4, 0.5, 1),
+      margin 260ms var(--ease-out),
       background-color 200ms,
       color 200ms;
   }
@@ -370,7 +331,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .papers-key > span,
   .pad-tabs button {
     transition: none;
   }

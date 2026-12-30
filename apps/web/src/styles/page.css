@@ -2,6 +2,94 @@
    photographs, questions and the way the first screen arrives. Imported by each page's own
    stylesheet. Plain CSS on @cc/ui's tokens. */
 
+/* ---------- What is cut into the page, and what lies on it ---------- */
+/* The light comes from the upper left on every page. The floor of a hole and its walls, which throw
+   their shadow on it; the cap of a key, and the same cap pressed down. */
+:root {
+  /* What is read on blue: white with a breath of it. */
+  --on-blue: 240 244 255;
+  --deep: rgb(12 16 38);
+  --walls:
+    inset 0 0 0 1px rgb(94 132 250), inset 1px 1.5px 0 2px rgb(66 98 214),
+    inset 2px 3.5px 0 3.5px rgb(38 60 158), inset 3px 6px 0 4.5px rgb(22 36 104),
+    inset 6px 12px 12px rgb(3 5 16 / 0.85);
+  --cap: linear-gradient(150deg, #fff, #d9dde8);
+  --cap-lies: inset 1px 1.5px 0 #fff, 0 1px 1px rgb(2 4 14 / 0.4), 4px 8px 10px rgb(2 4 14 / 0.6);
+  --cap-down: linear-gradient(150deg, #e9ecf4, #ced3e0);
+  --cap-down-lies:
+    inset 1px 1.5px 0 #fff, 0 1px 1px rgb(2 4 14 / 0.4), 1px 2px 2px rgb(2 4 14 / 0.6);
+}
+:root[data-theme="light"] {
+  --deep: rgb(120 154 232);
+  --walls:
+    inset 0 0 0 1px rgb(214 226 252), inset 1px 1.5px 0 2px rgb(190 209 250),
+    inset 2px 3.5px 0 3.5px rgb(164 191 246), inset 3px 6px 0 4.5px rgb(140 172 240),
+    inset 5px 10px 7px rgb(40 74 164 / 0.19), inset 6px 12px 12px rgb(40 74 164 / 0.19),
+    inset 9px 17px 20px rgb(40 74 164 / 0.17);
+  --cap: linear-gradient(150deg, #fff, #eef1f8);
+  --cap-lies:
+    inset 1px 1.5px 0 #fff, 0 1px 2px rgb(24 44 108 / 0.32), 3px 6px 7px rgb(24 44 108 / 0.19),
+    5px 10px 13px rgb(24 44 108 / 0.19);
+  --cap-down: linear-gradient(150deg, #f4f6fb, #e2e7f2);
+  --cap-down-lies: inset 1px 1.5px 0 #fff, 1px 1px 2px rgb(24 44 108 / 0.42);
+}
+/* Deeper by day where white is read on it. */
+:root[data-theme="light"] .deeper {
+  --deep: rgb(52 84 184);
+  --walls:
+    inset 0 0 0 1px rgb(206 220 252), inset 1px 1.5px 0 2px rgb(166 191 247),
+    inset 2px 3.5px 0 3.5px rgb(124 155 236), inset 3px 6px 0 4.5px rgb(88 121 216),
+    inset 5px 10px 7px rgb(20 40 116 / 0.19), inset 6px 12px 12px rgb(20 40 116 / 0.19),
+    inset 9px 17px 20px rgb(20 40 116 / 0.19);
+}
+/* A key of the page: a white cap in a hole of its own. It goes down when it is pressed, and stays
+   there while it is the chosen one. */
+.keycap {
+  position: relative;
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: 18px;
+  font-size: var(--text-ui);
+  font-weight: 550;
+  cursor: pointer;
+}
+.keycap::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--deep);
+  box-shadow: var(--walls);
+  content: "";
+}
+.keycap > span {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 13px;
+  background: #f2f4f7 var(--cap);
+  box-shadow: var(--cap-lies);
+  color: oklch(0.25 0.03 264);
+  transform: translate(-1px, -3px);
+}
+.keycap:is([data-down], [aria-pressed="true"], :active) > span {
+  background: #e4e6ea var(--cap-down);
+  box-shadow: var(--cap-down-lies);
+  transform: translate(1px, 2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keycap > span {
+    transition:
+      transform 160ms var(--ease-out),
+      box-shadow 160ms;
+  }
+  .keycap:is([data-down], :active) > span {
+    transition-duration: 50ms;
+  }
+}
+
 /* ---------- Type ---------- */
 .page-title {
   max-width: 13em;
@@ -10,19 +98,29 @@
   font-weight: 600;
   letter-spacing: -0.042em;
 }
-.page-heading {
-  max-width: 14em;
-  font-size: clamp(2rem, 3.7vw, 3rem);
-  line-height: 1.06;
-  font-weight: 600;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
-}
 .page-lede {
   max-width: 44rem;
   color: var(--fg-muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* The heading of a section, and its line. */
+.section-heading {
+  max-width: 14em;
+  font-size: clamp(2.125rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.section-lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--fg-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
   text-wrap: balance;
 }
 
@@ -30,17 +128,63 @@
   padding-top: clamp(6rem, 11vw, 9.5rem);
 }
 
-/* A heading with its line beside it. */
-.page-split {
+/* ---------- A list to choose from (components/Choice.tsx) ---------- */
+.choices {
+  --over: var(--surface);
+  --chosen: var(--surface-2);
   display: grid;
-  gap: 1rem;
+  gap: 0.25rem;
+  margin: 0.5rem -0.875rem 0;
 }
-@media (min-width: 60rem) {
-  .page-split {
-    grid-template-columns: minmax(0, 1fr) 25rem;
-    align-items: end;
-    gap: 4rem;
-  }
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 20px;
+  transition: background-color 240ms ease;
+}
+.choice:hover {
+  background: var(--over);
+}
+.choice[data-chosen] {
+  background: var(--chosen);
+}
+.choice > div {
+  min-width: 0;
+  flex: 1;
+}
+.choice > :is(img, svg) {
+  width: 2.5rem;
+  flex-shrink: 0;
+}
+.choice-name {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+/* All of the line is the button. */
+.choice-name::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--ring, var(--accent));
+  outline-offset: 2px;
+}
+.choice p {
+  margin-top: 0.125rem;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  line-height: 1.375rem;
 }
 
 /* ---------- The first screen: words and one action, then the thing itself ---------- */
@@ -92,22 +236,12 @@
 .connect-agent[aria-selected="true"] {
   background: var(--surface-3);
 }
-.connect-agent img,
-.connect-skill {
+.connect-agent > :is(img, svg) {
   border-radius: 7px;
   transition: transform 220ms var(--ease-out);
 }
-.connect-agent:active img,
-.connect-agent:active .connect-skill {
+.connect-agent:active > :is(img, svg) {
   transform: scale(0.92);
-}
-.connect-skill {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  background: var(--accent);
-  color: var(--accent-fg);
 }
 .connect-line {
   display: flex;
@@ -124,6 +258,7 @@
   color: var(--fg);
   line-height: 1.4;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 @container (min-width: 44rem) {
   .connect-bar {
@@ -176,7 +311,9 @@
 :root[data-theme="light"] .page-hole {
   --ground: rgb(203 218 250);
   --hole: url("/media/stage/hole-light-phone.webp");
-  --lies: 3px 5px 10px rgb(28 50 128 / 0.14), 10px 18px 44px rgb(28 50 128 / 0.22);
+  --lies:
+    3px 5px 10px rgb(28 50 128 / 0.14), 8px 14px 30px rgb(28 50 128 / 0.1),
+    12px 22px 52px rgb(28 50 128 / 0.15);
 }
 .page-hole::after {
   position: absolute;
@@ -209,7 +346,7 @@
   display: grid;
   gap: 2.5rem;
 }
-.page-questions .page-lede {
+.page-questions .section-lede {
   max-width: 20rem;
   margin-top: 1.25rem;
 }
@@ -225,20 +362,8 @@
   text-decoration-color: currentColor;
 }
 .page-answers {
-  --deep: rgb(12 16 38);
-  --walls:
-    inset 0 0 0 1px rgb(94 132 250), inset 1px 1.5px 0 2px rgb(66 98 214),
-    inset 2px 3.5px 0 3.5px rgb(38 60 158), inset 3px 6px 0 4.5px rgb(22 36 104),
-    inset 6px 12px 12px rgb(3 5 16 / 0.85);
   --inside: 1.75rem;
   margin-inline: calc(var(--inside) * -1) -1rem;
-}
-:root[data-theme="light"] .page-answers {
-  --deep: rgb(52 84 184);
-  --walls:
-    inset 0 0 0 1px rgb(206 220 252), inset 1px 1.5px 0 2px rgb(166 191 247),
-    inset 2px 3.5px 0 3.5px rgb(124 155 236), inset 3px 6px 0 4.5px rgb(88 121 216),
-    inset 6px 12px 12px rgb(20 40 116 / 0.5);
 }
 .page-answers details {
   position: relative;
@@ -293,7 +418,7 @@
   padding: 0.75rem 1.6875rem 0.75rem var(--inside);
   outline: none;
   color: var(--fg);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 500;
   letter-spacing: -0.014em;
@@ -303,7 +428,7 @@
   transition: color 320ms;
 }
 .page-answers details[open] summary {
-  color: #fff;
+  color: rgb(var(--on-blue));
 }
 .page-answers summary::-webkit-details-marker {
   display: none;
@@ -324,15 +449,15 @@
 .page-answers details p {
   max-width: 41rem;
   padding: 0 4rem 1.875rem var(--inside);
-  color: rgb(255 255 255 / 0.76);
-  font-size: 1.0625rem;
+  color: rgb(var(--on-blue) / 0.76);
+  font-size: 1rem;
   line-height: 1.6;
 }
 :root[data-theme="light"] .page-answers details p {
-  color: rgb(255 255 255 / 0.9);
+  color: rgb(var(--on-blue) / 0.92);
 }
 .page-answers details a {
-  color: #fff;
+  color: rgb(var(--on-blue));
 }
 @media (min-width: 60rem) {
   .page-questions {
@@ -354,11 +479,10 @@
   .page-answers summary {
     gap: 1.25rem;
     padding-block: 1rem;
-    font-size: 1.0625rem;
+    font-size: 1rem;
   }
   .page-answers details p {
     padding-right: 1.5rem;
-    font-size: 1rem;
   }
 }
 

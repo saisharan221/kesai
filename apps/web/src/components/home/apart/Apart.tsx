@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { reduceMotion } from "../../../lib/motion.ts";
+import { Choice } from "../../Choice.tsx";
 import { useNear, useOnScreen } from "../examples/useOnScreen.ts";
 import { OUTLINES, SHEET } from "./outlines.ts";
 import {
@@ -111,7 +112,8 @@ export function Apart() {
           data-at={at === APART ? "apart" : at}
           data-seen={seen || undefined}
         >
-          <div className="apart-pile">
+          {/* A drawing: its sheets lie on each other's words, so the design check leaves it out. */}
+          <div className="apart-pile" data-kesai-ignore="">
             <div className="apart-ground" />
             {SHEETS.map(({ name, Drawing, Under, Over }, i) => (
               <div
@@ -128,15 +130,15 @@ export function Apart() {
             ))}
           </div>
         </div>
-        <ul className="apart-list">
+        <ul className="choices apart-list">
           {SHEETS.map(({ name, lesson }, i) => (
-            <li key={name}>
-              <button
-                type="button"
-                className="apart-choice"
-                aria-pressed={i === at}
-                onClick={() => setPicked(i)}
-              >
+            <Choice
+              key={name}
+              name={name}
+              lesson={lesson}
+              chosen={i === at}
+              onChoose={() => setPicked(i)}
+              picture={
                 <svg
                   className="apart-swatch"
                   data-n={i}
@@ -145,12 +147,8 @@ export function Apart() {
                 >
                   <path d={OUTLINES[4]} />
                 </svg>
-                <span>
-                  <span className="studied-name">{name}</span>
-                  <span className="studied-lesson">{lesson}</span>
-                </span>
-              </button>
-            </li>
+              }
+            />
           ))}
         </ul>
       </div>

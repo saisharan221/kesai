@@ -69,10 +69,12 @@ export function Sheet({
             {places.map((p) => (
               <span key={p.x * 100 + p.y} style={p.style}>
                 {p.h > 25 && (
-                  <small style={{ "--x": p.style.left } as CSSProperties}>
+                  <small
+                    data-narrow={p.w < 40 || undefined}
+                    style={{ "--x": p.style.left } as CSSProperties}
+                  >
                     <b>{PRINTS[p.print]}</b>
-                    <br />
-                    {p.size}
+                    <span>{p.size}</span>
                   </small>
                 )}
               </span>

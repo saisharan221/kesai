@@ -37,23 +37,11 @@ export function Checked() {
   const uid = useId();
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section run-checked">
-      <div className="run-phones">
-        <Phone
-          shot="first"
-          label="First try"
-          alt="The dashboard on a phone, pushed sideways: its left edge is cut off and a strip on the right is empty"
-        />
-        <Phone
-          shot="checked"
-          label="After the check"
-          alt="The same dashboard fitting the phone, with every number in view"
-        />
-      </div>
       <div className="run-checked-copy">
-        <h2 id={`${uid}-title`} className="page-heading">
+        <h2 id={`${uid}-title`} className="section-heading">
           Last, it checks its own work
         </h2>
-        <p className="page-lede mt-4">
+        <p className="section-lede">
           The first check found ten things. Eight are fixed. It kept two, and wrote down why.
         </p>
         <table className="run-fixes">
@@ -78,6 +66,18 @@ export function Checked() {
         <Link to={TELLS_PATH} className={button("secondary", "md", "mt-6")}>
           See all {TELLS.length} signs
         </Link>
+      </div>
+      <div className="run-phones">
+        <Phone
+          shot="first"
+          label="First try"
+          alt="The dashboard on a phone, pushed sideways: its left edge is cut off and a strip on the right is empty"
+        />
+        <Phone
+          shot="checked"
+          label="After the check"
+          alt="The same dashboard fitting the phone, with every number in view"
+        />
       </div>
     </section>
   );

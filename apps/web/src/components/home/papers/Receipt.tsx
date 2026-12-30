@@ -93,7 +93,7 @@ export function Receipt() {
           <button
             key={p.id}
             type="button"
-            className="papers-key"
+            className="keycap papers-key"
             aria-pressed={n === at}
             aria-label={`${p.name}, ${p.product}`}
             onClick={() => print(n)}

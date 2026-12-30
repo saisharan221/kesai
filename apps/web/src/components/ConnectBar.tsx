@@ -7,6 +7,7 @@ import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { type Placement, track } from "../lib/track.ts";
 import { ClientMark } from "./ClientMark.tsx";
+import { Mark } from "./Logo.tsx";
 import { tabKeys, useCopied } from "./mcp-ui.ts";
 
 const clients = mcpClients(site.MCP_URL, {
@@ -81,9 +82,7 @@ export function ConnectBar({ placement, className }: { placement: Placement; cla
               className="connect-agent"
             >
               {c.id === "skill" ? (
-                <span className="connect-skill">
-                  <Icon name="book" size={16} />
-                </span>
+                <Mark size={28} />
               ) : (
                 <ClientMark id={c.id === "prompt" ? "agents" : c.id} size={28} />
               )}

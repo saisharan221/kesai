@@ -6,6 +6,7 @@ import SKILL_FILES from "../../content/skill-files.json" with { type: "json" };
 import { SKILL_FILE_NOTES } from "../../content/skill-page.ts";
 import { site } from "../../lib/site.ts";
 import { type Block, parseSkillText, spans } from "../../lib/skill-text.ts";
+import { Choice } from "../Choice.tsx";
 
 const SOURCE = `https://github.com/${site.GITHUB_REPO}/blob/main/skills/kesai`;
 const nameOf = (path: string) => path.split("/").at(-1) ?? path;
@@ -18,32 +19,25 @@ export function Reader() {
   if (!file) return null;
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section">
-      <div className="page-split">
-        <h2 id={`${uid}-title`} className="page-heading">
-          Read it before you add it
-        </h2>
-        <p className="page-lede">
-          Three Markdown files and no scripts. This is everything your agent gets.
-        </p>
-      </div>
+      <h2 id={`${uid}-title`} className="section-heading">
+        Read it before you add it
+      </h2>
+      <p className="section-lede">
+        Three Markdown files and no scripts. This is everything your agent gets.
+      </p>
       <div className="skill-reader">
-        <ul className="skill-files" aria-label="Files in the skill">
+        <ul className="choices skill-files" aria-label="Files in the skill">
           {SKILL_FILES.map((f) => (
-            <li key={f.path}>
-              <button
-                type="button"
-                aria-current={f.path === file.path || undefined}
-                aria-controls={`${uid}-file`}
-                className="skill-file"
-                onClick={() => {
-                  setPath(f.path);
-                  page.current?.scrollTo({ top: 0 });
-                }}
-              >
-                <span className="block font-medium">{nameOf(f.path)}</span>
-                <span className="block text-meta text-fg-muted">{SKILL_FILE_NOTES[f.path]}</span>
-              </button>
-            </li>
+            <Choice
+              key={f.path}
+              name={nameOf(f.path)}
+              lesson={SKILL_FILE_NOTES[f.path]}
+              chosen={f.path === file.path}
+              onChoose={() => {
+                setPath(f.path);
+                page.current?.scrollTo({ top: 0 });
+              }}
+            />
           ))}
         </ul>
         <section
@@ -54,7 +48,8 @@ export function Reader() {
           tabIndex={0}
           className="skill-page"
         >
-          <div className="skill-text">
+          {/* A copy of the file, so Kesai's own check leaves it out: it isn't the page's text. */}
+          <div className="skill-text" data-kesai-reproduction={nameOf(file.path)}>
             {parseSkillText(file.text).map((block, i) => (
               <TextBlock key={`${file.path}-${i}`} block={block} />
             ))}

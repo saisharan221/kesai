@@ -27,38 +27,42 @@ export function Orders({
 }) {
   return (
     <section aria-labelledby="dk-orders" className="dk-part dk-orders ex-part" data-lands={2}>
-      <h3 id="dk-orders" className="dk-title">
+      <p id="dk-orders" className="dk-title">
         Orders
-      </h3>
+      </p>
       <ul>
         {LISTED.map((order, i) => {
           const { items, title } = contents(order.id);
           const state = stateOf(order, at, packed);
           return (
-            <li key={order.id} style={{ "--i": i } as CSSProperties}>
-              <button
-                type="button"
-                className="dk-order"
-                aria-pressed={order.id === chosen}
-                onClick={() => onChoose(order.id)}
-              >
-                <img
-                  loading="lazy"
-                  src={`/media/home/prints/${items[0]?.print}.webp`}
-                  alt=""
-                  width={36}
-                  height={36}
-                />
-                <span className="dk-order-name">
-                  <b>{title}</b>
-                  <span>
-                    #{order.id} {order.name}
-                  </span>
+            <li
+              key={order.id}
+              className="dk-order"
+              data-chosen={order.id === chosen || undefined}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <img
+                loading="lazy"
+                src={`/media/home/prints/${items[0]?.print}.webp`}
+                alt=""
+                width={36}
+                height={36}
+              />
+              <div className="dk-order-name">
+                <button
+                  type="button"
+                  aria-pressed={order.id === chosen}
+                  onClick={() => onChoose(order.id)}
+                >
+                  {title}
+                </button>
+                <span>
+                  #{order.id} {order.name}
                 </span>
-                <span className="dk-state" data-state={state}>
-                  {SAYS[state]}
-                </span>
-              </button>
+              </div>
+              <span className="dk-state" data-state={state}>
+                {SAYS[state]}
+              </span>
             </li>
           );
         })}

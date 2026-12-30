@@ -17,6 +17,7 @@ const KanbanBoard = later(() =>
   import("@cc/kits-demo/board").then((m) => ({ default: m.KanbanBoard })),
 );
 
+/** The keys on the page, named the way a keyboard's are. */
 const KEYS = [
   { key: " ", name: "space" },
   { key: "ArrowUp", name: "up" },
@@ -194,6 +195,8 @@ export function Board() {
         ref={stage}
         className="board-stage"
         data-near={near || undefined}
+        // Plane's board, at the density and in the type of the original.
+        data-kesai-reproduction="plane/kanban-board"
         // What it plays by itself is not for a screen reader to call out.
         aria-hidden={playing || undefined}
         onPointerEnter={playing ? use : undefined}
@@ -224,14 +227,17 @@ export function Board() {
         )}
         <div ref={air} className="board-air" aria-hidden="true" />
       </div>
-      <div className="frame board-desk" aria-hidden="true">
-        <div className="board-keys">
+      <div className="frame board-desk">
+        {/* Whoever has a keyboard has these keys, so Tab passes them by. */}
+        <fieldset className="board-keys">
+          <legend className="sr-only">Keys for the board</legend>
           {KEYS.map(({ key, name }) => (
             <button
               key={key}
               type="button"
               tabIndex={-1}
-              className="board-key"
+              className="keycap board-key"
+              aria-label={key === " " ? undefined : `Arrow ${name}`}
               data-key={name}
               data-down={down.has(key) || undefined}
               // The focus stays where it was, on a card for example.
@@ -247,8 +253,8 @@ export function Board() {
               </span>
             </button>
           ))}
-        </div>
-        <div className="board-heard">
+        </fieldset>
+        <div className="board-heard" aria-hidden="true">
           <p>
             <span>A screen reader says</span>
             <b className={cn(!said && "opacity-60")}>{said ? first(said) : "Nothing yet"}</b>

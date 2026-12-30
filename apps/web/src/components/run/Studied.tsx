@@ -23,10 +23,10 @@ export function Studied() {
   return (
     <section aria-labelledby={`${uid}-title`} className="frame page-section run-studied">
       <div className="run-studied-copy">
-        <h2 id={`${uid}-title`} className="page-heading">
+        <h2 id={`${uid}-title`} className="section-heading">
           First, it studies a real product
         </h2>
-        <p className="page-lede mt-4">
+        <p className="section-lede">
           Kesai showed it Umami, an open-source analytics app, with notes on why the screen works.
         </p>
       </div>

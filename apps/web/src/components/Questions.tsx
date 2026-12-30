@@ -12,15 +12,15 @@ export function Questions({ items }: { items: readonly QA[] }) {
     <section aria-labelledby={`${uid}-title`} className="page-section frame">
       <div className="page-questions">
         <div>
-          <h2 id={`${uid}-title`} className="page-heading section-heading">
+          <h2 id={`${uid}-title`} className="section-heading">
             Questions
           </h2>
-          <p className="page-lede section-lede">
+          <p className="section-lede">
             Something else? Look in the <Link to="/docs">docs</Link>, or{" "}
             <a href={`https://github.com/${site.GITHUB_REPO}/issues`}>ask on GitHub</a>.
           </p>
         </div>
-        <div className="page-answers">
+        <div className="page-answers deeper">
           {items.map((item, n) => (
             <details key={item.q} open={n === 0}>
               <summary>

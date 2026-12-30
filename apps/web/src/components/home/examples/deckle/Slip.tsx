@@ -20,7 +20,7 @@ export function Slip({ order, state, onPack }: { order: Order; state: State; onP
         ))}
       </div>
       <div className="dk-about">
-        <h3 className="dk-slip-title">{title}</h3>
+        <p className="dk-slip-title">{title}</p>
         <p>{[...new Set(items.map((p) => p.size))].join(" and ")} cm</p>
         <dl>
           <div>

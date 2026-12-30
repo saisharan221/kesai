@@ -85,7 +85,7 @@ export function Brands() {
           ))}
         </div>
         <div ref={hole} className="brands-hole">
-          <div className="brands-sheets">
+          <div className="brands-sheets" data-kesai-reproduction="calcom/booker">
             {/* The one on the left lies on top, so it comes last. */}
             {BRANDS.map((brand, n) => (
               <Sheet
