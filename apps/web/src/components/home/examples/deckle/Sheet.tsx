@@ -105,7 +105,9 @@ export function Sheet({
               </div>
             </div>
           </div>
-          <span className="dk-head" aria-hidden="true" />
+          <span className="dk-head" aria-hidden="true">
+            <i />
+          </span>
         </div>
       </div>
     </section>
