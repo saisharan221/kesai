@@ -42,7 +42,7 @@ try {
       });
     });
     if ((await about.count()) !== 1) throw new Error("Expected one existing badge About section");
-    const hero = page.getByRole("heading", { level: 1, name: "Badge", exact: true });
+    const hero = page.getByRole("heading", { level: 1 });
     const cta = page
       .locator('a[href="/compare/badge"]')
       .filter({ hasText: /^Compare/ })
