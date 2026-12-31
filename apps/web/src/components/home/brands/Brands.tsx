@@ -86,7 +86,12 @@ export function Brands() {
             </button>
           ))}
         </div>
-        <div ref={sheets} className="brands-sheets" data-kesai-reproduction="calcom/booker">
+        <div
+          ref={sheets}
+          className="brands-sheets"
+          data-near={near || undefined}
+          data-kesai-reproduction="calcom/booker"
+        >
           {/* The one on the left lies on top, so it comes last. */}
           {BRANDS.map((brand, n) => (
             <Sheet

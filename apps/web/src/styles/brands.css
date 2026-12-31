@@ -122,8 +122,7 @@
 
 /* ---------- The sheets ---------- */
 /* All four are cut out at once, by the mask. Clipped one by one, each would show at the edge of the
-   one above it: so what clips them lies further out. Their pictures and typefaces are only asked
-   for when they are near. */
+   one above it: so what clips them lies further out. */
 .brands-sheets {
   --out: 4px;
   position: relative;
@@ -134,9 +133,14 @@
   padding: var(--out);
   mask: linear-gradient(#000 0 0) content-box;
   overflow: clip;
-  content-visibility: auto;
-  contain-intrinsic-size: auto var(--high);
   pointer-events: none;
+}
+/* The sheets are always there, or a visitor who scrolls fast would see the tabs above nothing. Only
+   the pictures of the torn paper wait until they are near. */
+@media (scripting: enabled) {
+  .brands-sheets:not([data-near]) .brands-tear {
+    background: none;
+  }
 }
 /* The page over their corners: not every browser would round the mask. */
 .brands-sheets::after {
