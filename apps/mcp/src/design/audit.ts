@@ -1339,16 +1339,23 @@ const SOURCE = String.raw`(() => {
   }
   // Headings: a last line holding one short word (widow), or a heading with nothing after it.
   let widows = 0, orphanHeads = 0; const headBreakEx = [];
+  const isBox = (el) => el === qMain || el === document.body || shapeEls.has(el) || el.matches("section,article,aside,li,td,figure,details");
   for (const h of visible.filter((el) => /^H[1-4]$/.test(el.tagName))) {
     const rg = document.createRange(); rg.selectNodeContents(h);
     const lines = new Map(); for (const q of Array.from(rg.getClientRects())) { if (q.width < 1) continue; const k = Math.round(q.top / 4); lines.set(k, (lines.get(k) || 0) + q.width); }
     const ws = Array.from(lines.values());
     if (ws.length >= 2 && words(h.innerText).length >= 4 && ws[ws.length - 1] < 0.2 * Math.max(...ws)) { widows++; if (headBreakEx.length < 3) headBreakEx.push("widow in " + desc(h)); }
-    let next = h.nextElementSibling; while (next && !rects.has(next)) next = next.nextElementSibling;
-    if (!next && h.parentElement && h.parentElement !== qMain && /^H[2-4]$/.test(h.tagName)) {
-      const after = Array.from(h.parentElement.children).filter((c) => c !== h && rects.has(c) && rects.get(c).top >= rects.get(h).bottom - 1);
-      if (!after.length && clip(h.parentElement.innerText, 400).length <= clip(h.innerText, 400).length + 2) { orphanHeads++; if (headBreakEx.length < 3) headBreakEx.push("nothing after " + desc(h)); }
+    if (h.tagName === "H1") continue;
+    // What it names can follow the row or stand beside the column it is in. It is alone in a box that
+    // holds nothing else, or in the last row of the page.
+    let row = h, next;
+    for (;;) {
+      next = row.nextElementSibling; while (next && !rects.has(next)) next = next.nextElementSibling;
+      if (next || !row.parentElement || isBox(row.parentElement)) break;
+      row = row.parentElement;
     }
+    const box = row.parentElement;
+    if (!next && box && (box === qMain ? row !== h : !Array.from(box.querySelectorAll("*")).some((c) => rects.has(c) && !c.contains(h) && !h.contains(c)))) { orphanHeads++; if (headBreakEx.length < 3) headBreakEx.push("nothing after " + desc(h)); }
   }
   // Focus order in the DOM: positive tabindex, and focusables a container reorders visually.
   const posTab = mine("[tabindex]").filter((el) => Number(el.getAttribute("tabindex")) > 0).length;

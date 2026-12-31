@@ -617,6 +617,17 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     for (const e of overlap.textExamples) expect(e).toContain("covered by div.float");
   });
 
+  test("a heading in a row or column of its own is followed by what stands after or beside it", () => {
+    // Real Chromium: three headings in a wrapper with their content outside it, one under a picture,
+    // one alone in its card and one in the last row of the page.
+    const { headings } = JSON.parse(audit("heading-rows", "desktop")).quality;
+    expect(headings).toEqual({
+      widows: 0,
+      orphans: 2,
+      examples: ['nothing after h3 "Alone in its card"', 'nothing after h2 "Last on the page"'],
+    });
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
