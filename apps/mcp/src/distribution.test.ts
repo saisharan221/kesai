@@ -19,4 +19,15 @@ describe("distribution manifests", () => {
     expect(plugin.version).toBe(SERVER_VERSION);
     expect(plugin.mcpServers.kesai).toEqual({ type: "http", url: "https://mcp.kesai.dev/mcp" });
   });
+
+  it("name every tool in the README, and no tool that is gone", () => {
+    const tools = readJson("apps/web/src/content/mcp-tools.json") as { name: string }[];
+    const readme = readFileSync(resolve(root, "README.md"), "utf8");
+    const table = readme.slice(
+      readme.indexOf("## MCP tools"),
+      readme.indexOf("## How it is built"),
+    );
+    const named = [...table.matchAll(/^\| `([a-z_]+)`/gm)].map((match) => match[1] as string);
+    expect(named.sort()).toEqual(tools.map((tool) => tool.name).sort());
+  });
 });

@@ -61,17 +61,17 @@
     ]
   },
   "visual": {
-    "score": 0.97,
+    "score": 0.99,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.95
+        "score": 0.98
       },
       {
         "state": "default",
@@ -81,22 +81,22 @@
       {
         "state": "focus",
         "variant": "light",
-        "score": 0.97
+        "score": 0.98
       },
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.95
-      },
-      {
-        "state": "hover",
-        "variant": "light",
         "score": 0.98
       },
       {
         "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
         "variant": "dark",
-        "score": 0.95
+        "score": 0.98
       }
     ],
     "size": {
@@ -191,7 +191,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T22:22:41.663Z",
+  "checkedAt": "2026-12-29T20:47:23.261Z",
   "kitHash": "kh1:sha256:35f210770e5169c287351b8bbad0cd586ca3f7bbb9d22b8fa23e26b57e64315c",
   "renders": [
     {
@@ -297,14 +297,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-06T22:22:41.686Z"
+    "checkedAt": "2026-12-29T20:47:29.350Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=excalidraw/help-dialog",
-      "checkedAt": "2026-12-06T22:22:41.663Z",
+      "checkedAt": "2026-12-29T20:47:23.261Z",
       "kitHash": "kh1:sha256:35f210770e5169c287351b8bbad0cd586ca3f7bbb9d22b8fa23e26b57e64315c",
       "behaviour": {
         "passed": 11,
@@ -428,14 +428,14 @@
         ]
       },
       "visual": {
-        "score": 97,
+        "score": 99,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 98,
-            "structure": 0.987,
-            "colour": 0.997,
+            "score": 99,
+            "structure": 0.993,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -453,9 +453,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 95,
-            "structure": 0.975,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.995,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -493,9 +493,9 @@
           {
             "state": "focus",
             "variant": "light",
-            "score": 97,
-            "structure": 0.985,
-            "colour": 0.997,
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -513,9 +513,9 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 95,
-            "structure": 0.973,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -533,9 +533,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 98,
-            "structure": 0.987,
-            "colour": 0.997,
+            "score": 99,
+            "structure": 0.993,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -553,9 +553,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 95,
-            "structure": 0.975,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.995,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -573,13 +573,53 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-scroll-close",
+        "steps": [
+          {
+            "key": "?",
+            "spoken": [
+              "dialog, Help, modal",
+              "link, Documentation"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "PageDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-29T20:47:29.332Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/excalidraw/site.json",
-      "checkedAt": "2026-12-06T22:22:41.686Z",
+      "checkedAt": "2026-12-29T20:47:29.350Z",
       "behaviour": {
         "passed": 8,
         "total": 11,
@@ -643,6 +683,46 @@
             "kind": "axe"
           }
         ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-scroll-close",
+        "steps": [
+          {
+            "key": "?",
+            "spoken": [
+              "dialog, modal",
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, YouTube"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "PageDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T21:31:11.002Z"
       }
     }
   ]

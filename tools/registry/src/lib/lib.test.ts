@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { libraries } from "@cc/db";
 import { chunk, parseArgs } from "./cli.ts";
-import { iconCandidates, isSvgWithText, logoKey } from "./icons.ts";
+import { iconCandidates, isSvgWithText, logoKey, vanishingMark } from "./icons.ts";
 import {
   classifyLicenceText,
   licenceClassOf,
@@ -174,5 +174,16 @@ describe("icons", () => {
     expect(isSvgWithText(enc("<svg><text>🙂</text></svg>"))).toBe(true);
     expect(isSvgWithText(enc("<svg><path d='M0'/></svg>"))).toBe(false);
     expect(logoKey("magicui")).toBe("logos/128/magicui.png");
+  });
+  test("vanishingMark finds black and white marks that have no ground of their own", () => {
+    const mark = (colour: number[], drawn: number, ground = [0, 0, 0, 0]) =>
+      new Uint8Array(
+        Array.from({ length: 100 }, (_, i) => (i < drawn ? [...colour, 255] : ground)).flat(),
+      );
+    expect(vanishingMark(mark([17, 17, 17], 40))).toBe("black");
+    expect(vanishingMark(mark([250, 250, 250], 40))).toBe("white");
+    expect(vanishingMark(mark([240, 90, 40], 40))).toBeNull();
+    expect(vanishingMark(mark([17, 17, 17], 40, [255, 255, 255, 255]))).toBeNull();
+    expect(vanishingMark(new Uint8Array(400))).toBeNull();
   });
 });

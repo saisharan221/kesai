@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/infisical/project-switcher.json",
+  "registryUrl": "https://kesai.dev/r/infisical/project-switcher.json",
   "registryPath": "r/infisical/project-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/project-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/infisical/project-switcher.json",
   "files": [
     "components/infisical-ui.tsx",
     "components/infisical-project-switcher.tsx",

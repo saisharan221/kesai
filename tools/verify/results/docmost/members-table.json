@@ -26,12 +26,12 @@
     ]
   },
   "visual": {
-    "score": 0.93,
+    "score": 0.94,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "default",
@@ -41,17 +41,17 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.79
+        "score": 0.81
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.94
+        "score": 0.95
       }
     ],
     "size": {
@@ -122,7 +122,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T16:46:16.660Z",
+  "checkedAt": "2026-12-29T20:41:20.425Z",
   "kitHash": "kh1:sha256:9e485e8b508e9d008910da02f4f34184538acba52fd63c37c3551b963644cd02",
   "renders": [
     {
@@ -181,14 +181,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T16:46:21.350Z"
+    "checkedAt": "2026-12-29T20:41:22.946Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4141/demo/?part=docmost/members-table",
-      "checkedAt": "2026-12-07T16:46:16.660Z",
+      "url": "http://localhost:3421/demo/?part=docmost/members-table",
+      "checkedAt": "2026-12-29T20:41:20.425Z",
       "kitHash": "kh1:sha256:9e485e8b508e9d008910da02f4f34184538acba52fd63c37c3551b963644cd02",
       "behaviour": {
         "passed": 4,
@@ -280,14 +280,14 @@
         ]
       },
       "visual": {
-        "score": 93,
+        "score": 94,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 98,
-            "structure": 0.992,
-            "colour": 0.998,
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
             "reached": true,
             "size": 0.996,
             "sizes": {
@@ -306,7 +306,7 @@
             "state": "default",
             "variant": "dark",
             "score": 94,
-            "structure": 0.961,
+            "structure": 0.966,
             "colour": 0.997,
             "reached": true,
             "size": 0.996,
@@ -325,9 +325,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 79,
-            "structure": 0.865,
-            "colour": 0.993,
+            "score": 81,
+            "structure": 0.873,
+            "colour": 0.994,
             "reached": true,
             "size": 0.996,
             "sizes": {
@@ -345,9 +345,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 98,
-            "structure": 0.992,
-            "colour": 0.998,
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
             "reached": true,
             "size": 0.996,
             "sizes": {
@@ -365,8 +365,8 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 94,
-            "structure": 0.967,
+            "score": 95,
+            "structure": 0.973,
             "colour": 0.997,
             "reached": true,
             "size": 0.996,
@@ -397,14 +397,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T16:46:20.052Z"
+        "checkedAt": "2026-12-29T20:41:22.927Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T16:46:21.350Z",
+      "checkedAt": "2026-12-29T20:41:22.946Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

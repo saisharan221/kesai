@@ -7,6 +7,7 @@ import { type Adapter, CHECKS, KIT_ADAPTER } from "../../../../verify/src/suite.
 import "../../../../verify/src/toolbar.ts";
 import "../../../../verify/src/table.ts";
 import "../../../../verify/src/docmost.ts";
+import type { CropMargin } from "../../../src/content.ts";
 import type { PartSpec } from "../../../src/partrun.ts";
 import { CHECKOUT, LOCK } from "../lock.ts";
 import { origin } from "../session.ts";
@@ -57,6 +58,7 @@ export interface Config {
   ready: string;
   selector: string;
   pad?: number;
+  margin?: CropMargin;
   open?: (page: Page, variant: ScreenVariant) => Promise<void>;
   /** The product's own DOM, in the suite's terms. */
   adapter?: Partial<Adapter>;
@@ -117,6 +119,7 @@ export function part(c: Config): PartSpec {
     ready: c.ready,
     open,
     pad: c.pad ?? 0,
+    margin: c.margin,
     selector: () => c.selector,
     states: c.states,
     notApplicable: c.notApplicable,

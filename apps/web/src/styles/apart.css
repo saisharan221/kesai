@@ -1,0 +1,697 @@
+/* "Then it installs the code" (components/home/apart): one part, taken apart into sheets of the
+   same paper as the landscape above it. */
+.apart {
+  position: relative;
+  overflow: clip;
+}
+.apart-frame {
+  display: grid;
+  padding-block: 3rem 3.25rem;
+}
+.apart-stage {
+  position: relative;
+  height: 22rem;
+  margin: 0.5rem calc(var(--frame-x) * -1) 0;
+  perspective: 2200px;
+  --lean-x: 0;
+  --lean-y: 0;
+}
+.apart-pile {
+  --zoom: 0.36;
+  /* How far apart the sheets are, and which one the camera looks at. */
+  --gap: 104px;
+  --look: 2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 67.5rem;
+  height: 42.5rem;
+  margin: -21.25rem 0 0 -33.75rem;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--lean-y) * -5deg)) rotateY(calc(var(--lean-x) * 7deg))
+    scale(var(--zoom)) rotateX(54deg) rotateZ(-20deg);
+}
+.apart-stage[data-at="0"] .apart-pile {
+  --gap: 2px;
+  transform: rotateX(calc(var(--lean-y) * -5deg)) rotateY(calc(var(--lean-x) * 7deg))
+    scale(calc(var(--zoom) * 1.12)) rotateX(0deg) rotateZ(0deg);
+}
+.apart-stage:is([data-at="1"], [data-at="2"], [data-at="3"], [data-at="4"]) .apart-pile {
+  --gap: 26px;
+  transform: rotateX(calc(var(--lean-y) * -5deg)) rotateY(calc(var(--lean-x) * 7deg))
+    scale(calc(var(--zoom) * 1.12)) rotateX(34deg) rotateZ(-11deg);
+}
+.apart-stage[data-at="1"] .apart-pile {
+  --look: 1;
+}
+.apart-stage[data-at="3"] .apart-pile {
+  --look: 3;
+}
+.apart-stage[data-at="4"] .apart-pile {
+  --look: 4;
+}
+/* The order says the same as the depth: Safari draws by it wherever it leaves the depth out. */
+.apart-sheet {
+  position: absolute;
+  z-index: calc(5 - var(--i));
+  inset: 0;
+  transform: translate3d(0, 0, calc((var(--look) - var(--i)) * var(--gap))) rotateX(0deg)
+    rotateZ(0deg);
+}
+.apart-sheet[data-is="away"] {
+  opacity: 0;
+  transform: translate3d(-260px, -200px, 420px) rotateX(14deg) rotateZ(-6deg);
+}
+/* The pile's shadow on the page: only seen by day. */
+.apart-ground {
+  position: absolute;
+  inset: 90px 60px 40px 120px;
+  display: none;
+  border-radius: 120px;
+  background: rgb(38 66 168 / 0.34);
+  filter: blur(46px);
+  transform: translate3d(0, 0, calc((var(--look) - 4.7) * var(--gap)));
+}
+:root[data-theme="light"] .apart-ground {
+  display: block;
+}
+.apart-paper,
+.apart-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.apart-paper {
+  font-family: var(--font-sans);
+}
+/* The finished part's picture, where no script tells the drawing to get it (sheets.tsx). */
+@media (scripting: none) {
+  .apart-sheet[data-n="0"]::after {
+    content: "";
+    position: absolute;
+    inset: 164.5px 165.5px 166px;
+    border-radius: 7px;
+    background: url("/media/home/part-dark.webp") 0 0 / 100% 100%;
+  }
+}
+.apart-stage[data-at="apart"] .apart-shade {
+  opacity: 0.6;
+}
+.apart-sheet[data-is="top"] .apart-shade {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apart-pile,
+  .apart-ground,
+  .apart-sheet {
+    transition:
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease;
+  }
+  .apart-shade {
+    transition: opacity 520ms ease;
+  }
+  /* It comes apart slowly, the top sheet first. */
+  .apart-stage[data-at="apart"] :is(.apart-pile, .apart-ground, .apart-sheet) {
+    transition-duration: 1700ms, 420ms;
+    transition-timing-function: cubic-bezier(0.5, 0, 0.1, 1), ease;
+  }
+  .apart-stage[data-at="apart"] .apart-sheet {
+    transition-delay: calc(var(--i) * 70ms);
+  }
+}
+
+/* ---------- Paper ---------- */
+.apart-sheet,
+.apart-swatch {
+  --rim: rgb(104 114 142);
+  --face-from: rgb(26 28 36);
+  --face-to: rgb(18 19 25);
+  --side: rgb(9 10 14);
+  --shade: rgb(2 4 16 / 0.55);
+  --ink: #fff;
+  --ink-soft: rgb(214 224 255);
+  --ink-quiet: rgb(255 255 255 / 0.62);
+  --tile: rgb(255 255 255 / 0.16);
+  --on-white: rgb(24 42 120);
+  --key-side: rgb(160 182 246);
+  --below: rgb(98 136 252);
+}
+:is(.apart-sheet, .apart-swatch)[data-n="1"] {
+  --rim: rgb(168 192 255);
+  --face-from: rgb(98 136 252);
+  --face-to: rgb(66 98 220);
+  --side: rgb(34 54 146);
+}
+:is(.apart-sheet, .apart-swatch)[data-n="2"] {
+  --rim: rgb(118 150 255);
+  --face-from: rgb(58 86 204);
+  --face-to: rgb(42 66 172);
+  --side: rgb(22 36 108);
+}
+:is(.apart-sheet, .apart-swatch)[data-n="3"] {
+  --rim: rgb(82 112 226);
+  --face-from: rgb(34 56 150);
+  --face-to: rgb(24 42 120);
+  --side: rgb(12 22 70);
+}
+:is(.apart-sheet, .apart-swatch)[data-n="4"] {
+  --rim: rgb(58 84 186);
+  --face-from: rgb(20 33 94);
+  --face-to: rgb(14 24 72);
+  --side: rgb(7 12 38);
+}
+/* By day the pile starts white and gets deeper. */
+:root[data-theme="light"] :is(.apart-sheet, .apart-swatch) {
+  --rim: #fff;
+  --face-from: #fff;
+  --face-to: rgb(248 250 255);
+  --side: rgb(196 210 242);
+  --shade: rgb(38 66 168 / 0.3);
+  --ink: rgb(18 32 98);
+  --ink-soft: rgb(24 40 112);
+  --ink-quiet: rgb(24 42 120 / 0.62);
+  --tile: rgb(255 255 255 / 0.62);
+}
+:root[data-theme="light"] :is(.apart-sheet, .apart-swatch)[data-n="1"] {
+  --face-from: rgb(218 230 255);
+  --face-to: rgb(198 215 254);
+  --side: rgb(150 176 238);
+}
+:root[data-theme="light"] :is(.apart-sheet, .apart-swatch)[data-n="2"] {
+  --rim: rgb(226 236 255);
+  --face-from: rgb(178 201 255);
+  --face-to: rgb(156 185 252);
+  --side: rgb(108 140 222);
+}
+:root[data-theme="light"] :is(.apart-sheet, .apart-swatch)[data-n="3"] {
+  --rim: rgb(196 214 255);
+  --face-from: rgb(134 166 253);
+  --face-to: rgb(114 149 250);
+  --side: rgb(70 102 200);
+}
+:root[data-theme="light"] :is(.apart-sheet, .apart-swatch)[data-n="4"] {
+  --rim: rgb(150 178 255);
+  --face-from: rgb(72 108 242);
+  --face-to: rgb(52 84 220);
+  --side: rgb(30 54 158);
+  --ink: #fff;
+  --below: #fff;
+}
+:root[data-theme="light"] .apart-hollow {
+  flood-color: rgb(24 46 150);
+  flood-opacity: 0.7;
+}
+.apart-from {
+  stop-color: var(--face-from);
+}
+.apart-to {
+  stop-color: var(--face-to);
+}
+.apart-rim {
+  fill: var(--rim);
+}
+/* White on white: a line all around it, as thin as the paper. */
+:root[data-theme="light"] .apart-sheet[data-n="0"] .apart-rim {
+  stroke: rgb(190 207 246);
+  stroke-width: 5px;
+}
+.apart-side {
+  fill: var(--side);
+}
+.apart-shade path {
+  fill: var(--shade);
+}
+
+/* ---------- What is on it ---------- */
+.apart-paper text {
+  fill: var(--ink);
+}
+.apart-day text {
+  fill: var(--ink-quiet);
+  font-size: 23px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.apart-day[data-open] text {
+  fill: var(--ink);
+}
+.apart-day rect {
+  fill: var(--tile);
+}
+.apart-day .apart-name {
+  font-size: 15px;
+}
+/* The box of what is on a sheet (sheets.tsx), for what moves on it. */
+.apart-moves {
+  position: absolute;
+  top: 155.5px;
+  left: 156px;
+  width: 768px;
+  height: 369px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.apart-moves > * {
+  position: absolute;
+}
+.apart-picked,
+.apart-hover,
+.apart-focus,
+.apart-key {
+  position: absolute;
+  top: calc(0.5px + 75px * var(--week));
+  left: calc(6px + 108px * var(--column));
+  width: 102px;
+  height: 68px;
+  border-radius: 12px;
+}
+.apart-picked > span,
+.apart-hover > span,
+.apart-focus > span {
+  position: absolute;
+  bottom: 9px;
+  left: 15px;
+}
+.apart-picked {
+  padding: 8px 15px;
+  background: #fff;
+  box-shadow: 3px 6px 14px rgb(6 12 38 / 0.3);
+  color: var(--on-white);
+  font-size: 23px;
+  line-height: 29px;
+}
+.apart-picked > span {
+  font-size: 15px;
+  line-height: 20px;
+}
+.apart-picked[data-day="10"] {
+  opacity: 0;
+}
+.apart-hover {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.apart-focus {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.apart-pointer {
+  top: 194px;
+  left: 398px;
+  width: 28px;
+  height: 32px;
+  overflow: visible;
+  filter: drop-shadow(3px 5px 4px rgb(4 10 50 / 0.4));
+}
+.apart-pointer path {
+  fill: rgb(12 14 20);
+  stroke: #fff;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.apart-week,
+.apart-pad {
+  inset: 0;
+}
+.apart-pad .apart-focus {
+  background: rgb(255 255 255 / 0.18);
+}
+:root[data-theme="light"] .apart-pad .apart-focus {
+  background: rgb(255 255 255 / 0.5);
+}
+.apart-key {
+  width: 94px;
+  height: 61px;
+  margin: 4px;
+  border-radius: 14px;
+  background: var(--key-side);
+  box-shadow: 5px 10px 18px rgb(4 9 36 / 0.36);
+}
+.apart-key > span {
+  position: absolute;
+  inset: -7px 0 7px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--on-white);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.apart-key svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.apart-mark {
+  top: 44px;
+  left: -10px;
+  width: 440px;
+  height: 90px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+}
+:root[data-theme="light"] .apart-mark {
+  background: rgb(255 255 255 / 0.36);
+}
+
+/* Each sheet shows what it is about for as long as it lies on top. It stops where it is when it
+   leaves, and goes on from there. */
+@media (prefers-reduced-motion: no-preference) {
+  .apart-moves :is(.apart-picked, .apart-hover, .apart-pointer, .apart-pad, .apart-week),
+  .apart-key > span,
+  .apart-mark {
+    animation: 4400ms ease-in-out 600ms infinite both paused;
+  }
+  .apart-stage[data-seen]
+    .apart-sheet[data-is="top"]
+    :is(
+      .apart-picked,
+      .apart-hover,
+      .apart-pointer,
+      .apart-pad,
+      .apart-week,
+      .apart-key > span,
+      .apart-mark
+    ) {
+    animation-play-state: running;
+  }
+  .apart-moves .apart-pointer {
+    animation-name: apart-point;
+  }
+  .apart-moves .apart-hover {
+    animation-name: apart-hover;
+    animation-timing-function: step-end;
+  }
+  .apart-moves .apart-picked {
+    animation-name: apart-pick;
+    animation-timing-function: step-end;
+  }
+  .apart-moves .apart-picked[data-day="10"] {
+    animation-name: apart-pick-other;
+  }
+  .apart-moves :is(.apart-pad, .apart-week),
+  .apart-key > span,
+  .apart-mark {
+    animation-duration: 3600ms;
+  }
+  .apart-moves .apart-pad {
+    animation-name: apart-walk;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .apart-moves .apart-week {
+    animation-name: apart-walk-weeks;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .apart-key[data-key="right"] > span {
+    animation-name: apart-press;
+  }
+  .apart-key[data-key="down"] > span {
+    animation-name: apart-press;
+    animation-delay: 1500ms;
+  }
+  .apart-key[data-key="left"] > span {
+    animation-name: apart-press;
+    animation-delay: 2400ms;
+  }
+  .apart-key[data-key="up"] > span {
+    animation-name: apart-press;
+    animation-delay: 3300ms;
+  }
+  .apart-mark {
+    animation-name: apart-read;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+/* From the 17th to the 10th, which it picks, over the 16th to the 8th, which it picks again. */
+@keyframes apart-point {
+  0%,
+  8% {
+    transform: none;
+  }
+  16%,
+  23% {
+    transform: translate(0, -75px);
+  }
+  25% {
+    transform: translate(0, -75px) scale(0.86);
+  }
+  27%,
+  42% {
+    transform: translate(0, -75px);
+  }
+  50%,
+  56% {
+    transform: translate(-108px, 0);
+  }
+  64%,
+  71% {
+    transform: translate(-216px, -75px);
+  }
+  73% {
+    transform: translate(-216px, -75px) scale(0.86);
+  }
+  75%,
+  90% {
+    transform: translate(-216px, -75px);
+  }
+  99%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes apart-hover {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: translate(0, -75px);
+  }
+  25% {
+    opacity: 0;
+    transform: translate(-108px, 0);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(-108px, 0);
+  }
+  60% {
+    transform: translate(-216px, -75px);
+  }
+  73% {
+    opacity: 0;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes apart-pick {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  73%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes apart-pick-other {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0;
+  }
+}
+/* A day on, a week on, a day back, a week back. */
+@keyframes apart-walk {
+  0%,
+  4% {
+    transform: none;
+  }
+  14%,
+  29% {
+    transform: translate(108px, 0);
+  }
+  39%,
+  54% {
+    transform: translate(108px, 75px);
+  }
+  64%,
+  79% {
+    transform: translate(0, 75px);
+  }
+  89%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes apart-walk-weeks {
+  0%,
+  29% {
+    transform: none;
+  }
+  39%,
+  79% {
+    transform: translate(0, 75px);
+  }
+  89%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes apart-press {
+  0% {
+    transform: none;
+  }
+  3%,
+  5% {
+    transform: translateY(6px);
+  }
+  10%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes apart-read {
+  0%,
+  20% {
+    transform: none;
+  }
+  28%,
+  45% {
+    transform: translateY(87px);
+  }
+  53%,
+  70% {
+    transform: translateY(174px);
+  }
+  78%,
+  95% {
+    transform: translateY(261px) scaleY(0.67);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.apart-file {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.apart-code {
+  font-family: var(--font-mono);
+  font-size: 17px;
+}
+.apart-check {
+  font-size: 17px;
+}
+.apart-paper :is(.apart-code, .apart-check) {
+  fill: var(--ink-soft);
+}
+.apart-licence {
+  font-size: 408px;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+.apart-paper .apart-licence {
+  fill: var(--below);
+}
+.apart-mark {
+  transform-origin: 0 0;
+}
+.apart-hollow {
+  flood-color: rgb(4 8 32);
+  flood-opacity: 0.85;
+}
+.apart-credit {
+  font-size: 19px;
+}
+
+/* ---------- The words ---------- */
+.apart-swatch {
+  width: 2.5rem;
+}
+.apart-swatch path {
+  fill: var(--face-from);
+}
+.apart-swatch[data-n="0"] path {
+  stroke: var(--rim);
+  stroke-width: 64px;
+  paint-order: stroke;
+}
+:root[data-theme="light"] .apart-swatch[data-n="0"] path {
+  stroke: var(--side);
+}
+
+@media (min-width: 48rem) {
+  .apart-stage {
+    height: 40rem;
+  }
+  .apart-pile {
+    --zoom: 0.72;
+  }
+  .apart-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .apart-frame {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 3rem;
+    padding-block: 3rem 5rem;
+  }
+  .apart-head {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .apart-list {
+    grid-column: 2;
+    grid-row: 3;
+    grid-template-columns: none;
+    margin-top: 2rem;
+  }
+  /* As far as the window's edge. */
+  .apart-stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 50rem;
+    margin: 0 0 0 calc((100vw - min(100vw - 2 * var(--frame-x), 76rem)) / -2);
+  }
+  .apart-pile {
+    --zoom: 0.6;
+  }
+}
+@media (min-width: 80rem) {
+  .apart-pile {
+    --zoom: 0.8;
+  }
+}
+@media (min-width: 100rem) {
+  .apart-pile {
+    --zoom: 0.9;
+  }
+}

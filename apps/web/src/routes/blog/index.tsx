@@ -10,7 +10,14 @@ import {
   RssIcon,
 } from "../../components/BlogCards.tsx";
 import { fetchBlogIndex } from "../../lib/blog.functions.ts";
-import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { BLOG_DESCRIPTION } from "../../lib/blog.ts";
+import {
+  breadcrumbJsonLd,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import type { BlogIndexData } from "../../lib/wordpress.server.ts";
 
@@ -20,9 +27,7 @@ interface BlogSearch {
 }
 
 const CATEGORY_PATTERN = /^[a-z0-9-]{1,120}$/;
-const TITLE = "Engineering & UI Guides";
-const SUBTITLE =
-  "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.";
+const TITLE = "Blog";
 
 export const Route = createFileRoute("/blog/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): BlogSearch => {
@@ -39,21 +44,29 @@ export const Route = createFileRoute("/blog/")({
   head: ({ loaderData }) => {
     const category = loaderData?.categories.find((c) => c.slug === loaderData.activeCategory);
     const page = loaderData?.page ?? 1;
-    const title = category ? `${category.name} · Blog` : page > 1 ? `Blog · Page ${page}` : "Blog";
+    const title = category ? `${category.name} articles` : page > 1 ? `Blog, page ${page}` : "Blog";
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title,
       description: category
-        ? `${category.name} articles from the ${site.SITE_NAME} blog. ${SUBTITLE}`
-        : SUBTITLE,
+        ? `${category.name} articles from the ${site.SITE_NAME} blog. ${BLOG_DESCRIPTION}`
+        : BLOG_DESCRIPTION,
       path: "/blog",
     });
     // Filtered and paged views are variations of /blog: keep them out of the index, follow links.
     if (category || page > 1) head.meta.push({ name: "robots", content: "noindex, follow" });
     const posts = loaderData?.posts ?? [];
     const scripts = [
-      jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Blog", path: "/blog" }])),
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "Blog",
+          name: `${site.SITE_NAME} Blog`,
+          path: "/blog",
+          description: BLOG_DESCRIPTION,
+        }),
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "Blog", path: "/blog" }]),
+      ]),
     ];
     if (posts.length) {
       scripts.push(
@@ -95,11 +108,10 @@ function BlogIndexPage() {
     <div className="frame pt-14 pb-4 sm:pt-20">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="min-w-0 max-w-2xl">
-          <p className="meta-label">Blog</p>
-          <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em]">
-            {TITLE}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">{SUBTITLE}</p>
+          <h1 className="section-title">{TITLE}</h1>
+          <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">
+            {BLOG_DESCRIPTION}
+          </p>
         </div>
         {data.configured && (
           <a
@@ -144,12 +156,13 @@ function BlogIndexPage() {
 
 function CategoryChips({ data }: { data: BlogIndexData }) {
   return (
-    <nav aria-label="Categories" className="-mx-[var(--frame-x)] mt-10">
-      <ul className="flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:[mask-image:none]">
+    <nav aria-label="Categories" className="mt-10">
+      <ul className="flex gap-2 max-sm:chip-row sm:flex-wrap">
         <li>
           <Link
             to="/blog"
             search={{}}
+            activeOptions={{ exact: true }}
             className={chip(!data.activeCategory)}
             aria-current={!data.activeCategory ? "page" : undefined}
           >
@@ -207,7 +220,7 @@ function Pagination({ data }: { data: BlogIndexData }) {
           Newer
         </span>
       )}
-      <p className="text-meta text-fg-subtle tabular-nums">
+      <p className="text-meta text-fg-subtle">
         Page {data.page} of {data.totalPages}
       </p>
       {next ? (
@@ -227,13 +240,8 @@ function Pagination({ data }: { data: BlogIndexData }) {
 
 function EmptyCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative overflow-hidden rounded-stage bg-surface p-8 shadow-tile sm:p-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full opacity-60 blur-3xl"
-        style={{ background: "color-mix(in oklab, var(--accent) 22%, transparent)" }}
-      />
-      <div className="relative max-w-xl">
+    <div className="rounded-stage bg-surface p-8 shadow-tile sm:p-12">
+      <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">{title}</h2>
         {children}
       </div>
@@ -245,16 +253,14 @@ function ComingSoon() {
   return (
     <EmptyCard title="Articles are on the way.">
       <p className="mt-3 text-base leading-relaxed text-fg-muted">
-        In the meantime, compare live components or connect {site.SITE_NAME} MCP to your coding
-        agent.
+        In the meantime, see how a coding agent builds a screen with {site.SITE_NAME}.
       </p>
       <div className={cn(buttonRow, "mt-8")}>
-        <Link to="/compare" className={button("primary", "lg")}>
-          Compare components
-          <Icon name="arrowRight" size={16} />
+        <Link to="/design" className={button("primary", "lg")}>
+          How it works
         </Link>
         <Link to="/" hash="mcp" className={button("secondary", "lg")}>
-          Connect MCP
+          Connect
         </Link>
       </div>
     </EmptyCard>

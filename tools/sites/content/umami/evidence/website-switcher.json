@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "website-switcher.website-switcher.default.light.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.2156
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.18
       },
       "rect": {
         "x": 554,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "website-switcher.website-switcher.default.dark.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.2156
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.18
       },
       "rect": {
         "x": 554,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "website-switcher.website-switcher.default.phone.webp",
       "box": {
-        "x": 0.2231,
-        "y": 0.109,
-        "w": 0.7769,
-        "h": 0.2299
+        "x": 0.2641,
+        "y": 0.128,
+        "w": 0.7231,
+        "h": 0.1919
       },
       "rect": {
         "x": 103,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "website-switcher.website-switcher.hover.light.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.2156
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.18
       },
       "rect": {
         "x": 554,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "website-switcher.website-switcher.hover.dark.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.2156
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.18
       },
       "rect": {
         "x": 554,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "website-switcher.website-switcher.filled.light.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.1267
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.0911
       },
       "rect": {
         "x": 554,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "website-switcher.website-switcher.filled.dark.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.2181,
-        "h": 0.1267
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1958,
+        "h": 0.0911
       },
       "rect": {
         "x": 554,
@@ -196,10 +196,10 @@
       "variant": "light",
       "file": "website-switcher.website-switcher.empty.light.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.1958,
-        "h": 0.1711
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1736,
+        "h": 0.1356
       },
       "rect": {
         "x": 554,
@@ -220,10 +220,10 @@
       "variant": "dark",
       "file": "website-switcher.website-switcher.empty.dark.webp",
       "box": {
-        "x": 0.3736,
-        "y": 0.0356,
-        "w": 0.1958,
-        "h": 0.1711
+        "x": 0.3847,
+        "y": 0.0533,
+        "w": 0.1736,
+        "h": 0.1356
       },
       "rect": {
         "x": 554,

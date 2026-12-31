@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/umami/date-filter.json",
+  "registryUrl": "https://kesai.dev/r/umami/date-filter.json",
   "registryPath": "r/umami/date-filter.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/date-filter.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/umami/date-filter.json",
   "files": [
     "components/umami-date-filter.tsx",
     "tests/umami-date-filter.kesai.spec.ts"

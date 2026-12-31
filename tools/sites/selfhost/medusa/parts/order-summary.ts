@@ -31,7 +31,7 @@ const spec: PartSpec = {
   route: `/orders/${orderId()}`,
   ready: SHIPPING,
   open: async () => {},
-  pad: 8,
+  pad: 0,
   selector: () => CARD,
   states: [
     {

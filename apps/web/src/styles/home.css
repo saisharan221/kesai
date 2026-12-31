@@ -1,0 +1,26 @@
+/* The home page (components/home). Plain CSS on @cc/ui's tokens, linked by the home route.
+   Nothing here hides content until a script runs: entrances are CSS only, first screen only. */
+@import "./page.css";
+@import "./world.css";
+@import "./hero.css";
+@import "./examples.css";
+@import "./deckle.css";
+@import "./skerry.css";
+@import "./studied.css";
+@import "./apart.css";
+@import "./brands.css";
+@import "./ailook.css";
+@import "./board.css";
+@import "./papers.css";
+@import "./compare.css";
+@import "./connect.css";
+
+/* The same space lies between any two sections: half of it below the one, half above the next. */
+:root {
+  --half: 7rem;
+}
+@media (max-width: 63.99rem) {
+  :root {
+    --half: 4.5rem;
+  }
+}

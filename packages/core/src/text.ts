@@ -22,6 +22,11 @@ export function humanizeSlug(slug: string): string {
     .replace(/^\w/, (char) => char.toUpperCase());
 }
 
+/** A label inside a sentence: "Kanban board" → "kanban board", but "API keys" stays as it is. */
+export function midSentence(label: string): string {
+  return /^\p{Lu}(?!\p{Lu})/u.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
+}
+
 export function compactNumber(value: number): string {
   if (value >= 1000) {
     const formatted = (value / 1000).toFixed(value >= 10_000 ? 0 : 1).replace(/\.0$/, "");
@@ -43,6 +48,14 @@ export function capText(text: string, max: number): string {
   const cut = text.slice(0, max - 1);
   const at = cut.lastIndexOf(" ");
   return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,.;:·-]+$/, "")}…`;
+}
+
+/** As many whole sentences as fit in `max`, or the text cut at a word when that is under half. */
+export function wholeSentences(text: string, max: number): string {
+  const full = /[.!?…]$/.test(text) ? text : `${text}.`;
+  if (full.length <= max) return full;
+  const whole = full.slice(0, max + 1).match(/^.*[.!?](?=\s)/s)?.[0] ?? "";
+  return whole.length > max / 2 ? whole : capText(full, max);
 }
 
 /** Hostname without "www.", or the input unchanged when it isn't a URL. */
@@ -89,13 +102,43 @@ export function displayTitle(raw: string | null | undefined, item: string): stri
   let title = raw && !/^[a-z0-9]+([-_][a-z0-9]+)+$/.test(raw) ? raw : humanizeSlug(item);
   title = title.replace(/[A-Za-z]+/g, (word) => GLUED.get(word.toLowerCase()) ?? word);
   title = title
-    .replace(/^[B-Z]\s+(?=[a-z])/, "") // stray single-letter prefixes ("P date picker")
-    .replace(/[\s_-]+(demo|example|preview)(\s*\d+)?$/i, "")
-    .replace(/\s+\d+$/, "")
+    // Spaces first, so that what follows looks for one and not for a run of any length, which takes
+    // far longer on a title full of them.
     .replace(/\s+/g, " ")
+    .replace(/^[B-Z] (?=[a-z])/, "") // stray single-letter prefixes ("P date picker")
+    .replace(/(?: [_-] ?|[ _-])(?:demo|example|preview)(?: ?\d+)?$/i, "")
+    .replace(/ \d+$/, "")
     .trim();
   if (!title) title = humanizeSlug(item);
   return title.charAt(0).toUpperCase() + title.slice(1);
+}
+
+/** "a slider", "an accordion". */
+export function withArticle(noun: string): string {
+  return `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+}
+
+/**
+ * Display titles for one library's items, told apart where two come out the same: its fourth and
+ * fifth globe demos are "Cobe globe 4" and "Cobe globe 5". Returns id → title.
+ */
+export function distinctTitles(
+  items: readonly { id: string; item: string; title: string | null }[],
+): Map<string, string> {
+  const plain = new Map(items.map((x) => [x.id, displayTitle(x.title, x.item)]));
+  const uses = countBy([...plain.values()], (title) => title);
+  const out = new Map<string, string>();
+  const taken = new Set<string>();
+  for (const x of items) {
+    const title = plain.get(x.id) ?? x.item;
+    const number = x.item.match(/(?:^|\D)(\d+)$/)?.[1];
+    let name = (uses.get(title) ?? 0) > 1 && number ? `${title} ${Number(number)}` : title;
+    if (taken.has(name))
+      name = x.item.replace(/[-_/]+/g, " ").replace(/^./, (c) => c.toUpperCase());
+    taken.add(name);
+    out.set(x.id, name);
+  }
+  return out;
 }
 
 /** The minimum a preview needs for `uniqueTitles`. */

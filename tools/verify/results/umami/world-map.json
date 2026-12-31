@@ -41,17 +41,17 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.93
+        "score": 0.92
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.95
+        "score": 0.94
       }
     ],
     "size": {
@@ -122,8 +122,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T21:06:24.972Z",
-  "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+  "checkedAt": "2026-12-29T21:01:58.289Z",
+  "kitHash": "kh1:sha256:31043341cb5dbfc17945d306545450c7891b89ffb31127c755a7518d276dbcfd",
   "renders": [
     {
       "state": "default",
@@ -284,9 +284,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=umami/world-map",
-      "checkedAt": "2026-12-07T21:06:24.972Z",
-      "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+      "url": "http://localhost:3421/demo/?part=umami/world-map",
+      "checkedAt": "2026-12-29T21:01:58.289Z",
+      "kitHash": "kh1:sha256:31043341cb5dbfc17945d306545450c7891b89ffb31127c755a7518d276dbcfd",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -312,7 +312,8 @@
             "id": "country-data-reachable",
             "pass": true,
             "observed": {
-              "text": "Visitors by country Visitors by country Country Visitors France 8 India 8 United Kingdom 8 Sweden 7 Japan 6 Netherlands 6 Germany 5 Canada 5 United States 3 Brazil 2"
+              "text": "Visitors by country Visitors by country Country Visitors France 8 India 8 United Kingdom 8 Sweden 7 Japan 6 Netherlands 6 Germany 5 Canada 5 United States 3 Brazil 2",
+              "width": 1
             },
             "kind": "keyboard"
           },
@@ -333,7 +334,7 @@
             "state": "default",
             "variant": "light",
             "score": 99,
-            "structure": 0.997,
+            "structure": 0.998,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -372,8 +373,8 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 98,
-            "structure": 0.995,
+            "score": 99,
+            "structure": 0.998,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -392,8 +393,8 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 93,
-            "structure": 0.963,
+            "score": 92,
+            "structure": 0.952,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -412,8 +413,8 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 95,
-            "structure": 0.966,
+            "score": 94,
+            "structure": 0.958,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -450,7 +451,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T21:06:28.996Z"
+        "checkedAt": "2026-12-29T21:02:02.222Z"
       }
     },
     {

@@ -41,32 +41,32 @@
     ]
   },
   "visual": {
-    "score": 0.91,
+    "score": 0.98,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.95
+        "score": 0.99
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.92
+        "score": 0.96
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.95
+        "score": 0.99
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.89
+        "score": 0.99
       },
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.84
+        "score": 0.96
       }
     ],
     "size": {
@@ -137,7 +137,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T21:04:31.868Z",
+  "checkedAt": "2026-12-29T20:50:26.659Z",
   "kitHash": "kh1:sha256:30e6e0bbe2a034720a4a4d253ff71ebdbfa6b26b4b24fd612502fd3131d83024",
   "renders": [
     {
@@ -214,14 +214,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T21:04:34.983Z"
+    "checkedAt": "2026-12-29T20:50:29.799Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=infisical/environment-select",
-      "checkedAt": "2026-12-07T21:04:31.868Z",
+      "url": "http://localhost:3421/demo/?part=infisical/environment-select",
+      "checkedAt": "2026-12-29T20:50:26.659Z",
       "kitHash": "kh1:sha256:30e6e0bbe2a034720a4a4d253ff71ebdbfa6b26b4b24fd612502fd3131d83024",
       "behaviour": {
         "passed": 7,
@@ -313,14 +313,14 @@
         ]
       },
       "visual": {
-        "score": 91,
+        "score": 98,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 95,
-            "structure": 0.972,
-            "colour": 0.996,
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -338,9 +338,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 92,
-            "structure": 0.955,
-            "colour": 0.995,
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -358,9 +358,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 95,
-            "structure": 0.974,
-            "colour": 0.996,
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -378,9 +378,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 89,
-            "structure": 0.931,
-            "colour": 0.993,
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -398,9 +398,9 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 84,
-            "structure": 0.899,
-            "colour": 0.992,
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -437,14 +437,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T21:04:34.967Z"
+        "checkedAt": "2026-12-29T20:50:29.782Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/infisical/site.json",
-      "checkedAt": "2026-12-07T21:04:34.983Z",
+      "checkedAt": "2026-12-29T20:50:29.799Z",
       "behaviour": {
         "passed": 3,
         "total": 7,

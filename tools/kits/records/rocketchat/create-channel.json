@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/rocketchat/create-channel.json",
+  "registryUrl": "https://kesai.dev/r/rocketchat/create-channel.json",
   "registryPath": "r/rocketchat/create-channel.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/create-channel.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/rocketchat/create-channel.json",
   "files": [
     "components/rocketchat-create-channel.tsx",
     "tests/rocketchat-create-channel.kesai.spec.ts"

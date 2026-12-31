@@ -2,9 +2,8 @@
 // imports are only referenced inside handlers, which the Start compiler strips from the client.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { isDbConfigured } from "./db.server.ts";
-import { serverEnv } from "./env.server.ts";
-import { getDesignReferences, getSeenIn, getSitePage, listSites } from "./sites.server.ts";
+import { isDbConfigured, orWithout } from "./db.server.ts";
+import { getSeenIn, getSitePage, listSites } from "./sites.server.ts";
 
 const slug = z
   .string()
@@ -36,12 +35,4 @@ export const fetchSeenIn = createServerFn({ method: "GET" })
         .regex(/^[a-z0-9-]+$/),
     }),
   )
-  .handler(({ data }) => getSeenIn(data.type));
-
-/** Reference screens shown on /design, by the patterns its examples use. */
-export const DESIGN_PATTERNS = ["dashboard", "settings", "pricing"] as const;
-
-export const fetchDesignPage = createServerFn({ method: "GET" }).handler(async () => ({
-  ...(await getDesignReferences(DESIGN_PATTERNS)),
-  githubRepo: serverEnv().GITHUB_REPO,
-}));
+  .handler(({ data }) => orWithout(getSeenIn(data.type), []));

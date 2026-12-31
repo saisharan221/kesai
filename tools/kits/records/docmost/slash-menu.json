@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "command"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/slash-menu.json",
+  "registryUrl": "https://kesai.dev/r/docmost/slash-menu.json",
   "registryPath": "r/docmost/slash-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/slash-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/slash-menu.json",
   "files": [
     "components/docmost-slash-menu.tsx",
     "tests/docmost-slash-menu.kesai.spec.ts"

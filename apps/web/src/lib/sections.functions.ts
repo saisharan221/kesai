@@ -2,7 +2,6 @@
 // sources are large (about 240 KB of text), so they are only referenced inside handlers, which the
 // Start compiler strips from the client: the gallery ships card fields only.
 import {
-  findSections,
   getSection,
   getSectionSource,
   SECTION_KIND_LABELS,
@@ -10,16 +9,15 @@ import {
   type SectionExtractability,
   type SectionKind,
   type SectionRecord,
-  sectionKindCounts,
 } from "@cc/core/sections";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { FRONT_SECTIONS } from "../content/sections.ts";
+import { nextOfKind, sectionKinds, sectionsOfKind } from "./sections.server.ts";
 
 /** What a gallery card shows. */
 export interface SectionCard {
   slug: string;
-  kind: SectionKind;
-  kindLabel: string;
   name: string;
   siteName: string;
   extractability: SectionExtractability;
@@ -27,11 +25,16 @@ export interface SectionCard {
   image: string;
 }
 
+/** The sections of one kind that a page shows, and how many there are of it. */
+export interface SectionGroup {
+  kind: SectionKind;
+  count: number;
+  sections: SectionCard[];
+}
+
 function toCard(s: SectionRecord): SectionCard {
   return {
     slug: s.slug,
-    kind: s.kind,
-    kindLabel: SECTION_KIND_LABELS[s.kind],
     name: s.name,
     siteName: s.site.name,
     extractability: s.extractability,
@@ -40,10 +43,22 @@ function toCard(s: SectionRecord): SectionCard {
   };
 }
 
-export const fetchSections = createServerFn({ method: "GET" }).handler(() => ({
-  sections: SECTIONS.map(toCard),
-  kinds: sectionKindCounts().filter((k) => k.count > 0),
-}));
+/** A few of every kind, or all of the one that was asked for. */
+export const fetchSections = createServerFn({ method: "GET" })
+  .validator(z.object({ kind: z.string().max(24).optional() }))
+  .handler(({ data }) => {
+    const kinds = sectionKinds();
+    const groups: SectionGroup[] = kinds
+      .filter((k) => !data.kind || k.kind === data.kind)
+      .map(({ kind, count }) => ({
+        kind,
+        count,
+        sections: sectionsOfKind(kind)
+          .slice(0, data.kind ? count : FRONT_SECTIONS[kind].length)
+          .map(toCard),
+      }));
+    return { total: SECTIONS.length, kinds, groups };
+  });
 
 export const fetchSection = createServerFn({ method: "GET" })
   .validator(
@@ -63,9 +78,6 @@ export const fetchSection = createServerFn({ method: "GET" })
       section,
       kindLabel: SECTION_KIND_LABELS[section.kind],
       source: section.extracted ? (getSectionSource(section.extracted) ?? null) : null,
-      more: findSections({ kind: section.kind, limit: 20 })
-        .filter((s) => s.slug !== section.slug)
-        .slice(0, 3)
-        .map(toCard),
+      more: nextOfKind(section, 3).map(toCard),
     };
   });

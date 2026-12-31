@@ -1,18 +1,20 @@
 // The platform's app shell (desktop): one full-height, labelled sidebar replaces the top header on
 // the catalogue pages, so they read as a tool rather than a website. Logo and search on top, the
-// sections with their component types, then MCP, Submit, theme and account at the bottom. The
-// landing and about pages keep the website header; phones keep the header and its drawer.
+// sections with their component types, then the pages about Kesai, Connect, theme and account at the
+// bottom. The landing and about pages keep the website header; phones keep the header and its drawer.
 import { cn, Icon } from "@cc/ui";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { CatalogNavType } from "../lib/catalog.server.ts";
 import { openConsentManager } from "../lib/consent.ts";
+import { useKeepInView } from "../lib/keep-in-view.ts";
 import type { LibraryFacets } from "../lib/library-filters.ts";
 import {
-  AGENTS,
   BROWSE,
   groupItems,
   isActiveItem,
+  type NavFlags,
   type NavItem,
+  PAGES,
   RESOURCES,
   SHORTLIST,
   SUBMIT,
@@ -22,26 +24,32 @@ import { site } from "../lib/site.ts";
 import { shortlist } from "../lib/store.ts";
 import { AuthControls } from "./AuthControls.tsx";
 import { LibraryFilters, sideRow, sideRowState, TypeList } from "./CatalogSidebar.tsx";
-import { CountPill, NavLink, SearchPill, useLocationHash, usePathname } from "./Header.tsx";
+import {
+  ConnectLink,
+  CountPill,
+  NavLink,
+  SearchPill,
+  useLocationHash,
+  usePathname,
+} from "./Header.tsx";
 import { Logo } from "./Logo.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
-
-// The catalogue sections (plus the shortlist built from them) stay on top; the Agents and
-// Resources groups and Submit sit with the secondary links at the bottom, in the header's order.
-const SECTIONS: readonly NavItem[] = [...BROWSE.items, SHORTLIST];
 
 export function AppSidebar({
   types,
   facets,
   clerkEnabled,
-  cmsEnabled = false,
+  flags,
 }: {
   types: readonly CatalogNavType[];
   facets: LibraryFacets;
   clerkEnabled: boolean;
-  /** The Blog link only appears when a CMS is configured. */
-  cmsEnabled?: boolean;
+  flags: NavFlags;
 }) {
+  // The catalogue sections (plus the shortlist built from them) stay on top; the pages about Kesai
+  // sit at the bottom, in the header's order.
+  const sections: readonly NavItem[] = [...groupItems(BROWSE, flags), SHORTLIST];
+  const pages: readonly NavItem[] = [...PAGES, ...groupItems(RESOURCES, flags), SUBMIT];
   const pathname = usePathname();
   const hash = useLocationHash();
   const ids = shortlist.use();
@@ -53,16 +61,7 @@ export function AppSidebar({
         ? "components"
         : null;
 
-  // Keep the current type in view inside the sidebar (never scrolls the page).
-  useEffect(() => {
-    const box = scrollRef.current;
-    const link = box?.querySelector<HTMLElement>('ul [aria-current="page"]');
-    if (!box || !link) return;
-    const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-    if (top < box.scrollTop || top + link.offsetHeight > box.scrollTop + box.clientHeight) {
-      box.scrollTop = top - box.clientHeight / 2;
-    }
-  }, [pathname]);
+  useKeepInView(scrollRef, pathname);
 
   return (
     <aside
@@ -79,7 +78,7 @@ export function AppSidebar({
       {/* Sections stay put; only the current section's types scroll below them. */}
       <nav aria-label="Main" className="shrink-0 px-3">
         <ul>
-          {SECTIONS.map((item) => {
+          {sections.map((item) => {
             const active = isActiveItem(item, pathname, hash);
             return (
               <li key={item.key}>
@@ -101,7 +100,7 @@ export function AppSidebar({
 
       <div
         ref={scrollRef}
-        className="mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6 [scrollbar-width:thin]"
+        className="runs-out mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 [scrollbar-width:thin]"
       >
         {mode && (
           <nav aria-label={mode === "compare" ? "Compared types" : "Component types"}>
@@ -117,7 +116,7 @@ export function AppSidebar({
 
       <div className="shrink-0 border-t border-line/60 px-3 py-3">
         <ul>
-          {[...AGENTS.items, ...groupItems(RESOURCES, cmsEnabled)].map((item) => {
+          {pages.map((item) => {
             const active = isActiveItem(item, pathname, hash);
             return (
               <li key={item.key}>
@@ -133,17 +132,6 @@ export function AppSidebar({
               </li>
             );
           })}
-          <li>
-            <NavLink
-              item={SUBMIT}
-              active={isActiveItem(SUBMIT, pathname, hash)}
-              ids={ids}
-              className={cn(sideRow, sideRowState(isActiveItem(SUBMIT, pathname, hash)))}
-            >
-              <Icon name={SUBMIT.icon} size={16} className="shrink-0 opacity-80" />
-              {SUBMIT.label}
-            </NavLink>
-          </li>
           {(site.GTM_ID || POSTHOG_ENABLED) && (
             <li>
               <button
@@ -157,13 +145,14 @@ export function AppSidebar({
             </li>
           )}
         </ul>
-        <div className="mt-2 flex items-center gap-1 px-0.5">
+        <div className="mt-2 flex items-center gap-2 px-0.5">
           <ThemeToggle />
           {clerkEnabled && (
             <span className="ml-auto flex items-center">
               <AuthControls clerkEnabled={clerkEnabled} />
             </span>
           )}
+          <ConnectLink className={cn("h-9 px-4", !clerkEnabled && "ml-auto")} />
         </div>
       </div>
     </aside>

@@ -16,7 +16,7 @@ const spec = part({
   route: await pagePath("Harbour handbook"),
   ready: TRIGGER,
   selector: MENU,
-  pad: 12,
+  pad: 0,
   open,
   adapter: {
     trigger: TRIGGER,

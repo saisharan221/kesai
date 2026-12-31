@@ -47,7 +47,11 @@ export const TEARDOWN_PROMPT_NAMES = ["rebuild_like"] as const;
 export const TEARDOWN_RESOURCE_URIS = ["kesai://skills/rebuild-like"] as const;
 
 export const TEARDOWN_INSTRUCTIONS =
-  "To put a part of a real product into the user's app (\"a command menu like Twenty's\"), follow the rebuild_like prompt: find_teardown → get_part_dossier → get_build_kit → install → verify_build until it passes. Never copy code from a copyleft original; use the kit.";
+  'Some parts of real products (data tables, filters, charts, command menus, boards, booking calendars) install as working code. References list theirs under `parts`; find_teardown searches all of them. When one fits the screen, call get_build_kit and install it instead of writing it. When the user names one ("a command menu like Twenty\'s"), follow the rebuild_like prompt: find_teardown → get_part_dossier → get_build_kit → install → verify_build until it passes. Never copy code from a copyleft original; use the kit.';
+
+/** Parts open one by one, after a person signs each off: there may be none yet. */
+const NO_PARTS =
+  "No product parts can be installed yet. For whole screens to study use find_references; for components from open-source libraries use compare_components.";
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 const partSchema = z
@@ -55,7 +59,7 @@ const partSchema = z
   .min(1)
   .max(80)
   .describe(
-    "Part as `<screen>/<part>` (from find_teardown), a part slug, or words from its label.",
+    "Part as `<screen>/<part>` (from a reference's `parts` or find_teardown), a part slug, or words from its label.",
   );
 
 interface Deps {
@@ -124,7 +128,8 @@ export function verificationSummary(v: PartVerification | null | undefined) {
     kitHash,
     line: [
       original ? `Original ${original}${recorded ? " (recorded)" : ""}` : null,
-      `Kit ${kit}${kitHash ? ` (kit ${kitHash.slice(0, 8)})` : ""}`,
+      // Hashes are stored as `kh1:sha256:<hex>`; the first characters of the digest name the build.
+      `Kit ${kit}${kitHash ? ` (kit ${(kitHash.split(":").pop() ?? "").slice(0, 8)})` : ""}`,
       visualText,
     ]
       .filter(Boolean)
@@ -228,7 +233,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Find a teardown part",
       description:
-        "Start here when the user wants a part of a real product in their app, e.g. \"command menu like Twenty's but lighter\". Ranks parts across every product Kesai has torn down. Each result has its licence route, whether an installable kit exists, its verification and the reasons it ranked. Next: get_part_dossier with the result's `site` and `part`.",
+        "Searches the working parts of real products you can install: data tables, filters, charts, command menus, boards, booking calendars. Call it when a screen needs one that no reference lists under `parts`, before writing it yourself, or when the user names one, e.g. \"command menu like Twenty's but lighter\". Each result has its install command, licence, verification and the reasons it ranked. Next: get_build_kit with the result's `site` and `part` for the wiring; get_part_dossier when you need its states, measurements or keyboard behaviour.",
       inputSchema: {
         query: z.string().min(2).max(200).describe("What to build, in the user's words."),
         componentType: z
@@ -242,8 +247,12 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       annotations: { title: "Find a teardown part", ...READ_ONLY, openWorldHint: false },
     },
     guard(async (args) => {
-      const all = await provider.listSites();
-      const details = (await Promise.all(all.map((s) => provider.getSite(s.slug)))).filter(
+      // Every product is known by name; only those with an open part are worth loading.
+      const [all, open] = await Promise.all([
+        provider.listSites(),
+        provider.listSites("teardowns"),
+      ]);
+      const details = (await Promise.all(open.map((s) => provider.getSite(s.slug)))).filter(
         (d): d is SiteDetailRecord => d !== null,
       );
       const candidates: Candidate[] = details.flatMap((d) =>
@@ -261,7 +270,13 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         componentType: r.part.componentType,
         image: r.part.crop ? previewAssetUrl(site.previewOrigin, r.part.crop) : null,
         licence: licenceRoute(r.site),
-        kit: r.part.kit ? { kind: r.part.kit.kind, licence: r.part.kit.licence } : null,
+        kit: r.part.kit
+          ? {
+              kind: r.part.kit.kind,
+              licence: r.part.kit.licence,
+              installCmd: isLocalRegistry(r.part.kit.registryUrl) ? null : r.part.kit.installCmd,
+            }
+          : null,
         verification: verificationSummary(r.part.verification),
         score: r.score,
         why: r.why,
@@ -273,10 +288,17 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         accessible: intent.accessible,
         permissive: intent.permissive,
       };
+      if (!candidates.length) {
+        return ok(
+          NO_PARTS,
+          { query: args.query, intent: intentOut, results: [] },
+          provider.configured,
+        );
+      }
       if (!results.length) {
         const types = [...new Set(candidates.map((c) => c.part.componentType))];
         return ok(
-          `No teardown part matches "${args.query}"${type ? ` of type \`${type}\`` : ""}. Torn-down types so far: ${types.map((t) => `\`${t}\``).join(", ") || "none"}. For other types use compare_components.`,
+          `No product part matches "${args.query}"${type ? ` of type \`${type}\`` : ""}. Types with parts so far: ${types.map((t) => `\`${t}\``).join(", ")}. For other types use compare_components.`,
           { query: args.query, intent: intentOut, results: [] },
           provider.configured,
         );
@@ -285,10 +307,10 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         `Teardown parts for "${args.query}":`,
         ...results.map(
           (r, i) =>
-            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}${r.summary ? `\n   ${r.summary}` : ""}\n   Why: ${r.why.join("; ")}`,
+            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}${r.summary ? `\n   ${r.summary}` : ""}${r.kit?.installCmd ? `\n   Install: \`${r.kit.installCmd}\`` : ""}\n   Why: ${r.why.join("; ")}`,
         ),
         "",
-        "Next: get_part_dossier with the chosen `site` and `part`.",
+        "Next: get_build_kit with the chosen `site` and `part`, before you wire it. get_part_dossier has its states, measurements and keyboard behaviour.",
       ].join("\n");
       return ok(md, { query: args.query, intent: intentOut, results }, provider.configured);
     }),
@@ -300,7 +322,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Get part dossier",
       description:
-        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
+        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call it when you adapt or rebuild a part, or need its states, measurements or keyboard behaviour; installing one as it is needs only get_build_kit.",
       inputSchema: { site: siteSlugSchema.describe("Site slug, e.g. `twenty`."), part: partSchema },
       annotations: { title: "Get part dossier", ...READ_ONLY, openWorldHint: false },
     },
@@ -422,7 +444,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Get build kit",
       description:
-        "The installable kit for a part: kind (extracted or clean-room rebuild), its licence and what that means for a closed-source app, the install command, files, the original's failures it fixes, and the credit to keep. For a copyleft original, says why the default is a rebuild. Call after get_part_dossier, then run `installCmd` and verify_build.",
+        "The installable kit for a part: kind (extracted or clean-room rebuild), its licence and what that means for a closed-source app, the install command, files, the original's failures it fixes, and the credit to keep. For a copyleft original, says why the default is a rebuild. Takes the `site` and `part` a reference or find_teardown gave you. Then run `installCmd`, wire it and call verify_build.",
       inputSchema: { site: siteSlugSchema.describe("Site slug, e.g. `twenty`."), part: partSchema },
       annotations: { title: "Get build kit", ...READ_ONLY, openWorldHint: false },
     },

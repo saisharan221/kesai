@@ -1,0 +1,6 @@
+# Written by scripts/sync.ts from tools/kits.
+src/components/*
+!src/components/ui/
+src/demos/
+src/gen/
+dist/

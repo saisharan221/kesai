@@ -66,27 +66,27 @@
     ]
   },
   "visual": {
-    "score": 0.94,
+    "score": 0.92,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.98
+        "score": 0.97
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.96
+        "score": 0.97
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.97
+        "score": 0.99
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.97
+        "score": 0.96
       },
       {
         "state": "hover",
@@ -96,22 +96,22 @@
       {
         "state": "focus",
         "variant": "light",
-        "score": 0.97
+        "score": 0.96
       },
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.95
+        "score": 0.96
       },
       {
         "state": "selected",
         "variant": "light",
-        "score": 0.86
+        "score": 0.7
       },
       {
         "state": "selected",
         "variant": "dark",
-        "score": 0.84
+        "score": 0.83
       }
     ],
     "size": {
@@ -230,7 +230,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T23:25:49.476Z",
+  "checkedAt": "2026-12-29T20:58:36.205Z",
   "kitHash": "kh1:sha256:6d862134a358f4f486966f67d96f7ccdc92ea2244bcbf1a29078531982ae28af",
   "renders": [
     {
@@ -353,14 +353,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-06T23:26:06.426Z"
+    "checkedAt": "2026-12-29T20:58:53.097Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3422/demo/?part=umami/date-range",
-      "checkedAt": "2026-12-06T23:25:49.476Z",
+      "url": "http://localhost:3421/demo/?part=umami/date-range",
+      "checkedAt": "2026-12-29T20:58:36.205Z",
       "kitHash": "kh1:sha256:6d862134a358f4f486966f67d96f7ccdc92ea2244bcbf1a29078531982ae28af",
       "behaviour": {
         "passed": 12,
@@ -391,7 +391,7 @@
             "observed": {
               "role": "dialog",
               "name": "Custom range",
-              "labelledby": "base-ui-_r_7_"
+              "labelledby": "base-ui-_r_9_"
             },
             "kind": "keyboard"
           },
@@ -433,7 +433,7 @@
                 "2026-12-08"
               ],
               "apply": {
-                "id": "xa8b25inik",
+                "id": "sywvfqdle7",
                 "name": "Apply",
                 "enabled": true
               }
@@ -534,14 +534,14 @@
         ]
       },
       "visual": {
-        "score": 94,
+        "score": 92,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 98,
-            "structure": 0.994,
-            "colour": 0.993,
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -559,9 +559,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 96,
-            "structure": 0.98,
-            "colour": 0.995,
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -579,9 +579,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 97,
-            "structure": 0.985,
-            "colour": 0.994,
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -599,9 +599,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 97,
-            "structure": 0.992,
-            "colour": 0.992,
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -620,8 +620,8 @@
             "state": "hover",
             "variant": "dark",
             "score": 94,
-            "structure": 0.966,
-            "colour": 0.994,
+            "structure": 0.965,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -639,9 +639,9 @@
           {
             "state": "focus",
             "variant": "light",
-            "score": 97,
-            "structure": 0.992,
-            "colour": 0.993,
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -659,9 +659,9 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 95,
-            "structure": 0.974,
-            "colour": 0.995,
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -679,8 +679,8 @@
           {
             "state": "selected",
             "variant": "light",
-            "score": 86,
-            "structure": 0.921,
+            "score": 70,
+            "structure": 0.809,
             "colour": 0.984,
             "reached": true,
             "size": 1,
@@ -699,9 +699,9 @@
           {
             "state": "selected",
             "variant": "dark",
-            "score": 84,
-            "structure": 0.905,
-            "colour": 0.986,
+            "score": 83,
+            "structure": 0.899,
+            "colour": 0.985,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -795,14 +795,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-06T23:26:06.409Z"
+        "checkedAt": "2026-12-29T20:58:53.080Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/umami/site.json",
-      "checkedAt": "2026-12-06T23:26:06.426Z",
+      "checkedAt": "2026-12-29T20:58:53.097Z",
       "behaviour": {
         "passed": 7,
         "total": 12,

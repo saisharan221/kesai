@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "card"
   },
-  "registryUrl": "http://localhost:3421/r/twenty/kanban-board.json",
+  "registryUrl": "https://kesai.dev/r/twenty/kanban-board.json",
   "registryPath": "r/twenty/kanban-board.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/kanban-board.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/twenty/kanban-board.json",
   "files": [
     "components/twenty-kanban-board.tsx",
     "components/twenty-kanban-board-data.ts",

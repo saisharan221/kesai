@@ -52,16 +52,6 @@ const spec: PartSpec = {
       },
     },
     {
-      state: "focus",
-      variants: ["light", "dark"],
-      note: "Keyboard focus on the first card (Lumen Harbor partner portal)",
-      drive: async (page) => {
-        await page.mouse.move(2, 2);
-        await page.keyboard.press("Shift");
-        await page.locator(CARD).first().focus();
-      },
-    },
-    {
       state: "selected",
       variants: ["light", "dark"],
       note: "The first card's checkbox checked",

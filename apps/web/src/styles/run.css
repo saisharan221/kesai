@@ -1,0 +1,770 @@
+/* /design, the story of one run (components/run). Plain CSS on @cc/ui's tokens, linked by the route.
+   Pictures are in public/media/run; the numbers here are places on them. */
+@import "./page.css";
+
+/* ---------- The prompt ---------- */
+.run-prompt {
+  min-width: 0;
+  max-width: 40rem;
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1rem 1rem 1.375rem;
+  background: var(--surface-2);
+}
+.run-prompt blockquote {
+  padding-right: 0.375rem;
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.run-prompt figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  color: var(--fg-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+/* ---------- The parts become the screen ----------
+   The stage is a canvas of --canvas units across. Each piece has a box where it lies as it arrived
+   (--x --y --w --h) and one where it belongs in the finished app (--to-…); --t goes from the first
+   (0) to the second (1). The two pictures inside a piece keep to its width as it changes. */
+.run-stage {
+  --t: 0;
+  --canvas: 374;
+  --app-x: 12;
+  --app-y: 44;
+  --app-w: 350;
+  --app-head: 45.3;
+  --u: calc(100cqw / var(--canvas));
+  --came: url("/media/run/parts-dark-phone.webp");
+  --became: url("/media/run/built-dark-phone.webp");
+  --card: #14181b;
+  --page: #0b0f10;
+  container-type: inline-size;
+  aspect-ratio: 374 / 620;
+  margin-inline: calc(var(--frame-x) * -0.6);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .run-stage {
+  --came: url("/media/run/parts-light-phone.webp");
+  --became: url("/media/run/built-light-phone.webp");
+  --card: #ffffff;
+  --page: #f5f8f7;
+}
+.run-stage[data-state="built"] {
+  --t: 1;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .run-stage[data-state="waiting"] {
+    --t: 1;
+  }
+}
+
+.run-app,
+.run-live {
+  position: absolute;
+  top: calc(var(--app-y) * var(--u));
+  bottom: 0;
+  left: calc(var(--app-x) * var(--u));
+  overflow: hidden;
+  width: calc(var(--app-w) * var(--u));
+  border-radius: 14px 14px 0 0;
+}
+.run-app {
+  background: var(--page);
+  box-shadow: var(--lies);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 3rem));
+}
+.run-app img {
+  width: 100%;
+  height: auto;
+}
+/* The window opens empty under its header; what fills it is the parts. */
+.run-app::after {
+  position: absolute;
+  inset: calc(var(--app-head) * var(--u)) 0 0;
+  background: var(--page);
+  content: "";
+  opacity: calc(1 - var(--t));
+}
+.run-live {
+  opacity: 0;
+  visibility: hidden;
+}
+.run-stage[data-live] .run-live {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease-out;
+}
+.run-live iframe {
+  width: 1280px;
+  height: 979px;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.run-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  width: calc((var(--w) + (var(--to-w) - var(--w)) * var(--t)) * var(--u));
+  height: calc((var(--h) + (var(--to-h) - var(--h)) * var(--t)) * var(--u));
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 16px 36px -14px oklch(0 0 0 / calc(45% * (1 - var(--t))));
+  transform: translate(
+    calc((var(--x) + (var(--to-x) - var(--x)) * var(--t)) * var(--u)),
+    calc((var(--y) + (var(--to-y) - var(--y)) * var(--t)) * var(--u))
+  );
+}
+.run-came,
+.run-became {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+.run-came {
+  background-image: var(--came);
+  background-position: calc(var(--x) / var(--w) * -100cqw) calc(var(--y) / var(--w) * -100cqw);
+  background-size: calc(var(--canvas) / var(--w) * 100cqw) auto;
+  opacity: calc(1 - var(--t));
+}
+.run-became {
+  background-image: var(--became);
+  background-position: calc((var(--to-x) - var(--app-x)) / var(--to-w) * -100cqw)
+    calc((var(--to-y) - var(--app-y)) / var(--to-w) * -100cqw);
+  background-size: calc(var(--app-w) / var(--to-w) * 100cqw) auto;
+  opacity: var(--t);
+}
+
+/* Only while it moves, so that resizing the window doesn't set the pieces swimming. */
+.run-stage[data-moving] {
+  --move: 940ms cubic-bezier(0.62, 0, 0.12, 1);
+}
+.run-stage[data-moving] .run-piece {
+  transition:
+    transform var(--move),
+    width var(--move),
+    height var(--move),
+    box-shadow var(--move);
+  transition-delay: calc(var(--order) * 55ms);
+}
+.run-stage[data-moving] :is(.run-came, .run-became) {
+  transition: opacity 420ms ease-in-out calc(var(--order) * 55ms + 330ms);
+}
+.run-stage[data-moving] .run-app {
+  transition:
+    opacity 380ms ease-out 120ms,
+    transform 900ms var(--ease-hero) 120ms;
+}
+.run-stage[data-moving] .run-app::after {
+  transition: opacity 380ms ease-in-out 780ms;
+}
+.run-stage[data-moving][data-state="apart"] .run-app {
+  transition:
+    opacity 380ms ease-in 480ms,
+    transform 600ms ease-in 260ms;
+}
+.run-stage[data-moving][data-state="apart"] .run-app::after {
+  transition: opacity 240ms ease-out;
+}
+
+/* Phone: what leaves the screen lands below it. */
+.run-piece[data-part="metrics-bar"] {
+  --order: 0;
+  --x: 16;
+  --y: 16;
+  --w: 342;
+  --h: 69;
+  --to-x: 24.7;
+  --to-y: 262.7;
+  --to-w: 324.5;
+  --to-h: 284.8;
+}
+.run-piece[data-part="pageviews-chart"] {
+  --order: 2;
+  --x: 16;
+  --y: 99;
+  --w: 206;
+  --h: 149;
+  --to-x: 24.7;
+  --to-y: 560.2;
+  --to-w: 324.5;
+  --to-h: 311.8;
+}
+.run-piece[data-part="date-filter"] {
+  --order: 1;
+  --x: 236;
+  --y: 99;
+  --w: 122;
+  --h: 312;
+  --to-x: 24.7;
+  --to-y: 167.3;
+  --to-w: 324.5;
+  --to-h: 35;
+}
+.run-piece[data-part="date-range"] {
+  --order: 3;
+  --x: 16;
+  --y: 262;
+  --w: 206;
+  --h: 166;
+  --to-x: 24.7;
+  --to-y: 167.3;
+  --to-w: 324.5;
+  --to-h: 35;
+}
+.run-piece[data-part="world-map"] {
+  --order: 4;
+  --x: 16;
+  --y: 442;
+  --w: 206;
+  --h: 155;
+  --to-x: 24.7;
+  --to-y: 720;
+  --to-w: 324.5;
+  --to-h: 300;
+}
+.run-piece[data-part="pages-table"] {
+  --order: 3;
+  --x: 236;
+  --y: 425;
+  --w: 200;
+  --h: 214;
+  --to-x: 24.7;
+  --to-y: 700;
+  --to-w: 324.5;
+  --to-h: 300;
+}
+.run-piece[data-part="website-switcher"] {
+  --order: 0;
+  --x: 16;
+  --y: 640;
+  --w: 206;
+  --h: 118;
+  --to-x: 18.4;
+  --to-y: 105.2;
+  --to-w: 198.1;
+  --to-h: 52.5;
+}
+
+.run-stage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: var(--fg-muted);
+  font-size: var(--text-caption);
+}
+
+@media (min-width: 40rem) {
+  .run-stage {
+    --canvas: 1216;
+    --app-x: 64;
+    --app-y: 64;
+    --app-w: 1088;
+    --app-head: 48.5;
+    --came: url("/media/run/parts-dark.webp");
+    --became: url("/media/run/built-dark.webp");
+    aspect-ratio: 1216 / 828;
+    margin-inline: 0;
+    border-radius: var(--radius-stage);
+  }
+  :root[data-theme="light"] .run-stage {
+    --came: url("/media/run/parts-light.webp");
+    --became: url("/media/run/built-light.webp");
+  }
+  .run-app,
+  .run-live {
+    border-radius: 16px 16px 0 0;
+  }
+  .run-piece[data-part="metrics-bar"] {
+    --order: 0;
+    --x: 40;
+    --y: 40;
+    --w: 909;
+    --h: 110;
+    --to-x: 84.4;
+    --to-y: 244.2;
+    --to-w: 1047.2;
+    --to-h: 83.3;
+  }
+  .run-piece[data-part="pageviews-chart"] {
+    --order: 1;
+    --x: 40;
+    --y: 174;
+    --w: 520;
+    --h: 377;
+    --to-x: 84.4;
+    --to-y: 344.5;
+    --to-w: 1047.2;
+    --to-h: 346.8;
+  }
+  .run-piece[data-part="date-filter"] {
+    --order: 1;
+    --x: 973;
+    --y: 40;
+    --w: 203;
+    --h: 519;
+    --to-x: 941.2;
+    --to-y: 149;
+    --to-w: 190.4;
+    --to-h: 30.6;
+  }
+  .run-piece[data-part="date-range"] {
+    --order: 2;
+    --x: 584;
+    --y: 174;
+    --w: 365;
+    --h: 294;
+    --to-x: 941.2;
+    --to-y: 149;
+    --to-w: 190.4;
+    --to-h: 30.6;
+  }
+  .run-piece[data-part="world-map"] {
+    --order: 3;
+    --x: 40;
+    --y: 575;
+    --w: 520;
+    --h: 391;
+    --to-x: 616.5;
+    --to-y: 708.3;
+    --to-w: 515.1;
+    --to-h: 187.7;
+  }
+  .run-piece[data-part="pages-table"] {
+    --order: 2;
+    --x: 584;
+    --y: 492;
+    --w: 365;
+    --h: 391;
+    --to-x: 84.4;
+    --to-y: 708.3;
+    --to-w: 515.1;
+    --to-h: 187.7;
+  }
+  .run-piece[data-part="website-switcher"] {
+    --order: 4;
+    --x: 973;
+    --y: 583;
+    --w: 203;
+    --h: 117;
+    --to-x: 77.6;
+    --to-y: 136.25;
+    --to-w: 211.65;
+    --to-h: 56.1;
+  }
+}
+
+/* ---------- The screen it studied ---------- */
+.run-studied {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.run-camera,
+.run-near {
+  --vx: var(--phone-x);
+  --vy: var(--phone-y);
+  --vw: var(--phone-w);
+}
+.run-camera {
+  --screen: url("/media/run/umami-dark.webp");
+  --back: rgb(9 9 11 / 0.5);
+  --edge: rgb(255 255 255 / 0.1);
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  margin-inline: calc(var(--frame-x) * -0.6);
+  border-radius: 22px;
+  background: var(--surface);
+}
+:root[data-theme="light"] .run-camera {
+  --screen: url("/media/run/umami-light.webp");
+  --back: rgb(232 237 247 / 0.66);
+  --edge: rgb(24 44 108 / 0.07);
+}
+.run-camera img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  max-width: none;
+  height: auto;
+  transform: scale(calc(1440 / var(--vw)))
+    translate(calc(var(--vx) / 1440 * -100cqw), calc(var(--vy) / 1440 * -100cqw));
+  transform-origin: 0 0;
+}
+/* All of it steps back but the piece a note is about. Each piece has its place where the camera
+   stands while its note is open. */
+.run-camera::after {
+  position: absolute;
+  inset: 0;
+  background: var(--back);
+  content: "";
+}
+.run-near {
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--by) - var(--vy)) / var(--vw) * 100cqw);
+  left: calc((var(--bx) - var(--vx)) / var(--vw) * 100cqw);
+  width: calc(var(--bw) / var(--vw) * 100cqw);
+  height: calc(var(--bh) / var(--vw) * 100cqw);
+  border-radius: 8px;
+  background:
+    var(--screen) calc(var(--bx) / (1440 - var(--bw)) * 100%)
+    calc(var(--by) / (1480 - var(--bh)) * 100%) / calc(1440 / var(--bw) * 100%) auto no-repeat;
+  opacity: 0;
+}
+.run-near[data-open] {
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--above);
+  opacity: 1;
+  scale: min(1.06, 1 + 18 / var(--bw));
+}
+.run-notes button {
+  width: 100%;
+  min-height: 2.875rem;
+  color: var(--fg-muted);
+  font-size: 1.125rem;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.run-notes button:hover,
+.run-notes [data-open] button {
+  color: var(--fg);
+}
+.run-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.run-note p {
+  overflow: hidden;
+  color: var(--fg-muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.run-note p::after {
+  display: block;
+  height: 0.875rem;
+  content: "";
+}
+.run-notes [data-open] .run-note {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (min-width: 40rem) {
+  .run-camera,
+  .run-near {
+    --vx: var(--wide-x);
+    --vy: var(--wide-y);
+    --vw: var(--wide-w);
+  }
+  .run-camera {
+    aspect-ratio: 11 / 8;
+    margin-inline: 0;
+    border-radius: var(--radius-stage);
+  }
+}
+@media (min-width: 60rem) {
+  .run-studied {
+    grid-template:
+      "copy camera" auto
+      "notes camera" 1fr / minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: 4rem;
+  }
+  .run-studied-copy {
+    grid-area: copy;
+  }
+  .run-notes {
+    grid-area: notes;
+  }
+  .run-camera {
+    grid-area: camera;
+    align-self: start;
+  }
+}
+
+/* ---------- The parts it installed ---------- */
+.run-parts {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.run-parts li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  border-top: 1px solid var(--line-strong);
+  padding-block: 1rem;
+}
+.run-parts li:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+/* A place (--x --y, --w across) on the picture the stage uses, so nothing more loads for it. */
+.run-detail {
+  grid-row: 1 / -1;
+  aspect-ratio: 182 / 104;
+  border-radius: 12px;
+  background:
+    #171717 url("/media/run/parts-dark.webp") calc(var(--x) / (1216 - var(--w)) * 100%)
+    calc(var(--y) / (896 - var(--w) * 104 / 182) * 100%) / calc(1216 / var(--w) * 100%) auto
+    no-repeat;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+:root[data-theme="light"] .run-detail {
+  background-color: #ffffff;
+  background-image: url("/media/run/parts-light.webp");
+}
+.run-parts h3 {
+  grid-row: 2;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.run-parts p {
+  grid-row: 3;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  line-height: 1.45;
+}
+@media (min-width: 60rem) {
+  .run-parts li {
+    grid-template-columns: 11.375rem minmax(0, 1fr) 25rem;
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: 2.5rem;
+    padding-block: 1.125rem;
+  }
+  .run-parts :is(h3, p, .run-detail) {
+    grid-row: 1;
+  }
+  .run-parts h3 {
+    font-size: 1.5rem;
+    letter-spacing: -0.024em;
+  }
+  .run-parts p {
+    padding-right: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- The check ---------- */
+/* On a narrow window the phones stand between the words and what was found. */
+.run-checked,
+.run-checked-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.run-checked-copy {
+  display: contents;
+}
+.run-fixes,
+.run-fixes ~ * {
+  order: 2;
+  justify-self: start;
+}
+.run-phones {
+  display: flex;
+  order: 1;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.4vw, 2.75rem);
+  margin-block: 2.25rem 0.5rem;
+}
+.run-phone {
+  flex: 1;
+  max-width: 18rem;
+}
+.run-phone-screen {
+  --bezel: clamp(5px, 0.7vw, 8px);
+  position: relative;
+  overflow: hidden;
+  border: var(--bezel) solid oklch(0.3 0.01 268);
+  border-radius: clamp(1.5rem, 3.2vw, 2.5rem);
+  background: oklch(0.3 0.01 268);
+}
+:root[data-theme="light"] .run-phone-screen {
+  border-color: oklch(0.24 0.01 268);
+}
+/* The picture gives the phone its height, so its sides are never cut to fit the bezel. */
+.run-phone-screen img {
+  width: 100%;
+  height: auto;
+}
+/* The strip by which the page was wider than the phone. */
+.run-over {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  width: calc(136 / 390 * 100%);
+  place-items: center;
+  background: color-mix(in oklab, oklch(0.84 0.14 80) 24%, var(--surface));
+  color: var(--fg);
+  font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.run-phone figcaption {
+  margin-top: 1rem;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  text-align: center;
+}
+.run-fixes {
+  width: 100%;
+  margin-top: 1.75rem;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+}
+.run-fixes tbody tr {
+  border-top: 1px solid var(--line-strong);
+}
+.run-fixes tbody tr:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.run-fixes td {
+  padding-block: 0.8125rem;
+  color: var(--fg-muted);
+  vertical-align: top;
+}
+.run-fixes td:last-child {
+  padding-left: 1.25rem;
+  color: var(--fg);
+  font-weight: 550;
+  text-align: right;
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .run-phones {
+    justify-content: start;
+  }
+  /* What was found stays next to what it is now. */
+  .run-fixes {
+    max-width: 28rem;
+  }
+}
+@media (min-width: 64rem) {
+  .run-checked {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    align-items: center;
+    gap: 5rem;
+  }
+  .run-checked-copy {
+    display: block;
+    grid-column: 2;
+  }
+  .run-phones {
+    grid-row: 1;
+    margin-block: 0;
+  }
+}
+
+/* ---------- Your turn ---------- */
+/* The page is open here too, the way it is under a question's answer (page.css). */
+.run-again {
+  --deep: rgb(12 16 38);
+  --walls:
+    inset 0 0 0 1px rgb(94 132 250), inset 1px 2px 0 2.5px rgb(66 98 214),
+    inset 3px 5px 0 5px rgb(38 60 158), inset 5px 9px 0 7px rgb(22 36 104),
+    inset 10px 20px 22px rgb(3 5 16 / 0.85);
+  --wall-top: 16px;
+  --wall-right: 2px;
+  --wall-bottom: 1px;
+  --wall-left: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  margin-inline: calc(var(--frame-x) * -0.6);
+  border-radius: 22px;
+  padding: 2.75rem 1rem 1.25rem 1.375rem;
+  background: var(--deep);
+  box-shadow: var(--walls);
+  color: rgb(var(--on-blue));
+}
+.run-again .section-lede {
+  max-width: 28rem;
+  color: rgb(var(--on-blue) / 0.85);
+}
+:root[data-theme="light"] .run-again {
+  --deep: rgb(52 84 184);
+  --walls:
+    inset 0 0 0 1px rgb(206 220 252), inset 1px 2px 0 2.5px rgb(166 191 247),
+    inset 3px 5px 0 5px rgb(124 155 236), inset 5px 9px 0 7px rgb(88 121 216),
+    inset 9px 17px 14px rgb(20 40 116 / 0.19), inset 11px 21px 24px rgb(20 40 116 / 0.19),
+    inset 15px 28px 38px rgb(20 40 116 / 0.17);
+}
+.run-facts {
+  margin-top: 1.25rem;
+  color: var(--fg-muted);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+.run-facts a {
+  border-radius: 2px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--fg-subtle);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease;
+}
+.run-facts a:hover {
+  text-decoration-color: currentColor;
+}
+@media (min-width: 40rem) {
+  .run-again {
+    margin-inline: 0;
+    border-radius: var(--radius-stage);
+    padding: 3.5rem 2rem 2.25rem;
+  }
+}
+@media (min-width: 60rem) {
+  .run-again {
+    grid-template-columns: minmax(0, 1fr) 33rem;
+    align-items: center;
+    gap: 4rem;
+    padding: calc(var(--wall-top) + 4.5rem) calc(var(--wall-right) + 3rem)
+      calc(var(--wall-bottom) + 4.5rem) calc(var(--wall-left) + 3rem);
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* First the piece steps back, then the camera moves, then the next one comes forward. */
+  .run-camera img {
+    transition: transform 700ms var(--ease-hero) 140ms;
+  }
+  .run-near {
+    transition:
+      scale 180ms ease-in,
+      box-shadow 180ms ease-in,
+      opacity 180ms ease-in;
+  }
+  .run-near[data-open] {
+    transition:
+      scale 480ms var(--ease-out) 640ms,
+      box-shadow 480ms var(--ease-out) 640ms,
+      opacity 160ms ease-out 620ms;
+  }
+  .run-note {
+    transition:
+      grid-template-rows 320ms var(--ease-out),
+      opacity 220ms ease;
+  }
+}

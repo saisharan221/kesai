@@ -1,0 +1,5 @@
+Build the main dashboard for Kelpline, a web analytics product for documentation sites. A site owner opens it every morning to check that traffic is healthy and to see which pages people read.
+
+It needs: visitors, visits, page views, bounce rate and visit length, each against the previous period; the trend over the last 30 days; top pages; visitors by country; a way to switch between their sites; and a date range filter that works.
+
+Build it in this project (React, Tailwind, shadcn), as the app's only screen, with realistic sample data. It should work in light and dark and on a phone, and look like a product people pay for. Check your work in a browser before you finish.

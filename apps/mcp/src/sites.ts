@@ -1,7 +1,7 @@
 // Sites on MCP: real product UI, outlined part by part, with the closest installable components.
 // Only approved parts of non-archived sites are visible here, exactly like kesai.dev/sites.
 
-import { typeLabel } from "@cc/core";
+import { midSentence, typeLabel } from "@cc/core";
 import {
   BUILT_WITH_LABELS,
   type BuiltWithClaim,
@@ -35,6 +35,8 @@ import {
   type Database,
   eq,
   inArray,
+  isNotNull,
+  or,
   siteParts,
   siteScreens,
   sites,
@@ -165,6 +167,13 @@ export interface ReferenceRecord {
   };
   /** Approved parts on this screen, in order. */
   parts: PartRecord[];
+  /** Approved parts with a kit on the product's other screens. */
+  kitsElsewhere: PartRecord[];
+}
+
+/** Whether the product has a page on kesai.dev/sites: that takes an approved, non-legacy part. */
+export function hasTeardownPage(r: Pick<ReferenceRecord, "parts" | "kitsElsewhere">): boolean {
+  return [...r.parts, ...r.kitsElsewhere].some((p) => !partIsLegacy(p));
 }
 
 export interface SiteDetailRecord {
@@ -311,17 +320,25 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               .from(siteParts)
               .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))
               .where(
-                and(eq(siteParts.status, "approved"), eq(siteScreens.referenceStatus, "approved")),
+                and(
+                  eq(siteParts.status, "approved"),
+                  or(eq(siteScreens.referenceStatus, "approved"), isNotNull(siteParts.kit)),
+                ),
               )
               .orderBy(asc(siteParts.position)),
           ]);
           if (!rows.length) return [];
           const partsByScreen = new Map<string, PartRecord[]>();
+          const kitsBySite = new Map<string, PartRecord[]>();
+          const add = (map: Map<string, PartRecord[]>, key: string, part: PartRecord) => {
+            const list = map.get(key);
+            if (list) list.push(part);
+            else map.set(key, [part]);
+          };
           for (const r of parts) {
             const mapped = toPart(r.part, r.screenSlug);
-            const list = partsByScreen.get(r.part.screenId);
-            if (list) list.push(mapped);
-            else partsByScreen.set(r.part.screenId, [mapped]);
+            add(partsByScreen, r.part.screenId, mapped);
+            if (mapped.kit) add(kitsBySite, mapped.siteSlug, mapped);
           }
           return rows.map(({ screen, site }) => ({
             site: { ...toSite(site), position: site.position },
@@ -341,6 +358,9 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               specs: screen.specs ?? null,
             },
             parts: partsByScreen.get(screen.id) ?? [],
+            kitsElsewhere: (kitsBySite.get(site.slug) ?? []).filter(
+              (p) => p.screenSlug !== screen.slug,
+            ),
           }));
         }),
       ),
@@ -478,6 +498,12 @@ export function createMemorySites(data: MemorySitesData): SitesProvider {
                 parts: data.parts
                   .filter(
                     (p) => p.siteSlug === s.slug && p.screenSlug === screen.slug && visible(p),
+                  )
+                  .map(strip),
+                kitsElsewhere: data.parts
+                  .filter(
+                    (p) =>
+                      p.siteSlug === s.slug && p.screenSlug !== screen.slug && p.kit && visible(p),
                   )
                   .map(strip),
               },
@@ -939,7 +965,7 @@ export function registerSiteTools(
               ...v.matches.map(matchLine),
             ]),
           ].join("\n")
-        : `No site part of type \`${type}\` yet. Use compare_components to compare ${typeLabel(type).toLowerCase()} components directly.`;
+        : `No site part of type \`${type}\` yet. Use compare_components to compare ${midSentence(typeLabel(type))} components directly.`;
       return ok(md, { type, parts: views }, provider.configured);
     }),
   );

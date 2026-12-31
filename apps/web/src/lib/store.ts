@@ -94,15 +94,32 @@ export function toast(message: string, tone: ToastTone = "default"): void {
   window.dispatchEvent(new CustomEvent("cc:toast", { detail: { message, tone } }));
 }
 
+/** Copying the old way, for where the clipboard is closed to pages: the browser inside some apps. */
+function copySelection(text: string): boolean {
+  const pressed = document.activeElement;
+  const box = document.createElement("textarea");
+  box.value = text;
+  box.readOnly = true;
+  box.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0";
+  // Next to the control that was pressed: behind an open dialog nothing can be selected.
+  (pressed?.parentElement ?? document.body).append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  if (pressed instanceof HTMLElement) pressed.focus({ preventScroll: true });
+  return ok;
+}
+
 export async function copyText(text: string, message = "Copied"): Promise<boolean> {
+  let ok = true;
   try {
     await navigator.clipboard.writeText(text);
-    toast(message, "ok");
-    return true;
   } catch {
-    toast("Couldn't copy. Select the text instead.");
-    return false;
+    ok = copySelection(text);
   }
+  if (ok) toast(message, "ok");
+  else toast("Couldn't copy. Select the text instead.");
+  return ok;
 }
 
 /** `/shortlist?items=a/b,c/d` for a set of preview ids. */

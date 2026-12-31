@@ -29,8 +29,6 @@ export const ICONS = {
   chevronRight: "m9 6 6 6-6 6",
   filter: "M3 5h18l-7 8v6l-4 2v-8L3 5Z",
   book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
-  sparkle:
-    "M12 3v4m0 10v4M3 12h4m10 0h4M6.3 6.3l2.8 2.8m5.8 5.8 2.8 2.8m0-11.4-2.8 2.8m-5.8 5.8-2.8 2.8",
   menu: "M4 7h16M4 12h16M4 17h16",
   trash: "M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3",
   terminal: "m5 7 5 5-5 5m8 0h6",

@@ -117,7 +117,7 @@ export function PartFacts({
         <div>
           <button
             type="button"
-            className={button("primary", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
+            className={button("primary", "md", "max-sm:min-h-11 touch:min-h-11")}
             data-tip="A prompt for Claude or Cursor with this part, what to install and the states to cover"
             onClick={onCopyPrompt}
           >
@@ -140,7 +140,7 @@ export function PartFacts({
               {proof.map((p) => (
                 <li key={p.label} data-tip={p.tip} className="inline-flex items-baseline gap-2">
                   <span className="text-fg-muted">{p.label}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-fg tabular-nums">
+                  <span className="inline-flex items-baseline gap-1 font-medium text-fg tabular-nums">
                     {p.pass !== undefined && (
                       <Icon
                         name={p.pass ? "check" : "x"}

@@ -2,67 +2,77 @@
 
 This kit has the copy, facts, assets and listing targets for getting Kesai (kesai.dev and the MCP server) into directories, registries, skills indexes and awesome-lists. Everything here is meant to be pasted as is. Before reusing a number, check it again on the live site; the "Facts" list says where each one comes from.
 
-## Facts (checked on the live site, 2026-12-08)
+## Facts (checked 2026-12-29)
 
-| Fact                  | Value                                                                                                                                                                                                      | Source                                     |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Libraries indexed     | 652 ("600+" in copy)                                                                                                                                                                                       | kesai.dev home                             |
-| Live previews         | 1,586                                                                                                                                                                                                      | kesai.dev home                             |
-| Component comparisons | 40 types                                                                                                                                                                                                   | kesai.dev home ("All 40 comparisons")      |
-| Button compare        | 64 libraries                                                                                                                                                                                               | kesai.dev/compare/button                   |
-| Date picker compare   | 33 libraries                                                                                                                                                                                               | kesai.dev/compare/date-picker              |
-| AI-UI tells           | 30 (28 measured on the rendered page, 2 judged on a screenshot)                                                                                                                                            | kesai.dev/design/tells                     |
-| MCP endpoint          | `https://mcp.kesai.dev/mcp`, Streamable HTTP, free Clerk OAuth 2.1 sign-in, no API key                                                                                                                     | README, kesai.dev/auth.md                  |
-| MCP tools             | search_components, compare_components, get_component_source, list_libraries, get_library, get_shortlist, get_site, find_components_like, find_references, get_design_playbook, check_design, send_feedback | kesai.dev/.well-known/mcp/server-card.json |
-| Licence               | MIT (indexed component code keeps its upstream licence)                                                                                                                                                    | LICENSE                                    |
+The counts come from the catalogue as this release shows it. Look at the live site before you quote one.
 
-Don't claim these until they ship: open-source product teardowns (PR #78), landing sections and `start_build` (PR #156). `/sites` (real product UI such as Grafana, GitLab and Plausible) is live and can be mentioned.
+| Fact                      | Value                                                                      | Source                        |
+| ------------------------- | -------------------------------------------------------------------------- | ----------------------------- |
+| Signs of AI slop          | 30 (28 measured on the rendered page, 2 judged on a screenshot)            | kesai.dev/design/tells        |
+| Checks on a finished page | 92                                                                         | kesai.dev/llms.txt            |
+| Products taken apart      | 15; only the parts a person has approved are public                        | kesai.dev/sites               |
+| Component comparisons     | 44 types                                                                   | kesai.dev/compare             |
+| Live previews             | 1,333 from 129 libraries                                                   | kesai.dev/about               |
+| Libraries listed          | 745 ("over 700" in copy)                                                   | kesai.dev/libraries           |
+| Date picker comparison    | 31 libraries                                                               | kesai.dev/compare/date-picker |
+| Button comparison         | 24 libraries                                                               | kesai.dev/compare/button      |
+| MCP endpoint              | `https://mcp.kesai.dev/mcp`, Streamable HTTP, no account or API key needed | kesai.dev/auth.md             |
+| MCP tools                 | 17, listed with one line each                                              | kesai.dev/docs/tools          |
+| Licence                   | MIT (components from other projects keep their own licence)                | LICENSE                       |
+
+Don't claim that pages built with Kesai look better: nobody has compared them blind yet. Don't quote a number of installable parts until they show on kesai.dev/sites.
 
 ## Copy
 
+The sentences come from [`docs/product-identity.md`](../product-identity.md), which also lists what to keep true.
+
 **Name:** Kesai
 
-**One-liner (≤60 chars):** Build UI with real components, not AI defaults
+**One-liner (≤60 chars):** Real product UI for your coding agent
 
-**Tagline (≤100 chars, also the MCP Registry description):** Build UI with real components: references, live library compare, install source, rendered-page audit
+**Tagline (≤100 chars, also the MCP Registry description):** Real product UI for your coding agent: screens to study, parts to install, checks on the result
 
 **Short description (≤200 chars):**
-Kesai gives coding agents real UI references and live, measured comparisons of components from 600+ open-source libraries, then audits the rendered page for the tells of AI-generated UI.
+Kesai gives Claude Code, Cursor and Codex real product UI: screens to study, component libraries to compare and a check for the AI look. Free MCP and skill.
 
 **Long description (~120 words):**
-Generated UI looks the same everywhere because agents design from memory. Kesai is a remote MCP server and website that makes the agent build UI end to end with real components. It starts from a brief and pulls real shipped screens as references. It commits to specs with a reason for each value. Then it compares and installs actual library components, with measured gzip size, the primitive each is built on (Radix UI, Base UI, React Aria, Ark UI), licence and install command. It renders every state, and finally `check_design` audits the rendered page for 30 tells of AI-generated UI and for drift from the specs. On kesai.dev you can compare the same component from 600+ libraries live, side by side (for example 64 button libraries and 33 date pickers). The MCP sign-in is free, with no API key.
+Coding agents design from memory, so their screens come out looking alike. Kesai gives them something real to work from. The agent studies screens from products people use every day, with measured type, spacing and colours. It installs working parts of those products, such as tables, filters, charts and calendars, with their licence and credit. For everything else it compares components from open-source libraries by size, primitive and licence. Then it checks the page it built for 30 signs of AI slop, accessibility basics and drift from its own specs. Kesai is free and open source, and works as an MCP server and as a skill. Neither the site nor the MCP server needs an account or an API key; a free sign-in raises the request limit.
 
-**How it differs** (for forms that ask): reference tools such as ThinkUI, and reference-plus-PR-gate tools such as Uizze, stop at inspiration or review. Kesai runs the whole loop and ends in real, installed library components, with source and credit, checked on the rendered page.
+**How it differs** (for forms that ask): screenshot libraries show an agent what good UI looks like and stop there. Kesai also hands over the code, with its licence, and checks the finished page.
 
 **Install lines:**
 
+- Any agent, as a prompt: `Read https://kesai.dev/llms.txt and set up Kesai for this project.`
+- Skill (any agent): `npx skills add saisharan221/kesai`
 - Claude Code: `claude mcp add --transport http kesai https://mcp.kesai.dev/mcp`
-- Claude Code plugin (skill + MCP): `/plugin marketplace add saisharan221/kesai` then `/plugin install kesai@kesai`
-- Agent skill (any agent): `npx skills add saisharan221/kesai`
+- Claude Code plugin (skill and MCP): `/plugin marketplace add saisharan221/kesai` then `/plugin install kesai@kesai`
 - Codex: `codex mcp add kesai --url https://mcp.kesai.dev/mcp`
-- Cursor / Windsurf / Claude Desktop: `{"mcpServers":{"kesai":{"type":"http","url":"https://mcp.kesai.dev/mcp"}}}`
+- Cursor: `{"mcpServers":{"kesai":{"url":"https://mcp.kesai.dev/mcp"}}}`
 - VS Code: `{"servers":{"kesai":{"type":"http","url":"https://mcp.kesai.dev/mcp"}}}`
+- Antigravity: `agy mcp add kesai https://mcp.kesai.dev/mcp`
+- Claude Desktop: Settings, Connectors, Add custom connector, then `https://mcp.kesai.dev/mcp`
 
-**Tags / categories:** mcp, remote-mcp, ui, design, design-systems, components, react, shadcn, tailwind, ai-slop, frontend, developer-tools, claude-code, cursor, agent-skills
+**Tags / categories:** mcp, remote-mcp, agent-skills, claude-code, cursor, codex, ui, design, ai-slop, components, react, shadcn, tailwind, frontend, developer-tools
 
-**Links:** site https://kesai.dev · MCP https://mcp.kesai.dev/mcp · repo https://github.com/saisharan221/kesai · tells https://kesai.dev/design/tells · auth https://kesai.dev/auth.md · server card https://kesai.dev/.well-known/mcp/server-card.json
+**Links:** site https://kesai.dev, how it works https://kesai.dev/design, the skill https://kesai.dev/skill, signs of AI slop https://kesai.dev/design/tells, MCP https://mcp.kesai.dev/mcp, repo https://github.com/saisharan221/kesai, sign-in for agents https://kesai.dev/auth.md, server card https://kesai.dev/.well-known/mcp/server-card.json
 
 **Attribution:** use `?ref=<place>` on every link we control, e.g. `https://kesai.dev/?ref=producthunt`, `?ref=hn`, `?ref=glama`, `?ref=awesome-mcp`. PostHog records `ref` like a UTM param.
 
 ## Assets
 
-Real screenshots of kesai.dev, dark theme, 1440×900 at 2×, WebP, taken 2026-12-08 (`screenshots/`):
+Real screenshots of kesai.dev, dark theme, 1440 wide at 2×, WebP, taken 2026-12-29 and 30 (`screenshots/`):
 
-| File                            | Use                                                                     |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| `home.webp`                     | Product Hunt gallery #1, directory hero                                 |
-| `compare-date-picker.webp`      | Shows the live side-by-side compare                                     |
-| `compare-button.webp`           | Second compare example                                                  |
-| `design-tells.webp`             | "AI slop" lists: AI default vs fix                                      |
-| `design-workflow.webp`          | MCP / agent directories                                                 |
-| `../../.claude-plugin/icon.png` | 512×512 icon (the favicon mark) for directories that need a square logo |
+| File                            | Use                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `home.webp`                     | Product Hunt gallery #1, directory hero                                                      |
+| `design-workflow.webp`          | One prompt, from the product it studied to the finished dashboard: MCP and agent directories |
+| `skill.webp`                    | A page built with the skill, running: skill directories                                      |
+| `design-tells.webp`             | The 30 signs of AI slop, drawn next to their fixes: "AI slop" lists                          |
+| `compare-calendar.webp`         | The live side-by-side comparison                                                             |
+| `compare-data-table.webp`       | A second comparison                                                                          |
+| `../../.claude-plugin/icon.png` | 512×512 icon (the favicon mark) for directories that need a square logo                      |
 
-There are also `docs/assets/hero-*.webp` and `compare-*.webp` (light and dark) for the README. Don't make AI-template marketing visuals. For video, use a plain screen recording of `/compare/date-picker` (toggle phone/dark), then `/design/tells`.
+`docs/assets/hero-*.webp` and `compare-*.webp` (light and dark) are the ones in the README. Don't make marketing visuals from an AI template. For video, record the screen: a working part on the homepage, then `/design`, then `/design/tells`.
 
 ## Listings, ranked by expected reach
 

@@ -9,7 +9,8 @@ interface ToastItem {
   leaving?: boolean;
 }
 
-/** One quiet toast stack, bottom centre. Polite live region so screen readers hear it. */
+/** One quiet toast stack, bottom centre, above what else floats there (`--dock`, app.css). Polite
+ *  live region so screen readers hear it. */
 export function Toaster() {
   const [items, setItems] = useState<ToastItem[]>([]);
   useEffect(() => {
@@ -44,7 +45,7 @@ export function Toaster() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-6 z-[80] flex flex-col items-center gap-2"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(1.5rem+var(--dock,0px))] z-[80] flex flex-col items-center gap-2"
     >
       {items.map((t) => (
         <div

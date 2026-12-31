@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "popover"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/weekly-schedule.json",
+  "registryUrl": "https://kesai.dev/r/calcom/weekly-schedule.json",
   "registryPath": "r/calcom/weekly-schedule.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/weekly-schedule.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/weekly-schedule.json",
   "files": [
     "components/calcom-weekly-schedule.tsx",
     "tests/weekly-schedule.kesai.spec.ts"

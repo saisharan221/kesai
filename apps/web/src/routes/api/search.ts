@@ -12,7 +12,13 @@ export const Route = createFileRoute("/api/search")({
           return rateLimitedResponse("Rate limit exceeded. Retry in 60 seconds.");
         }
         const q = (new URL(request.url).searchParams.get("q") ?? "").trim().slice(0, 64);
-        const results = q ? await searchCatalog(q) : [];
+        const results = q ? await searchCatalog(q).catch(() => null) : [];
+        if (!results) {
+          return Response.json(
+            { error: "Search can't be read right now. Retry in 60 seconds." },
+            { status: 503, headers: { "retry-after": "60", "cache-control": "no-store" } },
+          );
+        }
         return Response.json(
           { q, results },
           {

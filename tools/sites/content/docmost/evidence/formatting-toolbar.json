@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "editor.formatting-toolbar.default.light.webp",
       "box": {
-        "x": 0.2511,
-        "y": 0.4322,
-        "w": 0.3161,
-        "h": 0.0667
+        "x": 0.2595,
+        "y": 0.4455,
+        "w": 0.2994,
+        "h": 0.04
       },
       "rect": {
         "x": 373.640625,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "editor.formatting-toolbar.default.dark.webp",
       "box": {
-        "x": 0.2511,
-        "y": 0.4322,
-        "w": 0.3161,
-        "h": 0.0667
+        "x": 0.2595,
+        "y": 0.4455,
+        "w": 0.2994,
+        "h": 0.04
       },
       "rect": {
         "x": 373.640625,
@@ -76,10 +76,10 @@
       "variant": "light",
       "file": "editor.formatting-toolbar.hover.light.webp",
       "box": {
-        "x": 0.2511,
-        "y": 0.4322,
-        "w": 0.3161,
-        "h": 0.0667
+        "x": 0.2595,
+        "y": 0.4455,
+        "w": 0.2994,
+        "h": 0.04
       },
       "rect": {
         "x": 373.640625,
@@ -100,10 +100,10 @@
       "variant": "dark",
       "file": "editor.formatting-toolbar.hover.dark.webp",
       "box": {
-        "x": 0.2511,
-        "y": 0.4322,
-        "w": 0.3161,
-        "h": 0.0667
+        "x": 0.2595,
+        "y": 0.4455,
+        "w": 0.2994,
+        "h": 0.04
       },
       "rect": {
         "x": 373.640625,
@@ -265,20 +265,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0405,
-          "y": 0.2587,
-          "w": 0.9199,
-          "h": 0.4909
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9897
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0405,
-          "y": 0.2587,
-          "w": 0.9199,
-          "h": 0.4909
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9897
         },
         "variant": "dark"
       }

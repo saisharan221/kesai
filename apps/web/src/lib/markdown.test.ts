@@ -50,6 +50,9 @@ describe("docs and changelog content", () => {
       { id: "check-it-works", title: "Check it works" },
       { id: "401-errors", title: "401 errors" },
     ]);
+    expect(
+      outline("## One\n\n```markdown\n## In the code\n```\n\n## Two").map((e) => e.id),
+    ).toEqual(["one", "two"]);
   });
 
   it("has unique slugs and ids, newest changelog entry first", () => {
@@ -62,11 +65,24 @@ describe("docs and changelog content", () => {
     for (const e of CHANGELOG) expect(e.id.startsWith(e.date)).toBe(true);
   });
 
+  it("offers product parts in the quickstart only once some can be installed", () => {
+    const quickstart = DOC_PAGES.find((p) => p.slug === "quickstart");
+    const body = (parts: number) =>
+      quickstart?.body({
+        mcpUrl: "https://mcp.kesai.dev/mcp",
+        siteUrl: "https://kesai.dev",
+        parts,
+      }) ?? "";
+    expect(body(0)).toContain("find_references");
+    expect(body(0)).not.toContain("get_build_kit");
+    expect(body(12)).toContain("get_build_kit");
+  });
+
   it("documents every client the brief names", () => {
     for (const slug of ["claude-code", "cursor", "antigravity", "kiro", "opencode"]) {
       const page = DOC_PAGES.find((p) => p.slug === slug);
       expect(
-        page?.body({ mcpUrl: "https://mcp.kesai.dev/mcp", siteUrl: "https://kesai.dev" }),
+        page?.body({ mcpUrl: "https://mcp.kesai.dev/mcp", siteUrl: "https://kesai.dev", parts: 0 }),
       ).toContain("https://mcp.kesai.dev/mcp");
     }
   });

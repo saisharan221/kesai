@@ -25,6 +25,7 @@ import {
 } from "./lib/http-policy.ts";
 import { canonicalRequestRedirectUrl } from "./lib/https-redirect.ts";
 import { site } from "./lib/site.ts";
+import { OPEN_PARTS } from "./parts.gen.ts";
 
 const EDGE_BUILD_ID = typeof __KESAI_BUILD_ID__ === "string" ? __KESAI_BUILD_ID__ : "dev";
 
@@ -125,6 +126,8 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
         siteUrl: site.SITE_URL,
         mcpUrl: site.MCP_URL,
         clerkIssuer,
+        githubRepo: site.GITHUB_REPO,
+        parts: OPEN_PARTS,
         mcpAuthRequired,
       },
       isSearchRateLimited: async (req) => {
@@ -142,6 +145,11 @@ const edgeMiddleware = createMiddleware({ type: "request" }).server(
       blogMarkdown: async (path) => {
         const { getBlogMarkdown } = await import("./lib/wordpress.server.ts");
         return getBlogMarkdown(path);
+      },
+      // The same header on a comparison, library, component or teardown returns its data.
+      pageMarkdown: async (path) => {
+        const { pageMarkdown } = await import("./lib/page-markdown.server.ts");
+        return pageMarkdown(path, { siteUrl: site.SITE_URL, mcpUrl: site.MCP_URL });
       },
     });
     if (discovery) {

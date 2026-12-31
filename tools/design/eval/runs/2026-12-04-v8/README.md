@@ -10,10 +10,11 @@ One With Kesai build, used to test playbook v3.5. It isn't part of any blind vot
 
 `kesai/dashboard-soft.html` is the agent's file as written.
 
-## On /design: one build, any palette
+## One build, any palette
 
-`apps/web/public/media/design/builds/palette/dashboard.html` is this build, changed by us in exactly
-four ways:
+Until 29 December 2026, kesai.dev/design showed this build in five palettes
+(`apps/web/public/media/design/builds/palette/dashboard.html` in the history), changed by us in
+exactly four ways:
 
 1. **Fonts:** inlined, as for every live build.
 2. **Colours:** every colour value, plus the few hard-coded blues in its markup and scripts, moved

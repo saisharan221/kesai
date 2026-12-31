@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/prompt-dialog.json",
+  "registryUrl": "https://kesai.dev/r/medusa/prompt-dialog.json",
   "registryPath": "r/medusa/prompt-dialog.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/prompt-dialog.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/prompt-dialog.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-prompt.tsx",

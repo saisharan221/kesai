@@ -1,3 +1,5 @@
+import { contrastRatio } from "@cc/core/sites";
+
 /**
  * Icon discovery from homepage HTML: apple-touch-icon (largest first), then rel=icon
  * (largest first), then /favicon.ico. Pure; no network.
@@ -42,3 +44,28 @@ export function isSvgWithText(buf: Uint8Array): boolean {
  */
 export const LOGO_DIR = "logos/128";
 export const logoKey = (slug: string) => `${LOGO_DIR}/${slug}.png`;
+
+/** The tile the site draws behind a mark (`--surface-2`) in the dark theme and in the light one. */
+const TILE = { dark: "#1c1e23", light: "#eef0f4" };
+
+/**
+ * "black" for a mark drawn on nothing that can't be seen on the dark theme's tile, "white" for one
+ * that can't on the light theme's, from its pixels (RGBA).
+ */
+export function vanishingMark(rgba: Uint8Array): "black" | "white" | null {
+  let clear = 0;
+  let drawn = 0;
+  const seen = { dark: 0, light: 0 };
+  for (let i = 0; i < rgba.length; i += 4) {
+    const [r = 0, g = 0, b = 0, a = 0] = rgba.subarray(i, i + 4);
+    if (a < 26) clear++;
+    if (a < 128) continue;
+    drawn++;
+    const colour = `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+    if (contrastRatio(colour, TILE.dark) >= 2) seen.dark++;
+    if (contrastRatio(colour, TILE.light) >= 1.5) seen.light++;
+  }
+  if (!drawn || clear < rgba.length / 4 / 4) return null;
+  if (seen.dark < drawn * 0.15) return "black";
+  return seen.light < drawn * 0.15 ? "white" : null;
+}

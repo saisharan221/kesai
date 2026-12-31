@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Kesai — searchable directory, live side-by-side preview platform, and MCP server for open-source UI component libraries.",
+  "description": "Kesai: real product UI your coding agent can build with. The website, the live component comparisons and the MCP server.",
   "homepage": "https://kesai.dev",
   "repository": {
     "type": "git",
@@ -30,7 +30,6 @@
       "@fontsource-variable/manrope": "^5.3.0",
       "@modelcontextprotocol/sdk": "^1.32.2",
       "@posthog/mcp": "^1.14.0",
-      "@posthog/react": "^1.11.3",
       "@tailwindcss/vite": "^4.3.5",
       "@tanstack/react-router": "^1.170.46",
       "@tanstack/react-start": "^1.170.0",

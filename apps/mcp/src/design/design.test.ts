@@ -501,6 +501,14 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
   });
 
+  test("the words in a marked reproduction aren't the page's own", () => {
+    // Real Chromium: a file shown as it is ("Supercharge, seamless…", "John Doe", a <code> in it),
+    // and one hype word in the page's own line above it.
+    const { text } = JSON.parse(audit("reproduction-copy", "desktop"));
+    expect(text.hype).toEqual(["effortless"]);
+    expect(text.fake).toEqual([]);
+  });
+
   test("a specimen on a mat is shown whole without counting as letterboxed (audit/10)", () => {
     const marked = checkDesign({ audits: [audit("specimen-marked", "desktop")], verbose: true });
     const unmarked = checkDesign({
@@ -541,6 +549,101 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     const zero = checkDesign({ audits: [a], review: "page", exceptions: [] });
     if (zero.verdict === "incomplete")
       expect(renderCheckResult(zero).split("\n")[0]).toContain("but missing: Phone audit");
+  });
+
+  test("a tooltip waiting for its hover isn't what its link is read on", () => {
+    // Real Chromium: two grey links on white. One has a dark, faded-out [data-tip] tooltip; the
+    // other really is covered by its ::after.
+    const { contrast } = JSON.parse(audit("tooltip-hidden", "desktop"));
+    expect(contrast.worst.map((w: { t: string }) => w.t)).toEqual(["Covered"]);
+  });
+
+  test("what is only read out has no box to run out of, and a row of buttons isn't a row of cards", () => {
+    // Real Chromium: a list in words inside .sr-only, a 60px line holding 97px of text, and four
+    // 180×52 pills with an icon each.
+    const { layout, grids } = JSON.parse(audit("visually-hidden", "desktop"));
+    expect(layout.overflowTextExamples).toEqual(["p.narrow [40,109 60×24] content 97px in 60px"]);
+    expect(grids).toEqual([]);
+  });
+
+  test("a name stretched over its line is as big to press as the line", () => {
+    // Real Chromium: four 20px names in 56px lines. Two cover their line with an ::after, one has
+    // an ::after that presses fall through, one has none. Below them a drawing marked
+    // data-kesai-ignore, where one sheet lies on the words of another.
+    const { targets, clip } = JSON.parse(audit("stretched-names", "phone"));
+    expect(targets.examples44).toEqual([
+      '78×20 button "Only a ring"',
+      '99×20 button "Only its name"',
+    ]);
+    expect(clip.chartCollide).toBe(0);
+  });
+
+  test("a focus ring can stand around the row or the card a control stands for, or on its name", () => {
+    // Real Chromium, nine controls with no outline of their own. Two are alone in a row that gets the
+    // ring, one draws it with an ::after laid over its card, and a question has it around the sign
+    // beside it, a ::before of its <details>. One has it on the name inside it, and a checkbox on the
+    // switch drawn next to it. Two share a row, so its ring doesn't say which of them is meant, and
+    // the last one only shows a tip.
+    const { focus } = JSON.parse(audit("focus-rows", "desktop"));
+    expect(focus.tested).toBe(9);
+    expect(focus.examples).toEqual([
+      'button "Canyon"',
+      'button "Delete Canyon"',
+      'button "Move up"',
+    ]);
+  });
+
+  test("a rule inside a rule belongs to the one around it, not to the whole page", () => {
+    // Real Chromium, a stylesheet with nesting. Three controls have a ring in a nested
+    // &:focus-visible, one of them only after a transition, and "Cancel" has none. The line of news
+    // that runs on by itself stands still under a nested prefers-reduced-motion.
+    const { focus, visuals } = JSON.parse(audit("nested-css", "desktop"));
+    expect(focus).toMatchObject({ tested: 4, none: 1, examples: ['button "Cancel"'] });
+    expect(visuals).toMatchObject({ marqueeTracks: 1, reducedMotionSafe: true });
+  });
+
+  test("names, rows and empty states are read the way somebody using the page meets them", () => {
+    // Real Chromium. Buttons: one named by a heading, one by its picture's alt, one by its svg's
+    // title, one by nothing, a chip with a count, and two below the fold in a section with
+    // content-visibility: auto, whose text the browser hands out only once it has painted it. Links:
+    // a card, and a sentence on two lines.
+    const { buttons, read } = JSON.parse(audit("list-names", "desktop"));
+    expect(buttons.unnamed).toBe(1);
+    expect(buttons.long).toEqual(["Click here to get started with importing your contacts"]);
+    // Counts in a sidebar, keys in a menu and a button at the end of its line aren't values; the
+    // two facts are, far from their labels.
+    expect(read.labelGap).toMatchObject({ rows: 2, wide: 2 });
+    expect(read.labelGap.examples.join(" ")).toMatch(/after "Licence".*after "Author"/);
+    // Faint rows behind an empty state show what will be there. A member in the list is one.
+    expect(read.emptyClaims).toEqual({ n: 1, examples: ['p "No members yet." beside 1 items'] });
+  });
+
+  test("a toolbar pinned under a pinned header is anchored to the edge, as the header is", () => {
+    // Real Chromium: a header at the top, a toolbar under it and a bar halfway down the screen, all
+    // pinned, over a long list. Only what passes under the last one stays covered.
+    const { overlap } = JSON.parse(audit("pinned-bars", "desktop"));
+    expect(overlap.floatingBars).toBe(1);
+    expect(overlap.textExamples.length).toBeGreaterThan(0);
+    for (const e of overlap.textExamples) expect(e).toContain("covered by div.float");
+  });
+
+  test("a heading in a row or column of its own is followed by what stands after or beside it", () => {
+    // Real Chromium: three headings in a wrapper with their content outside it, one under a picture,
+    // one alone in its card and one in the last row of the page.
+    const { headings } = JSON.parse(audit("heading-rows", "desktop")).quality;
+    expect(headings).toEqual({
+      widows: 0,
+      orphans: 2,
+      examples: ['nothing after h3 "Alone in its card"', 'nothing after h2 "Last on the page"'],
+    });
+  });
+
+  test("a heading hidden from sight alone is a level in the outline, one hidden from everybody isn't", () => {
+    // Real Chromium: h1, an sr-only h2 and two h3 cards; then h2, an aria-hidden sr-only h3 and an h4.
+    const { headings } = JSON.parse(audit("heading-levels", "desktop"));
+    expect(headings.skipped).toBe(1);
+    expect(headings.examples).toHaveLength(1);
+    expect(headings.examples[0]).toEndWith("skipped H2→H4");
   });
 
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
@@ -1395,7 +1498,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(CHECK_COUNT).toBe(92);
     expect(CHECK_IDS.length).toBe(92);
     expect(AUDIT_VERSION).toBe("kesai-audit/14");
-    expect(PLAYBOOK_VERSION).toBe("2026-12-08.v3.13");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-29.v3.14");
     expect(TELLS.length).toBe(30);
     expect(CHECK_IDS).toContain("visual-appeal");
   });
@@ -1749,8 +1852,8 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     // 1. Audit script counts each accented span within a heading (not just once per heading)
     expect(AUDIT_SCRIPT).toContain("accentWord += accSpans.length");
     // And checks marquee reduced-motion strictly against the animated element (not a non-animated wrapper)
-    expect(AUDIT_SCRIPT).toContain("if (el.matches(u.selectorText)) cov.add(el)");
-    expect(AUDIT_SCRIPT).not.toContain("mr0.matches(u.selectorText)");
+    expect(AUDIT_SCRIPT).toContain("if (el.matches(sels.join())) cov.add(el)");
+    expect(AUDIT_SCRIPT).not.toContain("mr0.matches(");
 
     // 2. Two accented words in one website headline trigger gradient-text warn
     const twoAccentsAudit = makeAudit((a) => {

@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/medusa/order-timeline.json",
+  "registryUrl": "https://kesai.dev/r/medusa/order-timeline.json",
   "registryPath": "r/medusa/order-timeline.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/order-timeline.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/medusa/order-timeline.json",
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-order-timeline.tsx",

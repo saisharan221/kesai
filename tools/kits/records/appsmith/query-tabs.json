@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/query-tabs.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/query-tabs.json",
   "registryPath": "r/appsmith/query-tabs.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/query-tabs.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/query-tabs.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-query-tabs.tsx",

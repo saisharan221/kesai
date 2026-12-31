@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "projects-switch.project-switcher.default.light.webp",
       "box": {
-        "x": 0.3884,
-        "y": 0.0326,
-        "w": 0.2833,
-        "h": 0.3135
+        "x": 0.3968,
+        "y": 0.0459,
+        "w": 0.2667,
+        "h": 0.2868
       },
       "rect": {
         "x": 571.3333129882812,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "projects-switch.project-switcher.default.dark.webp",
       "box": {
-        "x": 0.3884,
-        "y": 0.0326,
-        "w": 0.2833,
-        "h": 0.3135
+        "x": 0.3968,
+        "y": 0.0459,
+        "w": 0.2667,
+        "h": 0.2868
       },
       "rect": {
         "x": 571.3333129882812,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "projects-switch.project-switcher.default.phone.webp",
       "box": {
-        "x": 0,
-        "y": 0.035,
-        "w": 1,
-        "h": 0.3343
+        "x": 0.0205,
+        "y": 0.0492,
+        "w": 0.9795,
+        "h": 0.3058
       },
       "rect": {
         "x": 8,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "projects-switch.project-switcher.filled.light.webp",
       "box": {
-        "x": 0.3884,
-        "y": 0.0326,
-        "w": 0.2833,
-        "h": 0.2074
+        "x": 0.3968,
+        "y": 0.0459,
+        "w": 0.2667,
+        "h": 0.1808
       },
       "rect": {
         "x": 571.3333129882812,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "projects-switch.project-switcher.filled.dark.webp",
       "box": {
-        "x": 0.3884,
-        "y": 0.0326,
-        "w": 0.2833,
-        "h": 0.2074
+        "x": 0.3968,
+        "y": 0.0459,
+        "w": 0.2667,
+        "h": 0.1808
       },
       "rect": {
         "x": 571.3333129882812,
@@ -284,20 +284,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0443,
-          "y": 0.0632,
-          "w": 0.9114,
-          "h": 0.874
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0443,
-          "y": 0.0632,
-          "w": 0.9114,
-          "h": 0.874
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
         },
         "variant": "dark"
       }

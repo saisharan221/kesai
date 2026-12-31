@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "card"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/comment-thread.json",
+  "registryUrl": "https://kesai.dev/r/docmost/comment-thread.json",
   "registryPath": "r/docmost/comment-thread.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/comment-thread.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/comment-thread.json",
   "files": [
     "components/docmost-comment-thread.tsx",
     "tests/docmost-comment-thread.kesai.spec.ts"

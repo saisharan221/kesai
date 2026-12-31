@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fetchChromeSummary } from "../../lib/catalog.functions.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
 
@@ -13,6 +13,8 @@ const SECTIONS = [
   { id: "corrections", title: "Corrections and opt-out" },
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
+const TITLE = "How previews are made";
+const DESCRIPTION = `How ${site.SITE_NAME} lists libraries, builds live previews from source, measures facts, orders entries and handles licences.`;
 
 export const Route = createFileRoute("/about/methodology")({
   loader: () => fetchChromeSummary(),
@@ -20,17 +22,23 @@ export const Route = createFileRoute("/about/methodology")({
     ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "Methodology",
-      description: `How ${site.SITE_NAME} lists libraries, builds live previews from source, measures facts, orders entries and handles licences.`,
+      title: TITLE,
+      description: DESCRIPTION,
       path: "/about/methodology",
     }),
     scripts: [
-      jsonLdScript(
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "TechArticle",
+          name: TITLE,
+          path: "/about/methodology",
+          description: DESCRIPTION,
+        }),
         breadcrumbJsonLd(site.SITE_URL, [
           { name: "About", path: "/about" },
-          { name: "Methodology", path: "/about/methodology" },
+          { name: TITLE, path: "/about/methodology" },
         ]),
-      ),
+      ]),
     ],
   }),
   component: MethodologyPage,
@@ -69,10 +77,7 @@ function MethodologyPage() {
       </nav>
 
       <article className="max-w-[42rem] text-base leading-relaxed text-fg-muted">
-        <p className="meta-label">Methodology</p>
-        <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-fg">
-          How it works
-        </h1>
+        <h1 className="section-title text-fg">How previews are made</h1>
         <p className="mt-6 text-lg text-fg">
           Every preview on {site.SITE_NAME} is built from a library's published code and checked by
           a machine before it's shown. Nothing is hand-ranked.
@@ -130,19 +135,19 @@ function MethodologyPage() {
             Passing previews get light, dark and phone thumbnails, and are served from a separate
             origin inside sandboxed frames, so one library's CSS can never affect another.
           </li>
+          <li>
+            A preview that runs but shows almost nothing, such as a menu with no content in it,
+            stays out of our lists and comparisons until a new build shows more. Icons, and
+            components filed under the wrong type, stay out of comparisons too.
+          </li>
         </ol>
         {data.previewCount > 0 && (
           <p className="mt-4">
-            Today:{" "}
-            <span className="text-fg tabular-nums">{data.previewCount.toLocaleString("en")}</span>{" "}
-            passing previews from{" "}
-            <span className="text-fg tabular-nums">
-              {data.previewLibraryCount.toLocaleString("en")}
-            </span>{" "}
+            Today: {data.previewCount.toLocaleString("en")} passing previews from{" "}
+            {data.previewLibraryCount.toLocaleString("en")}{" "}
             {data.previewLibraryCount === 1 ? "library" : "libraries"} (of{" "}
-            <span className="text-fg tabular-nums">{data.libraryCount.toLocaleString("en")}</span>{" "}
-            indexed), on <span className="text-fg tabular-nums">{data.compareSetCount}</span>{" "}
-            compare pages.
+            {data.libraryCount.toLocaleString("en")} indexed), on {data.compareSetCount} compare
+            pages.
           </p>
         )}
 
@@ -161,10 +166,12 @@ function MethodologyPage() {
           How entries are ordered
         </h2>
         <p>
-          Featured libraries first, then by ranking score, then alphabetically. The ranking score
-          combines the shadcn index ranking, GitHub stars (logarithmic), the number of items, and
-          recent activity, with a penalty for archived repositories. Featuring is a curation list
-          that is never paid for. We never rank by taste.
+          Featured libraries first, then by ranking score, then alphabetically. Libraries we can
+          only picture in light come after those, and retro and novelty styles last. The ranking
+          score combines the shadcn index ranking, GitHub stars (logarithmic), the number of items,
+          and recent activity, with a penalty for archived repositories. Featuring is a curation
+          list that is never paid for. We never rank by taste. The pictures on the overview pages
+          are picked by hand, but they don't change the order inside a comparison.
         </p>
 
         <h2 id="licences" className={h2}>

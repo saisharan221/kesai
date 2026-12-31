@@ -193,8 +193,9 @@ export async function capture(
       const size = viewportSize(viewport);
       const page = await browser.newPage({
         viewport: size,
-        // Phones are touch screens: a coarse pointer, so `pointer: coarse` sizes are measured.
-        hasTouch: size.width <= 480,
+        // Up to 768px the check asks for touch sizes, so it looks at a touch screen: a coarse pointer,
+        // and with it what a page does for `pointer: coarse`.
+        hasTouch: size.width <= 768,
         colorScheme: theme,
         reducedMotion: reducedMotion ? "reduce" : "no-preference",
       });

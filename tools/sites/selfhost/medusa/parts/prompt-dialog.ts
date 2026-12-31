@@ -39,7 +39,7 @@ const spec: PartSpec = {
   route: `/products/${productId()}`,
   ready: GENERAL,
   open: openWithKeyboard,
-  pad: 16,
+  pad: 0,
   selector: () => DIALOG,
   states: [
     {

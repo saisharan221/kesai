@@ -1,0 +1,423 @@
+/* The examples on the first screen (components/home/examples): a row to pick one, the app's window,
+   the agent at work on it, and the one timeline all of them are built on. The apps have their own
+   colours, in their own files. Laid out by the room they get, not by the window. */
+
+.ex-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.ex-tab {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+@media (pointer: coarse), (max-width: 47.99rem) {
+  .ex-tab {
+    height: 2.75rem;
+  }
+}
+.ex-tab:hover {
+  color: var(--fg);
+}
+.ex-tab[aria-selected="true"] {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+.ex-frame {
+  position: relative;
+  container-type: inline-size;
+  border-radius: 22px;
+  box-shadow:
+    0 24px 64px oklch(0.05 0.03 268 / 0.7),
+    0 64px 120px -24px oklch(0.04 0.02 268 / 0.9);
+}
+:root[data-theme="light"] .ex-frame {
+  box-shadow:
+    0 0 0 1px oklch(0.4 0.08 262 / 0.1),
+    0 20px 40px -24px oklch(0.4 0.12 262 / 0.19),
+    0 40px 72px -36px oklch(0.4 0.12 262 / 0.19),
+    0 64px 112px -48px oklch(0.4 0.12 262 / 0.19);
+}
+.ex-app {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+}
+.ex-app :is(ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* In a list to choose from, the name is the button, and all of the line answers to it. */
+.ex-app :is(.dk-order, .sk-sailing) button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+.ex-app :is(.dk-order, .sk-sailing):has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@container (min-width: 44rem) {
+  .ex-app {
+    height: 45rem;
+  }
+}
+/* Room for the agent beside the app's own name, on the smallest phones. */
+@container (max-width: 19rem) {
+  .ex-app :is(.dk-brand, .sk-brand) {
+    gap: 0.375rem;
+    margin-left: -0.25rem;
+    font-size: 0.9375rem;
+  }
+}
+.ex-missing {
+  display: grid;
+  min-height: 20rem;
+  place-items: start center;
+  padding: 7rem 2rem 2rem;
+  color: var(--fg-muted);
+  font-size: var(--text-ui);
+  text-align: center;
+}
+/* ---------- The agent ---------- */
+/* A capsule on top of the screen: what the agent is doing, and at the end, a way to see it again. */
+.ex-agent {
+  --w-done: 10.875rem;
+  position: absolute;
+  z-index: 2;
+  top: 0.375rem;
+  right: 0.375rem;
+  display: flex;
+  width: var(--w-done);
+  height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  background: oklch(0.11 0.01 268);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.12),
+    0 12px 32px -8px oklch(0.05 0.02 268 / 0.8);
+  color: oklch(0.97 0.004 268);
+  font-weight: 500;
+}
+.ex-mark {
+  position: absolute;
+  left: 1rem;
+  display: flex;
+  gap: 2px;
+}
+.ex-mark b {
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.ex-mark b + b {
+  background: oklch(0.615 0.205 265);
+}
+.ex-says {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.ex-say {
+  position: absolute;
+  inset: 0 auto 0 2.625rem;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+.ex-say:not([data-step="done"]) {
+  visibility: hidden;
+}
+.ex-studied {
+  display: inline-flex;
+  gap: 0.3125rem;
+}
+.ex-studied img {
+  border-radius: 6px;
+}
+.ex-again {
+  position: absolute;
+  right: 0.375rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 999px;
+  color: oklch(0.8 0.01 268);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.ex-again:hover {
+  background: oklch(1 0 0 / 0.1);
+  color: oklch(0.99 0 0);
+}
+@container (min-width: 44rem) {
+  .ex-agent {
+    top: 0.625rem;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- The build ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ex-app {
+    /* A spring that settles without wobbling. */
+    --spring: linear(
+      0,
+      0.023,
+      0.083,
+      0.166,
+      0.261,
+      0.362,
+      0.462,
+      0.557,
+      0.644,
+      0.722,
+      0.79,
+      0.848,
+      0.895,
+      0.934,
+      0.965,
+      0.988,
+      1.005,
+      1.017,
+      1.025,
+      1.029,
+      1.031,
+      1.031,
+      1.03,
+      1.028,
+      1.025,
+      1.022,
+      1.018,
+      1.015,
+      1.012,
+      1.01,
+      1.008,
+      1.006,
+      1
+    );
+    --study: 1450ms;
+    --add-1: 3050ms;
+    --add-2: 4150ms;
+    --add-3: 4900ms;
+    --check: 5850ms;
+    --done: 7350ms;
+  }
+  .ex-app[data-building] .ex-part {
+    --at: calc(var(--add-1) + 60ms);
+    /* A part is set down on the screen from above: it comes from in front of it, and settles. */
+    animation:
+      ex-land 900ms var(--spring) var(--at) backwards,
+      ex-show 260ms ease-out var(--at) backwards;
+  }
+  .ex-app[data-building] .ex-part[data-lands="2"] {
+    --at: calc(var(--add-2) + 60ms);
+  }
+  .ex-app[data-building] .ex-part[data-lands="3"] {
+    --at: calc(var(--add-3) + 60ms);
+  }
+  .ex-app[data-building] .ex-part li {
+    animation: ex-rise 480ms var(--ease-out) calc(var(--at) + var(--i) * 45ms) backwards;
+  }
+
+  /* The agent's steps, one after the other in the same place. */
+  .ex-app[data-building] .ex-agent {
+    animation: ex-agent 7750ms var(--ease-hero) backwards;
+  }
+  .ex-app[data-building] .ex-mark b {
+    animation: ex-work 440ms ease-in-out 17 alternate;
+  }
+  .ex-app[data-building] .ex-mark b + b {
+    animation-delay: -440ms;
+  }
+  .ex-app[data-building] .ex-say {
+    visibility: visible;
+    animation:
+      ex-say-in 300ms var(--ease-out) calc(var(--from) + 130ms) backwards,
+      ex-say-out 160ms ease-in var(--to) forwards;
+  }
+  .ex-app[data-building] [data-step="ask"] {
+    --from: 0ms;
+    --to: var(--study);
+  }
+  .ex-app[data-building] [data-step="study"] {
+    --from: var(--study);
+    --to: var(--add-1);
+  }
+  .ex-app[data-building] [data-step="add-1"] {
+    --from: var(--add-1);
+    --to: var(--add-2);
+  }
+  .ex-app[data-building] [data-step="add-2"] {
+    --from: var(--add-2);
+    --to: var(--add-3);
+  }
+  .ex-app[data-building] [data-step="add-3"] {
+    --from: var(--add-3);
+    --to: var(--check);
+  }
+  .ex-app[data-building] [data-step="check"] {
+    --from: var(--check);
+    --to: var(--done);
+  }
+  .ex-app[data-building] [data-step="done"] {
+    --from: var(--done);
+    animation: ex-say-in 300ms var(--ease-out) calc(var(--from) + 60ms) backwards;
+  }
+  .ex-app[data-building] .ex-typed {
+    animation: ex-type 860ms steps(var(--letters)) 160ms backwards;
+  }
+  .ex-app[data-building] .ex-studied img {
+    animation: ex-pop 460ms var(--spring) calc(var(--study) + 260ms) backwards;
+  }
+  .ex-app[data-building] .ex-studied img:nth-child(2) {
+    animation-delay: calc(var(--study) + 700ms);
+  }
+  .ex-app[data-building] .ex-studied img:nth-child(3) {
+    animation-delay: calc(var(--study) + 1100ms);
+  }
+  /* It has studied, and nobody can see the rest yet. */
+  .ex-app[data-wait="on"] * {
+    /* biome-ignore lint/complexity/noImportantStyles: beats every step of this timeline. */
+    animation-play-state: paused !important;
+  }
+  .ex-app[data-wait="on"] .ex-mark b {
+    animation: none;
+  }
+  .ex-app[data-wait="over"] .ex-mark b {
+    animation-iteration-count: 10;
+  }
+  .ex-app[data-building] .ex-again {
+    animation: ex-pop 460ms var(--spring) calc(var(--done) + 200ms) backwards;
+  }
+}
+@keyframes ex-land {
+  from {
+    transform: perspective(1300px) translate3d(0, var(--from-y, -26px), 190px)
+      rotateX(var(--from-tilt, -16deg));
+  }
+  to {
+    transform: perspective(1300px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+@keyframes ex-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ex-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes ex-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ex-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes ex-work {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.45);
+  }
+}
+@keyframes ex-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ex-say-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes ex-say-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+/* Its width follows what it says (example.ts). */
+@keyframes ex-agent {
+  0%,
+  18.7% {
+    width: var(--w0);
+  }
+  23.6%,
+  39.4% {
+    width: var(--w1);
+  }
+  44.3%,
+  53.5% {
+    width: var(--w2);
+  }
+  58.5%,
+  63.2% {
+    width: var(--w3);
+  }
+  68.1%,
+  75.5% {
+    width: var(--w4);
+  }
+  80.4%,
+  94.8% {
+    width: var(--w5);
+  }
+  99.7%,
+  100% {
+    width: var(--w-done);
+  }
+}
+
+/* On a phone the finished screen is simply there, below the words; "Play it again" still plays. */
+@media (max-width: 40rem) {
+  .ex-app[data-building="first"],
+  .ex-app[data-building="first"] * {
+    /* biome-ignore lint/complexity/noImportantStyles: beats every step of the timeline above. */
+    animation: none !important;
+  }
+  .ex-app[data-building="first"] .ex-say:not([data-step="done"]) {
+    visibility: hidden;
+  }
+}

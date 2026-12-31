@@ -6,8 +6,10 @@
 // kit's running demo instead of the stills. "Keyboard" replays the recording key by key with what
 // the screen reader said; "Inspect" draws the measured values over the default capture. v1 parts
 // (no teardown) get "On screen" plus one crop.
+import { midSentence } from "@cc/core";
 import { chip, cn, segment, segmented } from "@cc/ui";
 import { useId, useMemo, useState } from "react";
+import { DEMO_SANDBOX, kitDemoUrl } from "../../lib/kit-demo.ts";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import {
   type PartKit,
@@ -29,7 +31,6 @@ import { type InspectSource, inspectCapture } from "./inspect.ts";
 import { KeyboardReplay } from "./KeyboardReplay.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { kitDemoUrl } from "./useKitDemo.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 export const SCREEN = "on-screen";
@@ -100,8 +101,8 @@ function KitLive({
       <iframe
         key={src}
         src={src}
-        title={`The kit's ${label.toLowerCase()}, running`}
-        sandbox="allow-scripts allow-same-origin allow-forms"
+        title={`The kit's ${midSentence(label)}, running`}
+        sandbox={DEMO_SANDBOX}
         onLoad={() => setLoaded(src)}
         className={cn(
           "block w-full rounded-item border-0 bg-surface shadow-tile transition-opacity duration-200",
@@ -173,7 +174,7 @@ export function StateStage({
   const caption = live
     ? null
     : shownKey === SCREEN
-      ? `Where it sits on the ${screen.title.toLowerCase()} screen.`
+      ? `Where it sits on the ${midSentence(screen.title)} screen.`
       : shownKey === KEYBOARD
         ? null
         : (state?.note ?? null);
@@ -242,7 +243,7 @@ export function StateStage({
           role="tablist"
           aria-label="States"
           onKeyDown={onKeyDown}
-          className="-mx-(--frame-x) flex min-w-0 gap-2 overflow-x-auto px-(--frame-x) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="flex min-w-0 gap-2 max-sm:chip-row sm:flex-wrap"
         >
           {list.map((s) => tab(s.state, stateLabel(s.state)))}
           {!live && recording && tab(KEYBOARD, "Keyboard")}

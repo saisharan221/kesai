@@ -1,0 +1,126 @@
+/* "It comes with its papers" (components/home/papers): paper out of a slot in the page. It falls
+   into another, as the pages do in the section after it (compare.css). */
+.papers {
+  display: grid;
+  grid-template-columns: 33rem minmax(0, 1fr);
+  column-gap: 5rem;
+  align-items: center;
+  padding-block: var(--half);
+}
+.papers .section-lede {
+  max-width: 26rem;
+}
+/* A page that falls, and its shadow, reach past the paper: up to the edge of the window. */
+.papers canvas,
+.pads canvas {
+  position: absolute;
+  inset: 0 calc(var(--beside) * -1);
+  width: calc(100% + 2 * var(--beside));
+  height: 100%;
+  pointer-events: none;
+}
+.papers,
+.compare {
+  --beside: var(--frame-x);
+}
+@media (min-width: 46rem) {
+  .papers {
+    --beside: 3.5rem;
+  }
+}
+@media (min-width: 84rem) {
+  .compare {
+    --beside: 3.5rem;
+  }
+}
+.slot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.75rem;
+  border-radius: 14px;
+  background: var(--deep);
+  box-shadow: var(--walls);
+}
+.papers-desk {
+  display: flex;
+  order: -1;
+  gap: 2.75rem;
+}
+.printer {
+  position: relative;
+  width: 100%;
+  max-width: 24.5rem;
+  height: 38.5rem;
+}
+.printer .slot:first-child {
+  top: 0;
+  bottom: auto;
+}
+.printer-still {
+  position: absolute;
+  top: 0.5625rem;
+  left: 50%;
+  margin-top: -2.375rem;
+  clip-path: inset(2.375rem 0 5rem);
+  translate: -50% 0;
+}
+.printer-hand {
+  position: absolute;
+  inset: 1.75rem 2rem 7rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.printer-hand:active {
+  cursor: grabbing;
+}
+.papers-keys {
+  display: grid;
+  flex-shrink: 0;
+  align-content: start;
+  gap: 0.5rem;
+}
+.papers-key {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+.papers-key img {
+  border-radius: 7px;
+}
+
+@media (max-width: 74.99rem) {
+  .papers {
+    grid-template-columns: 30rem minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+  .papers-desk {
+    gap: 1.75rem;
+  }
+}
+@media (max-width: 61.99rem) {
+  .papers {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+  .papers .printer {
+    width: 21rem;
+  }
+}
+@media (max-width: 45.99rem) {
+  .papers {
+    display: block;
+  }
+  .papers-desk {
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .papers-keys {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+  .papers .printer {
+    width: 100%;
+  }
+}

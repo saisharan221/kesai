@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/new-query.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/new-query.json",
   "registryPath": "r/appsmith/new-query.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/new-query.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/new-query.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-new-query.tsx",

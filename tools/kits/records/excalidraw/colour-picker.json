@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/excalidraw/colour-picker.json",
+  "registryUrl": "https://kesai.dev/r/excalidraw/colour-picker.json",
   "registryPath": "r/excalidraw/colour-picker.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/colour-picker.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/excalidraw/colour-picker.json",
   "files": [
     "components/excalidraw-color-picker.tsx",
     "components/excalidraw-colors.ts",

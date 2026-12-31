@@ -47,7 +47,7 @@ const spec: PartSpec = {
   route: `/websites/${WEBSITE}`,
   ready: H2,
   open: show,
-  pad: 8,
+  pad: 0,
   selector: () => PANEL,
   roleSelector: LIST,
   axeSelector: PANEL,

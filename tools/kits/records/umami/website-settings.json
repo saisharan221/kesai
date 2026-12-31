@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/umami/website-settings.json",
+  "registryUrl": "https://kesai.dev/r/umami/website-settings.json",
   "registryPath": "r/umami/website-settings.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/website-settings.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/umami/website-settings.json",
   "files": [
     "components/umami-website-settings.tsx",
     "tests/website-settings.kesai.spec.ts"

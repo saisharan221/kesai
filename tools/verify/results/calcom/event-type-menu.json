@@ -46,37 +46,37 @@
     ]
   },
   "visual": {
-    "score": 0.93,
+    "score": 0.91,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.92
+        "score": 0.89
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.92
+        "score": 0.9
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.95
+        "score": 0.93
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.94
+        "score": 0.93
       },
       {
         "state": "focus",
         "variant": "light",
-        "score": 0.92
+        "score": 0.9
       },
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.92
+        "score": 0.9
       }
     ],
     "size": {
@@ -159,7 +159,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:27:52.468Z",
+  "checkedAt": "2026-12-29T20:38:22.633Z",
   "kitHash": "kh1:sha256:a8fc44b7ffac67803f25346154cdc725bd3a52c95d04feb430624e413b36a55b",
   "renders": [
     {
@@ -242,14 +242,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:27:58.141Z"
+    "checkedAt": "2026-12-29T20:38:28.287Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3441/demo/?part=calcom/event-type-menu",
-      "checkedAt": "2026-12-07T04:27:52.468Z",
+      "url": "http://localhost:3421/demo/?part=calcom/event-type-menu",
+      "checkedAt": "2026-12-29T20:38:22.633Z",
       "kitHash": "kh1:sha256:a8fc44b7ffac67803f25346154cdc725bd3a52c95d04feb430624e413b36a55b",
       "behaviour": {
         "passed": 8,
@@ -303,9 +303,11 @@
               "runs": [
                 "duplicate"
               ],
-              "urlBefore": "http://localhost:3441/demo/?part=calcom/event-type-menu",
-              "urlAfter": "http://localhost:3441/demo/?part=calcom/event-type-menu",
-              "pageChanged": false
+              "urlBefore": "http://localhost:3421/demo/?part=calcom/event-type-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=calcom/event-type-menu",
+              "pageChanged": false,
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -347,14 +349,14 @@
         ]
       },
       "visual": {
-        "score": 93,
+        "score": 91,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 92,
-            "structure": 0.95,
-            "colour": 0.995,
+            "score": 89,
+            "structure": 0.936,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -372,9 +374,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 92,
-            "structure": 0.948,
-            "colour": 0.996,
+            "score": 90,
+            "structure": 0.937,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -392,9 +394,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 95,
-            "structure": 0.974,
-            "colour": 0.994,
+            "score": 93,
+            "structure": 0.961,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -412,9 +414,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 94,
-            "structure": 0.968,
-            "colour": 0.994,
+            "score": 93,
+            "structure": 0.96,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -432,8 +434,8 @@
           {
             "state": "focus",
             "variant": "light",
-            "score": 92,
-            "structure": 0.954,
+            "score": 90,
+            "structure": 0.937,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -452,9 +454,9 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 92,
-            "structure": 0.953,
-            "colour": 0.996,
+            "score": 90,
+            "structure": 0.939,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -514,14 +516,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:27:58.126Z"
+        "checkedAt": "2026-12-29T20:38:28.269Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T04:27:58.141Z",
+      "checkedAt": "2026-12-29T20:38:28.287Z",
       "behaviour": {
         "passed": 8,
         "total": 8,

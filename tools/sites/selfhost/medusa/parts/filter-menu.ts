@@ -46,7 +46,7 @@ const spec: PartSpec = {
   route: "/products",
   ready: ADAPTER.ready as string,
   open,
-  pad: 12,
+  pad: 0,
   selector: () => MENU,
   states: [
     {

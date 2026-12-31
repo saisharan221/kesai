@@ -1,5 +1,5 @@
 import { button } from "@cc/ui";
-import { createRouter, type ErrorComponentProps, Link } from "@tanstack/react-router";
+import { createRouter, Link, useRouter } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { routeTree } from "./routeTree.gen.ts";
 
@@ -15,7 +15,7 @@ function StatusPage({
 }) {
   return (
     <div className="frame pt-14 pb-16 lg:pt-10">
-      <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{title}</h1>
+      <h1 className="list-title">{title}</h1>
       <p className="mt-4 max-w-2xl text-ui text-fg-muted">{line}</p>
       <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>
     </div>
@@ -25,24 +25,26 @@ function StatusPage({
 function NotFound() {
   return (
     <StatusPage title="Page not found" line="There is no page at this address.">
-      <Link to="/sites" className={button("accent", "md")}>
-        All teardowns
+      <Link to="/" className={button("accent", "md")}>
+        Go home
       </Link>
-      <Link to="/compare" className={button("secondary", "md")}>
-        Compare components
+      <Link to="/search" className={button("secondary", "md")}>
+        Search
       </Link>
     </StatusPage>
   );
 }
 
-function ErrorPage({ reset }: ErrorComponentProps) {
+function ErrorPage() {
+  const router = useRouter();
   return (
     <StatusPage title="Something went wrong" line="This page failed to load. Try it again.">
-      <button type="button" onClick={reset} className={button("accent", "md")}>
+      {/* Loads the page's data again; the `reset` it is given only shows the same failure again. */}
+      <button type="button" onClick={() => router.invalidate()} className={button("accent", "md")}>
         Try again
       </button>
-      <Link to="/sites" className={button("secondary", "md")}>
-        All teardowns
+      <Link to="/" className={button("secondary", "md")}>
+        Go home
       </Link>
     </StatusPage>
   );

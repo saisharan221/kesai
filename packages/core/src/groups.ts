@@ -74,6 +74,8 @@ export const LEAD_TYPES: readonly string[] = [
   "command-menu",
   "text-effect",
   "button",
+  "select",
+  "tabs",
 ];
 
 const GROUP_OF: ReadonlyMap<string, string> = new Map(

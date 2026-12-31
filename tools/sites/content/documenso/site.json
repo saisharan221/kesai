@@ -16,10 +16,11 @@
     "description": "Fictional seed (selfhost/documenso/overlay/kesai-seed.ts): made-up owner Mara Quell of Harbourline Studio with eight documents and three templates on one generated venue-hire PDF; made-up recipients on .example domains. Mail goes to a JSON transport, never sent.",
     "fictional": true
   },
-  "position": 36,
+  "position": 44,
   "logo": {
     "source": "https://framerusercontent.com/images/n1YjYo5anGvu7ELsJPaFfluXGvE.png"
   },
+  "hero": "documents/documents-table",
   "archived": false,
   "builtWith": [],
   "screens": [
@@ -101,9 +102,9 @@
           "summary": "Each document with its date, title, sender, recipient avatars, status and one main action.",
           "type": "data-table",
           "selector": "table",
-          "pad": 4,
-          "box": { "x": 0.075, "y": 0.1667, "w": 0.85, "h": 0.7839 },
-          "boxPhone": { "x": 0.0308, "y": 0.0735, "w": 0.9385, "h": 0.8928 },
+          "pad": 0,
+          "box": { "x": 0.0778, "y": 0.1711, "w": 0.8444, "h": 0.775 },
+          "boxPhone": { "x": 0.041, "y": 0.0782, "w": 0.9179, "h": 0.8833 },
           "builtWith": null,
           "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
           "status": "draft",
@@ -433,9 +434,9 @@
           "summary": "⌘K search over documents, templates and settings, with scope chips.",
           "type": "command-menu",
           "selector": "[role=\"dialog\"]:has([cmdk-input])",
-          "pad": 16,
-          "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.6578 },
-          "boxPhone": { "x": 0, "y": 0.091, "w": 1, "h": 0.7014 },
+          "pad": 0,
+          "box": { "x": 0.2847, "y": 0.11, "w": 0.4306, "h": 0.6222 },
+          "boxPhone": { "x": 0.041, "y": 0.11, "w": 0.9179, "h": 0.6635 },
           "builtWith": null,
           "notes": "modal 620px, scope chips with counts, grouped rows with icon tiles, footer legend",
           "status": "draft",
@@ -517,7 +518,7 @@
                 "dark"
               ],
               "note": "Typed \"lease\": the rows narrow to the studio lease renewal",
-              "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.3944 }
+              "box": { "x": 0.2847, "y": 0.11, "w": 0.4306, "h": 0.3589 }
             }
           ],
           "a11y": {
@@ -643,14 +644,6 @@
                 "dark"
               ],
               "note": "Four recipients in signing order: three numbered groups (two signers, one approver) and a CC under Receives Copy"
-            },
-            {
-              "state": "hover",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Pointer over Jonah Bramwell's role menu button"
             },
             {
               "state": "focus",
@@ -909,8 +902,8 @@
           "summary": "Confirms sending: Email or None, reply-to, subject and message, then Send.",
           "type": "dialog",
           "selector": "[role=\"dialog\"]",
-          "pad": 8,
-          "box": { "x": 0.3167, "y": 0.2156, "w": 0.3667, "h": 0.5689 },
+          "pad": 0,
+          "box": { "x": 0.3222, "y": 0.2244, "w": 0.3556, "h": 0.5511 },
           "builtWith": null,
           "notes": "512px dialog, segmented Email/None, optional fields with grey (Optional) labels, Cancel and green Send",
           "status": "draft",

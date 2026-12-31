@@ -142,3 +142,35 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
         run: bun run publish-sites
+
+  # Job 4: Pages rendered between the deploy and this publish still show the old parts, and the edge
+  # keeps a page for hours. The Worker itself remembers what it read for five minutes (SITES_TTL_MS
+  # in apps/web/src/lib/sites.server.ts): wait that out, then clear the edge, as Deploy web does.
+  refresh:
+    needs: publish
+    if: ${{ needs.publish.result == 'success' && vars.CLOUDFLARE_ZONE_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Wait for the Worker to forget the old rows
+        run: sleep 310
+
+      - name: Purge Cloudflare cache
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          status=$(curl -sS -o purge.json -w '%{http_code}' -X POST \
+            "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          if [ "$status" = "200" ] && grep -q '"success":[[:space:]]*true' purge.json; then
+            echo "Cloudflare cache purged."
+          else
+            echo "::warning::Cloudflare cache purge failed (HTTP $status); new parts show within 6 hours."
+            cat purge.json || true
+            exit 1
+          fi

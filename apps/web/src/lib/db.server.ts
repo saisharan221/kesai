@@ -1,5 +1,6 @@
 import { env as cfEnv } from "cloudflare:workers";
 import { type CreateDbOptions, type Database, withDbClient } from "@cc/db";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { serverEnv } from "./env.server.ts";
 
 function resolveConnectionString(): string | null {
@@ -26,4 +27,33 @@ export async function withDb<T>(
   // One socket per request. Hyperdrive (and Supavisor) already pool; a per-request pool of 5
   // multiplies into EMAXCONNSESSION against the session pooler's 15 slots.
   return withDbClient(connectionString, fn, { max: 1, ...options });
+}
+
+/**
+ * Read for a page. `none` is the answer where there is no database (local dev, CI, previews). A
+ * failed read throws, so an outage is an error page: search engines and the edge would keep one that
+ * says something is missing or empty.
+ */
+export async function readDb<T>(
+  label: string,
+  none: T,
+  read: (db: Database) => Promise<T>,
+): Promise<T> {
+  try {
+    return (await withDb(read)) ?? none;
+  } catch (error) {
+    // Logged here in full: what is thrown reaches the browser, and the original holds the SQL.
+    console.error(`[db] ${label} failed`, error);
+    throw new Error(`${label} failed`);
+  }
+}
+
+/** For what a page can do without: it answers with less, and neither browser nor edge keeps that. */
+export async function orWithout<T>(read: Promise<T>, less: T): Promise<T> {
+  try {
+    return await read;
+  } catch {
+    setResponseHeader("cache-control", "no-store");
+    return less;
+  }
 }

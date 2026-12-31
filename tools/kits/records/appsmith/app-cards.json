@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/app-cards.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/app-cards.json",
   "registryPath": "r/appsmith/app-cards.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/app-cards.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/app-cards.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-app-cards.tsx",

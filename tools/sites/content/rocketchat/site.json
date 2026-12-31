@@ -20,7 +20,7 @@
   "logo": {
     "source": "https://raw.githubusercontent.com/RocketChat/Rocket.Chat/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/public/images/logo/icon.svg"
   },
-  "hero": "room/composer",
+  "hero": "directory/directory-table",
   "archived": false,
   "builtWith": [
     {

@@ -1,6 +1,6 @@
-// Sites reads (`app.sites`, `app.site_screens`, `app.site_parts`). Kept apart from the catalog:
-// every function catches its own failure, so a database without the sites tables yet (before
-// `bun run db:migrate` has run) only empties /sites and never breaks another page.
+// Sites reads (`app.sites`, `app.site_screens`, `app.site_parts`). Kept apart from the catalog: other
+// pages can do without what they take from here (`orWithout`), so a database without the sites
+// tables yet (before `bun run db:migrate` has run) only breaks /sites.
 import { type CompareEntry, typeLabel } from "@cc/core";
 import {
   type BuiltWithClaim,
@@ -11,7 +11,6 @@ import {
   type PartCrop,
   type PartMatch,
   type PartReview,
-  type ScreenPattern,
   type ScreenSpecs,
   type SiteLogo,
   siteCategoryLabel,
@@ -23,6 +22,7 @@ import {
   eq,
   ilike,
   inArray,
+  isNotNull,
   libraries,
   or,
   previews,
@@ -32,7 +32,7 @@ import {
   sql,
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
-import { isDbConfigured, withDb } from "./db.server.ts";
+import { isDbConfigured, readDb } from "./db.server.ts";
 import { LOCAL_ON, localDesignMd, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
@@ -40,7 +40,6 @@ import {
   gradesOf,
   kitPreviewOf,
   kitRendersOf,
-  type PartKit,
   shownGrade,
   stateViews,
   type TeardownPart,
@@ -50,7 +49,11 @@ import {
 } from "./teardown.ts";
 import { TtlCache } from "./ttl-cache.ts";
 
-const SITES_TTL_MS = 60 * 60_000;
+/**
+ * Short, because parts are published minutes after the deploy that carries them: Publish sites waits
+ * this long before it clears the edge, so no page is rendered again from what was read before.
+ */
+const SITES_TTL_MS = 5 * 60_000;
 const SITES_SITEMAP_TTL_MS = 60 * 60_000;
 
 const sitesGalleryCache = new TtlCache<SitesGallery>({
@@ -67,6 +70,7 @@ const seenInCache = new TtlCache<SeenInPart[]>({
   ttlMs: SITES_TTL_MS,
   maxEntries: 64,
 });
+const teardownCountCache = new TtlCache<number>({ ttlMs: SITES_TTL_MS, maxEntries: 1 });
 const sitesSitemapCache = new TtlCache<{ path: string; lastmod: string | null }[]>({
   ttlMs: SITES_SITEMAP_TTL_MS,
   maxEntries: 2,
@@ -229,15 +233,6 @@ export interface SeenInPart extends GalleryPart {
   url: string;
 }
 
-async function safe<T>(label: string, fallback: T, fn: (db: Database) => Promise<T>): Promise<T> {
-  try {
-    return (await withDb(fn)) ?? fallback;
-  } catch (error) {
-    console.error(`[sites] ${label} failed`, error);
-    return fallback;
-  }
-}
-
 /** Resolves a stored image key to an absolute URL ("" when it can't be served). */
 export type AssetUrl = (key: string | null | undefined) => string;
 
@@ -288,18 +283,16 @@ function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | 
 }
 
 /**
- * Catalogue entries for these preview ids from the database, or null when no database is
- * configured. Local dev uses this so a local bundle matches against the real catalogue.
- */
-/**
- * Previews by id from the database catalogue: null when there's no database or it can't be read
- * (callers fall back), an empty map when it's reachable and has none of these ids.
+ * Previews by id from the database catalogue, for a local bundle to match against in dev: null when
+ * there's no database or it can't be read (callers fall back), an empty map when it's reachable and
+ * has none of these ids.
  */
 export async function catalogEntries(
   ids: readonly string[],
 ): Promise<Map<string, MatchEntry> | null> {
-  if (!isDbConfigured()) return null;
-  return safe<Map<string, MatchEntry> | null>("catalogEntries", null, (db) => entries(db, ids));
+  return readDb<Map<string, MatchEntry> | null>("catalogEntries", null, (db) =>
+    entries(db, ids),
+  ).catch(() => null);
 }
 
 /** Previews by id as compare entries with card images (gone or archived ones dropped). */
@@ -367,9 +360,9 @@ function legacyOf(part: PartRow): boolean {
   return typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part);
 }
 
-function kitOf(part: PartRow): Pick<PartKit, "kind" | "licence"> | null {
+function kitOf(part: PartRow): TeardownSummary["kit"] {
   const kit = part.kit;
-  return kit ? { kind: kit.kind, licence: kit.licence } : null;
+  return kit ? { kind: kit.kind, licence: kit.licence, cleanRoom: kit.cleanRoom } : null;
 }
 
 function summaryOf(
@@ -380,7 +373,10 @@ function summaryOf(
   if (!site || !part.source) return null;
   const kept = liveMatches(part.matches ?? [], live);
   const top = kept[0];
-  const checks = part.a11y?.keyboard ?? [];
+  const kit = kitOf(part);
+  const ours = kit ? (part.verification?.behaviour.checks ?? []) : [];
+  const keys = ours.filter((c) => (c.kind ?? "keyboard") === "keyboard");
+  const checks = keys.length ? keys : (part.a11y?.keyboard ?? []);
   return {
     grade: top?.grade ? shownGrade(top.grade, top.diff) : null,
     source: part.source,
@@ -392,7 +388,7 @@ function summaryOf(
       ? { pass: checks.filter((c) => c.pass).length, total: checks.length }
       : null,
     graded: kept.filter((m) => m.grade && m.diff).length,
-    kit: kitOf(part),
+    kit,
   };
 }
 
@@ -482,7 +478,11 @@ export function galleryOf(
   const summaries = siteRows.flatMap((s): SiteSummary[] => {
     const own = parts.filter((p) => p.site === s.slug);
     if (!own.length) return [];
-    const hero = own.find((p) => `${s.slug}/${p.key}` === s.hero) ?? own[0] ?? null;
+    const hero =
+      own.find((p) => `${s.slug}/${p.key}` === s.hero) ??
+      own.find((p) => p.teardown?.kit) ??
+      own[0] ??
+      null;
     const teardown = teardownSite(s);
     return [
       {
@@ -535,12 +535,12 @@ async function gallery(db: Database): Promise<SitesGallery> {
   return galleryOf(siteRows, parts, refs, stateCounts, previewAsset);
 }
 
+/** Every published product and part: with none, the page says so and stays out of search. */
 export async function listSites(): Promise<SitesGallery> {
+  const none: SitesGallery = { sites: [], parts: [] };
   const live = isDbConfigured()
-    ? await sitesGalleryCache.getOrLoad("gallery", () =>
-        safe("listSites", { sites: [], parts: [] }, (db) => gallery(db)),
-      )
-    : { sites: [], parts: [] };
+    ? await sitesGalleryCache.getOrLoad("gallery", () => readDb("listSites", none, gallery))
+    : none;
   if (!LOCAL_ON) return live;
   // Dev: add the local bundle's sites the database doesn't have (or all of them, without one).
   const local = await localGallery();
@@ -551,10 +551,35 @@ export async function listSites(): Promise<SitesGallery> {
   };
 }
 
+/** Products with at least one published part: every page's menus link Teardowns only then. */
+export async function countTeardowns(): Promise<number> {
+  const live = isDbConfigured()
+    ? await teardownCountCache.getOrLoad("count", () =>
+        readDb("countTeardowns", 0, async (db) => {
+          const [row] = await db
+            .select({ n: sql<number>`count(distinct ${siteParts.siteSlug})::int` })
+            .from(siteParts)
+            .innerJoin(sites, eq(siteParts.siteSlug, sites.slug))
+            .where(
+              and(
+                eq(siteParts.status, "approved"),
+                eq(siteParts.legacy, false),
+                isNotNull(siteParts.crop),
+                eq(sites.archived, false),
+                eq(sites.legacy, false),
+              ),
+            );
+          return row?.n ?? 0;
+        }),
+      )
+    : 0;
+  return LOCAL_ON ? Math.max(live, (await localGallery()).sites.length) : live;
+}
+
 /** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */
 export async function getSiteDesignMd(slug: string): Promise<string | null> {
   const fromDb = isDbConfigured()
-    ? await safe("getSiteDesignMd", null, async (db) => {
+    ? await readDb("getSiteDesignMd", null, async (db) => {
         const [row] = await db
           .select({ designMd: sites.designMd })
           .from(sites)
@@ -648,7 +673,7 @@ export function sitePageOf(
 
 function getLiveSitePage(slug: string): Promise<SitePage | null> {
   return sitePageCache.getOrLoad(slug, () =>
-    safe("getSitePage", null, async (db) => {
+    readDb("getSitePage", null, async (db) => {
       const [site] = await db
         .select()
         .from(sites)
@@ -675,86 +700,11 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
   );
 }
 
-/** An approved reference screen, as `find_references` serves it to agents (for /design). */
-export interface DesignReference {
-  /** `site/screen`: the id agents pass to `check_design({ references })`. */
-  id: string;
-  site: { slug: string; name: string; logo: LogoView | null };
-  /** The site has a teardown page on /sites (earlier captures only feed references). */
-  teardown: boolean;
-  title: string;
-  image: string;
-  imageDark: string | null;
-  width: number;
-  height: number;
-  why: string[];
-  specs: ScreenSpecs | null;
-  mode: string | null;
-  density: string | null;
-  sourceUrl: string;
-  capturedAt: string;
-}
-
-/**
- * Approved reference screens for each pattern, one per product, screens whose main pattern is the
- * requested one first (the same records `find_references` serves). Empty without a database.
- */
-export function getDesignReferences(
-  patterns: readonly ScreenPattern[],
-  perPattern = 3,
-): Promise<{ byPattern: Record<string, DesignReference[]>; total: number }> {
-  const empty = {
-    byPattern: Object.fromEntries(patterns.map((p) => [p, [] as DesignReference[]])),
-    total: 0,
-  };
-  return safe("getDesignReferences", empty, async (db) => {
-    const rows = await db
-      .select({ screen: siteScreens, site: sites })
-      .from(siteScreens)
-      .innerJoin(sites, eq(siteScreens.siteSlug, sites.slug))
-      .where(and(eq(siteScreens.referenceStatus, "approved"), eq(sites.archived, false)))
-      .orderBy(asc(sites.position), asc(sites.name), asc(siteScreens.position));
-    const out: Record<string, DesignReference[]> = {};
-    for (const pattern of patterns) {
-      const hits = rows
-        .filter(
-          (r) => (r.screen.patterns ?? []).includes(pattern) && previewAsset(r.screen.imageLight),
-        )
-        .sort(
-          (a, b) =>
-            Number((b.screen.patterns ?? [])[0] === pattern) -
-            Number((a.screen.patterns ?? [])[0] === pattern),
-        );
-      const seen = new Set<string>();
-      out[pattern] = hits
-        .filter((r) => !seen.has(r.site.slug) && seen.add(r.site.slug))
-        .slice(0, perPattern)
-        .map(({ screen: s, site }) => ({
-          id: `${site.slug}/${s.slug}`,
-          site: { slug: site.slug, name: site.name, logo: logoOf(site.logo, previewAsset) },
-          teardown: !site.legacy,
-          title: s.title,
-          image: previewAsset(s.imageLight),
-          imageDark: previewAsset(s.imageDark) || null,
-          width: s.width,
-          height: s.height,
-          why: s.why ?? [],
-          specs: s.specs ?? null,
-          mode: s.mode ?? null,
-          density: s.density ?? null,
-          sourceUrl: s.sourceUrl,
-          capturedAt: s.capturedAt.toISOString(),
-        }));
-    }
-    return { byPattern: out, total: rows.length };
-  });
-}
-
 /** Approved parts of one component type, for the "Seen in" strip on /compare/$type. */
 export async function getSeenIn(type: string, limit = 8): Promise<SeenInPart[]> {
   const live = isDbConfigured()
     ? await seenInCache.getOrLoad(`${type}:${limit}`, () =>
-        safe("getSeenIn", [], async (db) =>
+        readDb("getSeenIn", [], async (db) =>
           (await galleryParts(db, type, limit)).map((p) => ({
             ...p,
             url: sitePath(p.site, p.key),
@@ -786,7 +736,7 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
   const pattern = `%${literal(q)}%`;
   // "date picker" should find parts of type `date-picker`.
   const typePattern = `%${literal(q.toLowerCase().replace(/\s+/g, "-"))}%`;
-  return safe("searchSites", [], async (db) => {
+  return readDb("searchSites", [], async (db) => {
     const [siteRows, partRows] = await Promise.all([
       db
         .select()
@@ -795,6 +745,14 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
           and(
             eq(sites.archived, false),
             eq(sites.legacy, false),
+            // A product without an approved part has no page yet.
+            inArray(
+              sites.slug,
+              db
+                .select({ slug: siteParts.siteSlug })
+                .from(siteParts)
+                .where(and(eq(siteParts.status, "approved"), eq(siteParts.legacy, false))),
+            ),
             or(
               ilike(sites.name, pattern),
               ilike(sites.slug, pattern),
@@ -851,15 +809,23 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
   });
 }
 
+/** Every product and every part; `getSitemapEligibility` says which of them are published. */
 export function getSitesSitemapEntries(): Promise<{ path: string; lastmod: string | null }[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
   return sitesSitemapCache.getOrLoad("sites-sitemap", () =>
-    safe("getSitesSitemapEntries", [], async (db) => {
+    readDb("getSitesSitemapEntries", [], async (db) => {
       const rows = await db
-        .select({ slug: sites.slug, updatedAt: sites.updatedAt })
+        .select({ slug: sites.slug, part: siteParts.slug, updatedAt: sites.updatedAt })
         .from(sites)
-        .where(and(eq(sites.archived, false), eq(sites.legacy, false)));
-      return rows.map((r) => ({ path: sitePath(r.slug), lastmod: r.updatedAt.toISOString() }));
+        .innerJoin(siteParts, eq(siteParts.siteSlug, sites.slug))
+        .where(and(eq(sites.archived, false), eq(sites.legacy, false)))
+        .orderBy(asc(sites.position), asc(sites.slug), asc(siteParts.position));
+      const entries = new Map<string, string>();
+      for (const r of rows) {
+        const lastmod = r.updatedAt.toISOString();
+        for (const path of [sitePath(r.slug), sitePath(r.slug, r.part)]) entries.set(path, lastmod);
+      }
+      return [...entries].map(([path, lastmod]) => ({ path, lastmod }));
     }),
   );
 }

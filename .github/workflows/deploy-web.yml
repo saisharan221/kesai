@@ -9,6 +9,9 @@ on:
       # Sites content ships through here too: Publish sites runs after a successful deploy.
       - "tools/sites/content/**"
       - "tools/sites/src/**"
+      # The running parts and their install files are part of the site (apps/web/scripts/parts.ts).
+      - "tools/kits/**"
+      - "tools/kits-demo/**"
       - "package.json"
       - "bun.lock"
       - "turbo.json"

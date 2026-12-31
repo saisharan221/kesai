@@ -51,7 +51,10 @@ describe.skipIf(!DATABASE_URL)("live Postgres catalog", () => {
     const detail = must(await catalog.getLibrary(slug, { limit: 3 }), "library detail");
     expect(detail.library.slug).toBe(slug);
     expect(detail.previews.length).toBeLessThanOrEqual(3);
-    expect(await catalog.listLibraries({ query: "%", limit: 5 })).toEqual([]);
+    // "%" is a character to look for, not a wildcard: only libraries that write one may match.
+    for (const l of await catalog.listLibraries({ query: "%", limit: 5 })) {
+      expect(`${l.slug} ${l.name} ${l.description}`).toContain("%");
+    }
     expect(await catalog.getPublicShortlist("definitely-not-a-shortlist")).toBeNull();
   });
 

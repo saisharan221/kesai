@@ -1,5 +1,5 @@
-// The site's navigation model: every destination, grouped the way the header menus, the mobile
-// drawer and the platform sidebar all show it, so the three can never disagree.
+// The site's navigation model: every destination, in the order the header, the mobile drawer and the
+// platform sidebar all show it, so the three can never disagree.
 import type { IconName } from "@cc/ui";
 
 export type NavKey =
@@ -10,6 +10,7 @@ export type NavKey =
   | "sections"
   | "design"
   | "tells"
+  | "skill"
   | "mcp"
   | "docs"
   | "changelog"
@@ -29,6 +30,7 @@ export interface NavItem {
     | "/sections"
     | "/design"
     | "/design/tells"
+    | "/skill"
     | "/"
     | "/blog"
     | "/docs"
@@ -71,44 +73,51 @@ const ITEMS = {
     label: "Teardowns",
     to: "/sites",
     icon: "desktop",
-    hint: "Real product UI, taken apart",
+    hint: "Real product UI, part by part",
   },
   sections: {
     key: "sections",
     label: "Sections",
     to: "/sections",
     icon: "menu",
-    hint: "Landing-page sections, traced to source",
+    hint: "Landing pages, traced to source",
   },
   design: {
     key: "design",
-    label: "Design workflow",
+    label: "How it works",
     to: "/design",
     exact: true,
     icon: "eye",
-    hint: "Your agent designs from real references",
+    hint: "What your agent does with Kesai",
   },
   tells: {
     key: "tells",
-    label: "AI tells",
+    label: "AI slop signs",
     to: "/design/tells",
     icon: "check",
-    hint: "30 signs a UI was generated",
+    hint: "30 of them, each beside its fix",
+  },
+  skill: {
+    key: "skill",
+    label: "Skill",
+    to: "/skill",
+    icon: "book",
+    hint: "Teaches your agent the method",
   },
   mcp: {
     key: "mcp",
-    label: "MCP server",
+    label: "Connect",
     to: "/",
     hash: "mcp",
     icon: "terminal",
-    hint: "Connect Kesai to your agent",
+    hint: "Add Kesai to your agent",
   },
   docs: {
     key: "docs",
-    label: "MCP docs",
+    label: "Docs",
     to: "/docs",
     icon: "book",
-    hint: "Setup per client, tools, troubleshooting",
+    hint: "Setup, every tool, troubleshooting",
   },
   changelog: {
     key: "changelog",
@@ -122,14 +131,14 @@ const ITEMS = {
     label: "Blog",
     to: "/blog",
     icon: "list",
-    hint: "Engineering & UI guides",
+    hint: "Guides to building good UI",
   },
   methodology: {
     key: "methodology",
-    label: "Methodology",
+    label: "How previews are made",
     to: "/about/methodology",
     icon: "flask",
-    hint: "How previews are built and measured",
+    hint: "Built from source, then measured",
   },
   submit: {
     key: "submit",
@@ -148,49 +157,52 @@ const ITEMS = {
 } as const satisfies Record<NavKey, NavItem>;
 
 export interface NavGroup {
-  key: "browse" | "agents" | "resources";
+  key: "browse" | "resources";
   label: string;
   items: readonly NavItem[];
 }
 
+/** What this deployment has: a blog needs a CMS, and Teardowns needs a published product. */
+export interface NavFlags {
+  blog: boolean;
+  teardowns: boolean;
+}
+
+/** The pages with their own link in the bar: what Kesai does, and how to use it. */
+export const PAGES: readonly NavItem[] = [ITEMS.design, ITEMS.docs];
+
 /**
- * Kesai's three areas: the catalogue people browse, what their coding agent uses, and reading.
- * The header shows each as one menu (the pages as a list, a drawn preview of the hovered one beside
- * it), the drawer and sidebar keep the same groups, so all three agree.
+ * The two menus: what there is to look through, and reading. A new content hub (guides,
+ * comparisons) is one item in Resources; the header, the drawer and the sidebar all pick it up.
  */
-export const NAV_GROUPS: readonly NavGroup[] = [
-  {
-    key: "browse",
-    label: "Browse",
-    items: [ITEMS.compare, ITEMS.components, ITEMS.libraries, ITEMS.sites, ITEMS.sections],
-  },
-  { key: "agents", label: "Agents", items: [ITEMS.design, ITEMS.tells, ITEMS.mcp, ITEMS.docs] },
-  // Reading: the blog, how Kesai works, and every content hub added later (guides, comparisons).
-  // A new hub is one item here; the header menu, the drawer and the sidebar all pick it up.
-  {
-    key: "resources",
-    label: "Resources",
-    items: [ITEMS.blog, ITEMS.changelog, ITEMS.methodology],
-  },
-];
+export const BROWSE: NavGroup = {
+  key: "browse",
+  label: "Browse",
+  items: [ITEMS.sites, ITEMS.sections, ITEMS.compare, ITEMS.components, ITEMS.libraries],
+};
+export const RESOURCES: NavGroup = {
+  key: "resources",
+  label: "Resources",
+  items: [ITEMS.skill, ITEMS.tells, ITEMS.blog, ITEMS.changelog, ITEMS.methodology],
+};
+export const NAV_GROUPS: readonly NavGroup[] = [BROWSE, RESOURCES];
 
-export const BROWSE = NAV_GROUPS[0] as NavGroup;
-export const AGENTS = NAV_GROUPS[1] as NavGroup;
-export const RESOURCES = NAV_GROUPS[2] as NavGroup;
-export const BLOG: NavItem = ITEMS.blog;
+/** The bar's one button: adding Kesai to a coding agent. */
+export const CONNECT: NavItem = ITEMS.mcp;
 export const SHORTLIST: NavItem = ITEMS.shortlist;
-
-/** A group's items for this deployment: the Blog only exists when a CMS is configured. */
-export function groupItems(group: NavGroup, cmsEnabled: boolean): readonly NavItem[] {
-  return cmsEnabled ? group.items : group.items.filter((item) => item.key !== "blog");
-}
-
-/** Every destination in display order. */
-export function mainNav(cmsEnabled: boolean): readonly NavItem[] {
-  return [...NAV_GROUPS.flatMap((g) => groupItems(g, cmsEnabled)), SHORTLIST];
-}
-
 export const SUBMIT: NavItem = ITEMS.submit;
+
+/** Whether this deployment has the page. */
+export function hasPage(key: NavKey, flags: NavFlags): boolean {
+  if (key === "blog") return flags.blog;
+  if (key === "sites") return flags.teardowns;
+  return true;
+}
+
+/** A group's items for this deployment. */
+export function groupItems(group: NavGroup, flags: NavFlags): readonly NavItem[] {
+  return group.items.filter((item) => hasPage(item.key, flags));
+}
 
 export function isActivePath(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -201,4 +213,20 @@ export function isActiveItem(item: NavItem, pathname: string, hash: string): boo
   if (item.hash) return pathname === item.to && hash === item.hash;
   if (item.exact) return pathname === item.to;
   return isActivePath(pathname, item.to);
+}
+
+const PLATFORM_PREFIXES = [
+  "/compare",
+  "/components",
+  "/libraries",
+  "/sites",
+  "/sections",
+  "/c",
+  "/shortlist",
+  "/submit",
+] as const;
+
+/** Whether a path is one of the platform (catalogue) pages, which use the sidebar on desktop. */
+export function isPlatformPath(pathname: string): boolean {
+  return PLATFORM_PREFIXES.some((p) => isActivePath(pathname, p));
 }

@@ -1,12 +1,16 @@
 import { humanizeSlug } from "@cc/core";
 import type { SectionSource } from "@cc/core/sections";
-import { button, Icon, iconButton } from "@cc/ui";
+import { button, cn, Icon, iconButton, quietLink } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
-import { ExtractabilityBadge, SectionCard } from "../../components/sections/SectionCard.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
+import { SectionCard } from "../../components/sections/SectionCard.tsx";
+import { Unbroken } from "../../components/Unbroken.tsx";
+import { sectionDescription, sectionTitle } from "../../lib/section-copy.ts";
 import { fetchSection } from "../../lib/sections.functions.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { EXTRACTABILITY_LABELS, fileLines, KIND_NAMES, specLabel } from "../../lib/sections.ts";
+import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { shortUrl } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
@@ -24,15 +28,30 @@ export const Route = createFileRoute("/sections/$slug")({
     const s = loaderData?.section;
     const name = s?.name ?? humanizeSlug(params.slug);
     const path = `/sections/${params.slug}`;
+    const description = s && sectionDescription(s);
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: s ? `${name}, from ${s.site.name}` : name,
-        description: s?.whyItWorks,
+        title: s ? sectionTitle(s) : name,
+        description,
         path,
       }),
       scripts: [
+        ...(s
+          ? [
+              jsonLdScript(
+                webPageJsonLd(site.SITE_URL, {
+                  type: "TechArticle",
+                  name,
+                  path,
+                  description,
+                  image: canonicalUrl(site.SITE_URL, s.image),
+                  about: { "@type": "WebSite", name: s.site.name, url: s.site.url },
+                }),
+              ),
+            ]
+          : []),
         jsonLdScript(
           breadcrumbJsonLd(site.SITE_URL, [
             { name: "Sections", path: "/sections" },
@@ -68,11 +87,6 @@ function Inline({ text }: { text: string }) {
       part
     ),
   );
-}
-
-function sentenceCase(key: string): string {
-  const words = key.replace(/[-_]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
-  return words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
 }
 
 /** The cleaned extraction: each file in its own block, with a copy button. */
@@ -118,7 +132,7 @@ function SectionPage() {
 
   return (
     <div className="frame pt-10 pb-16 lg:pt-8 [&_:focus-visible]:outline-fg">
-      <article className="mx-auto max-w-3xl">
+      <article className="max-w-3xl">
         <Breadcrumbs
           className="mb-5"
           trail={[
@@ -131,10 +145,10 @@ function SectionPage() {
           ]}
           current={s.site.name}
         />
-        <h1 className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl sm:tracking-[-0.04em]">
-          {s.name}
+        <h1 className="list-title">
+          <Unbroken>{s.name}</Unbroken>
         </h1>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
             href={s.site.url}
             target="_blank"
@@ -145,7 +159,9 @@ function SectionPage() {
             {shortUrl(s.site.url)}
             <Icon name="arrowUpRight" size={13} />
           </a>
-          <ExtractabilityBadge level={s.extractability} className="h-8 px-3.5 text-meta" />
+          <span className="text-caption text-fg-muted">
+            {EXTRACTABILITY_LABELS[s.extractability]}
+          </span>
         </div>
 
         <img
@@ -173,7 +189,7 @@ function SectionPage() {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-[7rem_1fr]">
             {Object.entries(s.specs).map(([key, value]) => (
               <div key={key} className="contents">
-                <dt className="text-meta font-medium text-fg sm:pt-0.5">{sentenceCase(key)}</dt>
+                <dt className="text-meta font-medium text-fg sm:pt-0.5">{specLabel(key)}</dt>
                 <dd className={`${prose} max-sm:-mt-4`}>
                   <Inline text={value} />
                 </dd>
@@ -195,11 +211,7 @@ function SectionPage() {
                   <span className="font-mono text-meta break-all text-fg underline decoration-line-strong underline-offset-4 group-hover:decoration-fg">
                     {f.path}
                   </span>
-                  <span className="shrink-0 text-meta text-fg-subtle">
-                    {f.lines
-                      ? `${f.lines.includes("-") ? "lines" : "line"} ${f.lines.replace("-", " to ")}`
-                      : "whole file"}
-                  </span>
+                  <span className="shrink-0 text-meta text-fg-subtle">{fileLines(f)}</span>
                 </a>
               </li>
             ))}
@@ -249,22 +261,24 @@ function SectionPage() {
 
         {more.length > 0 && (
           <section aria-labelledby="more-sections" className="mt-24">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="more-sections" className="text-xl font-semibold tracking-[-0.025em]">
-                More {kindLabel.toLowerCase()} sections
-              </h2>
-              <Link
-                to="/sections"
-                search={{ kind: s.kind }}
-                className="text-meta font-medium text-fg-muted hover:text-fg"
-              >
-                See all
-              </Link>
-            </div>
-            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+            <GroupHeading
+              id="more-sections"
+              more={
+                <Link
+                  to="/sections"
+                  search={{ kind: s.kind }}
+                  className={cn(quietLink, "shrink-0 text-ui")}
+                >
+                  See all
+                </Link>
+              }
+            >
+              More {KIND_NAMES[s.kind].many}
+            </GroupHeading>
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
               {more.map((m) => (
                 <li key={m.slug} className="min-w-0">
-                  <SectionCard section={m} showKind={false} />
+                  <SectionCard section={m} />
                 </li>
               ))}
             </ul>

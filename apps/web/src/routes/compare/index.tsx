@@ -1,47 +1,73 @@
-import { groupTypes, LEAD_TYPES, TYPE_GROUPS, typeLabel } from "@cc/core";
+import { groupTypes, LEAD_TYPES, plural, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Answers } from "../../components/Answers.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { TypeCard } from "../../components/TypeCard.tsx";
+import { COMPARING } from "../../content/catalogue.ts";
 import { fetchCatalogNav, fetchCompareHub } from "../../lib/catalog.functions.ts";
-import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { preloadPicture } from "../../lib/preload.ts";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
+const TITLE = "Compare React UI components side by side, live";
+const DESCRIPTION =
+  "The same component from many open-source libraries, live and side by side: try it, check its size, base and licence, then copy the one that fits.";
+
 export const Route = createFileRoute("/compare/")({
-  // The hub's ranked sets, plus every type that has a compare page (a set, or live previews the
-  // page builds from), so the count here matches what /compare/<type> actually shows.
+  // The hub's ranked sets, plus the types whose page is built from their previews.
   loader: async () => {
     const [hub, nav] = await Promise.all([
       fetchCompareHub(),
       fetchCatalogNav().catch(() => ({ types: [] })),
     ]);
-    const comparable = nav.types.filter((t) => t.compareCount > 0 || t.previewCount > 0);
+    const comparable = nav.types.filter((t) => t.compareCount > 0);
     return { ...hub, comparable };
   },
   head: ({ loaderData }) => {
     const sets = loaderData?.sets ?? [];
+    const head = seo({
+      siteUrl: site.SITE_URL,
+      siteName: site.SITE_NAME,
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/compare",
+    });
+    const firstCard = sets[0]?.collage.tiles ?? [];
     return {
-      ...seo({
-        siteUrl: site.SITE_URL,
-        siteName: site.SITE_NAME,
-        title: "Compare components",
-        description:
-          "Pick a component type to compare live previews across open-source UI libraries.",
-        path: "/compare",
-      }),
-      scripts: sets.length
-        ? [
-            jsonLdScript(
-              itemListJsonLd(
-                site.SITE_URL,
-                "Component comparisons",
-                sets.map((s) => ({
-                  name: s.label,
-                  path: `/compare/${encodeURIComponent(s.type)}`,
-                })),
-              ),
-            ),
-          ]
-        : [],
+      ...head,
+      links: [...head.links, ...firstCard.flatMap((t) => preloadPicture(t.picture))],
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "CollectionPage",
+            name: TITLE,
+            path: "/compare",
+            description: DESCRIPTION,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "Compare", path: "/compare" }]),
+          ...(sets.length
+            ? [
+                itemListJsonLd(
+                  site.SITE_URL,
+                  "Component comparisons",
+                  sets.map((s) => ({
+                    name: s.label,
+                    path: `/compare/${encodeURIComponent(s.type)}`,
+                  })),
+                ),
+              ]
+            : []),
+          faqPageJsonLd(COMPARING),
+        ]),
+      ],
     };
   },
   component: CompareIndex,
@@ -64,26 +90,12 @@ function CompareIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <p className="meta-label lg:hidden">Compare</p>
-      <h1 className="mt-3 text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:mt-0 lg:text-4xl lg:tracking-[-0.035em]">
-        Compare components
-      </h1>
+      <h1 className="list-title">Compare UI components</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        One component type, every library, live and side by side.
+        {libraryTotal > 1
+          ? `${plural(comparisons, "component type")} from up to ${libraryTotal} libraries each, live and side by side.`
+          : "One component type, every library, live and side by side."}
       </p>
-      {comparisons > 0 && (
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-caption text-fg-subtle">
-          <span>
-            <span className="text-fg tabular-nums">{comparisons}</span>{" "}
-            {comparisons === 1 ? "comparison" : "comparisons"}
-          </span>
-          {libraryTotal > 0 && (
-            <span>
-              up to <span className="text-fg tabular-nums">{libraryTotal}</span> libraries each
-            </span>
-          )}
-        </p>
-      )}
 
       {comparisons === 0 ? (
         <section className="mt-12 space-y-12">
@@ -138,23 +150,17 @@ function CompareIndex() {
         <div className="mt-14 space-y-16 lg:mt-12">
           {lead.length > 0 && (
             <section aria-labelledby="lead">
-              <h2
-                id="lead"
-                className="mb-10 flex items-baseline gap-3 text-3xl font-semibold tracking-[-0.04em] lg:mb-6 lg:text-xl lg:tracking-[-0.02em]"
-              >
+              <GroupHeading id="lead" count={lead.length}>
                 Most compared
-                <span className="font-mono text-meta font-normal tracking-normal text-fg-subtle tabular-nums">
-                  {lead.length}
-                </span>
-              </h2>
+              </GroupHeading>
               <div className={GRID}>
                 {lead.map((s, i) => (
                   <TypeCard
                     key={s.type}
                     type={s.type}
                     label={s.label}
-                    count={s.libraryCount}
-                    tiles={s.tiles}
+                    fact={plural(s.libraryCount, "library", "libraries")}
+                    collage={s.collage}
                     eager={i < 4}
                   />
                 ))}
@@ -163,23 +169,17 @@ function CompareIndex() {
           )}
           {groups.map(({ group, items }) => (
             <section key={group.id} aria-labelledby={`group-${group.id}`}>
-              <h2
-                id={`group-${group.id}`}
-                className="mb-10 flex items-baseline gap-3 text-3xl font-semibold tracking-[-0.04em] lg:mb-6 lg:text-xl lg:tracking-[-0.02em]"
-              >
+              <GroupHeading id={`group-${group.id}`} count={items.length}>
                 {group.label}
-                <span className="font-mono text-meta font-normal tracking-normal text-fg-subtle tabular-nums">
-                  {items.length}
-                </span>
-              </h2>
+              </GroupHeading>
               <div className={GRID}>
                 {items.map((s) => (
                   <TypeCard
                     key={s.type}
                     type={s.type}
                     label={s.label}
-                    count={s.libraryCount}
-                    tiles={s.tiles}
+                    fact={plural(s.libraryCount, "library", "libraries")}
+                    collage={s.collage}
                   />
                 ))}
               </div>
@@ -187,6 +187,7 @@ function CompareIndex() {
           ))}
         </div>
       )}
+      <Answers title="How comparing works" items={COMPARING} />
     </div>
   );
 }

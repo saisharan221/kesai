@@ -196,8 +196,8 @@
           "summary": "A keyboard-shortcut list that opens over the canvas, with help links.",
           "type": "dialog",
           "selector": ".Modal__content",
-          "pad": 16,
-          "box": { "x": 0.1556, "y": 0.0267, "w": 0.6889, "h": 0.9467 },
+          "pad": 0,
+          "box": { "x": 0.1667, "y": 0.0444, "w": 0.6667, "h": 0.9111 },
           "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
           "builtWith": {
             "name": "Excalidraw Dialog",
@@ -482,9 +482,9 @@
           "summary": "A row of drawing tools floating at the top of the canvas, one per number key.",
           "type": "toolbar",
           "selector": ".App-toolbar",
-          "pad": 16,
-          "box": { "x": 0.2979, "y": 0, "w": 0.4042, "h": 0.0844 },
-          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 0.0853 },
+          "pad": 0,
+          "box": { "x": 0.309, "y": 0.0178, "w": 0.3819, "h": 0.0489 },
+          "boxPhone": { "x": 0.0218, "y": 0.019, "w": 0.9563, "h": 0.0474 },
           "builtWith": null,
           "notes": null,
           "status": "draft",
@@ -563,14 +563,6 @@
                 "dark"
               ],
               "note": "Pointer over the Ellipse tool"
-            },
-            {
-              "state": "focus",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Tab from the page start to the active tool: the ring is on its icon"
             }
           ],
           "a11y": {
@@ -692,8 +684,9 @@
           "summary": "A colour swatch popover that opens from the shape-properties panel.",
           "type": "color-picker",
           "selector": ".color-picker-content",
-          "pad": 16,
-          "box": { "x": 0.1597, "y": 0.1015, "w": 0.15, "h": 0.3456 },
+          "pad": 0,
+          "margin": 18,
+          "box": { "x": 0.1708, "y": 0.1193, "w": 0.1278, "h": 0.31 },
           "builtWith": null,
           "notes": null,
           "status": "draft",

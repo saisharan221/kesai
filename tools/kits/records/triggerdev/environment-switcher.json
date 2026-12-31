@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/triggerdev/environment-switcher.json",
+  "registryUrl": "https://kesai.dev/r/triggerdev/environment-switcher.json",
   "registryPath": "r/triggerdev/environment-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/environment-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/triggerdev/environment-switcher.json",
   "files": [
     "components/triggerdev-environment-switcher-icons.tsx",
     "components/triggerdev-environment-switcher.tsx",

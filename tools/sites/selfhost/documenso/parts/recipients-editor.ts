@@ -70,15 +70,6 @@ const spec: PartSpec = {
       note: "Four recipients in signing order: three numbered groups (two signers, one approver) and a CC under Receives Copy",
     },
     {
-      state: "hover",
-      variants: ["light", "dark"],
-      note: "Pointer over Jonah Bramwell's role menu button",
-      drive: async (page) => {
-        await page.locator(ROLE).first().hover();
-        await pause(page, 300);
-      },
-    },
-    {
       state: "focus",
       variants: ["light", "dark"],
       note: "Keyboard focus in Jonah Bramwell's email field",

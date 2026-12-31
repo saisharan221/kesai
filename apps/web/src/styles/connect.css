@@ -1,0 +1,289 @@
+/* "Add it to your agent" (components/home/connect): a socket in the page for each agent, the plug
+   and its cable, and the line that connects it. */
+.plug-in {
+  --socket: 6.5rem;
+  --hole: rgb(1 2 7);
+  --hole-walls:
+    inset 1px 1.5px 0 rgb(38 60 158), inset 2px 3px 0 rgb(22 36 104), 1px 1.5px 0 rgb(84 120 240);
+  overflow: clip;
+  /* The questions above it end without any room of their own. */
+  padding-block: calc(2 * var(--half)) var(--half);
+}
+:root[data-theme="light"] .plug-in {
+  --hole: rgb(28 48 120);
+  --hole-walls:
+    inset 1px 1.5px 0 rgb(92 126 212), inset 2px 3px 0 rgb(66 98 186), 1px 1.5px 0 rgb(206 220 252);
+}
+.plug-words {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+/* Nothing the cable does comes over words. */
+.plug-words,
+.plug-line,
+.sockets label > span {
+  position: relative;
+  z-index: 2;
+}
+.plug-in :is(.section-lede, .plug-what) a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms;
+}
+.plug-in :is(.section-lede, .plug-what) a:hover {
+  text-decoration-color: currentColor;
+}
+.plug-in .section-lede {
+  max-width: 44rem;
+}
+.plug-in .section-lede a {
+  color: var(--fg);
+}
+.plug-field {
+  position: relative;
+  margin-top: 4rem;
+}
+.plug-air {
+  position: absolute;
+  z-index: 1;
+  inset: -4rem -6rem -2rem;
+  pointer-events: none;
+}
+.plug-air canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The sockets ---------- */
+.sockets {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+.sockets label {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+.sockets label > :is(img, svg) {
+  transition: transform 240ms var(--ease-out);
+}
+.sockets label:hover > :is(img, svg) {
+  transform: translateY(-3px);
+}
+.sockets label > span {
+  margin-top: 0.75rem;
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+  transition: color 200ms;
+}
+.sockets label:is([data-in], :hover, :has(:checked)) > span {
+  color: var(--fg);
+}
+.socket {
+  position: relative;
+  display: flex;
+  width: var(--socket);
+  height: var(--socket);
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--socket) * 0.04);
+  margin-top: 1.25rem;
+  padding: var(--wall-top) var(--wall-right) var(--wall-bottom) var(--wall-left);
+  border-radius: 31%;
+  background: var(--deep);
+  box-shadow: var(--walls);
+}
+.socket-one {
+  display: none;
+}
+/* The two holes are the mark. */
+.socket > i {
+  width: calc(var(--socket) * 0.1875);
+  height: calc(var(--socket) * 0.375);
+  border-radius: 99px;
+  background: var(--hole);
+  box-shadow: var(--hole-walls);
+}
+.sockets label:has(:focus-visible) .socket {
+  outline: 2px solid var(--ring, var(--accent));
+  outline-offset: 5px;
+}
+/* Without a canvas the plug is simply there. */
+.plug-field:not([data-live]) [data-in] .socket::before,
+.plug-field:not([data-live]) .socket-one::before {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--socket) * 0.79);
+  height: calc(var(--socket) * 0.81);
+  margin: auto;
+  border-radius: calc(var(--socket) * 0.22);
+  background: var(--cap);
+  box-shadow:
+    inset 1px 1.5px 0 #fff,
+    8px 14px 18px rgb(2 4 14 / 0.5);
+  content: "";
+}
+
+/* ---------- The line ---------- */
+/* There is as much of its floor above and below the key as beside it. */
+.plug-line {
+  --room: 0.75rem;
+  display: flex;
+  max-width: 50rem;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 12rem auto 0;
+  padding: calc(var(--wall-top) + var(--room)) calc(var(--wall-right) + var(--room))
+    calc(var(--wall-bottom) + var(--room)) 2rem;
+  border-radius: 30px;
+  background: var(--deep);
+  box-shadow: var(--walls);
+}
+.plug-what {
+  min-width: 0;
+  flex: 1;
+  color: rgb(var(--on-blue));
+}
+.plug-what p {
+  color: rgb(var(--on-blue) / 0.72);
+  font-size: 0.9375rem;
+}
+:root[data-theme="light"] .plug-what p {
+  color: rgb(var(--on-blue) / 0.9);
+}
+/* What gets copied is always shown whole: without the room for one line it takes two. */
+.plug-what code {
+  display: block;
+  margin-top: 0.125rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.plug-what code.font-mono {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+/* It lies in a hole already, so its own is only a shadow. Its place is where the cap is seen, which
+   stands a little above it (.keycap). */
+.plug-key {
+  --deep: rgb(2 4 14 / 0.4);
+  --walls: none;
+  width: 6.875rem;
+  height: 3.625rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  translate: 1px 3px;
+}
+.plug-key::before {
+  inset: -5px;
+}
+.plug-key:focus-visible {
+  outline: none;
+}
+.plug-key:focus-visible > span {
+  outline: 2px solid rgb(var(--on-blue));
+  outline-offset: 3px;
+}
+:root[data-theme="light"] .plug-key {
+  --deep: rgb(14 30 92 / 0.4);
+}
+/* Where the cable comes out. */
+.plug-gland {
+  position: absolute;
+  top: -0.625rem;
+  left: 50%;
+  width: 2.25rem;
+  height: 1.125rem;
+  margin-left: -1.125rem;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #fff, #c9cfdd);
+  box-shadow:
+    inset 1px 1.5px 0 #fff,
+    3px 6px 9px rgb(2 4 14 / 0.6);
+}
+:root[data-theme="light"] .plug-gland {
+  box-shadow:
+    inset 1px 1.5px 0 #fff,
+    2px 4px 5px rgb(24 44 108 / 0.3),
+    4px 8px 12px rgb(24 44 108 / 0.19);
+}
+
+@media (max-width: 71.99rem) {
+  .plug-in {
+    --socket: 5.5rem;
+  }
+}
+/* One socket, for the agent that is chosen. */
+@media (max-width: 59.99rem) {
+  .plug-in {
+    --socket: 7rem;
+  }
+  .plug-field {
+    margin-top: 3rem;
+  }
+  .plug-air {
+    inset-inline: calc(var(--frame-x) * -1);
+  }
+  .sockets label .socket {
+    display: none;
+  }
+  .sockets label > :is(img, svg) {
+    border-radius: 10px;
+  }
+  .sockets label:has(:checked) > :is(img, svg) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .sockets label:has(:focus-visible) > :is(img, svg) {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
+  .socket-one {
+    display: flex;
+    margin: 2.25rem auto 0;
+  }
+  .plug-line {
+    margin-top: 7.75rem;
+  }
+}
+@media (max-width: 43.99rem) {
+  .sockets {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 1.25rem;
+  }
+  .sockets label > span {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .plug-line {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-top: calc(var(--wall-top) + 1.25rem);
+    padding-left: calc(var(--wall-left) + var(--room));
+  }
+  .plug-what {
+    min-height: 4.75rem;
+    padding-inline: 0.875rem;
+  }
+  .plug-what code {
+    margin-top: 0.25rem;
+  }
+  .plug-key {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plug-what {
+    animation: connect-in 260ms var(--ease-out);
+  }
+}

@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dropdown-menu"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/response-filter.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/response-filter.json",
   "registryPath": "r/formbricks/response-filter.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/response-filter.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/response-filter.json",
   "files": [
     "components/formbricks-response-filter.tsx",
     "tests/response-filter.kesai.spec.ts"

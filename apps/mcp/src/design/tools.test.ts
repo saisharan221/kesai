@@ -10,6 +10,7 @@ import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import { RUNNER_PATH } from "./runner-script.ts";
 import { createMemoryDesignState, type DesignStateProvider } from "./state.ts";
+import { resolveReferences } from "./tools.ts";
 
 const ACCEPT = "application/json, text/event-stream";
 const fixture = (name: string) =>
@@ -239,8 +240,9 @@ describe("design tools on MCP", () => {
     const spec = findings.find((f) => f.id === "spec-type");
     expect(spec?.measured).toContain("spec 12/14/16px");
     expect(spec?.measured).toContain("(vs Grafana Dashboard)");
+    // No open part, so no page on kesai.dev: the link is the screen's own source.
     expect(spec?.lookAt).toContain(
-      "Grafana Dashboard: type 12/14/16px (https://kesai.test/sites/grafana)",
+      "Grafana Dashboard: type 12/14/16px (https://grafana.example/d)",
     );
     expect(findings.find((f) => f.id === "spec-radius")?.lookAt).toContain("radius 2px");
     // A reference is a comparison, not a contract: no fails from its specs, and never its font.
@@ -253,6 +255,28 @@ describe("design tools on MCP", () => {
     expect(r.structuredContent.missing.join(" ")).toContain(
       "Not find_references results: linear/issues",
     );
+  });
+
+  test("a reference with an open part links to the product's page", async () => {
+    const part = {
+      id: "grafana/dashboard/legend",
+      siteSlug: "grafana",
+      screenSlug: "dashboard",
+      slug: "legend",
+      label: "Legend",
+      componentType: "chart",
+      builtWith: null,
+      notes: null,
+      matches: [],
+      legacy: false,
+    };
+    const url = async (status: "draft" | "approved") => {
+      const sites = createMemorySites({ ...SITES, parts: [{ ...part, status }] });
+      const found = await resolveReferences(sites, ["grafana/dashboard"], "https://kesai.test/");
+      return found.resolved[0]?.url;
+    };
+    expect(await url("approved")).toBe("https://kesai.test/sites/grafana");
+    expect(await url("draft")).toBe("https://grafana.example/d");
   });
 
   test("committed specs win over the reference's, and `fonts` is accepted", async () => {

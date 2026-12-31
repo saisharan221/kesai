@@ -46,61 +46,61 @@
     ]
   },
   "visual": {
-    "score": 0.95,
+    "score": 0.93,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.98
+        "score": 0.94
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.96
+        "score": 0.95
       },
       {
         "state": "default",
-        "variant": "phone",
-        "score": 0.9
-      },
-      {
-        "state": "hover",
-        "variant": "light",
-        "score": 0.98
-      },
-      {
-        "state": "hover",
-        "variant": "dark",
-        "score": 0.96
-      },
-      {
-        "state": "focus",
-        "variant": "light",
-        "score": 0.98
-      },
-      {
-        "state": "focus",
-        "variant": "dark",
-        "score": 0.96
-      },
-      {
-        "state": "selected",
-        "variant": "light",
-        "score": 0.99
-      },
-      {
-        "state": "selected",
-        "variant": "dark",
-        "score": 0.93
-      },
-      {
-        "state": "selected",
         "variant": "phone",
         "score": 0.88
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "selected",
+        "variant": "phone",
+        "score": 0.85
       }
     ],
     "size": {
-      "score": 1,
+      "score": 0.999,
       "perState": [
         {
           "state": "default",
@@ -134,7 +134,7 @@
             "h": 528
           },
           "original": {
-            "w": 370,
+            "w": 371,
             "h": 530
           }
         },
@@ -218,7 +218,7 @@
             "h": 672
           },
           "original": {
-            "w": 370,
+            "w": 371,
             "h": 674
           }
         }
@@ -227,7 +227,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:26:25.885Z",
+  "checkedAt": "2026-12-29T20:37:33.123Z",
   "kitHash": "kh1:sha256:5415a985ecac302d87bae4ab99f59da2346b6abfa40889b32277858b1f0f5020",
   "renders": [
     {
@@ -333,14 +333,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:26:32.299Z"
+    "checkedAt": "2026-12-29T20:37:39.477Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3441/demo/?part=calcom/date-override",
-      "checkedAt": "2026-12-07T04:26:25.885Z",
+      "url": "http://localhost:3421/demo/?part=calcom/date-override",
+      "checkedAt": "2026-12-29T20:37:33.123Z",
       "kitHash": "kh1:sha256:5415a985ecac302d87bae4ab99f59da2346b6abfa40889b32277858b1f0f5020",
       "behaviour": {
         "passed": 8,
@@ -439,14 +439,14 @@
         ]
       },
       "visual": {
-        "score": 95,
+        "score": 93,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 98,
-            "structure": 0.992,
-            "colour": 0.997,
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -464,9 +464,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 96,
-            "structure": 0.976,
-            "colour": 0.997,
+            "score": 95,
+            "structure": 0.97,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -484,18 +484,18 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 90,
-            "structure": 0.945,
-            "colour": 0.991,
+            "score": 88,
+            "structure": 0.925,
+            "colour": 0.996,
             "reached": true,
-            "size": 0.997,
+            "size": 0.996,
             "sizes": {
               "kit": {
                 "w": 370,
                 "h": 528
               },
               "original": {
-                "w": 370,
+                "w": 371,
                 "h": 530
               }
             },
@@ -504,9 +504,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 98,
-            "structure": 0.992,
-            "colour": 0.997,
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -524,9 +524,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 96,
-            "structure": 0.976,
-            "colour": 0.997,
+            "score": 95,
+            "structure": 0.97,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -544,9 +544,9 @@
           {
             "state": "focus",
             "variant": "light",
-            "score": 98,
-            "structure": 0.993,
-            "colour": 0.997,
+            "score": 95,
+            "structure": 0.968,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -564,9 +564,9 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 96,
-            "structure": 0.977,
-            "colour": 0.997,
+            "score": 95,
+            "structure": 0.971,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -584,9 +584,9 @@
           {
             "state": "selected",
             "variant": "light",
-            "score": 99,
-            "structure": 0.994,
-            "colour": 0.997,
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -604,9 +604,9 @@
           {
             "state": "selected",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.956,
-            "colour": 0.996,
+            "score": 92,
+            "structure": 0.952,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -624,18 +624,18 @@
           {
             "state": "selected",
             "variant": "phone",
-            "score": 88,
-            "structure": 0.929,
-            "colour": 0.989,
+            "score": 85,
+            "structure": 0.906,
+            "colour": 0.993,
             "reached": true,
-            "size": 0.998,
+            "size": 0.997,
             "sizes": {
               "kit": {
                 "w": 370,
                 "h": 672
               },
               "original": {
-                "w": 370,
+                "w": 371,
                 "h": 674
               }
             },
@@ -643,7 +643,7 @@
           }
         ],
         "missing": [],
-        "size": 1
+        "size": 0.999
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -691,14 +691,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:26:32.282Z"
+        "checkedAt": "2026-12-29T20:37:39.462Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T04:26:32.299Z",
+      "checkedAt": "2026-12-29T20:37:39.477Z",
       "behaviour": {
         "passed": 5,
         "total": 8,

@@ -1,8 +1,15 @@
-import { button, chip, chipCount } from "@cc/ui";
+// `/sections`: a few landing-page sections of every kind. `/sections?kind=hero` is a page of its
+// own, with all of that kind.
+import { button, chip, chipCount, cn, quietLink } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { SectionCard } from "../../components/sections/SectionCard.tsx";
-import { fetchSections } from "../../lib/sections.functions.ts";
+import { Unbroken } from "../../components/Unbroken.tsx";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
+import { fetchSections, type SectionGroup } from "../../lib/sections.functions.ts";
+import { KIND_NAMES, sectionsPath } from "../../lib/sections.ts";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
@@ -11,34 +18,67 @@ interface SectionsSearch {
   kind?: string;
 }
 
-const DESCRIPTION =
-  "Landing-page sections from shipped open-source websites: heroes, bento grids, code showcases, footers and more, each traced to the exact source lines, with how it is built and what to change before reusing it.";
+const GRID = "grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3";
 
 export const Route = createFileRoute("/sections/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SectionsSearch =>
     typeof search.kind === "string" && /^[a-z-]{1,24}$/.test(search.kind)
       ? { kind: search.kind }
       : {},
-  loader: () => fetchSections(),
-  head: ({ loaderData }) => {
-    const list = loaderData?.sections ?? [];
+  loaderDeps: ({ search }) => ({ kind: search.kind }),
+  loader: ({ deps }) => fetchSections({ data: deps }),
+  head: ({ match, loaderData }) => {
+    const groups = loaderData?.groups ?? [];
+    const one = match.search.kind ? groups[0] : undefined;
+    const base = { siteUrl: site.SITE_URL, siteName: site.SITE_NAME };
+    if (one) {
+      const { title, many } = KIND_NAMES[one.kind];
+      const path = sectionsPath(one.kind);
+      return {
+        ...seo({
+          ...base,
+          title: `${title}: ${one.count} real examples, with source`,
+          description: `${one.count} ${many} from shipped open-source sites, each with how it is built, its measurements, its source lines and what to change before reusing it.`,
+          path,
+        }),
+        scripts: [
+          jsonLdScript(
+            breadcrumbJsonLd(site.SITE_URL, [
+              { name: "Sections", path: sectionsPath() },
+              { name: title, path },
+            ]),
+          ),
+          jsonLdScript(
+            itemListJsonLd(
+              site.SITE_URL,
+              title,
+              one.sections.map((s) => ({ name: s.name, path: `/sections/${s.slug}` })),
+            ),
+          ),
+        ],
+      };
+    }
     return {
       ...seo({
-        siteUrl: site.SITE_URL,
-        siteName: site.SITE_NAME,
+        ...base,
         title: "Sections: real landing-page sections, traced to source",
-        description: DESCRIPTION,
-        path: "/sections",
+        description:
+          "Heroes, bento grids, code showcases, footers and more from shipped open-source websites, each with how it is built and the exact source lines.",
+        path: sectionsPath(),
+        noindex: Boolean(match.search.kind),
       }),
       scripts: [
-        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Sections", path: "/sections" }])),
-        ...(list.length
+        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Sections", path: sectionsPath() }])),
+        ...(groups.length
           ? [
               jsonLdScript(
                 itemListJsonLd(
                   site.SITE_URL,
-                  "Landing-page sections from open-source websites",
-                  list.map((s) => ({ name: s.name, path: `/sections/${s.slug}` })),
+                  "Landing-page sections by kind",
+                  groups.map((g) => ({
+                    name: KIND_NAMES[g.kind].title,
+                    path: sectionsPath(g.kind),
+                  })),
                 ),
               ),
             ]
@@ -60,21 +100,13 @@ function KindFilter({
   total: number;
 }) {
   const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    const on = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !on) return;
-    rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2;
-  }, [current]);
+  useKeepInView(ref, current);
   return (
-    <nav
-      ref={ref}
-      aria-label="Kind of section"
-      className="-mx-[var(--frame-x)] mt-8 flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-    >
+    <nav ref={ref} aria-label="Kind of section" className="chip-row mt-7">
       <Link
         to="/sections"
         search={{}}
+        activeOptions={{ exact: true }}
         replace
         resetScroll={false}
         aria-current={!current ? "page" : undefined}
@@ -104,36 +136,93 @@ function KindFilter({
   );
 }
 
+/** A few of one kind: whole rows on every window, so two on a phone, four on a tablet, else three. */
+function FrontGroup({ group, eager }: { group: SectionGroup; eager: boolean }) {
+  const id = `kind-${group.kind}`;
+  return (
+    <section aria-labelledby={id}>
+      <GroupHeading
+        id={id}
+        more={
+          <Link
+            to="/sections"
+            search={{ kind: group.kind }}
+            aria-label={`See all ${group.count} ${KIND_NAMES[group.kind].many}`}
+            className={cn(quietLink, "shrink-0 text-ui")}
+          >
+            See all {group.count}
+          </Link>
+        }
+      >
+        {KIND_NAMES[group.kind].title}
+      </GroupHeading>
+      <ul className={GRID}>
+        {group.sections.map((s, i) => (
+          <li
+            key={s.slug}
+            className={cn("min-w-0", i > 1 && "max-sm:hidden", i > 2 && "lg:hidden")}
+          >
+            <SectionCard section={s} eager={eager} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function AllOfAKind({ group }: { group: SectionGroup }) {
+  const pages = useProgressive(group.kind);
+  const shown = group.sections.slice(0, pages.limit);
+  return (
+    <>
+      <ul className={cn(GRID, "mt-8")}>
+        {shown.map((s, i) => (
+          <li key={s.slug} className="min-w-0">
+            <SectionCard section={s} eager={i < 3} />
+          </li>
+        ))}
+      </ul>
+      <ShowMore
+        shown={shown.length}
+        total={group.count}
+        noun={KIND_NAMES[group.kind].many}
+        onMore={pages.more}
+        onAll={pages.all}
+      />
+    </>
+  );
+}
+
 function SectionsIndex() {
-  const { sections, kinds } = Route.useLoaderData();
+  const { total, kinds, groups } = Route.useLoaderData();
   const { kind } = Route.useSearch();
-  const shown = kind ? sections.filter((s) => s.kind === kind) : sections;
+  const one = kind ? groups[0] : undefined;
 
   return (
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
-      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Sections
-      </h1>
+      <h1 className="list-title">{one ? KIND_NAMES[one.kind].title : "Sections"}</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        Real sections from shipped open-source sites, each traced to the exact source lines.
+        <Unbroken>
+          Real sections from shipped open-source sites, each traced to the exact source lines.
+        </Unbroken>
       </p>
 
-      <KindFilter current={kind} kinds={kinds} total={sections.length} />
+      <KindFilter current={kind} kinds={kinds} total={total} />
 
-      {shown.length ? (
-        <ul className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((s, i) => (
-            <li key={s.slug} className="min-w-0">
-              <SectionCard section={s} showKind={!kind} eager={i < 3} />
-            </li>
-          ))}
-        </ul>
-      ) : (
+      {one ? (
+        <AllOfAKind group={one} />
+      ) : kind ? (
         <div className="mt-10 flex flex-col items-start gap-3">
           <p className="text-fg-muted">No sections of that kind yet.</p>
           <Link to="/sections" search={{}} className={button("secondary", "sm")}>
             All sections
           </Link>
+        </div>
+      ) : (
+        <div className="mt-14 space-y-20 lg:mt-12">
+          {groups.map((g, i) => (
+            <FrontGroup key={g.kind} group={g} eager={i === 0} />
+          ))}
         </div>
       )}
     </div>

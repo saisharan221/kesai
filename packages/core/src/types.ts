@@ -57,7 +57,8 @@ export const ADAPTER_LABELS: Record<Adapter, string> = {
 
 export const compareSearchSchema = z.object({
   view: z.enum(["desktop", "phone"]).catch("desktop"),
-  mode: z.enum(["light", "dark"]).catch("light"),
+  /** Left out, previews follow the page's own theme. */
+  mode: z.enum(["light", "dark"]).optional().catch(undefined),
   filter: z.enum(["all", "registry", "npm", "html"]).catch("all"),
   pick: z.string().optional(),
   only: z.boolean().catch(false),

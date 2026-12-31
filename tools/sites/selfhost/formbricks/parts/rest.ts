@@ -186,6 +186,7 @@ const DEFS: Def[] = [
   },
   {
     part: "survey-list",
+    pad: 0,
     screen: "surveys",
     route: `${W}/surveys`,
     ready: `${LIST} tbody tr`,
@@ -334,6 +335,7 @@ const DEFS: Def[] = [
   },
   {
     part: "response-filter",
+    pad: 0,
     keyOpen: true,
     screen: "responses",
     route: `${NPS}/responses`,

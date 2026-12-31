@@ -61,7 +61,7 @@ const spec: PartSpec = {
     await page.locator(BAR).first().waitFor({ state: "visible" });
   },
   // Floats over the canvas with a shadow: keep its edge in the crop.
-  pad: 16,
+  pad: 0,
   selector: () => BAR,
   states: [
     {
@@ -86,15 +86,6 @@ const spec: PartSpec = {
       note: "Pointer over the Ellipse tool",
       drive: async (page) => {
         await page.locator(`${BAR} label[title^="Ellipse"]`).first().hover();
-      },
-    },
-    {
-      state: "focus",
-      variants: ["light", "dark"],
-      note: "Tab from the page start to the active tool: the ring is on its icon",
-      drive: async (page) => {
-        await tabToTools(page);
-        await page.mouse.move(700, 600);
       },
     },
   ],

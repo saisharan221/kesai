@@ -61,32 +61,32 @@
     ]
   },
   "visual": {
-    "score": 0.94,
+    "score": 0.97,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.91
+        "score": 0.98
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.87
+        "score": 0.96
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.99
-      },
-      {
-        "state": "filled",
-        "variant": "light",
         "score": 0.98
       },
       {
         "state": "filled",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "filled",
         "variant": "dark",
-        "score": 0.94
+        "score": 0.95
       }
     ],
     "size": {
@@ -157,7 +157,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:10:09.101Z",
+  "checkedAt": "2026-12-29T20:43:29.130Z",
   "kitHash": "kh1:sha256:f269c1f3e093d91209a72d2909fedfda442c4ea3ed0d4a62f6404f5d49345e7d",
   "renders": [
     {
@@ -255,14 +255,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:10:13.826Z"
+    "checkedAt": "2026-12-29T20:43:33.796Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3496/demo/?part=documenso/command-menu&embed",
-      "checkedAt": "2026-12-07T05:10:09.101Z",
+      "url": "http://localhost:3421/demo/?part=documenso/command-menu",
+      "checkedAt": "2026-12-29T20:43:29.130Z",
       "kitHash": "kh1:sha256:f269c1f3e093d91209a72d2909fedfda442c4ea3ed0d4a62f6404f5d49345e7d",
       "behaviour": {
         "passed": 11,
@@ -326,9 +326,11 @@
               "runs": [
                 "documents-draft"
               ],
-              "urlBefore": "http://localhost:3496/demo/?part=documenso/command-menu&embed",
-              "urlAfter": "http://localhost:3496/demo/?part=documenso/command-menu&embed",
-              "pageChanged": false
+              "urlBefore": "http://localhost:3421/demo/?part=documenso/command-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=documenso/command-menu",
+              "pageChanged": false,
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -393,14 +395,14 @@
         ]
       },
       "visual": {
-        "score": 94,
+        "score": 97,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 91,
-            "structure": 0.95,
-            "colour": 0.993,
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -418,9 +420,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 87,
-            "structure": 0.923,
-            "colour": 0.992,
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -438,9 +440,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 99,
-            "structure": 0.995,
-            "colour": 0.996,
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -458,9 +460,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 98,
+            "score": 99,
             "structure": 0.994,
-            "colour": 0.996,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -478,9 +480,9 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 94,
-            "structure": 0.972,
-            "colour": 0.992,
+            "score": 95,
+            "structure": 0.975,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -531,14 +533,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:10:13.809Z"
+        "checkedAt": "2026-12-29T20:43:33.776Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:10:13.826Z",
+      "checkedAt": "2026-12-29T20:43:33.796Z",
       "behaviour": {
         "passed": 6,
         "total": 11,

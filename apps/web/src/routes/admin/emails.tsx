@@ -126,7 +126,7 @@ function EmailsPage() {
             </label>
             <select
               id="start"
-              className={cn(input, "appearance-none pr-10 pointer-coarse:h-11")}
+              className={cn(input, "appearance-none pr-10 touch:h-11")}
               value={from ?? ""}
               onChange={(e) => start(e.target.value || undefined)}
             >
@@ -145,7 +145,7 @@ function EmailsPage() {
             </label>
             <input
               id="subject"
-              className={cn(input, "pointer-coarse:h-11")}
+              className={cn(input, "touch:h-11")}
               value={draft.subject}
               maxLength={200}
               onChange={(e) => update({ subject: e.target.value })}
@@ -157,7 +157,7 @@ function EmailsPage() {
             </label>
             <input
               id="preheader"
-              className={cn(input, "pointer-coarse:h-11")}
+              className={cn(input, "touch:h-11")}
               value={draft.preheader ?? ""}
               maxLength={200}
               onChange={(e) => update({ preheader: e.target.value })}
@@ -228,7 +228,7 @@ function EmailsPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              className={button("secondary", "md", "pointer-coarse:h-11")}
+              className={button("secondary", "md", "touch:h-11")}
               disabled={!ready || busy !== null}
               onClick={() => run("test")}
             >
@@ -238,14 +238,14 @@ function EmailsPage() {
               <>
                 <button
                   type="button"
-                  className={button("ghost", "md", "pointer-coarse:h-11")}
+                  className={button("ghost", "md", "touch:h-11")}
                   onClick={() => setConfirming(false)}
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
-                  className={button("accent", "md", "pointer-coarse:h-11")}
+                  className={button("accent", "md", "touch:h-11")}
                   disabled={busy !== null}
                   onClick={() => run("send")}
                 >
@@ -255,7 +255,7 @@ function EmailsPage() {
             ) : (
               <button
                 type="button"
-                className={button("primary", "md", "pointer-coarse:h-11")}
+                className={button("primary", "md", "touch:h-11")}
                 disabled={!ready || reach.reachable === 0 || busy !== null}
                 onClick={() => setConfirming(true)}
               >

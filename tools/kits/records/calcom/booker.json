@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "calendar"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/booker.json",
+  "registryUrl": "https://kesai.dev/r/calcom/booker.json",
   "registryPath": "r/calcom/booker.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/booker.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/booker.json",
   "files": [
     "components/calcom-booker.tsx",
     "tests/booker.kesai.spec.ts"

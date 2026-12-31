@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "overview.pages-table.default.light.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "overview.pages-table.default.dark.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "overview.pages-table.default.phone.webp",
       "box": {
-        "x": 0.0103,
-        "y": 0.2358,
-        "w": 0.9795,
-        "h": 0.5983
+        "x": 0.0308,
+        "y": 0.2453,
+        "w": 0.9385,
+        "h": 0.5794
       },
       "rect": {
         "x": 12,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "overview.pages-table.hover.light.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "overview.pages-table.hover.dark.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "overview.pages-table.focus.light.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "overview.pages-table.focus.dark.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -196,10 +196,10 @@
       "variant": "light",
       "file": "overview.pages-table.selected.light.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -220,10 +220,10 @@
       "variant": "dark",
       "file": "overview.pages-table.selected.dark.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -244,10 +244,10 @@
       "variant": "light",
       "file": "overview.pages-table.loading.light.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,
@@ -268,10 +268,10 @@
       "variant": "dark",
       "file": "overview.pages-table.loading.dark.webp",
       "box": {
-        "x": 0.1889,
-        "y": 0.5276,
-        "w": 0.4014,
-        "h": 0.3447
+        "x": 0.1944,
+        "y": 0.5324,
+        "w": 0.3903,
+        "h": 0.3353
       },
       "rect": {
         "x": 280,

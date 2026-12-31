@@ -15,7 +15,7 @@ The full loop `get_design_playbook` returns over MCP, step by step. Tool names r
 ## 2. References
 
 - Call `find_references` with the query below (add `theme` if the brief fixes one). Open each `imageUrl`, read its `whyItWorks`, and pick 2–3 that differ from each other. For each, write one mechanism to carry over (not a skin) and one thing to leave out.
-- Only if it returns no references (its `note` says so): `get_site()` to list real product teardowns, `get_site({ slug })` for the closest, and `find_components_like({ type })` for where real products use each part.
+- Only if it returns no references (its `note` says so): `get_site()` lists real product teardowns, `get_site({ slug })` opens one, `find_components_like({ type })` shows where real products use a part.
 - Study, don't copy: never ship their screenshots, logos, copy or brand colours. Your brief decides what fits.
 
 **Output:** References used as `site/screen` (as returned) with carry-over and leave-out for each.
@@ -44,18 +44,19 @@ The full loop `get_design_playbook` returns over MCP, step by step. Tool names r
 
 ## 6. Commit to specs
 
-- Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (each reference lists matched installable components).
+- Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (a reference may list `parts` and `components` that install).
 - Each value gets a reason tied to the brief or a reference ('14px body: dense daily table, matches <reference>'). 'Library default' is not a reason; 'the default fits because…' is.
 - Include `specs.character`, `shape`, `composition`, and `protectedBrand`. On `bold`/`overhaul` redesigns, show 2–3 named directions for user sign-off (`approvedBy: 'user'`) before coding.
 
 **Output:** A spec block with a reason per value.
 
-## 7. Build with real components
+## 7. Build with real parts
 
-- Use strong project primitives first, and actively replace clunky hand-rolled blocks or generic default cards with measured catalog components: `find_components_like` (what real products use), `compare_components` (measured size, primitives, licence), `search_components`; then `get_component_source` and keep the credit header.
-- A pattern that appears on two sibling screens is one shared component, not two hand-made copies.
+- Real product parts first. When a reference lists `parts`, install the ones the brief needs instead of writing them, then give them your tokens and data (`get_build_kit` has the wiring). `find_teardown({ query })` searches the rest.
+- Then project primitives, then measured catalog components (`compare_components`, `search_components`, `get_component_source`; keep the credit header).
+- A pattern on two sibling screens is one shared component, not two copies.
 
-**Output:** Component per part, with why.
+**Output:** Component per part, its source and why.
 
 ## 8. Composition before polish
 

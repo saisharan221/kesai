@@ -1,0 +1,1052 @@
+diff --git a/umami-metrics-bar.tsx b/umami-metrics-bar.tsx
+--- a/umami-metrics-bar.tsx
++++ b/umami-metrics-bar.tsx
+@@ -46,7 +46,10 @@
+ //   <MetricsBar isLoading />                         // while the stats load
+ //
+ // Or pass your own metrics: { label, value, change, format, reverseColors }.
+-import "@fontsource-variable/inter";
++//
++// Kelpline changes: the host theme maps "good" to --positive and "bad" to the amber --negative
++// (a drop in traffic is not an error), pills are rounded, labels are muted, values 32px, and
++// Inter is not loaded (the host font is used).
+ 
+ export type UmamiTheme = "umami" | "host";
+ 
+@@ -144,8 +147,8 @@ const umamiTheme = (theme: UmamiTheme) =>
+         "[--umami-surface:var(--card)] [--umami-fg:var(--card-foreground)]",
+         "[--umami-edge:var(--border)] [--umami-fg-muted:var(--muted-foreground)]",
+         "[--umami-raised:var(--muted)] [--umami-font:inherit]",
+-        "[--umami-good:var(--foreground)] [--umami-good-bg:var(--muted)]",
+-        "[--umami-bad:var(--destructive)] [--umami-bad-bg:var(--muted)]",
++        "[--umami-good:var(--positive)] [--umami-good-bg:var(--positive-soft)]",
++        "[--umami-bad:var(--negative)] [--umami-bad-bg:var(--negative-soft)]",
+       )
+     : cx(
+         "[--umami-surface:#ffffff] [--umami-fg:#171717] [--umami-edge:#d4d4d4]",
+@@ -167,7 +170,7 @@ const Arrow = ({ up }: { up: boolean }) => (
+   >
+     <svg
+       aria-hidden="true"
+-      className="size-4"
++      className="size-3.5"
+       fill="none"
+       stroke="currentColor"
+       strokeLinecap="round"
+@@ -187,20 +190,22 @@ function Change({ metric }: { metric: Metric }) {
+   const format = metric.format ?? formatLongNumber;
+   const diff = value - change;
+   const pct = Number(diff !== 0 ? (change / diff) * 100 : value !== 0 ? 100 : 0) || 0;
+-  const neutral = change === 0 || Number.isNaN(change);
++  // A change that rounds to 0% is shown as no change, not as a coloured "↑ 0%".
++  const neutral = change === 0 || Number.isNaN(change) || Math.abs(~~pct) === 0;
+   const positive = change >= 0;
+   const good = reverseColors ? !positive : positive;
+   const shown = `${Math.abs(~~pct)}%`;
+   const raw = format(change);
+   const said = neutral
+     ? `${LABELS.same}`
+-    : `${positive ? LABELS.up : LABELS.down} ${shown} (${raw}) ${LABELS.previous}`;
++    : // The comparison period is named once, in the list's label, not in every card.
++      `${positive ? LABELS.up : LABELS.down} ${shown} (${raw})`;
+   return (
+     <span
+       data-kesai-change=""
+       title={raw}
+       className={cx(
+-        "flex items-center gap-2 self-start px-2 py-1",
++        "flex items-center gap-1 self-start rounded-md px-1.5 py-0.5 font-medium tabular-nums",
+         neutral
+           ? "bg-(--umami-raised) text-(--umami-fg-muted)"
+           : good
+@@ -209,7 +214,7 @@ function Change({ metric }: { metric: Metric }) {
+       )}
+     >
+       {!neutral && <Arrow up={positive} />}
+-      <span aria-hidden="true" className="text-sm">
++      <span aria-hidden="true" className="text-xs">
+         {shown}
+       </span>
+       <span className="sr-only">{said}</span>
+@@ -281,25 +286,30 @@ export function MetricsBar({
+       data-kesai-part="metrics-bar"
+       className={cx(
+         base,
+-        "overflow-hidden rounded-md border border-(--umami-edge) bg-(--umami-surface)",
++        "overflow-hidden rounded-xl border border-(--umami-edge) bg-(--umami-surface)",
+         className,
+       )}
+     >
+       <dl
+         aria-label={label}
+-        className="m-0 mr-[-1px] mb-[-1px] grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))]"
++        className="m-0 mr-[-1px] mb-[-1px] grid grid-cols-2 md:grid-cols-5"
+       >
+         {metrics.map((m) => (
+           <div
+             key={m.label}
+             data-kesai-item=""
+-            className="flex flex-col justify-center gap-2 border-r border-b border-(--umami-edge) px-6 py-4"
++            className="flex min-w-0 flex-col justify-start gap-2 border-r border-b border-(--umami-edge) px-4 py-4 first:col-span-2 md:px-5 md:first:col-span-1 lg:px-6"
+           >
+             <dt className="flex items-center justify-between">
+-              <span className="text-sm font-bold whitespace-nowrap">{m.label}</span>
++              <span className="text-sm font-medium whitespace-nowrap text-(--umami-fg-muted)">
++                {m.label}
++              </span>
+             </dt>
+-            <dd className="m-0 flex flex-col gap-2">
+-              <span className="text-4xl/[40px] font-bold whitespace-nowrap" title={String(m.value)}>
++            <dd className="m-0 flex flex-col items-start gap-1.5 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-3">
++              <span
++                className="text-[28px]/[32px] font-semibold tracking-tight whitespace-nowrap tabular-nums md:text-[32px]/[36px]"
++                title={String(m.value)}
++              >
+                 {(m.format ?? formatLongNumber)(m.value)}
+               </span>
+               {showChange && <Change metric={m} />}
+diff --git a/umami-pageviews-chart.tsx b/umami-pageviews-chart.tsx
+--- a/umami-pageviews-chart.tsx
++++ b/umami-pageviews-chart.tsx
+@@ -77,7 +77,12 @@
+ // Buckets ending in "Z" are read as wall-clock times, as Umami's API sends them (already in the
+ // website's time zone), so the chart draws the same in every browser time zone. minDate and
+ // maxDate are wall-clock too. A bar click and Notes also dispatch a `kesai:run` event.
+-import "@fontsource-variable/inter";
++//
++// Kelpline changes: an optional `previous` series (the previous period's visitors, plotted on this
++// period's buckets) drawn as a dashed gray line; one tooltip per bucket listing every series
++// (index mode) instead of one bar at a time; solid bars from two steps of one ramp
++// (--chart-1, --chart-2) with rounded tops; a `heading` slot with the legend beside it; a shorter,
++// responsive plot; auto-skipped x ticks; Inter not loaded (host font).
+ import ChartJS, { type ActiveElement, type ChartEvent, type TooltipModel } from "chart.js/auto";
+ import "chartjs-adapter-date-fns";
+ import {
+@@ -119,7 +124,10 @@ export interface PageviewsPoint {
+ }
+ 
+ export interface PageviewsChartProps {
+-  data: { pageviews: PageviewsPoint[]; sessions: PageviewsPoint[] };
++  /** `previous`: the previous period's visitors, x on this period's buckets, d its real date. */
++  data: { pageviews: PageviewsPoint[]; sessions: PageviewsPoint[]; previous?: PageviewsPoint[] };
++  /** Shown top left, with the legend beside it. */
++  heading?: ReactNode;
+   unit: ChartUnit;
+   /** The window's first and last moment (wall-clock); a bucket is drawn for every unit between. */
+   minDate: Date;
+@@ -130,7 +138,7 @@ export interface PageviewsChartProps {
+   onNotes?: () => void;
+   /** The row above the chart, right-aligned (Umami: the unit filter, empty for an hourly range). */
+   toolbar?: ReactNode;
+-  labels?: { visitors?: string; views?: string; notes?: string };
++  labels?: { visitors?: string; views?: string; previous?: string; notes?: string };
+   /** "umami": Umami's own colours. "host": your shadcn tokens. */
+   theme?: UmamiTheme;
+   className?: string;
+@@ -171,6 +179,16 @@ const TITLE_FORMATS: Record<ChartUnit, string> = {
+   year: "yyyy",
+ };
+ 
++/** The previous period's date, in the tooltip. */
++const SHORT_FORMATS: Record<ChartUnit, string> = {
++  minute: "p",
++  hour: "EEE p",
++  day: "MMM d",
++  week: "MMM d",
++  month: "MMM yyyy",
++  year: "yyyy",
++};
++
+ /** Umami's parseBackendDate: a "Z" time is the website's wall-clock time, read as local. */
+ function parseBackendDate(value: string | number | Date): Date {
+   if (typeof value === "string" && value.endsWith("Z")) {
+@@ -254,8 +272,10 @@ const tokens = (theme: UmamiTheme) =>
+     ? cx(
+         "[--umami-surface:var(--card)] [--umami-fg:var(--foreground)] [--umami-edge:var(--border)]",
+         "[--umami-fg-disabled:var(--muted-foreground)] [--umami-interactive:var(--accent)]",
+-        "[--umami-focus-ring:var(--ring)] [--umami-chart-primary:var(--primary)]",
+-        "[--umami-chart-text:var(--muted-foreground)] [--umami-chart-line:var(--border)]",
++        "[--umami-fg-muted:var(--muted-foreground)] [--umami-popover:var(--popover)]",
++        "[--umami-focus-ring:var(--ring)] [--umami-chart-primary:var(--chart-1)]",
++        "[--umami-chart-secondary:var(--chart-2)] [--umami-chart-prev:var(--chart-prev)]",
++        "[--umami-chart-text:var(--chart-text)] [--umami-chart-line:var(--chart-line)]",
+         "[--umami-font:inherit]",
+       )
+     : cx(
+@@ -271,6 +291,8 @@ const tokens = (theme: UmamiTheme) =>
+ 
+ interface Palette {
+   primary: [number, number, number];
++  secondary: [number, number, number];
++  prev: [number, number, number];
+   text: string;
+   line: string;
+   font: string;
+@@ -292,8 +314,11 @@ function readPalette(el: HTMLElement): Palette {
+   const s = getComputedStyle(el);
+   const v = (name: string) => s.getPropertyValue(name).trim();
+   const rgb = (name: string) => `rgb(${toRgb(v(name)).join(", ")})`;
++  const primary = toRgb(v("--umami-chart-primary"));
+   return {
+-    primary: toRgb(v("--umami-chart-primary")),
++    primary,
++    secondary: v("--umami-chart-secondary") ? toRgb(v("--umami-chart-secondary")) : primary,
++    prev: v("--umami-chart-prev") ? toRgb(v("--umami-chart-prev")) : [131, 131, 131],
+     text: rgb("--umami-chart-text"),
+     line: rgb("--umami-chart-line"),
+     font: s.fontFamily,
+@@ -302,27 +327,42 @@ function readPalette(el: HTMLElement): Palette {
+ 
+ const rgba = ([r, g, b]: [number, number, number], a: number) => `rgba(${r}, ${g}, ${b}, ${a})`;
+ 
+-interface Tip {
+-  title: string;
++interface TipRow {
+   color?: string;
++  dashed?: boolean;
++  label: string;
+   value: string;
+ }
+ 
+-/** zen's StatusLight: an 8px dot in a 12px box, then the text. */
+-function StatusLight({ color, children }: { color?: string; children: ReactNode }) {
+-  return (
+-    <span className="flex flex-row items-center gap-2 text-sm">
+-      <span
+-        aria-hidden="true"
+-        className="relative flex size-3 flex-row items-center justify-center"
+-      >
+-        <span className="size-2 rounded-full bg-neutral-400" style={{ backgroundColor: color }} />
+-      </span>
+-      {children}
+-    </span>
++interface Tip {
++  title: string;
++  rows: TipRow[];
++}
++
++/** A legend or tooltip key that mirrors its mark: a square for bars, a dashed stroke for a line. */
++function Key({ color, dashed }: { color?: string; dashed?: boolean }) {
++  return dashed ? (
++    <svg aria-hidden="true" width="14" height="10" viewBox="0 0 14 10" className="shrink-0">
++      <line
++        x1="0"
++        y1="5"
++        x2="14"
++        y2="5"
++        stroke={color}
++        strokeWidth="2"
++        strokeDasharray="3 2"
++      />
++    </svg>
++  ) : (
++    <span
++      aria-hidden="true"
++      className="size-2.5 shrink-0 rounded-[3px]"
++      style={{ backgroundColor: color }}
++    />
+   );
+ }
+ 
++
+ const EDGE_PADDING = 8;
+ const POINTER_OFFSET = 10;
+ 
+@@ -367,13 +407,17 @@ function ChartTooltip({ tip, start }: { tip: Tip; start: { x: number; y: number
+       className="pointer-events-none fixed z-50 w-fit max-w-xs -translate-x-1/2 -translate-y-[calc(100%+10px)] text-sm"
+       style={{ left: pos.x, top: pos.y }}
+     >
+-      <div className="flex flex-col gap-[10.5px] rounded-[5.25px] bg-black/80 p-[14px] text-white">
+-        <span className="text-[12.25px]/[17.5px]">{tip.title}</span>
+-        <div className="flex flex-row items-center">
+-          <StatusLight color={tip.color}>
+-            <span className="text-[12.25px]/[17.5px]">{tip.value}</span>
+-          </StatusLight>
+-        </div>
++      <div className="flex min-w-48 flex-col gap-2 rounded-lg border border-(--umami-edge) bg-(--umami-popover,var(--umami-surface)) p-3 text-(--umami-fg) shadow-lg">
++        <span className="text-xs text-(--umami-fg-muted,var(--umami-chart-text))">{tip.title}</span>
++        {tip.rows.map((row) => (
++          <div key={row.label} className="flex flex-row items-center gap-2">
++            <Key color={row.color} dashed={row.dashed} />
++            <span className="font-semibold tabular-nums">{row.value}</span>
++            <span className="text-xs text-(--umami-fg-muted,var(--umami-chart-text))">
++              {row.label}
++            </span>
++          </div>
++        ))}
+       </div>
+     </div>
+   );
+@@ -396,12 +440,15 @@ export function PageviewsChart({
+   onBarClick,
+   onNotes,
+   toolbar,
++  heading,
+   labels,
+   theme = "umami",
+   className,
+ }: PageviewsChartProps) {
+   const visitorsLabel = labels?.visitors ?? "Visitors";
+   const viewsLabel = labels?.views ?? "Views";
++  const previousLabel = labels?.previous ?? "Previous period";
++  const hasPrevious = !!data.previous;
+   const notesLabel = labels?.notes ?? "Notes";
+   const id = useId();
+   const root = useRef<HTMLDivElement>(null);
+@@ -412,13 +459,14 @@ export function PageviewsChart({
+   const onBarClickRef = useRef(onBarClick);
+   onBarClickRef.current = onBarClick;
+   const [palette, setPalette] = useState<Palette | null>(null);
+-  const [hidden, setHidden] = useState<boolean[]>([false, false]);
++  const [hidden, setHidden] = useState<boolean[]>([false, false, false]);
+   const [tip, setTip] = useState<Tip | null>(null);
+ 
+   const series = useMemo(
+     () => ({
+       visitors: generateTimeSeries(data.sessions, minDate, maxDate, unit),
+       views: generateTimeSeries(data.pageviews, minDate, maxDate, unit),
++      previous: data.previous ? generateTimeSeries(data.previous, minDate, maxDate, unit) : [],
+     }),
+     [data, minDate, maxDate, unit],
+   );
+@@ -455,69 +503,111 @@ export function PageviewsChart({
+ 
+   const handleTooltip = useCallback(
+     ({ tooltip }: { tooltip: TooltipModel<"bar"> }) => {
+-      const point = tooltip.dataPoints?.[0];
+-      const raw = point?.raw as SeriesPoint | undefined;
+-      const next: Tip | null =
+-        tooltip.opacity && point && raw
+-          ? {
+-              title: format(parseBackendDate(raw.d || raw.x), TITLE_FORMATS[unit]),
+-              color: String(
+-                tooltip.labelColors?.[0]?.borderColor || tooltip.labelColors?.[0]?.backgroundColor,
+-              ),
+-              value: `${formatLongNumber(raw.y ?? 0)} ${point.dataset.label}`,
+-            }
+-          : null;
+-      setTip((prev) =>
+-        prev?.title === next?.title && prev?.color === next?.color && prev?.value === next?.value
+-          ? prev
+-          : next,
+-      );
++      const points = tooltip.dataPoints ?? [];
++      const first = points[0];
++      let next: Tip | null = null;
++      if (tooltip.opacity && first) {
++        const { add, start } = DATE_FUNCTIONS[unit];
++        const bucket = add(start(minDate), first.dataIndex);
++        next = {
++          title: format(bucket, TITLE_FORMATS[unit]),
++          rows: [...points]
++            .sort((a, b) => a.datasetIndex - b.datasetIndex)
++            .map((point) => {
++              const raw = point.raw as SeriesPoint;
++              const isPrev = point.datasetIndex === 2;
++              const when =
++                isPrev && raw.d ? ` (${format(parseBackendDate(raw.d), SHORT_FORMATS[unit])})` : "";
++              const color = point.dataset.borderColor ?? point.dataset.backgroundColor;
++              return {
++                color: typeof color === "string" ? color : undefined,
++                dashed: isPrev,
++                label: `${point.dataset.label}${when}`,
++                value: raw.y == null ? "–" : formatLongNumber(raw.y),
++              };
++            }),
++        };
++      }
++      setTip((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+     },
+-    [unit],
++    [unit, minDate],
+   );
+ 
+   // Umami's datasets and options (PageviewsChart, BarChart, Chart), with the resolved colours.
+   const config = useMemo(() => {
+     if (!palette) return null;
+-    const { primary, text, line, font } = palette;
++    const { primary, secondary, prev, text, line, font } = palette;
+     const min = format(minDate, DATE_FORMATS[unit]);
+     const max = format(maxDate, DATE_FORMATS[unit]);
++    const radius = { topLeft: 3, topRight: 3, bottomLeft: 0, bottomRight: 0 };
++    const reduced =
++      typeof window !== "undefined" &&
++      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+     return {
+       datasets: [
+         {
+           type: "bar" as const,
+           label: visitorsLabel,
+           data: series.visitors,
+-          borderWidth: 1,
+-          barPercentage: 0.9,
++          borderWidth: 0,
++          borderRadius: radius,
++          borderSkipped: "bottom" as const,
++          barPercentage: 0.62,
+           categoryPercentage: 0.9,
+-          hoverBackgroundColor: rgba(primary, 0.9),
+-          backgroundColor: rgba(primary, 0.6),
+-          borderColor: rgba(primary, 0.9),
+-          hoverBorderColor: rgba(primary, 1),
++          backgroundColor: rgba(primary, 1),
++          borderColor: rgba(primary, 1),
++          hoverBackgroundColor: rgba(primary, 0.85),
+           order: 3,
+         },
+         {
+           type: "bar" as const,
+           label: viewsLabel,
+           data: series.views,
++          borderWidth: 0,
++          borderRadius: radius,
++          borderSkipped: "bottom" as const,
+           barPercentage: 0.9,
+           categoryPercentage: 0.9,
+-          borderWidth: 1,
+-          hoverBackgroundColor: rgba(primary, 0.7),
+-          backgroundColor: rgba(primary, 0.4),
+-          borderColor: rgba(primary, 0.7),
+-          hoverBorderColor: rgba(primary, 1),
++          backgroundColor: rgba(secondary, 1),
++          borderColor: rgba(secondary, 1),
++          hoverBackgroundColor: rgba(secondary, 0.85),
+           order: 4,
+         },
++        ...(hasPrevious
++          ? [
++              {
++                type: "line" as const,
++                label: previousLabel,
++                data: series.previous,
++                borderColor: rgba(prev, 1),
++                backgroundColor: rgba(prev, 1),
++                borderWidth: 2,
++                borderDash: [5, 4],
++                pointRadius: 0,
++                pointHoverRadius: 4,
++                pointHoverBorderWidth: 2,
++                tension: 0.25,
++                spanGaps: true,
++                order: 1,
++              },
++            ]
++          : []),
+       ],
+       options: {
+         responsive: true,
+         maintainAspectRatio: false,
+-        animation: { duration: 300, resize: { duration: 0 }, active: { duration: 0 } },
++        animation: reduced
++          ? (false as const)
++          : { duration: 300, resize: { duration: 0 }, active: { duration: 0 } },
++        interaction: { mode: "index" as const, intersect: false },
+         plugins: {
+           legend: { display: false },
+-          tooltip: { enabled: false, intersect: true, external: handleTooltip },
++          tooltip: {
++            enabled: false,
++            mode: "index" as const,
++            intersect: false,
++            external: handleTooltip,
++          },
+         },
+         onClick: (event: ChartEvent, elements: ActiveElement[]) => {
+           const native = event.native as (MouseEvent & { pointerType?: string }) | null;
+@@ -554,8 +644,9 @@ export function PageviewsChart({
+             border: { color: line },
+             ticks: {
+               color: text,
+-              font: { family: font },
+-              autoSkip: false,
++              font: { family: font, size: 12 },
++              autoSkip: true,
++              autoSkipPadding: 16,
+               maxRotation: 0,
+               callback: (label: string | number, index: number, values: { value: number }[]) =>
+                 dateLabel(unit, values[index]?.value ?? 0, String(label)),
+@@ -567,10 +658,12 @@ export function PageviewsChart({
+             beginAtZero: true,
+             stacked: false,
+             grid: { color: line },
+-            border: { color: line },
++            border: { display: false },
+             ticks: {
+               color: text,
+-              font: { family: font },
++              font: { family: font, size: 12 },
++              maxTicksLimit: 5,
++              padding: 8,
+               callback: (label: string | number) =>
+                 +label > 1000 ? formatLongNumber(+label) : label,
+             },
+@@ -578,22 +671,35 @@ export function PageviewsChart({
+         },
+       },
+     };
+-  }, [palette, series, unit, minDate, maxDate, visitorsLabel, viewsLabel, handleTooltip]);
++  }, [
++    palette,
++    series,
++    unit,
++    minDate,
++    maxDate,
++    visitorsLabel,
++    viewsLabel,
++    previousLabel,
++    hasPrevious,
++    handleTooltip,
++  ]);
+ 
+   // Create the chart once the colours are known, then update it in place (as Umami's Chart does).
+   useEffect(() => {
+     if (!config || !canvas.current) return;
+     const current = chart.current;
+     if (current) {
+-      current.data.datasets = config.datasets;
++      current.data.datasets = config.datasets as never;
+       current.options = config.options as never;
+-      for (const [i, h] of hidden.entries()) current.setDatasetVisibility(i, !h);
++      for (const [i, h] of hidden.entries()) {
++        if (i < config.datasets.length) current.setDatasetVisibility(i, !h);
++      }
+       current.update();
+       return;
+     }
+     chart.current = new ChartJS(canvas.current, {
+       type: "bar",
+-      data: { datasets: config.datasets },
++      data: { datasets: config.datasets as never },
+       options: config.options as never,
+     });
+   }, [config]);
+@@ -617,14 +723,16 @@ export function PageviewsChart({
+   };
+ 
+   const legend = [
+-    // Legend.tsx: the dot is the series' fill with 0.2 more alpha.
+-    { label: visitorsLabel, color: palette ? rgba(palette.primary, 0.8) : undefined },
+-    { label: viewsLabel, color: palette ? rgba(palette.primary, 0.6) : undefined },
+-  ];
++    { label: visitorsLabel, color: palette ? rgba(palette.primary, 1) : undefined },
++    { label: viewsLabel, color: palette ? rgba(palette.secondary, 1) : undefined },
++    ...(hasPrevious
++      ? [{ label: previousLabel, color: palette ? rgba(palette.prev, 1) : undefined, dashed: true }]
++      : []),
++  ] as { label: string; color?: string; dashed?: boolean }[];
+   const chartName = `${visitorsLabel} and ${viewsLabel.toLowerCase()} by ${unit}`;
+   const legendRow = (
+     // biome-ignore lint/a11y/useSemanticElements: a group of toggle buttons, not a fieldset
+-    <div role="group" aria-label="Series" className="flex flex-row flex-wrap justify-center gap-3">
++    <div role="group" aria-label="Series" className="flex flex-row flex-wrap gap-x-4 gap-y-0 md:gap-y-1">
+       {legend.map((item, i) => (
+         <button
+           key={item.label}
+@@ -632,18 +740,19 @@ export function PageviewsChart({
+           data-kesai-legend=""
+           aria-pressed={!hidden[i]}
+           onClick={() => toggle(i)}
+-          className="flex cursor-pointer flex-row rounded border-0 bg-transparent p-0 text-inherit outline-none focus-visible:ring-[3px] focus-visible:ring-(--umami-focus-ring)/50"
++          className="flex min-h-11 cursor-pointer md:min-h-6 flex-row items-center gap-2 rounded border-0 bg-transparent p-0 text-inherit outline-none focus-visible:ring-[3px] focus-visible:ring-(--umami-focus-ring)/50"
+         >
+-          <StatusLight color={item.color}>
+-            <span
+-              className={cx(
+-                "max-w-[300px] truncate text-sm",
+-                hidden[i] && "text-(--umami-fg-disabled)",
+-              )}
+-            >
+-              {item.label}
+-            </span>
+-          </StatusLight>
++          <span className={cx("flex items-center", hidden[i] && "opacity-30")}>
++            <Key color={item.color} dashed={item.dashed} />
++          </span>
++          <span
++            className={cx(
++              "max-w-[300px] truncate text-sm",
++              hidden[i] ? "text-(--umami-fg-disabled) line-through" : "text-(--umami-fg-muted,inherit)",
++            )}
++          >
++            {item.label}
++          </span>
+         </button>
+       ))}
+     </div>
+@@ -655,14 +764,20 @@ export function PageviewsChart({
+       data-kesai-part="pageviews-chart"
+       className={cx(
+         tokens(theme),
+-        "relative flex min-h-[520px] flex-col gap-3 rounded-md border border-(--umami-edge) bg-(--umami-surface) px-3 py-6 md:px-6",
++        "relative flex flex-col gap-4 rounded-xl border border-(--umami-edge) bg-(--umami-surface) px-3 py-4 md:px-6 md:py-5",
+         "font-(family-name:--umami-font) text-sm/[1.5] text-(--umami-fg) antialiased",
+         className,
+       )}
+     >
+-      <div className="flex flex-row justify-end">{toolbar}</div>
++      <div className="flex flex-col gap-x-6 gap-y-2 px-1 md:flex-row md:items-start md:justify-between md:px-0">
++        {heading}
++        <div className="flex flex-row flex-wrap items-center gap-3 md:justify-end md:pt-0.5">
++          {legendRow}
++          {toolbar}
++        </div>
++      </div>
+       <div className="flex flex-col gap-6">
+-        <div className="h-[400px]">
++        <div className="h-[240px] md:h-[300px]">
+           <div className="relative size-full overflow-hidden">
+             <canvas
+               ref={canvas}
+@@ -673,10 +788,9 @@ export function PageviewsChart({
+             />
+           </div>
+         </div>
+-        {onNotes ? (
++        {onNotes && (
+           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+-            <div className="col-start-2">{legendRow}</div>
+-            <div className="justify-self-end">
++            <div className="justify-self-end col-start-3">
+               <button
+                 type="button"
+                 data-kesai-notes=""
+@@ -711,17 +825,18 @@ export function PageviewsChart({
+               </button>
+             </div>
+           </div>
+-        ) : (
+-          legendRow
+         )}
+       </div>
+-      <table id={`${id}-table`} className="sr-only">
++      {/* A table ignores width: 1px, so the visually hidden box is a wrapper. */}
++      <div className="sr-only">
++      <table id={`${id}-table`} className="tabular-nums">
+         <caption>{chartName}</caption>
+         <thead>
+           <tr>
+             <th scope="col">Time</th>
+             <th scope="col">{visitorsLabel}</th>
+             <th scope="col">{viewsLabel}</th>
++            {hasPrevious && <th scope="col">{previousLabel}</th>}
+           </tr>
+         </thead>
+         <tbody>
+@@ -735,10 +850,12 @@ export function PageviewsChart({
+               </th>
+               <td>{v.y ?? 0}</td>
+               <td>{series.views[i]?.y ?? 0}</td>
++              {hasPrevious && <td>{series.previous[i]?.y ?? 0}</td>}
+             </tr>
+           ))}
+         </tbody>
+       </table>
++      </div>
+       {tip && <ChartTooltip tip={tip} start={pointer.current} />}
+     </div>
+   );
+diff --git a/umami-pages-table.tsx b/umami-pages-table.tsx
+--- a/umami-pages-table.tsx
++++ b/umami-pages-table.tsx
+@@ -49,7 +49,10 @@
+ //
+ // Choosing a tab calls onValueChange (fetch its rows there and pass isLoading meanwhile). Row
+ // links and More are plain links; each also dispatches a `kesai:run` event.
+-import "@fontsource-variable/inter";
++//
++// Kelpline changes: a row can carry a `detail` line (a docs page's path under its title); the
++// panel renders `children` between its heading and the tabs (the countries map); an optional
++// `description` under the heading; 18px heading, 12px panel radius; Inter not loaded.
+ import { Tabs } from "@base-ui/react/tabs";
+ import { type KeyboardEvent, type ReactNode, useId } from "react";
+ 
+@@ -57,6 +60,8 @@ export type UmamiTheme = "umami" | "host";
+ 
+ export interface PagesRow {
+   label: string;
++  /** A second, muted line under the label (a page's path). */
++  detail?: string;
+   count: number;
+   /** Share of the total, 0 to 100. */
+   percent: number;
+@@ -185,12 +190,15 @@ function ListTable({ tab, metric, hintId }: { tab: PagesTab; metric: string; hin
+       <div {...ARIA.rowgroup}>
+         <div
+           {...ARIA.row}
+-          className="relative grid grid-cols-[1fr_100px] items-center justify-between pl-2"
++          className="relative grid grid-cols-[minmax(0,1fr)_116px] items-center justify-between gap-3 pl-2"
+         >
+-          <span {...ARIA.columnheader} className="text-sm font-bold">
++          <span {...ARIA.columnheader} className="text-xs font-medium text-(--umami-fg-muted)">
+             {tab.title}
+           </span>
+-          <span {...ARIA.columnheader} className="text-center text-sm font-bold">
++          <span
++            {...ARIA.columnheader}
++            className="text-center text-xs font-medium text-(--umami-fg-muted)"
++          >
+             {metric}
+           </span>
+           <span {...ARIA.columnheader} className="sr-only">
+@@ -212,10 +220,10 @@ function ListTable({ tab, metric, hintId }: { tab: PagesTab; metric: string; hin
+             key={`${row.label}${i}`}
+             {...ARIA.row}
+             data-kesai-item=""
+-            className="group grid grid-cols-[1fr_50px_50px] items-center gap-3 rounded-md pl-2 hover:bg-(--umami-interactive)"
++            className="group grid grid-cols-[minmax(0,1fr)_56px_48px] items-center gap-3 rounded-md pl-2 hover:bg-(--umami-interactive)"
+           >
+-            <div {...ARIA.cell} className="flex items-center">
+-              <span className="max-w-[200px] truncate text-sm md:max-w-[400px]" title={row.label}>
++            <div {...ARIA.cell} className="flex min-w-0 flex-col justify-center py-1">
++              <span className="truncate text-sm" title={row.label}>
+                 {row.href ? (
+                   <a
+                     href={row.href}
+@@ -229,15 +237,23 @@ function ListTable({ tab, metric, hintId }: { tab: PagesTab; metric: string; hin
+                   row.label
+                 )}
+               </span>
++              {row.detail && (
++                <span
++                  className="truncate font-mono text-xs text-(--umami-fg-muted)"
++                  title={row.detail}
++                >
++                  {row.detail}
++                </span>
++              )}
+             </div>
+             <div {...ARIA.cell} className="flex h-[30px] items-center justify-end">
+-              <span className="text-sm font-bold" title={String(row.count)}>
++              <span className="text-sm font-semibold tabular-nums" title={String(row.count)}>
+                 {formatCount(row.count)}
+               </span>
+             </div>
+             <div
+               {...ARIA.cell}
+-              className="relative flex items-center justify-start border-l border-(--umami-edge-strong) pl-3 text-(--umami-fg-muted) group-hover:text-(--umami-fg-muted-strong)"
++              className="relative flex items-center justify-start border-l border-(--umami-edge-strong) pl-3 tabular-nums text-(--umami-fg-muted) group-hover:text-(--umami-fg-muted-strong)"
+             >
+               {`${row.percent.toFixed(0)}%`}
+             </div>
+@@ -252,6 +268,8 @@ export interface PagesTableProps {
+   tabs: PagesTab[];
+   /** The panel's heading. */
+   title?: string;
++  /** One muted line under the heading. */
++  description?: ReactNode;
+   /** The count column's header. */
+   metric?: string;
+   /** The tab shown; leave out to let the panel keep it (it starts on the first). */
+@@ -281,6 +299,8 @@ export function PagesTable({
+   filterHint = LABELS.filterHint,
+   theme = "umami",
+   className,
++  description,
++  children,
+ }: PagesTableProps) {
+   const hintId = useId();
+   return (
+@@ -289,12 +309,16 @@ export function PagesTable({
+       aria-label={title}
+       className={cx(
+         umamiTheme(theme),
+-        "relative flex flex-col gap-3 rounded-md border border-(--umami-edge) bg-(--umami-surface) px-3 py-6 md:min-h-[570px] md:px-6",
++        "relative flex flex-col gap-3 rounded-xl border border-(--umami-edge) bg-(--umami-surface) px-3 py-4 md:px-6 md:py-5",
+         "font-(family-name:--umami-font) text-sm/[1.5] text-(--umami-fg) antialiased",
+         className,
+       )}
+     >
+-      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
++      <div className="flex flex-col gap-0.5 px-1 md:px-0">
++        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
++        {description && <p className="text-sm text-(--umami-fg-muted)">{description}</p>}
++      </div>
++      {children}
+       <span id={hintId} hidden>
+         {filterHint}
+       </span>
+@@ -302,7 +326,7 @@ export function PagesTable({
+         value={value}
+         defaultValue={defaultValue ?? tabs[0]?.id}
+         onValueChange={(next) => onValueChange?.(String(next))}
+-        className="relative flex w-full flex-col gap-6"
++        className="relative flex w-full flex-col gap-4"
+       >
+         <Tabs.List className="relative flex items-center gap-6 border-b border-(--umami-edge)">
+           {tabs.map((t) => (
+@@ -310,7 +334,7 @@ export function PagesTable({
+               key={t.id}
+               value={t.id}
+               className={cx(
+-                "relative flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap bg-transparent py-2 text-sm text-(--umami-fg-muted) outline-none transition-colors",
++                "relative flex min-h-11 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap bg-transparent py-2 text-sm md:min-h-0 text-(--umami-fg-muted) outline-none transition-colors",
+                 "hover:text-(--umami-fg) aria-selected:text-(--umami-fg)",
+                 ring,
+               )}
+@@ -325,7 +349,7 @@ export function PagesTable({
+             {t.isLoading ? (
+               <Loading />
+             ) : (
+-              <div className="grid p-2">
++              <div className="grid py-1 md:p-2">
+                 <ListTable tab={t} metric={metric} hintId={hintId} />
+                 {(moreHref || onMore) && (
+                   <div className="flex items-end justify-center pt-4">
+diff --git a/umami-world-map.tsx b/umami-world-map.tsx
+--- a/umami-world-map.tsx
++++ b/umami-world-map.tsx
+@@ -45,10 +45,11 @@
+ //   import { WorldMap } from "@/components/umami-world-map";
+ //   <WorldMap data={[{ x: "FR", y: 8 }, { x: "DE", y: 5 }]} />   // Umami's country metrics
+ //
+-// Drag and wheel zoom the map, as in Umami (react-simple-maps' ZoomableGroup).
+-import "@fontsource-variable/inter";
++// Kelpline changes: no drag or wheel zoom (Umami's ZoomableGroup captured the page's scroll wheel
++// on a scrolling dashboard), a wider fixed projection, `bare` to drop the card when the map sits
++// inside another panel, host-theme country borders in the surface colour; Inter not loaded.
+ import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from "react";
+-import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps";
++import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+ import { WORLD } from "@/components/umami-world-map-geo";
+ 
+ export type UmamiTheme = "umami" | "host";
+@@ -127,7 +128,7 @@ const umamiTheme = (theme: UmamiTheme) =>
+   theme === "host"
+     ? cx(
+         "[--umami-surface:var(--card)] [--umami-fg:var(--card-foreground)] [--umami-edge:var(--border)]",
+-        "[--umami-map:var(--primary)] [--umami-map-fill:var(--muted)] [--umami-font:inherit]",
++        "[--umami-map:var(--chart-1)] [--umami-map-fill:var(--map-empty)] [--umami-font:inherit]",
+       )
+     : cx(
+         "[--umami-surface:#ffffff] [--umami-fg:#171717] [--umami-edge:#d4d4d4]",
+@@ -187,6 +188,8 @@ export interface WorldMapProps {
+   /** "umami": Umami's own colours. "host": your shadcn tokens. */
+   theme?: UmamiTheme;
+   className?: string;
++  /** No border or surface: the map sits inside another panel. */
++  bare?: boolean;
+ }
+ 
+ export function WorldMap({
+@@ -194,6 +197,7 @@ export function WorldMap({
+   label = LABELS.title,
+   theme = "umami",
+   className,
++  bare,
+ }: WorldMapProps) {
+   const [tooltip, setTooltip] = useState<string | null>(null);
+   const titleId = useId();
+@@ -227,15 +231,23 @@ export function WorldMap({
+       data-kesai-part="world-map"
+       className={cx(
+         umamiTheme(theme),
+-        "relative flex flex-col gap-3 rounded-md border border-(--umami-edge) bg-(--umami-surface)",
++        "relative flex flex-col gap-3",
++        !bare && "rounded-xl border border-(--umami-edge) bg-(--umami-surface)",
+         "font-(family-name:--umami-font) text-sm/[1.5] text-(--umami-fg) antialiased",
+         className,
+       )}
+     >
+-      <div className="my-auto flex flex-col overflow-hidden">
+-        <ComposableMap projection="geoMercator" role="img" aria-labelledby={titleId}>
++      <div className="mx-auto my-auto flex w-full max-w-xl flex-col overflow-hidden">
++        <ComposableMap
++          projection="geoMercator"
++          width={800}
++          height={400}
++          projectionConfig={{ scale: 118, center: [12, 34] }}
++          role="img"
++          aria-labelledby={titleId}
++        >
+           <title id={titleId}>{label}</title>
+-          <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
++          <g>
+             <Geographies geography={WORLD}>
+               {({ geographies }) =>
+                 geographies.map((geo) => {
+@@ -248,7 +260,8 @@ export function WorldMap({
+                       tabIndex={-1}
+                       data-kesai-item=""
+                       data-code={code}
+-                      stroke={theme === "host" ? "var(--umami-map)" : PRIMARY}
++                      stroke={theme === "host" ? "var(--umami-surface)" : PRIMARY}
++                      strokeWidth={theme === "host" ? 0.6 : undefined}
+                       opacity={code === "AQ" ? 0 : 1}
+                       style={
+                         {
+@@ -274,10 +287,12 @@ export function WorldMap({
+                 })
+               }
+             </Geographies>
+-          </ZoomableGroup>
++          </g>
+         </ComposableMap>
+       </div>
+-      <table className="sr-only">
++      {/* A table ignores width: 1px, so the visually hidden box is a wrapper. */}
++      <div className="sr-only">
++      <table className="tabular-nums">
+         <caption>{label}</caption>
+         <thead>
+           <tr>
+@@ -294,6 +309,7 @@ export function WorldMap({
+           ))}
+         </tbody>
+       </table>
++      </div>
+       {tooltip && <FloatingTooltip>{tooltip}</FloatingTooltip>}
+     </div>
+   );
+diff --git a/umami-date-filter.tsx b/umami-date-filter.tsx
+--- a/umami-date-filter.tsx
++++ b/umami-date-filter.tsx
+@@ -41,7 +41,7 @@
+ // Values are Umami's: "0day" (Today), "24hour", "0week", "7day", "0month", "30day", "90day",
+ // "0year", "6month", "12month", "all", and "range:<start ms>:<end ms>" for a custom range, shown
+ // as its dates. Choosing a preset also dispatches a `kesai:run` event.
+-import "@fontsource-variable/inter";
++// Kelpline changes: 8px trigger and 12px list radius; Inter not loaded (host font).
+ import { Select } from "@base-ui/react/select";
+ import { differenceInDays, format, isSameDay, isValid } from "date-fns";
+ import { Fragment, type ReactNode, useEffect, useId, useState } from "react";
+@@ -261,7 +261,7 @@ export function DateFilter({
+           data-kesai-trigger=""
+           aria-labelledby={`${labelId} ${valueId}`}
+           className={cx(
+-            "relative flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded border border-(--umami-edge) bg-(--umami-surface) px-3 py-0",
++            "relative flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border md:h-9 border-(--umami-edge) bg-(--umami-surface) px-3 py-0",
+             "whitespace-nowrap font-(family-name:--umami-font) text-base text-(--umami-fg) outline-none transition-[color,box-shadow,border-color] md:text-sm",
+             "hover:border-(--umami-edge-strong) focus-visible:border-(--umami-focus-ring) focus-visible:ring-[3px] focus-visible:ring-(--umami-focus-ring)/50",
+           )}
+@@ -311,7 +311,7 @@ export function DateFilter({
+                 "transition-[transform,opacity] duration-200 ease-out data-[ending-style]:ease-in",
+                 isMobile
+                   ? "size-full overflow-hidden rounded-none border-0 shadow-none"
+-                  : "overflow-y-auto rounded-md border border-(--umami-edge) data-[ending-style]:-translate-y-2 data-[starting-style]:-translate-y-2 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
++                  : "overflow-y-auto rounded-xl border border-(--umami-edge) shadow-lg data-[ending-style]:-translate-y-2 data-[starting-style]:-translate-y-2 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+               )}
+             >
+               <Select.ScrollUpArrow className="top-0 z-[1] flex w-full cursor-default items-center justify-center bg-(--umami-surface) py-1 text-(--umami-fg-muted)">
+@@ -330,7 +330,7 @@ export function DateFilter({
+                       value={o.value}
+                       data-kesai-item=""
+                       className={cx(
+-                        "flex min-w-[120px] cursor-pointer items-center justify-between gap-3 rounded px-3 py-2 text-sm text-(--umami-fg) outline-none",
++                        "flex min-h-11 min-w-[120px] cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm lg:min-h-0 text-(--umami-fg) outline-none",
+                         "data-[highlighted]:bg-(--umami-interactive) focus-visible:bg-(--umami-interactive) data-[selected]:font-semibold",
+                       )}
+                     >
+diff --git a/umami-website-switcher.tsx b/umami-website-switcher.tsx
+--- a/umami-website-switcher.tsx
++++ b/umami-website-switcher.tsx
+@@ -42,13 +42,18 @@
+ //
+ // It filters the list by name itself. To search on your server as Umami does, pass `onSearch`
+ // (called with the query, debounced by `searchDelay`) and the results as `websites`.
+-import "@fontsource-variable/inter";
++//
++// Kelpline changes: a website can carry a `mark` (its monogram, shown in place of the globe) and
++// a `detail` line (its domain) in the list; the trigger's width is the caller's (className), and
++// `triggerContent` replaces the trigger's label; Inter not loaded.
+ import { Select } from "@base-ui/react/select";
+-import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
++import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+ 
+ export interface Website {
+   id: string;
+   name: string;
++  mark?: ReactNode;
++  detail?: string;
+ }
+ 
+ export type UmamiTheme = "umami" | "host";
+@@ -147,6 +152,8 @@ export interface WebsiteSwitcherProps {
+   /** "umami": Umami's own colours. "host": your shadcn tokens. */
+   theme?: UmamiTheme;
+   className?: string;
++  /** Replaces the trigger's icon and name. */
++  triggerContent?: ReactNode;
+   /** Own the open state, or start open with `defaultOpen`. */
+   open?: boolean;
+   defaultOpen?: boolean;
+@@ -154,6 +161,7 @@ export interface WebsiteSwitcherProps {
+ }
+ 
+ export function WebsiteSwitcher({
++  triggerContent,
+   websites,
+   websiteId,
+   onChange,
+@@ -222,7 +230,7 @@ export function WebsiteSwitcher({
+         data-kesai-trigger=""
+         className={cx(
+           tokens,
+-          "relative flex h-9 w-[200px] min-w-[200px] max-w-[200px] cursor-pointer items-center justify-between gap-0 rounded border border-transparent bg-transparent px-3 py-0",
++          "relative flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-md border border-transparent bg-transparent px-3 py-0",
+           "whitespace-nowrap font-(family-name:--umami-font) text-sm text-(--umami-fg) shadow-none outline-none transition-[color,box-shadow,border-color]",
+           "hover:bg-(--umami-interactive) active:bg-(--umami-interactive-hover)",
+           ring,
+@@ -230,8 +238,10 @@ export function WebsiteSwitcher({
+           className,
+         )}
+       >
+-        <span className="truncate text-start">
+-          {isCollapsed ? null : (
++        <span className="min-w-0 truncate text-start">
++          {isCollapsed ? null : triggerContent ? (
++            triggerContent
++          ) : (
+             <span className="flex flex-row items-center gap-3">
+               <Globe />
+               <span className={cx("truncate text-sm", !name && "text-(--umami-fg-muted)")}>
+@@ -256,7 +266,7 @@ export function WebsiteSwitcher({
+             className={cx(
+               tokens,
+               "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col overflow-hidden outline-none",
+-              "rounded-md border border-(--umami-edge) bg-(--umami-surface) shadow-lg",
++              "rounded-xl border border-(--umami-edge) bg-(--umami-surface) shadow-lg",
+               "font-(family-name:--umami-font) text-sm/[1.5] text-(--umami-fg) antialiased",
+             )}
+           >
+@@ -264,7 +274,7 @@ export function WebsiteSwitcher({
+             {/* biome-ignore lint/a11y/useSemanticElements: zen's markup; <search> isn't in every React's types */}
+             <div
+               role="search"
+-              className="relative flex h-9 w-auto shrink-0 items-center rounded-t-md border-b border-(--umami-edge) bg-(--umami-surface)"
++              className="relative flex h-10 w-auto shrink-0 items-center rounded-t-xl border-b border-(--umami-edge) bg-(--umami-surface)"
+             >
+               <input
+                 ref={inputRef}
+@@ -345,7 +355,7 @@ export function WebsiteSwitcher({
+             >
+               <div className="max-h-[480px] overflow-y-auto overscroll-contain [scrollbar-width:none]">
+                 <Select.List
+-                  className="grid w-[280px] gap-1 overflow-visible p-1 outline-none"
++                  className="grid w-[min(300px,calc(100vw-32px))] gap-1 overflow-visible p-1 outline-none"
+                   onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+                     // From a website, Shift+Tab goes back to the search, and a letter searches
+                     // there rather than jumping to a website by its first letter.
+@@ -364,11 +374,21 @@ export function WebsiteSwitcher({
+                       value={w.id}
+                       data-kesai-item=""
+                       className={cx(
+-                        "flex min-w-[120px] cursor-pointer items-center justify-between gap-3 rounded px-3 py-2 text-sm text-(--umami-fg) outline-none",
++                        "flex min-h-11 min-w-[120px] cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-(--umami-fg) outline-none",
+                         "data-[highlighted]:bg-(--umami-interactive) focus-visible:bg-(--umami-interactive) data-[selected]:font-semibold",
+                       )}
+                     >
+-                      <Select.ItemText>{w.name}</Select.ItemText>
++                      <span className="flex min-w-0 items-center gap-3">
++                        {w.mark}
++                        <span className="flex min-w-0 flex-col">
++                          <Select.ItemText className="truncate">{w.name}</Select.ItemText>
++                          {w.detail && (
++                            <span className="truncate text-xs font-normal text-(--umami-fg-muted)">
++                              {w.detail}
++                            </span>
++                          )}
++                        </span>
++                      </span>
+                       <Select.ItemIndicator className="flex shrink-0 items-center justify-center">
+                         <Check />
+                       </Select.ItemIndicator>

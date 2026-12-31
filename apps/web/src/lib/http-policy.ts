@@ -138,16 +138,22 @@ export function clerkOriginsFromPublishableKey(publishableKey?: string | null): 
   }
 }
 
-/** Where /design's benchmark builds live (public/media/design/builds), framed by that page. */
+/** Apps an agent built with Kesai (public/media/design/builds), which /design runs in a frame. */
 export const DESIGN_BUILDS_PATH = "/media/design/builds/";
+
+/** Where the running Teardowns parts live (public/demo, see scripts/parts.ts), framed sandboxed. */
+export const DEMO_PATH = "/demo/";
 
 /** CSP for the marketing/app origin. Preview documents use a separate frame-ancestors policy. */
 export function contentSecurityPolicy(input: SecurityHeaderInput): string {
   const preview = originOf(input.previewOrigin, "https://previews.kesai.dev");
-  // Our own benchmark builds on /design, path-scoped: they are framed sandboxed (scripts only, no
-  // same-origin access), so nothing else on this origin can be framed.
+  // The app an agent built on /design and the running parts, path-scoped: they are framed
+  // sandboxed (no same-origin access), so nothing else on this origin can be framed.
   const self = originOf(input.requestUrl, null);
-  const frameSrc = [preview, ...(self ? [`${self}${DESIGN_BUILDS_PATH}`] : [])];
+  const frameSrc = [
+    preview,
+    ...(self ? [`${self}${DESIGN_BUILDS_PATH}`, `${self}${DEMO_PATH}`] : []),
+  ];
   const scriptSrc = ["'self'", "'unsafe-inline'"];
   const connectSrc = ["'self'", preview, "https://mcp.kesai.dev"];
   const postHogHost = originOf(input.postHogHost?.trim() ?? "", null);
@@ -275,6 +281,7 @@ export function cacheControlForPath(pathname: string): string | null {
     path === "/sites" ||
     path === "/sections" ||
     path === "/design" ||
+    path === "/skill" ||
     path === "/about" ||
     path === "/sitemap.xml" ||
     path === "/llms.txt" ||
@@ -311,18 +318,23 @@ export const DISCOVERY_LINK_HEADER = [
 ].join(", ");
 
 const PAGE_PREFIXES = [
+  "/skill",
+  "/design",
   "/compare",
   "/components",
   "/libraries",
   "/sites",
+  "/sections",
   "/c",
   "/about",
   "/submit",
   "/blog",
+  "/docs",
+  "/changelog",
 ];
 
 /** Non-HTML documents under a page prefix (feeds), which never negotiate Markdown. */
-const NON_PAGE_PATHS = new Set(["/blog/rss.xml"]);
+const NON_PAGE_PATHS = new Set(["/blog/rss.xml", "/changelog/rss.xml"]);
 
 /** True for public HTML page routes that support agent Link headers and Markdown negotiation. */
 export function isAgentPagePath(pathname: string): boolean {
@@ -331,7 +343,8 @@ export function isAgentPagePath(pathname: string): boolean {
   if (path.startsWith("/api/") || path.startsWith("/.well-known/") || path.startsWith("/assets/")) {
     return false;
   }
-  if (NON_PAGE_PATHS.has(path)) return false;
+  // A product's DESIGN.md is Markdown already, from its own route.
+  if (NON_PAGE_PATHS.has(path) || /^\/sites\/[^/]+\/design\.md$/.test(path)) return false;
   return PAGE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 

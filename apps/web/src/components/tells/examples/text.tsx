@@ -98,12 +98,12 @@ export const text: Record<string, TellExample> = {
       <Panel>
         <Head title="Assigned to you" sub="4 open" />
         <Rows
-          numeric={[1]}
+          numeric={[2]}
           rows={[
-            ["Refund for double charge", "4m"],
-            ["Can't add a teammate", "18m"],
-            ["Export stuck at 90%", "41m"],
-            ["Change billing email", "2h"],
+            ["Refund for double charge", "Mara", "4m"],
+            ["Can't add a teammate", "Jonas", "18m"],
+            ["Export stuck at 90%", "Ines", "41m"],
+            ["Change billing email", "Tom", "2h"],
           ]}
         />
       </Panel>

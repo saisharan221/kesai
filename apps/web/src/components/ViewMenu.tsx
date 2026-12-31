@@ -1,8 +1,8 @@
 // One "View" panel for the compare page's occasional settings (shortlist only, try in my theme), so
 // the toolbar keeps only what people use on every visit (Open all, Phone, Dark, source chips).
-import { button, cn, Icon } from "@cc/ui";
+import { button, cn, Icon, switchTrack } from "@cc/ui";
 import { useEffect, useRef, useState } from "react";
-import { type PreviewTheme, switchTrack, ThemeControls } from "./ThemePopover.tsx";
+import { type PreviewTheme, ThemeControls } from "./ThemePopover.tsx";
 
 interface ViewMenuProps {
   only: boolean;
@@ -41,11 +41,12 @@ export function ViewMenu({ only, onOnly, picks, theme, onTheme }: ViewMenuProps)
   }, [open]);
   const active = (only ? 1 : 0) + (theme ? 1 : 0);
   return (
-    <div ref={ref} className="relative">
+    // On a phone the panel hangs from the toolbar: from the button it would leave the screen.
+    <div ref={ref} className="relative max-sm:static">
       <button
         ref={triggerRef}
         type="button"
-        className={button("secondary", "md", "tip-end max-sm:w-10 max-sm:px-0")}
+        className={button("secondary", "md", "tip-end max-sm:aspect-square max-sm:px-0")}
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={active ? `View, ${active} on` : "View"}
@@ -82,7 +83,7 @@ export function ViewMenu({ only, onOnly, picks, theme, onTheme }: ViewMenuProps)
           >
             <span className="flex items-center gap-2">
               Shortlist only
-              <span className="font-mono text-2xs text-fg-subtle tabular-nums">{picks}</span>
+              <span className="font-mono text-meta text-fg-subtle tabular-nums">{picks}</span>
             </span>
             <input
               type="checkbox"

@@ -1,6 +1,6 @@
 // A product's page (/sites/excalidraw): its name and links, then every component as a card. Each
 // card opens that component's own page (/sites/<slug>/<part>).
-import { humanizeSlug } from "@cc/core";
+import { humanizeSlug, plural } from "@cc/core";
 import { button, buttonRow, Icon } from "@cc/ui";
 import {
   createFileRoute,
@@ -52,15 +52,20 @@ export const Route = createFileRoute("/sites/$slug")({
     const path = sitePath(params.slug);
     const lead =
       page?.parts.find((p) => `${params.slug}/${p.key}` === page.site.hero) ?? page?.parts[0];
+    const ready = page?.parts.filter((p) => p.teardown?.kit).length ?? 0;
     const description = page
-      ? `${page.site.summary} ${page.parts.length} parts of ${name}, each next to the closest open-source component to build it.`
+      ? `${oneLine(page.site.summary)} ${
+          ready
+            ? `${plural(ready, "part")} to install, each with its code and licence.`
+            : `${plural(page.parts.length, "part")}, each with its source and how it behaves.`
+        }`
       : undefined;
     const image = lead?.crop ?? null;
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: `${name} UI, part by part`,
+        title: `${name} UI parts, with the code`,
         description,
         path,
         ...(image
@@ -79,7 +84,7 @@ export const Route = createFileRoute("/sites/$slug")({
               jsonLdScript({
                 "@context": "https://schema.org",
                 "@type": "CollectionPage",
-                name: `${name} UI, part by part`,
+                name: `${name} UI parts`,
                 url: canonicalUrl(site.SITE_URL, path),
                 ...(description ? { description } : {}),
                 about: { "@type": "SoftwareApplication", name, url: page.site.url },
@@ -93,9 +98,19 @@ export const Route = createFileRoute("/sites/$slug")({
   component: SitePageView,
 });
 
-/** One component as a card: what it looks like, its name, and "Live" when it has a kit. */
-function PartCard({ slug, part, eager }: { slug: string; part: PartView; eager: boolean }) {
-  const live = Boolean(part.teardown?.kit);
+/** One component as a card: what it looks like and its name. */
+function PartCard({
+  slug,
+  part,
+  eager,
+  mark,
+}: {
+  slug: string;
+  part: PartView;
+  eager: boolean;
+  /** Say which parts can be installed: only worth it on a page where some can't. */
+  mark: boolean;
+}) {
   return (
     <Link
       to="/sites/$slug/$part"
@@ -116,13 +131,8 @@ function PartCard({ slug, part, eager }: { slug: string; part: PartView; eager: 
       )}
       <span className="flex min-w-0 items-baseline gap-3 px-1">
         <span className="truncate text-ui font-medium text-fg">{part.label}</span>
-        {live && (
-          <span
-            className="shrink-0 text-meta text-fg-muted"
-            data-tip="Runs live, with a kit to install"
-          >
-            Live
-          </span>
+        {mark && part.teardown?.kit && (
+          <span className="shrink-0 text-meta text-fg-muted">To install</span>
         )}
       </span>
     </Link>
@@ -143,7 +153,7 @@ function ProductHeader({ page }: { page: SitePage }) {
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div className="flex min-w-0 items-center gap-3">
           <SiteLogo name={s.name} logo={s.logo} size={24} />
-          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{s.name}</h1>
+          <h1 className="list-title">{s.name}</h1>
         </div>
         <div className={buttonRow}>
           {t && (
@@ -193,7 +203,7 @@ function SitePageView() {
   if (!page) {
     return (
       <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
-        <h1 className="text-4xl font-medium tracking-[-0.035em]">{humanizeSlug(slug)}</h1>
+        <h1 className="list-title">{humanizeSlug(slug)}</h1>
         <div className="hairline mt-10 flex flex-col items-start gap-4 rounded-stage p-8">
           <p className="max-w-2xl text-fg-muted">
             {dbConfigured
@@ -227,7 +237,12 @@ function SitePageView() {
         >
           {page.parts.map((p, i) => (
             <li key={p.key} className="min-w-0">
-              <PartCard slug={slug} part={p} eager={i < 3} />
+              <PartCard
+                slug={slug}
+                part={p}
+                eager={i < 3}
+                mark={page.parts.some((x) => !x.teardown?.kit)}
+              />
             </li>
           ))}
         </ul>

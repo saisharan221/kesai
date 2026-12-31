@@ -21,7 +21,7 @@
   "logo": {
     "source": "https://umami.is/apple-touch-icon.png"
   },
-  "hero": "date-range/date-range",
+  "hero": "overview/pageviews-chart",
   "archived": false,
   "builtWith": [
     {
@@ -120,9 +120,9 @@
           "summary": "Underline tabs over a ranked list of pages: bold count, hairline, muted share.",
           "type": "data-table",
           "selector": "[data-kesai-src^=\"src/components/common/Panel.tsx\"]:has(> h2:text-is(\"Pages\"))",
-          "pad": 8,
-          "box": { "x": 0.1889, "y": 0.5276, "w": 0.4014, "h": 0.3447 },
-          "boxPhone": { "x": 0.0103, "y": 0.2358, "w": 0.9795, "h": 0.5983 },
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.5324, "w": 0.3903, "h": 0.3353 },
+          "boxPhone": { "x": 0.0308, "y": 0.2453, "w": 0.9385, "h": 0.5794 },
           "builtWith": {
             "name": "Umami MetricsTable and ListTable",
             "tag": "confirmed",
@@ -245,9 +245,9 @@
           "summary": "Five KPIs in one bordered row: bold label, 36px value, tinted delta pill.",
           "type": "card",
           "selector": "[data-kesai-src=\"src/components/metrics/MetricsBar.tsx:21\"]",
-          "pad": 8,
-          "box": { "x": 0.1889, "y": 0.1253, "w": 0.8, "h": 0.0906 },
-          "boxPhone": { "x": 0.0103, "y": 0.423, "w": 0.9795, "h": 0.5071 },
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.13, "w": 0.7889, "h": 0.0812 },
+          "boxPhone": { "x": 0.0308, "y": 0.4325, "w": 0.9385, "h": 0.4882 },
           "builtWith": {
             "name": "Umami MetricsBar and MetricCard",
             "tag": "confirmed",
@@ -335,9 +335,9 @@
           "summary": "Applied filters as bordered chips (label, operator, value, x), with save and clear.",
           "type": "badge",
           "selector": "[data-kesai-src=\"src/components/input/FilterBar.tsx:92\"]",
-          "pad": 8,
-          "box": { "x": 0.1889, "y": 0.1253, "w": 0.8, "h": 0.0412 },
-          "boxPhone": { "x": 0.0103, "y": 0.423, "w": 0.9795, "h": 0.1943 },
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.13, "w": 0.7889, "h": 0.0318 },
+          "boxPhone": { "x": 0.0308, "y": 0.4325, "w": 0.9385, "h": 0.1754 },
           "builtWith": {
             "name": "Umami FilterBar",
             "tag": "confirmed",
@@ -385,14 +385,6 @@
               "note": "Two filters applied: Path is /guides/sync and Country is France, with Save segment and Clear all"
             },
             {
-              "state": "hover",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Pointer over the Path chip's remove icon: only the cursor changes"
-            },
-            {
               "state": "focus",
               "variants": [
                 "light",
@@ -428,9 +420,9 @@
           "summary": "A flat Mercator map in a bordered card, countries tinted blue by share of visitors.",
           "type": "chart",
           "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(> [data-kesai-component=\"WorldMap\"])",
-          "pad": 8,
-          "box": { "x": 0.1889, "y": 0.6094, "w": 0.5343, "h": 0.3812 },
-          "boxPhone": { "x": 0.0103, "y": 0.3626, "w": 0.9795, "h": 0.3448 },
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.6141, "w": 0.5231, "h": 0.3718 },
+          "boxPhone": { "x": 0.0308, "y": 0.372, "w": 0.9385, "h": 0.3258 },
           "builtWith": {
             "name": "react-simple-maps in Umami WorldMap",
             "tag": "confirmed",
@@ -506,9 +498,9 @@
           "summary": "Hourly Visitors bars over paler Views bars in a panel, a centred legend, a Notes button.",
           "type": "chart",
           "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(canvas[data-kesai-src=\"src/components/charts/Chart.tsx:229\"])",
-          "pad": 8,
-          "box": { "x": 0.1889, "y": 0.2135, "w": 0.8, "h": 0.3165 },
-          "boxPhone": { "x": 0.0103, "y": 0.372, "w": 0.9795, "h": 0.628 },
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.2182, "w": 0.7889, "h": 0.3071 },
+          "boxPhone": { "x": 0.0308, "y": 0.3815, "w": 0.9385, "h": 0.6185 },
           "builtWith": {
             "name": "Chart.js in Umami PageviewsChart",
             "tag": "confirmed",
@@ -690,9 +682,9 @@
           "summary": "The top-bar website switcher: a select with a search field over a checked list.",
           "type": "combobox",
           "selector": "[role=\"listbox\"]",
-          "pad": 16,
-          "box": { "x": 0.3736, "y": 0.0356, "w": 0.2181, "h": 0.2156 },
-          "boxPhone": { "x": 0.2231, "y": 0.109, "w": 0.7769, "h": 0.2299 },
+          "pad": 0,
+          "box": { "x": 0.3847, "y": 0.0533, "w": 0.1958, "h": 0.18 },
+          "boxPhone": { "x": 0.2641, "y": 0.128, "w": 0.7231, "h": 0.1919 },
           "builtWith": {
             "name": "react-zen Select with allowSearch",
             "tag": "confirmed",
@@ -773,7 +765,7 @@
                 "dark"
               ],
               "note": "\"fern\" typed in the search: the list narrows to one website",
-              "box": { "x": 0.3736, "y": 0.0356, "w": 0.2181, "h": 0.1267 }
+              "box": { "x": 0.3847, "y": 0.0533, "w": 0.1958, "h": 0.0911 }
             },
             {
               "state": "empty",
@@ -782,7 +774,7 @@
                 "dark"
               ],
               "note": "\"zzz\" typed: no website matches, so \"No results found\"",
-              "box": { "x": 0.3736, "y": 0.0356, "w": 0.1958, "h": 0.1711 }
+              "box": { "x": 0.3847, "y": 0.0533, "w": 0.1736, "h": 0.1356 }
             }
           ],
           "a11y": {
@@ -1088,9 +1080,9 @@
           "summary": "A modal range calendar: two months, a day-or-range toggle, Cancel and Apply.",
           "type": "date-picker",
           "selector": "[data-kesai-el=\"Dialog\"][data-kesai-src^=\"src/components/input/DateFilter.tsx\"]",
-          "pad": 16,
-          "box": { "x": 0.3104, "y": 0.2521, "w": 0.3792, "h": 0.4959 },
-          "boxPhone": { "x": 0.1077, "y": 0.0684, "w": 0.7846, "h": 0.8632 },
+          "pad": 0,
+          "box": { "x": 0.3215, "y": 0.2698, "w": 0.3569, "h": 0.4603 },
+          "boxPhone": { "x": 0.1487, "y": 0.0873, "w": 0.7026, "h": 0.8253 },
           "builtWith": {
             "name": "Umami DatePickerForm on zen Calendar",
             "tag": "confirmed",

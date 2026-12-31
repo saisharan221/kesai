@@ -1,39 +1,20 @@
-import { isCompareExcluded } from "@cc/core";
 import { isLegacyPart } from "@cc/core/sites";
-import { and, compareSets, count, eq, previews, siteParts, siteScreens, sites } from "@cc/db";
-import { getComparePageData } from "./catalog.server.ts";
-import { isDbConfigured, withDb } from "./db.server.ts";
 import {
-  MIN_INDEXABLE_LIBRARY_PREVIEWS,
-  resolveCatalogPage,
-  type SitemapEligibility,
-} from "./indexing.ts";
+  and,
+  count,
+  eq,
+  libraries,
+  previews,
+  shownPreview,
+  siteParts,
+  siteScreens,
+  sites,
+} from "@cc/db";
+import { isDbConfigured, withDb } from "./db.server.ts";
+import { isIndexableLibrary, type SitemapEligibility } from "./indexing.ts";
 import { encodePathSegment } from "./seo.ts";
 import { sitePath } from "./sites.ts";
 import { TtlCache } from "./ttl-cache.ts";
-
-/** Keep catalog outages as errors, never as false not-found responses. */
-export function getComparisonPageForRoute(type: string) {
-  return resolveCatalogPage(
-    isDbConfigured(),
-    () => getComparePageData(type),
-    () =>
-      withDb(async (db) => {
-        const [sets, rows] = await Promise.all([
-          db
-            .select({ type: compareSets.type })
-            .from(compareSets)
-            .where(eq(compareSets.type, type))
-            .limit(1),
-          db
-            .select({ name: previews.itemName, title: previews.title, lib: previews.librarySlug })
-            .from(previews)
-            .where(eq(previews.componentType, type)),
-        ]);
-        return sets.length > 0 || rows.some((row) => !isCompareExcluded(row, type, row.lib));
-      }),
-  );
-}
 
 const eligibilityCache = new TtlCache<SitemapEligibility>({
   ttlMs: 60 * 60_000,
@@ -47,9 +28,14 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
     const result = await withDb(async (db) => {
       const [libraryRows, siteRows] = await Promise.all([
         db
-          .select({ slug: previews.librarySlug, n: count() })
-          .from(previews)
-          .groupBy(previews.librarySlug),
+          .select({
+            slug: libraries.slug,
+            items: libraries.itemCount,
+            previews: count(previews.id),
+          })
+          .from(libraries)
+          .leftJoin(previews, and(eq(previews.librarySlug, libraries.slug), shownPreview()))
+          .groupBy(libraries.slug, libraries.itemCount),
         db
           .select({ slug: sites.slug, part: siteParts })
           .from(sites)
@@ -66,7 +52,9 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
       return {
         libraryPaths: new Set(
           libraryRows
-            .filter((row) => Number(row.n) >= MIN_INDEXABLE_LIBRARY_PREVIEWS)
+            .filter((row) =>
+              isIndexableLibrary({ previews: Number(row.previews), items: row.items }),
+            )
             .map((row) => `/libraries/${encodePathSegment(row.slug)}`),
         ),
         sitePaths: new Set(
@@ -74,7 +62,10 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
             .filter(
               ({ part }) => !(typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part)),
             )
-            .map((row) => sitePath(row.slug)),
+            .flatMap(({ slug, part }) => [
+              sitePath(slug),
+              ...(part.kit ? [sitePath(slug, part.slug)] : []),
+            ]),
         ),
       };
     });

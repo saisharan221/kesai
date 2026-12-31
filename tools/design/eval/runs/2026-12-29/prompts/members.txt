@@ -1,0 +1,5 @@
+Build the Members page in the settings of Northstar, a CRM for small sales teams. An admin opens it to add people, change what they can do, and remove those who left.
+
+It needs: the list of members with role and last active; inviting people by email with a role; changing a role; removing someone, with a confirmation; pending invites that can be resent or cancelled; and search. It sits inside the app's settings, next to pages like Profile, Workspace, Billing and API keys.
+
+Build it in this project (React, Tailwind, shadcn), as the app's only screen, with realistic sample data. It should work in light and dark and on a phone, and look like a product people pay for. Check your work in a browser before you finish.

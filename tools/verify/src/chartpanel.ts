@@ -94,15 +94,23 @@ export const CHARTPANEL_CHECKS: Record<string, Check> = {
   async "chart-data-reachable"(page, a) {
     await cpArrive(page, a);
     const text = await cpSpoken(page, a);
-    const pass = /\b\d{1,2}:00\s?[AP]M\b/.test(text) && /\b12\b/.test(text);
-    const observed = { text: text.slice(0, 240) };
-    return pass
-      ? { pass, observed }
-      : {
-          pass,
-          note: "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
-          observed,
-        };
+    const said = /\b\d{1,2}:00\s?[AP]M\b/.test(text) && /\b12\b/.test(text);
+    // A table given `sr-only` itself keeps its full width, and a phone's page scrolls sideways.
+    const width = await page
+      .locator(`${a.part} table`)
+      .evaluateAll((all) =>
+        Math.max(0, ...all.map((t) => (t.closest(".sr-only") ?? t).getBoundingClientRect().width)),
+      );
+    const observed = { text: text.slice(0, 240), width };
+    const pass = said && width <= 1;
+    if (pass) return { pass, observed };
+    return {
+      pass,
+      note: said
+        ? `The hidden table is ${Math.round(width)}px wide, so a phone's page scrolls sideways`
+        : "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
+      observed,
+    };
   },
 
   async "legend-toggle-reachable"(page, a) {

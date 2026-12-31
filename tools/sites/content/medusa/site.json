@@ -16,10 +16,11 @@
     "description": "Fictional seed from selfhost/medusa/seed: a made-up homewares store, Halden & Moss, with 24 invented products (no images), eight customers on example.com with invented names, and ten orders taken through payment, shipment and delivery.",
     "fictional": true
   },
-  "position": 130,
+  "position": 40,
   "logo": {
     "source": "https://medusajs.com/favicon.png?v=2"
   },
+  "hero": "order/order-summary",
   "archived": false,
   "builtWith": [
     {
@@ -200,9 +201,9 @@
           "summary": "The fields a table can filter on, one per row; picking one adds its filter.",
           "type": "dropdown-menu",
           "selector": "[data-name=\"filters_menu_content\"]",
-          "pad": 12,
-          "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.2489 },
-          "boxPhone": { "x": 0.0615, "y": 0.2204, "w": 0.8308, "h": 0.2654 },
+          "pad": 0,
+          "box": { "x": 0.1778, "y": 0.1978, "w": 0.2083, "h": 0.2222 },
+          "boxPhone": { "x": 0.0923, "y": 0.2346, "w": 0.7692, "h": 0.237 },
           "builtWith": null,
           "notes": "Dropdown under the Add filter button: 8px padding, 32px items in 13px text, a raised shadow and 8px radius.",
           "status": "draft",
@@ -361,9 +362,9 @@
           "summary": "⌘K search: jump to any page by its shortcut, or find orders, products and customers.",
           "type": "command-menu",
           "selector": "[role=\"dialog\"]:has([cmdk-input])",
-          "pad": 16,
-          "box": { "x": 0.2556, "y": 0.2411, "w": 0.4889, "h": 0.5178 },
-          "boxPhone": { "x": 0, "y": 0.2239, "w": 1, "h": 0.5521 },
+          "pad": 0,
+          "box": { "x": 0.2667, "y": 0.2589, "w": 0.4667, "h": 0.4822 },
+          "boxPhone": { "x": 0.0205, "y": 0.2429, "w": 0.959, "h": 0.5142 },
           "builtWith": null,
           "notes": "Centred 640px dialog; the input row on top, results in groups with a small heading, a highlighted row on a sunken background, and a footer listing the keys.",
           "status": "draft",
@@ -543,9 +544,9 @@
           "summary": "Date presets from Today to Last 12 months, and Custom with From and To fields.",
           "type": "date-range-picker",
           "selector": "[data-name=\"date_filter_content\"]",
-          "pad": 12,
-          "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.2489 },
-          "boxPhone": { "x": 0.0615, "y": 0.1967, "w": 0.8308, "h": 0.2654 },
+          "pad": 0,
+          "box": { "x": 0.1778, "y": 0.1978, "w": 0.2083, "h": 0.2222 },
+          "boxPhone": { "x": 0.0923, "y": 0.2109, "w": 0.7692, "h": 0.237 },
           "builtWith": null,
           "notes": "300px popover; 32px preset rows with a leading dot for the chosen one; Custom adds two date fields under a hairline.",
           "status": "draft",
@@ -567,14 +568,6 @@
               "note": "Add filter → Created: the presets and Custom, focus on Today"
             },
             {
-              "state": "hover",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Pointer over the third preset, Last 30 days"
-            },
-            {
               "state": "selected",
               "variants": [
                 "light",
@@ -589,7 +582,7 @@
                 "dark"
               ],
               "note": "Custom: From and To date fields open beneath the presets",
-              "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.4189 }
+              "box": { "x": 0.1778, "y": 0.1978, "w": 0.2083, "h": 0.3922 }
             }
           ],
           "a11y": {
@@ -952,9 +945,9 @@
           "summary": "Medusa UI Prompt: a 400px alert dialog asking to confirm, with Cancel and a red Delete.",
           "type": "dialog",
           "selector": "[role=\"alertdialog\"]",
-          "pad": 16,
-          "box": { "x": 0.35, "y": 0.3878, "w": 0.3, "h": 0.2244 },
-          "boxPhone": { "x": 0, "y": 0.3803, "w": 1, "h": 0.2393 },
+          "pad": 0,
+          "box": { "x": 0.3611, "y": 0.4056, "w": 0.2778, "h": 0.1889 },
+          "boxPhone": { "x": 0, "y": 0.3993, "w": 1, "h": 0.2014 },
           "builtWith": null,
           "notes": "400px alert dialog, 8px radius, flyout shadow; 24px padding; title in 16px, description in 14px subtle text; Cancel (secondary) and Delete (danger) right-aligned.",
           "status": "draft",
@@ -1119,9 +1112,9 @@
           "summary": "A dark pill while rows are selected: the count, then each command with its key.",
           "type": "toolbar",
           "selector": "[data-kesai-src=\"packages/design-system/ui/src/components/command-bar/command-bar.tsx:100\"]",
-          "pad": 12,
-          "box": { "x": 0.4231, "y": 0.9059, "w": 0.154, "h": 0.0711 },
-          "boxPhone": { "x": 0.2154, "y": 0.8993, "w": 0.5685, "h": 0.0758 },
+          "pad": 0,
+          "box": { "x": 0.4315, "y": 0.9193, "w": 0.1373, "h": 0.0444 },
+          "boxPhone": { "x": 0.2462, "y": 0.9135, "w": 0.507, "h": 0.0474 },
           "builtWith": null,
           "notes": "Centred 32px above the bottom edge; inverted surface, fully rounded; the count in muted text, a hairline, then commands each followed by a small kbd chip.",
           "status": "draft",
@@ -1148,14 +1141,6 @@
                 "light"
               ],
               "note": "Pointer over the first command, Remove"
-            },
-            {
-              "state": "focus",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Tab from the selected row (past every later row and section) to Remove: its background lightens"
             }
           ],
           "a11y": {
@@ -1494,9 +1479,9 @@
           "summary": "Line items with SKU, price, quantity and total, then totals and the paid amount.",
           "type": "card",
           "selector": "[data-kesai-src=\"packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx:222\"]",
-          "pad": 8,
-          "box": { "x": 0.1556, "y": 0.1664, "w": 0.525, "h": 0.7306 },
-          "boxPhone": { "x": 0.0103, "y": 0.2268, "w": 0.9795, "h": 0.7732 },
+          "pad": 0,
+          "box": { "x": 0.1611, "y": 0.1753, "w": 0.5139, "h": 0.7129 },
+          "boxPhone": { "x": 0.0308, "y": 0.2362, "w": 0.9385, "h": 0.7638 },
           "builtWith": null,
           "notes": "Card section; each line item is a 3-column grid (thumbnail and title, price × qty, total) in 13px; totals in label/value rows split by dashed hairlines.",
           "status": "draft",
@@ -1524,7 +1509,7 @@
                 "dark"
               ],
               "note": "Shipping Subtotal clicked: its method, Standard delivery, opens beneath it",
-              "box": { "x": 0.1556, "y": 0.1664, "w": 0.525, "h": 0.7662 }
+              "box": { "x": 0.1611, "y": 0.1753, "w": 0.5139, "h": 0.7484 }
             }
           ],
           "a11y": {
@@ -1593,14 +1578,6 @@
                 "phone"
               ],
               "note": "Order #1's six events: the latest two, three folded, and Order placed"
-            },
-            {
-              "state": "hover",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Pointer over the first relative time, \"about 1 hour ago\": the full date shows in a tooltip"
             },
             {
               "state": "focus",

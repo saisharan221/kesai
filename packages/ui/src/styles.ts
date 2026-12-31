@@ -20,15 +20,15 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3.5 text-meta pointer-coarse:h-11",
-  md: "h-10 px-[1.125rem] text-caption",
+  sm: "h-8 px-3.5 text-meta touch:h-11",
+  md: "h-10 px-[1.125rem] text-caption touch:h-11",
   lg: "h-12 px-6 text-ui",
   xl: "h-14 px-7 text-base",
 };
 
 const iconSizes: Record<ButtonSize, string> = {
-  sm: "size-8",
-  md: "size-10 pointer-coarse:size-11",
+  sm: "size-8 tap",
+  md: "size-10 touch:size-11",
   lg: "size-12",
   xl: "size-14",
 };
@@ -61,15 +61,19 @@ export function toggle(pressed: boolean, size: ButtonSize = "md", extra?: string
   );
 }
 
+/** A quiet way on, beside a heading or under a card ("See all 103"). */
+export const quietLink =
+  "tap text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg";
+
 /** Space between buttons that sit together. Generous on purpose. */
 export const buttonRow = "flex flex-wrap items-center gap-3";
 
 export function chip(active = false, extra?: string): string {
   return cn(
-    "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 pointer-coarse:h-11 text-meta font-medium transition-colors duration-150",
+    "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 touch:h-11 text-meta font-medium transition-colors duration-150",
     active
       ? "bg-primary text-primary-fg"
-      : "bg-surface text-fg-muted hover:bg-surface-2 hover:text-fg",
+      : "bg-surface-2 text-fg-muted hover:bg-surface-3 hover:text-fg",
     extra,
   );
 }
@@ -82,7 +86,7 @@ export const segmented = "inline-flex items-center gap-1 rounded-full bg-surface
 
 export function segment(active: boolean): string {
   return cn(
-    "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-meta font-medium transition-colors duration-150 pointer-coarse:h-11",
+    "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-meta font-medium transition-colors duration-150 touch:h-11",
     active ? "bg-primary text-primary-fg" : "text-fg-muted hover:text-fg",
   );
 }
@@ -102,12 +106,16 @@ export const kbd =
 export const input =
   "h-10 w-full rounded-full bg-surface-2 px-4 text-sm text-fg placeholder:text-fg-subtle outline-none transition-shadow focus:shadow-[0_0_0_2px_var(--accent)]";
 
+/** An on/off switch, drawn after a visually hidden checkbox (`peer sr-only`) in the same label. */
+export const switchTrack =
+  "relative h-5 w-9 shrink-0 rounded-full bg-surface-3 transition-colors peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-fg after:transition-transform peer-checked:after:translate-x-4 peer-checked:after:bg-accent-fg";
+
 /** A row in a menu or popover. */
 export const menuItem =
   "flex h-10 w-full items-center gap-2.5 rounded-item px-3 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg";
 
 /** Overlapping library marks ("who's in this comparison"). */
-export const avatar = "size-7 shrink-0 rounded-full bg-surface-2 object-cover ring-2 ring-bg";
+export const avatar = "size-7 shrink-0 rounded-full object-cover ring-2 ring-bg";
 
 export const badge =
   "inline-flex items-center gap-1 rounded-mini bg-surface-2 px-2 py-0.5 text-meta font-medium text-fg-muted";

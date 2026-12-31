@@ -1,0 +1,517 @@
+/* "It works when you use it" (components/home/board): the columns of a board are trays cut in the
+   page, and its cards are sheets of paper that lie in them. The board brings its own styles; what is
+   here goes over them. */
+/* The card under a pointer lies outside the section, at the end of the page. */
+.board,
+.kkb.kkb-overlay {
+  --tray: 21rem;
+  --state-ideas: oklch(0.68 0.02 264);
+  --state-next: oklch(0.86 0.02 264);
+  --state-building: oklch(0.8 0.15 74);
+  --state-testing: oklch(0.72 0.14 293);
+  --state-released: oklch(0.74 0.16 155);
+  --paper: oklch(0.262 0.014 268);
+  --lies: 3px 5px 8px rgb(2 4 14 / 0.45), 8px 14px 26px rgb(2 4 14 / 0.4);
+  --place: oklch(0.6 0.12 264 / 0.13);
+}
+.board {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--half);
+}
+.board-stage {
+  position: relative;
+  margin-top: 1.5rem;
+}
+/* The picture of the trays is a large one, so it waits until the board is near. */
+.board-stage[data-near] {
+  --trays: url("/media/home/trays-dark.webp");
+}
+:root[data-theme="light"] .board-stage[data-near] {
+  --trays: url("/media/home/trays-light.webp");
+}
+@media (scripting: none) {
+  .board-stage {
+    --trays: url("/media/home/trays-dark.webp");
+  }
+}
+/* A window that is touched has no keys but the ones on the page. */
+.board-touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .board-touch {
+    display: inline;
+  }
+  .board-type {
+    display: none;
+  }
+}
+.board-air {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- The board ---------- */
+.board .kkb.kkb,
+.kkb.kkb-overlay.kkb-overlay {
+  --kkb-font: inherit;
+  --kkb-bg: transparent;
+  --kkb-col: transparent;
+  --kkb-card: var(--paper);
+  --kkb-card-border: transparent;
+  --kkb-card-border-hover: transparent;
+  --kkb-text: var(--fg);
+  --kkb-muted: var(--fg-muted);
+  --kkb-ring: oklch(0.72 0.15 264);
+  --kkb-avatar-ring: transparent;
+  --kkb-lift: none;
+  --kkb-urgent: oklch(0.7 0.19 28);
+  --kkb-high: oklch(0.78 0.15 62);
+  --kkb-medium: oklch(0.84 0.13 92);
+  --kkb-low: oklch(0.76 0.1 250);
+  --kkb-unlit: oklch(1 0 0 / 0.2);
+}
+.board .kkb.kkb-board {
+  isolation: isolate;
+  display: flex;
+  gap: calc(var(--tray) * 20 / 336);
+  width: 100%;
+  height: auto;
+  padding: 2rem max(var(--frame-x), 50% - 38rem) 2.5rem;
+  overflow: auto hidden;
+  background: none;
+  scrollbar-width: none;
+}
+.board .kkb.kkb-col,
+.board .kkb-col {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--tray);
+  width: var(--tray);
+  height: calc(var(--tray) * 576 / 336);
+  padding: 1rem;
+  background: none;
+}
+/* One picture has all of them side by side, with a little of the page around it. */
+.board .kkb-col::before {
+  --unit: calc(var(--tray) / 336);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--unit) * -4);
+  background:
+    var(--trays, none) calc(var(--unit) * var(--n, 0) * -356) 0 / calc(var(--unit) * 1768)
+    calc(var(--unit) * 584) no-repeat;
+}
+.board .kkb-col:nth-of-type(2) {
+  --n: 1;
+}
+.board .kkb-col:nth-of-type(3) {
+  --n: 2;
+}
+.board .kkb-col:nth-of-type(4) {
+  --n: 3;
+}
+.board .kkb-col:nth-of-type(5) {
+  --n: 4;
+}
+.board .kkb-head {
+  height: 2.25rem;
+  gap: 0.5rem;
+  padding: 0 0.375rem;
+  background: none;
+}
+.board .kkb-head-name {
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+.board .kkb-count {
+  padding-left: 0;
+  font-size: 0.875rem;
+}
+/* This one only moves cards, so it goes without the buttons for the rest. */
+.board :is(.kkb-head-actions, .kkb .kkb-foot, .kkb .kkb-more),
+.kkb.kkb-overlay .kkb-more {
+  display: none;
+}
+.board .kkb-list {
+  gap: 0.625rem;
+  margin: 0 -1rem -1rem;
+  padding: 0.375rem 1rem 2.25rem;
+}
+
+/* ---------- A card ---------- */
+.board .kkb-card,
+.kkb.kkb-overlay .kkb-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  padding: 0.875rem 0.875rem 0.75rem;
+  border: 0;
+  border-radius: 12px;
+  box-shadow:
+    inset 1px 1.5px 0 oklch(1 0 0 / 0.1),
+    var(--lies);
+}
+.kkb-card[data-value="T-24"] {
+  --picture: url("/media/home/card-map.webp");
+}
+.kkb-card[data-value="T-21"] {
+  --picture: url("/media/home/card-hut.webp");
+}
+.kkb-card[data-value="T-17"] {
+  --picture: url("/media/home/card-sunrise.webp");
+}
+.kkb-card[data-value="T-9"] {
+  --picture: url("/media/home/card-river.webp");
+}
+.kkb-card:is(
+  [data-value="T-24"],
+  [data-value="T-21"],
+  [data-value="T-17"],
+  [data-value="T-9"]
+)::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 6.75rem;
+  margin: -0.875rem -0.875rem 0.75rem;
+  background: var(--picture) 50% / cover;
+}
+.kkb .kkb-card-title {
+  grid-area: 2 / 1 / 3 / -1;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.kkb .kkb-card-top {
+  grid-area: 3 / 1;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+}
+.kkb .kkb-card-id {
+  font-size: 0.8125rem;
+}
+.kkb .kkb-pills {
+  grid-area: 3 / 2;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.board .kkb .kkb-pill,
+.kkb.kkb-overlay .kkb-pill {
+  display: none;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.board .kkb .kkb-pill:is([aria-label^="Priority"], [aria-label^="Assignees"]),
+.kkb.kkb-overlay .kkb-pill:is([aria-label^="Priority"], [aria-label^="Assignees"]) {
+  display: inline-flex;
+}
+.kkb .kkb-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.board .kkb .kkb-card-link,
+.kkb.kkb-overlay .kkb-card-link {
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Where it was taken from, and will be put down. */
+.board .kkb-card[data-picked],
+.board .kkb-drop {
+  border: 0;
+  border-radius: 12px;
+  background: var(--place);
+  box-shadow: inset 3px 5px 8px rgb(2 4 14 / 0.4);
+}
+.board .kkb-card[data-picked]::before,
+.board .kkb-card[data-picked] > :not(.kkb-card-link),
+.board .kkb-board .kkb-card[data-landing] {
+  opacity: 0;
+}
+.board .kkb-card[data-picked] .kkb-card-link {
+  outline: none;
+}
+/* In the hand: the shadow is further off, the higher it is. */
+.board-held {
+  --high: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+.board .board-held .kkb-card {
+  box-shadow:
+    inset 1px 1.5px 0 oklch(1 0 0 / 0.14),
+    0 0 0 calc(var(--high) * 2px) var(--kkb-ring),
+    calc(3px + var(--high) * 9px) calc(5px + var(--high) * 17px) calc(8px + var(--high) * 22px)
+    rgb(2 4 14 / 0.5),
+    calc(8px + var(--high) * 24px) calc(14px + var(--high) * 44px) calc(26px + var(--high) * 50px)
+    rgb(2 4 14 / 0.5);
+}
+.kkb.kkb-overlay.kkb-overlay {
+  opacity: 1;
+  transform: none;
+}
+.kkb.kkb-overlay .kkb-card {
+  box-shadow:
+    inset 1px 1.5px 0 oklch(1 0 0 / 0.14),
+    12px 22px 30px rgb(2 4 14 / 0.5),
+    32px 58px 76px rgb(2 4 14 / 0.5);
+  rotate: -1.6deg;
+  scale: 1.03;
+  translate: 0 -14px;
+  animation: board-lift 180ms ease-out;
+}
+@keyframes board-lift {
+  from {
+    box-shadow:
+      inset 1px 1.5px 0 oklch(1 0 0 / 0.1),
+      3px 5px 8px rgb(2 4 14 / 0.45),
+      8px 14px 26px rgb(2 4 14 / 0.4);
+    rotate: 0deg;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- The keys, and what is said ---------- */
+.board-desk {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rem;
+}
+.board-keys {
+  display: grid;
+  flex-shrink: 0;
+  grid-template:
+    ". . up ." 3.75rem
+    "space left down right" 3.75rem / 13.5rem 3.75rem 3.75rem 3.75rem;
+  gap: 0.375rem;
+}
+.board-key[data-key="space"] {
+  grid-area: space;
+}
+.board-key[data-key="up"] {
+  grid-area: up;
+}
+.board-key[data-key="left"] {
+  grid-area: left;
+}
+.board-key[data-key="down"] {
+  grid-area: down;
+}
+.board-key[data-key="right"] {
+  grid-area: right;
+}
+.board-heard {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template: 3.75rem 3.75rem / minmax(0, 1fr);
+  gap: 0.375rem;
+}
+.board-heard p {
+  align-self: center;
+}
+.board-heard p span {
+  display: block;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+}
+.board-heard b {
+  display: block;
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.braille {
+  --cells: 40;
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+  align-items: center;
+  padding: var(--wall-top) calc(var(--wall-right) + 0.875rem) var(--wall-bottom)
+    calc(var(--wall-left) + 0.875rem);
+  border-radius: 18px;
+  background: var(--deep);
+  box-shadow: var(--walls);
+}
+.braille-cell {
+  display: grid;
+  grid-template-columns: repeat(2, 4.5px);
+  justify-content: center;
+  gap: 2px;
+}
+.braille i {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.09);
+  transition:
+    background-color 140ms calc(var(--i) * 9ms),
+    box-shadow 140ms calc(var(--i) * 9ms),
+    transform 140ms calc(var(--i) * 9ms);
+}
+.braille i[data-up] {
+  background: #f4f6fc;
+  box-shadow: 1.5px 2.5px 2px rgb(2 4 14 / 0.8);
+  transform: translate(-0.5px, -1px);
+}
+
+/* ---------- By day ---------- */
+:root[data-theme="light"] :is(.board, .kkb.kkb-overlay) {
+  --state-ideas: oklch(0.55 0.02 264);
+  --state-next: oklch(0.42 0.03 264);
+  --state-building: oklch(0.65 0.16 62);
+  --state-testing: oklch(0.55 0.2 293);
+  --state-released: oklch(0.58 0.15 155);
+  --paper: #fff;
+  --lies: 1px 2px 3px rgb(30 58 140 / 0.14), 5px 10px 18px rgb(30 58 140 / 0.16);
+  --place: oklch(0.5 0.13 264 / 0.09);
+}
+:root[data-theme="light"] :is(.board .kkb.kkb, .kkb.kkb-overlay.kkb-overlay) {
+  --kkb-ring: var(--accent);
+  --kkb-urgent: oklch(0.58 0.2 28);
+  --kkb-high: oklch(0.66 0.17 52);
+  --kkb-medium: oklch(0.7 0.15 76);
+  --kkb-low: oklch(0.6 0.13 250);
+  --kkb-unlit: oklch(0.2 0.02 264 / 0.16);
+}
+:root[data-theme="light"] .board :is(.kkb-card[data-picked], .kkb-drop) {
+  box-shadow: inset 2px 4px 7px rgb(30 58 140 / 0.16);
+}
+:root[data-theme="light"] .board .board-held .kkb-card {
+  box-shadow:
+    0 0 0 calc(var(--high) * 2px) var(--kkb-ring),
+    calc(1px + var(--high) * 9px) calc(2px + var(--high) * 17px) calc(3px + var(--high) * 24px)
+    rgb(30 58 140 / 0.2),
+    calc(5px + var(--high) * 22px) calc(10px + var(--high) * 42px) calc(18px + var(--high) * 50px)
+    rgb(30 58 140 / 0.24);
+}
+:root[data-theme="light"] .kkb.kkb-overlay .kkb-card {
+  box-shadow:
+    10px 19px 27px rgb(30 58 140 / 0.2),
+    27px 52px 68px rgb(30 58 140 / 0.24);
+}
+:root[data-theme="light"] .braille i {
+  background: rgb(40 74 164 / 0.22);
+}
+:root[data-theme="light"] .braille i[data-up] {
+  background: #fff;
+  box-shadow: 1.5px 2.5px 2px rgb(24 48 120 / 0.5);
+}
+
+/* ---------- On a narrow window ---------- */
+@media (max-width: 67.49rem) {
+  .board-desk {
+    gap: 2.5rem;
+  }
+  .board-keys {
+    grid-template-columns: 9rem 3.75rem 3.75rem 3.75rem;
+  }
+  .braille-cell:nth-child(n + 33) {
+    display: none;
+  }
+  .braille {
+    --cells: 32;
+  }
+}
+@media (max-width: 63.99rem) {
+  /* The longest one takes two lines, and the room for the first is above. */
+  .board-heard p {
+    align-self: end;
+  }
+  .board-heard b {
+    font-size: 1.0625rem;
+    text-wrap: balance;
+    white-space: normal;
+  }
+}
+@media (max-width: 47.99rem) {
+  .board {
+    --tray: 18.75rem;
+  }
+  .board-stage {
+    margin-top: 0.75rem;
+  }
+  .kkb-card:is(
+    [data-value="T-24"],
+    [data-value="T-21"],
+    [data-value="T-17"],
+    [data-value="T-9"]
+  )::before {
+    height: 5.25rem;
+  }
+  .board .kkb.kkb-board {
+    padding-bottom: 1.75rem;
+  }
+  .board-desk {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .board-keys {
+    grid-template-columns: minmax(0, 1fr) 3.75rem 3.75rem 3.75rem;
+  }
+  .board-heard {
+    flex: none;
+    grid-template-rows: auto 3.25rem;
+    gap: 0.75rem;
+  }
+  .board-heard b {
+    min-height: 3em;
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+  }
+  .braille {
+    --cells: 20;
+    padding-inline: 0.75rem;
+  }
+  .braille-cell:nth-child(n + 21) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .braille i {
+    transition: none;
+  }
+  .kkb.kkb-overlay .kkb-card {
+    animation: none;
+  }
+  /* Nothing is carried, so the card itself shows that it is picked up. */
+  .board .kkb-card[data-picked] {
+    background: var(--paper);
+    box-shadow:
+      0 0 0 2px var(--kkb-ring),
+      var(--lies);
+  }
+  .board .kkb-card[data-picked]::before,
+  .board .kkb-card[data-picked] > :not(.kkb-card-link) {
+    opacity: 1;
+  }
+}

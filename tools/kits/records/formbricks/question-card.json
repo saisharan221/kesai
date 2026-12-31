@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "tabs"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/question-card.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/question-card.json",
   "registryPath": "r/formbricks/question-card.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/question-card.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/question-card.json",
   "files": [
     "components/formbricks-question-card.tsx",
     "tests/question-card.kesai.spec.ts"

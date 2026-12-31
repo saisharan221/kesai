@@ -4,11 +4,13 @@
 // Laid out by category with an index that stays in view (a sidebar from 1024px, a chip row below);
 // search and the measured/judged filter live in the URL so a filtered view can be shared too.
 import { TELLS, type Tell } from "@cc/core/design-playbook";
-import { chip, chipCount, cn, Icon, iconButton, input } from "@cc/ui";
-import { type ReactNode, useEffect, useMemo, useRef } from "react";
-import { SPECIMENS } from "../../content/design-bench.ts";
+import { chip, chipCount, cn, Icon, iconButton } from "@cc/ui";
+import { type ReactNode, useMemo, useRef } from "react";
+import { SPECIMENS } from "../../content/tell-specimens.ts";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
-import { useCopied } from "../landing/mcp-ui.ts";
+import { useCopied } from "../mcp-ui.ts";
+import { SearchField } from "../SearchField.tsx";
 import { EXAMPLES } from "./examples/index.ts";
 import { MEASURED, TELL_GROUPS, tellAnchor } from "./groups.ts";
 import { SpecimenPair } from "./Specimen.tsx";
@@ -18,7 +20,7 @@ export type Measure = "all" | "measured" | "judged";
 const MEASURES: { id: Measure; label: string; count: number }[] = [
   { id: "all", label: "All", count: TELLS.length },
   { id: "measured", label: "Measured", count: MEASURED },
-  { id: "judged", label: "Judged on screenshot", count: TELLS.length - MEASURED },
+  { id: "judged", label: "Judged from a screenshot", count: TELLS.length - MEASURED },
 ];
 
 const groupLabel = (g: Tell["group"]) => TELL_GROUPS.find((x) => x.id === g)?.label ?? g;
@@ -55,12 +57,15 @@ export function TellsCatalogue({
   const active = useActiveId(ids, "-25% 0px -65% 0px");
   const activeGroup = shown.find((t) => tellAnchor(t.id) === active)?.group ?? groups[0]?.id;
   const filtered = shown.length < TELLS.length;
+  const index = useRef<HTMLElement>(null);
+  useKeepInView(index, active, "smooth");
 
   return (
     <div className="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
       <nav
-        aria-label="Tells"
-        className="hidden lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto lg:pb-6"
+        ref={index}
+        aria-label="Signs"
+        className="runs-out hidden [scrollbar-width:none] lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto"
       >
         <ul className="flex flex-col gap-6">
           {groups.map((g) => (
@@ -108,7 +113,7 @@ export function TellsCatalogue({
 
         {shown.length === 0 ? (
           <div className="mt-16 max-w-md">
-            <p className="text-lg text-fg">No tell matches “{q.trim()}”.</p>
+            <p className="text-lg text-fg">No sign matches “{q.trim()}”.</p>
             <button
               type="button"
               onClick={() => onChange({ q: "", measure: "all" })}
@@ -157,42 +162,10 @@ function Filters({
   count: number;
   filtered: boolean;
 }) {
-  const box = useRef<HTMLInputElement>(null);
-  // "/" jumps to search, as on most reference sites; not while typing elsewhere.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (el?.closest("input,textarea,select,[contenteditable=true]")) return;
-      e.preventDefault();
-      box.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative max-w-md">
-        <Icon
-          name="search"
-          size={16}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-        />
-        <label htmlFor="tells-search" className="sr-only">
-          Search tells
-        </label>
-        <input
-          ref={box}
-          id="tells-search"
-          type="search"
-          value={q}
-          onChange={(e) => onChange({ q: e.target.value })}
-          placeholder="Search tells"
-          autoComplete="off"
-          spellCheck={false}
-          className={cn(input, "h-11 pr-4 pl-11 text-base")}
-        />
+      <div className="max-w-md">
+        <SearchField label="Search signs" value={q} onChange={(next) => onChange({ q: next })} />
       </div>
       <fieldset className="flex min-w-0 flex-wrap items-center gap-2">
         <legend className="sr-only">Filter by how it is checked</legend>
@@ -225,27 +198,18 @@ function GroupChips({
   active: Tell["group"] | undefined;
 }) {
   const row = useRef<HTMLDivElement>(null);
-  // Keep the current category's chip in view without moving the page.
-  useEffect(() => {
-    const r = row.current;
-    const el = r?.querySelector<HTMLElement>(`[data-group="${active}"]`);
-    if (!r || !el) return;
-    const left = el.offsetLeft - r.offsetLeft;
-    if (left < r.scrollLeft || left + el.offsetWidth > r.scrollLeft + r.clientWidth)
-      r.scrollTo({ left: Math.max(0, left - 16) });
-  }, [active]);
+  useKeepInView(row, active, "smooth");
   if (groups.length < 2) return null;
   return (
     <nav
       aria-label="Categories"
-      className="sticky top-[var(--header-h)] z-30 -mx-1 mt-8 bg-bg py-3 lg:hidden"
+      className="pinned sticky top-(--header-h) z-30 -mx-(--frame-x) mt-8 px-(--frame-x) py-3 lg:hidden"
     >
-      <div ref={row} className="flex gap-2 overflow-x-auto px-1 [scrollbar-width:none]">
+      <div ref={row} className="chip-row">
         {groups.map((g) => (
           <a
             key={g.id}
             href={`#group-${g.id}`}
-            data-group={g.id}
             aria-current={g.id === active ? "location" : undefined}
             className={chip(g.id === active)}
           >
@@ -302,11 +266,11 @@ function TellEntry({ tell }: { tell: Tell }) {
         </div>
       )}
 
-      <dl className="mt-8 grid max-w-3xl gap-x-8 gap-y-4 text-base leading-relaxed sm:grid-cols-[11rem_minmax(0,1fr)]">
+      <dl className="mt-8 grid max-w-3xl gap-x-6 gap-y-4 text-base leading-relaxed sm:grid-cols-[max-content_minmax(0,1fr)]">
         <Fact term="Looks like">
           <samp className="font-sans text-fg-muted">{tell.looks}</samp>
         </Fact>
-        <Fact term="Why it reads as generated">
+        <Fact term="Why">
           <span className="text-fg-muted">{tell.why}</span>
         </Fact>
         <Fact term="Fix">

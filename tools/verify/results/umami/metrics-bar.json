@@ -51,7 +51,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "hover",
@@ -66,12 +66,12 @@
       {
         "state": "loading",
         "variant": "light",
-        "score": 0.92
+        "score": 0.9
       },
       {
         "state": "loading",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.92
       }
     ],
     "size": {
@@ -166,7 +166,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:45:37.179Z",
+  "checkedAt": "2026-12-29T20:59:34.506Z",
   "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
   "renders": [
     {
@@ -384,7 +384,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=umami/metrics-bar",
-      "checkedAt": "2026-12-07T10:45:37.179Z",
+      "checkedAt": "2026-12-29T20:59:34.506Z",
       "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
       "behaviour": {
         "passed": 6,
@@ -486,7 +486,7 @@
             "variant": "dark",
             "score": 97,
             "structure": 0.987,
-            "colour": 0.996,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -504,8 +504,8 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 98,
-            "structure": 0.994,
+            "score": 99,
+            "structure": 0.996,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -546,7 +546,7 @@
             "variant": "dark",
             "score": 97,
             "structure": 0.987,
-            "colour": 0.996,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -564,8 +564,8 @@
           {
             "state": "loading",
             "variant": "light",
-            "score": 92,
-            "structure": 0.944,
+            "score": 90,
+            "structure": 0.93,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -584,8 +584,8 @@
           {
             "state": "loading",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.955,
+            "score": 92,
+            "structure": 0.949,
             "colour": 1,
             "reached": true,
             "size": 1,
@@ -622,7 +622,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T10:45:41.108Z"
+        "checkedAt": "2026-12-29T20:59:38.408Z"
       }
     },
     {

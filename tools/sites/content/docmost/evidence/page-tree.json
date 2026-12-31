@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "navigation.page-tree.default.light.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.2808,
-        "w": 0.2056,
-        "h": 0.3378
+        "x": 0.0069,
+        "y": 0.2897,
+        "w": 0.1944,
+        "h": 0.32
       },
       "rect": {
         "x": 10,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "navigation.page-tree.default.dark.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.2808,
-        "w": 0.2056,
-        "h": 0.3378
+        "x": 0.0069,
+        "y": 0.2897,
+        "w": 0.1944,
+        "h": 0.32
       },
       "rect": {
         "x": 10,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "navigation.page-tree.default.phone.webp",
       "box": {
-        "x": 0.0051,
-        "y": 0.2995,
-        "w": 0.8872,
-        "h": 0.3602
+        "x": 0.0256,
+        "y": 0.3089,
+        "w": 0.8462,
+        "h": 0.3412
       },
       "rect": {
         "x": 10,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "navigation.page-tree.hover.light.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.2808,
-        "w": 0.2056,
-        "h": 0.3378
+        "x": 0.0069,
+        "y": 0.2897,
+        "w": 0.1944,
+        "h": 0.32
       },
       "rect": {
         "x": 10,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "navigation.page-tree.hover.dark.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.2808,
-        "w": 0.2056,
-        "h": 0.3378
+        "x": 0.0069,
+        "y": 0.2897,
+        "w": 0.1944,
+        "h": 0.32
       },
       "rect": {
         "x": 10,
@@ -236,20 +236,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0328,
-          "y": 0.0465,
-          "w": 0.919,
-          "h": 0.9076
+          "x": 0,
+          "y": 0.0003,
+          "w": 0.9999,
+          "h": 0.9997
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0328,
-          "y": 0.0465,
-          "w": 0.919,
-          "h": 0.9076
+          "x": 0,
+          "y": 0.0003,
+          "w": 0.9999,
+          "h": 0.9997
         },
         "variant": "dark"
       }

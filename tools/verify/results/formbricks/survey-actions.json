@@ -108,7 +108,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:47:33.025Z",
+  "checkedAt": "2026-12-29T20:49:50.091Z",
   "kitHash": "kh1:sha256:cc439e31e85ec1dac38cbb1d9b36d72f00413f1f591512b942b935a01d269ef8",
   "renders": [
     {
@@ -177,14 +177,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T10:47:37.221Z"
+    "checkedAt": "2026-12-29T20:49:54.319Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4090/demo/?part=formbricks/survey-actions",
-      "checkedAt": "2026-12-07T10:47:33.025Z",
+      "url": "http://localhost:3421/demo/?part=formbricks/survey-actions",
+      "checkedAt": "2026-12-29T20:49:50.091Z",
       "kitHash": "kh1:sha256:cc439e31e85ec1dac38cbb1d9b36d72f00413f1f591512b942b935a01d269ef8",
       "behaviour": {
         "passed": 8,
@@ -238,10 +238,11 @@
               "runs": [
                 "rename"
               ],
-              "urlBefore": "http://localhost:4090/demo/?part=formbricks/survey-actions",
-              "urlAfter": "http://localhost:4090/demo/?part=formbricks/survey-actions",
+              "urlBefore": "http://localhost:3421/demo/?part=formbricks/survey-actions",
+              "urlAfter": "http://localhost:3421/demo/?part=formbricks/survey-actions",
               "pageChanged": false,
-              "nextStep": false
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -313,8 +314,8 @@
             "state": "default",
             "variant": "light",
             "score": 89,
-            "structure": 0.936,
-            "colour": 0.992,
+            "structure": 0.933,
+            "colour": 0.991,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -353,7 +354,7 @@
             "state": "focus",
             "variant": "light",
             "score": 90,
-            "structure": 0.94,
+            "structure": 0.939,
             "colour": 0.994,
             "reached": true,
             "size": 0.999,
@@ -403,14 +404,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T10:47:37.194Z"
+        "checkedAt": "2026-12-29T20:49:54.304Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/formbricks/site.json",
-      "checkedAt": "2026-12-07T10:47:37.221Z",
+      "checkedAt": "2026-12-29T20:49:54.319Z",
       "behaviour": {
         "passed": 7,
         "total": 8,

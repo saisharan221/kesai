@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/invite-modal.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/invite-modal.json",
   "registryPath": "r/appsmith/invite-modal.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/invite-modal.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/invite-modal.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-invite-modal.tsx",

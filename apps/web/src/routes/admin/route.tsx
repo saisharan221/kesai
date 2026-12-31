@@ -44,7 +44,7 @@ function AdminLayout() {
             to={tab.to}
             activeOptions={{ exact: tab.exact }}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center rounded-full px-4 text-meta font-medium transition-colors pointer-coarse:h-11",
+              "inline-flex h-9 shrink-0 items-center rounded-full px-4 text-meta font-medium transition-colors touch:h-11",
               "text-fg-muted hover:bg-surface-2 hover:text-fg",
               "data-[status=active]:bg-primary data-[status=active]:text-primary-fg",
             )}

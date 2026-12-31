@@ -1,0 +1,107 @@
+/* The landscape behind the first screen and the studies (components/home/world): one canvas that
+   moves along with the window, or pictures of it where that never runs. */
+
+.world {
+  --bar: 3.5rem;
+  /* Where the app on the first screen begins, from the top of the page. */
+  --opens: clamp(38rem, 100svh - 10rem, 50rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* It runs on below the site's header. */
+  margin-top: calc(-1px - var(--bar));
+  padding-top: calc(1px + var(--bar));
+}
+.world-ground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+.world-ground canvas {
+  display: block;
+  width: 100%;
+}
+/* On a phone the page is cut open above its first words. */
+.world-picture {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 15rem;
+  pointer-events: none;
+}
+.world-picture img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 15rem;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* On a larger screen beside them. The picture is as wide as most windows and stays with the page's
+   middle, where the words and the app are. */
+@media (min-width: 48rem) {
+  .world:not([data-world="still"]) .world-ground {
+    display: block;
+  }
+  .world-picture {
+    /* Behind the lower half of the app it ends in the page. */
+    --ends-below: linear-gradient(
+      0deg,
+      transparent,
+      rgb(0 0 0 / 0.16) 6.5rem,
+      rgb(0 0 0 / 0.5) 13rem,
+      rgb(0 0 0 / 0.84) 19.5rem,
+      #000 26rem
+    );
+    display: none;
+    /* The app begins 50rem down in it. */
+    inset: calc(var(--opens) - 50rem) auto auto 50%;
+    width: 120rem;
+    height: 105.5rem;
+    margin-left: -60rem;
+    mask-image: var(--ends-below);
+  }
+  .world-picture img {
+    height: 105.5rem;
+  }
+  .world[data-world="still"] .world-picture {
+    display: block;
+  }
+  @media (scripting: none) {
+    .world-picture {
+      display: block;
+    }
+  }
+}
+@media (min-width: 64rem) {
+  .world {
+    --bar: 4rem;
+  }
+}
+@media (min-width: 120rem) {
+  .world-picture {
+    /* In a window wider than the picture both of its sides do so too. */
+    --ends: min(16rem, 100vw - 120rem);
+    mask-image:
+      var(--ends-below),
+      linear-gradient(90deg, transparent, #000 var(--ends) calc(100% - var(--ends)), transparent);
+    mask-composite: intersect;
+  }
+}
+/* The header only becomes a bar once the page moves under it. */
+@supports (animation-timeline: scroll()) {
+  body:has(.world) .site-header {
+    animation: world-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5rem;
+  }
+}
+@keyframes world-bar {
+  from {
+    border-color: transparent;
+    background-color: transparent;
+    backdrop-filter: blur(0) saturate(100%);
+  }
+}

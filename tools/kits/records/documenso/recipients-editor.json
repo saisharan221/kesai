@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "card"
   },
-  "registryUrl": "http://localhost:3421/r/documenso/recipients-editor.json",
+  "registryUrl": "https://kesai.dev/r/documenso/recipients-editor.json",
   "registryPath": "r/documenso/recipients-editor.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/recipients-editor.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/documenso/recipients-editor.json",
   "files": [
     "components/documenso-recipients-editor.tsx",
     "tests/recipients-editor.kesai.spec.ts"

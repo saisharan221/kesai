@@ -299,6 +299,18 @@ describe("htmlToMarkdown", () => {
     expect(md).toBe("| Library | KB |\n| --- | --- |\n| Radix | 4.2 |\n| a\\|b | 1 |\n");
   });
 
+  it("keeps a backslash from undoing an escape", () => {
+    // What a reader sees is a\|b in one cell, and a link that ends after its label.
+    expect(
+      htmlToMarkdown(
+        "<table><thead><tr><th>Pattern</th></tr></thead><tbody><tr><td>a\\|b</td></tr></tbody></table>",
+      ),
+    ).toBe("| Pattern |\n| --- |\n| a\\\\\\|b |\n");
+    expect(htmlToMarkdown('<p><a href="https://example.com/">C:\\</a></p>')).toBe(
+      "[C:\\\\](https://example.com/)\n",
+    );
+  });
+
   it("returns an empty string for empty input", () => {
     expect(htmlToMarkdown("")).toBe("");
   });

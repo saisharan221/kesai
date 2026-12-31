@@ -16,10 +16,11 @@
     "description": "Fictional seed from selfhost/twenty/seed: 12 companies, 16 people, 14 opportunities, notes, tasks and two views. Twenty's own sample records were deleted.",
     "fictional": true
   },
-  "position": 100,
+  "position": 36,
   "logo": {
     "source": "https://twenty.com/favicon.ico?favicon.32uhsgd5leeaf.ico?dpl=dpl-a54da4eb-47129880394-1"
   },
+  "hero": "opportunities/kanban-board",
   "archived": false,
   "builtWith": [],
   "screens": [
@@ -265,9 +266,9 @@
           "summary": "A searchable list of fields to filter a view by, split into visible and hidden.",
           "type": "combobox",
           "selector": "[id^=\"view-bar-main-filter-dropdown-id-\"]:not([id$=\"-options\"])",
-          "pad": 16,
-          "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.707 },
-          "boxPhone": { "x": 0.0436, "y": 0.093, "w": 0.6614, "h": 0.8084 },
+          "pad": 0,
+          "box": { "x": 0.6928, "y": 0.0981, "w": 0.2222, "h": 0.6714 },
+          "boxPhone": { "x": 0.0846, "y": 0.112, "w": 0.5794, "h": 0.7705 },
           "builtWith": null,
           "notes": "Opens from Filter in the view bar. Focus goes to the search field and stays there; Arrow keys move a data-highlighted row (not exposed to assistive tech). Fields are grouped Visible / Hidden by the view, with Search any field and Advanced filter at the foot. Enter opens the chosen field’s value step; Escape closes and drops focus to the page.",
           "status": "draft",
@@ -372,7 +373,7 @@
                 "dark"
               ],
               "note": "\"dom\" typed in the search: the list narrows to Domain Name",
-              "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.2613 }
+              "box": { "x": 0.6928, "y": 0.0981, "w": 0.2222, "h": 0.2257 }
             },
             {
               "state": "empty",
@@ -380,7 +381,7 @@
                 "light"
               ],
               "note": "\"zzz\" typed: no field matches, only the footer actions remain",
-              "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.1933 }
+              "box": { "x": 0.6928, "y": 0.0981, "w": 0.2222, "h": 0.1578 }
             }
           ],
           "a11y": {
@@ -1242,14 +1243,6 @@
                 "dark"
               ],
               "note": "Pointer over the Quartzline card (second in Screening)"
-            },
-            {
-              "state": "focus",
-              "variants": [
-                "light",
-                "dark"
-              ],
-              "note": "Keyboard focus on the first card (Lumen Harbor partner portal)"
             },
             {
               "state": "selected",

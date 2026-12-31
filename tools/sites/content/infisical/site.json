@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://raw.githubusercontent.com/Infisical/infisical/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/public/images/gradientLogo.svg"
   },
+  "hero": "secrets/secrets-table",
   "archived": false,
   "builtWith": [
     {
@@ -497,9 +498,9 @@
           "summary": "Searchable list choosing which environments the table shows.",
           "type": "combobox",
           "selector": "[data-slot=popover-content]",
-          "pad": 12,
-          "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.3067 },
-          "boxPhone": { "x": 0.0846, "y": 0.295, "w": 0.8821, "h": 0.327 },
+          "pad": 0,
+          "box": { "x": 0.2204, "y": 0.3259, "w": 0.2222, "h": 0.28 },
+          "boxPhone": { "x": 0.1154, "y": 0.3092, "w": 0.8205, "h": 0.2986 },
           "builtWith": null,
           "notes": "320px popover: search field on top, one 36px row per environment, a check on the chosen ones.",
           "status": "draft",
@@ -527,7 +528,7 @@
                 "dark"
               ],
               "note": "Typed \"prod\" into its search field",
-              "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.19 }
+              "box": { "x": 0.2204, "y": 0.3259, "w": 0.2222, "h": 0.1633 }
             }
           ],
           "a11y": {
@@ -639,9 +640,9 @@
           "summary": "Breadcrumb popover that searches and switches projects.",
           "type": "combobox",
           "selector": "[data-slot=popover-content]",
-          "pad": 12,
-          "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.3135 },
-          "boxPhone": { "x": 0, "y": 0.035, "w": 1, "h": 0.3343 },
+          "pad": 0,
+          "box": { "x": 0.3968, "y": 0.0459, "w": 0.2667, "h": 0.2868 },
+          "boxPhone": { "x": 0.0205, "y": 0.0492, "w": 0.9795, "h": 0.3058 },
           "builtWith": null,
           "notes": "Popover under the breadcrumb with a search field and one row per project, the current one checked.",
           "status": "draft",
@@ -669,7 +670,7 @@
                 "dark"
               ],
               "note": "Typed \"tide\" into its search field",
-              "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.2074 }
+              "box": { "x": 0.3968, "y": 0.0459, "w": 0.2667, "h": 0.1808 }
             }
           ],
           "a11y": {

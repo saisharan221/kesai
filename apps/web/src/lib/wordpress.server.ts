@@ -8,6 +8,7 @@
 // degrades gracefully: with no `CMS_ORIGIN`, or with WordPress unreachable, it returns empty data
 // (and logs one concise warning) instead of throwing.
 
+import { BLOG_DESCRIPTION } from "./blog.ts";
 import type { SitemapEntry } from "./catalog.server.ts";
 import { serverEnv } from "./env.server.ts";
 import { site } from "./site.ts";
@@ -716,7 +717,7 @@ function textOf(node: MdNode): string {
 }
 
 function escapeMdLabel(text: string): string {
-  return text.replace(/([[\]])/g, "\\$1");
+  return text.replace(/[\\[\]]/g, "\\$&");
 }
 
 function mdUrl(url: string): string {
@@ -850,7 +851,8 @@ function renderTable(table: MdElement): string {
         cells: cells.map((c) =>
           cleanInline(renderInline(c.children))
             .replace(/\s*\n\s*/g, " ")
-            .replace(/\|/g, "\\|"),
+            // With the backslashes before it, or they would take the escape for themselves.
+            .replace(/(\\*)\|/g, (_, before: string) => `${before}${before}\\|`),
         ),
         head: inHead || (cells.length > 0 && cells.every((c) => c.tag === "th")),
       });
@@ -1502,14 +1504,14 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
     if (!data.configured) return null;
     const lines = [
       "---",
-      `title: ${yamlString(`Blog — ${site.SITE_NAME}`)}`,
+      `title: ${yamlString(`${site.SITE_NAME} blog`)}`,
       `url: ${yamlString(`${base}/blog`)}`,
       `rss: ${yamlString(`${base}/blog/rss.xml`)}`,
       "---",
       "",
       `# ${site.SITE_NAME} Blog`,
       "",
-      "Deep dives on open-source UI libraries, bundle benchmarks, accessibility, and building with Kesai.",
+      BLOG_DESCRIPTION,
       "",
     ];
     if (data.posts.length === 0) {
@@ -1521,7 +1523,7 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
     for (const post of data.posts) {
       const date = post.publishedAt.slice(0, 10);
       lines.push(
-        `- [${post.title.replace(/([[\]])/g, "\\$1")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? ` — ${post.excerpt}` : ""}`,
+        `- [${post.title.replace(/[\\[\]]/g, "\\$&")}](${base}/blog/${post.slug}) (${date}, ${post.readingMinutes} min read)${post.excerpt ? `: ${post.excerpt}` : ""}`,
       );
     }
     lines.push("", `RSS: ${base}/blog/rss.xml`, "");
@@ -1567,9 +1569,7 @@ export async function getBlogMarkdown(pathname: string): Promise<string | null> 
         "",
         "## Related articles",
         "",
-        ...data.related.map(
-          (r) => `- [${r.title.replace(/([[\]])/g, "\\$1")}](${base}/blog/${r.slug})`,
-        ),
+        ...data.related.map((r) => `- [${escapeMdLabel(r.title)}](${base}/blog/${r.slug})`),
         "",
       ]
     : [];

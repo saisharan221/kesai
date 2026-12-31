@@ -16,7 +16,7 @@ const spec = part({
   route: await pagePath("Harbour handbook"),
   ready: ".ProseMirror li",
   selector: BAR,
-  pad: 12,
+  pad: 0,
   open,
   adapter: { before: { keys: [] } },
   states: [

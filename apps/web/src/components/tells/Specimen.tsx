@@ -107,7 +107,7 @@ export function SpecimenPair({
               type="button"
               onClick={() => setReplay((n) => n + 1)}
               data-tip="Play the AI default's entrance again"
-              className="ml-2 inline-flex h-8 items-center gap-2 rounded-full px-3 text-meta text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+              className="tap ml-2 inline-flex h-8 items-center gap-2 rounded-full px-3 text-meta text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
             >
               <Icon name="reload" size={14} />
               Replay
@@ -120,7 +120,7 @@ export function SpecimenPair({
             type="button"
             onClick={() => flip(other)}
             tabIndex={shown ? undefined : -1}
-            className="ml-auto inline-flex h-8 items-center gap-2 rounded-full bg-surface-2 px-3 text-meta text-fg transition-colors hover:bg-surface-3 md:hidden"
+            className="tap ml-auto inline-flex h-8 items-center gap-2 rounded-full bg-surface-2 px-3 text-meta text-fg transition-colors hover:bg-surface-3 md:hidden"
           >
             {s === "slop" ? "Show fix" : "Show AI default"}
           </button>

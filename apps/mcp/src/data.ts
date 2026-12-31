@@ -16,6 +16,7 @@ import {
 import {
   and,
   asc,
+  comparablePreview,
   compareSets,
   count,
   type Database,
@@ -31,6 +32,7 @@ import {
   type SQL,
   shortlistItems,
   shortlists,
+  shownPreview,
   sql,
   withDbClient,
 } from "@cc/db";
@@ -111,6 +113,8 @@ export interface CompareRecord {
 export interface LibraryDetailRecord {
   library: LibraryRecord;
   previews: ComponentRecord[];
+  /** Components that install but whose captures don't show them, so they aren't in `previews`. */
+  withoutPreview?: number;
 }
 
 export interface ShortlistRecord {
@@ -645,18 +649,22 @@ async function previewCounts(db: Database, slugs: string[]): Promise<Map<string,
   const rows = await db
     .select({ slug: previews.librarySlug, n: count() })
     .from(previews)
-    .where(inArray(previews.librarySlug, slugs))
+    .where(and(inArray(previews.librarySlug, slugs), shownPreview()))
     .groupBy(previews.librarySlug);
   return new Map(rows.map((r) => [r.slug, Number(r.n)]));
 }
 
-async function componentsByIds(db: Database, ids: readonly string[]): Promise<ComponentRecord[]> {
+async function componentsByIds(
+  db: Database,
+  ids: readonly string[],
+  only?: SQL,
+): Promise<ComponentRecord[]> {
   if (!ids.length) return [];
   const rows = await db
     .select({ preview: previews, library: libraries })
     .from(previews)
     .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
-    .where(inArray(previews.id, [...ids]));
+    .where(and(inArray(previews.id, [...ids]), only));
   const byId = new Map(rows.map((r) => [r.preview.id, toComponentRecord(r.preview, r.library)]));
   return ids.flatMap((id) => {
     const rec = byId.get(id);
@@ -793,12 +801,18 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           when ${synonymTypeMatch} or (${titleAnyGroup}) then 4
           else 5 end`;
 
+        // A component whose preview came out empty is still installable: it comes last, unless the
+        // query is its name (and not just a type, which others show better).
+        const named = sql`(lower(coalesce(${previews.title}, '')) = ${search.query.trim().toLowerCase()} or ${previews.itemName} = ${slug})`;
+        const upfront = sql`(${shownPreview()} or (${named} and not ${exactSlugMatch}))`;
+
         const tier1Rows = await db
           .select({ preview: previews, library: libraries })
           .from(previews)
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(...groupConditions, ...filterConditions))
           .orderBy(
+            desc(upfront),
             asc(rank),
             desc(libraries.featured),
             desc(libraries.rankingScore),
@@ -827,6 +841,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
           .where(and(or(...groupConditions), notInTier1, ...filterConditions))
           .orderBy(
+            desc(upfront),
             desc(matchedCountSql),
             asc(rank),
             desc(libraries.featured),
@@ -845,13 +860,14 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
           .from(compareSets)
           .where(eq(compareSets.type, type))
           .limit(1);
+        // Standalone icons and video lightboxes are told apart by name, which the query can't do.
+        const trueToType = (e: ComponentRecord) =>
+          !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib);
         let entries: ComponentRecord[] = [];
         let source: CompareRecord["source"] = "type";
         if (set?.entryIds.length) {
-          entries = (await componentsByIds(db, set.entryIds)).filter(
-            (e) =>
-              (!adapter || e.adapter === adapter) &&
-              !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib),
+          entries = (await componentsByIds(db, set.entryIds, comparablePreview())).filter(
+            (e) => (!adapter || e.adapter === adapter) && trueToType(e),
           );
           source = "compare_set";
         }
@@ -861,15 +877,15 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             .from(previews)
             .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
             .where(
-              adapter
-                ? and(eq(previews.componentType, type), eq(previews.adapter, adapter))
-                : eq(previews.componentType, type),
+              and(
+                eq(previews.componentType, type),
+                adapter ? eq(previews.adapter, adapter) : undefined,
+                comparablePreview(),
+              ),
             )
             .orderBy(desc(libraries.featured), desc(libraries.rankingScore), asc(previews.id))
             .limit(limit * 2);
-          entries = rows
-            .map((r) => toComponentRecord(r.preview, r.library))
-            .filter((e) => !isCompareExcluded({ name: e.item, title: e.title }, type, e.lib));
+          entries = rows.map((r) => toComponentRecord(r.preview, r.library)).filter(trueToType);
           source = "type";
         }
         if (!set && !entries.length) return null;
@@ -911,7 +927,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
         if (search.featuredOnly) conditions.push(eq(libraries.featured, true));
         if (search.hasPreviews) {
           conditions.push(
-            sql`exists (select 1 from ${previews} where ${previews.librarySlug} = ${libraries.slug})`,
+            sql`exists (select 1 from ${previews} where ${previews.librarySlug} = ${libraries.slug} and ${shownPreview()})`,
           );
         }
         const rows = await db
@@ -936,17 +952,24 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             .select()
             .from(previews)
             .where(
-              type
-                ? and(eq(previews.librarySlug, slug), eq(previews.componentType, type))
-                : eq(previews.librarySlug, slug),
+              and(
+                eq(previews.librarySlug, slug),
+                type ? eq(previews.componentType, type) : undefined,
+                shownPreview(),
+              ),
             )
             .orderBy(asc(previews.componentType), asc(previews.itemName))
             .limit(limit),
-          db.select({ n: count() }).from(previews).where(eq(previews.librarySlug, slug)),
+          db
+            .select({ all: count(), shown: sql<number>`count(*) filter (where ${shownPreview()})` })
+            .from(previews)
+            .where(eq(previews.librarySlug, slug)),
         ]);
+        const shown = Number(total?.shown ?? 0);
         return {
-          library: toLibraryRecord(lib, Number(total?.n ?? 0)),
+          library: toLibraryRecord(lib, shown),
           previews: rows.map((p) => toComponentRecord(p, lib)),
+          withoutPreview: Number(total?.all ?? 0) - shown,
         };
       }),
 
@@ -984,6 +1007,7 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
               libraryCount: sql<number>`count(distinct ${previews.librarySlug})`,
             })
             .from(previews)
+            .where(comparablePreview())
             .groupBy(previews.componentType),
           db.select({ type: compareSets.type, label: compareSets.label }).from(compareSets),
         ]);

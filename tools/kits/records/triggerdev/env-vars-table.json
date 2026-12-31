@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/triggerdev/env-vars-table.json",
+  "registryUrl": "https://kesai.dev/r/triggerdev/env-vars-table.json",
   "registryPath": "r/triggerdev/env-vars-table.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/env-vars-table.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/triggerdev/env-vars-table.json",
   "files": [
     "components/triggerdev-env-vars-table-icons.tsx",
     "components/triggerdev-env-vars-table.tsx",

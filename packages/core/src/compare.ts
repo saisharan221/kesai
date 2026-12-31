@@ -23,7 +23,7 @@ export interface CompareEntry {
   path: string;
   sourceFile: string;
   /** `card` is the 16:10 grid image: the component centred on its stage, not a cropped strip. */
-  thumbs: { light: string; dark: string; phone: string; card?: string };
+  thumbs: { light: string; dark: string; phone: string; card?: string; cardDark?: string };
   height: { desktop: number; phone: number };
   featured: boolean;
   /** Thumbnail shows the open state; the live preview opens itself to match (desktop view). */
@@ -32,7 +32,7 @@ export interface CompareEntry {
    * Where the component sits in the desktop thumbnail (open state when `autoOpen`), in capture px.
    * Tiles centre this box, so every library's component lands in the same place.
    */
-  content?: { top: number; height: number };
+  content?: { left: number; top: number; width: number; height: number };
   tone?: { light: string; dark: string };
   logo?: string | null;
 }
@@ -43,76 +43,78 @@ export type CompareView = keyof typeof VIEW_WIDTH;
 export const THUMB_CAPTURE_WIDTH = 1024;
 export const FRAME_HEIGHT = 760;
 export const MIN_STAGE = 180;
-/** Tallest standard stage, so one oversized demo can't make a whole comparison sprawl. */
-export const MAX_STAGE = 560;
-/** Overlay comparisons reserve this much, so an opened calendar or list has room without resizing. */
-export const OVERLAY_STAGE = 440;
+/** How tall a tile may start out: at least the first, for an open calendar or a short form. */
+export const STAGE_CAP = { lowest: 440, highest: 560 } as const;
 /** Room around the content inside a stage, top and bottom together (logical px). */
 export const STAGE_PAD = 64;
-
-/** Components that open a popup (calendar, list, menu, modal) from a trigger. */
-export const OVERLAY_TYPES: ReadonlySet<string> = new Set([
-  "date-picker",
-  "date-range-picker",
-  "combobox",
-  "select",
-  "dropdown-menu",
-  "popover",
-  "command-menu",
-  "dialog",
-  "drawer",
-]);
-
-/** Open-state previews and overlay types sit at the top of the stage, leaving room below. */
-export function isOverlayEntry(e: Pick<CompareEntry, "autoOpen" | "componentType">): boolean {
-  return Boolean(e.autoOpen) || OVERLAY_TYPES.has(e.componentType ?? "");
-}
+/** Room left and right of a component that has to shrink to fit (logical px, each side). */
+export const SIDE_PAD = 24;
+/** A component as wide as the capture and at least this tall fills its page: no room beside it. */
+const FULL_PAGE_HEIGHT = 160;
 
 /** The content height a tile has to fit: the measured component on desktop, else the page height. */
 function contentHeight(e: Pick<CompareEntry, "height" | "content">, view: CompareView): number {
-  return view === "desktop" && e.content ? e.content.height : e.height[view];
+  if (view !== "desktop" || !e.content) return e.height[view];
+  return Math.round(e.content.height * placePicture(e.content).scale);
 }
 
 /**
- * One stage height for every tile in a comparison (logical px), so the grid reads as a grid: the
- * typical (75th percentile) content height plus padding, clamped, with room for overlays to open.
+ * The tallest a tile starts out in a comparison (logical px): what its typical (75th percentile)
+ * component needs, within limits, so one oversized demo can't make the whole page sprawl.
  */
-export function standardStage(
-  entries: readonly Pick<CompareEntry, "height" | "autoOpen" | "componentType" | "content">[],
+export function stageCap(
+  entries: readonly Pick<CompareEntry, "height" | "content">[],
   view: CompareView,
 ): number {
-  const heights = entries
-    .map((e) => contentHeight(e, view))
-    .filter((h) => h > 0)
-    .sort((a, b) => a - b);
-  const typical = heights.length
-    ? (heights[Math.min(heights.length - 1, Math.floor(heights.length * 0.75))] ?? MIN_STAGE)
-    : MIN_STAGE;
-  let stage = Math.max(MIN_STAGE, Math.min(MAX_STAGE, typical + STAGE_PAD));
-  if (entries.some(isOverlayEntry)) stage = Math.max(stage, OVERLAY_STAGE);
-  return stage;
+  const heights = entries.map((e) => contentHeight(e, view)).sort((a, b) => a - b);
+  const typical = heights[Math.min(heights.length - 1, Math.floor(heights.length * 0.75))] ?? 0;
+  return Math.max(STAGE_CAP.lowest, Math.min(STAGE_CAP.highest, typical + STAGE_PAD));
 }
 
 /**
- * Where the preview's top edge goes in the stage (logical px), so its measured component sits in
- * the middle. Content taller than the stage starts just below the top padding instead, so the
- * component's top is never cut. Null when there's no measurement (phone view, older builds).
+ * One tile's own height: its component with room around it, up to the comparison's cap. A row
+ * takes the taller of its two, and a tile grows once the reader opens something in it, so a menu's
+ * closed button doesn't sit in a field of empty space.
  */
-export function contentOffset(
-  e: Pick<CompareEntry, "content">,
+export function restingStage(
+  e: Pick<CompareEntry, "height" | "content">,
   view: CompareView,
-  stage: number,
-): number | null {
-  if (view !== "desktop" || !e.content) return null;
-  const { top, height } = e.content;
-  const pad = STAGE_PAD / 2;
-  if (height + STAGE_PAD >= stage) return pad - top;
-  return Math.round((stage - height) / 2 - top);
+  cap: number,
+): number {
+  return Math.max(MIN_STAGE, Math.min(cap, contentHeight(e, view) + STAGE_PAD));
+}
+
+/** Where a desktop capture goes on the stage, in the stage's logical px. */
+export interface PicturePlace {
+  /** 1, or less when the component is wider than the stage, so all of it shows. */
+  scale: number;
+  /** The capture's left edge. */
+  left: number;
+  /** From the capture's top edge to the component's top, and to its middle. */
+  top: number;
+  middle: number;
+}
+
+/**
+ * Places a capture so its whole component is on the stage. The capture is wider than the stage and
+ * normally sits centred, with only empty page cut off at the sides. A component near an edge pulls
+ * it across, and one wider than the stage shrinks it.
+ */
+export function placePicture(content: CompareEntry["content"]): PicturePlace {
+  const stage = VIEW_WIDTH.desktop;
+  if (!content) return { scale: 1, left: (stage - THUMB_CAPTURE_WIDTH) / 2, top: 0, middle: 0 };
+  const { left: x, top: y, width, height } = content;
+  const fills = width >= THUMB_CAPTURE_WIDTH - 8 && height >= FULL_PAGE_HEIGHT;
+  const pad = fills ? 0 : SIDE_PAD;
+  const scale = Math.min(1, (stage - 2 * pad) / width);
+  const centred = (stage - THUMB_CAPTURE_WIDTH * scale) / 2;
+  const left = Math.min(Math.max(centred, pad - x * scale), stage - pad - (x + width) * scale);
+  return { scale, left, top: y * scale, middle: (y + height / 2) * scale };
 }
 
 /** "1 file", "3 files". */
-export function plural(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
+export function plural(n: number, word: string, many = `${word}s`): string {
+  return `${n} ${n === 1 ? word : many}`;
 }
 
 /** The one-line facts summary shown on every tile (primitives · files · packages). */

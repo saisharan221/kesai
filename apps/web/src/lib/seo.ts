@@ -3,6 +3,11 @@ import { OG_IMAGES } from "./og-images.ts";
 
 type JsonLd = Record<string, unknown>;
 
+/** About as much of a title as a search engine shows. */
+export const TITLE_MAX = 60;
+/** And of a description. */
+export const DESCRIPTION_MAX = 160;
+
 export function encodePathSegment(segment: string): string {
   return encodeURIComponent(segment);
 }
@@ -42,6 +47,8 @@ export interface SeoInput {
     section?: string | null;
     tags?: string[];
   };
+  /** Keep the page out of search results. Its links still count, and so does the page for people. */
+  noindex?: boolean;
 }
 
 interface MetaTag {
@@ -63,9 +70,12 @@ export function seo({
   imageHeight,
   type = "website",
   article,
+  noindex = false,
 }: SeoInput) {
   const url = canonicalUrl(siteUrl, path);
-  const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+  // The name goes at the end, unless the title begins with it or needs the room.
+  const named = `${title} | ${siteName}`;
+  const fullTitle = title.startsWith(siteName) || named.length > TITLE_MAX ? title : named;
   const imageUrl = image ?? `${siteUrl.replace(/\/+$/, "")}${OG_IMAGES.main}`;
   const width = image ? imageWidth : 1200;
   const height = image ? imageHeight : 630;
@@ -109,6 +119,7 @@ export function seo({
     if (article.section) meta.push({ property: "article:section", content: article.section });
     for (const tag of article.tags ?? []) meta.push({ property: "article:tag", content: tag });
   }
+  if (noindex) meta.push({ name: "robots", content: "noindex, follow" });
   return { meta, links: [{ rel: "canonical", href: url }] };
 }
 
@@ -120,13 +131,92 @@ export function jsonLdScript(data: JsonLd | JsonLd[]) {
   };
 }
 
-export function webSiteJsonLd(siteUrl: string, siteName: string, description?: string): JsonLd {
+export interface IdentityInput {
+  siteUrl: string;
+  siteName: string;
+  /** The promise, for the website. */
+  description: string;
+  /** What the product is, in full sentences. */
+  about: string;
+  /** `owner/name` on GitHub. */
+  githubRepo: string;
+}
+
+/**
+ * Who is behind the site, the site, and the product: three linked entities, so search engines and
+ * assistants can tell Kesai from the libraries and products it shows.
+ */
+export function identityJsonLd(input: IdentityInput): JsonLd[] {
+  const url = canonicalUrl(input.siteUrl);
+  const repo = `https://github.com/${input.githubRepo}`;
+  const context = "https://schema.org";
+  return [
+    {
+      "@context": context,
+      "@type": "Organization",
+      "@id": `${url}#organization`,
+      name: input.siteName,
+      url,
+      logo: { "@type": "ImageObject", url: `${url}apple-touch-icon.png`, width: 180, height: 180 },
+      sameAs: [repo],
+    },
+    {
+      "@context": context,
+      "@type": "WebSite",
+      "@id": `${url}#website`,
+      name: input.siteName,
+      url,
+      description: input.description,
+      publisher: { "@id": `${url}#organization` },
+      about: { "@id": `${url}#software` },
+    },
+    {
+      "@context": context,
+      "@type": "SoftwareApplication",
+      "@id": `${url}#software`,
+      name: input.siteName,
+      url,
+      description: input.about,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: "https://opensource.org/license/mit",
+      installUrl: `${url}#mcp`,
+      sameAs: [repo],
+      publisher: { "@id": `${url}#organization` },
+    },
+  ];
+}
+
+export interface WebPageInput {
+  type: "AboutPage" | "Blog" | "CollectionPage" | "ContactPage" | "TechArticle" | "WebPage";
+  name: string;
+  path: string;
+  description?: string;
+  /** Absolute address of the picture the page is about. */
+  image?: string;
+  /** What it is about, when that isn't Kesai itself. */
+  about?: JsonLd;
+}
+
+/** What a page is, tied to the site and product that `identityJsonLd` describes on the home page. */
+export function webPageJsonLd(
+  siteUrl: string,
+  { type, name, path, description, image, about }: WebPageInput,
+): JsonLd {
+  const root = canonicalUrl(siteUrl);
+  const ours = type === "AboutPage" || type === "TechArticle";
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteName,
-    url: canonicalUrl(siteUrl),
+    "@type": type,
+    ...(type === "TechArticle" ? { headline: name } : { name }),
+    url: canonicalUrl(siteUrl, path),
     ...(description ? { description } : {}),
+    isPartOf: { "@id": `${root}#website` },
+    publisher: { "@id": `${root}#organization` },
+    ...(image ? { image } : {}),
+    ...(about || ours ? { about: about ?? { "@id": `${root}#software` } } : {}),
   };
 }
 

@@ -1,20 +1,21 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Reproducible Open Graph image generator for Kesai (`1200×630` PNGs).
  *
  * Share cards are seen as thumbnails, and the platform already prints the page title and
  * description under them. So a card is one real image plus the name, never a template:
  * - No slogan headline, no two-tone text, no pills or status dots, no fake buttons, no shadows.
- * - Real imagery only: the live hero wall of component previews, or real screenshots from /design.
- * - Slop is shown only as a framed specimen with a caption, so the card itself never reads as slop.
+ * - Real imagery only: what the page the link opens shows first. The name stands on the page's own
+ *   ground, where the page is not cut open.
+ * - No slop on a card, even framed as an example: at thumbnail size it reads as ours. The card for
+ *   the signs of AI slop sets their names in type and crosses them out.
  *
- * The hero wall image (`og-assets/hero-wall.jpg`) is captured from the live homepage with copy,
- * nav and drift hidden. Refresh it with `--capture-wall` (optionally `--url=http://localhost:3000`).
+ * The pictures are the site's own (`public/media`). After the landscape (world-pictures.ts), the hole
+ * (paper-edges.ts) or a run's captures change, run this again.
  *
  * Usage:
- *   node apps/web/scripts/generate-og.mjs
- *   node apps/web/scripts/generate-og.mjs --capture-wall
- *   KESAI_TOKEN="$(kesai-token)" node apps/web/scripts/generate-og.mjs --audit
+ *   bun run apps/web/scripts/generate-og.mjs
+ *   KESAI_TOKEN="$(kesai-token)" bun run apps/web/scripts/generate-og.mjs --audit
  */
 
 import { createHash } from "node:crypto";
@@ -22,12 +23,12 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { TELLS } from "@cc/core/design-playbook";
+import { openLandscape } from "./landscape.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..", "..");
 const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
-const ASSET_DIR = path.resolve(__dirname, "og-assets");
-const WALL_PATH = path.join(ASSET_DIR, "hero-wall.jpg");
 
 function findFontFile(pkgFragment, filename) {
   const candidates = [
@@ -50,34 +51,18 @@ function findFontFile(pkgFragment, filename) {
   return req.resolve(`@fontsource-variable/${pkgFragment}/files/${filename}`);
 }
 
-function loadPlaywright() {
-  const searchBases = [
-    path.join(REPO_ROOT, "tools", "sites", "package.json"),
-    path.join(REPO_ROOT, "package.json"),
-  ];
-  for (const base of searchBases) {
-    if (!existsSync(base)) continue;
-    try {
-      const req = createRequire(base);
-      const pw = req("playwright");
-      if (pw?.chromium?.launch) return pw;
-    } catch {
-      // try next
-    }
-  }
-  throw new Error(
-    "Playwright not found. Install playwright in tools/sites or root before running generate-og.mjs.",
-  );
-}
+const from = createRequire(path.join(REPO_ROOT, "tools", "sites", "package.json"));
+const { chromium } = from("playwright");
+const sharp = from("sharp");
 
-const MIME = { ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
-function dataUri(file) {
-  return `data:${MIME[path.extname(file)]};base64,${readFileSync(file).toString("base64")}`;
-}
+/** A picture from public/media. */
+const media = (file) =>
+  `data:image/webp;base64,${readFileSync(path.join(PUBLIC_DIR, "media", file)).toString("base64")}`;
 
 const manropeB64 = readFileSync(
   findFontFile("manrope", "manrope-latin-wght-normal.woff2"),
 ).toString("base64");
+const tokens = readFileSync(path.join(REPO_ROOT, "packages", "ui", "src", "tokens.css"), "utf8");
 
 const BASE_CSS = /* css */ `
 @font-face {
@@ -93,19 +78,16 @@ html, body {
   width: 1200px;
   height: 630px;
   overflow: hidden;
-  background: #0b0c0f;
-  color: #f4f5f8;
+  background: var(--bg);
+  color: var(--fg);
   font-family: "Manrope Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .canvas { position: relative; width: 1200px; height: 630px; overflow: hidden; }
-.canvas > img { position: absolute; display: block; }
-
-.brand { position: absolute; display: flex; align-items: center; gap: 20px; }
-.brand svg { flex: none; }
-.wordmark { font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
-.line { font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
+.name { position: absolute; top: 196px; left: 76px; display: flex; align-items: center; gap: 20px; }
+.name span { font-size: 84px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.line { position: absolute; top: 316px; left: 78px; font-size: 33px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.28; }
 `;
 
 const mark = (
@@ -118,137 +100,79 @@ const mark = (
 function page(title, body, css = "") {
   return `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8" /><title>${title}</title><style>${BASE_CSS}\n${css}</style></head>
+<head><meta charset="utf-8" /><title>${title}</title><style>${tokens}\n${BASE_CSS}\n${css}</style></head>
 <body><main class="canvas">${body}</main></body>
 </html>`;
 }
 
-// -----------------------------------------------------------------------------
-// 1. Primary OG: the homepage hero itself. The wall of real previews, the name, one plain line.
-// The platform prints the page title and description under the card, so the card doesn't repeat them.
-// -----------------------------------------------------------------------------
-function mainCard() {
+/** The homepage: its landscape, from where the page's own sheet lies free on the left. */
+async function mainCard(browser) {
+  const shoot = await openLandscape(browser);
+  const picture = await shoot(
+    {
+      ...{ w: 1200, h: 630, ratio: 2 },
+      still: {
+        view: "high",
+        edge: [480, -20, 0.0033],
+        high: { x: 884, y: 330, ahead: 1520, right: 520, tilt: 0.78, away: 2560 },
+      },
+      app: [-10, 664, 1000, 80],
+      stage: [0, 2000, 816, 768],
+    },
+    "dark",
+  );
   return page(
     "Kesai",
     /* html */ `
-    <img src="${dataUri(WALL_PATH)}" style="top:-24px; right:-200px; width:1420px" alt="" />
-    <div class="brand" style="left:80px; top:220px; flex-direction:column; align-items:flex-start; gap:28px">
-      <div style="display:flex; align-items:center; gap:22px">
-        ${mark(76)}
-        <span class="wordmark" style="font-size:88px">Kesai</span>
-      </div>
-      <!-- Numbers from the live catalogue (649 libraries, 125,904 components on 2026-12-07),
-           rounded down so the card stays true as it grows. -->
-      <p class="line" style="font-size:32px; color:#c4c8d2; white-space:nowrap">
-        Compare <b style="color:#f4f5f8; font-weight:650">125,000+</b> open&#8209;source UI<br />components from 600+ libraries.
-      </p>
-    </div>`,
+    <img class="land" src="data:image/png;base64,${picture.toString("base64")}" alt="" />
+    <div class="name">${mark(72)}<span>Kesai</span></div>
+    <p class="line">Real product UI<br />for your coding agent</p>`,
+    ".land { display: block; width: 1200px; height: 630px; }",
   );
 }
 
-/**
- * The /design and /design/tells cards share the homepage's composition: a tilted wall of real
- * screens (same angle as the hero), the brand's fluid tiles between them, the name and one line.
- */
-function wallCard({ title, tiles, line, light = false }) {
-  const tile = (f) => `<img src="${dataUri(path.join(ASSET_DIR, f))}" alt="" />`;
-  const fluid = (k) =>
-    `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
-  // Five columns of six, filled round-robin like the hero; a fluid tile in alternate columns.
-  const cols = [0, 1, 2, 3, 4].map((c) => {
-    const items = [0, 1, 2, 3, 4, 5].map((r) => tile(tiles[(r * 5 + c * 2) % tiles.length]));
-    if (c % 2 === 0) items[[1, 4, 2][c / 2]] = fluid(c / 2 + 1);
-    return `<div class="col" style="translate:0 ${c % 2 ? -14 : 0}%">${items.join("")}</div>`;
-  });
-  return page(
-    title,
+/** /design: the dashboard its run ended with, in the hole it lies in there. */
+const designCard = () =>
+  page(
+    "How it works",
     /* html */ `
-    <div class="plane">${cols.join("")}</div>
-    <div class="fade"></div>
-    <div class="brand" style="left:80px; top:220px; flex-direction:column; align-items:flex-start; gap:28px">
-      <div style="display:flex; align-items:center; gap:22px">
-        ${mark(76)}
-        <span class="wordmark" style="font-size:88px">Kesai</span>
-      </div>
-      <p class="line" style="font-size:32px; color:#c4c8d2; white-space:nowrap">${line}</p>
-    </div>`,
+    <div class="hole">
+      <img src="${media("run/built-light.webp")}" alt="" />
+      <img src="${media("stage/hole-dark.webp")}" alt="" />
+    </div>
+    <div class="name">${mark(72)}<span>Kesai</span></div>
+    <p class="line">One prompt,<br />start to finish</p>`,
     /* css */ `
-      .plane {
-        position: absolute;
-        left: 66%; top: 50%;
-        display: flex; gap: 22px;
-        width: 1500px;
-        align-items: flex-start;
-        transform: translate(-50%, -50%) rotateX(50deg) rotateZ(-34deg) scale(0.74);
-      }
-      .col { display: flex; flex: 1; flex-direction: column; gap: 22px; }
-      .col img {
-        position: static; display: block; width: 100%;
-        border-radius: 18px;
-        outline: 1px solid rgb(255 255 255 / ${light ? 0 : 12}%);
-      }
-      .col img.fluid { outline: none; aspect-ratio: 16 / 10; object-fit: cover; }
-      .fade {
-        position: absolute; inset: 0;
-        background:
-          linear-gradient(90deg, #0b0c0f 0%, #0b0c0f 34%, rgb(11 12 15 / 0%) 62%),
-          linear-gradient(0deg, rgb(11 12 15 / 55%) 0%, rgb(11 12 15 / 0%) 30%);
+      .hole { position: absolute; top: 70px; left: 428px; overflow: hidden; width: 1046px; height: 685px; border-radius: 24px; background: rgb(13 17 38); }
+      .hole img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+      .hole img:first-child { inset: 62px auto auto 69px; width: 908px; height: auto; border-radius: 14px; box-shadow: 3px 5px 10px rgb(2 4 14 / 0.4), 10px 18px 44px rgb(2 4 14 / 0.45); }
+    `,
+  );
+
+/** The signs named on the /design/tells card: short, and clear without their example. */
+const NAMED = ["eyebrow", "card-row", "glow", "nested-frames", "motion"];
+
+/** /design/tells: names of the signs, crossed out. */
+function tellsCard() {
+  const names = NAMED.map((id) => TELLS.find((t) => t.id === id)?.name ?? "");
+  if (names.includes("")) throw new Error(`A sign on the card is gone from the list: ${NAMED}`);
+  return page(
+    "AI slop signs",
+    /* html */ `
+    <div class="name">${mark(54)}<span>Kesai</span></div>
+    <p class="line">${TELLS.length} signs of AI slop</p>
+    <div class="signs">${names.map((n) => `<s>${n}</s>`).join("")}</div>`,
+    /* css */ `
+      .name { top: 46px; left: 100px; gap: 15px; }
+      .name span { font-size: 60px; }
+      .line { top: 60px; right: 100px; left: auto; }
+      .signs { position: absolute; top: 168px; left: 100px; font-size: 70px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.27; white-space: nowrap; }
+      .signs s {
+        display: block; width: max-content; text-decoration: none;
+        background: linear-gradient(#4f74ff, #4f74ff) 0 57% / 100% 6px no-repeat;
       }
     `,
   );
-}
-
-const B = (n) => `<b style="color:#f4f5f8; font-weight:650">${n}</b>`;
-
-// -----------------------------------------------------------------------------
-// 2. /design: screens built with Kesai's design workflow (media/design/builds), rendered from
-// their HTML and cropped to their strongest part into og-assets/design/. Numbers from kesai.dev/design on 2026-12-07.
-// -----------------------------------------------------------------------------
-function designCard() {
-  return wallCard({
-    title: "Kesai Design",
-    light: true,
-    tiles: [
-      "pal-chart",
-      "price-tiers",
-      "set-members",
-      "pal-workload",
-      "price-hero",
-      "dash-kpi",
-      "set-integrations",
-    ].map((f) => `design/${f}.jpg`),
-    line: `${B("66")} design checks and references<br />from shipped products.`,
-  });
-}
-
-// -----------------------------------------------------------------------------
-// 3. /design/tells: the "Fixed" side of each tell, captured from kesai.dev/design/tells into
-// og-assets/tells/. No slop on the card.
-// -----------------------------------------------------------------------------
-const TELL_TILES = [
-  "f01",
-  "f09",
-  "f23",
-  "f04",
-  "f02",
-  "f15",
-  "f28",
-  "f20",
-  "f13",
-  "f29",
-  "f03",
-  "f22",
-  "f30",
-  "f16",
-  "f11",
-];
-
-function tellsCard() {
-  return wallCard({
-    title: "Kesai Tells",
-    tiles: TELL_TILES.map((f) => `tells/${f}.jpg`),
-    line: `${B("30")} tells of AI&#8209;generated UI,<br />and the fix for each.`,
-  });
 }
 
 const CARDS = [
@@ -277,63 +201,15 @@ function writeImageVersions() {
   console.log(`Wrote ${path.relative(REPO_ROOT, out)}`);
 }
 
-/** Screenshot the live hero wall with copy, nav, cookie banner and drift hidden. */
-async function captureWall(browser) {
-  const urlArg = process.argv.find((a) => a.startsWith("--url="));
-  const url = urlArg ? urlArg.slice("--url=".length) : "https://kesai.dev";
-  const context = await browser.newContext({
-    viewport: { width: 1200, height: 630 },
-    deviceScaleFactor: 2,
-    reducedMotion: "reduce",
-    colorScheme: "dark",
-  });
-  const page = await context.newPage();
-  await page.goto(url, { waitUntil: "load" });
-  await page.addStyleTag({
-    content: `header, nav, .hero-copy, [role=dialog], [aria-label*=ookie], [class*=cookie]
-      { visibility: hidden !important }
-      .hero-wall-col { animation: none !important }
-      .hero-wall-cap { display: none !important }`,
-  });
-  await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll(".hero-wall img")];
-    for (const i of imgs) i.loading = "eager";
-    await Promise.all(
-      imgs.map((i) =>
-        i.complete
-          ? null
-          : new Promise((r) => {
-              i.onload = i.onerror = r;
-            }),
-      ),
-    );
-  });
-  await page.waitForTimeout(1500);
-  const box = await page.locator(".hero").boundingBox();
-  if (!box) throw new Error(`No .hero section on ${url}`);
-  const buf = await page.screenshot({
-    type: "jpeg",
-    quality: 82,
-    clip: { x: 0, y: box.y, width: 1200, height: Math.min(630, box.height) },
-  });
-  writeFileSync(WALL_PATH, buf);
-  console.log(`Captured ${path.relative(REPO_ROOT, WALL_PATH)} from ${url}`);
-  await context.close();
-}
-
 async function main() {
   const runAudit = process.argv.includes("--audit");
   const mcpUrl = (process.env.KESAI_MCP_URL || "https://mcp.kesai.dev").replace(/\/+$/, "");
   const auditScript = runAudit ? await (await fetch(`${mcpUrl}/design/audit.js`)).text() : null;
 
-  const pw = loadPlaywright();
-  const browser = await pw.chromium.launch({ headless: true });
+  // Chrome with the GPU, which draws the landscape.
+  const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   const audits = [];
   try {
-    if (process.argv.includes("--capture-wall") || !existsSync(WALL_PATH)) {
-      await captureWall(browser);
-    }
-
     const context = await browser.newContext({
       viewport: { width: 1200, height: 630 },
       colorScheme: "dark",
@@ -342,10 +218,13 @@ async function main() {
     const page = await context.newPage();
 
     for (const c of CARDS) {
-      await page.setContent(c.html(), { waitUntil: "load" });
+      await page.setContent(await c.html(browser), { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       const outPath = path.join(PUBLIC_DIR, c.file);
-      await page.screenshot({ path: outPath, type: "png" });
+      // 256 colours look the same here and weigh a third: chat apps drop a card that is too heavy.
+      await sharp(await page.screenshot({ type: "png" }))
+        .png({ palette: true, quality: 100, colours: 256, dither: 0.9, effort: 10 })
+        .toFile(outPath);
       const sizeKb = (statSync(outPath).size / 1024).toFixed(1);
       console.log(`Generated ${path.relative(REPO_ROOT, outPath)} (${sizeKb} KB)`);
       if (auditScript) {

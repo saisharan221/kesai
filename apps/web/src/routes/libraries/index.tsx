@@ -1,17 +1,31 @@
 import { ADAPTER_LABELS, compactNumber } from "@cc/core";
-import { chip, chipCount, cn, Icon, input, segment, segmented } from "@cc/ui";
+import { chip, chipCount, cn, Icon, segment, segmented } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { LibMark, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
+import { Answers } from "../../components/Answers.tsx";
+import { LibMark } from "../../components/LibMark.tsx";
+import { LibraryIndex } from "../../components/LibraryIndex.tsx";
+import { SearchField } from "../../components/SearchField.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
+import { LISTING } from "../../content/catalogue.ts";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";
+import { MIN_INDEXABLE_LIBRARY_PREVIEWS } from "../../lib/indexing.ts";
 import {
   LIBRARY_LICENCES,
   LIBRARY_SOURCES,
   type LibraryLicence,
   type LibrarySource,
 } from "../../lib/library-filters.ts";
-import { seo } from "../../lib/seo.ts";
+import {
+  breadcrumbJsonLd,
+  encodePathSegment,
+  faqPageJsonLd,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
 const SOURCES = LIBRARY_SOURCES;
@@ -26,6 +40,9 @@ const SORTS = [
 type Sort = (typeof SORTS)[number]["value"];
 const SORT_VALUES = SORTS.map((s) => s.value);
 const SEARCH_MAX = 80;
+const TITLE = "Open-source React UI component libraries";
+const describe = (count: number) =>
+  `${count || "Many"} React component libraries and shadcn registries, each with its licence, stars and install commands, and live previews of the ones we can build.`;
 const SEARCH_DEBOUNCE_MS = 200;
 
 interface LibrariesSearch {
@@ -66,15 +83,45 @@ export const Route = createFileRoute("/libraries/")({
     };
   },
   loader: () => fetchLibraries(),
-  head: () =>
-    seo({
-      siteUrl: site.SITE_URL,
-      siteName: site.SITE_NAME,
-      title: "UI component libraries",
-      description:
-        "A directory of open-source UI component libraries with licence, source, stars and live previews.",
-      path: "/libraries",
-    }),
+  head: ({ loaderData }) => {
+    const libraries = loaderData?.libraries ?? [];
+    const description = describe(libraries.length);
+    // The ones with something to see. All of them are links on the page (LibraryIndex).
+    const listed = libraries.filter((l) => l.previewCount >= MIN_INDEXABLE_LIBRARY_PREVIEWS);
+    return {
+      ...seo({
+        siteUrl: site.SITE_URL,
+        siteName: site.SITE_NAME,
+        title: TITLE,
+        description,
+        path: "/libraries",
+      }),
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "CollectionPage",
+            name: TITLE,
+            path: "/libraries",
+            description,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "Libraries", path: "/libraries" }]),
+          ...(listed.length
+            ? [
+                itemListJsonLd(
+                  site.SITE_URL,
+                  TITLE,
+                  listed.map((l) => ({
+                    name: l.name,
+                    path: `/libraries/${encodePathSegment(l.slug)}`,
+                  })),
+                ),
+              ]
+            : []),
+          faqPageJsonLd(LISTING),
+        ]),
+      ],
+    };
+  },
   component: LibrariesIndex,
 });
 
@@ -159,10 +206,7 @@ function LibrariesIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <p className="meta-label lg:hidden">Directory</p>
-      <h1 className="mt-3 text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Libraries
-      </h1>
+      <h1 className="list-title">UI component libraries</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         {libraries.length
           ? `${libraries.length} open-source UI libraries, ${withPreviews} with live previews.`
@@ -190,20 +234,12 @@ function LibrariesIndex() {
         <>
           <div className="mt-10 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative w-full sm:max-w-md sm:flex-1">
-                <Icon
-                  name="search"
-                  size={16}
-                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-                />
-                <input
-                  type="search"
-                  className={cn(input, "pl-10")}
-                  placeholder="Search libraries"
-                  aria-label="Search libraries"
+              <div className="w-full sm:max-w-md sm:flex-1">
+                <SearchField
+                  label="Search libraries"
                   maxLength={SEARCH_MAX}
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={setQuery}
                 />
               </div>
               <button
@@ -239,7 +275,7 @@ function LibrariesIndex() {
               </fieldset>
             </div>
             <fieldset
-              className="-mx-[var(--frame-x)] flex gap-2 overflow-x-auto px-[var(--frame-x)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:hidden"
+              className="flex min-w-0 gap-2 max-sm:chip-row sm:flex-wrap lg:hidden"
               aria-label="Filter by source and licence"
             >
               <button
@@ -306,10 +342,7 @@ function LibrariesIndex() {
           </div>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((lib) => (
-              <li
-                key={lib.slug}
-                className="[contain-intrinsic-size:auto_180px] [content-visibility:auto]"
-              >
+              <li key={lib.slug} className="lazy-cell [contain-intrinsic-size:auto_180px]">
                 <LibraryCard lib={lib} />
               </li>
             ))}
@@ -324,8 +357,10 @@ function LibrariesIndex() {
           {filtered.length === 0 && (
             <p className="py-16 text-center text-sm text-fg-subtle">No libraries match.</p>
           )}
+          <LibraryIndex libraries={libraries} />
         </>
       )}
+      <Answers title="About these libraries" items={LISTING} />
     </div>
   );
 }
@@ -343,10 +378,15 @@ function LibraryCard({ lib }: { lib: LibrarySummary }) {
           <span className="block truncate text-ui font-medium text-fg">{lib.name}</span>
           <span className="block truncate text-meta text-fg-subtle">
             {lib.adapterLabel}
-            {lib.framework ? <span className="ml-2.5">{lib.framework}</span> : null}
+            {lib.framework && (
+              <>
+                {" "}
+                <span className="ml-1.5">{lib.framework}</span>
+              </>
+            )}
           </span>
         </span>
-        {lib.featured && <span className="text-2xs font-medium text-fg-subtle">Featured</span>}
+        {lib.featured && <span className="text-meta font-medium text-fg-subtle">Featured</span>}
       </span>
       {lib.description && (
         <span className="line-clamp-2 text-sm text-fg-muted">{lib.description}</span>

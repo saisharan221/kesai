@@ -1,17 +1,30 @@
-import { typeLabel } from "@cc/core";
+import { midSentence, plural, typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
-import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
+import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
+import { useCopied } from "../../components/mcp-ui.ts";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
-import { breadcrumbJsonLd, encodePathSegment, jsonLdScript, seo } from "../../lib/seo.ts";
+import { pictureOf } from "../../lib/collage.ts";
+import { builtOn, componentTypeMetadata } from "../../lib/compare-metadata.ts";
+import { componentName } from "../../lib/component-copy.ts";
+import { MIN_INDEXABLE_TYPE_PREVIEWS } from "../../lib/indexing.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
+import { preloadPicture } from "../../lib/preload.ts";
+import {
+  breadcrumbJsonLd,
+  encodePathSegment,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
-import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 const TYPE_PATTERN = /^[a-z0-9-]{1,80}$/;
 
@@ -30,24 +43,27 @@ export const Route = createFileRoute("/components/$type")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title:
-        params.type === "badge"
-          ? "React badge components: compare libraries"
-          : `${label} components`,
-      description:
-        page && params.type === "badge"
-          ? `Compare ${page.previewCount} live React badge previews across ${page.libraryCount} libraries. Explore status labels, unread indicators, removable tags and color variants.`
-          : page
-            ? `${page.previewCount} ${label.toLowerCase()} components from ${page.libraryCount} libraries, live, with install commands and licences.`
-            : `${label} components from open-source UI libraries, live.`,
+      ...componentTypeMetadata({
+        type: params.type,
+        label,
+        previewCount: page?.previewCount ?? 0,
+        libraryCount: page?.libraryCount ?? 0,
+        entries: page?.entries ?? [],
+      }),
       path,
     });
     return {
       ...head,
+      links: [
+        ...head.links,
+        ...(page?.entries ?? []).slice(0, 2).flatMap((e) => preloadPicture(pictureOf(e))),
+      ],
       // Thin pages stay out of the index until there's enough to compare.
       meta: [
         ...head.meta,
-        ...(!page || page.previewCount < 3 ? [{ name: "robots", content: "noindex" }] : []),
+        ...(!page || page.previewCount < MIN_INDEXABLE_TYPE_PREVIEWS
+          ? [{ name: "robots", content: "noindex" }]
+          : []),
       ],
       scripts: [
         jsonLdScript(
@@ -56,6 +72,20 @@ export const Route = createFileRoute("/components/$type")({
             { name: label, path },
           ]),
         ),
+        ...(page?.entries.length
+          ? [
+              jsonLdScript(
+                itemListJsonLd(
+                  site.SITE_URL,
+                  `${label} components`,
+                  page.entries.map((e) => ({
+                    name: componentName(e),
+                    path: e.componentUrl,
+                  })),
+                ),
+              ),
+            ]
+          : []),
       ],
     };
   },
@@ -65,26 +95,21 @@ export const Route = createFileRoute("/components/$type")({
 function ComponentTypePage() {
   const { type } = Route.useParams();
   const { page } = Route.useLoaderData();
-  const posthog = usePostHog();
   const [adapter, setAdapter] = useState<string>("all");
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(promptTimer.current), []);
+  const { copied, copy } = useCopied();
   const pages = useProgressive(`${type}|${adapter}`);
   const label = page?.label ?? typeLabel(type);
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = compareAgentPrompt(type, label, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${label}`);
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
+    if (!(await copy("prompt", prompt, `Agent prompt copied for ${label}`))) return;
+    track("copy_part", { part: type, placement: "component" });
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "components_type_page",
         component_type: type,
       });
@@ -95,10 +120,7 @@ function ComponentTypePage() {
     return (
       <div className="frame pt-12 lg:pt-10">
         <Breadcrumb label={label} />
-        <p className="meta-label lg:hidden">Component category</p>
-        <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:mt-0">
-          {label}
-        </h1>
+        <h1 className="list-title">{label}</h1>
         <div className="hairline mt-10 rounded-stage p-8">
           <h2 className="text-xl font-semibold tracking-[-0.025em]">No previews yet</h2>
           <p className="mt-2 max-w-2xl text-fg-muted">
@@ -123,36 +145,10 @@ function ComponentTypePage() {
         <Breadcrumb label={label} />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0">
-            <p className="meta-label lg:hidden">Component category</p>
-            <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:mt-0">
-              {label}
-            </h1>
-            <p className="mt-3 max-w-xl text-ui text-fg-muted lg:hidden">
-              Every live {label.toLowerCase()} preview in the catalog
-              {page.compareCount > 0 ? (
-                <>
-                  {" "}
-                  — or{" "}
-                  <Link
-                    to="/compare/$type"
-                    params={{ type: page.type }}
-                    className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
-                  >
-                    line them up side by side
-                  </Link>
-                  .
-                </>
-              ) : (
-                "."
-              )}
-            </p>
-            <p className="mt-3 flex flex-wrap gap-x-5 text-sm text-fg-subtle">
-              <span>
-                <span className="text-fg tabular-nums">{page.previewCount}</span> live previews
-              </span>
-              <span>
-                <span className="text-fg tabular-nums">{page.libraryCount}</span> libraries
-              </span>
+            <h1 className="list-title">{label} components</h1>
+            <p className="mt-3 text-ui text-fg-muted lg:mt-2">
+              {plural(page.previewCount, "live preview")} from{" "}
+              {plural(page.libraryCount, "library", "libraries")}
             </p>
           </div>
           <div className={buttonRow}>
@@ -170,11 +166,11 @@ function ComponentTypePage() {
             <button
               type="button"
               onClick={copyPrompt}
-              className={button("secondary", "lg", "lg:h-10 lg:px-[1.125rem] lg:text-sm")}
+              className={button("secondary", "lg", "tip-end lg:h-10 lg:px-[1.125rem] lg:text-sm")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
-              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+              <Icon name={copied ? "check" : "copy"} size={15} />
+              {copied ? "Prompt copied" : "Copy agent prompt"}
             </button>
           </div>
         </div>
@@ -206,12 +202,10 @@ function ComponentTypePage() {
         )}
       </div>
 
+      <h2 className="sr-only">Live previews</h2>
       <div className="frame mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {shown.slice(0, pages.limit).map((e, i) => (
-          <div
-            key={e.id}
-            className="min-w-0 [contain-intrinsic-size:auto_280px] [content-visibility:auto]"
-          >
+          <div key={e.id} className="lazy-cell [contain-intrinsic-size:auto_280px]">
             <PreviewCard entry={e} eager={i < 8} />
           </div>
         ))}
@@ -232,31 +226,31 @@ function ComponentTypePage() {
         </p>
       )}
 
-      <section className="frame mt-28 max-w-3xl text-sm leading-relaxed text-fg-muted">
-        <h2 className="mb-3 text-lg font-semibold tracking-[-0.02em] text-fg">
-          About {label.toLowerCase()} components
-        </h2>
-        <p>
-          {page.previewCount} {label.toLowerCase()} components from {page.libraryCount} libraries,
-          each rendered from its own source in its default styling.
-          {primitives.length
-            ? ` ${primitives.map((p) => `${p.count} build on ${p.name}`).join(", ")}.`
-            : ""}{" "}
-          {page.compareCount > 0 && (
-            <>
-              See them{" "}
-              <Link
-                to="/compare/$type"
-                params={{ type: page.type }}
-                className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
-              >
-                side by side on the compare page
-              </Link>
-              .
-            </>
-          )}
-        </p>
-        {type === "badge" && <BadgeSelectionGuide />}
+      <section className="frame mt-24" aria-labelledby="about">
+        <GroupHeading id="about">About {midSentence(label)} components</GroupHeading>
+        <div className="max-w-2xl text-ui leading-relaxed text-fg-muted">
+          <p>
+            {plural(page.previewCount, `${midSentence(label)} component`)} from{" "}
+            {plural(page.libraryCount, "library", "libraries")},
+            {page.previewCount === 1 ? " " : " each "}rendered from its own source in its default
+            styling.
+            {primitives.length ? ` ${builtOn(primitives)}` : ""}{" "}
+            {page.compareCount > 0 && (
+              <>
+                See them{" "}
+                <Link
+                  to="/compare/$type"
+                  params={{ type: page.type }}
+                  className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                >
+                  side by side on the compare page
+                </Link>
+                .
+              </>
+            )}
+          </p>
+          {type === "badge" && <BadgeSelectionGuide />}
+        </div>
       </section>
     </>
   );

@@ -1,7 +1,8 @@
-// The wordmark as a wall of live toggle switches (lib/switchboard.ts). The canvas reserves its
-// aspect ratio on the server, mounts on the client and cleans up on unmount.
+// The wordmark as a wall of live toggle switches, from one edge of the page to the other
+// (lib/switchboard.ts). The canvas has its height from the server, mounts on the client and cleans up
+// on unmount.
 import { cn } from "@cc/ui";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "../lib/site.ts";
 import { boardSize, mountSwitchboard, wordmarkLines } from "../lib/switchboard.ts";
 
@@ -15,7 +16,7 @@ export function Switchboard({
 }) {
   const key = (wordsProp?.length ? wordsProp : wordmarkLines(site.SITE_NAME)).join("|") || "KESAI";
   const words = useMemo(() => key.split("|"), [key]);
-  const board = boardSize(words);
+  const { cols, rows } = boardSize(words);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [flipped, setFlipped] = useState(0);
 
@@ -25,21 +26,16 @@ export function Switchboard({
     return mountSwitchboard(el, words, setFlipped);
   }, [words]);
 
-  const total = board.cols * board.rows;
   return (
-    <div className={cn("switchboard-wrap", className)}>
-      <div className="mb-4 flex items-baseline justify-between gap-4 px-0.5">
-        <p className="meta-label">Every switch is live</p>
-        <p className="meta-label tabular-nums" aria-live="polite">
-          {flipped
-            ? `${flipped.toLocaleString("en")} flipped`
-            : `${total.toLocaleString("en")} switches`}
-        </p>
+    <div className={cn("overflow-x-clip", className)}>
+      <div className="frame mb-5 flex items-baseline justify-between gap-4 text-sm text-fg-subtle">
+        <p>Every switch works</p>
+        {flipped > 0 && <p className="tabular-nums">{flipped.toLocaleString("en")} flipped</p>}
       </div>
       <canvas
         ref={canvas}
-        className="block w-full cursor-pointer touch-none"
-        style={{ aspectRatio: `${board.cols} / ${board.rows}` }}
+        className="block h-[calc(var(--rows)*min(100vw/(var(--cols)+4),3.25rem))] w-full cursor-pointer touch-pan-y max-sm:h-[calc(var(--rows)*100vw/(var(--cols)+2))]"
+        style={{ "--rows": rows, "--cols": cols } as CSSProperties}
         role="img"
         aria-label={`${words.join(" ")} spelled in toggle switches`}
       />

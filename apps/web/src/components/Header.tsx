@@ -1,15 +1,18 @@
 // One header for every page (landing, about, and the platform pages alike), so moving from `/` to
-// `/compare` to `/libraries` never changes the chrome: logo + labelled nav on the left, search,
-// Submit, theme and account on the right, and a full-width drawer below `lg`. A 2px progress bar
-// pinned to the top of the viewport acknowledges every route transition.
-import { cn, Icon, iconButton, kbd } from "@cc/ui";
+// `/compare` to `/libraries` never changes the chrome: logo and pages on the left; search, the
+// personal tools, account and Connect on the right; and a full-width drawer below `lg`. A 2px
+// progress bar pinned to the top of the viewport acknowledges every route transition.
+import { button, cn, Icon, iconButton, kbd } from "@cc/ui";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
+  CONNECT,
+  groupItems,
   isActiveItem,
-  isActivePath,
   NAV_GROUPS,
+  type NavFlags,
   type NavItem,
+  PAGES,
   SHORTLIST,
   SUBMIT,
 } from "../lib/nav.ts";
@@ -17,30 +20,9 @@ import { shortlist, shortlistSearch } from "../lib/store.ts";
 import { AuthControls } from "./AuthControls.tsx";
 import { openCommandMenu } from "./CommandMenu.tsx";
 import { Logo } from "./Logo.tsx";
-import {
-  barItem,
-  barItemState,
-  loadLatestPosts,
-  NavMenus,
-  ResourcesGroup,
-  RowList,
-} from "./NavMenus.tsx";
+import { loadLatestPosts, NavMenus, ResourcesGroup, RowList } from "./NavMenus.tsx";
 import { ShortlistButton } from "./ShortlistButton.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
-
-export {
-  AGENTS,
-  BLOG,
-  BROWSE,
-  isActiveItem,
-  isActivePath,
-  mainNav,
-  NAV_GROUPS,
-  type NavGroup,
-  type NavItem,
-  SHORTLIST,
-  SUBMIT,
-} from "../lib/nav.ts";
 
 export function usePathname(): string {
   return useRouterState({ select: (s) => s.location.pathname });
@@ -188,11 +170,11 @@ export function RouteProgress() {
 /** Full-width drawer below `lg`. Closes on navigation, Escape and outside click. */
 export function MobileMenu({
   clerkEnabled,
-  cmsEnabled = false,
+  flags,
   className,
 }: {
   clerkEnabled: boolean;
-  cmsEnabled?: boolean;
+  flags: NavFlags;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -242,7 +224,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => {
-          if (!open && cmsEnabled) loadLatestPosts();
+          if (!open && flags.blog) loadLatestPosts();
           setOpen((v) => !v);
         }}
       >
@@ -253,9 +235,14 @@ export function MobileMenu({
         // drawer takes an explicit height rather than `bottom-0`.
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-14 z-[60] h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line/60 bg-bg animate-[fade-in_0.15s_ease]"
+          className="fixed inset-x-0 top-(--header-h) z-[60] h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-line/60 bg-bg animate-[fade-in_0.15s_ease]"
         >
           <nav aria-label="Mobile" className="frame flex flex-col gap-6 py-5">
+            <RowList
+              items={PAGES}
+              isActive={(item) => isActiveItem(item, pathname, hash)}
+              onPick={close}
+            />
             {NAV_GROUPS.map((group) => (
               <section key={group.key} aria-labelledby={`drawer-${group.key}`}>
                 <h2
@@ -266,14 +253,14 @@ export function MobileMenu({
                 </h2>
                 {group.key === "resources" ? (
                   <ResourcesGroup
-                    cmsEnabled={cmsEnabled}
+                    flags={flags}
                     isActive={(item) => isActiveItem(item, pathname, hash)}
                     onPick={close}
                   />
                 ) : (
                   // No hover on a phone, so the drawer lists the pages without previews.
                   <RowList
-                    items={group.items}
+                    items={groupItems(group, flags)}
                     isActive={(item) => isActiveItem(item, pathname, hash)}
                     onPick={close}
                   />
@@ -324,28 +311,32 @@ export function MobileMenu({
   );
 }
 
+/** The bar's one filled button: adding Kesai to a coding agent. */
+export function ConnectLink({ className }: { className?: string }) {
+  return (
+    <Link to={CONNECT.to} hash={CONNECT.hash} className={button("primary", "sm", className)}>
+      {CONNECT.label}
+    </Link>
+  );
+}
+
 export function Header({
   clerkEnabled,
-  cmsEnabled = false,
+  flags,
   className,
 }: {
   clerkEnabled: boolean;
-  cmsEnabled?: boolean;
+  flags: NavFlags;
   className?: string;
 }) {
-  const pathname = usePathname();
-  const submitActive = isActivePath(pathname, SUBMIT.to);
   return (
     <header
-      className={cn(
-        "sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-xl backdrop-saturate-150",
-        className,
-      )}
+      className={cn("site-header pinned sticky top-0 z-40 border-b border-line/60", className)}
     >
-      <div className="frame flex h-14 items-center gap-3 lg:h-[var(--header-h)] lg:gap-5">
+      <div className="frame flex h-(--header-h) items-center gap-3 lg:gap-5">
         <Logo className="shrink-0" />
 
-        <NavMenus cmsEnabled={cmsEnabled} />
+        <NavMenus flags={flags} />
 
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
           <SearchPill className="hidden w-60 xl:flex" label="Search components" />
@@ -358,29 +349,19 @@ export function Header({
           >
             <Icon name="search" size={18} />
           </button>
-          {/* Three groups, quiet to strong: the personal tools (shortlist, theme) as one icon
-              pair, Submit as a text link for library authors, then the account actions with
-              Sign up as the bar's single filled button. Same height and pill shape throughout. */}
-          <span className="flex items-center gap-0.5">
+          {/* Quiet to strong: the personal tools as one icon pair, the account, then Connect as the
+              bar's single filled button. Phones find the first three in the drawer. */}
+          <span className="flex items-center gap-0.5 max-lg:hidden">
             <ShortlistButton />
-            <span className="max-lg:hidden">
-              <ThemeToggle />
-            </span>
+            <ThemeToggle />
           </span>
-          <Link
-            to={SUBMIT.to}
-            aria-current={submitActive ? "page" : undefined}
-            data-tip="Add, claim or opt out a library"
-            className={cn(barItem, barItemState(submitActive), "ml-1 max-lg:hidden")}
-          >
-            Submit
-          </Link>
           {clerkEnabled && (
             <span className="ml-1 flex items-center max-lg:hidden">
               <AuthControls clerkEnabled={clerkEnabled} />
             </span>
           )}
-          <MobileMenu clerkEnabled={clerkEnabled} cmsEnabled={cmsEnabled} className="lg:hidden" />
+          <ConnectLink className="ml-1.5 h-9 px-4" />
+          <MobileMenu clerkEnabled={clerkEnabled} flags={flags} className="lg:hidden" />
         </div>
       </div>
     </header>

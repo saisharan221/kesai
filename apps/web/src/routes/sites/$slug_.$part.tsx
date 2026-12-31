@@ -1,9 +1,8 @@
 // One component of a product (/sites/excalidraw/help-dialog): the kit running live, where it sits
 // in the product, the install command, its licence and checks. Everything else is behind Details.
 // The product's page (/sites/<slug>) is the grid of its components; the breadcrumb leads back.
-import { humanizeSlug } from "@cc/core";
+import { humanizeSlug, midSentence } from "@cc/core";
 import { Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
@@ -19,13 +18,15 @@ import { PartFacts } from "../../components/sites/PartFacts.tsx";
 import { PartHero } from "../../components/sites/PartHero.tsx";
 import { initialState, StateStage } from "../../components/sites/StateStage.tsx";
 import { CheckIt, KitRows } from "../../components/sites/Steps.tsx";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
 import type { PartView } from "../../lib/sites.server.ts";
 import { captureDate, partSlug, sitePath } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
+import { licenceShort } from "../../lib/teardown.ts";
+import { track } from "../../lib/track.ts";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -44,14 +45,15 @@ export const Route = createFileRoute("/sites/$slug_/$part")({
     const label = part?.label ?? humanizeSlug(params.part);
     const path = `${sitePath(params.slug)}/${params.part}`;
     const image = part?.crop ?? null;
+    const kit = part?.teardown?.kit;
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: `${name} ${label.toLowerCase()}`,
-        description: part?.teardown?.kit
-          ? `${name}'s ${label.toLowerCase()}, running live, with a kit to install, its licence and checks.`
-          : `${name}'s ${label.toLowerCase()}: where it sits, its source and checks.`,
+        title: kit ? `${label} from ${name}, with the code` : `${label} from ${name}`,
+        description: kit
+          ? `${name}'s ${midSentence(label)}, running live. Install its code in your React app with one command, under ${licenceShort(kit.licence)}.`
+          : `${name}'s ${midSentence(label)}: where it sits in the product, its source and how it behaves.`,
         path,
         ...(image
           ? { image: image.light, imageWidth: image.width, imageHeight: image.height }
@@ -106,7 +108,6 @@ function PartPage() {
   const { site: s } = page;
   const t = part.teardown;
   const review = reviewLine(part);
-  const posthog = usePostHog();
   const screenParts = page.parts.filter((p) => p.screen === screen.slug);
 
   // One selected state, shared by States and the kit comparison in Details.
@@ -133,7 +134,7 @@ function PartPage() {
         current={part.label}
       />
       <div className="flex max-w-5xl min-w-0 flex-col gap-8">
-        <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{part.label}</h1>
+        <h1 className="list-title">{part.label}</h1>
         <PartHero key={part.key} part={part} screen={screen} siteName={s.name} />
         <PartFacts
           key={`facts-${part.key}`}
@@ -149,8 +150,9 @@ function PartPage() {
               part,
             });
             if (!(await copyText(prompt, "Prompt copied"))) return;
+            track("copy_part", { part: `${s.slug}/${part.key}`, placement: "teardown" });
             if (POSTHOG_ENABLED) {
-              posthog?.capture("agent_prompt_copied", {
+              posthog.capture("agent_prompt_copied", {
                 surface: "site_inspector",
                 site: s.slug,
                 part: part.key,

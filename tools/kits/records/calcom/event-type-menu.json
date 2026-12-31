@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dropdown-menu"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/event-type-menu.json",
+  "registryUrl": "https://kesai.dev/r/calcom/event-type-menu.json",
   "registryPath": "r/calcom/event-type-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/event-type-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/event-type-menu.json",
   "files": [
     "components/calcom-event-type-menu.tsx",
     "tests/event-type-menu.kesai.spec.ts"

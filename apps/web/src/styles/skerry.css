@@ -1,0 +1,607 @@
+/* Skerry, the ferry company's app an agent builds on the home page (components/home/examples/skerry).
+   One scale of light runs through all of it: aboard is bright, booked is deep, free is dark. A
+   phone's screen first, then a tablet's, then a desk's. */
+
+.sk {
+  --sk-panel: oklch(0.2 0.018 212 / 0.92);
+  --sk-panel-edge: oklch(1 0 0 / 0.07);
+  --sk-panel-shadow: 0 28px 56px -20px oklch(0.06 0.02 212 / 0.85);
+  --sk-row: oklch(1 0 0 / 0.075);
+  --sk-row-hover: oklch(1 0 0 / 0.04);
+  --sk-light-0: oklch(0.975 0.022 190);
+  --sk-light-1: oklch(0.8 0.115 188);
+  --sk-light-2: oklch(0.66 0.115 192);
+  --sk-booked: oklch(0.47 0.085 200);
+  --sk-free: oklch(0.34 0.02 212);
+  --sk-foam: oklch(0.95 0.03 195);
+  --sk-ground: oklch(0.155 0.022 215);
+  --sk-chart-ink: oklch(0.94 0.015 200);
+  --sk-chart-halo: oklch(0.15 0.03 215 / 0.85);
+  --sk-shell: oklch(0.275 0.022 212);
+  --sk-floor: oklch(0.163 0.016 212);
+  --sk-now: oklch(0.82 0.11 188);
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  background: var(--sk-ground);
+}
+:root[data-theme="light"] .sk {
+  --sk-panel: oklch(1 0 0 / 0.94);
+  --sk-panel-edge: oklch(1 0 0 / 0.9);
+  --sk-panel-shadow:
+    0 0 0 1px oklch(0.4 0.06 205 / 0.1), 0 24px 48px -22px oklch(0.4 0.08 205 / 0.5);
+  --sk-row: oklch(0.955 0.012 200);
+  --sk-row-hover: oklch(0.975 0.006 200);
+  --sk-light-0: oklch(0.52 0.095 200);
+  --sk-light-1: oklch(0.57 0.1 196);
+  --sk-light-2: oklch(0.62 0.105 192);
+  --sk-booked: oklch(0.81 0.06 195);
+  --sk-free: oklch(0.905 0.008 205);
+  --sk-foam: oklch(1 0 0);
+  --sk-chart-ink: oklch(0.29 0.045 212);
+  --sk-chart-halo: oklch(1 0 0 / 0.75);
+  --sk-shell: oklch(0.925 0.012 205);
+  --sk-floor: oklch(0.985 0.003 205);
+  --sk-ground: oklch(0.85 0.055 200);
+  --sk-now: oklch(0.5 0.095 200);
+  --ok: oklch(0.5 0.13 155);
+  --warn: oklch(0.56 0.13 62);
+}
+.sk [data-tone="aboard"] {
+  --tone: linear-gradient(to top, var(--sk-light-0), var(--sk-light-1));
+}
+.sk [data-tone="booked"] {
+  --tone: var(--sk-booked);
+}
+.sk [data-tone="free"] {
+  --tone: var(--sk-free);
+}
+/* The key to a colour: one capsule of it. */
+.sk i {
+  display: inline-block;
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+/* ---------- The water ---------- */
+/* On a phone: the harbour and the two nearest islands, close enough to read. --k is how large a
+   pixel of the chart (geometry.ts) is. */
+.sk-sea {
+  --k: 0.75;
+  position: absolute;
+  z-index: -1;
+  top: -4.75rem;
+  left: -16.75rem;
+  width: 56.25rem;
+  height: 33.75rem;
+}
+.sk-sea::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(transparent, var(--sk-ground));
+}
+.sk-sea svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The picture of it, and a phone's cut of that (scripts/sea-pictures.ts). */
+.sk-water {
+  position: absolute;
+  top: calc(90px * var(--k));
+  left: calc(340px * var(--k));
+  width: calc(560px * var(--k));
+  max-width: none;
+  height: calc(630px * var(--k));
+}
+@media (min-width: 28.5rem) {
+  .sk-water {
+    top: 0;
+    left: 0;
+    width: calc(1200px * var(--k));
+    height: calc(720px * var(--k));
+  }
+}
+.sk-route {
+  fill: none;
+  stroke: var(--sk-foam);
+  stroke-width: 1.25;
+  stroke-opacity: 0.32;
+  stroke-dasharray: 5 6;
+}
+.sk-way {
+  fill: none;
+  stroke: var(--sk-foam);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sk-berth {
+  fill: none;
+  stroke: var(--sk-chart-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-opacity: 0.45;
+}
+.sk-berth[data-on] {
+  stroke: var(--sk-foam);
+  stroke-opacity: 1;
+}
+.sk-place {
+  fill: var(--sk-chart-ink);
+  font-size: 17px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--sk-chart-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.sk-arrives {
+  fill-opacity: 0.75;
+}
+.sk-hull {
+  fill: var(--sk-foam);
+}
+.sk-cabin {
+  fill: none;
+  stroke: oklch(0.3 0.05 212);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sk-name {
+  display: none;
+  fill: var(--sk-chart-ink);
+  font-size: 17px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--sk-chart-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.sk-boat[data-on] .sk-name {
+  display: block;
+}
+
+/* ---------- The bar ---------- */
+.sk-bar {
+  display: flex;
+  height: 3.5rem;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+.sk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.sk-nav {
+  display: none;
+  gap: 1.375rem;
+  margin-left: 1.875rem;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+.sk-nav [data-on] {
+  color: var(--fg);
+}
+.sk-now :not(.sk-clock) {
+  display: none;
+}
+.sk-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.sk-clock {
+  color: var(--fg);
+}
+
+/* ---------- The parts ---------- */
+.sk-part {
+  position: relative;
+  border-radius: 18px;
+  background: var(--sk-panel);
+  box-shadow:
+    inset 0 1px 0 var(--sk-panel-edge),
+    var(--sk-panel-shadow);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.sk-title {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+/* What leaves next */
+.sk-list {
+  margin-top: 13.5rem;
+  padding: 1.125rem 0.5rem 0.5rem;
+}
+.sk-list li:nth-child(n + 5) {
+  display: none;
+}
+.sk-list .sk-title {
+  padding: 0 0.875rem 0.625rem;
+}
+.sk-sailing {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.125rem 0.25rem;
+  padding: 0.6875rem 0.875rem;
+  border-radius: 12px;
+  transition: background-color 160ms ease;
+}
+.sk-sailing:hover {
+  background: var(--sk-row-hover);
+}
+.sk-sailing[data-chosen] {
+  background: var(--sk-row);
+}
+.sk-time,
+.sk-to {
+  font-size: 1rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.sk-time {
+  color: var(--fg-muted);
+}
+.sk-sailing[data-chosen] .sk-time {
+  color: var(--fg);
+}
+.sk-to {
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+.sk-note,
+.sk-vessel {
+  color: var(--fg-muted);
+  font-size: var(--text-meta);
+  line-height: 1.25rem;
+}
+.sk-note {
+  justify-self: end;
+}
+.sk-note[data-state="boarding"] {
+  color: var(--sk-now);
+}
+.sk-note[data-state="late"] {
+  color: var(--warn);
+}
+.sk-vessel {
+  grid-column: 2;
+}
+.sk-capsules {
+  display: inline-flex;
+  gap: 3px;
+}
+
+/* How many are on the move */
+.sk-people {
+  padding: 1.125rem 1.25rem 0.75rem;
+}
+.sk-figure {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 2.25rem;
+  line-height: 2.875rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.sk-change {
+  display: inline-flex;
+  height: 1.5rem;
+  align-items: center;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ok) 16%, transparent);
+  color: var(--ok);
+  font-size: var(--text-meta);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.sk-change[data-down] {
+  background: color-mix(in oklab, var(--warn) 16%, transparent);
+  color: var(--warn);
+}
+.sk-hours {
+  position: relative;
+  margin-top: 1rem;
+}
+.sk-hours svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sk-hours path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition:
+    opacity 200ms ease,
+    stroke 200ms ease;
+}
+.sk-hours [data-series="today"] {
+  stroke: url(#sk-light);
+}
+.sk-hours [data-series="today"][data-booked] {
+  stroke: var(--sk-booked);
+}
+.sk-hours [data-series="lastWeek"] {
+  stroke: var(--sk-free);
+}
+.sk-hour {
+  transition: opacity 160ms ease;
+}
+.sk-hour[data-dim] {
+  opacity: 0.38;
+}
+.sk-hours[data-hidden="today"] [data-series="today"],
+.sk-hours[data-hidden="lastWeek"] [data-series="lastWeek"] {
+  opacity: 0;
+}
+.sk-axis {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.375rem;
+  color: var(--fg-muted);
+  font-size: var(--text-meta);
+  line-height: 1.25rem;
+}
+.sk-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.sk-legend {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.375rem -0.625rem 0;
+}
+.sk-legend button {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  color: var(--fg-muted);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+.sk-legend button:hover {
+  background: var(--sk-row-hover);
+}
+.sk-legend button[aria-pressed="false"] {
+  opacity: 0.5;
+}
+
+/* The boat from above */
+.sk-deck {
+  display: none;
+}
+.sk-boat-name {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.sk-trip {
+  margin-top: 0.125rem;
+  color: var(--fg-muted);
+}
+.sk-about dl {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+}
+.sk-about dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+.sk-about dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--fg-muted);
+}
+.sk-about dd {
+  font-weight: 500;
+}
+.sk-plan svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.sk-shell {
+  fill: var(--sk-shell);
+}
+.sk-floor {
+  fill: var(--sk-floor);
+}
+.sk-bridge {
+  fill: none;
+  stroke: var(--sk-shell);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sk-seats {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sk-seats[data-tone="aboard"] {
+  stroke: url(#sk-seat);
+}
+.sk-latest {
+  stroke: var(--sk-light-0);
+}
+.sk-seats[data-tone="booked"] {
+  stroke: var(--sk-booked);
+}
+.sk-seats[data-tone="free"] {
+  stroke: var(--sk-free);
+}
+
+/* ---------- A tablet's room ---------- */
+@container (min-width: 44rem) {
+  .sk {
+    display: block;
+    padding: 0;
+  }
+  .sk-sea {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .sk-sea::after {
+    display: none;
+  }
+  /* It covers the window the way the drawing on top of it does (SeaChart.tsx). */
+  .sk-water {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 50%;
+  }
+  .sk-place,
+  .sk-name {
+    font-size: 13px;
+  }
+  .sk-bar {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4rem;
+    padding: 0 1.75rem 0 1.5rem;
+  }
+  .sk-now :not(.sk-clock) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .sk-part {
+    position: absolute;
+  }
+  .sk-list {
+    top: 4rem;
+    left: 1rem;
+    width: 20.5rem;
+    margin: 0;
+  }
+  .sk-list li:nth-child(n + 5) {
+    display: grid;
+  }
+  .sk-people {
+    display: none;
+  }
+  .sk-deck {
+    bottom: 1rem;
+    left: 1rem;
+    display: grid;
+    width: calc(var(--boat) + 18.75rem);
+    max-width: calc(100% - 2rem);
+    height: 11rem;
+    grid-template-columns: 14.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0 1.25rem 0 1.375rem;
+    overflow: hidden;
+    transition: width 620ms var(--ease-hero);
+  }
+}
+
+/* ---------- A desk's room ---------- */
+@container (min-width: 72rem) {
+  .sk-nav {
+    display: inline-flex;
+  }
+  .sk-people {
+    top: 4rem;
+    right: 1rem;
+    display: block;
+    width: 21rem;
+  }
+}
+
+/* ---------- How it moves ---------- */
+.sk-way {
+  stroke: var(--sk-light-1);
+  stroke-width: 2.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk-way {
+    stroke-dasharray: 1;
+    animation: sk-draw 800ms var(--ease-out) backwards;
+  }
+  .sk-fill {
+    animation: sk-fill 760ms var(--ease-out) backwards;
+  }
+  .sk-latest {
+    animation: sk-latest 900ms var(--ease-out);
+  }
+
+  /* While the agent builds it, in time with the parts (examples.css). */
+  .sk[data-building] :is(.sk-sea, .sk-bar) {
+    animation: ex-show 700ms ease-out backwards;
+  }
+  .sk[data-building] .sk-deck {
+    --from-y: 34px;
+    --from-tilt: 16deg;
+  }
+  .sk[data-building] .sk-capsules i {
+    transform-origin: bottom;
+    animation: ex-grow 420ms var(--spring)
+      calc(var(--at) + 260ms + var(--i) * 45ms + var(--c) * 24ms) backwards;
+  }
+  .sk[data-building] .sk-hours path {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: ex-grow 700ms var(--spring) calc(var(--at) + 240ms + var(--i) * 24ms) backwards;
+  }
+  .sk[data-building]:not([data-checking]) .sk-way {
+    animation-duration: 900ms;
+    animation-delay: calc(var(--add-1) + 480ms);
+  }
+  .sk[data-building]:not([data-checking]) .sk-fill {
+    animation-duration: 1000ms;
+    animation-delay: calc(var(--at) + 280ms);
+  }
+}
+@keyframes sk-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sk-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sk-latest {
+  from {
+    stroke: var(--sk-foam);
+    stroke-width: 11;
+    stroke-opacity: 0.2;
+  }
+}

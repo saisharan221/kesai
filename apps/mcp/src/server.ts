@@ -6,8 +6,10 @@ import {
   bundleSource,
   type CreditInfo,
   LICENCE_CLASSES,
+  midSentence,
   type SourceFile,
   typeLabel,
+  withArticle,
 } from "@cc/core";
 import type { RecentLooksStore } from "@cc/core/landing-craft";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -54,7 +56,7 @@ import {
   TEARDOWN_TOOL_NAMES,
 } from "./teardowns/tools.ts";
 
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 export const TOOL_NAMES = [
   "start_build",
@@ -117,8 +119,8 @@ export interface ServerDeps {
   fetch?: SourceFetchOptions["fetch"];
 }
 
-const INSTRUCTIONS = `Kesai (kesai.dev) indexes open-source UI component libraries and measures every live preview (gzip size, primitives like Radix/React Aria, engines, packages, files added, licence).
-Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. For landing pages, find_sections returns curated sections of real open-source homepages (with inline previews) and get_section returns the build details and source. Always cite the kesaiUrl and keep the credit header when reusing source.
+const INSTRUCTIONS = `Kesai (kesai.dev) gives you real product UI to build with: shipped screens to study, working parts of them to install where they are open, components from open-source libraries with everything measured (gzip size, primitives like Radix/React Aria, packages, licence), and a check on the page you rendered.
+Choosing one component: compare_components for its type → pick by constraints → get_component_source; search_components for free text, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. Landing pages: find_sections returns sections of real open-source homepages with their previews, get_section how one is built and its source. Cite the kesaiUrl an answer gives you, and keep the credit header when reusing source.
 If a user's request needs a capability this server doesn't have, call get_more_tools (when listed) or send_feedback with feedbackType="missing_capability". For bottlenecks, unclear rules, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
@@ -1174,6 +1176,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         author: detail.library.author,
         archived: detail.library.archived,
       };
+      const { withoutPreview = 0 } = detail;
       const items = detail.previews.map((p) => {
         const v = componentView(p, site);
         return {
@@ -1191,15 +1194,24 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       const md = [
         `**${library.name}** (\`${library.slug}\`) · ${library.adapter} · ${library.licence} · ${library.kesaiUrl}`,
         library.description ?? null,
-        `${items.length} of ${library.previewCount} previews:`,
+        library.previewCount
+          ? `${items.length} of ${library.previewCount} previews:`
+          : "No previews to show yet.",
         ...items.map((i) => {
           const imgs = formatImageLinks(i);
           return `- ${i.title} (\`${i.id}\`) · ${i.componentType} · ${kb(i.sizeKB)}${imgs ? ` · ${imgs}` : ""}`;
         }),
+        withoutPreview
+          ? `${withoutPreview} ${library.previewCount ? "more " : ""}component${withoutPreview === 1 ? " installs but has no picture that shows it" : "s install but have no picture that shows them"}: \`search_components\` finds ${withoutPreview === 1 ? "it" : "them"} by name.`
+          : null,
       ]
         .filter((l) => l !== null)
         .join("\n");
-      return ok(md, { library, previews: items }, catalog);
+      return ok(
+        md,
+        { library, previews: items, ...(withoutPreview ? { withoutPreview } : {}) },
+        catalog,
+      );
     }),
   );
 
@@ -1366,7 +1378,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         args.requirements ? `- requirements: ${args.requirements}` : null,
       ].filter(Boolean);
       const text = [
-        `Pick the best ${typeLabel(type).toLowerCase()} (\`${type}\`) for this project using Kesai.`,
+        `Pick the best ${midSentence(typeLabel(type))} (\`${type}\`) for this project using Kesai.`,
         "",
         "Constraints:",
         ...(constraints.length ? constraints : ["- none beyond fitting the existing stack"]),
@@ -1378,7 +1390,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         "4. For the chosen pick, call `get_component_source` with its `id` and keep the credit header.",
       ].join("\n");
       return {
-        description: `Pick a ${type} on Kesai`,
+        description: `Pick ${withArticle(midSentence(typeLabel(type)))} on Kesai`,
         messages: [{ role: "user", content: { type: "text", text } }],
       };
     },

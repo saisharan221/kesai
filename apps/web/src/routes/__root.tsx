@@ -1,17 +1,18 @@
 import { THEME_COLOR } from "@cc/ui";
 import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
-import { PostHogProvider, usePostHog } from "@posthog/react";
+import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { PostHog } from "posthog-js";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
 import { ConsentBanner } from "../components/ConsentBanner.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { Header, RouteProgress, usePathname } from "../components/Header.tsx";
-import { isPlatformPath } from "../components/Rail.tsx";
 import { ShortlistTray } from "../components/ShortlistTray.tsx";
 import { THEME_BOOT_SCRIPT } from "../components/ThemeToggle.tsx";
 import { Toaster } from "../components/Toaster.tsx";
+import { AGENT_INSTRUCTIONS } from "../content/purpose.ts";
 import { fetchRootShell } from "../lib/catalog.functions.ts";
 import {
   buildGtmConsentBootScript,
@@ -19,12 +20,8 @@ import {
   type ConsentRecord,
   hasAnalyticsConsent,
 } from "../lib/consent.ts";
-import {
-  onPostHogReady,
-  POSTHOG_OPTIONS,
-  POSTHOG_TOKEN,
-  syncPostHogConsent,
-} from "../lib/posthog.ts";
+import { isPlatformPath, type NavFlags } from "../lib/nav.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { registerWebMcpTools } from "../lib/webmcp.ts";
 import appCss from "../styles/app.css?url";
@@ -61,8 +58,7 @@ export const Route = createRootRoute({
         { name: "description", content: site.SITE_TAGLINE },
         {
           name: "agent:instructions",
-          content:
-            "Use this search API to find UI component libraries, component types, and measured previews across Kesai instead of crawling individual pages. Results are returned in Markdown.",
+          content: AGENT_INSTRUCTIONS,
         },
         { name: "agent:endpoint", content: `${siteUrl}/.well-known/search?q={query}` },
         { name: "agent:method", content: "GET" },
@@ -73,6 +69,13 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: "stylesheet", href: appCss },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: manrope,
+          crossOrigin: "anonymous",
+        },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },
@@ -108,60 +111,54 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const { clerkPublishableKey } = Route.useLoaderData();
+  const clerkEnabled = Boolean(clerkPublishableKey);
   const app = (
-    <RootDocument clerkEnabled={Boolean(clerkPublishableKey)}>
-      <Outlet />
-    </RootDocument>
-  );
-  const appWithPostHog = POSTHOG_TOKEN ? (
-    <PostHogProvider apiKey={POSTHOG_TOKEN} options={POSTHOG_OPTIONS}>
-      <PostHogBridge clerkEnabled={Boolean(clerkPublishableKey)} />
-      {app}
-    </PostHogProvider>
-  ) : (
-    app
+    <>
+      {POSTHOG_ENABLED && <PostHogBridge clerkEnabled={clerkEnabled} />}
+      <RootDocument clerkEnabled={clerkEnabled}>
+        <Outlet />
+      </RootDocument>
+    </>
   );
 
   return clerkPublishableKey ? (
     <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
-      {appWithPostHog}
+      {app}
     </ClerkProvider>
   ) : (
-    appWithPostHog
+    app
   );
 }
 
+/** Tells PostHog what the visitor chose, and who they are once they have accepted and logged in. */
 function PostHogBridge({ clerkEnabled }: { clerkEnabled: boolean }) {
-  const posthog = usePostHog();
-  const [ready, setReady] = useState(false);
+  const [client, setClient] = useState<PostHog | null>(null);
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
 
   useEffect(() => {
-    setAnalyticsConsent(hasAnalyticsConsent());
-    const unsubscribeReady = onPostHogReady(() => {
-      setReady(true);
-    });
+    const apply = (allowed: boolean) => {
+      setAnalyticsConsent(allowed);
+      void posthog.applyConsent(allowed);
+    };
     const onConsentChange = (event: Event) => {
       const detail = (event as CustomEvent<ConsentRecord | undefined>).detail;
-      const allowed =
-        typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent();
-      setAnalyticsConsent(allowed);
-      if (posthog) syncPostHogConsent(posthog, allowed);
+      apply(typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent());
     };
+    const unsubscribeReady = posthog.onReady(setClient);
     window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    apply(hasAnalyticsConsent());
     return () => {
       unsubscribeReady();
       window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
     };
-  }, [posthog]);
+  }, []);
 
-  if (!ready || !clerkEnabled || !analyticsConsent) return null;
-  return <PostHogIdentity />;
+  if (!client || !clerkEnabled || !analyticsConsent) return null;
+  return <PostHogIdentity client={client} />;
 }
 
-function PostHogIdentity() {
+function PostHogIdentity({ client }: { client: PostHog }) {
   const { isLoaded, user } = useUser();
-  const posthog = usePostHog();
   const identifiedUserId = useRef<string | null>(null);
   const userId = user?.id;
   const email = user?.primaryEmailAddress?.emailAddress;
@@ -169,13 +166,13 @@ function PostHogIdentity() {
   const username = user?.username;
 
   useEffect(() => {
-    if (!isLoaded || !posthog || !hasAnalyticsConsent()) return;
+    if (!isLoaded || !hasAnalyticsConsent()) return;
 
     const resetPreservingConsent = () => {
-      posthog.reset();
+      client.reset();
       if (hasAnalyticsConsent()) {
         // `reset()` restores the default opted-out state under `opt_out_capturing_by_default`.
-        posthog.opt_in_capturing({ captureEventName: false });
+        client.opt_in_capturing({ captureEventName: false });
       }
     };
 
@@ -188,13 +185,13 @@ function PostHogIdentity() {
     if (identifiedUserId.current === userId) return;
     if (identifiedUserId.current) resetPreservingConsent();
 
-    posthog.identify(userId, {
+    client.identify(userId, {
       ...(email ? { email } : {}),
       ...(name ? { name } : {}),
       ...(username ? { username } : {}),
     });
     identifiedUserId.current = userId;
-  }, [email, isLoaded, name, posthog, userId, username]);
+  }, [client, email, isLoaded, name, userId, username]);
 
   return null;
 }
@@ -202,7 +199,9 @@ function PostHogIdentity() {
 function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEnabled: boolean }) {
   const { chrome, navTypes, libraryFacets } = Route.useLoaderData();
   const platform = isPlatformPath(usePathname());
-  const cmsEnabled = Boolean(chrome.cmsOrigin);
+  const blog = Boolean(chrome.cmsOrigin);
+  const teardowns = chrome.teardownCount > 0;
+  const flags = useMemo<NavFlags>(() => ({ blog, teardowns }), [blog, teardowns]);
   useEffect(() => registerWebMcpTools(), []);
   return (
     // The theme boot script sets data-theme before hydration.
@@ -233,12 +232,12 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
           // The platform is an app: on desktop a full-height sidebar replaces the header and the
           // page uses the full width. Phones keep the header and its drawer.
           <div className="app-shell flex min-h-dvh flex-col">
-            <Header clerkEnabled={clerkEnabled} cmsEnabled={cmsEnabled} className="lg:hidden" />
+            <Header clerkEnabled={clerkEnabled} flags={flags} className="lg:hidden" />
             <AppSidebar
               types={navTypes}
               facets={libraryFacets}
               clerkEnabled={clerkEnabled}
-              cmsEnabled={cmsEnabled}
+              flags={flags}
             />
             {/* No footer on desktop, so the page itself keeps room below its last section. */}
             <main id="main" className="flex-1 lg:pb-32">
@@ -251,16 +250,16 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
         ) : (
           // The website (landing, about): the header and footer.
           <div className="flex min-h-dvh flex-col">
-            <Header clerkEnabled={clerkEnabled} cmsEnabled={cmsEnabled} />
+            <Header clerkEnabled={clerkEnabled} flags={flags} />
             <main id="main" className="flex-1">
               {children}
             </main>
             <Footer data={chrome} />
           </div>
         )}
-        <CommandMenu cmsEnabled={cmsEnabled} />
-        <ConsentBanner platform={platform} />
+        <CommandMenu flags={flags} />
         <ShortlistTray />
+        <ConsentBanner />
         <Toaster />
         <Scripts />
       </body>

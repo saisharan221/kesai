@@ -17,6 +17,15 @@ const SOURCE = String.raw`(() => {
   }
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
+  // What the browser skips until it nears the screen (content-visibility: auto) has no innerText, so
+  // the page is measured as it is for somebody who has scrolled through it.
+  const SHOW = "data-kesai-show", showAll = document.createElement("style");
+  const skippedEls = Array.from(document.querySelectorAll("body *")).slice(0, 8000).filter((el) => getComputedStyle(el).contentVisibility === "auto");
+  if (skippedEls.length) {
+    showAll.textContent = "[" + SHOW + "]{content-visibility:visible!important}";
+    (document.head || root).appendChild(showAll);
+    for (const el of skippedEls) el.setAttribute(SHOW, "");
+  }
   const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
   const scopeEl = (scopeSel && document.querySelector(scopeSel)) || document.body;
   const MAX_EX = Math.min(20, Math.max(3, Number(globalThis.__kesaiAuditMaxExamples) || 8));
@@ -97,6 +106,8 @@ const SOURCE = String.raw`(() => {
     const v = (Math.pow(b, 0.65) - Math.pow(t, 0.62)) * 1.14; return v > -0.1 ? 0 : (v + 0.027) * 100;
   };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // A tooltip waiting for its hover is there, but nobody sees it.
+  const pseudoShown = (ps) => ps.content !== "none" && ps.content !== "normal" && ps.visibility !== "hidden" && parseFloat(ps.opacity) >= 0.35;
   const effBg = (el) => {
     const layers = [];
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
@@ -107,7 +118,7 @@ const SOURCE = String.raw`(() => {
       const nr = rects.get(n);
       for (const pe of ["::before", "::after"]) {
         const ps = getComputedStyle(n, pe);
-        if (ps.content === "none" || ps.content === "normal") continue;
+        if (!pseudoShown(ps)) continue;
         if (ps.position !== "absolute" && ps.position !== "fixed") continue;
         if (nr && px(ps.width) > 0 && px(ps.width) < 0.5 * nr.width) continue;
         if (ps.backgroundImage && ps.backgroundImage !== "none") return null;
@@ -132,17 +143,22 @@ const SOURCE = String.raw`(() => {
   const REPRO = "[data-kesai-reproduction]";
   const reproRoots = Array.from(document.querySelectorAll(REPRO)).filter((el) => !el.parentElement?.closest(REPRO) && el.getBoundingClientRect().width >= 1);
   let reproChars = 0;
-  const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !reproRoots.length || !el.closest(REPRO));
+  // What is marked data-kesai-ignore is left out like that too, but not reported.
+  const OUT = REPRO + ",[data-kesai-ignore]", anyOut = !!document.querySelector(OUT);
+  const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !anyOut || !el.closest(OUT));
+  // Visually hidden (sr-only: a skip link, a table caption, a list in words of what a picture shows):
+  // read by assistive tech, not seen, and neither is anything inside it.
+  const unseen = new Set();
   const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   for (const el of all.slice(0, MAX)) {
     if (el.shadowRoot) shadowRoots++;
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
     if (el.closest("[data-kesai-ignore]")) continue;
+    if (unseen.has(el.parentElement)) { unseen.add(el); continue; }
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     if (reproRoots.length && el.closest(REPRO)) { for (const n of el.childNodes) if (n.nodeType === 3) reproChars += n.nodeValue.trim().length; continue; }
-    // Visually hidden (sr-only: a skip link, a table caption): read by assistive tech, not seen.
-    if (r.width <= 1 && r.height <= 1) continue;
+    if (r.width <= 1 && r.height <= 1) { if (st(el).overflow !== "visible") unseen.add(el); continue; }
     // Inside a closed <details> (but not its summary): laid out by Chrome, never shown.
     if (el.closest("details:not([open]) > :not(summary)")) continue;
     const s = st(el);
@@ -289,26 +305,35 @@ const SOURCE = String.raw`(() => {
   const SP_KEYS = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginBottom", "rowGap", "columnGap"];
   const SP_CSS = { paddingTop: /padding(?:-top|-block)?/, paddingRight: /padding(?:-right|-inline)?/, paddingBottom: /padding(?:-bottom|-block)?/, paddingLeft: /padding(?:-left|-inline)?/, marginTop: /margin(?:-top|-block)?/, marginBottom: /margin(?:-bottom|-block)?/, rowGap: /(?:row-)?gap/, columnGap: /(?:column-)?gap/ };
   const FLUID_RE = /clamp\(|min\(|max\(|\d(?:\.\d+)?(?:vw|vh|vi|vb|vmin|vmax|cqi|cqw)/i;
-  const scanStyleRules = (rules) => {
+  // What a rule applies to. In a nested one & stands for the rule around it (alone it would fit every
+  // element), and what is declared in there without a selector belongs to that rule.
+  const SEL = /(?:[^,()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+/g;
+  const selsOf = (u, outer) => {
+    if (!u.selectorText) return outer;
+    const own = u.selectorText.match(SEL) || [], is = ":is(" + outer.join() + ")";
+    return outer.length ? own.map((s) => s.includes("&") ? s.split("&").join(is) : is + " " + s) : own;
+  };
+  const FOCUS = /(^|[^\\]):focus(?:-visible)?(?![\w-])/g;
+  const scanStyleRules = (rules, outer = []) => {
     if (!rules) return;
     for (const u of Array.from(rules)) {
-      if (u.selectorText && u.style) {
-        const stxt = u.cssText || "";
-        if (/:focus(?:-visible)?\b/.test(u.selectorText) && !/outline\s*:\s*(?:none|0)\b/.test(u.style.outline || "") && ((u.style.outline && u.style.outline !== "none") || (u.style.outlineStyle && u.style.outlineStyle !== "none") || (u.style.boxShadow && u.style.boxShadow !== "none") || u.style.borderColor || u.style.backgroundColor || u.style.textDecoration)) {
-          for (const part of u.selectorText.split(",")) {
-            if (!/:focus(?:-visible)?\b/.test(part)) continue;
-            const base = part.replace(/:focus(?:-visible)?\b/g, "").trim();
+      const sels = selsOf(u, outer);
+      if (sels.length && u.style) {
+        const decl = u.style.cssText;
+        if (sels.some((s) => s.search(FOCUS) >= 0) && !/outline\s*:\s*(?:none|0)\b/.test(u.style.outline || "") && ((u.style.outline && u.style.outline !== "none") || (u.style.outlineStyle && u.style.outlineStyle !== "none") || (u.style.boxShadow && u.style.boxShadow !== "none") || u.style.borderColor || u.style.backgroundColor || u.style.textDecoration)) {
+          for (const part of sels) {
+            if (part.search(FOCUS) < 0) continue;
+            const base = part.replace(FOCUS, "$1").trim();
             if (base && fvSels.length < 120) fvSels.push(base);
           }
         }
-        if (FLUID_RE.test(stxt)) {
-          const decl = stxt.slice(stxt.indexOf("{"));
+        if (FLUID_RE.test(decl)) {
           for (const k of SP_KEYS) {
-            if (new RegExp(SP_CSS[k].source + "\\s*:[^;]*(?:" + FLUID_RE.source + ")", "i").test(decl) && fluidSp.length < 160) fluidSp.push([u.selectorText, k]);
+            if (new RegExp(SP_CSS[k].source + "\\s*:[^;]*(?:" + FLUID_RE.source + ")", "i").test(decl) && fluidSp.length < 160) fluidSp.push([sels.join(), k]);
           }
         }
       }
-      if (u.cssRules && u.cssRules.length) scanStyleRules(u.cssRules);
+      if (u.cssRules && u.cssRules.length) scanStyleRules(u.cssRules, sels);
     }
   };
   try { for (const sh of Array.from(document.styleSheets || [])) { try { scanStyleRules(sh.cssRules); } catch {} } } catch {}
@@ -447,7 +472,8 @@ const SOURCE = String.raw`(() => {
   for (const p of visible) {
     const kids = Array.from(p.children).filter((k) => rects.has(k));
     if (kids.length < 3) continue;
-    const cards = kids.filter((k) => { const s = st(k), r = rects.get(k); return r.width * r.height >= 8000 && px(s.borderTopLeftRadius) >= 4 && (frames.has(k) || rgba(s.backgroundColor) || s.boxShadow !== "none"); });
+    // A pill to press is no card, however wide it is.
+    const cards = kids.filter((k) => { const s = st(k), r = rects.get(k); return r.width * r.height >= 8000 && !(r.height < 64 && k.matches("button,a,[role=button],[role=tab]")) && px(s.borderTopLeftRadius) >= 4 && (frames.has(k) || rgba(s.backgroundColor) || s.boxShadow !== "none"); });
     if (cards.length < 3) continue;
     const r0 = rects.get(cards[0]);
     const same = cards.filter((k) => { const r = rects.get(k); return Math.abs(r.width - r0.width) <= 4 && Math.abs(r.height - r0.height) <= 4; });
@@ -474,13 +500,20 @@ const SOURCE = String.raw`(() => {
     return !!(rgba(s.backgroundColor) || px(s.borderTopWidth) >= 1) && px(s.paddingLeft) >= 8 && s.display !== "inline";
   });
   let maxWords = 0, unnamed = 0, pairs = 0; const long = [];
-  const label = (b) => clip(b.getAttribute("aria-label") || b.innerText || b.value || b.title, 60);
+  // The name a screen reader says: another element's text, its own, or that of a picture in it.
+  const named = (b) => (b.getAttribute("aria-labelledby") || "").split(/\s+/).map((id) => { const n = id && document.getElementById(id); return n ? n.textContent : ""; }).join(" ").trim();
+  const pictured = (b) => Array.from(b.querySelectorAll("img[alt],[role=img][aria-label],svg > title")).map((k) => k.getAttribute("alt") || k.getAttribute("aria-label") || k.textContent).join(" ").trim();
+  const label = (b) => clip(named(b) || b.getAttribute("aria-label") || b.innerText || b.value || pictured(b) || b.title, 60);
+  // A card that is one control (a link to a page, a plan to pick) holds lines of text, not a label.
+  const isCard = (b) => rects.get(b).height >= 64 && new Set(Array.from(b.querySelectorAll("*")).filter((k) => rects.has(k) && directText(k)).map((k) => Math.round(rects.get(k).top))).size > 1;
   for (const b of btns) {
-    // Key hints (⌘ K) aren't words of the label.
-    let shown = b.innerText || b.value || "";
-    for (const k of b.querySelectorAll("kbd")) shown = shown.replace(k.innerText, " ");
-    const l = label(b), vis = clip(shown, 80);
+    const l = label(b);
     if (!l) { unnamed++; continue; }
+    if (isCard(b)) continue;
+    // Key hints (⌘ K) and the count on a chip aren't words of the label.
+    let shown = b.innerText || b.value || "";
+    for (const k of b.querySelectorAll("*")) if (k.tagName === "KBD" || /^\d[\d,.]*[kKmM+]?$/.test(directText(k))) shown = shown.replace(k.innerText, " ");
+    const vis = clip(shown, 80);
     const n = vis ? vis.split(" ").length : 0;
     maxWords = Math.max(maxWords, n);
     if (n > 4 || /[.!]$/.test(vis)) { if (long.length < 4) long.push(l); }
@@ -513,8 +546,23 @@ const SOURCE = String.raw`(() => {
   // Targets -------------------------------------------------------------------------------------
   const interactive = visible.filter((el) => el.matches("a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[tabindex]:not([tabindex='-1'])"));
   let under24 = 0, under44 = 0; const targetEx = [], target44Ex = [];
+  // Where a press on it lands: its own box, and that of a ::before or ::after laid over more than
+  // that (the name in a row or a card whose ::after covers all of it).
+  const hits = new Map();
   for (const el of interactive) {
-    const r = rects.get(el), s = st(el);
+    const r = rects.get(el); let l = r.left, t = r.top, rr = r.right, b = r.bottom;
+    for (const p of ["::before", "::after"]) {
+      const ps = getComputedStyle(el, p);
+      if (ps.content === "none" || ps.display === "none" || ps.position !== "absolute" || ps.pointerEvents === "none" || ps.visibility === "hidden") continue;
+      let n = el; while (n && n !== root && st(n).position === "static" && st(n).transform === "none") n = n.parentElement;
+      if (!n || n === root) continue;
+      const q = n.getBoundingClientRect(), x = q.left + n.clientLeft + px(ps.left) + px(ps.marginLeft), y = q.top + n.clientTop + px(ps.top) + px(ps.marginTop);
+      l = Math.min(l, x); t = Math.min(t, y); rr = Math.max(rr, x + px(ps.width)); b = Math.max(b, y + px(ps.height));
+    }
+    hits.set(el, { left: l, top: t, width: rr - l, height: b - t });
+  }
+  for (const el of interactive) {
+    const r = hits.get(el), s = st(el);
     // WCAG 2.5.8 inline exception: a link inside a sentence (any inline-level display, e.g. an
     // inline-flex link with an icon) is sized by the line it sits in.
     const block = el.parentElement && el.parentElement.closest("p,li,dd,td,figcaption,blockquote,span,div");
@@ -523,7 +571,7 @@ const SOURCE = String.raw`(() => {
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
     // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
     const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
-    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); continue; } }
+    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(hits.get(o))[0] - x, cxy(hits.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); continue; } }
     // The 44px touch size is for controls (a spaced 20px icon button too); links and chips in
     // running content follow the 24px rule.
     if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) { under44++; ex(target44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
@@ -531,10 +579,11 @@ const SOURCE = String.raw`(() => {
 
   // Copy ----------------------------------------------------------------------------------------
   // The page's own voice: quoted or literal text (q, code, samp, kbd, pre) is left out, so a page
-  // that quotes examples of generated copy isn't scored as writing it.
+  // that quotes examples of generated copy isn't scored as writing it. Neither is a marked copy.
   let text = (scopeEl ? scopeEl.innerText : "").slice(0, 200000);
-  for (const q of mine(QUOTED)) {
-    if (q.parentElement && q.parentElement.closest(QUOTED)) continue;
+  const NOT_OWN = QUOTED + "," + OUT;
+  for (const q of (scopeEl || document).querySelectorAll(NOT_OWN)) {
+    if (q.parentElement && q.parentElement.closest(NOT_OWN)) continue;
     const qt = q.innerText;
     if (qt) text = text.replace(qt, " ");
   }
@@ -613,18 +662,25 @@ const SOURCE = String.raw`(() => {
 
   // Focus visibility (last: it moves focus) ------------------------------------------------------
   const snap = (el) => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderTopColor, s.backgroundColor, s.textDecorationLine].join("|"); };
-  const hasCssFocus = (el) => fvSels.some((q) => { try { return el.matches(q); } catch { return false; } });
+  // The ring may also be on something in the control or right after it, as on a switch drawn beside its
+  // own checkbox, or around the row or the card the control is the only one in. On each of them it can
+  // be the outline of a ::before or ::after.
+  const ringOf = (el) => ["::before", "::after"].map((p) => { const s = getComputedStyle(el, p); return s.outlineStyle === "none" ? "" : [s.outlineStyle, s.outlineWidth, s.outlineColor].join(" "); }).join("|");
+  const around = (el) => { const up = []; for (let p = el.parentElement; p && p !== document.body && up.length < 4; p = p.parentElement) { if (up.length && interactive.some((o) => o !== el && p.contains(o) && !el.contains(o))) break; up.push(p); } return up; };
+  const partsOf = (el) => { const own = [el, ...Array.from(el.querySelectorAll("*")).slice(0, 20)]; for (let n = el.nextElementSibling; n && own.length < 24 && !interactive.some((o) => n.contains(o)); n = n.nextElementSibling) own.push(n); return own; };
+  const look = (els) => els.map((e) => snap(e) + ringOf(e)).join("/");
+  const hasCssFocus = (els) => fvSels.some((q) => { try { return els.some((e) => e.matches(q)); } catch { return false; } });
   const prev = document.activeElement, sx = scrollX, sy = scrollY;
   let tested = 0, noRing = 0, unv = 0, fv = false; const focusEx = [], unvEx = [];
   for (const el of interactive.slice(0, 40)) {
-    const parent = el.parentElement, b0 = snap(el), p0 = parent ? snap(parent) : "";
+    const own = partsOf(el), els = [...own, ...around(el)], before = look(els);
     try { el.focus({ preventScroll: true, focusVisible: true }); } catch { el.focus({ preventScroll: true }); }
     if (document.activeElement !== el) continue;
     tested++;
     const matchedFv = el.matches(":focus-visible");
     if (matchedFv) fv = true;
-    if (snap(el) === b0 && (!parent || snap(parent) === p0)) {
-      if (hasCssFocus(el)) { fv = true; }
+    if (look(els) === before) {
+      if (hasCssFocus(own)) { fv = true; }
       else if (!matchedFv) { unv++; ex2(unvEx, at(el)); }
       else { noRing++; ex(focusEx, el); }
     }
@@ -646,11 +702,17 @@ const SOURCE = String.raw`(() => {
   const rotated = (el, stop) => { for (let n = el; n && n !== stop && n.nodeType === 1; n = n.parentElement) { const t = st(n).transform; if (/matrix3d/.test(t)) return true; const m = /matrix\(([^)]+)\)/.exec(t); if (m) { const v = m[1].split(",").map(Number); if (Math.abs(v[1]) > 0.01 || Math.abs(v[2]) > 0.01) return true; } } return false; };
   const placed = (el, stop) => { for (let n = el; n && n !== stop && n.nodeType === 1; n = n.parentElement) if (/absolute|fixed/.test(st(n).position)) return true; return false; };
   const circle = (el) => { const r = el.getBoundingClientRect(); return px(st(el).borderTopLeftRadius) >= Math.min(r.width, r.height) / 2 - 1 && Math.abs(r.width - r.height) <= 4; };
-  const pseudoPaint = (el) => { for (const p of ["::before", "::after"]) { const ps = getComputedStyle(el, p); if (ps.content !== "none" && ps.content !== "normal") { const c = rgba(ps.backgroundColor); if ((c && c.a >= 0.35) || ps.backgroundImage !== "none") return true; } } return false; };
+  const pseudoPaint = (el) => { for (const p of ["::before", "::after"]) { const ps = getComputedStyle(el, p); if (pseudoShown(ps)) { const c = rgba(ps.backgroundColor); if ((c && c.a >= 0.35) || ps.backgroundImage !== "none") return true; } } return false; };
   const paints = (el) => {
     if (el instanceof SVGElement || /^(IMG|VIDEO|CANVAS|IFRAME|INPUT|SELECT|TEXTAREA|PICTURE)$/.test(el.tagName)) return true;
     const s = st(el), c = rgba(s.backgroundColor);
     return !!((c && c.a >= 0.35) || (s.backgroundImage && s.backgroundImage !== "none") || pseudoPaint(el));
+  };
+  // Anchored to an edge of the screen, or hanging from a bar that is (a toolbar under the header).
+  const anchoredTo = (bar, depth) => {
+    const r = bar.getBoundingClientRect();
+    if (r.top <= 8 || r.bottom >= H - 8 || r.height >= H * 0.6) return true;
+    return depth < 3 && [r.top - 2, r.bottom + 2].some((y) => { const h = document.elementFromPoint(r.left + r.width / 2, y), next = h && pinned(h); return !!next && next !== bar && anchoredTo(next, depth + 1); });
   };
   // The part of an element that can show: its box cut by every overflow-clipping ancestor.
   const vrCache = new Map();
@@ -733,7 +795,7 @@ const SOURCE = String.raw`(() => {
               const pr = pin.getBoundingClientRect(), mid = (pr.top + pr.bottom) / 2;
               // A bar anchored to a viewport edge only hides what can never scroll out from under it
               // (first or last screen); a bar floating mid-screen covers whatever passes under it.
-              const anchored = pr.top <= 8 || pr.bottom >= H - 8 || pr.height >= H * 0.6;
+              const anchored = anchoredTo(pin, 0);
               const atTrueBottom = y >= trueEndY - 2;
               if (anchored && !((i === 0 && mid < H / 2) || (atTrueBottom && mid >= H / 2))) continue;
               if (!anchored) floatingBars.add(pin);
@@ -1068,11 +1130,13 @@ const SOURCE = String.raw`(() => {
   // Headings: level skips, rhythm, stragglers; polish details -------------------------------------
   let skipped = 0, rhythm = 0, stragglers = 0, prevLevel = 0;
   const headEx = [];
-  for (const h of visible.filter((el) => /^H[1-6]$/.test(el.tagName))) {
+  // The levels are for who listens to the page: a heading hidden from sight alone is one of them.
+  const heard = (el) => rects.has(el) || (unseen.has(el) && !el.closest("[aria-hidden=true]"));
+  for (const h of all.slice(0, MAX).filter((el) => /^H[1-6]$/.test(el.tagName) && heard(el))) {
     const lvl = Number(h.tagName[1]);
     if (prevLevel && lvl > prevLevel + 1) { skipped++; ex2(headEx, at(h) + " skipped H" + prevLevel + "→H" + lvl); }
     prevLevel = lvl;
-    if (lvl <= 3) {
+    if (lvl <= 3 && rects.has(h)) {
       const prevEl = h.previousElementSibling, nextEl = h.nextElementSibling, hr = rects.get(h);
       if (prevEl && nextEl && rects.has(prevEl) && rects.has(nextEl)) {
         const above = hr.top - rects.get(prevEl).bottom, below = rects.get(nextEl).top - hr.bottom;
@@ -1119,7 +1183,7 @@ const SOURCE = String.raw`(() => {
     if (t.length >= 24 && words(t).length >= 4 && !COMPARE.test(t) && !el.closest("nav,header,footer,table,[role=grid],[role=navigation],button,a,option,select,code,pre,[aria-hidden=true]")) { const k = t.toLowerCase(), prev = reps.get(k); if (!prev) reps.set(k, [el]); else if (!prev.some((q) => q.contains(el) || el.contains(q))) prev.push(el); }
     if (t.length <= 80 && EMPTY.test(t)) {
       const box = el.closest("section,article,[role=region],[role=tabpanel],dialog,aside") || (el.parentElement && el.parentElement.parentElement);
-      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && clip(q.innerText, 4)).length : 0;
+      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && !q.closest("[aria-hidden=true]") && clip(q.innerText, 4)).length : 0;
       if (rows) { emptyLies++; ex(emptyEx, desc(el) + " beside " + rows + " items"); }
     }
     if (/blur\(/.test(st(el).filter) && st(el).backgroundImage !== "none" && rects.get(el).width >= 80) { blurFill++; ex(mediaEx, "blurred backdrop " + desc(el)); }
@@ -1149,12 +1213,14 @@ const SOURCE = String.raw`(() => {
   });
   for (const [k, els] of repeated) ex(repEx, els.length + "x " + JSON.stringify(k.slice(0, 50)));
   // Label columns: rows of label + value whose columns line up (2+ rows), with a wide gap between.
+  // The entries of a menu, with their counts or keys at the far edge, are none.
+  const MENU = "nav,[role=navigation],[role=menu],[role=listbox]", CTRL = "input,select,textarea,button,[role=button],[role=switch],kbd";
   const gapCands = [], gapCols = new Map();
   for (const row of visible) {
     const kids = Array.from(row.children).filter((c) => rects.has(c));
     if (kids.length !== 2 || !(row.tagName === "TR" || /flex|grid/.test(st(row).display))) continue;
     const a = kids[0], b = kids[1], ra = rects.get(a), rb = rects.get(b), lt = clip(a.innerText, 40);
-    if (!lt || lt.length > 32 || directText(row) || a.getAttribute("aria-hidden") === "true" || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
+    if (!lt || lt.length > 32 || directText(row) || a.getAttribute("aria-hidden") === "true" || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.matches(CTRL) || b.querySelector(CTRL) || row.closest(MENU)) continue;
     const rg = document.createRange(); rg.selectNodeContents(a);
     const key = Math.round(ra.left) + ":" + Math.round(rb.left);
     gapCands.push({ gap: Math.round(rb.left - rg.getBoundingClientRect().right), w: rects.get(row).width, lt, key }); bump(gapCols, key);
@@ -1206,12 +1272,13 @@ const SOURCE = String.raw`(() => {
   if (mAnim.length) {
     const cov = new Set();
     const stops = (z) => z && (z.animationName === "none" || z.animation === "none" || z.animationPlayState === "paused" || /^0(?:\.0+)?m?s$/.test((z.animationDuration || "").trim()));
-    const scanRM = (rules, hit) => {
+    const scanRM = (rules, hit, outer = []) => {
       if (!rules) return;
       for (const u of Array.from(rules)) {
+        const sels = selsOf(u, outer);
         const rm = hit || /prefers-reduced-motion\s*:\s*reduce/i.test(u.conditionText || (u.media && u.media.mediaText) || "");
-        if (rm && u.selectorText && stops(u.style)) for (const el of mAnim) { try { if (el.matches(u.selectorText)) cov.add(el); } catch {} }
-        if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm);
+        if (rm && sels.length && stops(u.style)) for (const el of mAnim) { try { if (el.matches(sels.join())) cov.add(el); } catch {} }
+        if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm, sels);
       }
     };
     try { for (const sh of Array.from(document.styleSheets || [])) { try { scanRM(sh.cssRules, false); } catch { rmUnk = true; } } } catch { rmUnk = true; }
@@ -1286,16 +1353,23 @@ const SOURCE = String.raw`(() => {
   }
   // Headings: a last line holding one short word (widow), or a heading with nothing after it.
   let widows = 0, orphanHeads = 0; const headBreakEx = [];
+  const isBox = (el) => el === qMain || el === document.body || shapeEls.has(el) || el.matches("section,article,aside,li,td,figure,details");
   for (const h of visible.filter((el) => /^H[1-4]$/.test(el.tagName))) {
     const rg = document.createRange(); rg.selectNodeContents(h);
     const lines = new Map(); for (const q of Array.from(rg.getClientRects())) { if (q.width < 1) continue; const k = Math.round(q.top / 4); lines.set(k, (lines.get(k) || 0) + q.width); }
     const ws = Array.from(lines.values());
     if (ws.length >= 2 && words(h.innerText).length >= 4 && ws[ws.length - 1] < 0.2 * Math.max(...ws)) { widows++; if (headBreakEx.length < 3) headBreakEx.push("widow in " + desc(h)); }
-    let next = h.nextElementSibling; while (next && !rects.has(next)) next = next.nextElementSibling;
-    if (!next && h.parentElement && h.parentElement !== qMain && /^H[2-4]$/.test(h.tagName)) {
-      const after = Array.from(h.parentElement.children).filter((c) => c !== h && rects.has(c) && rects.get(c).top >= rects.get(h).bottom - 1);
-      if (!after.length && clip(h.parentElement.innerText, 400).length <= clip(h.innerText, 400).length + 2) { orphanHeads++; if (headBreakEx.length < 3) headBreakEx.push("nothing after " + desc(h)); }
+    if (h.tagName === "H1") continue;
+    // What it names can follow the row or stand beside the column it is in. It is alone in a box that
+    // holds nothing else, or in the last row of the page.
+    let row = h, next;
+    for (;;) {
+      next = row.nextElementSibling; while (next && !rects.has(next)) next = next.nextElementSibling;
+      if (next || !row.parentElement || isBox(row.parentElement)) break;
+      row = row.parentElement;
     }
+    const box = row.parentElement;
+    if (!next && box && (box === qMain ? row !== h : !Array.from(box.querySelectorAll("*")).some((c) => rects.has(c) && !c.contains(h) && !h.contains(c)))) { orphanHeads++; if (headBreakEx.length < 3) headBreakEx.push("nothing after " + desc(h)); }
   }
   // Focus order in the DOM: positive tabindex, and focusables a container reorders visually.
   const posTab = mine("[tabindex]").filter((el) => Number(el.getAttribute("tabindex")) > 0).length;
@@ -1409,7 +1483,7 @@ const SOURCE = String.raw`(() => {
   const claimEmpty = [], claimCounts = [];
   for (const el of visible) { const t = directText(el); if (!t || t.length > 80) continue; if (EMPTY.test(t) && claimEmpty.length < 6) claimEmpty.push(clip(t, 80)); const m = t.match(/\b(\d[\d,]*)\s+(comparisons?|libraries|components?|parts?|kits?|sites?|teardowns?|items?|results?|previews?|patterns?)\b/i); if (m && claimCounts.length < 12) claimCounts.push([Number(m[1].replace(/,/g, "")), m[2].toLowerCase()]); }
   const claimItems = qMain.querySelectorAll("li,tbody tr,article,[role=listitem],[role=row]").length;
-  pseudoOff.remove();
+  pseudoOff.remove(); showAll.remove(); for (const el of skippedEls) el.removeAttribute(SHOW);
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
     v: VERSION, shareUnit:"permille", url: cleanUrl, title: document.title.slice(0, 80),

@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/langfuse/column-menu.json",
+  "registryUrl": "https://kesai.dev/r/langfuse/column-menu.json",
   "registryPath": "r/langfuse/column-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/column-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/langfuse/column-menu.json",
   "files": [
     "components/langfuse-ui.tsx",
     "components/langfuse-column-menu.tsx",

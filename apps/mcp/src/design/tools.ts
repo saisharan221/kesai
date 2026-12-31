@@ -17,7 +17,7 @@ import { resolvePattern, type ScreenPattern } from "@cc/core/sites";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import type { ReferenceRecord, SitesProvider } from "../sites.ts";
+import { hasTeardownPage, type ReferenceRecord, type SitesProvider } from "../sites.ts";
 import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import {
   type CheckInput,
@@ -52,7 +52,7 @@ export const DEFAULT_UPLOAD_URL = "https://mcp.kesai.dev/design/audits";
 
 /** Connect-time instruction line for UI work (covers find_references too). */
 export const DESIGN_INSTRUCTIONS =
-  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens, commit to bold specs + real components, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
+  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens (and any parts of them you can install), commit to bold specs, build with real parts before writing your own, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
 
 /**
  * Resolve a curated landing-section slug from a `references` entry: accepts `<slug>`,
@@ -125,7 +125,9 @@ export async function resolveReferences(
       resolved.push({
         id: `${hit.site.slug}/${hit.screen.slug}`,
         name: `${hit.site.name} ${hit.screen.title}`,
-        url: `${base}/sites/${encodeURIComponent(hit.site.slug)}`,
+        url: hasTeardownPage(hit)
+          ? `${base}/sites/${encodeURIComponent(hit.site.slug)}`
+          : hit.screen.sourceUrl,
         specs,
       });
       continue;

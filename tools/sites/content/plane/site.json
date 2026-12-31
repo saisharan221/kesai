@@ -16,11 +16,11 @@
     "description": "Fictional seed (selfhost/plane/seed/seed.py): the made-up Fernhill Labs workspace, three projects, six people at fernhill.example.com with initial avatars, 23 work items, three cycles, four modules, two comments. No real companies, people or logos.",
     "fictional": true
   },
-  "position": 40,
+  "position": 42,
   "logo": {
     "source": "https://plane.so/favicon/apple-touch-icon.png"
   },
-  "hero": "work-items/state-select",
+  "hero": "board/kanban-board",
   "archived": false,
   "builtWith": [
     {

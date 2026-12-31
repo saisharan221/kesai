@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "command"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/space-switcher.json",
+  "registryUrl": "https://kesai.dev/r/docmost/space-switcher.json",
   "registryPath": "r/docmost/space-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/space-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/space-switcher.json",
   "files": [
     "components/docmost-space-switcher.tsx",
     "tests/docmost-space-switcher.kesai.spec.ts"

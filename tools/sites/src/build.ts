@@ -27,6 +27,7 @@ import {
 import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
 import {
+  type CropMargin,
   imageFile,
   logoFile,
   type Part,
@@ -65,22 +66,32 @@ export function imageKey(site: string, screen: string, variant: string, hash: st
 /** Widest crop stored; cards and the inspector show crops at up to ~600 CSS px (2× density). */
 export const CROP_MAX_WIDTH = 1400;
 
-/** The part plus a thin margin of its own background. */
 /**
  * The crop for a part box. `margin` px of the surface it sits on, not its neighbours (fragments
  * of nearby UI read as broken). A part captured with `pad: 0` is cropped to its box exactly: it
- * sits flush against other UI (a docked panel), so any margin is a neighbour's pixels.
+ * sits flush against other UI (a docked panel) or floats over it, so any margin is a neighbour's
+ * pixels.
  */
-export function cropRect(box: PartBox, width: number, height: number, margin = 10) {
+export function cropRect(box: PartBox, width: number, height: number, margin: CropMargin = 10) {
   const rect = boxToPixels(box, width, height);
-  const left = Math.max(0, rect.left - margin);
-  const top = Math.max(0, rect.top - margin);
+  const m = growMargin(margin, 0);
+  const left = Math.max(0, rect.left - m.left);
+  const top = Math.max(0, rect.top - m.top);
   return {
     left,
     top,
-    width: Math.min(width - left, rect.width + margin * 2 + (rect.left - left - margin)),
-    height: Math.min(height - top, rect.height + margin * 2 + (rect.top - top - margin)),
+    width: Math.min(width, rect.left + rect.width + m.right) - left,
+    height: Math.min(height, rect.top + rect.height + m.bottom) - top,
   };
+}
+
+/** A margin per side, with `by` px more on each. */
+export function growMargin(margin: CropMargin, by: number) {
+  const m =
+    typeof margin === "number"
+      ? { top: margin, right: margin, bottom: margin, left: margin }
+      : margin;
+  return { top: m.top + by, right: m.right + by, bottom: m.bottom + by, left: m.left + by };
 }
 
 /** The most common colour on the crop's outer edge (by coarse bucket), as #rrggbb. */
@@ -117,10 +128,11 @@ export async function edgeTone(image: Sharp): Promise<string> {
   return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`;
 }
 
-/** Build margin for a part: none when it was captured flush (`pad: 0`). */
-export const cropMargin = (part: { pad: number }) => (part.pad === 0 ? 0 : 10);
+/** Build margin for a part: its own, else none when it was captured flush (`pad: 0`). */
+export const cropMargin = (part: { pad: number; margin?: CropMargin }): CropMargin =>
+  part.margin ?? (part.pad === 0 ? 0 : 10);
 
-async function cropOne(file: Buffer, box: PartBox, margin = 10) {
+async function cropOne(file: Buffer, box: PartBox, margin: CropMargin = 10) {
   const meta = await sharp(file).metadata();
   const rect = cropRect(box, meta.width ?? 1, meta.height ?? 1, margin);
   const cut = sharp(file).extract(rect);

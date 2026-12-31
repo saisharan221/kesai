@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "dropdown-menu"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/survey-actions.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/survey-actions.json",
   "registryPath": "r/formbricks/survey-actions.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/survey-actions.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/survey-actions.json",
   "files": [
     "components/formbricks-survey-actions.tsx",
     "tests/survey-actions.kesai.spec.ts"

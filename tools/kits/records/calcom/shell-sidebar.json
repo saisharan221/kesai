@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "sidebar"
   },
-  "registryUrl": "http://localhost:3421/r/calcom/shell-sidebar.json",
+  "registryUrl": "https://kesai.dev/r/calcom/shell-sidebar.json",
   "registryPath": "r/calcom/shell-sidebar.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/shell-sidebar.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/calcom/shell-sidebar.json",
   "files": [
     "components/calcom-shell-sidebar.tsx",
     "tests/shell-sidebar.kesai.spec.ts"

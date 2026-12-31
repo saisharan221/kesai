@@ -56,7 +56,7 @@ export function TypeList({
           {/* A label, not a heading: the sidebar comes before the page's h1 in the DOM. */}
           <p
             id={`nav-${mode}-${group.id}`}
-            className="mb-1 px-2.5 text-2xs font-medium text-fg-subtle"
+            className="mb-1 px-2.5 text-meta font-medium text-fg-subtle"
           >
             {group.label}
           </p>
@@ -75,7 +75,7 @@ export function TypeList({
                     {mode === "components" && (
                       <span
                         className={cn(
-                          "font-mono text-2xs tabular-nums",
+                          "font-mono text-meta tabular-nums",
                           on ? "text-fg-muted" : "text-fg-subtle",
                         )}
                       >
@@ -110,6 +110,7 @@ function FilterRow({
       <Link
         to="/libraries"
         search={(prev: Record<string, unknown>) => ({ ...prev, ...search })}
+        activeOptions={{ exact: true }}
         replace
         resetScroll={false}
         aria-current={on ? "true" : undefined}
@@ -119,7 +120,7 @@ function FilterRow({
         {count !== undefined && (
           <span
             className={cn(
-              "font-mono text-2xs tabular-nums",
+              "font-mono text-meta tabular-nums",
               on ? "text-fg-muted" : "text-fg-subtle",
             )}
           >
@@ -134,7 +135,7 @@ function FilterRow({
 function FilterGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div className="mt-5 first:mt-1">
-      <p id={id} className="mb-1 px-2.5 text-2xs font-medium text-fg-subtle">
+      <p id={id} className="mb-1 px-2.5 text-meta font-medium text-fg-subtle">
         {label}
       </p>
       <ul aria-labelledby={id}>{children}</ul>

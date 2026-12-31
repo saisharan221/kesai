@@ -26,7 +26,7 @@ const spec = part({
   route: await pagePath("Opening checklist"),
   ready: `${TREE} [role=treeitem]`,
   selector: TREE,
-  pad: 8,
+  pad: 0,
   open: expand,
   adapter: { item: `${TREE} [role=treeitem]` },
   states: [

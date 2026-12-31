@@ -20,6 +20,7 @@
   "logo": {
     "source": "https://www.appsmith.com/apple-touch-icon.png"
   },
+  "hero": "workspace/app-cards",
   "archived": false,
   "builtWith": [
     {
@@ -566,8 +567,8 @@
           "summary": "A command box that offers navigating the project or creating something new.",
           "type": "command-menu",
           "selector": "[data-testid=t--global-search-modal]",
-          "pad": 12,
-          "box": { "x": 0.3181, "y": 0.1644, "w": 0.3639, "h": 0.2644 },
+          "pad": 0,
+          "box": { "x": 0.3264, "y": 0.1778, "w": 0.3472, "h": 0.2378 },
           "builtWith": null,
           "notes": "Opens with the command or control key plus K.",
           "status": "draft",
@@ -592,7 +593,7 @@
                 "light"
               ],
               "note": "\"table\" typed: matching entities are listed",
-              "box": { "x": 0.3181, "y": 0.1644, "w": 0.3639, "h": 0.1844 }
+              "box": { "x": 0.3264, "y": 0.1778, "w": 0.3472, "h": 0.1578 }
             }
           ],
           "a11y": {
@@ -770,7 +771,7 @@
               "variants": [
                 "light"
               ],
-              "note": "Pointer on Response"
+              "note": "Pointer on Response: only the cursor changes"
             }
           ],
           "a11y": {
@@ -878,8 +879,9 @@
           "summary": "A searchable list of datasources and quick actions to start a query from.",
           "type": "combobox",
           "selector": "[data-testid=t--ide-add-pane] > div > div:last-child",
-          "pad": 12,
-          "box": { "x": 0.3972, "y": 0.17, "w": 0.4167, "h": 0.2856 },
+          "pad": 0,
+          "margin": 12,
+          "box": { "x": 0.4056, "y": 0.1833, "w": 0.4, "h": 0.2589 },
           "builtWith": null,
           "notes": "Replaces the editor in a new tab until a source is chosen.",
           "status": "draft",
@@ -1012,8 +1014,8 @@
           "summary": "Invite by email and role, see members, copy the app URL or make the app public.",
           "type": "dialog",
           "selector": ".ads-v2-modal__content",
-          "pad": 12,
-          "box": { "x": 0.2694, "y": 0.2151, "w": 0.4611, "h": 0.4556 },
+          "pad": 0,
+          "box": { "x": 0.2778, "y": 0.2284, "w": 0.4444, "h": 0.4289 },
           "builtWith": null,
           "notes": "Two tabs: Invite and Embed.",
           "status": "draft",

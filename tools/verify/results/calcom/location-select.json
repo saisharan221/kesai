@@ -61,7 +61,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.89
+        "score": 0.87
       },
       {
         "state": "hover",
@@ -176,7 +176,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:29:40.421Z",
+  "checkedAt": "2026-12-29T20:38:52.473Z",
   "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
   "renders": [
     {
@@ -265,14 +265,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:29:59.978Z"
+    "checkedAt": "2026-12-29T20:39:12.091Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3441/demo/?part=calcom/location-select",
-      "checkedAt": "2026-12-07T04:29:40.421Z",
+      "url": "http://localhost:3421/demo/?part=calcom/location-select",
+      "checkedAt": "2026-12-29T20:38:52.473Z",
       "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
       "behaviour": {
         "passed": 8,
@@ -326,9 +326,11 @@
               "runs": [
                 "somewhereElse"
               ],
-              "urlBefore": "http://localhost:3441/demo/?part=calcom/location-select",
-              "urlAfter": "http://localhost:3441/demo/?part=calcom/location-select",
-              "pageChanged": true
+              "urlBefore": "http://localhost:3421/demo/?part=calcom/location-select",
+              "urlAfter": "http://localhost:3421/demo/?part=calcom/location-select",
+              "pageChanged": true,
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -369,7 +371,7 @@
             "variant": "light",
             "score": 99,
             "structure": 0.994,
-            "colour": 0.998,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -407,9 +409,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 89,
-            "structure": 0.94,
-            "colour": 0.989,
+            "score": 87,
+            "structure": 0.927,
+            "colour": 0.988,
             "reached": true,
             "size": 0.964,
             "sizes": {
@@ -428,7 +430,7 @@
             "state": "hover",
             "variant": "light",
             "score": 97,
-            "structure": 0.986,
+            "structure": 0.985,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -448,7 +450,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 99,
-            "structure": 0.997,
+            "structure": 0.995,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -468,7 +470,7 @@
             "state": "focus",
             "variant": "light",
             "score": 98,
-            "structure": 0.99,
+            "structure": 0.991,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -488,8 +490,8 @@
             "state": "focus",
             "variant": "dark",
             "score": 99,
-            "structure": 0.996,
-            "colour": 0.999,
+            "structure": 0.997,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -529,14 +531,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T04:29:59.951Z"
+        "checkedAt": "2026-12-29T20:39:12.070Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T04:29:59.978Z",
+      "checkedAt": "2026-12-29T20:39:12.091Z",
       "behaviour": {
         "passed": 7,
         "total": 8,

@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "table"
   },
-  "registryUrl": "http://localhost:3421/r/twenty/record-table.json",
+  "registryUrl": "https://kesai.dev/r/twenty/record-table.json",
   "registryPath": "r/twenty/record-table.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/record-table.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/twenty/record-table.json",
   "files": [
     "components/twenty-record-table.tsx",
     "components/twenty-record-table-data.ts",

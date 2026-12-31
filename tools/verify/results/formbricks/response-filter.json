@@ -51,7 +51,7 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.91
+        "score": 0.92
       },
       {
         "state": "focus",
@@ -60,7 +60,7 @@
       }
     ],
     "size": {
-      "score": 1,
+      "score": 0.999,
       "perState": [
         {
           "state": "default",
@@ -103,7 +103,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:46:55.818Z",
+  "checkedAt": "2026-12-29T20:49:11.616Z",
   "kitHash": "kh1:sha256:c861cedb781131915a143627ffd550c33e3f187da807e23ecdc37367d126aa39",
   "renders": [
     {
@@ -167,14 +167,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T10:46:59.265Z"
+    "checkedAt": "2026-12-29T20:49:15.138Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4090/demo/?part=formbricks/response-filter",
-      "checkedAt": "2026-12-07T10:46:55.818Z",
+      "url": "http://localhost:3421/demo/?part=formbricks/response-filter",
+      "checkedAt": "2026-12-29T20:49:11.616Z",
       "kitHash": "kh1:sha256:c861cedb781131915a143627ffd550c33e3f187da807e23ecdc37367d126aa39",
       "behaviour": {
         "passed": 7,
@@ -265,9 +265,9 @@
             "variant": "light",
             "score": 89,
             "structure": 0.93,
-            "colour": 0.996,
+            "colour": 0.995,
             "reached": true,
-            "size": 1,
+            "size": 0.999,
             "sizes": {
               "kit": {
                 "w": 208,
@@ -283,11 +283,11 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 91,
-            "structure": 0.941,
+            "score": 92,
+            "structure": 0.952,
             "colour": 0.996,
             "reached": true,
-            "size": 1,
+            "size": 0.999,
             "sizes": {
               "kit": {
                 "w": 208,
@@ -305,9 +305,9 @@
             "variant": "light",
             "score": 89,
             "structure": 0.931,
-            "colour": 0.996,
+            "colour": 0.995,
             "reached": true,
-            "size": 1,
+            "size": 0.999,
             "sizes": {
               "kit": {
                 "w": 208,
@@ -322,7 +322,7 @@
           }
         ],
         "missing": [],
-        "size": 1
+        "size": 0.999
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -347,14 +347,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T10:46:59.244Z"
+        "checkedAt": "2026-12-29T20:49:15.118Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/formbricks/site.json",
-      "checkedAt": "2026-12-07T10:46:59.265Z",
+      "checkedAt": "2026-12-29T20:49:15.138Z",
       "behaviour": {
         "passed": 6,
         "total": 7,

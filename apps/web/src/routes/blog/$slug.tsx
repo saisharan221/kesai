@@ -12,6 +12,7 @@ import {
   resolvePostAuthors,
 } from "../../components/BlogCards.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { Unbroken } from "../../components/Unbroken.tsx";
 import { fetchBlogPost } from "../../lib/blog.functions.ts";
 import { blogImageSrcSet, blogImageUrl, formatBlogDate, wasUpdated } from "../../lib/blog.ts";
 import { blogPostingJsonLd, breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -168,25 +169,19 @@ function Article({ post }: { post: BlogPostDetail }) {
           current={post.title}
         />
         <CategoryPills categories={post.categories} max={3} className="mt-10" />
-        <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-fg">
-          {post.title}
+        <h1 className="section-title mt-4 text-fg">
+          <Unbroken>{post.title}</Unbroken>
         </h1>
         {post.excerpt && (
           <p className="mt-5 text-lg leading-relaxed text-fg-muted sm:text-xl sm:leading-relaxed">
             {post.excerpt}
           </p>
         )}
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line/60 py-4">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line/60 py-4">
           <PostMeta post={post} avatar={28} />
           {updated && (
             <span className="text-meta text-fg-subtle">
-              <span aria-hidden="true" className="mr-2 max-sm:hidden">
-                ·
-              </span>
-              Updated{" "}
-              <time dateTime={post.updatedAt} className="tabular-nums">
-                {updated}
-              </time>
+              Updated <time dateTime={post.updatedAt}>{updated}</time>
             </span>
           )}
         </div>
@@ -219,7 +214,7 @@ function Article({ post }: { post: BlogPostDetail }) {
           {post.tags.slice(0, 12).map((t) => (
             <li
               key={t.slug}
-              className="inline-flex h-7 items-center rounded-full bg-surface px-3 text-meta text-fg-muted"
+              className="inline-flex h-7 items-center rounded-full bg-surface-2 px-3 text-meta text-fg-muted"
             >
               #{t.name}
             </li>
@@ -240,27 +235,17 @@ function Article({ post }: { post: BlogPostDetail }) {
 function ConversionCard() {
   return (
     <aside className="frame mt-16 max-w-3xl">
-      <div className="relative overflow-hidden rounded-stage bg-surface p-7 shadow-tile sm:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -bottom-28 size-72 rounded-full opacity-70 blur-3xl"
-          style={{ background: "color-mix(in oklab, var(--accent) 24%, transparent)" }}
-        />
-        <div className="relative">
-          <p className="meta-label">{site.SITE_NAME}</p>
-          <p className="mt-2 max-w-xl text-xl leading-snug font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
-            Compare UI components side by side — or query them from your coding agent.
-          </p>
-          <div className={cn(buttonRow, "mt-7")}>
-            <Link to="/compare" className={button("primary", "lg")}>
-              Compare components
-              <Icon name="arrowRight" size={16} />
-            </Link>
-            <Link to="/" hash="mcp" className={button("secondary", "lg")}>
-              <Icon name="terminal" size={16} />
-              Connect MCP
-            </Link>
-          </div>
+      <div className="rounded-stage bg-surface p-7 shadow-tile sm:p-10">
+        <p className="max-w-md text-xl leading-snug font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
+          Give your coding agent real product UI to build with.
+        </p>
+        <div className={cn(buttonRow, "mt-7")}>
+          <Link to="/" hash="mcp" className={button("primary", "lg")}>
+            Connect
+          </Link>
+          <Link to="/design" className={button("secondary", "lg")}>
+            How it works
+          </Link>
         </div>
       </div>
     </aside>

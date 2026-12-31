@@ -2,7 +2,13 @@
 // (partPrompt), where it lives in the source as label/value rows (SourceRows), how it behaves
 // (Behaviour), and the closest installable match (MatchSection). The page lays them out under one
 // heading each; nothing here carries its own section heading.
-import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
+import {
+  acquire,
+  type CompareEntry,
+  midSentence,
+  releaseSlot,
+  THUMB_CAPTURE_WIDTH,
+} from "@cc/core";
 import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
@@ -56,7 +62,7 @@ export function Claim({ claim }: { claim: BuiltWithClaim }) {
           href={claim.url}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex min-h-6 pointer-coarse:min-h-11 min-w-0 items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
+          className="inline-flex min-h-6 touch:min-h-11 min-w-0 items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
         >
           {name}
           <Icon name="arrowUpRight" size={12} className="shrink-0 self-center text-fg-muted" />
@@ -117,7 +123,7 @@ export function DisclosureRow({
       <dt className={ROW_LABEL}>{label}</dt>
       <dd className="min-w-0 text-ui text-fg">
         <details className="group/row" open={defaultOpen}>
-          <summary className="-mx-3 flex min-h-8 w-[calc(100%+1.5rem)] max-w-xl cursor-pointer list-none items-center justify-between gap-4 rounded-item px-3 transition-colors hover:bg-surface pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden">
+          <summary className="-mx-3 flex min-h-8 w-[calc(100%+1.5rem)] max-w-xl cursor-pointer list-none items-center justify-between gap-4 rounded-item px-3 transition-colors hover:bg-surface touch:min-h-11 [&::-webkit-details-marker]:hidden">
             <span className="min-w-0">{summary}</span>
             <Icon
               name="chevronDown"
@@ -133,7 +139,7 @@ export function DisclosureRow({
 }
 
 const linkClass =
-  "inline-flex min-h-6 pointer-coarse:min-h-11 max-w-full items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg";
+  "inline-flex min-h-6 touch:min-h-11 max-w-full items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg";
 
 /** The first sentence: the one line that says what the part is. The rest goes into the prompt. */
 function firstSentence(text: string): string {
@@ -759,7 +765,7 @@ function Install({ entry: e }: { entry: CompareEntry }) {
         <Link
           to="/c/$lib/$"
           params={{ lib: e.lib, _splat: e.item }}
-          className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+          className="inline-flex min-h-6 touch:min-h-11 items-center font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
         >
           {e.library} {e.title.toLowerCase()}
         </Link>
@@ -792,7 +798,7 @@ export function MatchSection({ siteName, part }: { siteName: string; part: PartV
     part.matches[0] ??
     null;
   const graded = picked ? gradeOf(t, picked.id) : null;
-  const typeLower = part.typeLabel.toLowerCase();
+  const typeLower = midSentence(part.typeLabel);
 
   if (!picked) {
     return (

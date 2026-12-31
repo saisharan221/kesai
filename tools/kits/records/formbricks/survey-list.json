@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "table"
   },
-  "registryUrl": "http://localhost:3421/r/formbricks/survey-list.json",
+  "registryUrl": "https://kesai.dev/r/formbricks/survey-list.json",
   "registryPath": "r/formbricks/survey-list.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/survey-list.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/formbricks/survey-list.json",
   "files": [
     "components/formbricks-survey-list.tsx",
     "tests/survey-list.kesai.spec.ts"

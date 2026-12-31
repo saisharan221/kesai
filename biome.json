@@ -15,7 +15,9 @@
       "!**/routeTree.gen.ts",
       "!**/drizzle",
       "!apps/web/public/media/design/builds",
+      "!tools/design/eval/runs",
       "!tools/kits/records",
+      "!tools/kits-demo/src/components/ui",
       "!skills/**/SKILL.md",
       "!apps/web/src/content/mcp-tools.json",
       "!packages/core/src/sections-data.ts"

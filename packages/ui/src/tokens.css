@@ -13,15 +13,15 @@
   /* Base: near-black with the faintest blue, never flat black */
   --bg: oklch(0.142 0.005 268);
   --bg-raised: oklch(0.168 0.006 268);
-  --surface: oklch(0.192 0.007 268); /* cards, tiles, chips */
-  --surface-2: oklch(0.232 0.009 268); /* hover, inputs, secondary buttons */
+  --surface: oklch(0.192 0.007 268); /* cards, tiles */
+  --surface-2: oklch(0.232 0.009 268); /* hover, inputs, chips, secondary buttons */
   --surface-3: oklch(0.285 0.011 268); /* pressed, selected */
   --stage: oklch(0.122 0.005 268); /* behind previews */
 
   /* Text */
   --fg: oklch(0.97 0.004 268);
   --fg-muted: oklch(0.77 0.01 268);
-  --fg-subtle: oklch(0.645 0.012 268); /* ≥ 4.5:1 on --surface */
+  --fg-subtle: oklch(0.685 0.012 268); /* APCA Lc 45 on --surface-2 */
   --fg-inverse: oklch(0.16 0.006 268);
 
   /* Lines are opaque and deliberate: a rule is either clearly there or not there at all. */
@@ -87,6 +87,10 @@
   --sky-b: oklch(0.8 0.1 290);
   --sky-c: oklch(0.88 0.08 220);
   --sky-deep: oklch(0.93 0.03 262);
+  --ok: oklch(0.5 0.12 155);
+  --warn: oklch(0.52 0.12 60);
+  --danger: oklch(0.52 0.19 27);
+  --star: oklch(0.63 0.13 66);
   --primary: oklch(0.2 0.01 268);
   --primary-fg: oklch(0.98 0.003 260);
   --shadow-tile: 0 0 0 1px var(--line), 0 1px 2px oklch(0.2 0.01 268 / 5%);
@@ -107,16 +111,23 @@
 :root {
   --frame-x: 1.25rem;
   --frame-w: min(100% - var(--frame-x) * 2, 76rem);
-  --header-h: 4rem;
+  --header-h: 3.5rem;
 }
 
 @media (min-width: 64rem) {
   :root {
     --frame-x: 2.5rem;
+    --header-h: 4rem;
   }
 }
 
 @custom-variant dark (&:where(:root:not([data-theme="light"]) *));
+/* Where a finger has to hit it: a touch screen, or a window no wider than one. 44px there. */
+@custom-variant touch {
+  @media (pointer: coarse), (width <= 48rem) {
+    @slot;
+  }
+}
 
 @theme inline {
   --color-bg: var(--bg);
@@ -159,7 +170,9 @@
 
 @theme {
   /* Manrope / Geist Mono are used when the app loads them; system fonts otherwise. */
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Manrope Variable", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
 
   /* Type scale: Tailwind's xs/sm/base/lg… plus the four UI roles used most. Keep TYPE_SCALE_PX in tokens.ts in sync. */
@@ -253,18 +266,39 @@
     box-shadow: var(--shadow-tile);
   }
 
-  /* Frosted surface for floating UI (tray, pills over imagery). */
-  .glass {
-    background: color-mix(in oklab, var(--surface-2) 78%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: var(--shadow-lift);
+  /* A bar that is pinned while the page passes under it. Only a breath of that shows through: any
+     more, and the bar takes on its colours. */
+  .pinned {
+    background: color-mix(in oklab, var(--bg) 94%, transparent);
+    backdrop-filter: blur(24px);
   }
 
+  /* A control that stays small on a touch screen: a finger has 44px to hit it all the same. (Its
+     ::after may be a tooltip.) */
+  .tap {
+    position: relative;
+  }
+  @media (pointer: coarse), (width <= 48rem) {
+    .tap::before {
+      position: absolute;
+      inset: min(0px, (100% - 2.75rem) / 2);
+      content: "";
+    }
+  }
+
+  /* A page's heading: one under the site's header, and one in the catalogue, where the list under
+     it is what somebody came for. */
   .section-title {
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
-    line-height: 1;
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+    line-height: 1.04;
     font-weight: 500;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.043em;
+  }
+  .list-title {
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
 }
 
@@ -296,6 +330,13 @@
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* An iPhone zooms the page into a field with smaller text than this, and leaves it zoomed. */
+@media (pointer: coarse) {
+  :is(input, select, textarea) {
+    font-size: 1rem;
   }
 }
 
@@ -342,8 +383,21 @@
     opacity: 0;
   }
 }
+/* A tap leaves a control hovered, and its tooltip standing over what it just changed. */
+@media (hover: none) {
+  [data-tip]:hover:not(:focus-visible)::after {
+    display: none;
+  }
+}
+/* A window as narrow as a phone has no room for one. */
+@media (width <= 48rem) {
+  [data-tip]:is(:hover, :focus-visible)::after {
+    display: none;
+  }
+}
 /* `.tips-below` on a container: its tooltips open under the controls (a sticky bar at the top).
-   `.tip-end` on a control at a right edge: the tooltip aligns to its right side. */
+   `.tip-start` and `.tip-end` on a control at a left or right edge: the tooltip lines up with that
+   side of it, so neither the window nor the sidebar cuts it off. */
 .tips-below [data-tip]::after {
   top: calc(100% + 8px);
   bottom: auto;
@@ -353,14 +407,21 @@
 .tips-below [data-tip]:focus-visible::after {
   translate: -50% 0;
 }
+[data-tip].tip-start::after {
+  left: 0;
+  translate: 0 4px;
+}
 [data-tip].tip-end::after {
   left: auto;
   right: 0;
   translate: 0 4px;
 }
+.tips-below [data-tip].tip-start::after,
 .tips-below [data-tip].tip-end::after {
   translate: 0 -4px;
 }
+[data-tip].tip-start:hover::after,
+[data-tip].tip-start:focus-visible::after,
 [data-tip].tip-end:hover::after,
 [data-tip].tip-end:focus-visible::after {
   translate: 0 0;

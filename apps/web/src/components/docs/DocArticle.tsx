@@ -2,6 +2,7 @@ import { button, Icon } from "@cc/ui";
 import { type DocSegment, slugify, splitFences } from "../../content/docs.ts";
 import { renderMarkdown } from "../../lib/markdown.ts";
 import { copyText } from "../../lib/store.ts";
+import { snippetEvent, track } from "../../lib/track.ts";
 
 export function CodeBlock({ lang, code }: { lang: string; code: string }) {
   return (
@@ -11,7 +12,11 @@ export function CodeBlock({ lang, code }: { lang: string; code: string }) {
         <button
           type="button"
           className={button("ghost", "sm")}
-          onClick={() => copyText(code, "Copied")}
+          onClick={() => {
+            copyText(code, "Copied");
+            const event = snippetEvent(code);
+            if (event) track(event, { placement: "docs" });
+          }}
           aria-label={`Copy ${lang} snippet`}
         >
           <Icon name="copy" size={14} />

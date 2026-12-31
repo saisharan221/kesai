@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/triggerdev/project-switcher.json",
+  "registryUrl": "https://kesai.dev/r/triggerdev/project-switcher.json",
   "registryPath": "r/triggerdev/project-switcher.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/project-switcher.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/triggerdev/project-switcher.json",
   "files": [
     "components/triggerdev-project-switcher-icons.tsx",
     "components/triggerdev-project-switcher.tsx",

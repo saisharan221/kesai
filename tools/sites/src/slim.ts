@@ -22,8 +22,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { cropMargin, cropRect, edgeTone } from "./build.ts";
-import { loadSites, stateImageFile } from "./content.ts";
+import { cropMargin, cropRect, edgeTone, growMargin } from "./build.ts";
+import { type CropMargin, loadSites, stateImageFile } from "./content.ts";
 import { CONTENT_DIR, onlyList } from "./paths.ts";
 
 /** Kept around the build's crop, in image px, so a margin change doesn't cut into the part. */
@@ -66,7 +66,7 @@ async function outsideIsFlat(
 export async function slimFile(
   file: string,
   box: { x: number; y: number; w: number; h: number },
-  margin: number,
+  margin: CropMargin,
 ): Promise<Slimmed | null> {
   // Read it directly (no exists-then-read race): a state that was never shot has nothing to slim.
   const img = readIfExists(file);
@@ -74,7 +74,7 @@ export async function slimFile(
   const meta = await sharp(img).metadata();
   const width = meta.width ?? 0;
   const height = meta.height ?? 0;
-  const rect = cropRect(box, width, height, margin + SLACK);
+  const rect = cropRect(box, width, height, growMargin(margin, SLACK));
   if (await outsideIsFlat(img, rect)) return null;
   const tone = await edgeTone(sharp(img).extract(cropRect(box, width, height, margin)));
   const part = await sharp(img).extract(rect).png().toBuffer();
@@ -180,7 +180,7 @@ async function main() {
             const box = variant === "phone" ? (s.boxPhone ?? part.boxPhone) : (s.box ?? part.box);
             const file = stateImageFile(site.slug, screen.slug, part.slug, s.state, variant);
             if (!box) continue;
-            const r = await slimFile(file, box, cropMargin({ pad: part.pad ?? 4 }));
+            const r = await slimFile(file, box, cropMargin(part));
             if (!r) continue;
             before += r.before;
             after += r.after;

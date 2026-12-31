@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "collapsible"
   },
-  "registryUrl": "http://localhost:3421/r/docmost/page-tree.json",
+  "registryUrl": "https://kesai.dev/r/docmost/page-tree.json",
   "registryPath": "r/docmost/page-tree.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/page-tree.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/docmost/page-tree.json",
   "files": [
     "components/docmost-page-tree.tsx",
     "tests/docmost-page-tree.kesai.spec.ts"

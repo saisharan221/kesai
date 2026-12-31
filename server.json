@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.saisharan221/kesai",
   "title": "Kesai",
-  "description": "Build UI with real components: references, live library compare, install source, rendered-page audit",
-  "version": "0.1.0",
+  "description": "Real product UI for your coding agent: screens to study, parts to install, checks on the result",
+  "version": "0.2.0",
   "websiteUrl": "https://kesai.dev",
   "repository": {
     "url": "https://github.com/saisharan221/kesai",

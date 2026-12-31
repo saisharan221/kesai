@@ -46,7 +46,7 @@ const spec: PartSpec = {
   route: "/orders",
   ready: ADAPTER.ready as string,
   open,
-  pad: 16,
+  pad: 0,
   selector: () => DIALOG,
   states: [
     {

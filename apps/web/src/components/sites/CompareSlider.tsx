@@ -688,6 +688,9 @@ export function CompareSlider({
                         <img
                           src={original.src}
                           alt=""
+                          aria-hidden="true"
+                          width={original.width}
+                          height={original.height}
                           draggable={false}
                           className="block h-auto w-full opacity-20 grayscale"
                         />

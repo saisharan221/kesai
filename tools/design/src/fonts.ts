@@ -1,7 +1,7 @@
 // Inline a build's Google Fonts: each <link> to fonts.googleapis.com / fonts.gstatic.com becomes one
 // inline <style> with the same faces as data URIs, subset by Google (`&text=`) to the characters the
 // build can show (printable ASCII plus every character in its source, which covers what its scripts
-// generate). Nothing else in the file changes. Used by publish-builds and human-set.
+// generate). Nothing else in the file changes. Used by human-set.
 /** The font tags a build uses: every <link> to fonts.googleapis.com or fonts.gstatic.com. */
 export const FONT_LINK =
   /<link\b[^>]*\bhref="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\s*/g;

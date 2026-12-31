@@ -1,11 +1,12 @@
 import { SUBMISSION_KINDS, type SubmissionKind } from "@cc/core";
 import { button, cn, input, SegmentedControl } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { type FormEvent, type ReactNode, useState } from "react";
+import { Answers } from "../components/Answers.tsx";
+import { REQUESTS } from "../content/catalogue.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { submissionInput } from "../lib/schemas.ts";
-import { seo } from "../lib/seo.ts";
+import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { createSubmission } from "../lib/submissions.functions.ts";
 
@@ -30,10 +31,14 @@ const COPY: Record<SubmissionKind, { label: string; title: string; body: string;
   opt_out: {
     label: "Opt out",
     title: "Opt out",
-    body: "Don't want your library compared here? Tell us which repository it is and we'll remove its previews and stop indexing it.",
+    body: "Don't want your library shown here? Tell us which repository it is and we'll remove its previews and stop indexing it.",
     cta: "Request opt-out",
   },
 };
+
+const TITLE = "Submit a UI component library";
+const DESCRIPTION =
+  "Add an open-source UI library to Kesai: a shadcn registry, an npm package or an HTML and CSS kit. Or claim your library's page, or have it taken down.";
 
 export const Route = createFileRoute("/submit")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SubmitSearch => {
@@ -46,14 +51,27 @@ export const Route = createFileRoute("/submit")({
         : undefined;
     return { ...(kind ? { kind } : {}), ...(library ? { library } : {}) };
   },
-  head: () =>
-    seo({
+  head: () => ({
+    ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "Submit, claim or opt out",
-      description: "Submit a UI component library, claim its page, or opt out of comparisons.",
+      title: TITLE,
+      description: DESCRIPTION,
       path: "/submit",
     }),
+    scripts: [
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "ContactPage",
+          name: TITLE,
+          path: "/submit",
+          description: DESCRIPTION,
+        }),
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "Submit a library", path: "/submit" }]),
+        faqPageJsonLd(REQUESTS),
+      ]),
+    ],
+  }),
   component: SubmitPage,
 });
 
@@ -61,10 +79,13 @@ type Status =
   | { state: "idle" }
   | { state: "sending" }
   | { state: "done" }
-  | { state: "error"; message: string };
+  /** `field` names the one to correct; without it, sending failed. */
+  | { state: "error"; message: string; field?: string };
+
+/** As a ref: moves the focus to what took the place of the form, which also reads it out. */
+const takeFocus = (el: HTMLElement | null) => el?.focus();
 
 function SubmitPage() {
-  const posthog = usePostHog();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const kind = search.kind ?? "submit";
@@ -73,12 +94,18 @@ function SubmitPage() {
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const copy = COPY[kind];
+  const error = status.state === "error" ? status : null;
+  const errorOf = (field: string) => (error?.field === field ? error.message : undefined);
 
-  const onSubmit = async (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const parsed = submissionInput.safeParse({ kind, repoUrl, librarySlug, notes });
     if (!parsed.success) {
-      setStatus({ state: "error", message: parsed.error.issues[0]?.message ?? "Check the form." });
+      const [issue] = parsed.error.issues;
+      const field = String(issue?.path[0]);
+      setStatus({ state: "error", field, message: issue?.message ?? "Check this field." });
+      const control = event.currentTarget.elements.namedItem(field);
+      if (control instanceof HTMLElement) control.focus();
       return;
     }
     setStatus({ state: "sending" });
@@ -86,8 +113,8 @@ function SubmitPage() {
       const result = await createSubmission({ data: { kind, repoUrl, librarySlug, notes } });
       if (result.ok) {
         if (POSTHOG_ENABLED) {
-          posthog?.capture("submission_created", { submission_kind: kind });
-          posthog?.logger?.info("submission request created", { submission_kind: kind });
+          posthog.capture("submission_created", { submission_kind: kind });
+          posthog.info("submission request created", { submission_kind: kind });
         }
         setStatus({ state: "done" });
         setRepoUrl("");
@@ -99,10 +126,9 @@ function SubmitPage() {
   };
 
   return (
-    <div className="frame max-w-3xl pt-14">
-      <p className="meta-label">Libraries</p>
-      <h1 className="mt-3 text-5xl leading-none font-medium tracking-[-0.045em]">{copy.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-fg-muted">{copy.body}</p>
+    <div className="frame pt-14 lg:pt-10">
+      <h1 className="list-title">{copy.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">{copy.body}</p>
 
       <SegmentedControl
         className="mt-8"
@@ -119,8 +145,14 @@ function SubmitPage() {
       />
 
       {status.state === "done" ? (
-        <div className="mt-8 rounded-stage bg-surface p-8">
-          <h2 className="text-xl font-semibold tracking-[-0.025em]">Thanks, we&apos;ve got it</h2>
+        <div className="mt-8 max-w-3xl rounded-stage bg-surface p-8 shadow-tile">
+          <h2
+            ref={takeFocus}
+            tabIndex={-1}
+            className="text-xl font-semibold tracking-[-0.025em] outline-none"
+          >
+            Thanks, we&apos;ve got it
+          </h2>
           <p className="mt-2 text-fg-muted">
             Requests are reviewed by hand. We&apos;ll follow up through the repository if we need
             anything else.
@@ -140,8 +172,9 @@ function SubmitPage() {
         </div>
       ) : (
         <form
-          className="mt-8 space-y-6 rounded-stage bg-surface p-6 sm:p-8"
+          className="mt-8 max-w-3xl space-y-6 rounded-stage bg-surface p-6 shadow-tile sm:p-8"
           onSubmit={onSubmit}
+          onChange={() => error && setStatus({ state: "idle" })}
           noValidate
           toolname="submit_library_request"
           tooldescription="Submit an open-source UI component library to Kesai, claim an existing library page, or request opt-out."
@@ -149,54 +182,64 @@ function SubmitPage() {
           <Field
             label="Repository URL"
             hint="GitHub, GitLab or the library's homepage."
-            htmlFor="repo"
+            name="repoUrl"
+            error={errorOf("repoUrl")}
           >
-            <input
-              id="repo"
-              name="repoUrl"
-              type="url"
-              required
-              inputMode="url"
-              autoComplete="url"
-              placeholder="https://github.com/owner/repo"
-              toolparamdescription="Public repository or homepage URL for the UI component library."
-              className={input}
-              value={repoUrl}
-              onChange={(e) => setRepoUrl(e.target.value)}
-            />
+            {(field) => (
+              <input
+                {...field}
+                type="url"
+                required
+                inputMode="url"
+                autoComplete="url"
+                placeholder="https://github.com/owner/repo"
+                toolparamdescription="Public repository or homepage URL for the UI component library."
+                className={input}
+                value={repoUrl}
+                onChange={(e) => setRepoUrl(e.target.value)}
+              />
+            )}
           </Field>
           {kind !== "submit" && (
             <Field
               label="Library slug"
               hint="As in /libraries/<slug>, if it's already listed."
-              htmlFor="slug"
+              name="librarySlug"
+              error={errorOf("librarySlug")}
             >
-              <input
-                id="slug"
-                name="librarySlug"
-                placeholder="magicui"
-                toolparamdescription="Existing Kesai library slug as shown in /libraries/<slug>."
-                className={input}
-                value={librarySlug}
-                onChange={(e) => setLibrarySlug(e.target.value)}
-              />
+              {(field) => (
+                <input
+                  {...field}
+                  placeholder="magicui"
+                  toolparamdescription="Existing Kesai library slug as shown in /libraries/<slug>."
+                  className={input}
+                  value={librarySlug}
+                  onChange={(e) => setLibrarySlug(e.target.value)}
+                />
+              )}
             </Field>
           )}
-          <Field label="Notes" hint="Optional. Anything we should know." htmlFor="notes">
-            <textarea
-              id="notes"
-              name="notes"
-              rows={4}
-              maxLength={2000}
-              toolparamdescription="Optional context for maintainers reviewing the request (max 2000 characters)."
-              className={cn(input, "h-auto rounded-tile py-3")}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
+          <Field
+            label="Notes"
+            hint="Optional. Anything we should know."
+            name="notes"
+            error={errorOf("notes")}
+          >
+            {(field) => (
+              <textarea
+                {...field}
+                rows={4}
+                maxLength={2000}
+                toolparamdescription="Optional context for maintainers reviewing the request (max 2000 characters)."
+                className={cn(input, "h-auto rounded-tile py-3")}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            )}
           </Field>
-          {status.state === "error" && (
-            <p role="alert" className="text-sm text-danger">
-              {status.message}
+          {error && !error.field && (
+            <p role="alert" className="text-sm text-warn">
+              {error.message}
             </p>
           )}
           <button
@@ -208,28 +251,53 @@ function SubmitPage() {
           </button>
         </form>
       )}
+
+      <Answers title="About these requests" items={REQUESTS} />
     </div>
   );
 }
 
+/** A labelled control with its hint, and the message to correct it by when it has one. */
 function Field({
   label,
   hint,
-  htmlFor,
+  name,
+  error,
   children,
 }: {
   label: string;
-  hint?: string;
-  htmlFor: string;
-  children: React.ReactNode;
+  hint: string;
+  name: string;
+  error?: string;
+  children: (control: {
+    id: string;
+    name: string;
+    "aria-invalid"?: true;
+    "aria-describedby": string;
+  }) => ReactNode;
 }) {
+  const [hintId, errorId] = [`${name}-hint`, `${name}-error`];
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-fg">
+      <label htmlFor={name} className="block text-sm font-medium text-fg">
         {label}
       </label>
-      {hint && <p className="mt-0.5 text-meta text-fg-subtle">{hint}</p>}
-      <div className="mt-2.5">{children}</div>
+      <p id={hintId} className="mt-0.5 text-meta text-fg-subtle">
+        {hint}
+      </p>
+      <div className="mt-2.5">
+        {children({
+          id: name,
+          name,
+          "aria-describedby": error ? `${hintId} ${errorId}` : hintId,
+          ...(error && { "aria-invalid": true }),
+        })}
+      </div>
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-sm text-warn">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

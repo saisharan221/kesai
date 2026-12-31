@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/triggerdev/trace-view.json",
+  "registryUrl": "https://kesai.dev/r/triggerdev/trace-view.json",
   "registryPath": "r/triggerdev/trace-view.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/trace-view.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/triggerdev/trace-view.json",
   "files": [
     "components/triggerdev-trace-view-icons.tsx",
     "components/triggerdev-trace-view.tsx",

@@ -66,7 +66,7 @@ const spec: PartSpec = {
   ready: TRIGGER,
   open: openWithPointer,
   // A floating list with a shadow: keep its edge in the crop.
-  pad: 16,
+  pad: 0,
   selector: () => POPOVER,
   roleSelector: LISTBOX,
   axeSelector: POPOVER,

@@ -23,7 +23,14 @@
     },
     "@cc/web#build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "src/routeTree.gen.ts"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tools/sites/content/*/site.json"],
+      "outputs": [
+        "dist/**",
+        "src/routeTree.gen.ts",
+        "src/parts.gen.ts",
+        "public/demo/**",
+        "public/r/**"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]

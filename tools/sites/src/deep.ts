@@ -18,6 +18,7 @@ import type { Browser, CDPSession, Page } from "playwright";
 import sharp from "sharp";
 import { cropMargin, cropRect } from "./build.ts";
 import { newCaptureContext, WEBP } from "./capture.ts";
+import type { CropMargin } from "./content.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { screenReaderTool, spokenSince, startScreenReader } from "./screenreader.ts";
 import { findFfmpeg, slimRecording } from "./slim.ts";
@@ -716,13 +717,13 @@ type CssRect = { x: number; y: number; width: number; height: number };
 export async function cropFrame(
   screenshot: string,
   box: PartBox,
-  pad: number,
+  margin: CropMargin,
   viewport: { width: number },
 ): Promise<CropFrame> {
   const meta = await sharp(screenshot).metadata();
   if (!meta.width || !meta.height) throw new Error(`${screenshot}: unreadable image`);
   return {
-    ...cropRect(box, meta.width, meta.height, cropMargin({ pad })),
+    ...cropRect(box, meta.width, meta.height, margin),
     scale: meta.width / viewport.width,
   };
 }
@@ -809,6 +810,7 @@ export async function partElements(
     screenshot: string;
     box: PartBox;
     pad: number;
+    margin?: CropMargin;
     variant: ScreenVariant;
   },
 ): Promise<MeasuredElement[]> {
@@ -835,7 +837,7 @@ export async function partElements(
       `${opts.variant}: the part is ${drift.toFixed(1)}px from its stored box; re-run the full capture so screenshots and element boxes agree`,
     );
   }
-  const frame = await cropFrame(opts.screenshot, opts.box, opts.pad, vp);
+  const frame = await cropFrame(opts.screenshot, opts.box, cropMargin(opts), vp);
   return measureElements(page, opts.anatomy, frame, opts.variant);
 }
 

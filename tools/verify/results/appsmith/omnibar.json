@@ -26,17 +26,17 @@
     ]
   },
   "visual": {
-    "score": 0.94,
+    "score": 0.85,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.95
+        "score": 0.88
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.93
+        "score": 0.81
       }
     ],
     "size": {
@@ -71,7 +71,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T04:05:31.511Z",
+  "checkedAt": "2026-12-29T20:35:33.932Z",
   "kitHash": "kh1:sha256:09b551061f0c6c80557ad75e774418ce692091dcf0135ff62f457638b180c7cd",
   "renders": [
     {
@@ -115,14 +115,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T04:05:34.594Z"
+    "checkedAt": "2026-12-29T20:35:36.966Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=appsmith/omnibar",
-      "checkedAt": "2026-12-08T04:05:31.511Z",
+      "checkedAt": "2026-12-29T20:35:33.932Z",
       "kitHash": "kh1:sha256:09b551061f0c6c80557ad75e774418ce692091dcf0135ff62f457638b180c7cd",
       "behaviour": {
         "passed": 4,
@@ -169,14 +169,14 @@
         ]
       },
       "visual": {
-        "score": 94,
+        "score": 85,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 95,
-            "structure": 0.978,
-            "colour": 0.991,
+            "score": 88,
+            "structure": 0.93,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -194,9 +194,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 93,
-            "structure": 0.965,
-            "colour": 0.989,
+            "score": 81,
+            "structure": 0.882,
+            "colour": 0.99,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -231,14 +231,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-08T04:05:34.580Z"
+        "checkedAt": "2026-12-29T20:35:36.946Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T04:05:34.594Z",
+      "checkedAt": "2026-12-29T20:35:36.966Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

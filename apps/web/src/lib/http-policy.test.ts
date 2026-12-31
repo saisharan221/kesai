@@ -43,6 +43,7 @@ describe("security headers", () => {
     expect(headers["permissions-policy"]).toContain("camera=()");
     expect(headers["content-security-policy"]).toContain("frame-src https://previews.kesai.dev");
     expect(headers["content-security-policy"]).toContain("https://kesai.dev/media/design/builds/");
+    expect(headers["content-security-policy"]).toContain("https://kesai.dev/demo/");
     expect(headers["content-security-policy"]).not.toContain("clerk");
   });
 
@@ -63,7 +64,7 @@ describe("security headers", () => {
     expect(csp).toContain("https://*.protect.clerk.com:*");
     expect(csp).toContain("font-src 'self' data:");
     expect(csp).toContain(
-      "frame-src https://previews.kesai.dev https://kesai.dev/media/design/builds/ https://clerk.example.com https://accounts.example.com https://*.clerk.com https://challenges.cloudflare.com",
+      "frame-src https://previews.kesai.dev https://kesai.dev/media/design/builds/ https://kesai.dev/demo/ https://clerk.example.com https://accounts.example.com https://*.clerk.com https://challenges.cloudflare.com",
     );
     expect(csp).toContain("https://challenges.cloudflare.com");
     expect(csp).toContain("https://clerk-telemetry.com");
@@ -86,7 +87,7 @@ describe("security headers", () => {
     // Images only: scripts, frames and connections stay locked down.
     expect(csp).toContain("script-src 'self' 'unsafe-inline';");
     expect(csp).toContain(
-      "frame-src https://previews.kesai.dev https://kesai.dev/media/design/builds/;",
+      "frame-src https://previews.kesai.dev https://kesai.dev/media/design/builds/ https://kesai.dev/demo/;",
     );
   });
 
@@ -195,6 +196,7 @@ describe("cache control", () => {
       "/sites",
       "/sites/",
       "/sites/grafana",
+      "/skill",
       "/sections",
       "/sections/ghostty-terminal-hero",
       "/design",
@@ -244,14 +246,26 @@ describe("agent discovery headers and markdown negotiation", () => {
     expect(isAgentPagePath("/")).toBe(true);
     expect(isAgentPagePath("/compare/dialog")).toBe(true);
     expect(isAgentPagePath("/libraries/mui")).toBe(true);
+    expect(isAgentPagePath("/skill")).toBe(true);
+    expect(isAgentPagePath("/skill/")).toBe(true);
+    expect(isAgentPagePath("/skills")).toBe(false);
     expect(isAgentPagePath("/sites")).toBe(true);
     expect(isAgentPagePath("/sites/grafana")).toBe(true);
+    expect(isAgentPagePath("/sites/grafana/filter-bar")).toBe(true);
+    expect(isAgentPagePath("/sites/grafana/design.md")).toBe(false);
+    expect(isAgentPagePath("/sections")).toBe(true);
+    expect(isAgentPagePath("/sections/ghostty-terminal-hero")).toBe(true);
     expect(isAgentPagePath("/about/methodology")).toBe(true);
     expect(isAgentPagePath("/blog")).toBe(true);
     expect(isAgentPagePath("/blog/")).toBe(true);
     expect(isAgentPagePath("/blog/my-post")).toBe(true);
     expect(isAgentPagePath("/blog/rss.xml")).toBe(false);
     expect(isAgentPagePath("/blogroll")).toBe(false);
+    expect(isAgentPagePath("/docs")).toBe(true);
+    expect(isAgentPagePath("/docs/claude-code")).toBe(true);
+    expect(isAgentPagePath("/docs.md")).toBe(false);
+    expect(isAgentPagePath("/changelog")).toBe(true);
+    expect(isAgentPagePath("/changelog/rss.xml")).toBe(false);
     expect(isAgentPagePath("/api/search")).toBe(false);
     expect(isAgentPagePath("/.well-known/api-catalog")).toBe(false);
     expect(isAgentPagePath("/assets/app.js")).toBe(false);

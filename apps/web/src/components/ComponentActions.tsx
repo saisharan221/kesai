@@ -1,11 +1,11 @@
 import { bundleSource, type CompareEntry, type SourceFile } from "@cc/core";
 import { button, cn, Icon, iconButton, menuItem } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
 import { useEffect, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
+import { track } from "../lib/track.ts";
 import { creditOf, loadSourceFiles } from "./CompareGrid.tsx";
 
 /** The self-onboarding prompt that hands this component to a coding agent through Kesai MCP. */
@@ -22,7 +22,6 @@ export function mcpPrompt(e: Pick<CompareEntry, "lib" | "item" | "library" | "ti
  * Shortlist.
  */
 export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
-  const posthog = usePostHog();
   const ids = shortlist.use();
   const picked = ids.includes(e.id);
   const [busy, setBusy] = useState(false);
@@ -70,49 +69,52 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
     ].join("\n");
 
   const eventProps = { lib: e.lib, item: e.item, adapter: e.adapter };
+  const taken = () => track("copy_part", { part: e.id, placement: "component" });
   const htmlOnly = e.adapter === "html" || !e.install;
   const primary = () => {
     if (htmlOnly) {
       return withFiles((f) => {
         copyText(bundleSource(credit, f, site.SITE_NAME, lang), "Code copied with credit");
+        taken();
         if (POSTHOG_ENABLED) {
-          posthog?.capture("component_source_copied", { ...eventProps, copy_type: "source" });
+          posthog.capture("component_source_copied", { ...eventProps, copy_type: "source" });
         }
       });
     }
     copyText(e.install, "Install command copied");
-    if (POSTHOG_ENABLED) posthog?.capture("component_install_copied", eventProps);
+    taken();
+    if (POSTHOG_ENABLED) posthog.capture("component_install_copied", eventProps);
   };
+
+  const star = (
+    <button
+      type="button"
+      className={iconButton("secondary", "lg", cn(picked && "text-star"))}
+      aria-pressed={picked}
+      aria-label={picked ? "Remove from shortlist" : "Shortlist"}
+      data-tip={picked ? "Shortlisted" : "Shortlist"}
+      onClick={() => {
+        const added = shortlist.toggle(e.id);
+        if (POSTHOG_ENABLED) {
+          posthog.capture(added ? "shortlist_item_added" : "shortlist_item_removed", eventProps);
+        }
+        toast(added ? "Shortlisted" : "Removed", "ok");
+      }}
+    >
+      <Icon name="star" size={16} filled={picked} />
+    </button>
+  );
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <code
-          className="min-w-0 flex-1 truncate rounded-full bg-surface px-4 py-3 font-mono text-xs text-fg-muted"
-          title={e.install || undefined}
-        >
-          {e.install || "Copy the source with its credit header"}
-        </code>
-        <button
-          type="button"
-          className={iconButton("secondary", "md", cn(picked && "text-star"))}
-          aria-pressed={picked}
-          aria-label={picked ? "Remove from shortlist" : "Shortlist"}
-          data-tip={picked ? "Shortlisted" : "Shortlist"}
-          onClick={() => {
-            const added = shortlist.toggle(e.id);
-            if (POSTHOG_ENABLED) {
-              posthog?.capture(
-                added ? "shortlist_item_added" : "shortlist_item_removed",
-                eventProps,
-              );
-            }
-            toast(added ? "Shortlisted" : "Removed", "ok");
-          }}
-        >
-          <Icon name="star" size={16} filled={picked} />
-        </button>
-      </div>
+      {e.install && (
+        <div className="flex items-center gap-2">
+          <code className="min-w-0 flex-1 rounded-tile bg-surface-2 px-4 py-3 font-mono text-meta leading-relaxed break-words text-fg-muted">
+            {e.install}
+          </code>
+          {star}
+        </div>
+      )}
       <div className="relative flex gap-2" ref={menuRef}>
         <button
           type="button"
@@ -138,6 +140,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
             className={cn("transition-transform duration-200", menu && "rotate-180")}
           />
         </button>
+        {!e.install && star}
         {menu && (
           <div
             role="menu"
@@ -155,8 +158,9 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                       bundleSource(credit, f, site.SITE_NAME, lang),
                       "Code copied with credit",
                     );
+                    taken();
                     if (POSTHOG_ENABLED) {
-                      posthog?.capture("component_source_copied", {
+                      posthog.capture("component_source_copied", {
                         ...eventProps,
                         copy_type: "source",
                       });
@@ -176,8 +180,9 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                 setMenu(false);
                 withFiles((f) => {
                   copyText(forClaude(f), "Prompt copied for Claude");
+                  taken();
                   if (POSTHOG_ENABLED) {
-                    posthog?.capture("component_source_copied", {
+                    posthog.capture("component_source_copied", {
                       ...eventProps,
                       copy_type: "agent_prompt",
                     });
@@ -185,7 +190,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                 });
               }}
             >
-              <Icon name="sparkle" size={15} />
+              <Icon name="copy" size={15} />
               Copy for Claude
             </button>
           </div>
@@ -196,14 +201,15 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
         className={button("secondary", "md", "w-full")}
         onClick={() => {
           copyText(mcpPrompt(e), "Agent prompt copied");
+          taken();
           if (POSTHOG_ENABLED) {
-            posthog?.capture("component_mcp_prompt_copied", eventProps);
-            posthog?.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
+            posthog.capture("component_mcp_prompt_copied", eventProps);
+            posthog.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
           }
         }}
-        data-tip="Paste into Claude Code, Cursor or any coding agent — self-onboards Kesai MCP"
+        data-tip="Paste into Claude Code, Cursor or any coding agent"
       >
-        <Icon name="sparkle" size={15} />
+        <Icon name="copy" size={15} />
         Copy agent prompt
       </button>
     </div>

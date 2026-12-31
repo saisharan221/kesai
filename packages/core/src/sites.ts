@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { copyVerdict } from "./licence.ts";
 import { isComponentType } from "./taxonomy.ts";
-import { typeLabel } from "./text.ts";
+import { typeLabel, withArticle } from "./text.ts";
 
 export const SITE_CATEGORIES = [
   "analytics",
@@ -304,10 +304,9 @@ const GRADE_WORDS: Record<MatchGrade, string> = {
  */
 export function buildPartPrompt(input: PromptInput): string {
   const type = typeLabel(input.componentType).toLowerCase();
-  const article = /^[aeiou]/.test(type) ? "an" : "a";
   const [best, ...rest] = input.noMatch ? [] : input.matches;
   const lines = [
-    `Build ${article} ${type} component like the "${input.label}" in ${input.site} (${input.siteUrl}).`,
+    `Build ${withArticle(type)} component like the "${input.label}" in ${input.site} (${input.siteUrl}).`,
     "",
   ];
   if (input.source) {

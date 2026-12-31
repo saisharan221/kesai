@@ -15,7 +15,7 @@ import type { Page } from "playwright";
 import sharp from "sharp";
 import { cropMargin } from "./build.ts";
 import { WEBP } from "./capture.ts";
-import { stateImageFile } from "./content.ts";
+import { type CropMargin, stateImageFile } from "./content.ts";
 import { type BackgroundCheck, type Box, crossCheckBackground } from "./crosscheck.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { slimFile } from "./slim.ts";
@@ -109,6 +109,7 @@ export async function shootState(
     state: PartState;
     variant: Variant;
     pad?: number;
+    margin?: CropMargin;
     note?: string;
   },
 ): Promise<StateShot> {
@@ -137,7 +138,7 @@ export async function shootState(
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await sharp(png).webp(WEBP).toFile(file);
   // Only the box crop is ever read: flatten the rest now so the file fits the budget (slim.ts).
-  const slim = await slimFile(file, box, cropMargin({ pad }));
+  const slim = await slimFile(file, box, cropMargin({ pad, margin: opts.margin }));
   if (slim) fs.writeFileSync(file, slim.data);
   const inner: Box = {
     x: rect.x / vp.width,

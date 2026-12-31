@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/infisical/members-table.json",
+  "registryUrl": "https://kesai.dev/r/infisical/members-table.json",
   "registryPath": "r/infisical/members-table.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/members-table.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/infisical/members-table.json",
   "files": [
     "components/infisical-ui.tsx",
     "components/infisical-members-table.tsx",

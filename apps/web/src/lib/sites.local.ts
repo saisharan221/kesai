@@ -133,7 +133,9 @@ function partRows(bundle: Bundle, slug?: string): { part: PartRow; screen: Scree
 
 export async function localGallery(): Promise<SitesGallery> {
   const { bundle, asset, byId } = await load();
-  const live = bundle.sites.filter((s) => !s.archived);
+  const live = bundle.sites
+    .filter((s) => !s.archived)
+    .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
   const bySlug = new Map(live.map((s) => [s.slug, s]));
   const rows: GalleryPartRow[] = partRows(bundle).flatMap(({ part, screen }) => {
     const site = bySlug.get(part.siteSlug);

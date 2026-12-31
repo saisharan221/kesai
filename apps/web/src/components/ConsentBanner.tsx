@@ -1,7 +1,8 @@
-// First-party cookie consent banner and preferences dialog wired to Google Consent Mode v2 and
-// PostHog opt-in/opt-out. Renders when either GTM or PostHog is configured. Analytics stays denied
-// by default until the visitor accepts, and Global Privacy Control (GPC) is respected silently.
-import { Button, cn, Icon, iconButton } from "@cc/ui";
+// Asks once whether analytics may set cookies, and shows the settings whenever "Cookie settings" is
+// pressed. Wired to Google Consent Mode v2 and PostHog's opt-in and opt-out; nothing shows unless
+// one of them is configured. Analytics stays denied until the visitor accepts, and a browser that
+// sends Global Privacy Control isn't asked.
+import { Button, Icon, iconButton, quietLink, switchTrack } from "@cc/ui";
 import { useEffect, useState } from "react";
 import {
   CONSENT_OPEN_EVENT,
@@ -12,200 +13,127 @@ import {
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { toast } from "../lib/store.ts";
-
-type ViewMode = "closed" | "banner" | "preferences";
+import { Modal } from "./Modal.tsx";
 
 const ANALYTICS_ENABLED = Boolean(site.GTM_ID || POSTHOG_ENABLED);
 
-export function ConsentBanner({ platform = false }: { platform?: boolean }) {
-  const [view, setView] = useState<ViewMode>("closed");
+const undecided = () => !readStoredConsent() && !hasGlobalPrivacyControl();
+
+export function ConsentBanner() {
+  const [asking, setAsking] = useState(false);
+  const [settings, setSettings] = useState(false);
   const [analytics, setAnalytics] = useState(false);
 
   useEffect(() => {
     if (!ANALYTICS_ENABLED) return;
-    const stored = readStoredConsent();
-    if (stored) {
-      setAnalytics(stored.analytics);
-      setView("closed");
-    } else if (hasGlobalPrivacyControl()) {
-      setAnalytics(false);
-      setView("closed");
-    } else {
-      setAnalytics(false);
-      setView("banner");
-    }
-
+    setAsking(undecided());
     const onOpen = () => {
-      const current = readStoredConsent();
-      setAnalytics(current?.analytics ?? false);
-      setView("preferences");
+      setAnalytics(readStoredConsent()?.analytics ?? false);
+      setSettings(true);
     };
     window.addEventListener(CONSENT_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, onOpen);
   }, []);
 
-  useEffect(() => {
-    if (view !== "preferences") return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setView(readStoredConsent() || hasGlobalPrivacyControl() ? "closed" : "banner");
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [view]);
-
-  if (!ANALYTICS_ENABLED || view === "closed") return null;
-
-  const commit = (allowAnalytics: boolean, notify = false) => {
+  const commit = (allowAnalytics: boolean) => {
     saveConsent(allowAnalytics);
-    setAnalytics(allowAnalytics);
-    setView("closed");
-    if (notify) {
-      toast(allowAnalytics ? "Analytics cookies enabled" : "Only essential cookies enabled", "ok");
-    }
+    setAsking(false);
+    setSettings(false);
+  };
+  const close = () => {
+    setSettings(false);
+    setAsking(undecided());
   };
 
-  if (view === "banner") {
-    return (
-      <section
-        aria-label="Cookie preferences"
-        className={cn(
-          "fixed bottom-4 left-4 right-4 z-[55] sm:right-auto sm:bottom-5 sm:w-[23.5rem]",
-          platform ? "lg:left-[calc(var(--sidebar-w)+1.25rem)]" : "sm:left-5",
-        )}
-      >
-        <div className="rounded-card bg-surface/95 p-4.5 shadow-pop ring-1 ring-line/80 backdrop-blur-md">
-          <div className="flex items-center gap-2">
-            <Icon name="lock" size={15} className="shrink-0 text-fg-muted" />
-            <h2 className="text-sm font-medium text-fg">Cookies &amp; analytics</h2>
-          </div>
-          <p className="mt-2 text-meta leading-relaxed text-fg-muted">
-            Essential cookies keep sign-in and theme working. Optional analytics help us see which
-            component comparisons are useful. No ad tracking.
+  return (
+    <>
+      {asking && (
+        <section
+          aria-label="Cookies"
+          data-consent
+          // Under the header, so its open menus cover it.
+          className="fixed inset-x-4 bottom-4 z-30 rounded-card bg-bg-raised p-5 shadow-pop animate-[pop-in_0.3s_var(--ease-out)] sm:right-5 sm:bottom-5 sm:left-auto sm:w-84"
+        >
+          <h2 className="text-ui font-medium text-fg">May we use analytics cookies?</h2>
+          <p className="mt-1 text-caption text-fg-muted">
+            They show us which pages people use.
+            <br />
+            No ad tracking.{" "}
+            <button
+              type="button"
+              className={quietLink}
+              onClick={() => {
+                setAnalytics(false);
+                setSettings(true);
+              }}
+            >
+              Details
+            </button>
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Button variant="secondary" size="sm" className="flex-1" onClick={() => commit(false)}>
-              Decline
-            </Button>
-            <Button variant="primary" size="sm" className="flex-1" onClick={() => commit(true)}>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <Button onClick={() => commit(false)}>Decline</Button>
+            <Button variant="primary" onClick={() => commit(true)}>
               Accept
             </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="px-2.5 text-fg-subtle"
-              onClick={() => setView("preferences")}
-            >
-              Manage
-            </Button>
           </div>
-        </div>
-      </section>
-    );
-  }
-
-  const closePreferences = () =>
-    setView(readStoredConsent() || hasGlobalPrivacyControl() ? "closed" : "banner");
-
-  return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center p-4 sm:items-center">
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-label="Close cookie preferences"
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-        onClick={closePreferences}
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="consent-dialog-title"
-        className="relative z-10 w-full max-w-[28rem] rounded-card bg-surface p-6 shadow-pop ring-1 ring-line/80"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id="consent-dialog-title" className="text-base font-medium text-fg">
-              Cookie preferences
-            </h2>
-            <p className="mt-1 text-meta text-fg-muted">
-              Choose which cookies {site.SITE_NAME} may use. Ad storage and ad personalization are
-              always disabled.
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-label="Close cookie preferences"
-            className={iconButton("ghost", "sm", "-mt-1 -mr-1")}
-            onClick={closePreferences}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </div>
-
-        <div className="mt-5 space-y-3">
-          <div className="flex items-start justify-between gap-4 rounded-item bg-surface-2/70 p-3.5">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-fg">Essential</span>
-                <span className="rounded-full bg-surface-3 px-2 py-0.5 text-2xs font-medium text-fg-muted">
-                  Always on
-                </span>
-              </div>
-              <p className="mt-1 text-meta text-fg-muted">
-                Required for light/dark theme, Clerk sign-in sessions, shortlist storage, and saving
-                your consent choice.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start justify-between gap-4 rounded-item bg-surface-2/70 p-3.5">
-            <div>
-              <label
-                htmlFor="consent-analytics-switch"
-                className="block cursor-pointer text-sm font-medium text-fg"
-              >
-                Analytics
-              </label>
-              <p className="mt-1 text-meta text-fg-muted">
-                Helps us understand page views and which libraries or comparisons people use most
-                via Google Analytics and PostHog (EU).
-              </p>
-            </div>
+        </section>
+      )}
+      {settings && (
+        <Modal
+          label="Cookie settings"
+          onClose={close}
+          place="items-end justify-center p-4 sm:items-center"
+          className="max-w-[26rem] p-6"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-lg font-medium">Cookie settings</h2>
             <button
-              id="consent-analytics-switch"
               type="button"
-              role="switch"
-              aria-checked={analytics}
-              onClick={() => setAnalytics((prev) => !prev)}
-              className={cn(
-                "relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                analytics ? "bg-accent" : "bg-surface-3",
-              )}
+              aria-label="Close"
+              className={iconButton("ghost", "sm", "-mr-1.5")}
+              onClick={close}
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none inline-block size-4.5 rounded-full bg-white shadow-xs transition-transform duration-200",
-                  analytics ? "translate-x-[1.375rem]" : "translate-x-[0.1875rem]",
-                )}
-              />
+              <Icon name="x" size={16} />
             </button>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
-          <Button variant="secondary" size="sm" onClick={() => commit(false, true)}>
-            Decline all
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => commit(analytics, true)}>
-            Save choice
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => commit(true, true)}>
-            Accept all
-          </Button>
-        </div>
-      </div>
-    </div>
+          <label className="mt-5 flex cursor-pointer items-start justify-between gap-8">
+            <span>
+              <span className="block text-ui font-medium">Analytics</span>
+              <span className="mt-1 block text-caption text-fg-muted">
+                Google Analytics and PostHog (EU) show us which pages and parts people use.
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              className="peer sr-only"
+              checked={analytics}
+              onChange={(e) => setAnalytics(e.target.checked)}
+            />
+            <span aria-hidden="true" className={switchTrack} />
+          </label>
+          <div className="mt-6 flex items-start justify-between gap-8">
+            <div>
+              <p className="text-ui font-medium">Essential</p>
+              <p className="mt-1 text-caption text-fg-muted">
+                Your sign-in (Clerk), theme, shortlist and this choice.
+              </p>
+            </div>
+            <span className="shrink-0 text-ui text-fg-muted">Always on</span>
+          </div>
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <p className="text-caption text-fg-muted">Ad cookies are always off.</p>
+            <Button
+              variant="primary"
+              onClick={() => {
+                commit(analytics);
+                toast(analytics ? "Analytics cookies on" : "Analytics cookies off", "ok");
+              }}
+            >
+              Save
+            </Button>
+          </div>
+        </Modal>
+      )}
+    </>
   );
 }

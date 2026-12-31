@@ -3,30 +3,36 @@ import {
   type CompareSearchParams,
   compareSearchSchema,
   LEAD_TYPES,
+  midSentence,
   TYPE_GROUPS,
   typeGroup,
   typeLabel,
 } from "@cc/core";
-import { avatar, button, chip, chipCount, cn, Icon } from "@cc/ui";
-import { usePostHog } from "@posthog/react";
+import { avatar, button, chip, chipCount, cn, Icon, quietLink } from "@cc/ui";
 import {
   createFileRoute,
   Link,
   type SearchSchemaInput,
   stripSearchParams,
 } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import {
   Breadcrumbs,
   CompareGrid,
   type CompareState,
   crumbLink,
 } from "../../components/CompareGrid.tsx";
+import { InNumbers } from "../../components/InNumbers.tsx";
+import { markTile } from "../../components/LibMark.tsx";
+import { useCopied } from "../../components/mcp-ui.ts";
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
 import { comparisonMetadata } from "../../lib/compare-metadata.ts";
-import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
+import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
+import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
+import { preloadPreview } from "../../lib/preload.ts";
 import {
   breadcrumbJsonLd,
   canonicalUrl,
@@ -36,7 +42,7 @@ import {
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSeenIn } from "../../lib/sites.functions.ts";
-import { copyText } from "../../lib/store.ts";
+import { track } from "../../lib/track.ts";
 
 // Keep canonical URLs clean: default-valued params are omitted from the URL.
 const SEARCH_DEFAULTS = compareSearchSchema.parse({});
@@ -77,8 +83,18 @@ export const Route = createFileRoute("/compare/$type")({
     if (page?.entries.length) {
       scripts.push(jsonLdScript(itemListOf(title, page.entries)));
     }
+    const head = seo({
+      siteUrl: site.SITE_URL,
+      siteName: site.SITE_NAME,
+      title,
+      description,
+      path,
+      noindex: Boolean(page) && libCount < MIN_COMPARED_LIBRARIES,
+    });
     return {
-      ...seo({ siteUrl: site.SITE_URL, siteName: site.SITE_NAME, title, description, path }),
+      ...head,
+      // The first row; on a phone, the first tiles.
+      links: [...head.links, ...(page?.entries ?? []).slice(0, 3).flatMap(preloadPreview)],
       scripts,
     };
   },
@@ -138,19 +154,10 @@ function switcherTypes(
 /** One-click jump between compared types; the current one stays centred in view. */
 function TypeSwitcher({ current, types }: { current: string; types: SwitcherType[] }) {
   const railRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const rail = railRef.current;
-    const pill = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !pill) return;
-    // Scroll the rail only (scrollIntoView would also move the page).
-    rail.scrollLeft = pill.offsetLeft - rail.clientWidth / 2 + pill.offsetWidth / 2;
-  }, [current]);
+  useKeepInView(railRef, current);
   return (
-    <nav aria-label="Compared component types" className="-mx-[var(--frame-x)] mt-8 lg:hidden">
-      <div
-        ref={railRef}
-        className="relative flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-      >
+    <nav aria-label="Compared component types" className="mt-8 lg:hidden">
+      <div ref={railRef} className="chip-row">
         {types.map((t) => {
           const on = t.type === current;
           return (
@@ -207,26 +214,21 @@ function CompareType() {
   const { page, dbConfigured, seenIn } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const posthog = usePostHog();
   const label = page?.label ?? typeLabel(type);
   const entries = page?.entries ?? [];
   const libCount = page?.libraryCount ?? 0;
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(promptTimer.current), []);
+  const { copied, copy } = useCopied();
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = compareAgentPrompt(type, label, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${label}`);
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
+    if (!(await copy("prompt", prompt, `Agent prompt copied for ${label}`))) return;
+    track("copy_part", { part: type, placement: "compare" });
     if (POSTHOG_ENABLED) {
-      posthog?.capture("agent_prompt_copied", {
+      posthog.capture("agent_prompt_copied", {
         surface: "compare_page",
         component_type: type,
         library_count: libCount,
@@ -284,46 +286,47 @@ function CompareType() {
           current={label}
         />
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
-            {label}
-          </h1>
+          <h1 className="list-title">Compare {midSentence(label)} components</h1>
           {entries.length > 0 && (
             <button
               type="button"
               onClick={copyPrompt}
-              className={button("secondary", "md")}
+              className={button("secondary", "md", "tip-end")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
-              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+              <Icon name={copied ? "check" : "copy"} size={15} />
+              {copied ? "Prompt copied" : "Copy agent prompt"}
             </button>
           )}
         </div>
         {libCount > 0 && (
           <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-meta">
             <div className="flex items-center gap-2.5">
-              <span className="flex -space-x-2" aria-hidden="true">
-                {marks.map((e) => (
-                  <img
-                    key={e.lib}
-                    src={e.logo ?? ""}
-                    alt=""
-                    width={24}
-                    height={24}
-                    className={cn(avatar, "size-6")}
-                    title={e.library}
-                  />
-                ))}
-              </span>
+              {marks.length > 0 && (
+                <span className="flex -space-x-2" aria-hidden="true">
+                  {marks.map((e) => (
+                    <img
+                      key={e.lib}
+                      src={e.logo ?? ""}
+                      alt=""
+                      aria-hidden="true"
+                      width={28}
+                      height={28}
+                      className={cn(avatar, markTile(e.logo ?? ""))}
+                      title={e.library}
+                    />
+                  ))}
+                </span>
+              )}
               <dt className="sr-only">Libraries</dt>
               <dd className="text-fg-muted">
-                <span className="font-medium text-fg tabular-nums">{libCount}</span> libraries
+                <span className="font-medium text-fg">{libCount}</span> libraries
               </dd>
             </div>
             {atAGlance(entries).map((f) => (
               <div key={f.label} className="flex items-baseline gap-2">
                 <dt className="text-fg-subtle">{f.label}</dt>
-                <dd className="text-fg tabular-nums">{f.value}</dd>
+                <dd className="text-fg">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -336,7 +339,7 @@ function CompareType() {
           <section className="frame">
             <div className="hairline flex flex-col items-start gap-4 rounded-stage p-8 sm:p-12">
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-                No live {label.toLowerCase()} previews yet
+                No live {midSentence(label)} previews yet
               </h2>
               <p className="max-w-2xl text-fg-muted">
                 {dbConfigured
@@ -367,25 +370,16 @@ function CompareType() {
             />
           </div>
           <SeenIn parts={seenIn} typeLabel={label} />
-          <section
-            className="frame mt-24 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
-            aria-labelledby="about"
-          >
-            <h2 id="about" className="text-xl font-semibold tracking-[-0.025em]">
-              About this comparison
-            </h2>
-            <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
-              <p>
-                {entries.length} {label.toLowerCase()} entries from {libCount} libraries, each
-                rendered from its own source in its own default styling.
-              </p>
-              <p>
-                Entries are ordered featured first, then by registry ranking, then by name, with
-                retro and novelty styles after the rest. We never rank by taste. Copied code always
-                keeps a header with the library, author, licence and source.
-              </p>
-            </div>
-          </section>
+          <InNumbers label={label} entries={entries}>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-subtle">
+              The size is what a component adds on top of the code its library shares. The previews
+              above are in another order: featured libraries first, then by registry ranking, then
+              by name, with those we can only picture in light and novelty styles last.{" "}
+              <Link to="/about/methodology" className={quietLink}>
+                How previews are made
+              </Link>
+            </p>
+          </InNumbers>
         </>
       )}
 
@@ -395,7 +389,7 @@ function CompareType() {
           aria-labelledby="more"
         >
           <h2 id="more" className="text-xl font-semibold tracking-[-0.025em]">
-            More {group.label.toLowerCase()}
+            More {midSentence(group.label)}
           </h2>
           <div className="flex flex-wrap gap-2.5">
             {siblings.map((s) => (

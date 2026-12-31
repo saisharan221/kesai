@@ -4,6 +4,29 @@
 @import "@cc/ui/tokens.css";
 
 @source "../../../../packages/ui/src";
+/* Not the apps agents built, which bring their own styles (public/media/design/builds). */
+@source not "../../public";
+
+/* What text is set in until Manrope arrives: Arial (Roboto on Android) at Manrope's measured width
+   and height, so no line breaks differently and nothing on the page moves. */
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 200 500;
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 103.5%;
+  ascent-override: 103.4%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 600 800;
+  src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 99%;
+  ascent-override: 108.1%;
+  descent-override: 30.3%;
+  line-gap-override: 0%;
+}
 
 /* Platform pages (AppSidebar): on desktop the sidebar replaces the header, so sticky bars pin to
    the top edge, and pages use the full width beside the sidebar. `.frame` still sets the inset. */
@@ -13,6 +36,102 @@
     --sidebar-w: 15rem;
     --frame-w: min(100% - var(--frame-x) * 2, 92rem);
     padding-left: var(--sidebar-w);
+  }
+}
+
+/* What floats at the bottom of a small screen, the shortlist or the question about cookies: a toast
+   shows above it, not on it. */
+@media (max-width: 63.99rem) {
+  body:has([data-tray]) {
+    --dock: 3.5rem;
+  }
+  body:has([data-consent]) {
+    --dock: 10rem;
+  }
+}
+
+/* A card in a long list, painted only when it nears the screen. The browser cuts such a card off
+   at its box, so the box reaches past the card far enough to keep its edge and shadow. At most the
+   smallest gap between cards (gap-3), or it would cover the next one. */
+.lazy-cell {
+  min-width: 0;
+  margin: -0.75rem;
+  padding: 0.75rem;
+  content-visibility: auto;
+}
+
+/* A row of chips that scrolls sideways: it goes to the screen's edges and runs out there. */
+@utility chip-row {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: -0.25rem calc(var(--frame-x) * -1);
+  overflow-x: auto;
+  padding: 0.25rem var(--frame-x);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--frame-x),
+    #000 calc(100% - var(--frame-x)),
+    transparent
+  );
+  scrollbar-width: none;
+}
+
+/* A box that scrolls: at its edges the text runs out rather than being cut through a line. The lower
+   fade is the last thing in the box, so at the end nothing lies under it; the upper one is there
+   once something has gone up under it. */
+.runs-out::after,
+.runs-out::before {
+  position: sticky;
+  display: block;
+  background: linear-gradient(to top, var(--ground, var(--bg)) 30%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.runs-out::after {
+  bottom: 0;
+  height: 3rem;
+}
+.runs-out::before {
+  top: 0;
+  z-index: 1;
+  height: 2.5rem;
+  margin-bottom: -2.5rem;
+  opacity: 0;
+  rotate: 180deg;
+}
+@supports (animation-timeline: scroll()) {
+  .runs-out::before {
+    animation: runs-out-above linear both;
+    animation-timeline: scroll();
+    animation-range: 0 2rem;
+  }
+}
+@keyframes runs-out-above {
+  to {
+    opacity: 1;
+  }
+}
+
+/* A preview's stage and the picture on it (geometry in lib/stage.ts): the whole page where there is
+   room for it, and close up on the component where the stage is a phone's. */
+.stage-room {
+  height: var(--room);
+}
+.stage-picture {
+  top: var(--top);
+  left: var(--left);
+  width: var(--width);
+}
+@container (max-width: 26rem) {
+  .stage-room {
+    height: var(--close-height, var(--room));
+  }
+  .stage-picture {
+    top: var(--close-top, var(--top));
+    left: var(--close-left, var(--left));
+    width: var(--close-width, var(--width));
   }
 }
 

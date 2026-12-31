@@ -46,6 +46,16 @@ commit Deploy web deployed, and it's idempotent, so extra runs are harmless. Con
 (`tools/sites/**`) also trigger Deploy web, so they flow through the same path. Until the first
 publish, `/sites` shows its empty state and nothing else changes.
 
+**Approve parts.** Only parts with `"status": "approved"` are public. A person signs each one:
+`bun --filter @cc/sites-tool review` opens a page that shows the evidence next to every check
+([how](../tools/sites/README.md#approve-parts)). Commit `tools/sites/content` and merge.
+
+**Running parts and their install files.** The web build writes them into the Worker's static assets
+(`apps/web/scripts/parts.ts`): `/demo` runs the parts in a sandbox, `/r` is the shadcn registry that
+`npx shadcn add https://kesai.dev/r/…` reads. Both hold approved parts only, so nothing has to be
+uploaded and rolling back the Worker rolls them back too. The homepage is the one exception: it runs
+two parts itself, approved or not (`tools/kits-demo/src/home`: Plane's board and Cal.com's booker).
+
 **Republish now.** Actions → Publish sites → Run workflow (or
 `gh workflow run "Publish sites" --repo saisharan221/kesai`).
 
@@ -55,11 +65,17 @@ other value means enabled. Pages keep serving the last published rows.
 
 **Takedown.** A product asks to be removed (or a screenshot shows something it shouldn't):
 
-1. Hide it now, without a deploy: `update app.sites set archived = true where slug = '<slug>';`
+1. Hide its pages now, without a deploy: `update app.sites set archived = true where slug = '<slug>';`
    Archived sites disappear from `/sites`, search, the sitemap, the "Seen in" strips and MCP.
    Publishing never un-archives a site, so this holds until someone clears it by hand.
-2. Make it permanent in git: set `"archived": true` in `tools/sites/content/<slug>/site.json`, or
-   delete the folder (the next publish then deletes its rows).
+2. Take the running parts and their code down too. They are static files in the web Worker, so the
+   database can't hide them: they stay up until a deploy without them. In one commit, set
+   `"archived": true` in `tools/sites/content/<slug>/site.json` (or delete the folder; the next publish
+   then deletes its rows), which removes them from `/demo` and `/r`. Take it off the homepage and
+   `/design` as well, if it is there: the screens in the homepage's landscape
+   (`src/components/home/world/places.ts` and `studies.ts` in `apps/web`, then
+   `scripts/world-pictures.ts`), the two parts it runs (`tools/kits-demo/src/home`), the papers it
+   prints (`src/components/home/papers/papers.ts`) and `RUN_PARTS` in `src/content/run.ts`. Merge.
 3. Delete the R2 prefix `sites/<slug>/`.
 
 To take one screen out of MCP `find_references` without removing it from `/sites`, set its

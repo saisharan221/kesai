@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { kitDemoUrl } from "../components/sites/useKitDemo.ts";
+import { DEMO_SANDBOX, kitDemoUrl } from "./kit-demo.ts";
 import { gradesOf, kitRendersOf, type StateView, shownGrade } from "./teardown.ts";
 
 const diff = (missing: string[] = [], differs: string[] = []) => ({
@@ -82,24 +82,21 @@ describe("kitRendersOf", () => {
 });
 
 describe("kitDemoUrl", () => {
-  test("serves the demo beside the registry, the part from its path", () => {
-    expect(
-      kitDemoUrl(
-        { registryUrl: "http://localhost:3421/r/twenty/command-menu.json" },
-        { theme: "dark", state: "open" },
-      ),
-    ).toBe("http://localhost:3421/demo/?part=twenty/command-menu&theme=dark&state=open");
+  const url = "https://kesai.dev/r/twenty/command-menu.json";
+  test("is this site's demo page, with the part from the kit's path", () => {
+    expect(kitDemoUrl({ registryUrl: url }, { theme: "dark", state: "open" })).toBe(
+      "/demo/?part=twenty/command-menu&theme=dark&state=open",
+    );
+    expect(kitDemoUrl({ registryUrl: "x", registryPath: "r/excalidraw/help-dialog.json" })).toBe(
+      "/demo/?part=excalidraw/help-dialog",
+    );
   });
-  test("prefers registryPath over parsing the URL", () => {
-    expect(
-      kitDemoUrl({
-        registryUrl: "https://kits.example/items/help.json",
-        registryPath: "r/excalidraw/help-dialog.json",
-      }),
-    ).toBe("https://kits.example/demo/?part=excalidraw/help-dialog");
-  });
-  test("is null for a registry URL it can't place", () => {
+  test("is null for a kit it can't place", () => {
     expect(kitDemoUrl({ registryUrl: "https://kits.example/items/help.json" })).toBeNull();
     expect(kitDemoUrl({ registryUrl: "not a url" })).toBeNull();
+    expect(kitDemoUrl({ registryUrl: "x", registryPath: "r/../../etc/passwd.json" })).toBeNull();
+  });
+  test("runs without access to the page that frames it", () => {
+    expect(DEMO_SANDBOX).not.toContain("same-origin");
   });
 });

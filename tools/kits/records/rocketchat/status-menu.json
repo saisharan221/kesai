@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/rocketchat/status-menu.json",
+  "registryUrl": "https://kesai.dev/r/rocketchat/status-menu.json",
   "registryPath": "r/rocketchat/status-menu.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/status-menu.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/rocketchat/status-menu.json",
   "files": [
     "components/rocketchat-status-menu.tsx",
     "tests/rocketchat-status-menu.kesai.spec.ts"

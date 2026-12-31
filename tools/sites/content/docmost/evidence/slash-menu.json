@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "editor.slash-menu.default.light.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "editor.slash-menu.default.dark.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "editor.slash-menu.default.phone.webp",
       "box": {
-        "x": 0.0513,
-        "y": 0.3737,
-        "w": 0.8103,
-        "h": 0.4692
+        "x": 0.0821,
+        "y": 0.3879,
+        "w": 0.7487,
+        "h": 0.4408
       },
       "rect": {
         "x": 32,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "editor.slash-menu.selected.light.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "editor.slash-menu.selected.dark.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "editor.slash-menu.hover.light.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "editor.slash-menu.hover.dark.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -196,10 +196,10 @@
       "variant": "light",
       "file": "editor.slash-menu.filled.light.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -220,10 +220,10 @@
       "variant": "dark",
       "file": "editor.slash-menu.filled.dark.webp",
       "box": {
-        "x": 0.3167,
-        "y": 0.3504,
-        "w": 0.2194,
-        "h": 0.44
+        "x": 0.325,
+        "y": 0.3638,
+        "w": 0.2028,
+        "h": 0.4133
       },
       "rect": {
         "x": 468,
@@ -394,20 +394,20 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0567,
-          "y": 0.0457,
-          "w": 0.8866,
-          "h": 0.9088
+          "x": 0,
+          "y": 0.0001,
+          "w": 1,
+          "h": 0.9999
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0567,
-          "y": 0.0457,
-          "w": 0.8866,
-          "h": 0.9088
+          "x": 0,
+          "y": 0.0001,
+          "w": 1,
+          "h": 0.9999
         },
         "variant": "dark"
       }

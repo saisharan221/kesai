@@ -1,11 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import {
-  cursorInstallUrl,
-  HERO_CLIENTS,
-  mcpClients,
-  SETUP_CLIENTS,
-  vscodeInstallUrl,
-} from "./mcp-clients.ts";
+import { cursorInstallUrl, mcpClients, vscodeInstallUrl } from "./mcp-clients.ts";
 
 const URL = "https://mcp.kesai.dev/mcp";
 
@@ -28,9 +22,8 @@ describe("mcp clients", () => {
   });
 
   it("points every client at the same endpoint, never at an API key", () => {
-    for (const id of SETUP_CLIENTS) {
-      const client = clients[id];
-      if (id !== "agents") expect(client.code).toContain(URL);
+    for (const client of Object.values(clients)) {
+      if (client.id !== "agents" && client.id !== "skill") expect(client.code).toContain(URL);
       expect(client.code.toLowerCase()).not.toMatch(/api[_-]?key|bearer|authorization/);
     }
   });
@@ -42,21 +35,13 @@ describe("mcp clients", () => {
     expect(JSON.parse(clients.antigravity.code)).toEqual({
       mcpServers: { kesai: { serverUrl: URL } },
     });
-    expect(clients.antigravity.where).toBe("~/.gemini/config/mcp_config.json");
   });
 
-  it("keeps the hero client-agnostic: the onboarding prompt leads, clients and endpoint follow", () => {
-    expect(HERO_CLIENTS[0]).toBe("prompt");
-    expect(SETUP_CLIENTS[0]).toBe("prompt");
-    expect(SETUP_CLIENTS).toContain("antigravity");
-    expect(SETUP_CLIENTS).not.toContain("windsurf" as never);
-    expect(HERO_CLIENTS).toContain("url");
-    expect(HERO_CLIENTS.length).toBeGreaterThanOrEqual(6);
-    expect(new Set(SETUP_CLIENTS).size).toBe(SETUP_CLIENTS.length);
+  it("has a prompt any agent can follow, and one click where the client takes a link", () => {
     expect(clients.prompt.code).toContain("/llms.txt");
     expect(clients.prompt.code).toContain(URL);
     expect(clients.prompt.code).toContain("npx skills add");
-    expect(clients.prompt.code).toContain("list_libraries");
+    expect(clients.prompt.code).toContain("find_references");
     expect(clients.cursor.install?.href).toBe(cursorInstallUrl(URL));
     expect(clients.vscode.install?.href).toBe(vscodeInstallUrl(URL));
   });

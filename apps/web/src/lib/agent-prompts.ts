@@ -1,8 +1,8 @@
 // Shared, self-onboarding prompts users can copy and paste straight into any coding agent
-// (Claude Code, Cursor, Codex, Windsurf, Cline, etc.). Every catalog prompt includes a 1-line
+// (Claude Code, Cursor, Codex, Antigravity, Cline, etc.). Every catalog prompt includes a 1-line
 // fallback pointing at llms.txt + the remote MCP endpoint so fresh agents self-configure first.
 
-import type { CompareEntry } from "@cc/core";
+import { type CompareEntry, midSentence, withArticle } from "@cc/core";
 
 export interface PromptSiteConfig {
   siteUrl: string;
@@ -25,15 +25,25 @@ export function withOnboardingFallback(prompt: string, cfg: PromptSiteConfig): s
   return `${prompt.trimEnd()}\n\n${connectFallback(cfg)}`;
 }
 
+/** A rule for AGENTS.md or CLAUDE.md, so an agent uses Kesai without being asked. */
+export const AGENTS_RULE = [
+  "## UI (Kesai MCP)",
+  "Before building or changing a screen, call `get_design_playbook`, study what",
+  "`find_references` returns, and install the parts that fit instead of writing",
+  "them. Finish with `check_design` on the rendered page. Before adding a UI",
+  "library or a common component, use `compare_components` (measured gzip size,",
+  "headless primitives, licence), then `get_component_source`.",
+].join("\n");
+
 /** Hero & #mcp onboarding prompt: connects the remote MCP server, installs the skill, and verifies. */
 export function agentOnboardingPrompt(cfg: PromptSiteConfig): string {
   const llmsUrl = `${baseSiteUrl(cfg.siteUrl)}/llms.txt`;
   const repo = cfg.githubRepo?.trim() || DEFAULT_REPO;
   return [
     `Read ${llmsUrl} and set up Kesai for this project:`,
-    `1. Connect the remote Kesai MCP server (${cfg.mcpUrl}, Streamable HTTP, free OAuth sign-in) for my current coding agent.`,
+    `1. Connect the remote Kesai MCP server (${cfg.mcpUrl}, Streamable HTTP, no account or API key needed) for my current coding agent.`,
     `2. Install the Kesai design skill (npx skills add ${repo}).`,
-    "3. Verify the connection by calling list_libraries and tell me when it's ready.",
+    '3. Check it works by calling find_references with the pattern "dashboard", then ask me which screen to build first.',
   ].join("\n");
 }
 
@@ -48,7 +58,7 @@ export function componentAgentPrompt(
 /** Compare-page prompt for `/compare/$type`. */
 export function compareAgentPrompt(type: string, label: string, cfg: PromptSiteConfig): string {
   return [
-    `Help me choose a ${label.toLowerCase()} that fits this project.`,
+    `Help me choose ${withArticle(midSentence(label))} that fits this project.`,
     "First inspect the existing UI and establish the product's visual direction, typography, spacing, motion, and interaction requirements. Ask me about any missing design intent rather than inventing it.",
     `Use Kesai MCP compare_components(type="${type}") to compare actual alternatives against that brief and the project's stack, existing dependencies, measured gzip size, primitive, and licence. Reuse existing project primitives when they fit; do not add a library or decorative motion just for novelty.`,
     "Explain the choice and trade-offs before installation. If a new component is needed, inspect and install it with get_component_source, preserving its source, author, licence, and attribution header.",

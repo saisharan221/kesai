@@ -1,28 +1,27 @@
-// The header's main nav: three menus, one per area of Kesai. Browse holds the catalogue (Compare,
-// Components, Libraries, Sites), Agents the design workflow, the tells catalogue and the MCP server,
-// Resources the blog, the methodology and every content hub added later. Each menu lists its pages
-// first, in a left column, and shows a drawn preview of the hovered or focused page beside the list,
-// smaller than the list, so the visual helps people choose without crowding the navigation.
+// The header's main nav: two pages (How it works, Docs), then two menus. Browse holds what there is
+// to look through (Teardowns, Compare, Components, Libraries) and shows a drawn preview of the
+// hovered or focused page beside the list, smaller than the list, so the visual helps people choose
+// without crowding the navigation. Resources holds reading, led by the latest posts.
 // Menus open on click, ↓ or hover (after a short intent delay, so a pointer passing by opens
 // nothing); once one is open, moving to another switches at once. They close on Escape, outside
 // click, tabbing away and navigation.
 import { cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchLatestPosts, type LatestPost } from "../lib/blog.functions.ts";
 import { blogImageSrcSet, blogImageUrl } from "../lib/blog.ts";
 import {
-  AGENTS,
-  BROWSE,
   groupItems,
   isActiveItem,
+  NAV_GROUPS,
+  type NavFlags,
   type NavGroup,
   type NavItem,
+  PAGES,
   RESOURCES,
 } from "../lib/nav.ts";
 import { shortlist } from "../lib/store.ts";
 import { NavLink, useLocationHash, usePathname } from "./Header.tsx";
-import { ClientMark } from "./landing/ClientMark.tsx";
 import { hasNavVisual, NavVisual } from "./NavVisuals.tsx";
 
 /** Hover must rest this long before a closed menu opens, so a pointer passing by opens nothing. */
@@ -34,7 +33,7 @@ const CLOSE_DELAY = 180;
 export const barItem =
   "inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors";
 export const barItemState = (active: boolean) =>
-  active ? "bg-surface text-fg" : "text-fg-muted hover:bg-surface/60 hover:text-fg";
+  active ? "bg-surface-2 text-fg" : "text-fg-muted hover:bg-surface-2/70 hover:text-fg";
 
 /* Latest posts: fetched once per page load, the first time anything shows intent (idle after
    load on desktop, a hover or focus on Resources, opening the drawer), then shared. */
@@ -73,13 +72,11 @@ export function NavRow({
   active,
   onClick,
   className,
-  trailing,
 }: {
   item: NavItem;
   active: boolean;
   onClick?: () => void;
   className?: string;
-  trailing?: ReactNode;
 }) {
   const ids = shortlist.use();
   return (
@@ -104,14 +101,13 @@ export function NavRow({
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium text-fg">{item.label}</span>
-        <span className="mt-0.5 block truncate text-xs text-fg-subtle">{item.hint}</span>
+        <span className="mt-0.5 block truncate text-meta text-fg-subtle">{item.hint}</span>
       </span>
-      {trailing}
     </NavLink>
   );
 }
 
-/** Card frame shared by the agent pages and the posts: a 16:10 visual, a title, one line. */
+/** Card frame of a post: a 16:10 cover, a title, one line. */
 const cardFrame = (active: boolean) =>
   cn(
     "flex w-full min-w-0 flex-col gap-2.5 rounded-tile p-2 transition-colors",
@@ -123,7 +119,7 @@ function CardText({ title, line }: { title: string; line: string }) {
   return (
     <span className="block px-1 pb-0.5">
       <span className="line-clamp-2 block text-sm font-medium text-fg">{title}</span>
-      <span className="mt-0.5 block text-xs text-fg-subtle">{line}</span>
+      <span className="mt-0.5 block text-meta text-fg-subtle">{line}</span>
     </span>
   );
 }
@@ -160,6 +156,9 @@ function PostCard({
           srcSet={blogImageSrcSet(post.image.url, 360)}
           sizes="16rem"
           alt=""
+          aria-hidden="true"
+          width={360}
+          height={225}
           loading="lazy"
           decoding="async"
           draggable={false}
@@ -193,19 +192,8 @@ function PostRow({
       )}
     >
       <span className="line-clamp-2 block text-sm font-medium text-fg">{post.title}</span>
-      <span className="mt-0.5 block text-xs text-fg-subtle">{post.readingMinutes} min read</span>
+      <span className="mt-0.5 block text-meta text-fg-subtle">{post.readingMinutes} min read</span>
     </Link>
-  );
-}
-
-/** The agents Kesai's MCP is set up for, shown on the MCP row so people spot their own tool. */
-export function AgentMarks({ className }: { className?: string }) {
-  return (
-    <span className={cn("flex shrink-0 items-center gap-1 self-center", className)}>
-      <ClientMark id="claude-code" size={16} className="rounded-mini" />
-      <ClientMark id="cursor" size={16} className="rounded-mini" />
-      <ClientMark id="codex" size={16} className="rounded-mini" />
-    </span>
   );
 }
 
@@ -222,12 +210,7 @@ export function RowList({
     <ul>
       {items.map((item) => (
         <li key={item.key}>
-          <NavRow
-            item={item}
-            active={isActive(item)}
-            onClick={onPick}
-            trailing={item.key === "mcp" ? <AgentMarks /> : undefined}
-          />
+          <NavRow item={item} active={isActive(item)} onClick={onPick} />
         </li>
       ))}
     </ul>
@@ -238,23 +221,23 @@ export function RowList({
  *  page on the right. The preview starts on the current page (or the first one) and swaps at once,
  *  with no animation: it answers "what's behind this link" while the pointer is on it. */
 export function PreviewGroup({
-  group,
+  items,
   isActive,
   onPick,
 }: {
-  group: NavGroup;
+  items: readonly NavItem[];
   isActive: (item: NavItem) => boolean;
   onPick?: () => void;
 }) {
   const ids = shortlist.use();
-  const withImage = group.items.filter(hasNavVisual);
+  const withImage = items.filter(hasNavVisual);
   const start = withImage.find(isActive) ?? withImage[0];
   const [shown, setShown] = useState(start?.key);
   const preview = withImage.find((item) => item.key === shown) ?? start;
   return (
     <div className="flex gap-2">
       <ul className="w-72">
-        {group.items.map((item) => (
+        {items.map((item) => (
           <li
             key={item.key}
             onPointerEnter={() => hasNavVisual(item) && setShown(item.key)}
@@ -281,18 +264,18 @@ export function PreviewGroup({
   );
 }
 
-/** The Resources group's content: the two latest posts as cards, then the blog and other rows. */
+/** The Resources group's content: the two latest posts as cards, then its pages as rows. */
 export function ResourcesGroup({
-  cmsEnabled,
+  flags,
   isActive,
   onPick,
 }: {
-  cmsEnabled: boolean;
+  flags: NavFlags;
   isActive: (item: NavItem) => boolean;
   onPick?: () => void;
 }) {
   const pathname = usePathname();
-  const posts = useLatestPosts(cmsEnabled);
+  const posts = useLatestPosts(flags.blog);
   return (
     <div className="flex flex-col gap-1">
       {/* Posts appear once loaded, with no placeholder that could collapse under the cursor.
@@ -307,7 +290,7 @@ export function ResourcesGroup({
         </ul>
       ) : posts && posts.length > 0 ? (
         <section aria-labelledby="latest-posts" className="border-b border-line/60 pb-1">
-          <h3 id="latest-posts" className="px-3 pt-2 pb-1 text-xs font-medium text-fg-subtle">
+          <h3 id="latest-posts" className="px-3 pt-2 pb-1 text-meta font-medium text-fg-subtle">
             Latest posts
           </h3>
           <ul>
@@ -319,37 +302,35 @@ export function ResourcesGroup({
           </ul>
         </section>
       ) : null}
-      <RowList items={groupItems(RESOURCES, cmsEnabled)} isActive={isActive} onPick={onPick} />
+      <RowList items={groupItems(RESOURCES, flags)} isActive={isActive} onPick={onPick} />
     </div>
   );
 }
 
 type MenuKey = NavGroup["key"];
-const MENUS: readonly NavGroup[] = [BROWSE, AGENTS, RESOURCES];
 
-export function NavMenus({ cmsEnabled }: { cmsEnabled: boolean }) {
+export function NavMenus({ flags }: { flags: NavFlags }) {
   const pathname = usePathname();
   const hash = useLocationHash();
-  const _ids = shortlist.use();
   const [open, setOpen] = useState<MenuKey | null>(null);
   const root = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hoverOpenedAt = useRef(0);
   const isActive = (item: NavItem) => isActiveItem(item, pathname, hash);
-  const posts = useLatestPosts(cmsEnabled);
+  const posts = useLatestPosts(flags.blog);
   const close = () => setOpen(null);
   const clear = () => clearTimeout(timer.current);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   // Warm the latest posts once the page is idle, so Resources opens with its covers ready.
   useEffect(() => {
-    if (!cmsEnabled || !window.matchMedia("(min-width: 64rem)").matches) return;
+    if (!flags.blog || !window.matchMedia("(min-width: 64rem)").matches) return;
     const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
     const id = idle(() => loadLatestPosts());
     return () => (window.cancelIdleCallback ?? clearTimeout)(id as number);
-  }, [cmsEnabled]);
+  }, [flags.blog]);
 
-  // Close on navigation (also covers the hash change for MCP).
+  // Close on navigation (also covers the hash change for Connect).
   useEffect(() => {
     if (pathname || hash) setOpen(null);
   }, [pathname, hash]);
@@ -374,7 +355,7 @@ export function NavMenus({ cmsEnabled }: { cmsEnabled: boolean }) {
   }, [open]);
 
   const intent = (key: MenuKey) => {
-    if (key === "resources" && cmsEnabled) loadLatestPosts();
+    if (key === "resources" && flags.blog) loadLatestPosts();
   };
 
   return (
@@ -387,10 +368,22 @@ export function NavMenus({ cmsEnabled }: { cmsEnabled: boolean }) {
         if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(null);
       }}
     >
-      {MENUS.map((group) => {
-        const key = group.key as MenuKey;
+      {PAGES.map((item) => (
+        <NavLink
+          key={item.key}
+          item={item}
+          active={isActive(item)}
+          ids={[]}
+          className={cn(barItem, barItemState(isActive(item)))}
+        >
+          {item.label}
+        </NavLink>
+      ))}
+      {NAV_GROUPS.map((group) => {
+        const key = group.key;
         const expanded = open === key;
-        const current = groupItems(group, cmsEnabled).some(isActive);
+        const items = groupItems(group, flags);
+        const current = items.some(isActive);
         return (
           <div
             key={key}
@@ -467,12 +460,12 @@ export function NavMenus({ cmsEnabled }: { cmsEnabled: boolean }) {
                   <PreviewGroup
                     // Remount on each open so the preview starts on the current page again.
                     key={expanded ? "open" : "closed"}
-                    group={group}
+                    items={items}
                     isActive={isActive}
                     onPick={close}
                   />
                 ) : (
-                  <ResourcesGroup cmsEnabled={cmsEnabled} isActive={isActive} onPick={close} />
+                  <ResourcesGroup flags={flags} isActive={isActive} onPick={close} />
                 )}
               </div>
             </div>

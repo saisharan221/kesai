@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "Apache-2.0",
-  "registryUrl": "http://localhost:3421/r/appsmith/widget-tree.json",
+  "registryUrl": "https://kesai.dev/r/appsmith/widget-tree.json",
   "registryPath": "r/appsmith/widget-tree.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/widget-tree.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/appsmith/widget-tree.json",
   "files": [
     "components/appsmith-ui.tsx",
     "components/appsmith-widget-tree.tsx",

@@ -1,0 +1,195 @@
+/**
+ * Makes the pictures the home page's landscape is drawn with (src/components/home/world), in
+ * public/media/home: the real screens on it, cut from the captures in tools/sites/content, small and
+ * all in one (screens-<theme>.webp), and the three the page looks at closely on their own
+ * (studied-<id>-<theme>.webp). Then what the camera sees of it (opening-<theme>.webp, island-<id>-
+ * <theme>.webp, and a phone's -phone.webp), for phones, without WebGL and for people who asked for
+ * less motion. Run it again after a study or the landscape has changed:
+ *
+ *   bun run apps/web/scripts/world-pictures.ts [screens] [views]
+ */
+import { statSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { STUDIES } from "../src/components/home/studies.ts";
+import { ATLAS, SCREEN, SCREENS } from "../src/components/home/world/places.ts";
+import { openLandscape, type View } from "./landscape.ts";
+
+const from = createRequire(new URL("../../../tools/sites/package.json", import.meta.url));
+const { chromium } = from("playwright") as typeof import("playwright");
+const sharp = from("sharp") as typeof import("sharp").default;
+const OUT = fileURLToPath(new URL("../public/media/home/", import.meta.url));
+const THEMES = ["dark", "light"] as const;
+const only = process.argv.slice(2);
+const wanted = (part: string) => only.length === 0 || only.includes(part);
+const kb = (file: string) => `${Math.round(statSync(file).size / 1024)} KB`;
+
+/** A site's icon the capture could not load: the page's own ground goes over the broken picture. */
+const MENDED: Partial<Record<string, readonly [number, number, number, number]>> = {
+  "umami/overview": [277, 80, 28, 28],
+};
+
+/** A capture of the library, and how many pixels it has for each of the screen's. */
+async function captured(name: string, theme: (typeof THEMES)[number]) {
+  const file = fileURLToPath(
+    new URL(`../../../tools/sites/content/${name}.${theme}.webp`, import.meta.url),
+  );
+  const { width = SCREEN.w } = await sharp(file).metadata();
+  const has = width / SCREEN.w;
+  const px = (n: number) => Math.round(n * has);
+  let whole = sharp(file).removeAlpha();
+  const hole = MENDED[name];
+  if (hole) {
+    const [x, y, w, h] = hole;
+    const ground = await sharp(file)
+      .extract({ left: px(x + w + 60), top: px(y - 14), width: 1, height: 1 })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    const background = { r: ground[0] ?? 0, g: ground[1] ?? 0, b: ground[2] ?? 0 };
+    const patch = { create: { width: px(w), height: px(h), channels: 3 as const, background } };
+    whole = sharp(
+      await whole
+        .composite([{ input: patch, left: px(x), top: px(y) }])
+        .png()
+        .toBuffer(),
+    );
+  }
+  return { has, whole, px };
+}
+
+// ---------- The screens ----------
+/** The three on their own have this many pixels for each of the screen's. */
+const DENSITY = 1.5;
+
+if (wanted("screens")) {
+  for (const theme of THEMES) {
+    for (const s of STUDIES) {
+      const { has, whole, px } = await captured(`${s.id}/${s.capture}`, theme);
+      const { x, y, w, h } = s.part;
+      let part = whole.extract({ left: px(x), top: px(y), width: px(w), height: px(h) }).resize({
+        width: SCREEN.w * DENSITY,
+        height: SCREEN.h * DENSITY,
+        fit: "fill",
+        kernel: "lanczos3",
+      });
+      // Enlarged captures lose their edge; this gives it back.
+      if (has * (w / SCREEN.w) < DENSITY) part = part.sharpen({ sigma: 1, m1: 1.1, m2: 2.2 });
+      const file = `${OUT}studied-${s.id}-${theme}.webp`;
+      await part.webp({ quality: 74, effort: 6, smartSubsample: true }).toFile(file);
+      console.log(file.slice(OUT.length), kb(file));
+    }
+    const { across, w, h, gap } = ATLAS;
+    const cells = await Promise.all(
+      SCREENS.map(async ({ capture }, i) => {
+        const study = STUDIES.find((s) => `${s.id}/${s.capture}` === capture && i < STUDIES.length);
+        const { whole, px } = await captured(capture, theme);
+        const { x, y, w: pw, h: ph } = study?.part ?? { x: 0, y: 0, ...SCREEN };
+        const input = await whole
+          .extract({ left: px(x), top: px(y), width: px(pw), height: px(ph) })
+          .resize({ width: w, height: h, fit: "fill", kernel: "lanczos3" })
+          // Around each one its own edge goes on, so a neighbour never shows through.
+          .extend({
+            top: gap / 2,
+            bottom: gap / 2,
+            left: gap / 2,
+            right: gap / 2,
+            extendWith: "copy",
+          })
+          .png()
+          .toBuffer();
+        return {
+          input,
+          left: (i % across) * (w + gap),
+          top: Math.floor(i / across) * (h + gap),
+        };
+      }),
+    );
+    const file = `${OUT}screens-${theme}.webp`;
+    await sharp({
+      create: {
+        width: across * (w + gap),
+        height: Math.ceil(SCREENS.length / across) * (h + gap),
+        channels: 3,
+        background: "#000",
+      },
+    })
+      .composite(cells)
+      .webp({ quality: 62, effort: 6, smartSubsample: true })
+      .toFile(file);
+    console.log(file.slice(OUT.length), kb(file));
+  }
+}
+
+// ---------- What the camera sees of it ----------
+interface Picture extends View {
+  file: string;
+  quality: number;
+}
+
+const FIRST: readonly Picture[] = [
+  {
+    // Beside the words and behind the app, as a large screen shows it: centred, like the page.
+    file: "opening",
+    ...{ w: 1920, h: 1688, ratio: 1.25, quality: 62 },
+    // It ends in the page by its mask (world.css): a fade in the picture would come out in bands.
+    still: { view: "high" },
+    app: [352, 800, 1216, 720],
+    stage: [832, 1900, 816, 768],
+  },
+  {
+    // Above the words, for a phone.
+    file: "opening-phone",
+    ...{ w: 720, h: 300, ratio: 2, quality: 66 },
+    still: {
+      view: "high",
+      fade: 40,
+      edge: [1500, 60, -1 / 200],
+      high: { x: 360, y: 96, ahead: 1210, right: 330, tilt: 0.9, away: 3300 },
+    },
+    app: [0, 300, 720, 100],
+    stage: [0, 400, 720, 100],
+  },
+];
+
+/** A study: the whole section, and for a phone what comes out of it. They end in the page by their
+    mask too (studied.css). */
+const CLOSER = (id: string): readonly Picture[] => [
+  {
+    file: `island-${id}`,
+    ...{ w: 1600, h: 1136, ratio: 1.2, quality: 70 },
+    still: { view: "study" },
+    app: [192, -500, 1216, 10],
+    stage: [704, 96, 784, 768],
+  },
+  {
+    file: `island-${id}-phone`,
+    ...{ w: 430, h: 554, ratio: 2.2, quality: 68 },
+    still: { view: "part" },
+    app: [0, -500, 430, 10],
+    stage: [-105, 284, 640, 0],
+  },
+];
+
+if (wanted("views")) {
+  const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
+  try {
+    const shoot = await openLandscape(browser);
+    const views = [
+      ...FIRST.map((view) => ({ view, at: 0 })),
+      ...STUDIES.flatMap((s, at) => CLOSER(s.id).map((view) => ({ view, at }))),
+    ];
+    for (const theme of THEMES) {
+      for (const { view, at } of views) {
+        const file = `${OUT}${view.file.replace(/(-phone)?$/, `-${theme}$1`)}.webp`;
+        await sharp(await shoot(view, theme, at))
+          .removeAlpha()
+          .webp({ quality: view.quality, effort: 6, smartSubsample: true })
+          .toFile(file);
+        console.log(file.slice(OUT.length), kb(file));
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}

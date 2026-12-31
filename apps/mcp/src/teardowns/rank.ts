@@ -2,7 +2,7 @@
 // every approved part of every live site. Plain token scoring with named reasons, so an agent can
 // see why a part ranked where it did; no embeddings, nothing to drift.
 
-import { copyVerdict, typeLabel } from "@cc/core";
+import { copyVerdict, midSentence, typeLabel, withArticle } from "@cc/core";
 import type { PartRecord, SiteRecord } from "../sites.ts";
 
 export interface Candidate {
@@ -80,7 +80,7 @@ export function scorePart(c: Candidate, intent: QueryIntent, type?: string): Ran
   if (type) {
     if (part.componentType !== type) return { ...c, score: -1, why: ["different component type"] };
     score += 4;
-    why.push(`is a ${typeLabel(type).toLowerCase()}`);
+    why.push(`is ${withArticle(midSentence(typeLabel(type)))}`);
   }
   const typeHits = hits(intent.tokens, `${part.componentType} ${typeLabel(part.componentType)}`);
   if (typeHits.length) {

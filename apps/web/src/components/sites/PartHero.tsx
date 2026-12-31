@@ -2,9 +2,10 @@
 //
 // "Component" is the kit running in a frame sized to the part, in the page's theme, so people can
 // click and type into it. Its box is the final size from the first paint and holds a screenshot of
-// the kit itself, which stays if the kit host can't be reached or its demo never says it has this
-// part (a stale build). Kits without a captured poster show the product's screenshot first instead.
-// "In <product>" is the whole captured screen with the part lit.
+// the kit itself, which stays if the demo never says it has this part (a stale build). Kits without
+// a captured poster show the product's screenshot first instead. "In <product>" is the whole
+// captured screen with the part lit.
+import { midSentence } from "@cc/core";
 import {
   KIT_FIT_OVER,
   KIT_MAX_H,
@@ -27,12 +28,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { preconnect } from "react-dom";
+import { DEMO_SANDBOX, kitDemoUrl } from "../../lib/kit-demo.ts";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import type { KitPreviewView, PartKit } from "../../lib/teardown.ts";
 import { CropStage } from "./Crop.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { canFrame, kitDemoUrl, useKitDemo } from "./useKitDemo.ts";
 
 /** Phone layout with no reported rect: the frame's height at most. */
 const PHONE_H = 560;
@@ -48,15 +48,18 @@ function kitRect(r: unknown): KitRect | null {
 }
 
 /**
- * Ready once the demo inside the frame posts that it rendered `part` (see the kit proof app), with
- * the part's rect when the demo sends one, kept current as it settles.
+ * Ready once the demo inside `frame` posts that it rendered `part` (tools/kits-demo), with the
+ * part's rect when the demo sends one, kept current as it settles.
  */
-function useKitReady(src: string | null, part: string | null) {
+function useKitReady(
+  frame: RefObject<HTMLIFrameElement | null>,
+  src: string | null,
+  part: string | null,
+) {
   const [state, setState] = useState<{ src: string; rect: KitRect | null } | null>(null);
   useEffect(() => {
     setState(null);
     if (!src || !part) return;
-    const origin = new URL(src).origin;
     let heard = false;
     const onMessage = (e: MessageEvent) => {
       const d = e.data as {
@@ -65,7 +68,9 @@ function useKitReady(src: string | null, part: string | null) {
         ready?: boolean;
         rect?: unknown;
       } | null;
-      if (e.origin === origin && d?.source === "kesai-kit" && d.part === part && d.ready) {
+      // The frame is sandboxed, so its origin is opaque: the window is what tells it apart.
+      const ours = frame.current && e.source === frame.current.contentWindow;
+      if (ours && d?.source === "kesai-kit" && d.part === part && d.ready) {
         heard = true;
         setState({ src, rect: kitRect(d.rect) });
       }
@@ -78,7 +83,7 @@ function useKitReady(src: string | null, part: string | null) {
       window.removeEventListener("message", onMessage);
       window.clearTimeout(timer);
     };
-  }, [src, part]);
+  }, [frame, src, part]);
   const current = state && state.src === src ? state : null;
   return { ready: current !== null, rect: current?.rect ?? null };
 }
@@ -97,9 +102,9 @@ function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   return [ref, width];
 }
 
-/** The `<site>/<part>` id the demo answers to, from the kit's registry path. */
+/** The `<site>/<part>` id the demo answers to. */
 function demoPart(src: string | null): string | null {
-  return src ? new URL(src).searchParams.get("part") : null;
+  return src ? new URLSearchParams(src.split("?")[1]).get("part") : null;
 }
 
 /**
@@ -224,8 +229,9 @@ function PosterKit({
   const frame = preview[mode];
   const src = client && available && box.w ? kitDemoUrl(kit, { theme }) : null;
   // The hash keys "ready" to this layout: the other one is a new frame, not ready yet.
-  const framed = src && canFrame(src) ? `${src}&embed#${mode}` : null;
-  const { ready, rect } = useKitReady(framed, demoPart(src));
+  const framed = src ? `${src}&embed#${mode}` : null;
+  const live = useRef<HTMLIFrameElement>(null);
+  const { ready, rect } = useKitReady(live, framed, demoPart(src));
   const view = posterView(frame, rect, mode, box);
   const { desktop, phone } = preview;
   const vars = {
@@ -268,9 +274,10 @@ function PosterKit({
         {framed && (
           <iframe
             key={framed}
+            ref={live}
             src={framed}
             title={`${label}, live`}
-            sandbox="allow-scripts allow-same-origin allow-forms"
+            sandbox={DEMO_SANDBOX}
             tabIndex={ready ? undefined : -1}
             aria-hidden={ready ? undefined : true}
             className={cn(
@@ -307,7 +314,8 @@ function LiveKit({
   const theme = useDocumentTheme();
   const src = kitDemoUrl(kit, { theme });
   const framed = src ? `${src}&embed` : null;
-  const { ready, rect } = useKitReady(framed, demoPart(src));
+  const live = useRef<HTMLIFrameElement>(null);
+  const { ready, rect } = useKitReady(live, framed, demoPart(src));
   const [ref, available] = useWidth<HTMLDivElement>();
   const [grown, setGrown] = useState<{ src: string | null; width: number }>({
     src: null,
@@ -359,9 +367,10 @@ function LiveKit({
         >
           <iframe
             key={framed}
+            ref={live}
             src={framed}
             title={`${part.label}, live`}
-            sandbox="allow-scripts allow-same-origin allow-forms"
+            sandbox={DEMO_SANDBOX}
             tabIndex={ready ? undefined : -1}
             aria-hidden={ready ? undefined : true}
             className="absolute top-0 left-0 block border-0"
@@ -392,7 +401,7 @@ function InProduct({
   const img = (src: string, cls: string) => (
     <img
       src={src}
-      alt={`${siteName}, ${screen.title}, with the ${part.label.toLowerCase()} highlighted`}
+      alt={`${siteName}, ${screen.title}, with the ${midSentence(part.label)} highlighted`}
       width={screen.width}
       height={screen.height}
       decoding="async"
@@ -434,10 +443,7 @@ export function PartHero({
   siteName: string;
 }) {
   const kit = part.teardown?.kit ?? null;
-  const reachable = useKitDemo(kit);
   const preview = part.teardown?.preview ?? null;
-  const origin = kit ? kitDemoUrl(kit) : null;
-  if (origin) preconnect(new URL(origin).origin);
   const [view, setView] = useState<View>("component");
   useEffect(() => setView("component"), [part.key]);
   const id = useId();
@@ -453,7 +459,7 @@ export function PartHero({
     setView(next);
     tabs.current?.querySelector<HTMLButtonElement>(`[data-view="${next}"]`)?.focus();
   };
-  const demo = kit && reachable ? kitDemoUrl(kit) : null;
+  const demo = kit ? kitDemoUrl(kit) : null;
   return (
     <figure className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -481,17 +487,13 @@ export function PartHero({
             </button>
           ))}
         </div>
-        {kit && view === "component" && (
-          // Always in the layout, so the row never grows when the probe answers.
+        {demo && view === "component" && (
           <a
-            href={demo ?? undefined}
+            href={demo}
             target="_blank"
             rel="noreferrer noopener"
-            className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-meta font-medium text-fg-muted transition-colors hover:text-fg pointer-coarse:min-h-11",
-              !demo && "invisible",
-            )}
-            data-tip="Open the running kit in a new tab"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-meta font-medium text-fg-muted transition-colors hover:text-fg touch:min-h-11"
+            data-tip="Open the running part in a new tab"
           >
             Open
             <Icon name="arrowUpRight" size={13} />
@@ -517,7 +519,7 @@ export function PartHero({
             preview={preview}
             label={`${siteName} ${part.label}`}
           />
-        ) : kit && reachable ? (
+        ) : kit ? (
           <LiveKit key={part.key} kit={kit} part={part} screen={screen} siteName={siteName} />
         ) : part.crop ? (
           <CropStage

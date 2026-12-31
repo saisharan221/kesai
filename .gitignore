@@ -16,6 +16,11 @@ out/
 # Generated route tree (regenerated on dev/build)
 apps/web/src/routeTree.gen.ts
 
+# Running parts and the install registry (apps/web/scripts/parts.ts, before every dev and build)
+apps/web/public/demo/
+apps/web/public/r/
+apps/web/src/parts.gen.ts
+
 # Environment variables
 .env
 .env.*

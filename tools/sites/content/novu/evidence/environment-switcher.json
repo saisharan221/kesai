@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "environments.environment-switcher.default.light.webp",
       "box": {
-        "x": 0,
-        "y": 0.0956,
-        "w": 0.1924,
-        "h": 0.1356
+        "x": 0.0083,
+        "y": 0.1089,
+        "w": 0.1757,
+        "h": 0.1089
       },
       "rect": {
         "x": 12,
@@ -52,10 +52,10 @@
       "variant": "light",
       "file": "environments.environment-switcher.hover.light.webp",
       "box": {
-        "x": 0,
-        "y": 0.0956,
-        "w": 0.1924,
-        "h": 0.1356
+        "x": 0.0083,
+        "y": 0.1089,
+        "w": 0.1757,
+        "h": 0.1089
       },
       "rect": {
         "x": 12,
@@ -175,10 +175,10 @@
       {
         "element": "root",
         "rect": {
-          "x": 0.0423,
-          "y": 0.1379,
-          "w": 0.8908,
-          "h": 0.7241
+          "x": 0.0001,
+          "y": 0,
+          "w": 0.9986,
+          "h": 0.9999
         },
         "variant": "light"
       }

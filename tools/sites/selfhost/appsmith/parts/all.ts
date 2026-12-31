@@ -6,7 +6,7 @@
  * Needs the local instance (../up.sh).
  */
 import type { Page } from "playwright";
-import { loadSite } from "../../../src/content.ts";
+import { type CropMargin, loadSite } from "../../../src/content.ts";
 import { type PartSpec, runPart } from "../../../src/partrun.ts";
 import { CHECKOUT, LOCK } from "../lock.ts";
 
@@ -122,7 +122,7 @@ interface Entry {
   keyboard: PartSpec["keyboard"];
   phone?: boolean;
   ready: string;
-  pad?: number;
+  margin?: CropMargin;
   tagged?: string;
   note?: string;
 }
@@ -238,7 +238,6 @@ const ENTRIES: Entry[] = [
     interactive: filled(`${OMNI} input`, "table", '"table" typed: matching entities are listed'),
     keyboard: overlay(OMNI, openOmni, "body"),
     tagged: `${OMNI} [data-kesai-src]`,
-    pad: 12,
     phone: false,
   },
   {
@@ -268,7 +267,7 @@ const ENTRIES: Entry[] = [
     ],
     interactive: hover(
       ".t--action-bottom-pane-container [role=tab]:has-text('Response')",
-      "Pointer on Response",
+      "Pointer on Response: only the cursor changes",
     ),
     keyboard: standing(".t--action-bottom-pane-container"),
     phone: false,
@@ -283,7 +282,7 @@ const ENTRIES: Entry[] = [
     open: click("[data-testid=t--add-item]"),
     interactive: hover(`${PICKER} >> text=bindery_db`, "Pointer on the Postgres datasource"),
     keyboard: standing(PICKER),
-    pad: 12,
+    margin: 12,
     phone: false,
     tagged: "[data-kesai-src*='QueryAddView.tsx']",
   },
@@ -301,7 +300,6 @@ const ENTRIES: Entry[] = [
     interactive: hover(`${MODAL} >> text=Manage users`, "Pointer on Manage users"),
     keyboard: overlay(MODAL, (page) => pressOn(page, SHARE), SHARE),
     tagged: `${MODAL} form[data-kesai-src]`,
-    pad: 12,
     phone: false,
   },
   {
@@ -354,7 +352,7 @@ function spec(e: Entry): PartSpec {
       await page.addStyleTag({ content: ".ads-v2-tooltip{display:none!important}" });
       await e.open?.(page);
     },
-    pad: e.pad ?? 0,
+    margin: e.margin,
     selector: () => root,
     states: [
       {

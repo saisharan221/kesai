@@ -21,7 +21,7 @@ describe("agent-prompts", () => {
     expect(prompt).not.toContain("kesai.dev//llms.txt");
     expect(prompt).toContain(CFG.mcpUrl);
     expect(prompt).toContain("npx skills add saisharan221/kesai");
-    expect(prompt).toContain("list_libraries");
+    expect(prompt).toContain("find_references");
     expect(prompt.toLowerCase()).not.toMatch(/bearer|authorization/);
   });
 
@@ -66,7 +66,8 @@ describe("agent-prompts", () => {
 
   it("establishes design intent before comparing and explains the choice before installation", () => {
     const prompt = compareAgentPrompt("accordion", "Accordion", CFG);
-    expect(prompt).toContain("choose a accordion");
+    expect(prompt).toContain("choose an accordion that fits");
+    expect(compareAgentPrompt("otp-input", "OTP input", CFG)).toContain("choose an OTP input that");
     expect(prompt).toContain("inspect the existing UI");
     expect(prompt).toContain("visual direction, typography, spacing, motion, and interaction");
     expect(prompt).toContain("Ask me about any missing design intent rather than inventing it");

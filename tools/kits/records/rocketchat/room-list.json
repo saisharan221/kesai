@@ -1,9 +1,9 @@
 {
   "kind": "extracted",
   "licence": "MIT",
-  "registryUrl": "http://localhost:3421/r/rocketchat/room-list.json",
+  "registryUrl": "https://kesai.dev/r/rocketchat/room-list.json",
   "registryPath": "r/rocketchat/room-list.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/room-list.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/rocketchat/room-list.json",
   "files": [
     "components/rocketchat-room-list.tsx",
     "tests/rocketchat-room-list.kesai.spec.ts"

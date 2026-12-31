@@ -31,7 +31,7 @@
     ]
   },
   "visual": {
-    "score": 0.98,
+    "score": 0.97,
     "perState": [
       {
         "state": "default",
@@ -51,12 +51,12 @@
       {
         "state": "open",
         "variant": "light",
-        "score": 0.96
+        "score": 0.95
       },
       {
         "state": "open",
         "variant": "dark",
-        "score": 0.96
+        "score": 0.95
       }
     ],
     "size": {
@@ -127,7 +127,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:59:41.987Z",
+  "checkedAt": "2026-12-29T20:53:21.272Z",
   "kitHash": "kh1:sha256:a6cba64914f8c49ffac996f943b4f74093fee98562c62e5f77fb922878069d36",
   "renders": [
     {
@@ -195,14 +195,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:59:44.504Z"
+    "checkedAt": "2026-12-29T20:53:23.802Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4060/demo/?part=medusa/order-summary",
-      "checkedAt": "2026-12-07T08:59:41.987Z",
+      "url": "http://localhost:3421/demo/?part=medusa/order-summary",
+      "checkedAt": "2026-12-29T20:53:21.272Z",
       "kitHash": "kh1:sha256:a6cba64914f8c49ffac996f943b4f74093fee98562c62e5f77fb922878069d36",
       "behaviour": {
         "passed": 5,
@@ -258,7 +258,7 @@
         ]
       },
       "visual": {
-        "score": 98,
+        "score": 97,
         "perState": [
           {
             "state": "default",
@@ -284,8 +284,8 @@
             "state": "default",
             "variant": "dark",
             "score": 99,
-            "structure": 0.994,
-            "colour": 0.997,
+            "structure": 0.997,
+            "colour": 0.998,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -304,7 +304,7 @@
             "state": "default",
             "variant": "phone",
             "score": 98,
-            "structure": 0.99,
+            "structure": 0.989,
             "colour": 0.999,
             "reached": true,
             "size": 0.803,
@@ -323,8 +323,8 @@
           {
             "state": "open",
             "variant": "light",
-            "score": 96,
-            "structure": 0.972,
+            "score": 95,
+            "structure": 0.967,
             "colour": 0.999,
             "reached": true,
             "size": 0.994,
@@ -343,8 +343,8 @@
           {
             "state": "open",
             "variant": "dark",
-            "score": 96,
-            "structure": 0.976,
+            "score": 95,
+            "structure": 0.972,
             "colour": 0.998,
             "reached": true,
             "size": 0.994,
@@ -375,14 +375,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:59:44.487Z"
+        "checkedAt": "2026-12-29T20:53:23.783Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:59:44.504Z",
+      "checkedAt": "2026-12-29T20:53:23.802Z",
       "behaviour": {
         "passed": 0,
         "total": 5,

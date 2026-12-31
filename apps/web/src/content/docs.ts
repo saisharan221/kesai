@@ -1,6 +1,8 @@
-// Kesai MCP docs: one Markdown page per task. Rendered at /docs/<slug> and served raw at
-// /docs/<slug>.md for agents. Fenced code blocks (```lang) get a copy button on the page.
+// Kesai MCP docs: one Markdown page per task. Rendered at /docs/<slug>, and given to agents as the
+// Markdown itself: `Accept: text/markdown` on the same address, or everything at /docs.md.
+// Fenced code blocks (```lang) get a copy button on the page.
 // The tool reference (/docs/tools) is generated from the server; see apps/mcp/src/tool-docs.ts.
+import { AGENTS_RULE } from "../lib/agent-prompts.ts";
 
 export type DocGroup = "Start" | "Connect" | "Use";
 
@@ -16,6 +18,8 @@ export interface DocPage {
 export interface DocContext {
   mcpUrl: string;
   siteUrl: string;
+  /** How many product parts can be installed today: the docs only offer them when there are some. */
+  parts: number;
 }
 
 const fence = (lang: string, code: string) => `\`\`\`${lang}\n${code}\n\`\`\``;
@@ -36,7 +40,7 @@ function client(opts: {
       [
         opts.steps(ctx),
         "## Check it works",
-        `Ask your agent: _"Use Kesai to compare date pickers."_ It should call \`compare_components\` and return previews. If it can't see the tools, see [Troubleshooting](/docs/troubleshooting).`,
+        `Ask your agent: _"Use Kesai to show me how real products lay out a dashboard."_ It should call \`find_references\` and return screenshots. If it can't see the tools, see [Troubleshooting](/docs/troubleshooting).`,
       ].join("\n\n"),
   };
 }
@@ -46,34 +50,44 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "quickstart",
     group: "Start",
     title: "Quickstart",
-    summary: "Connect Kesai to your coding agent and run your first comparison.",
-    body: ({ mcpUrl }) =>
+    summary: "Connect Kesai to your coding agent and build your first screen.",
+    body: ({ mcpUrl, parts }) =>
       [
-        `Kesai is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP). Your agent gets the Kesai catalog, 333+ curated landing-page sections, real product teardowns, and the design workflow as tools — **no sign-in or API key required**. Optional free OAuth sign-in raises rate limits and enables hosted audit uploads.`,
-        "## 1. Add the server",
+        `Kesai gives your coding agent real product UI to build with: screens to study${parts > 0 ? ", parts to install" : ""}, open-source components to compare, and checks on the page it built. It is a remote MCP server at \`${mcpUrl}\` (Streamable HTTP), and it needs no account or API key.`,
+        "## Add the server",
         "Pick your client in the sidebar. For Claude Code it is one command:",
         fence("bash", `claude mcp add --transport http kesai ${mcpUrl}`),
-        "## 2. Ask for something real",
+        "## Build a screen",
+        "Ask for the screen the way you normally would.",
         [
-          '- _"Find me an accessible date range picker under 10 KB."_ → `search_components`',
-          '- _"Compare comboboxes across libraries."_ → `compare_components`',
-          '- _"Find dark hero inspiration for a developer tool landing page."_ → `find_sections`',
-          '- _"Redesign this settings page."_ → `get_design_playbook`, `find_references`, then `check_design` on the result',
+          '- _"Build the bookings page for our app."_ The agent reads the playbook (`get_design_playbook`), studies real screens (`find_references`) and checks the page it built (`check_design`).',
+          ...(parts > 0
+            ? [
+                '- _"Add a command menu like Twenty\'s."_ It finds the part (`find_teardown`) and installs its code (`get_build_kit`).',
+              ]
+            : []),
+          '- _"Find an open-source date range picker under 10 KB."_ It searches the catalogue by [size, licence and more](/docs/component-search) (`search_components`).',
+          '- _"Find a dark hero for a developer tool."_ It searches landing-page sections of real open-source sites (`find_sections`).',
         ].join("\n"),
-        "## Optional: Sign in for higher rate limits",
-        "Anonymous requests work immediately at 30 req/min. Sign in with a free Kesai account over OAuth for 120 req/min and hosted `POST /design/audits` uploads. See [Sign-in and OAuth](/docs/auth).",
+        "## Make it a habit",
+        "An agent only uses the tools it is told about. Add this to `AGENTS.md` or `CLAUDE.md`:",
+        fence("markdown", AGENTS_RULE),
+        "Or install [the skill](/skill), which teaches any agent the same steps:",
+        fence("bash", "npx skills add saisharan221/kesai"),
+        "## Sign in for higher limits",
+        "Without an account you get 30 requests a minute. A free sign-in raises that to 120 and lets the check upload its measurements. See [Sign-in and OAuth](/docs/auth).",
         "Every tool and parameter is in the [tool reference](/docs/tools).",
       ].join("\n\n"),
   },
   client({
     slug: "claude-code",
     title: "Claude Code",
-    summary: "One command — ready immediately with no sign-in required.",
+    summary: "One command, and no sign-in.",
     steps: ({ mcpUrl }) =>
       [
         "Run once. `-s user` makes Kesai available in every project; drop it to add it to this project only.",
         fence("bash", `claude mcp add --transport http -s user kesai ${mcpUrl}`),
-        "Restart Claude Code and start calling Kesai tools immediately — no sign-in or API key required. Optional: type `/mcp` and pick **kesai** to sign in for higher rate limits (120 req/min) and hosted audit uploads.",
+        "Restart Claude Code, and Kesai's tools are there. You need no account and no API key. Optional: type `/mcp` and pick **kesai** to sign in for higher rate limits (120 req/min) and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -84,13 +98,13 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Add it to `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for every project):",
         fence("json", json({ mcpServers: { kesai: { url: mcpUrl } } })),
-        "Kesai tools work immediately with no sign-in required. The [home page](/#mcp) also has an **Add to Cursor** button that installs it in one click.",
+        "Kesai tools work immediately with no sign-in required. Or pick Cursor on the [home page](/#mcp) and press **Add**, which installs it in one click.",
       ].join("\n\n"),
   }),
   client({
     slug: "antigravity",
     title: "Antigravity",
-    summary: "serverUrl in mcp_config.json — works immediately.",
+    summary: "One command, or one line in mcp_config.json.",
     steps: ({ mcpUrl }) =>
       [
         "From the Antigravity CLI:",
@@ -104,7 +118,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "kiro",
     title: "Kiro",
-    summary: "url in .kiro/settings/mcp.json — works immediately.",
+    summary: "One line in .kiro/settings/mcp.json.",
     steps: ({ mcpUrl }) =>
       [
         "Add Kesai to `.kiro/settings/mcp.json` (this workspace) or `~/.kiro/settings/mcp.json` (every workspace). Workspace settings win when both exist.",
@@ -115,7 +129,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "opencode",
     title: "OpenCode",
-    summary: "opencode mcp add — ready immediately.",
+    summary: "One command, or an entry in opencode.json.",
     steps: ({ mcpUrl }) =>
       [
         "Add it from the CLI (`--global` for every project):",
@@ -136,11 +150,11 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "codex",
     title: "Codex",
-    summary: "codex mcp add — works immediately with no sign-in.",
+    summary: "One command, and no sign-in.",
     steps: ({ mcpUrl }) =>
       [
         fence("bash", `codex mcp add kesai --url ${mcpUrl}`),
-        "Start calling Kesai tools immediately — no sign-in or API key required. Optional OAuth sign-in is available if you want higher rate limits and hosted audit uploads.",
+        "Kesai's tools are there right away. You need no account and no API key. Optional: sign in over OAuth for higher rate limits and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -166,14 +180,57 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Open **Settings → Connectors → Add custom connector**, name it **Kesai** and paste:",
         fence("text", mcpUrl),
-        "Click **Connect** — no sign-in required to start using tools. Works in Claude Desktop and on claude.ai.",
+        "Click **Connect**. The tools work without signing in, in Claude Desktop and on claude.ai.",
       ].join("\n\n"),
   }),
+  {
+    slug: "component-search",
+    group: "Use",
+    title: "Component search",
+    summary:
+      "Let your agent pick a UI component by gzipped size, licence, headless library or how it installs: searches to copy, and what each limit means.",
+    body: () =>
+      [
+        "Kesai has measured every component it previews, so your agent can choose by facts instead of from memory. Say what you need in your own words, and it turns that into one of these calls.",
+        "## Search with limits",
+        '_"Find an open-source date range picker under 10 KB."_ The agent calls `search_components` with:',
+        fence(
+          "json",
+          json({
+            query: "date range picker",
+            type: "date-range-picker",
+            licenceClass: "osi",
+            maxSizeKb: 10,
+          }),
+        ),
+        '_"We use shadcn and Radix. Which dialogs fit?"_',
+        fence(
+          "json",
+          json({ query: "dialog", type: "dialog", adapter: "registry", primitive: "radix" }),
+        ),
+        "Each result comes with its library, gzipped size, licence, what it is built on, the npm packages it needs, its install command where there is one, and a picture in light and in dark.",
+        "## What the limits mean",
+        [
+          "- `type` is the kind of component, such as `date-picker`, `dialog` or `toast`. [All types](/components)",
+          "- `maxSizeKb` is the most it may weigh, gzipped. Code it shares with the rest of its library isn't counted.",
+          "- `licenceClass` set to `osi` keeps to approved open-source licences. MIT and Apache-2.0 are among them, and so is the GPL, so read the one named in the result.",
+          "- `primitive` is the headless library it is built on, such as `radix`, `base ui` or `react aria`.",
+          "- `adapter` is how it installs: `registry` for components the shadcn command copies into your project, `npm` for packages.",
+        ].join("\n"),
+        "How each of these is measured is on [the methodology page](/about/methodology).",
+        "## Compare a whole type",
+        '_"Which toast should we use?"_ With `{ "type": "toast" }`, `compare_components` answers in one table: every library\'s version with its size, base, licence and install command, and which one is the lightest. To see them for yourself, open [the same comparison](/compare/toast), where they all run side by side.',
+        "## Get the code",
+        "`get_component_source` takes the `id` of a result, such as `beui/date-range-picker`. It returns the install command and the source files, under a header that names the library, author, licence and source. Keep that header when you reuse the code.",
+        "Every parameter is in the [tool reference](/docs/tools).",
+      ].join("\n\n"),
+  },
   {
     slug: "auth",
     group: "Use",
     title: "Sign-in and OAuth",
-    summary: "How clients sign in, and how headless agents get a token.",
+    summary:
+      "Kesai works without an account. How to sign in over OAuth for a higher rate limit, and how an agent without a browser gets a token of its own.",
     body: ({ mcpUrl, siteUrl }) => {
       const origin = new URL(mcpUrl).origin;
       return [
@@ -197,7 +254,8 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "tools",
     group: "Use",
     title: "Tool reference",
-    summary: "Every tool and parameter, generated from the server.",
+    summary:
+      "Every tool on the Kesai MCP server, with its parameters, types, defaults and allowed values, taken from the server's own list.",
     body: () =>
       "Generated from the live server's `tools/list`, so names, types, defaults and allowed values match exactly what your agent sees. Read-only tools never change anything.",
   },
@@ -205,7 +263,8 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "troubleshooting",
     group: "Use",
     title: "Troubleshooting",
-    summary: "Fixes for the errors agents actually hit.",
+    summary:
+      "Fixes for what goes wrong with the Kesai MCP server: missing tools, repeated sign-ins, expired upload tokens, rejected arguments and rate limits.",
     body: ({ mcpUrl }) =>
       [
         "## The tools don't show up",
@@ -223,7 +282,7 @@ export const DOC_PAGES: readonly DocPage[] = [
         ].join("\n"),
         "Each tool's exact parameters are in the [tool reference](/docs/tools).",
         "## `429 Too Many Requests`",
-        "Kesai allows 120 requests a minute per IP. Wait for `Retry-After` (60 seconds) and avoid tight retry loops.",
+        "Kesai allows 30 requests a minute per IP, or 120 when you are signed in. Wait for `Retry-After` (60 seconds) and avoid tight retry loops. See [Sign-in and OAuth](/docs/auth).",
         '## "No component type" or "No site"',
         "Call `search_components`, or `get_site` with no slug, to list what exists. The error lists the closest matches.",
         "## Still stuck",
@@ -233,6 +292,16 @@ export const DOC_PAGES: readonly DocPage[] = [
 ];
 
 export const DOC_GROUPS: readonly DocGroup[] = ["Start", "Connect", "Use"];
+
+/** A page's title and description where it stands alone: in search results and shared links. */
+export function docMeta(page: DocPage): { title: string; description: string } {
+  return page.group === "Connect"
+    ? {
+        title: `Set up Kesai in ${page.title}`,
+        description: `Connect ${page.title} to Kesai, so it builds with real product UI instead of from memory. ${page.summary}`,
+      }
+    : { title: `${page.title}, Kesai MCP docs`, description: page.summary };
+}
 
 export function docPage(slug: string): DocPage | undefined {
   return DOC_PAGES.find((page) => page.slug === slug);
@@ -258,12 +327,14 @@ export function splitFences(markdown: string): DocSegment[] {
   return out;
 }
 
-/** `## Heading` lines → on-page outline entries with stable ids. */
+/** `## Heading` lines → on-page outline entries with stable ids. Those in a code block are its text. */
 export function outline(markdown: string): { id: string; title: string }[] {
-  return [...markdown.matchAll(/^## (.+)$/gm)].map((m) => ({
-    id: slugify(m[1] ?? ""),
-    title: (m[1] ?? "").replace(/`/g, ""),
-  }));
+  return splitFences(markdown)
+    .flatMap((part) => (part.kind === "md" ? [...part.text.matchAll(/^## (.+)$/gm)] : []))
+    .map((m) => ({
+      id: slugify(m[1] ?? ""),
+      title: (m[1] ?? "").replace(/`/g, ""),
+    }));
 }
 
 export function slugify(text: string): string {

@@ -5,9 +5,9 @@
     "library": "shadcn",
     "item": "card"
   },
-  "registryUrl": "http://localhost:3421/r/plane/kanban-board.json",
+  "registryUrl": "https://kesai.dev/r/plane/kanban-board.json",
   "registryPath": "r/plane/kanban-board.json",
-  "installCmd": "npx shadcn@latest add http://localhost:3421/r/plane/kanban-board.json",
+  "installCmd": "npx shadcn@latest add https://kesai.dev/r/plane/kanban-board.json",
   "files": [
     "components/plane-kanban-board.tsx",
     "components/plane-kanban-board-data.ts",

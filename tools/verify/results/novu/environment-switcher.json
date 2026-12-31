@@ -31,21 +31,21 @@
     ]
   },
   "visual": {
-    "score": 0.94,
+    "score": 0.95,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.94
+        "score": 0.95
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.94
+        "score": 0.95
       }
     ],
     "size": {
-      "score": 0.999,
+      "score": 1,
       "perState": [
         {
           "state": "default",
@@ -76,7 +76,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T23:17:18.217Z",
+  "checkedAt": "2026-12-29T20:56:00.555Z",
   "kitHash": "kh1:sha256:e06f0d945dc696d0cf7409718213261059cf294b1854703a3d85ba955fad9e02",
   "renders": [
     {
@@ -126,14 +126,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T23:17:21.318Z"
+    "checkedAt": "2026-12-29T20:56:03.582Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=novu/environment-switcher",
-      "checkedAt": "2026-12-07T23:17:18.217Z",
+      "checkedAt": "2026-12-29T20:56:00.555Z",
       "kitHash": "kh1:sha256:e06f0d945dc696d0cf7409718213261059cf294b1854703a3d85ba955fad9e02",
       "behaviour": {
         "passed": 5,
@@ -191,16 +191,16 @@
         ]
       },
       "visual": {
-        "score": 94,
+        "score": 95,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 94,
-            "structure": 0.965,
+            "score": 95,
+            "structure": 0.976,
             "colour": 0.995,
             "reached": true,
-            "size": 0.999,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 253,
@@ -216,11 +216,11 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 94,
-            "structure": 0.965,
-            "colour": 0.995,
+            "score": 95,
+            "structure": 0.975,
+            "colour": 0.994,
             "reached": true,
-            "size": 0.999,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 253,
@@ -235,7 +235,7 @@
           }
         ],
         "missing": [],
-        "size": 0.999
+        "size": 1
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -252,14 +252,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T23:17:21.297Z"
+        "checkedAt": "2026-12-29T20:56:03.564Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/novu/site.json",
-      "checkedAt": "2026-12-07T23:17:21.318Z",
+      "checkedAt": "2026-12-29T20:56:03.582Z",
       "behaviour": {
         "passed": 3,
         "total": 5,

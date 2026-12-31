@@ -87,16 +87,6 @@
         "state": "hover",
         "variant": "dark",
         "score": 0.99
-      },
-      {
-        "state": "focus",
-        "variant": "light",
-        "score": 0.97
-      },
-      {
-        "state": "focus",
-        "variant": "dark",
-        "score": 0.98
       }
     ],
     "size": {
@@ -197,37 +187,13 @@
             "w": 550,
             "h": 44
           }
-        },
-        {
-          "state": "focus",
-          "variant": "light",
-          "kit": {
-            "w": 550,
-            "h": 44
-          },
-          "original": {
-            "w": 550,
-            "h": 44
-          }
-        },
-        {
-          "state": "focus",
-          "variant": "dark",
-          "kit": {
-            "w": 550,
-            "h": 44
-          },
-          "original": {
-            "w": 550,
-            "h": 44
-          }
         }
       ]
     }
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T23:25:12.343Z",
+  "checkedAt": "2026-12-29T20:47:54.856Z",
   "kitHash": "kh1:sha256:4248fdc284ccc58216f3fcee142456aa883658f7c233c04251437a6e1f821fb8",
   "renders": [
     {
@@ -269,16 +235,6 @@
       "state": "hover",
       "variant": "dark",
       "key": "tools/verify/results/excalidraw/toolbar/kit-hover-dark.webp"
-    },
-    {
-      "state": "focus",
-      "variant": "light",
-      "key": "tools/verify/results/excalidraw/toolbar/kit-focus-light.webp"
-    },
-    {
-      "state": "focus",
-      "variant": "dark",
-      "key": "tools/verify/results/excalidraw/toolbar/kit-focus-dark.webp"
     }
   ],
   "original": {
@@ -525,7 +481,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=excalidraw/toolbar",
-      "checkedAt": "2026-12-06T23:25:12.343Z",
+      "checkedAt": "2026-12-29T20:47:54.856Z",
       "kitHash": "kh1:sha256:4248fdc284ccc58216f3fcee142456aa883658f7c233c04251437a6e1f821fb8",
       "behaviour": {
         "passed": 8,
@@ -680,8 +636,8 @@
             "state": "default",
             "variant": "light",
             "score": 99,
-            "structure": 0.997,
-            "colour": 0.999,
+            "structure": 0.994,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -700,8 +656,8 @@
             "state": "default",
             "variant": "dark",
             "score": 99,
-            "structure": 0.998,
-            "colour": 0.999,
+            "structure": 0.995,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -720,7 +676,7 @@
             "state": "default",
             "variant": "phone",
             "score": 100,
-            "structure": 0.999,
+            "structure": 1,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -740,8 +696,8 @@
             "state": "selected",
             "variant": "light",
             "score": 99,
-            "structure": 0.997,
-            "colour": 0.999,
+            "structure": 0.995,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -760,8 +716,8 @@
             "state": "selected",
             "variant": "dark",
             "score": 99,
-            "structure": 0.998,
-            "colour": 0.999,
+            "structure": 0.995,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -780,7 +736,7 @@
             "state": "selected",
             "variant": "phone",
             "score": 100,
-            "structure": 0.999,
+            "structure": 1,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -800,8 +756,8 @@
             "state": "hover",
             "variant": "light",
             "score": 99,
-            "structure": 0.997,
-            "colour": 0.999,
+            "structure": 0.994,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -820,47 +776,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 99,
-            "structure": 0.998,
-            "colour": 0.999,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 550,
-                "h": 44
-              },
-              "original": {
-                "w": 550,
-                "h": 44
-              }
-            },
-            "render": "kit-hover-dark.webp"
-          },
-          {
-            "state": "focus",
-            "variant": "light",
-            "score": 97,
-            "structure": 0.984,
-            "colour": 0.998,
-            "reached": true,
-            "size": 1,
-            "sizes": {
-              "kit": {
-                "w": 550,
-                "h": 44
-              },
-              "original": {
-                "w": 550,
-                "h": 44
-              }
-            },
-            "render": "kit-focus-light.webp"
-          },
-          {
-            "state": "focus",
-            "variant": "dark",
-            "score": 98,
-            "structure": 0.989,
+            "structure": 0.995,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -874,7 +790,7 @@
                 "h": 44
               }
             },
-            "render": "kit-focus-dark.webp"
+            "render": "kit-hover-dark.webp"
           }
         ],
         "missing": [],
@@ -915,7 +831,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-06T23:25:18.367Z"
+        "checkedAt": "2026-12-29T20:48:00.875Z"
       }
     },
     {

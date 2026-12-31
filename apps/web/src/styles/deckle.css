@@ -1,0 +1,574 @@
+/* Deckle, the print shop's app an agent builds on the home page (components/home/examples/deckle).
+   Neutral, so the prints are the colour; one red ink for the shop's own mark and what is happening
+   now. A phone's screen first, then a tablet's, then a desk's. */
+
+.dk {
+  --dk-ground: oklch(0.205 0 0);
+  --dk-panel: oklch(0.25 0 0);
+  --dk-table: oklch(0.165 0 0);
+  --dk-row: oklch(1 0 0 / 0.075);
+  --dk-row-hover: oklch(1 0 0 / 0.04);
+  --dk-ink: oklch(0.67 0.215 33);
+  --dk-ink-text: oklch(0.76 0.16 38);
+  --dk-paper: oklch(0.925 0.003 90);
+  --dk-paper-fg: oklch(0.22 0 0);
+  --dk-paper-muted: oklch(0.44 0 0);
+  --dk-label: oklch(0.868 0.003 90);
+  --dk-plan: oklch(0.885 0.003 90);
+  --dk-plan-fg: oklch(0.47 0 0);
+  display: grid;
+  grid-template-areas: "bar" "sheet" "orders" "slip" "sold";
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  background: var(--dk-ground);
+}
+:root[data-theme="light"] .dk {
+  --dk-ground: oklch(0.945 0 0);
+  --dk-panel: oklch(1 0 0);
+  --dk-table: oklch(0.885 0 0);
+  --dk-row: oklch(0.955 0 0);
+  --dk-row-hover: oklch(0.975 0 0);
+  --dk-ink: oklch(0.62 0.22 33);
+  --dk-ink-text: oklch(0.55 0.2 33);
+  --dk-paper: oklch(0.995 0 0);
+  --dk-label: oklch(0.965 0 0);
+  --dk-plan: oklch(0.955 0 0);
+  --ok: oklch(0.46 0.12 155);
+  --warn: oklch(0.56 0.13 62);
+}
+
+/* ---------- The bar ---------- */
+.dk-bar-top {
+  display: flex;
+  grid-area: bar;
+  height: 3.5rem;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+.dk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.dk-nav,
+.dk-now {
+  display: none;
+  gap: 1.375rem;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+.dk-nav {
+  margin-left: 1.875rem;
+}
+.dk-nav [data-on],
+.dk-clock {
+  color: var(--fg);
+}
+.dk-now {
+  margin-left: auto;
+  gap: 1.25rem;
+}
+
+.dk-place {
+  display: none;
+  border-radius: 16px;
+  background: var(--dk-table);
+}
+.dk-place[data-for="sheet"],
+.dk-printer {
+  grid-area: sheet;
+}
+.dk-place[data-for="orders"],
+.dk-orders {
+  grid-area: orders;
+}
+.dk-place[data-for="slip"],
+.dk-slip {
+  grid-area: slip;
+}
+.dk-place[data-for="sold"],
+.dk-sold {
+  grid-area: sold;
+}
+.dk-part {
+  position: relative;
+  border-radius: 16px;
+  background: var(--dk-panel);
+}
+.dk-title {
+  color: var(--fg-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+/* ---------- The printer ---------- */
+.dk-printer {
+  overflow: hidden;
+  background: var(--dk-table);
+}
+.dk-printer-head {
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  color: var(--fg-muted);
+}
+.dk-printer-head .dk-title {
+  color: var(--fg);
+}
+.dk-until {
+  margin-left: auto;
+}
+/* How much of the sheet is printed, as a part of its width. */
+@property --dk-at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.dk-table {
+  overflow: hidden;
+  padding: 0.5rem 0.75rem 1rem;
+}
+/* On a phone the part of the sheet around the printer shows. With more room, its right end does too. */
+.dk-paper {
+  position: relative;
+  width: 46rem;
+  aspect-ratio: 394 / 90;
+  margin-left: max(-9.25rem, 100cqw - 48.5rem);
+  background: var(--dk-paper);
+  box-shadow: 0 10px 24px -8px oklch(0 0 0 / 0.5);
+  cursor: pointer;
+}
+.dk-face,
+.dk-plan,
+.dk-ink,
+.dk-ink > div {
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+}
+.dk-face,
+.dk-ink {
+  overflow: hidden;
+}
+.dk-paper :is(.dk-plan > span, .dk-ink img) {
+  position: absolute;
+}
+/* The prints of the chosen order lift off the sheet. */
+.dk-paper [data-up] {
+  z-index: 1;
+  scale: 1.035;
+  box-shadow:
+    0 4px 7px -2px oklch(0 0 0 / 0.36),
+    0 14px 22px -7px oklch(0 0 0 / 0.5);
+}
+.dk-plan > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--dk-plan);
+  color: var(--dk-plan-fg);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+}
+/* Its name goes as soon as the printer reaches it. Where there is less room, the size is left out,
+   and on the smaller prints the name as well. */
+.dk-plan small {
+  font-size: inherit;
+  text-align: center;
+  opacity: clamp(0, (var(--x) - var(--dk-at)) * 60, 1);
+}
+.dk-plan small > * {
+  display: block;
+  font-weight: 600;
+}
+.dk-plan :is([data-narrow], small > span) {
+  display: none;
+  font-weight: 400;
+}
+/* The printed end is moved out from under the bar, and what is on it moved back by as much: so the
+   browser can go on with it by itself, without painting it again. */
+.dk-ink {
+  background: var(--dk-paper);
+  translate: calc((var(--dk-at) - 1) * 100%);
+}
+.dk-ink > div {
+  translate: calc((1 - var(--dk-at)) * 100%);
+}
+.dk-ink img {
+  max-width: none;
+  object-fit: cover;
+}
+/* The print bar, on something as wide as the sheet, to be moved by a part of that. */
+.dk-head {
+  position: absolute;
+  inset: -0.625rem 0;
+  pointer-events: none;
+  translate: calc(var(--dk-at) * 100%);
+}
+.dk-head i {
+  position: absolute;
+  inset: 0 auto 0 -0.4375rem;
+  width: 0.875rem;
+  border-radius: 5px;
+  background: linear-gradient(90deg, oklch(0.33 0 0), oklch(0.25 0 0) 50%, oklch(0.21 0 0));
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.4),
+    10px 7px 22px -2px oklch(0 0 0 / 0.4);
+}
+
+/* ---------- The orders ---------- */
+.dk-orders {
+  padding: 1rem 0.375rem 0.375rem;
+}
+/* In line with the prints below it. */
+.dk-orders .dk-title {
+  padding: 0 0.375rem 0.5rem;
+}
+.dk-orders li:nth-child(n + 6) {
+  display: none;
+}
+.dk-order {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-radius: 12px;
+  transition: background-color 160ms ease;
+}
+.dk-order:hover {
+  background: var(--dk-row-hover);
+}
+.dk-order[data-chosen] {
+  background: var(--dk-row);
+}
+.dk-order img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.dk-order-name {
+  min-width: 0;
+}
+.dk-order-name > * {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-order button {
+  font-size: var(--text-ui);
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  outline: none;
+  cursor: pointer;
+}
+.dk-order-name span,
+.dk-state {
+  color: var(--fg-muted);
+  font-size: var(--text-meta);
+  line-height: 1.125rem;
+}
+.dk-state[data-state="ready"] {
+  color: var(--ok);
+}
+.dk-state[data-state="printing"] {
+  color: var(--dk-ink-text);
+}
+.dk-state[data-state="stuck"] {
+  color: var(--warn);
+}
+
+/* ---------- The packing slip ---------- */
+.dk-slip {
+  display: grid;
+  grid-template-columns: min(7.5rem, 34cqw) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 1.25rem 1.25rem 0;
+  background: var(--dk-paper);
+  color: var(--dk-paper-fg);
+}
+.dk-art {
+  position: relative;
+}
+.dk-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 11.75rem;
+  box-shadow:
+    0 0 0 0.5px oklch(0 0 0 / 0.12),
+    0 1px 2px oklch(0 0 0 / 0.2),
+    0 16px 26px -12px oklch(0 0 0 / 0.5);
+}
+.dk-art[data-pile="2"] img {
+  width: 76%;
+}
+.dk-art[data-pile="2"] img + img {
+  margin: -34% 0 0 24%;
+}
+.dk-slip-title {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+.dk-slip-title + p,
+.dk-slip dt,
+.dk-slip dd span {
+  color: var(--dk-paper-muted);
+}
+.dk-slip dl {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.125rem;
+}
+.dk-slip dl > div {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+}
+.dk-slip dd {
+  font-weight: 500;
+}
+.dk-slip dd span {
+  display: block;
+  font-weight: 400;
+}
+/* The label at its foot is still blank until the order is packed. */
+.dk-foot {
+  display: flex;
+  grid-column: 1 / -1;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0 -1.25rem;
+  padding: 0 1rem 0 1.25rem;
+  background: var(--dk-label);
+}
+.dk-label {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  height: 2.25rem;
+  align-items: stretch;
+  gap: 1.75px;
+  opacity: 0.2;
+  transition: opacity 240ms ease;
+}
+.dk-label i {
+  background: var(--dk-paper-fg);
+}
+.dk-foot[data-packed] .dk-label {
+  opacity: 1;
+}
+.dk-pack {
+  display: inline-flex;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--dk-paper-fg);
+  color: oklch(0.99 0 0);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+@media (pointer: coarse), (max-width: 47.99rem) {
+  .dk-pack {
+    height: 2.75rem;
+  }
+}
+.dk-pack:not(:disabled):hover {
+  background: oklch(0.32 0 0);
+}
+.dk-pack:not(:disabled):active {
+  transform: scale(0.97);
+}
+.dk-pack:disabled {
+  background: oklch(0.2 0 0 / 0.08);
+  color: var(--dk-paper-muted);
+  cursor: default;
+}
+
+/* ---------- What sold ---------- */
+.dk-sold {
+  display: none;
+  padding: 1rem 1.25rem 1.125rem;
+}
+.dk-figure {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.dk-change {
+  display: inline-flex;
+  height: 1.5rem;
+  align-items: center;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ok) 16%, transparent);
+  color: var(--ok);
+  font-size: var(--text-meta);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.dk-week {
+  margin-top: 1.125rem;
+}
+.dk-sold ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+.dk-sold li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dk-bar {
+  height: 2rem;
+  border-radius: 6px;
+  background-position: 50% 46%;
+  background-size: cover;
+}
+.dk-count {
+  text-align: right;
+  font-weight: 500;
+}
+
+/* ---------- A tablet's room ---------- */
+@container (min-width: 44rem) {
+  .dk {
+    grid-template-areas: "bar bar" "sheet sheet" "orders slip";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 3.5rem auto minmax(0, 1fr);
+    align-content: stretch;
+  }
+  /* In line with the agent, which has more room above it here. */
+  .dk-bar-top {
+    padding-top: 0.5rem;
+  }
+  .dk-place {
+    display: block;
+  }
+  .dk-orders li:nth-child(n + 6) {
+    display: grid;
+  }
+  .dk-now {
+    display: inline-flex;
+  }
+  .dk-table {
+    padding-inline: 1rem;
+  }
+  .dk-paper {
+    width: auto;
+    margin-left: 0;
+  }
+  .dk-place[data-for="sold"] {
+    display: none;
+  }
+  .dk-slip {
+    grid-template-columns: min(10rem, 45%) minmax(0, 1fr);
+  }
+}
+
+/* The wider the sheet, the higher it is, and the fewer orders fit below it. */
+@container (min-width: 52rem) {
+  .dk-orders li:nth-child(n + 7) {
+    display: none;
+  }
+}
+@container (min-width: 64rem) {
+  .dk-orders li:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* ---------- A desk's room ---------- */
+@container (min-width: 72rem) {
+  .dk {
+    grid-template-areas: "bar bar bar" "sheet sheet sheet" "orders slip sold";
+    grid-template-columns: 26.5rem minmax(0, 1fr) 22rem;
+  }
+  .dk-nav {
+    display: inline-flex;
+  }
+  .dk-plan :is([data-narrow], small > span) {
+    display: block;
+  }
+  .dk-head i {
+    left: -0.625rem;
+    width: 1.25rem;
+    border-radius: 6px;
+  }
+  .dk-sold,
+  .dk-place[data-for="sold"] {
+    display: block;
+  }
+}
+
+/* ---------- How it moves ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* One step after the other, without a stop between them (Sheet.tsx). */
+  .dk:not([data-building]) :is(.dk-ink, .dk-ink > div, .dk-head) {
+    transition: translate 1500ms linear;
+  }
+  .dk-paper :is(.dk-plan > span, .dk-ink img) {
+    transition:
+      scale 420ms var(--spring),
+      box-shadow 260ms ease-out;
+  }
+  .dk:not([data-building]) .dk-plan small {
+    transition: opacity 240ms ease;
+  }
+  /* The sheet comes in blank, and what is printed by now is printed in one go. */
+  .dk[data-building] .dk-paper {
+    animation: dk-print 1500ms cubic-bezier(0.3, 0, 0.15, 1) calc(var(--at) + 420ms) backwards;
+  }
+  .dk[data-building] .dk-bar-top {
+    animation: ex-show 700ms ease-out backwards;
+  }
+  .dk[data-building] .dk-bar {
+    transform-origin: left;
+    animation: dk-bar 760ms var(--ease-out) calc(var(--at) + 260ms + var(--i) * 70ms) backwards;
+  }
+}
+@keyframes dk-print {
+  from {
+    --dk-at: 0;
+  }
+}
+@keyframes dk-bar {
+  from {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}

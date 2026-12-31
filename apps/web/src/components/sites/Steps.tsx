@@ -2,7 +2,7 @@
 // a copyleft original's licence means (the install line and licence are above, on the page).
 // CheckIt: the original and the kit in the selected state at the same scale, then every check on
 // both, and the command to run the same checks on your own page. Both render only with a kit.
-import { humanizeSlug } from "@cc/core";
+import { humanizeSlug, midSentence } from "@cc/core";
 import { cn, Icon, SegmentedControl } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { PartView } from "../../lib/sites.server.ts";
@@ -65,8 +65,8 @@ export function KitRows({
             <Link
               to="/compare/$type"
               params={{ type: part.type }}
-              className={`inline-flex min-h-6 pointer-coarse:min-h-11 items-center ${inlineLink}`}
-              data-tip={`Every library's ${part.typeLabel.toLowerCase()}, compared`}
+              className={`inline-flex min-h-6 touch:min-h-11 items-center ${inlineLink}`}
+              data-tip={`Every library's ${midSentence(part.typeLabel)}, compared`}
             >
               {basisName}
             </Link>
@@ -291,7 +291,7 @@ export function CheckIt({
                 render && !unreached
                   ? {
                       src: render.image,
-                      alt: `The kit's ${part.label.toLowerCase()}, ${stateName}`,
+                      alt: `The kit's ${midSentence(part.label)}, ${stateName}`,
                       width: render.width,
                       height: render.height,
                     }

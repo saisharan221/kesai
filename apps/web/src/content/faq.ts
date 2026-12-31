@@ -1,60 +1,50 @@
-// Landing FAQ (also suitable for FAQPage JSON-LD). Short, factual answers about Kesai.
-import { site } from "../lib/site.ts";
+// The home page's questions, also published as FAQPage data. Short answers, and only what is true
+// today: /design/tells, the docs and tools/sites hold the details behind them.
 
 export interface QA {
   q: string;
   a: string;
+  /** Where to read more. Shown on the page, left out of the structured data. */
+  more?: { label: string } & (
+    | { to: "/about/methodology" | "/compare" | "/design/tells" | "/docs" | "/skill" | "/submit" }
+    | { to: "/docs/$slug"; params: { slug: string } }
+  );
 }
-
-const NAME = site.SITE_NAME;
 
 export const FAQ: readonly QA[] = [
   {
+    q: "What does my agent get?",
+    a: "Three things. Screens from well-made products, with their measured type, spacing and colours. The code and install command for real open-source components. And a check it runs on the finished page, which lists what to fix.",
+  },
+  {
+    q: "Which agents does it work with?",
+    a: "Any agent that supports MCP, including Claude Code, Cursor, Codex, VS Code, Claude Desktop, Antigravity, Kiro and OpenCode. For the ones that don't, the Kesai skill carries the method and the checklist.",
+    more: { to: "/skill", label: "What's in the skill" },
+  },
+  {
+    q: "How do I stop AI-made UI looking AI-made?",
+    a: "Give the agent real screens to work from before it writes any code, then check the page it made. Kesai looks for 30 habits that give generated UI away, such as gradient headings, cards inside cards and a small label above every title, and each one comes with its fix.",
+    more: { to: "/design/tells", label: "See all 30" },
+  },
+  {
+    q: "Is this the products' own code?",
+    a: "Some of it. Umami and Medusa are MIT-licensed, so their parts are their own code. Twenty, Plane, Cal.com and Docmost use the AGPL, which can require your app to be open source too, so those parts are written from scratch to behave the same way.",
+  },
+  {
+    q: "Can I use the parts in a commercial product?",
+    a: "Yes. Every part on this page is MIT-licensed, so closed-source products can use it. Everything else on Kesai shows its licence before you install it.",
+  },
+  {
+    q: "Does Kesai see my code?",
+    a: "No. The check sends measurements of the page: sizes, spacing, colours and short bits of text such as button labels. None of it is kept longer than a day.",
+  },
+  {
     q: "Is it free?",
-    a: `Yes. Browsing, searching, comparing, sharing a shortlist link, and connecting the hosted MCP server all work with zero sign-in or API key. Optional free ${NAME} OAuth sign-in raises MCP rate limits and unlocks saved shortlists and audit uploads.`,
+    a: "Yes, and you don't need an account, an API key or a card to use the site or connect your agent. A free sign-in raises the request limit and saves your shortlists.",
   },
   {
-    q: "Do all listed libraries have live previews?",
-    a: 'No. Every listed library is indexed with its licence and source, but only some have live previews so far. Libraries without them are marked "Indexed only" in search, and more are added as their components build and pass review.',
-  },
-  {
-    q: "Where do the components come from?",
-    a: "From each library's own public source: shadcn registries, npm packages and open-source HTML kits. For live previews we install the published version, build it and render it in its default styling.",
-  },
-  {
-    q: "Are the previews real components or screenshots?",
-    a: "Real. Each tile loads the built component in a sandboxed frame on a separate preview origin, so you can click, type and open it. Thumbnails stand in until you interact, to keep pages fast.",
-  },
-  {
-    q: "How is this different from a component gallery?",
-    a: "Galleries list single components. We put the same component from many libraries next to each other, live, with measured facts like file count, packages, size and the primitive it's built on.",
-  },
-  {
-    q: "Can I use it with Claude, Cursor or another AI tool?",
-    a: `Yes. Connect the hosted MCP server (${site.MCP_URL}) in Claude Code, Cursor, Codex, or VS Code — no sign-in or API key required to search components, teardowns, and landing sections. Optional free OAuth sign-in raises rate limits and enables audit uploads. ${NAME} also publishes /llms.txt, /auth.md, and /.well-known/mcp/server-card.json.`,
-  },
-  {
-    q: "Which licences do you show?",
-    a: "Previews are built only from libraries with a clear open-source licence, plus a small reviewed list of source-available ones. Every view shows the licence, and every copy carries it in a header.",
-  },
-  {
-    q: "Do you restyle libraries?",
-    a: "No. Each library appears in its own styling. The optional theme toggle on compare pages shows registry components in your colours, and it's clearly labelled while on.",
-  },
-  {
-    q: "How are entries ordered?",
-    a: "Featured libraries first, then by the shadcn registry's ranking, then alphabetically. We never rank by taste or paid placement.",
-  },
-  {
-    q: "What is it built on?",
-    a: `${NAME} is a TanStack Start app on Cloudflare Workers, with the catalog in Supabase Postgres and sign-in by Clerk. Previews are built with Bun and served from their own origin.`,
-  },
-  {
-    q: "How do I get my library listed, corrected or removed?",
-    a: "Use the submit page to add a library, claim its page or opt out. Removal needs no reason.",
-  },
-  {
-    q: "How often is it updated?",
-    a: "The index and previews rebuild from source on a schedule, with pinned versions shown on each component page.",
+    q: "Which component libraries can I compare?",
+    a: "shadcn/ui, MUI, Mantine, Chakra UI, Ant Design, HeroUI, Radix Themes, React Aria and many smaller ones. Pick a component and see it from many of them side by side, live, with its size, its licence and what it is built on.",
+    more: { to: "/compare", label: "Compare components" },
   },
 ];

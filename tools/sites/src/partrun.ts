@@ -29,7 +29,7 @@ import {
 } from "@cc/core/sites";
 import { type Browser, chromium, type Page } from "playwright";
 import { FREEZE_CSS, newCaptureContext, PHONE } from "./capture.ts";
-import { loadSite, saveSite, stateImageFile } from "./content.ts";
+import { type CropMargin, loadSite, saveSite, stateImageFile } from "./content.ts";
 import {
   type AnatomyEntry,
   ELEMENT_VARIANTS,
@@ -81,10 +81,13 @@ export interface PartSpec {
   /** Bring the part into its default state on a freshly loaded page. */
   open: (page: Page, variant: ScreenVariant) => Promise<void>;
   /**
-   * Margin around the part's box, in CSS px (default 0). Use it for parts that float over the page
-   * (a dialog with a shadow), so the crop keeps their edge. Written to site.json as `pad`.
+   * CSS px of plain surface around the part's box (default 0). Only for a part without an edge of
+   * its own: around anything that floats over the page or sits next to other UI it would show a
+   * piece of a neighbour. Written to site.json as `pad`.
    */
   pad?: number;
+  /** Image px the pictures keep around the box, where `selector` is only the inside of the part. */
+  margin?: CropMargin;
   /** The part's root element (what is boxed and cropped). */
   selector: (variant: ScreenVariant) => string;
   /** The element carrying the part's role (defaults to `selector`), e.g. a dialog's outer node. */
@@ -155,11 +158,9 @@ function definitionSource(spec: PartSpec) {
   };
 }
 
+/** By more than a CSS px of a 1440px screen: a box that hugs its part shows it. */
 const boxesDiffer = (a: PartBox, b: PartBox) =>
-  Math.abs(a.x - b.x) > 0.005 ||
-  Math.abs(a.y - b.y) > 0.005 ||
-  Math.abs(a.w - b.w) > 0.005 ||
-  Math.abs(a.h - b.h) > 0.005;
+  (["x", "y", "w", "h"] as const).some((k) => Math.abs(a[k] - b[k]) > 0.0007);
 
 /** Element boxes on the default-state screenshot of one variant; the page shows that state. */
 function elementsOn(page: Page, spec: PartSpec, variant: ScreenVariant, box: PartBox) {
@@ -169,6 +170,7 @@ function elementsOn(page: Page, spec: PartSpec, variant: ScreenVariant, box: Par
     screenshot: stateImageFile(spec.site, spec.screen, spec.part, "default", variant),
     box,
     pad: spec.pad ?? 0,
+    margin: spec.margin,
     variant,
   });
 }
@@ -249,6 +251,7 @@ export async function runPart(spec: PartSpec): Promise<void> {
             state: st.state,
             variant,
             pad: spec.pad ?? 0,
+            margin: spec.margin,
           });
           shots.push(shot);
           // Element boxes on the very page the default screenshot was taken from.
@@ -459,6 +462,8 @@ export async function runPart(spec: PartSpec): Promise<void> {
     part.a11y = a11y;
     part.box = partBox;
     part.pad = spec.pad ?? 0;
+    if (spec.margin === undefined) delete part.margin;
+    else part.margin = spec.margin;
     if (partBoxPhone) part.boxPhone = partBoxPhone;
     saveSite(site);
 

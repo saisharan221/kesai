@@ -203,7 +203,6 @@ const ENTRIES: Entry[] = [
       },
     },
     keyboard: overlay(POPOVER, (page) => pressOn(page, ENV), "button[role=combobox]"),
-    pad: 12,
   },
   {
     screen: "projects-switch",
@@ -223,7 +222,6 @@ const ENTRIES: Entry[] = [
       },
     },
     keyboard: overlay(POPOVER, (page) => pressOn(page, SWITCH), SWITCH),
-    pad: 12,
   },
   {
     screen: "members",

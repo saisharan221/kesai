@@ -17,7 +17,7 @@ import {
   type CheckResult,
   runCheck,
 } from "./suite.ts";
-import { compare, rasterOf, type VisualScore } from "./visual.ts";
+import { compare, marginSides, rasterOf, type VisualScore } from "./visual.ts";
 
 export interface RunOptions {
   url: string;
@@ -261,15 +261,21 @@ async function renderPart(
       }
     : padded(bb, st.pad, vp);
   // The same margin build-sites gives the original crop, in CSS px at this density.
-  const m = st.margin / dpr;
+  const sides = marginSides(st.margin);
+  const m = {
+    left: sides.left / dpr,
+    top: sides.top / dpr,
+    right: sides.right / dpr,
+    bottom: sides.bottom / dpr,
+  };
   // Cut on whole device pixels, as build-sites crops the original in image px. Playwright clips
   // on whole CSS px, so a fractional edge (a part on the viewport edge: 238.67 CSS px at 1.5x)
   // came back a pixel short and stretched the render against the original. Shoot the covering
   // whole-CSS-px area, then cut the exact device pixels from it.
-  const left = Math.round(Math.max(0, r.x - m) * dpr);
-  const top = Math.round(Math.max(0, r.y - m) * dpr);
-  const right = Math.round(Math.min(vp.width, r.x + r.w + m) * dpr);
-  const bottom = Math.round(Math.min(vp.height, r.y + r.h + m) * dpr);
+  const left = Math.round(Math.max(0, r.x - m.left) * dpr);
+  const top = Math.round(Math.max(0, r.y - m.top) * dpr);
+  const right = Math.round(Math.min(vp.width, r.x + r.w + m.right) * dpr);
+  const bottom = Math.round(Math.min(vp.height, r.y + r.h + m.bottom) * dpr);
   // The covering area's edges must be CSS px that are also whole device px (even CSS px at
   // 1.5x): a clip starting mid device pixel makes Chrome resample, and soften, the whole shot.
   const aligned = (c: number) => Math.abs(c * dpr - Math.round(c * dpr)) < 1e-6;

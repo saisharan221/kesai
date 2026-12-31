@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "date-range.date-range.default.light.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "date-range.date-range.default.dark.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "date-range.date-range.default.phone.webp",
       "box": {
-        "x": 0.1077,
-        "y": 0.0684,
-        "w": 0.7846,
-        "h": 0.8632
+        "x": 0.1487,
+        "y": 0.0873,
+        "w": 0.7026,
+        "h": 0.8253
       },
       "rect": {
         "x": 58,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "date-range.date-range.hover.light.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "date-range.date-range.hover.dark.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "date-range.date-range.focus.light.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "date-range.date-range.focus.dark.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -196,10 +196,10 @@
       "variant": "light",
       "file": "date-range.date-range.selected.light.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,
@@ -220,10 +220,10 @@
       "variant": "dark",
       "file": "date-range.date-range.selected.dark.webp",
       "box": {
-        "x": 0.3104,
-        "y": 0.2521,
-        "w": 0.3792,
-        "h": 0.4959
+        "x": 0.3215,
+        "y": 0.2698,
+        "w": 0.3569,
+        "h": 0.4603
       },
       "rect": {
         "x": 463,

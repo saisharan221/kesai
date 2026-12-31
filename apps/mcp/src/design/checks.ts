@@ -2836,7 +2836,7 @@ export const CHECKS: CheckDef[] = [
     id: "headings",
     title: "Heading structure and rhythm",
     measures:
-      "Skipped heading levels; headings closer to the previous section than to their own content; one-word last lines (stragglers).",
+      "Skipped heading levels (a heading hidden from sight alone counts as one); headings closer to the previous section than to their own content; one-word last lines (stragglers).",
     fix: "Keep levels in order; more space above a heading than below it; text-wrap: balance on headings.",
     run(a) {
       const h = a.headings;

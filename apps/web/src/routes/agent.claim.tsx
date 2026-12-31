@@ -1,6 +1,5 @@
 import { button, input } from "@cc/ui";
 import { Show, SignInButton } from "@clerk/tanstack-react-start";
-import { usePostHog } from "@posthog/react";
 import {
   createFileRoute,
   Link,
@@ -10,7 +9,7 @@ import {
 import { useEffect, useState } from "react";
 import { confirmAgentClaim, getAgentClaimStatus } from "../lib/agent-auth.functions.ts";
 import type { ClaimStatusResult } from "../lib/agent-auth.server.ts";
-import { POSTHOG_ENABLED } from "../lib/posthog.ts";
+import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
@@ -38,7 +37,6 @@ export const Route = createFileRoute("/agent/claim")({
 });
 
 function AgentClaimPage() {
-  const posthog = usePostHog();
   const { token } = Route.useSearch();
   const { clerkPublishableKey } = useLoaderData({ from: "__root__" });
   const clerkEnabled = Boolean(clerkPublishableKey);
@@ -81,8 +79,8 @@ function AgentClaimPage() {
       const res = await confirmAgentClaim({ data: { attemptToken: token, userCode } });
       if (res.ok) {
         if (POSTHOG_ENABLED) {
-          posthog?.capture("agent_claim_confirmed");
-          posthog?.logger?.info("agent claim confirmed");
+          posthog.capture("agent_claim_confirmed");
+          posthog.info("agent claim confirmed");
         }
         setConfirmedId(res.registrationId);
       } else {
@@ -97,25 +95,21 @@ function AgentClaimPage() {
 
   return (
     <div className="frame max-w-xl pt-14 pb-20">
-      <p className="meta-label">Auth.md · Agent Claim</p>
-      <h1 className="mt-3 text-4xl leading-tight font-medium tracking-[-0.04em]">
-        Confirm agent registration
-      </h1>
+      <h1 className="list-title">Confirm agent registration</h1>
       <p className="mt-3 text-sm text-[var(--fg-muted)]">
-        Bind an autonomous AI agent to your {site.SITE_NAME} account so it can use longer-lived MCP
-        access under your ownership.
+        Link this agent to your {site.SITE_NAME} account so it stays signed in.
       </p>
 
-      <div className="mt-8 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--surface)] p-6">
+      <div className="mt-8 rounded-card bg-surface p-6 shadow-tile">
         {loading ? (
           <p className="text-sm text-[var(--fg-muted)]">Checking claim link…</p>
         ) : confirmedId ? (
           <div className="space-y-3">
             <p className="text-base font-medium">Agent claimed</p>
             <p className="text-sm text-[var(--fg-muted)]">
-              Registration <code className="font-mono text-xs">{confirmedId}</code> is now linked to
-              your account. You can return to your agent — it will receive its upgraded token on its
-              next poll.
+              Registration <code className="font-mono text-meta">{confirmedId}</code> is now linked
+              to your account. You can return to your agent. It gets its new token the next time it
+              checks.
             </p>
             <div className="pt-2">
               <Link to="/" className={button("secondary")}>
@@ -127,8 +121,9 @@ function AgentClaimPage() {
           <div className="space-y-2">
             <p className="text-base font-medium">Already claimed</p>
             <p className="text-sm text-[var(--fg-muted)]">
-              This registration (<code className="font-mono text-xs">{status.registrationId}</code>)
-              has already been confirmed.
+              This registration (
+              <code className="font-mono text-meta">{status.registrationId}</code>) has already been
+              confirmed.
             </p>
           </div>
         ) : status?.status === "expired" ? (
@@ -136,7 +131,7 @@ function AgentClaimPage() {
             <p className="text-base font-medium">Verification code expired</p>
             <p className="text-sm text-[var(--fg-muted)]">
               Ask your agent to request a fresh code from{" "}
-              <code className="font-mono text-xs">/api/agent/claim</code> and open the new link.
+              <code className="font-mono text-meta">/api/agent/claim</code> and open the new link.
             </p>
           </div>
         ) : status?.status === "unavailable" ? (
@@ -160,9 +155,9 @@ function AgentClaimPage() {
               <dt className="text-[var(--fg-muted)]">Agent</dt>
               <dd className="font-medium">{status.agentName ?? "Autonomous agent"}</dd>
               <dt className="text-[var(--fg-muted)]">Registration</dt>
-              <dd className="font-mono text-xs">{status.registrationId}</dd>
+              <dd className="font-mono text-meta">{status.registrationId}</dd>
               <dt className="text-[var(--fg-muted)]">Scopes</dt>
-              <dd className="font-mono text-xs">{status.scopes.join(" ")}</dd>
+              <dd className="font-mono text-meta">{status.scopes.join(" ")}</dd>
             </dl>
 
             {clerkEnabled ? (
@@ -198,7 +193,11 @@ function AgentClaimPage() {
                         required
                       />
                     </label>
-                    {error ? <p className="text-sm text-red-500">{error}</p> : null}
+                    {error ? (
+                      <p role="alert" className="text-sm text-warn">
+                        {error}
+                      </p>
+                    ) : null}
                     <button
                       type="submit"
                       disabled={submitting || userCode.replace(/\D/g, "").length < 6}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-29",
+  "agent": "Claude Code (claude -p), claude-opus-5-5",
+  "check": "kesai-audit/14, bun run check <url> --page --mode platform --themes light,dark --viewports desktop,768x1024,phone",
+  "builds": [
+    {
+      "id": "dashboard-without",
+      "brief": "dashboard",
+      "kesai": null,
+      "minutes": 12.7,
+      "turns": 115,
+      "usdAtListPrice": 3.85,
+      "parts": { "installed": 0, "kept": 0 },
+      "check": {
+        "fail": 6,
+        "warn": 2,
+        "pass": 68,
+        "failed": ["button-label", "dots", "bare-delta", "min-text-size", "contrast", "targets"]
+      }
+    },
+    {
+      "id": "dashboard-with-first",
+      "brief": "dashboard",
+      "kesai": "playbook v3.13",
+      "minutes": 23.1,
+      "turns": 109,
+      "usdAtListPrice": 4.1,
+      "parts": { "installed": 0, "kept": 0 },
+      "check": {
+        "fail": 2,
+        "warn": 2,
+        "pass": 73,
+        "failed": ["button-label", "targets"]
+      }
+    },
+    {
+      "id": "dashboard-with",
+      "brief": "dashboard",
+      "kesai": "playbook v3.14",
+      "minutes": 18.5,
+      "turns": 161,
+      "usdAtListPrice": 6.26,
+      "parts": { "installed": 7, "kept": 7 },
+      "check": {
+        "fail": 1,
+        "warn": 1,
+        "pass": 75,
+        "failed": ["targets"]
+      }
+    },
+    {
+      "id": "members-without",
+      "brief": "members",
+      "kesai": null,
+      "minutes": 10.3,
+      "turns": 89,
+      "usdAtListPrice": 3.11,
+      "parts": { "installed": 0, "kept": 0 },
+      "check": {
+        "fail": 5,
+        "warn": 5,
+        "pass": 66,
+        "failed": ["min-text-size", "accent-count", "contrast", "targets", "overflow"]
+      }
+    },
+    {
+      "id": "members-with-first",
+      "brief": "members",
+      "kesai": "playbook v3.13",
+      "minutes": 8.4,
+      "turns": 70,
+      "usdAtListPrice": 3.1,
+      "parts": { "installed": 0, "kept": 0 },
+      "check": {
+        "fail": 2,
+        "warn": 4,
+        "pass": 69,
+        "failed": ["contrast", "targets"]
+      }
+    },
+    {
+      "id": "members-with",
+      "brief": "members",
+      "kesai": "playbook v3.14",
+      "minutes": 12.3,
+      "turns": 130,
+      "usdAtListPrice": 5.01,
+      "parts": { "installed": 1, "kept": 0 },
+      "check": {
+        "fail": 2,
+        "warn": 1,
+        "pass": 72,
+        "failed": ["targets", "overlap"]
+      }
+    }
+  ]
+}

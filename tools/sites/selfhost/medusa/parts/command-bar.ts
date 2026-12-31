@@ -39,15 +39,6 @@ async function open(page: Page) {
   await pause(page, 600);
 }
 
-/** Tab from the selected row until Remove has focus. */
-async function tabToCommand(page: Page) {
-  for (let i = 0; i < 80; i++) {
-    await page.keyboard.press("Tab");
-    if (await page.evaluate((b) => !!document.activeElement?.closest(b), BAR)) return i + 1;
-  }
-  throw new Error("Tab never reached the bar");
-}
-
 const spec: PartSpec = {
   site: "medusa",
   screen: "command-bar",
@@ -57,7 +48,7 @@ const spec: PartSpec = {
   route: `/collections/${collectionId()}`,
   ready: TRIGGER,
   open,
-  pad: 12,
+  pad: 0,
   selector: () => BAR,
   states: [
     {
@@ -73,15 +64,6 @@ const spec: PartSpec = {
       note: "Pointer over the first command, Remove",
       drive: async (page) => {
         await page.locator(`${BAR} button`).first().hover();
-      },
-    },
-    {
-      state: "focus",
-      variants: ["light", "dark"],
-      note: "Tab from the selected row (past every later row and section) to Remove: its background lightens",
-      drive: async (page) => {
-        await tabToCommand(page);
-        await page.mouse.move(2, 2);
       },
     },
   ],

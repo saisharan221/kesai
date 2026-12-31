@@ -1,5 +1,6 @@
-// Site footer: a way onward from every page (product map, AI & developer entry points, top
-// comparisons and libraries, about), live stats, and the switchboard: the wordmark spelled by a wall of toggle switches you can play.
+// Site footer: a way onward from every page (what Kesai does, what there is to browse, top
+// comparisons and libraries, about) and the switchboard: the wordmark spelled by a wall of toggle
+// switches you can play.
 import { cn, Icon, iconButton, kbd } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -62,6 +63,7 @@ const EMPTY: ChromeData = {
   updatedAt: null,
   githubRepo: "",
   cmsOrigin: null,
+  teardownCount: 0,
 };
 
 export function Footer({ data = EMPTY, className }: { data?: ChromeData; className?: string }) {
@@ -73,14 +75,6 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
         timeZone: "UTC",
       })
     : null;
-  // A stat that is zero says nothing worth a large number: it's left out.
-  const stats = (
-    [
-      [data.libraryCount, "libraries"],
-      [data.previewCount, "live previews"],
-      [data.compareSetCount, "comparisons"],
-    ] as [number, string][]
-  ).filter(([n]) => n > 0);
   // The blog is served natively at /blog (WordPress.com content), so links stay on kesai.dev.
   const blogEnabled = Boolean(data.cmsOrigin);
 
@@ -93,7 +87,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
             <button
               type="button"
               onClick={openCommandMenu}
-              className="flex h-11 w-[19rem] max-w-full items-center gap-3 rounded-full bg-surface px-4.5 text-sm text-fg-subtle shadow-tile transition-colors hover:bg-surface-2 hover:text-fg-muted max-sm:w-full"
+              className="flex h-11 w-[21rem] max-w-full items-center gap-3 whitespace-nowrap rounded-full bg-surface px-4.5 text-sm text-fg-subtle shadow-tile transition-colors hover:bg-surface-2 hover:text-fg-muted max-sm:w-full"
             >
               <Icon name="search" size={16} />
               <span>
@@ -101,7 +95,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
                   ? `Search ${data.previewCount.toLocaleString("en")} previews`
                   : "Search components and libraries"}
               </span>
-              <span className="ml-auto flex gap-1">
+              <span className="ml-auto flex gap-1 max-sm:hidden">
                 <kbd className={kbd}>⌘</kbd>
                 <kbd className={kbd}>K</kbd>
               </span>
@@ -124,7 +118,63 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
         </div>
 
         <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
-          <Column title="Product">
+          <Column title="Your agent">
+            <li>
+              <Link to="/" hash="mcp" className={linkClass}>
+                Connect
+              </Link>
+            </li>
+            <li>
+              <Link to="/design" className={linkClass}>
+                How it works
+              </Link>
+            </li>
+            <li>
+              <Link to="/skill" className={linkClass}>
+                Skill
+              </Link>
+            </li>
+            <li>
+              <Link to="/docs" className={linkClass}>
+                Docs
+              </Link>
+            </li>
+            <li>
+              <Link to="/design/tells" className={linkClass}>
+                AI slop signs
+              </Link>
+            </li>
+            <li>
+              <a href="/llms.txt" className={linkClass}>
+                llms.txt
+              </a>
+            </li>
+            {data.githubRepo && (
+              <li>
+                <a
+                  href={`https://github.com/${data.githubRepo}`}
+                  className={cn(linkClass, "inline-flex items-center gap-1.5")}
+                  rel="noopener"
+                >
+                  GitHub
+                  <Icon name="arrowUpRight" size={13} className="text-fg-subtle" />
+                </a>
+              </li>
+            )}
+          </Column>
+          <Column title="Browse">
+            {data.teardownCount > 0 && (
+              <li>
+                <Link to="/sites" className={linkClass}>
+                  Teardowns
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link to="/sections" className={linkClass}>
+                Sections
+              </Link>
+            </li>
             <li>
               <Link to="/compare" className={linkClass}>
                 Compare
@@ -150,64 +200,6 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
                 Submit a library
               </Link>
             </li>
-            {blogEnabled && (
-              <li>
-                <Link to="/blog" className={linkClass}>
-                  Blog
-                </Link>
-              </li>
-            )}
-          </Column>
-          <Column title="AI & Developers">
-            <li>
-              <Link to="/" hash="mcp" className={linkClass}>
-                Connect MCP
-              </Link>
-            </li>
-            <li>
-              <Link to="/design" className={linkClass}>
-                Design workflow
-              </Link>
-            </li>
-            <li>
-              <Link to="/design/tells" className={linkClass}>
-                Tells of AI UI
-              </Link>
-            </li>
-            <li>
-              <a href="/auth.md" className={linkClass}>
-                Auth docs
-              </a>
-            </li>
-            <li>
-              <a href="/llms.txt" className={linkClass}>
-                llms.txt
-              </a>
-            </li>
-            <li>
-              <a href="/.well-known/api-catalog" className={linkClass}>
-                API catalog
-              </a>
-            </li>
-            {blogEnabled && (
-              <li>
-                <a href="/blog/rss.xml" className={linkClass}>
-                  Blog RSS
-                </a>
-              </li>
-            )}
-            {data.githubRepo && (
-              <li>
-                <a
-                  href={`https://github.com/${data.githubRepo}`}
-                  className={cn(linkClass, "inline-flex items-center gap-1.5")}
-                  rel="noopener"
-                >
-                  GitHub
-                  <Icon name="arrowUpRight" size={13} className="text-fg-subtle" />
-                </a>
-              </li>
-            )}
           </Column>
           <Column
             title="Popular comparisons"
@@ -244,12 +236,24 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
           <Column title="About">
             <li>
               <Link to="/about" className={linkClass}>
-                About
+                About Kesai
+              </Link>
+            </li>
+            {blogEnabled && (
+              <li>
+                <Link to="/blog" className={linkClass}>
+                  Blog
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link to="/changelog" className={linkClass}>
+                Changelog
               </Link>
             </li>
             <li>
               <Link to="/about/methodology" className={linkClass}>
-                Methodology
+                How previews are made
               </Link>
             </li>
             <li>
@@ -271,21 +275,9 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
             )}
           </Column>
         </div>
-
-        <dl className="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-line/60 pt-8">
-          {stats.map(([n, label]) => (
-            <div key={label} className="flex flex-col-reverse">
-              <dt className="mt-2 text-meta text-fg-subtle">{label}</dt>
-              <dd className="text-3xl leading-none font-semibold tracking-tight text-fg tabular-nums">
-                {n.toLocaleString("en")}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
-      {/* Wider than the text frame, so the switches are big enough to read as switches. */}
-      <Switchboard className="mx-auto mt-24 w-[min(100%-var(--frame-x)*2,108rem)]" />
+      <Switchboard className="mt-24" />
 
       <div className="frame mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-meta text-fg-subtle">
         <p>{updated ? `Updated ${updated}` : `© ${new Date().getFullYear()} ${site.SITE_NAME}`}</p>

@@ -1,11 +1,12 @@
 import { type DocPage, outline } from "../../content/docs.ts";
 import { site } from "../../lib/site.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
+import { OPEN_PARTS } from "../../parts.gen.ts";
 import { Markdown } from "./DocArticle.tsx";
 import { ToolReference } from "./ToolReference.tsx";
 
 export function DocPageView({ page }: { page: DocPage }) {
-  const body = page.body({ mcpUrl: site.MCP_URL, siteUrl: site.SITE_URL });
+  const body = page.body({ mcpUrl: site.MCP_URL, siteUrl: site.SITE_URL, parts: OPEN_PARTS });
   const sections = page.slug === "tools" ? [] : outline(body);
   const active = useActiveId(sections.map((s) => s.id));
 

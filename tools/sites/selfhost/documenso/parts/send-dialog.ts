@@ -50,7 +50,7 @@ const spec: PartSpec = {
     await pause(page, 500);
     await page.mouse.move(2, 2);
   },
-  pad: 8,
+  pad: 0,
   selector: () => DIALOG,
   states: [
     // No phone capture: the editor does not reflow at 390 wide, and Send Document is off screen.

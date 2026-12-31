@@ -1,8 +1,11 @@
-import { button, buttonRow, Icon } from "@cc/ui";
+import { button, Icon } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { fetchChromeSummary } from "../../lib/catalog.functions.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+
+const DESCRIPTION = `Who makes ${site.SITE_NAME} and why: coding agents build better screens when they have real product UI to work from. Free and open source.`;
 
 export const Route = createFileRoute("/about/")({
   loader: () => fetchChromeSummary(),
@@ -11,10 +14,20 @@ export const Route = createFileRoute("/about/")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "About",
-      description: `${site.SITE_NAME} shows the same UI component from many libraries, live and side by side, so you can pick one in minutes.`,
+      description: DESCRIPTION,
       path: "/about",
     }),
-    scripts: [jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "About", path: "/about" }]))],
+    scripts: [
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "AboutPage",
+          name: `About ${site.SITE_NAME}`,
+          path: "/about",
+          description: DESCRIPTION,
+        }),
+        breadcrumbJsonLd(site.SITE_URL, [{ name: "About", path: "/about" }]),
+      ]),
+    ],
   }),
   component: AboutPage,
 });
@@ -42,102 +55,99 @@ const inlineLink =
 
 function AboutPage() {
   const data = Route.useLoaderData();
-  const has = data.previewCount > 0 && data.previewLibraryCount > 0;
   const repo = REPO_PATTERN.test(data.githubRepo ?? "") ? data.githubRepo : DEFAULT_REPO;
-  const repoUrl = `https://github.com/${repo}`;
   const updated = utcDate(data.updatedAt);
   return (
-    <article className="frame max-w-3xl py-20">
-      <p className="meta-label">About</p>
-      <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em]">
-        The place where all components meet.
-      </h1>
-      <div className="mt-10 space-y-5 text-base leading-relaxed text-fg-muted">
+    <article className="frame pt-14 pb-20 sm:pt-20">
+      <h1 className="section-title">About {site.SITE_NAME}</h1>
+      <p className="mt-6 max-w-2xl text-xl leading-relaxed text-pretty text-fg">
+        Ask a coding agent for a dashboard and it draws one from memory, so it looks like everyone
+        else&apos;s. {site.SITE_NAME} gives it something real to build with.
+      </p>
+
+      <Section title="What your agent gets">
         <p>
-          Choosing a date picker, a dialog or a data table usually means opening ten tabs, one per
-          library. {site.SITE_NAME} puts them on one page instead
-          {has ? (
+          It sees how shipped products solved the same screen, takes working components with their
+          code and licence, and measures the finished page for signs of AI slop. That works in
+          Claude Code, Cursor, Codex and any other agent that takes an MCP server or a skill.
+        </p>
+        <p>
+          <Link to="/design" className={inlineLink}>
+            Follow one prompt from start to finish
+          </Link>
+        </p>
+      </Section>
+
+      <Section title="Where the components come from">
+        <p>
+          From open-source projects, built from their own published code and shown in their own
+          styling. Each one names its author and its licence.
+          {data.previewCount > 0 && data.previewLibraryCount > 0 && (
             <>
-              : <span className="text-fg tabular-nums">{num(data.previewCount)}</span> live previews
-              across <span className="text-fg tabular-nums">{num(data.previewLibraryCount)}</span>{" "}
-              {data.previewLibraryCount === 1 ? "library" : "libraries"}, with{" "}
-              <span className="text-fg tabular-nums">{num(data.libraryCount)}</span> open-source
-              libraries indexed across{" "}
-              <span className="text-fg tabular-nums">{num(data.compareSetCount)}</span> compare
-              pages.
+              {" "}
+              Today that is {num(data.previewCount)} live previews from{" "}
+              {num(data.previewLibraryCount)}{" "}
+              {data.previewLibraryCount === 1 ? "library" : "libraries"}
+              {updated && data.updatedAt && (
+                <>
+                  , last updated on <time dateTime={data.updatedAt}>{updated}</time>
+                </>
+              )}
+              .
             </>
-          ) : data.libraryCount > 0 ? (
-            <>
-              , with <span className="text-fg tabular-nums">{num(data.libraryCount)}</span>{" "}
-              open-source libraries indexed so far.
-            </>
-          ) : (
-            "."
           )}
         </p>
         <p>
-          Every preview is built from the library's own published source and shown in its own
-          styling. Each one carries its library, author and licence, and every copy of its code
-          starts with a header that says the same. Libraries we haven't built previews for yet are
-          still listed, marked as indexed only.
+          <Link to="/about/methodology" className={inlineLink}>
+            How previews are made and checked
+          </Link>
+        </p>
+      </Section>
+
+      <Section title="Who makes it">
+        <p>
+          Keenan Arsianto and Saisharan Raja, at Videntic. {site.SITE_NAME} is free and open source
+          under the MIT licence. Neither browsing nor connecting an agent needs an account.
         </p>
         <p>
-          Star the ones you like to build a shortlist, then share it with one link. Browsing and
-          connecting your AI agent over MCP are free and need no account (optional OAuth sign-in
-          raises MCP rate limits and saves shortlists). We are not affiliated with any listed
-          library.
+          <a
+            href={`https://github.com/${repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1 ${inlineLink}`}
+          >
+            Source on GitHub
+            <Icon name="arrowUpRight" size={14} />
+          </a>
         </p>
-      </div>
+      </Section>
 
-      <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-line/70 pt-8 text-sm sm:grid-cols-3">
-        <div className="min-w-0">
-          <dt className="meta-label">Made by</dt>
-          <dd className="mt-2 text-fg-muted">
-            Built and maintained by <span className="font-medium text-fg">Keenan Arsianto</span> and{" "}
-            <span className="font-medium text-fg">Saisharan Raja</span> (
-            <span className="font-medium text-fg">Videntic</span>).
-          </dd>
+      <Section title="Is your work shown here?">
+        <p>
+          We aren&apos;t affiliated with the libraries and products on {site.SITE_NAME}. If
+          something about yours is wrong, or you would rather not be shown, tell us and we&apos;ll
+          fix it or take it down.
+        </p>
+        <div className="pt-2">
+          <Link
+            to="/submit"
+            search={{ kind: "opt_out" }}
+            className={button("secondary", "md", "tip-start")}
+            data-tip="Correct or remove a library"
+          >
+            Tell us
+          </Link>
         </div>
-        <div className="min-w-0">
-          <dt className="meta-label">Open source</dt>
-          <dd className="mt-2 text-fg-muted">
-            MIT licence.{" "}
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
-              <span className="inline-flex items-center gap-1">
-                Source on GitHub
-                <Icon name="arrowUpRight" size={12} />
-              </span>
-            </a>
-          </dd>
-        </div>
-        {updated && data.updatedAt && (
-          <div className="min-w-0">
-            <dt className="meta-label">Freshness</dt>
-            <dd className="mt-2 text-fg-muted">
-              Catalog last updated{" "}
-              <time dateTime={data.updatedAt} className="text-fg tabular-nums">
-                {updated}
-              </time>{" "}
-              (UTC).
-            </dd>
-          </div>
-        )}
-      </dl>
-
-      <div className={`${buttonRow} mt-10`}>
-        <Link to="/about/methodology" className={button("primary", "lg")}>
-          How it works
-          <Icon name="arrowRight" size={16} />
-        </Link>
-        <Link
-          to="/submit"
-          search={{ kind: "opt_out" }}
-          className={button("secondary", "lg")}
-          data-tip="Correct or remove a library"
-        >
-          Opt out
-        </Link>
-      </div>
+      </Section>
     </article>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-14 max-w-2xl sm:mt-16">
+      <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg">{title}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-fg-muted">{children}</div>
+    </section>
   );
 }
