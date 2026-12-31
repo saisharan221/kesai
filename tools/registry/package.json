@@ -7,6 +7,7 @@
     "ingest": "bun run src/ingest.ts",
     "compare": "bun run src/compare.ts",
     "logos": "bun run src/logos.ts",
+    "mark-tones": "bun run src/mark-tones.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

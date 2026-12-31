@@ -21,6 +21,7 @@ import {
   type CompareState,
   crumbLink,
 } from "../../components/CompareGrid.tsx";
+import { markTile } from "../../components/LibMark.tsx";
 import { useCopied } from "../../components/mcp-ui.ts";
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
@@ -306,9 +307,9 @@ function CompareType() {
                       key={e.lib}
                       src={e.logo ?? ""}
                       alt=""
-                      width={24}
-                      height={24}
-                      className={cn(avatar, "size-6")}
+                      width={28}
+                      height={28}
+                      className={cn(avatar, markTile(e.logo ?? ""))}
                       title={e.library}
                     />
                   ))}

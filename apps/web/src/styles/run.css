@@ -615,7 +615,7 @@
   display: grid;
   width: calc(136 / 390 * 100%);
   place-items: center;
-  background: color-mix(in oklab, var(--warn) 24%, var(--surface));
+  background: color-mix(in oklab, oklch(0.84 0.14 80) 24%, var(--surface));
   color: var(--fg);
   font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
   font-weight: 650;

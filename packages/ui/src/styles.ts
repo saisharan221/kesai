@@ -115,7 +115,7 @@ export const menuItem =
   "flex h-10 w-full items-center gap-2.5 rounded-item px-3 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg";
 
 /** Overlapping library marks ("who's in this comparison"). */
-export const avatar = "size-7 shrink-0 rounded-full bg-surface-2 object-cover ring-2 ring-bg";
+export const avatar = "size-7 shrink-0 rounded-full object-cover ring-2 ring-bg";
 
 export const badge =
   "inline-flex items-center gap-1 rounded-mini bg-surface-2 px-2 py-0.5 text-meta font-medium text-fg-muted";

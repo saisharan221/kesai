@@ -1,4 +1,13 @@
 import { cn } from "@cc/ui";
+import { BLACK_MARKS, WHITE_MARKS } from "../content/mark-tones.ts";
+
+/** The tile behind a library's mark, turned around in the theme where the mark would vanish on it. */
+export function markTile(logo: string): string {
+  const slug = logo.slice(logo.lastIndexOf("/") + 1).replace(/\.png$/, "");
+  if (BLACK_MARKS.has(slug)) return "bg-surface-2 dark:bg-fg dark:p-0.5";
+  if (WHITE_MARKS.has(slug)) return "bg-fg p-0.5 dark:bg-surface-2 dark:p-0";
+  return "bg-surface-2";
+}
 
 /** The library's own mark, or its initials on a quiet disc when it has none. */
 export function LibMark({
@@ -25,7 +34,7 @@ export function LibMark({
         height={size === "lg" ? 64 : 36}
         loading="lazy"
         decoding="async"
-        className={cn("shrink-0 bg-surface-2 object-cover", cls)}
+        className={cn("shrink-0 object-cover", markTile(logo), cls)}
       />
     );
   }
