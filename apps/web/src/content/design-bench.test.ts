@@ -2,45 +2,20 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { TELLS } from "@cc/core/design-playbook";
-import {
-  BENCH,
-  benchShot,
-  benchShotPhone,
-  buildSrc,
-  PALETTE_DEMO,
-  SPECIMENS,
-} from "./design-bench.ts";
+import { DECOYS, SPECIMEN_HTML, SPOTS } from "../components/design/spot-specimen.ts";
+import { SPECIMENS } from "./design-bench.ts";
+import { RESCORED, SITES, siteShots } from "./design-sites.ts";
 
 const PUBLIC = join(import.meta.dir, "../../public");
+const RUN = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-31-slop");
+/** Page → arm → each failed check with what it measured. */
+const scores: Record<string, Record<string, Record<string, string>>> = JSON.parse(
+  readFileSync(join(RUN, "rescore.json"), "utf8"),
+);
+const count = (failed?: Record<string, string>) => (failed ? Object.keys(failed).length : NaN);
 
 describe("/design content", () => {
-  test("the live builds are the agents' files, changed only in how fonts load", () => {
-    const RUN = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-04");
-    const fontLinks =
-      /<link\b[^>]*\bhref="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\s*/g;
-    const inlined = /<style data-fonts="[^"]*">[\s\S]*?<\/style>\n/;
-    for (const b of BENCH)
-      for (const arm of ["baseline", "kesai"] as const) {
-        const published = readFileSync(join(PUBLIC, buildSrc(b.id, arm)), "utf8");
-        const original = readFileSync(join(RUN, arm, `${b.id}.html`), "utf8");
-        expect(published).not.toContain("fonts.googleapis.com");
-        expect(published.replace(inlined, "")).toBe(original.replace(fontLinks, ""));
-      }
-  });
-
-  test("prompt-only builds are the 3 Dec run's, byte for byte", () => {
-    const runs = join(import.meta.dir, "../../../../tools/design/eval/runs");
-    for (const b of BENCH)
-      expect(readFileSync(join(runs, "2026-12-04/baseline", `${b.id}.html`), "utf8")).toBe(
-        readFileSync(join(runs, "2026-12-03/baseline", `${b.id}.html`), "utf8"),
-      );
-  });
-
-  test("every screenshot and specimen ships with the page", () => {
-    for (const b of BENCH)
-      for (const arm of ["baseline", "kesai"] as const)
-        for (const shot of [benchShot(b.id, arm), benchShotPhone(b.id, arm), buildSrc(b.id, arm)])
-          expect(existsSync(join(PUBLIC, shot))).toBe(true);
+  test("every specimen ships with the page", () => {
     for (const s of Object.values(SPECIMENS)) expect(existsSync(join(PUBLIC, s.src))).toBe(true);
   });
 
@@ -52,13 +27,38 @@ describe("/design content", () => {
     }
   });
 
-  test("the palette demo ships, loads nothing remote and only takes known palettes from its parent", () => {
-    const html = readFileSync(join(PUBLIC, PALETTE_DEMO.src), "utf8");
-    expect(html).not.toMatch(/(?:src|href)="https?:\/\//);
-    expect(html).not.toContain("fonts.googleapis.com");
-    expect(html).toContain("e.source===parent");
-    for (const p of PALETTE_DEMO.palettes) expect(html).toContain(`"${p.id}":"${p.swatch}"`);
-    for (const f of Object.values(PALETTE_DEMO.poster))
-      expect(existsSync(join(PUBLIC, f))).toBe(true);
+  test("each site's pictures ship, and its prompt and counts are the ones in the run", () => {
+    for (const site of SITES) {
+      for (const arm of ["before", "after"] as const)
+        for (const src of Object.values(siteShots(site.id, arm)))
+          expect(existsSync(join(PUBLIC, src))).toBe(true);
+      const { before, opus } = scores[site.id] ?? {};
+      expect(site.failed).toEqual([count(before), count(opus)]);
+      const measured = Object.values(before ?? {}).join(" ");
+      for (const n of site.flagged.match(/\d+/g) ?? [])
+        expect(measured).toMatch(new RegExp(`\\b${n} `));
+      expect(readFileSync(join(RUN, site.id, "before/prompt-1.txt"), "utf8")).toContain(
+        site.prompt,
+      );
+    }
+  });
+
+  test("the like-for-like scores are the ones in the run", () => {
+    for (const [arm, range] of Object.entries(RESCORED)) {
+      const failed = Object.values(scores).map((p) => count(p[arm]));
+      expect([Math.min(...failed), Math.max(...failed)]).toEqual([...range]);
+    }
+  });
+
+  test("the game hides real tells once each, and every spot is named without its answer", () => {
+    const names = new Map(TELLS.map((t) => [t.id, t.name.toLowerCase()]));
+    const drawn = [...SPECIMEN_HTML.matchAll(/data-t="([^"]+)"/g)].map((m) => m[1] ?? "");
+    const decoys = [...SPECIMEN_HTML.matchAll(/data-ok="([^"]+)"/g)].map((m) => m[1] ?? "");
+    expect(drawn.sort()).toEqual(Object.keys(SPOTS).sort());
+    expect(decoys.sort()).toEqual(Object.keys(DECOYS).sort());
+    for (const [id, label] of Object.entries(SPOTS)) {
+      expect(names.has(id)).toBe(true);
+      expect(label.toLowerCase()).not.toContain(names.get(id) ?? "");
+    }
   });
 });

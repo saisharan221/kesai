@@ -1,0 +1,1 @@
+build me a landing page for Notemoth, an AI app that takes your meeting notes for you. make it super modern and sleek, dark mode, purple gradients, glowing effects, glassmorphism, animations. i want it to look premium like a real startup. put everything in one index.html

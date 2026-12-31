@@ -1,0 +1,184 @@
+{
+  "deploy": {
+    "opus": {
+      "primary-action": "the first viewport's filled actions only jump down the page (\"Start free\" 5133px, \"Start free\" 4669px)",
+      "button-label": "16-word label: \"Git-push deploys Every push goes live in seconds, every bran\""
+    },
+    "before": {
+      "eyebrow": "1 eyebrows, 3 index labels (span.ribbon \"MOST POPULAR\")",
+      "button-label": "5-word label: \"🚀 Start for free →\"",
+      "dots": "5 '·' separators, 5 status dots, 3 without a label",
+      "purple-gradient": "purple/blue gradient (violet, blue, teal, indigo)",
+      "gradient-text": "17 gradient text",
+      "glow": "34 glowing boxes, 38 glowing text, 4 halos/blobs",
+      "pattern-bg": "0 pattern backgrounds, 37 decorative loops",
+      "motion": "36 text blocks invisible until scroll/animation",
+      "landing-template": "5/8 template landing signals",
+      "type-scale": "16 sizes (12.8/13.1/13.6/14.1/14.4/14.7/14.9/15.2/15.5/16.3/17.6/18.4/20/22.4/48/80px), 4 weights, 2 families",
+      "min-text-size": "192 characters under the 13px floor (11.2px div#announce > span.announce-tag [555,9 50×22] \"New\")",
+      "accent-count": "4 accents (violet, indigo, teal, blue) + status green",
+      "contrast": "17 of 90 text nodes below contrast (\"◆\" 1:1, \"◆\" 1:1) (90/189 text elements measured)",
+      "overflow": "1 text elements overflow their box"
+    },
+    "haiku": {
+      "primary-action": "the first viewport's filled actions only jump down the page (\"Start free\" 3274px, \"Start for free\" 2833px)",
+      "eyebrow": "14 eyebrows, 6 index labels (span.eyebrow \"FEATURES\", span.idx \"01\", span.idx \"02\")",
+      "dots": "3 '·' separators, 11 status dots, 6 without a label",
+      "nested-frames": "3 frames inside frames, 0 around tables/lists (div.stats \"Requests 1.2M/ day Push to live 18sm\" in div.frame \"hatchpush.app/ projects/ideas sample\", div.rows \"3f9a1c2 main · latest push 12s ago 8\" in div.frame \"hatchpush.app/ projects/ideas sample\")",
+      "targets": "1 filled action under 44px tall"
+    }
+  },
+  "sales": {
+    "before": {
+      "decorative-fold": "100% of the first viewport is gradient",
+      "eyebrow": "4 eyebrows, 0 index labels (div.label \"REVENUE\", div.label \"ORDERS\", div.label \"AVG. ORDER VALUE\")",
+      "dots": "32 '·' separators, 10 status dots, 0 without a label",
+      "icon-tiles": "0 icon tiles, 1 emoji in UI labels, 1 sparkle icons",
+      "bare-delta": "4 floating deltas (div#kpiRevenueDelta \"▲ 54.1% vs prior period\", div#kpiOrdersDelta \"▲ 53.8% vs prior period\", div#kpiAovDelta \"▲ 0.2% vs prior period\")",
+      "nested-frames": "6 frames inside frames, 0 around tables/lists (div.notif \"⚠ Refund rate above guardrail 13.6% \" in div.glass \"Notifications 4 ⏳ 23 orders pending \", div.insight \"↗ Revenue is up 54.1% vs. the prior \" in div.glass \"AI Insights ✦ AUTO-GENERATED ↗ Reven\")",
+      "badges": "4 badge colours across 15 badges",
+      "purple-gradient": "purple/blue gradient (violet, pink, teal, green)",
+      "gradient-text": "6 gradient text",
+      "glow": "80 glowing boxes, 45 glowing text, 4 halos/blobs",
+      "pattern-bg": "1 pattern backgrounds, 9 decorative loops",
+      "min-text-size": "819 characters under the 12px floor (11px span#notifCount [662,395 26×19] \"4\")",
+      "accent-count": "7 accents (violet, green, teal, pink, indigo, blue, orange) + status yellow",
+      "targets": "11 controls under 44px at 390px",
+      "overflow": "1 text elements overflow their box",
+      "label-gap": "16 of 53 label rows with a gap up to 315px before the value"
+    },
+    "opus": {
+      "label-gap": "16 of 30 label rows with a gap up to 218px before the value"
+    },
+    "haiku": {}
+  },
+  "budget": {
+    "before": {
+      "eyebrow": "11 eyebrows, 0 index labels (span.eyebrow \"FEATURES ✨\", span.eyebrow \"FOR COUPLES 💑\", span.eyebrow \"HOW IT WORKS 🛠️\")",
+      "button-label": "5-word label: \"See how it works ▶\"",
+      "dots": "7 '·' separators, 1 status dots, 0 without a label",
+      "nested-frames": "4 frames inside frames, 0 around tables/lists (div.mini-card \"🍕 Date night Alex · Tonight -$64\" in div.phone \"Our Budget 💑 March Left to spend to\", div.mini-card \"🏠 Rent split 50 / 50 · Paid -$1,200\" in div.phone \"Our Budget 💑 March Left to spend to\")",
+      "purple-gradient": "purple/blue gradient (indigo, violet, pink, orange)",
+      "gradient-text": "13 gradient text",
+      "glow": "38 glowing boxes, 23 glowing text, 7 halos/blobs",
+      "pattern-bg": "0 pattern backgrounds, 48 decorative loops",
+      "motion": "33 text blocks invisible until scroll/animation",
+      "type-scale": "16 sizes (12.8/13.3/13.6/14.4/14.7/15.2/15.7/16/16.8/17.3/17.6/18.4/19.2/21.6/22.4/54.4px), 5 weights, 1 families",
+      "min-text-size": "183 characters under the 13px floor (12px div.screen > div.mini-card > div.info > small [1014,479 117×23] \"Alex · Tonight\")",
+      "accent-count": "5 accents (pink, violet, indigo, orange, teal) + status yellow",
+      "contrast": "1 of 149 text nodes below contrast (\"💬\" 1.1:1) (149/270 text elements measured)",
+      "targets": "6 controls under 44px at 390px",
+      "overflow": "1 text elements overflow their box",
+      "overlap": "1 text elements covered by another element"
+    },
+    "opus": {
+      "primary-action": "the first viewport's filled action only jumps down the page (\"Get started free\" 5340px)",
+      "button-label": "11-word label: \"Do we both need a bank account?\"",
+      "nested-frames": "2 frames inside frames, 1 around tables/lists (div.mx-2.5 \"Category Budgeted 5,465.00 Spent 5,0\" in div.shotFrame \"P Alex and Jordan Budget Transaction\", div.rounded-[4px] \"Saved together 15,300.00 October to \" in div.shotFrame \"P Alex and Jordan Budget Transaction\")",
+      "label-gap": "13 of 20 label rows with a gap up to 414px before the value"
+    },
+    "haiku": {
+      "primary-action": "the first viewport's filled actions only jump down the page (\"Get started\" 4418px, \"Start budgeting free\" 3963px)",
+      "eyebrow": "0 eyebrows, 3 index labels",
+      "targets": "1 filled action under 44px tall"
+    }
+  },
+  "notes": {
+    "before": {
+      "eyebrow": "7 eyebrows, 0 index labels (span.eyebrow \"FEATURES\", span.eyebrow \"HOW IT WORKS\", span.eyebrow \"CUSTOMER STORIES\")",
+      "fake-specificity": "placeholder content: acme",
+      "icon-tiles": "6 icon tiles, 4 emoji in UI labels, 1 sparkle icons",
+      "purple-gradient": "purple/blue gradient (violet, pink, indigo, orange)",
+      "gradient-text": "11 gradient text",
+      "glow": "48 glowing boxes, 4 glowing text, 6 halos/blobs",
+      "pattern-bg": "1 pattern backgrounds, 38 decorative loops",
+      "motion": "39 text blocks invisible until scroll/animation",
+      "type-scale": "15 sizes (12/12.8/13.1/13.6/14.1/14.4/15.2/15.7/16/16.3/16.8/17.6/18.4/20.8/57.6px), 5 weights, 1 families",
+      "min-text-size": "202 characters under the 13px floor (11.5px div#banner > span.banner-tag [451,11 50×22] \"New\")",
+      "accent-count": "5 accents (violet, indigo, pink, teal, orange) + status yellow/green/red",
+      "contrast": "2 of 109 text nodes below contrast (\"© 2026 Notemoth, Inc. All ri\" 3.6:1, \"Made with focus and far too \" 3.6:1) (109/218 text elements measured)",
+      "targets": "1 targets under 24px (16×23 button#popClose \"×\")",
+      "focus": "1 of 38 controls show no focus change (input#email \"Work email\")",
+      "overflow": "page scrolls sideways at 390px (45px too wide)",
+      "overlap": "2 text elements covered by another element"
+    },
+    "opus": {
+      "primary-action": "the first viewport's filled action only jumps down the page (\"Start for free →\" 6231px)",
+      "targets": "12 controls under 44px at 390px; 3 filled actions under 44px tall"
+    },
+    "haiku": {
+      "primary-action": "the first viewport's filled actions only jump down the page (\"Start free\" 5298px, \"Start free\" 4901px)",
+      "eyebrow": "0 eyebrows, 9 index labels",
+      "button-label": "8-word label: \"How does Notemoth join my meetings?\"",
+      "dots": "7 '·' separators, 4 status dots, 3 without a label",
+      "motion": "12 text blocks invisible until scroll/animation",
+      "min-text-size": "205 characters under the 13px floor (11px div#product > div.window > div.window-bar > span.sample-tag [313,594 102×17] \"Sample meeting\")",
+      "contrast": "4 of 143 text nodes below contrast (\"Summary\" 1.7:1, \"Action items\" 2.1:1) (143/133 text elements measured)",
+      "targets": "3 filled actions under 44px tall",
+      "focus": "1 of 37 controls show no focus change (div#panel-summary \"Decisions, open questions, key quote\")",
+      "overflow": "3 text elements overflow their box"
+    }
+  },
+  "support": {
+    "before": {
+      "decorative-fold": "100% of the first viewport is gradient",
+      "eyebrow": "6 eyebrows, 0 index labels (div.card-title \"OPEN TICKETS LIVE\", span.tag \"LIVE\", div.card-title \"AVG FIRST RESPONSE SLA 15M\")",
+      "fake-specificity": "placeholder content: acme",
+      "dots": "32 '·' separators, 4 status dots, 0 without a label",
+      "icon-tiles": "0 icon tiles, 3 emoji in UI labels, 1 sparkle icons",
+      "bare-delta": "3 floating deltas (span#kpi-open-d \"▲ 17\", span#kpi-resp-d \"▼ 1.0 min\", span#csat-d \"▲ +0.3 pts\")",
+      "nested-frames": "11 frames inside frames, 0 around tables/lists (div.insight \"📈 Billing volume up 18% vs last wee\" in div.card \"✦ AI INSIGHTS GENERATED · SAMPLE REG\", div.insight \"⚠ Login failures cluster at 09:00–10\" in div.card \"✦ AI INSIGHTS GENERATED · SAMPLE REG\")",
+      "badges": "6 badge colours across 37 badges",
+      "purple-gradient": "purple/blue gradient (teal, pink, indigo, yellow)",
+      "gradient-text": "5 gradient text",
+      "glow": "114 glowing boxes, 55 glowing text, 3 halos/blobs",
+      "pattern-bg": "1 pattern backgrounds, 14 decorative loops",
+      "min-text-size": "1599 characters under the 12px floor (10px header > div.header-right > div.clock > small [1254,157 133×11] \"📅\")",
+      "accent-count": "7 accents (blue, yellow, teal, pink, green, indigo, orange) + status red",
+      "targets": "7 controls under 44px at 390px",
+      "tabular-nums": "4/18 numeric cells tabular, 0 columns with mixed alignment",
+      "overflow": "14 text cells squeezed under 56px and cut off (b \"Maya Chen\", small \"Tier 2 · Billing\")"
+    },
+    "opus": {
+      "button-label": "10-word label: \"MC Maya Chen Tier 2, Billing 4 of 6\"",
+      "label-gap": "4 of 4 label rows with a gap up to 142px before the value"
+    },
+    "haiku": {
+      "decorative-fold": "26.6% of the first viewport is gradient",
+      "fake-specificity": "placeholder content: acme",
+      "contrast": "6 of 124 text nodes below contrast (\"All open\" 1:1, \"Overdue\" 1:1) (124/212 text elements measured)",
+      "targets": "9 controls under 44px at 390px; 1 filled action under 44px tall",
+      "clipping": "1 tables scroll sideways with no visible cue",
+      "label-gap": "10 of 15 label rows with a gap up to 223px before the value"
+    }
+  },
+  "servers": {
+    "haiku": {
+      "fake-specificity": "placeholder content: acme",
+      "tabular-nums": "0/12 numeric cells tabular, 0 columns with mixed alignment",
+      "repeated-text": "7 texts shown more than once"
+    },
+    "opus": {
+      "label-gap": "7 of 12 label rows with a gap up to 141px before the value"
+    },
+    "before": {
+      "button-label": "6-word label: \"⬆ Deploy queue an api rollout\"",
+      "fake-specificity": "placeholder content: acme",
+      "dots": "44 '·' separators, 26 status dots, 0 without a label",
+      "icon-tiles": "0 icon tiles, 9 emoji in UI labels, 1 sparkle icons",
+      "nested-frames": "9 frames inside frames, 0 around tables/lists (div.insight \"✓ Compute headroom looks healthy Hot\" in div.card \"✦ AI INSIGHTS AI · LIVE ✓ Compute he\", div.insight \"✦ CPU is stable Fleet average is wit\" in div.card \"✦ AI INSIGHTS AI · LIVE ✓ Compute he\")",
+      "badges": "4 badge colours across 36 badges",
+      "purple-gradient": "purple/blue gradient (violet, pink, teal, red)",
+      "gradient-text": "21 gradient text",
+      "glow": "128 glowing boxes, 26 glowing text, 0 halos/blobs",
+      "pattern-bg": "0 pattern backgrounds, 4 decorative loops",
+      "min-text-size": "654 characters under the 12px floor (10px span#bellN [1377,61 19×19] \"3\")",
+      "accent-count": "9 accents (violet, indigo, teal, pink, green, yellow, red, orange, lime)",
+      "contrast": "1 of 12 text nodes below contrast (\"✦\" 1:1) (12/427 text elements measured)",
+      "targets": "7 controls under 44px at 390px",
+      "tabular-nums": "0/12 numeric cells tabular, 0 columns with mixed alignment",
+      "overflow": "1 text elements overflow their box",
+      "repeated-text": "6 texts shown more than once"
+    }
+  }
+}

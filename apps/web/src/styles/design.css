@@ -1,0 +1,60 @@
+/* /design. Linked by that route only: the before and after pages, and the pencil in the game. */
+
+/* Both pages in a pair start at their top. Where scroll-driven animation exists, they move to their
+   end as the pair crosses the screen, so the whole redesign goes by without a click. */
+.site-page {
+  container-type: size;
+  aspect-ratio: 9 / 17;
+}
+@media (min-width: 40rem) {
+  .site-page {
+    aspect-ratio: 10 / 7;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .site-page {
+      view-timeline: --pair block;
+    }
+    .site-page img {
+      animation: page-scroll linear both;
+      animation-timeline: --pair;
+      animation-range: cover 56% cover 92%;
+    }
+  }
+}
+@keyframes page-scroll {
+  to {
+    transform: translateY(min(0px, calc(100cqh - 100%)));
+  }
+}
+
+.pencil {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pencil[data-draw] {
+    stroke-dasharray: 1;
+    animation: pencil-draw 0.5s cubic-bezier(0.3, 0, 0.3, 1) backwards;
+  }
+  .tell-miss {
+    animation: tell-miss 0.35s ease-out;
+  }
+}
+@keyframes pencil-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes tell-miss {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}

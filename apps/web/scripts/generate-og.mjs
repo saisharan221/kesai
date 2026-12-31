@@ -5,7 +5,7 @@
  * Share cards are seen as thumbnails, and the platform already prints the page title and
  * description under them. So a card is one real image plus the name, never a template:
  * - No slogan headline, no two-tone text, no pills or status dots, no fake buttons, no shadows.
- * - Real imagery only: the live hero wall of component previews, or real screenshots from /design.
+ * - Real imagery only: the live hero wall of component previews, or the real pages shown on /design.
  * - Slop is shown only as a framed specimen with a caption, so the card itself never reads as slop.
  *
  * The hero wall image (`og-assets/hero-wall.jpg`) is captured from the live homepage with copy,
@@ -22,12 +22,14 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SITES, siteShots } from "../src/content/design-sites.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..", "..");
 const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
 const ASSET_DIR = path.resolve(__dirname, "og-assets");
 const WALL_PATH = path.join(ASSET_DIR, "hero-wall.jpg");
+/** --accent in the light theme (packages/ui). */
 
 function findFontFile(pkgFragment, filename) {
   const candidates = [
@@ -147,10 +149,10 @@ function mainCard() {
 }
 
 /**
- * The /design and /design/tells cards share the homepage's composition: a tilted wall of real
+ * The /design/tells card shares the homepage's composition: a tilted wall of real
  * screens (same angle as the hero), the brand's fluid tiles between them, the name and one line.
  */
-function wallCard({ title, tiles, line, light = false }) {
+function wallCard({ title, tiles, line }) {
   const tile = (f) => `<img src="${dataUri(path.join(ASSET_DIR, f))}" alt="" />`;
   const fluid = (k) =>
     `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
@@ -185,7 +187,7 @@ function wallCard({ title, tiles, line, light = false }) {
       .col img {
         position: static; display: block; width: 100%;
         border-radius: 18px;
-        outline: 1px solid rgb(255 255 255 / ${light ? 0 : 12}%);
+        outline: 1px solid rgb(255 255 255 / 12%);
       }
       .col img.fluid { outline: none; aspect-ratio: 16 / 10; object-fit: cover; }
       .fade {
@@ -201,24 +203,33 @@ function wallCard({ title, tiles, line, light = false }) {
 const B = (n) => `<b style="color:#f4f5f8; font-weight:650">${n}</b>`;
 
 // -----------------------------------------------------------------------------
-// 2. /design: screens built with Kesai's design workflow (media/design/builds), rendered from
-// their HTML and cropped to their strongest part into og-assets/design/. Numbers from kesai.dev/design on 2026-12-07.
+// 2. /design: the first page shown there, before and after, with the counts the page shows.
 // -----------------------------------------------------------------------------
 function designCard() {
-  return wallCard({
-    title: "Kesai Design",
-    light: true,
-    tiles: [
-      "pal-chart",
-      "price-tiers",
-      "set-members",
-      "pal-workload",
-      "price-hero",
-      "dash-kpi",
-      "set-integrations",
-    ].map((f) => `design/${f}.jpg`),
-    line: `${B("66")} design checks and references<br />from shipped products.`,
-  });
+  const [site] = SITES;
+  const side = (arm, left, n) => `
+    <p class="label" style="left:${left}px">${arm === "before" ? "Vibe coded" : "After Kesai"}, ${n} ${n === 1 ? "check" : "checks"} failed</p>
+    <div class="side" style="left:${left}px"><img src="${dataUri(path.join(PUBLIC_DIR, siteShots(site.id, arm).desktop))}" alt="" /></div>`;
+  return page(
+    "Kesai Design",
+    /* html */ `
+    <div class="band"></div>
+    <div class="brand" style="left:24px; top:40px">
+      <svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true" fill="#111216">
+        <rect x="2" y="3" width="9" height="18" rx="4.5" />
+        <rect x="13" y="3" width="9" height="18" rx="4.5" opacity="0.6" />
+      </svg>
+      <span class="wordmark" style="font-size:72px; color:#111216">Kesai</span>
+    </div>
+    ${side("before", 24, site.failed[0])}
+    ${side("after", 608, site.failed[1])}`,
+    /* css */ `
+      .band { position: absolute; inset: 0; background: #f9fafc; }
+      .label { position: absolute; top: 134px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: #111216; }
+      .side { position: absolute; top: 190px; bottom: 0; width: 568px; overflow: hidden; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px #d5d8df; }
+      .side img { position: absolute; inset: 0; width: 100%; }
+    `,
+  );
 }
 
 // -----------------------------------------------------------------------------

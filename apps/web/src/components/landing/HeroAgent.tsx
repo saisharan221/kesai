@@ -22,7 +22,7 @@ const clients = mcpClients(site.MCP_URL, {
 const siteHost = site.SITE_URL.replace(/^https?:\/\//, "").replace(/\/+$/, "");
 
 export interface HeroAgentProps {
-  /** The bold lead above the bar. */
+  /** The bold lead above the bar. Empty title and note leave the line out. */
   title?: string;
   /** The quiet line after it. */
   note?: string;
@@ -60,10 +60,12 @@ export function HeroAgent({
       data-reveal={reveal ? "" : undefined}
       data-reveal-delay={reveal ? "0.72" : undefined}
     >
-      <p className="mb-2.5 flex items-center gap-2 text-meta text-fg-muted">
-        <span className="font-medium text-fg">{title}</span>
-        <span>{note}</span>
-      </p>
+      {(title || note) && (
+        <p className="mb-2.5 flex items-center gap-2 text-meta text-fg-muted">
+          <span className="font-medium text-fg">{title}</span>
+          <span>{note}</span>
+        </p>
+      )}
       <div
         className={cn(
           "flex flex-col gap-1.5 rounded-tile p-1.5 shadow-tile sm:flex-row sm:items-center",
@@ -93,7 +95,7 @@ export function HeroAgent({
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(id)}
                 className={cn(
-                  "grid size-10 shrink-0 place-items-center rounded-item transition-[background-color,box-shadow,color] duration-200",
+                  "grid size-11 shrink-0 place-items-center lg:size-10 rounded-item transition-[background-color,box-shadow,color] duration-200",
                   selected
                     ? "bg-surface-3 text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]"
                     : "text-fg-muted hover:bg-surface-2 hover:text-fg",
@@ -112,10 +114,13 @@ export function HeroAgent({
         >
           {active === "cursor" && client.install ? (
             <>
-              <span className="min-w-0 flex-1 truncate text-meta text-fg-muted">
+              <span className="min-w-0 flex-1 text-meta leading-tight text-fg-muted">
                 One click, then Cursor opens the sign-in.
               </span>
-              <a href={client.install.href} className={button("primary", "sm", "gap-1.5")}>
+              <a
+                href={client.install.href}
+                className={button("primary", "sm", "shrink-0 gap-1.5 max-lg:h-11")}
+              >
                 {client.install.label}
                 <Icon name="arrowRight" size={13} />
               </a>
@@ -125,7 +130,7 @@ export function HeroAgent({
               <code
                 key={active}
                 className={cn(
-                  "mcp-swap min-w-0 flex-1 truncate text-xs text-fg",
+                  "mcp-swap min-w-0 flex-1 text-meta leading-tight text-balance wrap-anywhere text-fg",
                   isPrompt ? "font-sans" : "font-mono",
                 )}
                 title={client.code}
@@ -193,7 +198,11 @@ function CopyButton({
       ref={ref}
       type="button"
       onClick={onCopy}
-      className={button("primary", "sm", "goo-fill relative shrink-0 gap-1.5 overflow-hidden")}
+      className={button(
+        "primary",
+        "sm",
+        "goo-fill relative shrink-0 gap-1.5 overflow-hidden max-lg:h-11",
+      )}
       data-tone="cobalt"
       aria-label={label}
     >

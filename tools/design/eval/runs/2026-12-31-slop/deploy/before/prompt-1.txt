@@ -1,0 +1,1 @@
+make a landing page for Hatchpush, hosting for side projects. push your code and its live. futuristic neon vibe, dark background, glowing purple and blue, gradient text, cool floating cards. make it look like a million dollar company. put everything in one index.html
