@@ -1,8 +1,9 @@
 import { ADAPTER_LABELS, compactNumber } from "@cc/core";
-import { chip, chipCount, cn, Icon, input, segment, segmented } from "@cc/ui";
+import { chip, chipCount, cn, Icon, segment, segmented } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { LibMark } from "../../components/LibMark.tsx";
+import { SearchField } from "../../components/SearchField.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";
@@ -228,20 +229,12 @@ function LibrariesIndex() {
         <>
           <div className="mt-10 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative w-full sm:max-w-md sm:flex-1">
-                <Icon
-                  name="search"
-                  size={16}
-                  className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-                />
-                <input
-                  type="search"
-                  className={cn(input, "pl-10")}
-                  placeholder="Search libraries"
-                  aria-label="Search libraries"
+              <div className="w-full sm:max-w-md sm:flex-1">
+                <SearchField
+                  label="Search libraries"
                   maxLength={SEARCH_MAX}
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={setQuery}
                 />
               </div>
               <button

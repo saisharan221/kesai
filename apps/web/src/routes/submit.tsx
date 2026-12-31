@@ -1,7 +1,7 @@
 import { SUBMISSION_KINDS, type SubmissionKind } from "@cc/core";
 import { button, cn, input, SegmentedControl } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { submissionInput } from "../lib/schemas.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
@@ -67,7 +67,11 @@ type Status =
   | { state: "idle" }
   | { state: "sending" }
   | { state: "done" }
-  | { state: "error"; message: string };
+  /** `field` names the one to correct; without it, sending failed. */
+  | { state: "error"; message: string; field?: string };
+
+/** As a ref: moves the focus to what took the place of the form, which also reads it out. */
+const takeFocus = (el: HTMLElement | null) => el?.focus();
 
 function SubmitPage() {
   const search = Route.useSearch();
@@ -78,12 +82,18 @@ function SubmitPage() {
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const copy = COPY[kind];
+  const error = status.state === "error" ? status : null;
+  const errorOf = (field: string) => (error?.field === field ? error.message : undefined);
 
-  const onSubmit = async (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const parsed = submissionInput.safeParse({ kind, repoUrl, librarySlug, notes });
     if (!parsed.success) {
-      setStatus({ state: "error", message: parsed.error.issues[0]?.message ?? "Check the form." });
+      const [issue] = parsed.error.issues;
+      const field = String(issue?.path[0]);
+      setStatus({ state: "error", field, message: issue?.message ?? "Check this field." });
+      const control = event.currentTarget.elements.namedItem(field);
+      if (control instanceof HTMLElement) control.focus();
       return;
     }
     setStatus({ state: "sending" });
@@ -124,7 +134,13 @@ function SubmitPage() {
 
       {status.state === "done" ? (
         <div className="mt-8 max-w-3xl rounded-stage bg-surface p-8 shadow-tile">
-          <h2 className="text-xl font-semibold tracking-[-0.025em]">Thanks, we&apos;ve got it</h2>
+          <h2
+            ref={takeFocus}
+            tabIndex={-1}
+            className="text-xl font-semibold tracking-[-0.025em] outline-none"
+          >
+            Thanks, we&apos;ve got it
+          </h2>
           <p className="mt-2 text-fg-muted">
             Requests are reviewed by hand. We&apos;ll follow up through the repository if we need
             anything else.
@@ -146,6 +162,7 @@ function SubmitPage() {
         <form
           className="mt-8 max-w-3xl space-y-6 rounded-stage bg-surface p-6 shadow-tile sm:p-8"
           onSubmit={onSubmit}
+          onChange={() => error && setStatus({ state: "idle" })}
           noValidate
           toolname="submit_library_request"
           tooldescription="Submit an open-source UI component library to Kesai, claim an existing library page, or request opt-out."
@@ -153,54 +170,64 @@ function SubmitPage() {
           <Field
             label="Repository URL"
             hint="GitHub, GitLab or the library's homepage."
-            htmlFor="repo"
+            name="repoUrl"
+            error={errorOf("repoUrl")}
           >
-            <input
-              id="repo"
-              name="repoUrl"
-              type="url"
-              required
-              inputMode="url"
-              autoComplete="url"
-              placeholder="https://github.com/owner/repo"
-              toolparamdescription="Public repository or homepage URL for the UI component library."
-              className={input}
-              value={repoUrl}
-              onChange={(e) => setRepoUrl(e.target.value)}
-            />
+            {(field) => (
+              <input
+                {...field}
+                type="url"
+                required
+                inputMode="url"
+                autoComplete="url"
+                placeholder="https://github.com/owner/repo"
+                toolparamdescription="Public repository or homepage URL for the UI component library."
+                className={input}
+                value={repoUrl}
+                onChange={(e) => setRepoUrl(e.target.value)}
+              />
+            )}
           </Field>
           {kind !== "submit" && (
             <Field
               label="Library slug"
               hint="As in /libraries/<slug>, if it's already listed."
-              htmlFor="slug"
+              name="librarySlug"
+              error={errorOf("librarySlug")}
             >
-              <input
-                id="slug"
-                name="librarySlug"
-                placeholder="magicui"
-                toolparamdescription="Existing Kesai library slug as shown in /libraries/<slug>."
-                className={input}
-                value={librarySlug}
-                onChange={(e) => setLibrarySlug(e.target.value)}
-              />
+              {(field) => (
+                <input
+                  {...field}
+                  placeholder="magicui"
+                  toolparamdescription="Existing Kesai library slug as shown in /libraries/<slug>."
+                  className={input}
+                  value={librarySlug}
+                  onChange={(e) => setLibrarySlug(e.target.value)}
+                />
+              )}
             </Field>
           )}
-          <Field label="Notes" hint="Optional. Anything we should know." htmlFor="notes">
-            <textarea
-              id="notes"
-              name="notes"
-              rows={4}
-              maxLength={2000}
-              toolparamdescription="Optional context for maintainers reviewing the request (max 2000 characters)."
-              className={cn(input, "h-auto rounded-tile py-3")}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
+          <Field
+            label="Notes"
+            hint="Optional. Anything we should know."
+            name="notes"
+            error={errorOf("notes")}
+          >
+            {(field) => (
+              <textarea
+                {...field}
+                rows={4}
+                maxLength={2000}
+                toolparamdescription="Optional context for maintainers reviewing the request (max 2000 characters)."
+                className={cn(input, "h-auto rounded-tile py-3")}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            )}
           </Field>
-          {status.state === "error" && (
-            <p role="alert" className="text-sm text-danger">
-              {status.message}
+          {error && !error.field && (
+            <p role="alert" className="text-sm text-warn">
+              {error.message}
             </p>
           )}
           <button
@@ -216,24 +243,47 @@ function SubmitPage() {
   );
 }
 
+/** A labelled control with its hint, and the message to correct it by when it has one. */
 function Field({
   label,
   hint,
-  htmlFor,
+  name,
+  error,
   children,
 }: {
   label: string;
-  hint?: string;
-  htmlFor: string;
-  children: React.ReactNode;
+  hint: string;
+  name: string;
+  error?: string;
+  children: (control: {
+    id: string;
+    name: string;
+    "aria-invalid"?: true;
+    "aria-describedby": string;
+  }) => ReactNode;
 }) {
+  const [hintId, errorId] = [`${name}-hint`, `${name}-error`];
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-fg">
+      <label htmlFor={name} className="block text-sm font-medium text-fg">
         {label}
       </label>
-      {hint && <p className="mt-0.5 text-meta text-fg-subtle">{hint}</p>}
-      <div className="mt-2.5">{children}</div>
+      <p id={hintId} className="mt-0.5 text-meta text-fg-subtle">
+        {hint}
+      </p>
+      <div className="mt-2.5">
+        {children({
+          id: name,
+          name,
+          "aria-describedby": error ? `${hintId} ${errorId}` : hintId,
+          ...(error && { "aria-invalid": true }),
+        })}
+      </div>
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-sm text-warn">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

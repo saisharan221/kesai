@@ -4,12 +4,13 @@
 // Laid out by category with an index that stays in view (a sidebar from 1024px, a chip row below);
 // search and the measured/judged filter live in the URL so a filtered view can be shared too.
 import { TELLS, type Tell } from "@cc/core/design-playbook";
-import { chip, chipCount, cn, Icon, iconButton, input } from "@cc/ui";
-import { type ReactNode, useEffect, useMemo, useRef } from "react";
+import { chip, chipCount, cn, Icon, iconButton } from "@cc/ui";
+import { type ReactNode, useMemo, useRef } from "react";
 import { SPECIMENS } from "../../content/tell-specimens.ts";
 import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
 import { useCopied } from "../mcp-ui.ts";
+import { SearchField } from "../SearchField.tsx";
 import { EXAMPLES } from "./examples/index.ts";
 import { MEASURED, TELL_GROUPS, tellAnchor } from "./groups.ts";
 import { SpecimenPair } from "./Specimen.tsx";
@@ -161,42 +162,10 @@ function Filters({
   count: number;
   filtered: boolean;
 }) {
-  const box = useRef<HTMLInputElement>(null);
-  // "/" jumps to search, as on most reference sites; not while typing elsewhere.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (el?.closest("input,textarea,select,[contenteditable=true]")) return;
-      e.preventDefault();
-      box.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative max-w-md">
-        <Icon
-          name="search"
-          size={16}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-        />
-        <label htmlFor="tells-search" className="sr-only">
-          Search signs
-        </label>
-        <input
-          ref={box}
-          id="tells-search"
-          type="search"
-          value={q}
-          onChange={(e) => onChange({ q: e.target.value })}
-          placeholder="Search signs"
-          autoComplete="off"
-          spellCheck={false}
-          className={cn(input, "h-11 pr-4 pl-11 text-base")}
-        />
+      <div className="max-w-md">
+        <SearchField label="Search signs" value={q} onChange={(next) => onChange({ q: next })} />
       </div>
       <fieldset className="flex min-w-0 flex-wrap items-center gap-2">
         <legend className="sr-only">Filter by how it is checked</legend>

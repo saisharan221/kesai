@@ -193,7 +193,11 @@ function AgentClaimPage() {
                         required
                       />
                     </label>
-                    {error ? <p className="text-sm text-red-500">{error}</p> : null}
+                    {error ? (
+                      <p role="alert" className="text-sm text-warn">
+                        {error}
+                      </p>
+                    ) : null}
                     <button
                       type="submit"
                       disabled={submitting || userCode.replace(/\D/g, "").length < 6}

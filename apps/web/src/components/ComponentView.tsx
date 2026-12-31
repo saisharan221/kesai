@@ -125,12 +125,9 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
   }, [files, e]);
 
   useEffect(() => {
-    if (tab !== "code" || files) return;
-    loadFiles().catch(() => {
-      setCodeError(true);
-      toast("Couldn't load the code.");
-    });
-  }, [tab, files, loadFiles]);
+    if (tab !== "code" || files || codeError) return;
+    loadFiles().catch(() => setCodeError(true));
+  }, [tab, files, codeError, loadFiles]);
 
   const logical = VIEW_WIDTH[frameView];
   const scale = width ? Math.min(1, (width - 2 * INSET) / logical) : 1;
@@ -343,10 +340,18 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
 
       {tab === "code" && (
         <div className="min-h-[420px] overflow-hidden rounded-stage bg-surface shadow-tile">
-          {!files && (
-            <p className="p-6 text-sm text-fg-subtle">
-              {codeError ? "Couldn't load the code." : "Loading code…"}
-            </p>
+          {!files && !codeError && <p className="p-6 text-sm text-fg-subtle">Loading code…</p>}
+          {!files && codeError && (
+            <div className="flex flex-col items-start gap-4 p-6">
+              <p className="text-sm text-fg-muted">Couldn&apos;t load the code.</p>
+              <button
+                type="button"
+                className={button("secondary", "md")}
+                onClick={() => setCodeError(false)}
+              >
+                Try again
+              </button>
+            </div>
           )}
           {files && (
             <>
@@ -382,9 +387,9 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
                 {current && (
                   <button
                     type="button"
-                    className={iconButton("secondary", "sm", "absolute top-4 right-4")}
+                    className={iconButton("secondary", "sm", "tip-end absolute top-4 right-4")}
                     aria-label="Copy this file with credit"
-                    title="Copy this file"
+                    data-tip="Copy this file"
                     onClick={() => {
                       copyText(`${header}\n${current.content}`, "File copied with credit");
                       track("copy_part", { part: e.id, placement: "component" });

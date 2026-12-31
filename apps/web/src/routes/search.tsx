@@ -4,7 +4,7 @@
 // Typing stays local and instant; the URL (and the loader) catch up once the reader pauses, and
 // the previous results stay on screen until the new ones land, so the page never jumps.
 import { plural } from "@cc/core";
-import { cn, Icon, input } from "@cc/ui";
+import { cn } from "@cc/ui";
 import {
   createFileRoute,
   Link,
@@ -14,6 +14,7 @@ import {
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { LibMark } from "../components/LibMark.tsx";
 import { PreviewCard } from "../components/PreviewCard.tsx";
+import { SearchField } from "../components/SearchField.tsx";
 import { SiteLogo } from "../components/sites/SiteLogo.tsx";
 import { TypeCard } from "../components/TypeCard.tsx";
 import { fetchSearchResults, type SearchPageData } from "../lib/catalog.functions.ts";
@@ -114,47 +115,16 @@ function SearchPage() {
 
       <search className="mt-8 block max-w-2xl">
         <form onSubmit={onSubmit}>
-          <div className="relative">
-            <Icon
-              name="search"
-              size={16}
-              className={cn(
-                "pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 transition-colors",
-                busy ? "animate-pulse text-accent-ink" : "text-fg-subtle",
-              )}
-            />
-            <input
-              ref={inputRef}
-              type="search"
-              name="q"
-              className={cn(
-                input,
-                "h-12 pr-12 pl-11 text-base [&::-webkit-search-cancel-button]:hidden",
-              )}
-              placeholder="Search components, libraries, comparisons…"
-              aria-label="Search the catalog"
-              aria-busy={busy}
-              maxLength={QUERY_MAX}
-              spellCheck={false}
-              autoComplete="off"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => {
-                  setQuery("");
-                  commit("");
-                  inputRef.current?.focus();
-                }}
-                className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-3 hover:text-fg"
-              >
-                <Icon name="x" size={15} />
-              </button>
-            )}
-          </div>
+          <SearchField
+            large
+            label="Search the catalog"
+            placeholder="Search components, libraries, comparisons…"
+            maxLength={QUERY_MAX}
+            value={query}
+            onChange={setQuery}
+            busy={busy}
+            boxRef={inputRef}
+          />
         </form>
       </search>
 
