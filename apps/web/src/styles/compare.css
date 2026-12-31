@@ -106,11 +106,11 @@
 .pads-one button:focus-visible {
   outline-offset: 5px;
 }
-/* One binding for both. */
+/* One binding for both, around all of the sheets. */
 .pads-band {
   position: absolute;
   top: -0.25rem;
-  right: -3px;
+  right: -10px;
   left: -3px;
   height: 2.25rem;
   border-radius: 6px 6px 2px 2px;
@@ -174,10 +174,15 @@
     display: block;
     margin-top: 3rem;
   }
+  /* A column is as wide as its longest name with the count beside it. */
   .compare-parts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
     margin: 0 0 3rem;
+  }
+  .compare-parts svg {
+    display: none;
   }
   .compare-names ul {
     margin-top: 0.75rem;
@@ -195,7 +200,7 @@
     display: none;
   }
   .pads-band {
-    right: calc(0.5rem - 3px);
+    right: calc(0.5rem - 10px);
   }
   /* What is on the pad is above it, and the words lead on. */
   .compare-parts {
@@ -205,7 +210,7 @@
   .compare-parts a {
     font-size: 1.25rem;
   }
-  .compare-parts :is(small, svg) {
+  .compare-parts small {
     display: none;
   }
   .compare-names ul {

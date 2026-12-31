@@ -191,7 +191,8 @@ function Sheet({
 }
 
 function Wordmark({ id, n, on }: { id: Brand["id"]; n: number; on?: boolean }) {
-  const { width, path } = WORDMARKS[id];
+  const { path, size = 1, ...drawn } = WORDMARKS[id];
+  const width = drawn.width * size;
   return (
     <svg
       viewBox={`0 -76 ${width} 100`}
@@ -200,7 +201,7 @@ function Wordmark({ id, n, on }: { id: Brand["id"]; n: number; on?: boolean }) {
       style={{ "--from": `var(--from-${n})`, "--width": width / 100 } as CSSProperties}
       aria-hidden="true"
     >
-      <path d={path} fill="currentColor" />
+      <path d={path} transform={`scale(${size})`} fill="currentColor" />
     </svg>
   );
 }

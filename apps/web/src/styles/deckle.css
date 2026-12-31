@@ -226,10 +226,11 @@
 
 /* ---------- The orders ---------- */
 .dk-orders {
-  padding: 0.875rem 0.375rem 0.375rem;
+  padding: 1rem 0.375rem 0.375rem;
 }
+/* In line with the prints below it. */
 .dk-orders .dk-title {
-  padding: 0 0.75rem 0.5rem;
+  padding: 0 0.375rem 0.5rem;
 }
 .dk-orders li:nth-child(n + 6) {
   display: none;
@@ -467,6 +468,10 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: 3.5rem auto minmax(0, 1fr);
     align-content: stretch;
+  }
+  /* In line with the agent, which has more room above it here. */
+  .dk-bar-top {
+    padding-top: 0.5rem;
   }
   .dk-place {
     display: block;

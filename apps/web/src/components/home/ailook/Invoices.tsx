@@ -1,7 +1,7 @@
 // The example screen: an ordinary list of invoices, and everything a generator puts on top of it.
 // What a habit adds is a `Scrap`, so flight.ts can pull it off, and the room it takes up is a
-// `Fold`, which closes behind it. The screen's height never changes: what the habits gave up shows
-// as more invoices.
+// `Fold`, which closes behind it. The screen's height never changes: without the habits, all of the
+// invoices fit.
 import { Icon, type IconName } from "@cc/ui";
 import { type CSSProperties, createContext, type ReactNode, type Ref, useContext } from "react";
 import { HABITS, type Habit } from "./habits.ts";
@@ -285,32 +285,5 @@ const MARKS: Record<Mark, ReactNode> = {
         strokeLinecap="round"
       />
     </>
-  ),
-  flower: (
-    <>
-      <g fill="#ffb21f">
-        <circle cx="12" cy="6.6" r="3.7" />
-        <circle cx="17.1" cy="10.3" r="3.7" />
-        <circle cx="15.2" cy="16.4" r="3.7" />
-        <circle cx="8.8" cy="16.4" r="3.7" />
-        <circle cx="6.9" cy="10.3" r="3.7" />
-      </g>
-      <circle cx="12" cy="12" r="2.7" fill="#8a4a00" />
-    </>
-  ),
-  leaf: (
-    <>
-      <path d="M11.5 21C4 18.5 2.5 11 5 3.5c6 2.5 9 9 6.5 17.5Z" fill="#57b46a" />
-      <path d="M12.5 21c.2-5.5 3-9.5 9-11 .5 6-2.5 10.5-9 11Z" fill="#9ad9a4" />
-    </>
-  ),
-  waves: (
-    <path
-      d="M2.5 7.5c3.2-3 6.3-3 9.5 0s6.3 3 9.5 0M2.5 12.5c3.2-3 6.3-3 9.5 0s6.3 3 9.5 0M2.5 17.5c3.2-3 6.3-3 9.5 0s6.3 3 9.5 0"
-      fill="none"
-      stroke="#3fbfc9"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
   ),
 };

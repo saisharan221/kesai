@@ -20,8 +20,9 @@ const ramp = (from: number, to: number, x: number) => {
 
 /** One row of print, and how long it takes. */
 const ROW = { high: 24, takes: 0.056 };
-/** The end of the paper rolls up: so much of it, on so tight a roll (at its full size). */
-const END = { long: 134, r: 42 };
+/** The end of the paper rolls up, short of the last line of print: so much of it, on so tight a roll
+ *  (at its full size). */
+const END = { long: 125, r: 42 };
 /** This much stays in the slot, until it is torn off. */
 const HELD = 38;
 const FULL_W = 328;

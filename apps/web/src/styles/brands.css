@@ -148,9 +148,9 @@
     --names: 8.75rem;
     --top: 15rem;
     /* Where the sheets are torn, from the middle. */
-    --t0: -262px;
-    --t1: -38px;
-    --t2: 226px;
+    --t0: -258px;
+    --t1: -43px;
+    --t2: 214px;
     /* Each name stands over what begins there: the details, the days on both sides, the times. */
     --from-0: -496px;
     --from-1: -216px;
@@ -195,6 +195,11 @@
   .brands-cut,
   .brands-tear {
     transform: translateX(var(--go, calc(var(--leans) * 12px)));
+  }
+
+  /* The part's own lines between its columns would run along the tears. */
+  .brands-stage[data-at="torn"] .kbk :is(.kbk-cal, .kbk-slots) {
+    border-color: transparent;
   }
 
   .brands-wordmark {
@@ -257,6 +262,9 @@
   }
 }
 @media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
+  .brands .kbk :is(.kbk-cal, .kbk-slots) {
+    transition: border-color 300ms;
+  }
   .brands-wordmark {
     transition: background-color 300ms;
   }
@@ -351,8 +359,8 @@
     outline: 2px solid var(--accent);
   }
   .brands-names .brands-wordmark {
-    height: 1.625rem;
-    width: calc(var(--width) * 1.625rem);
+    height: 1.4375rem;
+    width: calc(var(--width) * 1.4375rem);
   }
 }
 

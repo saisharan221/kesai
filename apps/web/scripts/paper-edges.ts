@@ -221,6 +221,14 @@ if (!only || only === "brands") {
   }
 }
 
+/** How low the paper is, so far in from the rim of a hole. The page is cut with a knife, and so is the
+    sheet below it. The others were torn, each a little further in: `off` is by how much. */
+const CUT = 1.5;
+const tear = (d: number, off: number, x: number, y: number) => {
+  const least = d * (0.4 + fbm(x + 11, y + 3, 3) * 0.3);
+  return -Math.max(d + off, least, Math.min(d, CUT)) / 40;
+};
+
 /* ---------- The trays of the board ---------- */
 /** The same sizes as in styles/board.css. */
 const TRAYS = { n: 5, w: 336, h: 576, between: 20, round: 26, around: 4 };
@@ -240,13 +248,12 @@ if (!only || only === "trays") {
       TRAYS.round - Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) - Math.min(Math.max(dx, dy), 0)
     );
   };
-  /** The page is cut with a knife. The sheets below it were torn, each a little further in. */
   const height: Field = (x, y) => {
     const d = into(x, y);
     if (d < 0) return -d / 40;
     const torn = smooth(0.5, 9, d) * smooth(60, 24, d);
     const off = fbm(x * 0.016 + 5, y * 0.016 + 60, 4) * 26 + fbm(x * 0.07 + 31, y * 0.07, 3) * 7;
-    return -Math.max(d + off * torn, d * 0.4) / 40;
+    return tear(d, off * torn, x * 0.05, y * 0.05);
   };
   /** The walls away from the light are in the shade, and those towards it get all of it. */
   const turned: Field = (x, y) => {
@@ -284,19 +291,21 @@ if (!only || only === "trays") {
 /** As large as the stages in styles/run.css and styles/skill.css, or nearly: they stretch it a
     little. `reach` is how far the torn sheets come in at the sides, above and below, counted from
     those of a tray; below they come over the app, which is longer than the hole. `turns` is over how
-    much of the sides one goes over into the other (px). */
+    much of the sides one goes over into the other (px), and `fine` how close together the tears are:
+    the same everywhere, for where that changed the edge would be drawn out. `seed` is a place in the
+    grain where no scrap of a sheet is left lying by itself. */
 const HOLES = [
   {
-    ...{ file: "", w: 1216, h: 796, round: 28, turns: 190 },
+    ...{ file: "", w: 1216, h: 796, round: 28, turns: 190, fine: 0.0092, seed: 88.5 },
     reach: { sides: 1.75, above: 1.75, below: 3.6 },
   },
   {
-    ...{ file: "-phone", w: 374, h: 610, round: 22, turns: 64 },
+    ...{ file: "-phone", w: 374, h: 610, round: 22, turns: 64, fine: 0.0112, seed: 71 },
     reach: { sides: 0.42, above: 0.6, below: 2.7 },
   },
 ];
 if (!only || only === "hole") {
-  for (const { file, w, h, round, turns, reach } of HOLES) {
+  for (const { file, w, h, round, turns, fine, seed, reach } of HOLES) {
     /** How far in from the rim. */
     const into: Field = (x, y) => {
       const dx = Math.abs(x - w / 2) - w / 2 + round;
@@ -313,9 +322,9 @@ if (!only || only === "hole") {
       const d = into(x, y) / k;
       if (d < 0) return -d / 40;
       const torn = smooth(0.4, 8, d) * smooth(60, 22, d);
-      const f = 0.016 / Math.max(k, 1) ** 0.6;
-      const off = fbm(x * f + 71, y * f + 8, 4) * 24 + fbm(x * f * 4.2 + 3, y * f * 4.2, 3) * 6;
-      return -Math.max(d + off * torn, d * 0.4) / 40;
+      const off =
+        fbm(x * fine + seed, y * fine + 8, 4) * 24 + fbm(x * fine * 4.2 + 3, y * fine * 4.2, 3) * 6;
+      return tear(d, off * torn, x * fine * 3, y * fine * 3);
     };
     const turned: Field = (x, y) => {
       const out = [into(x + 1, y) - into(x - 1, y), into(x, y + 1) - into(x, y - 1)] as const;
