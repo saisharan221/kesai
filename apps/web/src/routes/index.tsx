@@ -16,7 +16,8 @@ import {
 } from "../components/landing/index.ts";
 import { FAQ } from "../content/faq.ts";
 import { fetchLandingData } from "../lib/catalog.functions.ts";
-import { faqPageJsonLd, jsonLdScript, seo, webSiteJsonLd } from "../lib/seo.ts";
+import { productIdentityJsonLd } from "../lib/product-identity.ts";
+import { canonicalUrl, faqPageJsonLd, jsonLdScript, seo, webSiteJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
 /** The board's type when nothing is published yet (the section shows its empty callout). */
@@ -33,12 +34,18 @@ export const Route = createFileRoute("/")({
       title: "Compare UI Components Across Libraries",
       description: HOME_DESCRIPTION,
     });
+    const homeUrl = canonicalUrl(site.SITE_URL);
     return {
       ...meta,
       links: [...meta.links, { rel: "stylesheet", href: landingStylesheet }],
       scripts: [
         jsonLdScript([
-          webSiteJsonLd(site.SITE_URL, site.SITE_NAME, HOME_DESCRIPTION),
+          {
+            ...webSiteJsonLd(site.SITE_URL, site.SITE_NAME, HOME_DESCRIPTION),
+            "@id": `${homeUrl}#website`,
+            about: { "@id": `${homeUrl}#software` },
+          },
+          productIdentityJsonLd(site.SITE_URL, site.SITE_NAME),
           faqPageJsonLd(FAQ),
         ]),
       ],
