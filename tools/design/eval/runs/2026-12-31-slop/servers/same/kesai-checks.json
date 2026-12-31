@@ -1,0 +1,27 @@
+{
+  "checks": 1,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "verdict": "incomplete",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 19,
+      "skipped": 73,
+      "exitCode": 0
+    },
+    "findings": []
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "verdict": "incomplete",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 19,
+      "skipped": 73,
+      "exitCode": 0
+    },
+    "findings": []
+  }
+}

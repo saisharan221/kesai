@@ -5,7 +5,7 @@
  * Share cards are seen as thumbnails, and the platform already prints the page title and
  * description under them. So a card is one real image plus the name, never a template:
  * - No slogan headline, no two-tone text, no pills or status dots, no fake buttons, no shadows.
- * - Real imagery only: the live hero wall of component previews, or the real sites shown on /design.
+ * - Real imagery only: the live hero wall of component previews, or the real pages shown on /design.
  * - Slop is shown only as a framed specimen with a caption, so the card itself never reads as slop.
  *
  * The hero wall image (`og-assets/hero-wall.jpg`) is captured from the live homepage with copy,
@@ -204,12 +204,12 @@ function wallCard({ title, tiles, line }) {
 const B = (n) => `<b style="color:#f4f5f8; font-weight:650">${n}</b>`;
 
 // -----------------------------------------------------------------------------
-// 2. /design: the first site on the page, before and after, with the counts the page shows.
+// 2. /design: the first page shown there, before and after, with the counts the page shows.
 // -----------------------------------------------------------------------------
 function designCard() {
   const [site] = SITES;
   const side = (arm, left, n) => `
-    <p class="label" style="left:${left}px">${arm === "before" ? "Before" : "After Kesai"}, ${n} ${n === 1 ? "check" : "checks"} failed</p>
+    <p class="label" style="left:${left}px">${arm === "before" ? "Vibe coded" : "After Kesai"}, ${n} ${n === 1 ? "check" : "checks"} failed</p>
     <div class="side" style="left:${left}px"><img src="${dataUri(path.join(PUBLIC_DIR, siteShots(site.id, arm).desktop))}" alt="" /></div>`;
   return page(
     "Kesai Design",

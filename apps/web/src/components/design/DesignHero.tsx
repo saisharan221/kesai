@@ -4,17 +4,17 @@ import { HeroAgent } from "../landing/HeroAgent.tsx";
 
 export function DesignHero() {
   return (
-    <section aria-labelledby="design-title" className="px-3 pt-8 pb-8 sm:px-5 sm:pt-10">
+    <section aria-labelledby="design-title" className="px-3 pt-7 pb-8 sm:px-5 sm:pt-6">
       <h1
         id="design-title"
-        className="text-[clamp(3.25rem,11.7vw,15rem)] leading-[0.86] font-semibold tracking-[-0.065em]"
+        className="text-[clamp(3.25rem,12.6vw,16rem)] pb-[0.1em] leading-[0.96] font-semibold tracking-[-0.065em]"
       >
-        Your site, after Kesai
+        AI slop, after Kesai
       </h1>
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-center">
         <p className="max-w-xl text-lg leading-snug text-fg-muted">
-          We gave Claude the Kesai MCP and {SITES.length} sites made from free templates. These are
-          its redesigns, exactly as they came back.
+          We vibe coded {SITES.length} pages with prompts like <q>make it pop more!!</q> Then we
+          gave Claude the Kesai MCP and asked for a redesign. Here is what came back, untouched.
         </p>
         <HeroAgent
           title=""

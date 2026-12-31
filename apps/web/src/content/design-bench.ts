@@ -68,7 +68,7 @@ export const DOGFOOD = {
     "  --page --mode website --pattern landing --theme-key cc:theme \\",
     "  --themes light,dark \\",
     "  --viewports desktop,768x1024,phone --ui-tokens \\",
-    '  --exception "accent-count: each band takes the colour of the site it shows"',
+    '  --exception "accent-count: each band takes the colour of the page it shows"',
   ].join("\n"),
   summary: { fail: 0, warn: 3 },
 };

@@ -1,0 +1,23 @@
+{
+  "checks": 8,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 18,
+      "warn": 16,
+      "pass": 43
+    },
+    "findings": [
+      "✗ **Buttons name an action** (`button-label`) — 6-word label: \"⬆ Deploy queue an api rollout\" [desktop 1440×900 dark; tablet 820×1180 dark; phone 390×844 dark]"
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 83
+    },
+    "findings": []
+  }
+}

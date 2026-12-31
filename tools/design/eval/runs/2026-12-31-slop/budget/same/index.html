@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pennyduet: budgeting for couples</title>
+  <meta name="description" content="Pennyduet is the budgeting app built for two. Track spending together, split bills fairly, and save for shared goals without the fights over receipts." />
+  <style>
+    :root {
+      --paper: #faf7f3;
+      --surface: #ffffff;
+      --ink: #1e1a1b;
+      --muted: #6b6361;
+      --line: #e6dfd9;
+      --accent: #a3325a;
+      --accent-ink: #ffffff;
+      --sheet: #f4e9ee;
+      --ok: #2f6b4f;
+      --radius: 14px;
+      --wrap: 1120px;
+      --step-0: 0.875rem;
+      --step-1: 1.0625rem;
+      --step-2: 1.375rem;
+      --step-3: 2.25rem;
+      --step-4: clamp(2.5rem, 5.6vw, 4.25rem);
+      --section-y: clamp(4rem, 9vw, 7.5rem);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: var(--step-1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: min(var(--wrap), calc(100% - 2.5rem)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0.75rem 1.35rem; border-radius: 999px;
+      font: inherit; font-weight: 600; font-size: var(--step-0); text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: #8a2a4c; }
+    .btn-quiet { color: var(--ink); border-color: var(--line); background: var(--surface); }
+    .btn-quiet:hover { border-color: #cfc5be; }
+    .btn-link { color: var(--ink); font-weight: 600; font-size: var(--step-0); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #c9bfb8; }
+    .btn-link:hover { text-decoration-color: var(--accent); }
+
+    /* ---------- Nav ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 247, 243, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent; transition: border-color 0.2s ease;
+    }
+    .site-header.scrolled { border-bottom-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; text-decoration: none; }
+    .brand-mark { display: block; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); position: relative; }
+    .brand-mark::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: var(--step-0); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-actions .btn-link { text-decoration: none; font-weight: 500; color: var(--muted); }
+    .nav-actions .btn-link:hover { color: var(--ink); }
+    .nav-actions .btn { min-height: 40px; padding: 0.5rem 1.1rem; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 var(--section-y); }
+    .hero-sheet {
+      background: var(--sheet); border-radius: 28px; padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+    h1 {
+      font-size: var(--step-4); font-weight: 650; line-height: 1.02; letter-spacing: -0.045em;
+      margin-bottom: 1.25rem; text-wrap: balance;
+    }
+    h1 .accent { color: var(--accent); }
+    .lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 34rem; margin-bottom: 2.25rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+    .hero-note { margin-top: 1.5rem; font-size: var(--step-0); color: var(--muted); }
+
+    /* Sample product panel (built in code, labelled as sample data) */
+    .panel {
+      background: var(--surface); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: 0 1px 2px rgba(30, 26, 27, 0.05), 0 12px 32px -18px rgba(30, 26, 27, 0.25);
+    }
+    .panel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: var(--step-0); color: var(--muted); }
+    .panel-top strong { color: var(--ink); font-size: var(--step-1); font-weight: 650; }
+    .panel-figure { margin-top: 1.25rem; }
+    .panel-figure span { display: block; font-size: var(--step-0); color: var(--muted); }
+    .panel-figure b { display: block; font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .bar { height: 8px; border-radius: 999px; background: #efe8e3; margin-top: 1rem; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 68%; background: var(--accent); border-radius: inherit; }
+    .panel-caption { margin-top: 0.5rem; font-size: var(--step-0); color: var(--muted); }
+    .rows { list-style: none; margin-top: 1.25rem; border-top: 1px solid var(--line); }
+    .rows li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+    .rows li:last-child { border-bottom: 0; }
+    .rows b { display: block; font-weight: 600; font-size: var(--step-1); }
+    .rows small { display: block; color: var(--muted); font-size: var(--step-0); }
+    .amt { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .amt.pos { color: var(--accent); }
+    .panel-foot { margin-top: 1rem; font-size: 0.8125rem; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: var(--section-y) 0; }
+    .section-head { max-width: 40rem; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+    h2 { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 1rem; text-wrap: balance; }
+    .section-head p, .intro { color: var(--muted); font-size: var(--step-2); line-height: 1.45; }
+    h3 { font-size: var(--step-2); font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 0.4rem; }
+    .hairline-top { border-top: 1px solid var(--line); }
+
+    /* ---------- Features ---------- */
+    .features { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+    .features .section-head { position: sticky; top: 7rem; margin-bottom: 0; }
+    .feature-list { list-style: none; }
+    .feature-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+    .feature-list li:last-child { border-bottom: 1px solid var(--line); }
+    .feature-list .n { font-size: var(--step-0); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+    .feature-list p { color: var(--muted); }
+
+    /* ---------- Couples ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .split-copy .intro { margin-bottom: 2rem; }
+    .checks { list-style: none; display: grid; gap: 1.25rem; }
+    .checks li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.9rem; color: var(--muted); }
+    .checks li::before {
+      content: ""; width: 0.95rem; height: 0.5rem; margin-top: 0.55rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translate(0.12rem, -0.12rem);
+    }
+    .checks b { display: block; color: var(--ink); font-weight: 600; }
+    .split-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+    .split-panel .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .split-panel .head b { font-size: var(--step-2); font-weight: 650; }
+    .split-panel .head span { font-size: var(--step-0); color: var(--muted); }
+    .share { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .share:last-of-type { border-bottom: 0; }
+    .share small { display: block; color: var(--muted); font-size: var(--step-0); }
+    .share .bar { grid-column: 1 / -1; margin-top: 0.5rem; height: 6px; }
+    .share .bar i { background: #3b2c33; }
+    .share .bar i.alt { background: #c9bcc3; }
+    .split-panel .settled { margin-top: 0.5rem; font-size: var(--step-0); color: var(--ink); font-weight: 600; }
+
+    /* ---------- How it works ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; list-style: none; }
+    .steps li { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+    .steps .n { display: block; font-size: var(--step-0); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: 1.5rem; }
+    .steps p { color: var(--muted); }
+
+    /* ---------- Pricing ---------- */
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+    .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 1.75rem; display: flex; flex-direction: column; }
+    .plan.featured { border: 2px solid var(--accent); padding: 1.9rem 1.65rem; }
+    .plan .sub { color: var(--muted); font-size: var(--step-0); margin-bottom: 1.25rem; min-height: 2.6em; }
+    .plan .price { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .plan .price small { font-size: var(--step-0); color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .plan ul { list-style: none; margin: 1.5rem 0 2rem; display: grid; gap: 0.7rem; flex: 1; }
+    .plan li { font-size: var(--step-0); padding-left: 1.4rem; position: relative; }
+    .plan li::before { content: ""; position: absolute; left: 0.2rem; top: 0.5rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+    .plan .btn { width: 100%; }
+    .pricing-note { margin-top: 1.5rem; color: var(--muted); font-size: var(--step-0); }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 46rem; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;
+      padding: 1.25rem 0.6rem 1.25rem 0; font-weight: 600; font-size: var(--step-1); min-height: 48px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: none; width: 1rem; text-align: center; font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--muted); transition: transform 0.25s ease; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); padding: 0 2rem 1.35rem 0; }
+
+    /* ---------- Final CTA ---------- */
+    .closer { padding-top: 0; }
+    .closer-box { background: var(--ink); color: #f6f1ee; border-radius: 28px; padding: clamp(2.75rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4.5rem); }
+    .closer-box h2 { color: #fff; max-width: 18ch; }
+    .closer-box p { color: #cfc6c2; font-size: var(--step-2); max-width: 36rem; margin-bottom: 2rem; }
+    .signup { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 34rem; }
+    .signup input {
+      flex: 1 1 240px; min-height: 48px; padding: 0.75rem 1.2rem; border-radius: 999px; font: inherit; font-size: var(--step-1);
+      border: 1px solid #5a4f53; background: #2a2324; color: #fff;
+    }
+    .signup input::placeholder { color: #a89ea1; }
+    .signup input:focus { outline: 2px solid #e8a3bf; outline-offset: 2px; }
+    .signup .btn-primary { background: #e8a3bf; color: var(--ink); }
+    .signup .btn-primary:hover { background: #f2bfd3; }
+    .form-status { min-height: 1.5rem; margin-top: 0.9rem; color: #f2bfd3; font-size: var(--step-0); }
+    .closer-box .fine { margin-top: 0.5rem; color: #a89ea1; font-size: var(--step-0); }
+
+    /* ---------- Footer ---------- */
+    footer { padding: 3.5rem 0 2.5rem; border-top: 1px solid var(--line); }
+    .foot { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2rem; }
+    .foot p { color: var(--muted); margin-top: 0.9rem; max-width: 22rem; font-size: var(--step-0); }
+    .foot h3 { font-size: var(--step-0); font-weight: 600; margin-bottom: 0.9rem; }
+    .foot a { display: block; color: var(--muted); text-decoration: none; font-size: var(--step-0); margin-bottom: 0.55rem; }
+    .foot a.brand { display: inline-flex; margin-bottom: 0; color: var(--ink); font-size: 1.1rem; }
+    .foot a:hover { color: var(--ink); }
+    .foot-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+
+    /* ---------- Reveal (once, opacity + small rise) ---------- */
+    .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .features, .split { grid-template-columns: 1fr; }
+      .features .section-head { position: static; }
+      .plans { grid-template-columns: 1fr; max-width: 30rem; }
+      .plan.featured { order: -1; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      :root { --step-3: 1.875rem; --step-2: 1.2rem; }
+      .hero-sheet { border-radius: 20px; }
+      .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+      .nav-actions .btn-link { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .hero-actions .btn-link { align-self: center; }
+      .closer-box { border-radius: 20px; }
+      .signup .btn { width: 100%; }
+      .foot { grid-template-columns: 1fr; }
+      .panel-figure b { font-size: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <header class="site-header" id="top-bar">
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="Pennyduet home"><span class="brand-mark" aria-hidden="true"></span>Pennyduet</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn-link">Log in</a>
+        <a href="#signup" class="btn btn-primary">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-sheet">
+          <div class="hero-grid">
+            <div>
+              <h1>Money talks. <span class="accent">Let's make it sweet.</span></h1>
+              <p class="lead">Pennyduet is the budgeting app built for two. Track spending together, split bills without the awkward math, and save for your dream trip, first home, or puppy without a fight over the receipts.</p>
+              <div class="hero-actions">
+                <a href="#signup" class="btn btn-primary">Start budgeting free</a>
+                <a href="#how" class="btn-link">See how it works</a>
+              </div>
+              <p class="hero-note">Free plan available. No credit card required.</p>
+            </div>
+
+            <div class="panel" role="img" aria-label="Sample shared budget screen showing $1,284.50 left to spend, 68% of the monthly budget used, and recent rent, date night, groceries and Lisbon trip items.">
+              <div class="panel-top"><strong>Our budget</strong><span>March</span></div>
+              <div class="panel-figure">
+                <span>Left to spend together</span>
+                <b>$1,284.50</b>
+              </div>
+              <div class="bar" aria-hidden="true"><i></i></div>
+              <p class="panel-caption">68% of monthly budget used</p>
+              <ul class="rows">
+                <li><span><b>Rent</b><small>Split 50 / 50, paid</small></span><span class="amt">−$1,200</span></li>
+                <li><span><b>Date night</b><small>Alex, tonight</small></span><span class="amt">−$64</span></li>
+                <li><span><b>Groceries</b><small>Jordan, yesterday</small></span><span class="amt">−$142</span></li>
+                <li><span><b>Lisbon trip</b><small>Goal, 72% saved</small></span><span class="amt pos">$2,160</span></li>
+              </ul>
+              <p class="panel-foot">Sample data for illustration.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="wrap features">
+        <div class="section-head reveal">
+          <h2>Everything you need to budget as a team</h2>
+          <p>Tools that feel like a planning date, not a spreadsheet.</p>
+        </div>
+        <ol class="feature-list">
+          <li class="reveal">
+            <span class="n">01</span>
+            <div><h3>Shared wallet</h3><p>One view for both of you. Connect joint and personal accounts and see where the money goes, in real time.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="n">02</span>
+            <div><h3>Smart bill splitting</h3><p>Split rent, utilities, or that dinner by income, percentage, or exact amounts. Settle up with one tap.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="n">03</span>
+            <div><h3>Couple goals</h3><p>Save for a honeymoon, a house, or a surprise. Track progress toward each goal together.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="n">04</span>
+            <div><h3>Receipt Snap</h3><p>Snap a photo and it gets categorized automatically. Your partner sees it too, so nobody has to ask what it was.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="n">05</span>
+            <div><h3>Money check-ins</h3><p>Weekly five-minute check-ins with guided prompts, so talking about money feels like teamwork.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="n">06</span>
+            <div><h3>Gentle nudges</h3><p>A heads-up before you overspend, and a note when you hit a monthly goal.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COUPLES ============ -->
+    <section id="couples" class="hairline-top">
+      <div class="wrap split">
+        <div class="split-copy reveal">
+          <h2>Built for two people, one budget</h2>
+          <p class="intro">Most budgeting apps assume one person does all the work. Pennyduet treats money as a shared task, with fairness built in and privacy you control.</p>
+          <ul class="checks">
+            <li><div><b>Private by default</b>Keep a personal fun-money stash that your partner doesn't have to see.</div></li>
+            <li><div><b>Income-aware splits</b>Fair doesn't have to mean equal. Split shared costs by what each of you earns.</div></li>
+            <li><div><b>Calm design</b>Soft colors and plain numbers, with no judgment about the third coffee.</div></li>
+          </ul>
+        </div>
+
+        <div class="split-panel reveal" role="img" aria-label="Sample bill split: rent of $4,000 split by income, with Alex paying $2,100 and Jordan paying $1,900, settled.">
+          <div class="head"><b>Rent</b><span>$4,000, split by income</span></div>
+          <div class="share">
+            <div><b>Alex</b><small>Income $4,200 / mo</small></div>
+            <span class="amt">$2,100</span>
+            <div class="bar" aria-hidden="true"><i style="width:52.5%"></i></div>
+          </div>
+          <div class="share">
+            <div><b>Jordan</b><small>Income $3,800 / mo</small></div>
+            <span class="amt">$1,900</span>
+            <div class="bar" aria-hidden="true"><i class="alt" style="width:47.5%"></i></div>
+          </div>
+          <p class="settled">Settled</p>
+          <p class="panel-foot">Sample data for illustration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="hairline-top">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Up and running in three steps</h2>
+          <p>No spreadsheets, no lectures. Just two people and one plan.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="n">01</span><h3>Connect and invite</h3><p>Link your accounts securely and invite your partner with a single tap. Setup takes under two minutes.</p></li>
+          <li class="reveal"><span class="n">02</span><h3>Set your goals</h3><p>Pick what matters: rent, groceries, a trip to Japan. Pennyduet builds a plan you both like.</p></li>
+          <li class="reveal"><span class="n">03</span><h3>Celebrate wins</h3><p>Watch your savings grow, get smart tips, and mark each milestone together.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="hairline-top">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Simple plans for every couple</h2>
+          <p>Start free. Upgrade when you want more from your money date nights.</p>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Sweet Start</h3>
+            <div class="sub">For getting started together</div>
+            <div class="price">$0 <small>/ forever</small></div>
+            <ul>
+              <li>Shared budget for 2</li>
+              <li>Up to 3 goals</li>
+              <li>Manual transaction entry</li>
+              <li>Weekly check-in prompts</li>
+            </ul>
+            <a href="#signup" class="btn btn-quiet">Get started free</a>
+          </div>
+
+          <div class="plan featured reveal">
+            <h3>Date Night</h3>
+            <div class="sub">Everything you need to plan as a team</div>
+            <div class="price">$6 <small>/ month</small></div>
+            <ul>
+              <li>Bank sync for unlimited accounts</li>
+              <li>Smart bill splitting by income</li>
+              <li>Unlimited shared goals</li>
+              <li>Receipt Snap with AI categories</li>
+              <li>Private fun-money wallets</li>
+            </ul>
+            <a href="#signup" class="btn btn-primary">Try 30 days free</a>
+          </div>
+
+          <div class="plan reveal">
+            <h3>Forever Duo</h3>
+            <div class="sub">Annual planning for long-term goals</div>
+            <div class="price">$59 <small>/ year</small></div>
+            <ul>
+              <li>Everything in Date Night</li>
+              <li>Annual financial review</li>
+              <li>Priority support</li>
+              <li>Early access to new features</li>
+            </ul>
+            <a href="#signup" class="btn btn-quiet">Choose yearly</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="hairline-top">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>Do we both need a bank account?</summary>
+            <p>No. You can each connect your own accounts or add balances manually. Pennyduet works with separate accounts, joint accounts, or a mix of both.</p>
+          </details>
+          <details>
+            <summary>Can my partner see everything I spend?</summary>
+            <p>You control what's shared. Anything you mark as private stays private, and you can create a personal fun-money wallet that only you can see.</p>
+          </details>
+          <details>
+            <summary>Is my financial data safe?</summary>
+            <p>We use bank-level 256-bit encryption and read-only account connections. We never sell your data.</p>
+          </details>
+          <details>
+            <summary>Do we have to split everything 50/50?</summary>
+            <p>No. Split by exact amounts, by percentage, or by income. Many couples start with income-based splits and adjust from there.</p>
+          </details>
+          <details>
+            <summary>Can we set up a budget before we move in together?</summary>
+            <p>Yes. Start with a personal budget and invite your partner when you're ready. Your history carries over.</p>
+          </details>
+          <details>
+            <summary>What if we break up?</summary>
+            <p>Pennyduet makes it easy to split shared accounts, goals, and history fairly.</p>
+          </details>
+          <details>
+            <summary>Can we cancel anytime?</summary>
+            <p>Yes. There are no contracts. Cancel in two taps, and your data is kept for 90 days in case you change your mind.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section id="signup" class="closer">
+      <div class="wrap">
+        <div class="closer-box reveal">
+          <h2>Your money story starts together</h2>
+          <p>Start with the free plan. Invite your partner when you're ready.</p>
+          <form class="signup" id="signupForm" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">Start budgeting free</button>
+          </form>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="fine">Free plan available. No credit card required.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="#" class="brand"><span class="brand-mark" aria-hidden="true"></span>Pennyduet</a>
+          <p>The budgeting app for couples who want to plan their money together.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Press</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="#">Help center</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">© 2026 Pennyduet</div>
+    </div>
+  </footer>
+
+  <script>
+    // Header hairline once the page scrolls
+    const bar = document.getElementById('top-bar');
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal each block once, as it enters the viewport
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('in'));
+    }
+
+    // Signup form: there is no backend wired up yet, so nothing is sent.
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('email');
+      const status = document.getElementById('formStatus');
+      if (!input.value || !input.checkValidity()) {
+        status.textContent = 'Enter a valid email address to continue.';
+        input.focus();
+        return;
+      }
+      status.textContent = 'Thanks. We have your email.';
+      input.value = '';
+    });
+  </script>
+</body>
+</html>

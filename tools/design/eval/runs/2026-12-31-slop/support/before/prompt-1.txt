@@ -1,0 +1,1 @@
+make me a dashboard for our support team. open tickets, response time, who is on shift, customer satisfaction. sleek dark ui with gradients and glowing cards, animated, like a sci fi command center. use sample data. put everything in one index.html

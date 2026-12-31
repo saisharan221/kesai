@@ -29,7 +29,7 @@ bun run sites <runDir> <site>...                     # before and after pictures
 - `mcp` calls the MCP tools in-process, as a connected agent would, against a database with the
   published site teardowns (no OAuth). `--render` adds the audits and console errors of a page, so
   `check_design` resolves references exactly as the hosted server does. Benchmark agents use it.
-- `sites` photographs `<site>/{before,after}/index.html`. `eval/runs/2026-12-31-sites` says how those
+- `sites` photographs `<site>/{before,after}/index.html`. `eval/runs/2026-12-31-slop` says how those
   sites were made.
 
 Calibration screens use invented companies and data; keep it that way (no real customers,

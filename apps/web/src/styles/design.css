@@ -8,7 +8,7 @@
 }
 @media (min-width: 40rem) {
   .site-page {
-    aspect-ratio: 10 / 9;
+    aspect-ratio: 10 / 7;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -19,12 +19,7 @@
     .site-page img {
       animation: page-scroll linear both;
       animation-timeline: --pair;
-      animation-range: cover 56% cover 90%;
-    }
-    @media (min-width: 40rem) {
-      .site-page img {
-        animation-range: cover 48% cover 92%;
-      }
+      animation-range: cover 56% cover 92%;
     }
   }
 }

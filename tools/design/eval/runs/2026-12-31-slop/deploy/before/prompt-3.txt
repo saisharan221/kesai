@@ -1,0 +1,1 @@
+in index.html: add a floating chat widget, an announcement banner on top, a popup badge and some floating icons around the hero. also add pricing with a most popular plan

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support Command Center</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: rgba(16, 20, 34, 0.72);
+    --border: rgba(120, 140, 255, 0.18);
+    --text: #e6ecff;
+    --muted: #7d88b0;
+    --cyan: #3ef2ff;
+    --violet: #9b6bff;
+    --magenta: #ff4fd8;
+    --lime: #7dff9e;
+    --amber: #ffc857;
+    --red: #ff5d7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(155, 107, 255, 0.18), transparent 50%),
+      radial-gradient(ellipse at 90% 10%, rgba(62, 242, 255, 0.14), transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 79, 216, 0.10), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* animated starfield / grid backdrop */
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(62, 242, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62, 242, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    animation: gridDrift 30s linear infinite;
+  }
+  @keyframes gridDrift { to { background-position: 48px 48px; } }
+
+  /* drifting aurora glow behind everything */
+  .aurora { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(80px); opacity: .6; }
+  .aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { background: radial-gradient(circle, rgba(62,242,255,.42), transparent 60%); top: -5%; left: -5%; }
+  .aurora i:nth-child(2) { background: radial-gradient(circle, rgba(255,79,216,.36), transparent 60%); top: 25%; right: -12%; animation-duration: 28s; }
+  .aurora i:nth-child(3) { background: radial-gradient(circle, rgba(155,107,255,.42), transparent 60%); bottom: -10%; left: 30%; animation-duration: 34s; }
+  @keyframes drift { to { transform: translate(6vw, -4vh) scale(1.15); } }
+
+  .wrap { position: relative; z-index: 1; padding: 24px 28px 40px; max-width: 1500px; margin: 0 auto; }
+
+  /* header */
+  header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    padding: 18px 24px; margin-bottom: 24px;
+    background: linear-gradient(120deg, rgba(62,242,255,0.12), rgba(155,107,255,0.12) 50%, rgba(255,79,216,0.10));
+    border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 0 60px rgba(62,242,255,0.28), 0 0 140px rgba(255,79,216,0.14), inset 0 0 30px rgba(155,107,255,0.12);
+    animation: fadeDown .8s ease both;
+    position: relative; overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 80px rgba(62,242,255,0.38), 0 0 160px rgba(255,79,216,0.22), inset 0 0 40px rgba(155,107,255,0.18);
+  }
+  /* light sweep across the header */
+  header::after {
+    content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.14), transparent);
+    transform: skewX(-20deg); pointer-events: none;
+    animation: headerSheen 5s ease-in-out infinite;
+  }
+  @keyframes headerSheen { 0%, 55% { left: -75%; } 100% { left: 125%; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+  .emoji-bob { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+  .emoji-bob.d2 { animation-delay: .4s; }
+  .emoji-bob.d3 { animation-delay: .8s; }
+  .brand h1 {
+    font-size: 22px; letter-spacing: 3px; text-transform: uppercase;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-size: 200% auto; animation: shimmer 6s linear infinite;
+    filter: drop-shadow(0 0 14px rgba(155,107,255,.7));
+  }
+  .brand p { font-size: 12px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  .header-right { display: flex; align-items: center; gap: 22px; }
+  .clock { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 20px; color: var(--cyan); text-shadow: 0 0 12px rgba(62,242,255,.6); }
+  .clock small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 2px; text-align: right; }
+  .status-pill {
+    display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(125,255,158,.35); background: rgba(125,255,158,.08);
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--lime);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 1.6s ease-in-out infinite; }
+
+  /* grid layout */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(12, 1fr); }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+  @media (max-width: 1100px) {
+    .span-3 { grid-column: span 6; }
+    .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+  }
+  @media (max-width: 640px) { .span-3 { grid-column: span 12; } .wrap { padding: 16px; } }
+
+  /* glowing card */
+  .card {
+    position: relative;
+    background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--glow1, rgba(62,242,255,.6)) 20%, transparent), transparent 60%), var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px; overflow: hidden;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,.45), 0 0 26px -6px var(--glow1, rgba(62,242,255,.4)), inset 0 1px 0 rgba(255,255,255,.07);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 18px; padding: 1px;
+    background: linear-gradient(135deg, var(--glow1, var(--cyan)), transparent 40%, var(--glow2, var(--violet)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: .9; pointer-events: none;
+    animation: borderSpin 8s linear infinite;
+  }
+  .card::after {
+    content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.07), transparent);
+    transform: skewX(-20deg); transition: left .9s ease; pointer-events: none;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,.55), 0 0 50px var(--glow1, rgba(62,242,255,.5)); }
+  .card:hover::after { left: 130%; }
+  .card.cyan { --glow1: rgba(62,242,255,.6); --glow2: rgba(62,242,255,0); }
+  .card.violet { --glow1: rgba(155,107,255,.7); --glow2: rgba(255,79,216,.2); }
+  .card.magenta { --glow1: rgba(255,79,216,.7); --glow2: rgba(155,107,255,.2); }
+  .card.lime { --glow1: rgba(125,255,158,.6); --glow2: rgba(62,242,255,.2); }
+  .card.amber { --glow1: rgba(255,200,87,.6); --glow2: rgba(255,93,122,.2); }
+  .card-title {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .card-title .tag { color: var(--cyan); font-size: 10px; text-shadow: 0 0 8px currentColor; }
+
+  .stat-value {
+    font-size: 46px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #fff, var(--c, var(--cyan)));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 30px var(--c, rgba(62,242,255,.4));
+  }
+  .stat-value .unit { font-size: 18px; margin-left: 4px; opacity: .7; }
+  .stat-sub { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .delta-up { color: var(--lime); }
+  .delta-down { color: var(--red); }
+  .delta-good { color: var(--lime); }
+  .spark { margin-top: 14px; width: 100%; height: 46px; }
+  .spark path.line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; animation: draw 2s ease forwards; }
+  .spark path.area { opacity: .25; }
+  .ring-wrap { display: flex; align-items: center; gap: 18px; }
+  .ring-wrap svg { width: 104px; height: 104px; flex-shrink: 0; }
+  .ring-bg { stroke: rgba(255,255,255,.06); }
+  .ring-fg { transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px currentColor); }
+  .ring-text { font-size: 22px; font-weight: 700; fill: #fff; }
+
+  /* ticket table */
+  .table-wrap { overflow-x: auto; max-height: 460px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    position: sticky; top: 0; background: rgba(12,15,28,.95); z-index: 2;
+    text-align: left; font-weight: 600; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border);
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid rgba(120,140,255,.07); white-space: nowrap; }
+  tbody tr { transition: background .25s ease; animation: fadeIn .5s ease both; }
+  tbody tr:hover { background: rgba(62,242,255,.06); }
+  .tid { font-family: "JetBrains Mono", Consolas, monospace; color: var(--cyan); }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .5px;
+    border: 1px solid currentColor; background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .p-urgent { color: var(--red); box-shadow: 0 0 12px rgba(255,93,122,.35); animation: pulse 1.6s ease-in-out infinite; }
+  .p-high { color: var(--amber); }
+  .p-normal { color: var(--cyan); }
+  .p-low { color: var(--muted); }
+  .s-open { color: var(--magenta); }
+  .s-pending { color: var(--amber); }
+  .s-solved { color: var(--lime); }
+  .sla-bar { width: 90px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.07); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .sla-bar span { display: block; height: 100%; border-radius: 6px; transition: width 1s ease; }
+  .avatar {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    font-size: 11px; font-weight: 700; color: #05070d; margin-right: 10px; vertical-align: middle;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .agent-name { vertical-align: middle; }
+  .agent-sub { display: block; font-size: 11px; color: var(--muted); margin-left: 40px; }
+
+  /* roster */
+  .roster { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+  .agent {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(255,255,255,.02); border: 1px solid rgba(120,140,255,.12);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    animation: fadeIn .6s ease both;
+  }
+  .agent:hover { transform: translateX(4px); border-color: rgba(62,242,255,.4); box-shadow: 0 0 20px rgba(62,242,255,.15); }
+  .agent .avatar { width: 40px; height: 40px; font-size: 13px; margin: 0; }
+  .agent .info { flex: 1; min-width: 0; }
+  .agent .info b { font-size: 14px; display: block; }
+  .agent .info small { color: var(--muted); font-size: 11px; }
+  .meter { height: 4px; background: rgba(255,255,255,.07); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .meter span { display: block; height: 100%; border-radius: 4px; transition: width 1s ease; box-shadow: 0 0 8px currentColor; }
+  .presence { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .pr-online { color: var(--lime); background: rgba(125,255,158,.1); }
+  .pr-busy { color: var(--amber); background: rgba(255,200,87,.1); }
+  .pr-break { color: var(--violet); background: rgba(155,107,255,.12); }
+  .pr-off { color: var(--muted); background: rgba(125,136,176,.1); }
+
+  .shift-banner { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .shift-chip { flex: 1; min-width: 110px; padding: 10px; border-radius: 12px; text-align: center; background: rgba(255,255,255,.03); border: 1px solid var(--border); }
+  .shift-chip b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .shift-chip small { font-size: 10px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+
+  /* charts */
+  .chart { width: 100%; height: 220px; }
+  .chart .axis { stroke: rgba(125,136,176,.2); }
+  .chart text { fill: var(--muted); font-size: 10px; font-family: inherit; }
+  .chart .grid-line { stroke: rgba(125,136,176,.1); }
+  .legend { display: flex; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; box-shadow: 0 0 8px currentColor; }
+
+  /* csat */
+  .csat-breakdown { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .csat-row { display: grid; grid-template-columns: 70px 1fr 48px; align-items: center; gap: 10px; font-size: 12px; }
+  .csat-row .bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,.05); overflow: hidden; }
+  .csat-row .bar span { display: block; height: 100%; border-radius: 10px; transition: width 1.2s ease; }
+  .csat-row em { font-style: normal; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* feed */
+  .feed { list-style: none; max-height: 330px; overflow-y: auto; scrollbar-width: thin; }
+  .feed li {
+    position: relative; padding: 10px 0 10px 22px; border-left: 1px solid rgba(120,140,255,.18);
+    font-size: 13px; animation: slideIn .5s ease both;
+  }
+  .feed li::before {
+    content: ""; position: absolute; left: -5px; top: 14px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--c, var(--cyan)); box-shadow: 0 0 10px var(--c, var(--cyan));
+  }
+  .feed li small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-family: "JetBrains Mono", Consolas, monospace; }
+
+  .queue-bars { display: flex; flex-direction: column; gap: 12px; }
+  .qb-row { display: grid; grid-template-columns: 90px 1fr 40px; gap: 10px; align-items: center; font-size: 12px; }
+  .qb-row .bar { height: 12px; border-radius: 8px; background: rgba(255,255,255,.05); overflow: hidden; }
+  .qb-row .bar span { display: block; height: 100%; border-radius: 8px; transition: width 1s ease; background: linear-gradient(90deg, var(--c), #fff3); box-shadow: 0 0 12px var(--c); }
+
+  .footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 2px; margin-top: 28px; text-transform: uppercase; opacity: .7; }
+
+  /* keyframes */
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  @keyframes borderSpin { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+  @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+  @keyframes flash { 0% { background: rgba(62,242,255,.25); } 100% { background: transparent; } }
+  .flash { animation: flash 1.2s ease; }
+
+  /* activity feed emphasis */
+  .feed li b { color: var(--c); font-weight: 600; text-shadow: 0 0 10px var(--c); }
+  .feed li::before { animation: pulse 2.4s ease-in-out infinite; }
+
+  /* AI insights */
+  .insight {
+    display: flex; gap: 12px; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px;
+    background: linear-gradient(100deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255,255,255,.015) 70%);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+    animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .insight:hover { transform: translateX(4px); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 35%, transparent); }
+  .insight .ico {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 16px;
+    color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  .insight p { font-size: 13px; line-height: 1.5; }
+  .insight p b { color: var(--c); text-shadow: 0 0 10px var(--c); font-weight: 600; }
+  .insight .meta { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .insight .meta .conf { color: var(--c); text-shadow: 0 0 8px currentColor; }
+  .btn {
+    font: inherit; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+    padding: 7px 14px; border-radius: 999px; color: var(--cyan);
+    border: 1px solid rgba(62,242,255,.5); background: rgba(62,242,255,.1);
+    box-shadow: 0 0 12px rgba(62,242,255,.3); transition: background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { background: rgba(62,242,255,.22); box-shadow: 0 0 24px rgba(62,242,255,.6); }
+
+  /* goals */
+  .goal { margin-bottom: 18px; --c: #3ef2ff; }
+  .goal-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 8px; }
+  .goal-head small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .goal.done .goal-head small { color: var(--lime); text-shadow: 0 0 8px var(--lime); }
+  .goal .track { height: 12px; border-radius: 12px; background: rgba(255,255,255,.06); overflow: hidden; box-shadow: inset 0 0 6px rgba(0,0,0,.5); }
+  .goal .track span {
+    display: block; height: 100%; width: 0; border-radius: 12px;
+    background: linear-gradient(90deg, var(--c), #fff 180%); background-size: 200% 100%;
+    box-shadow: 0 0 14px var(--c); transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* leaderboard */
+  .lb { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; scrollbar-width: thin; }
+  .lb-row {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) 84px 60px; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 14px;
+    background: rgba(255,255,255,.025); border: 1px solid rgba(120,140,255,.12);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .lb-row:hover { transform: translateX(4px); border-color: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+  .lb-row.top1 { border-color: rgba(255,200,87,.55); background: linear-gradient(90deg, rgba(255,200,87,.16), transparent 75%); box-shadow: 0 0 26px rgba(255,200,87,.22); }
+  .rank { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; font-size: 16px; color: var(--muted); text-align: center; }
+  .rank.r1 { color: #ffc857; text-shadow: 0 0 14px #ffc857; }
+  .rank.r2 { color: #e2e8ff; text-shadow: 0 0 10px #e2e8ff; }
+  .rank.r3 { color: #ff9b5c; text-shadow: 0 0 10px #ff9b5c; }
+  .lb-name { display: flex; align-items: center; min-width: 0; }
+  .lb-name b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-name small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-name .avatar { margin-right: 10px; }
+  .lb-score { text-align: right; font-variant-numeric: tabular-nums; }
+  .lb-score b { font-size: 20px; color: var(--c); text-shadow: 0 0 12px var(--c); }
+  .lb-score small { display: block; color: var(--muted); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .lb-csat { text-align: right; font-size: 13px; font-weight: 600; color: var(--lime); text-shadow: 0 0 8px rgba(125,255,158,.6); font-variant-numeric: tabular-nums; }
+  .lb-csat small { display: block; color: var(--muted); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 400; text-shadow: none; }
+
+  /* welcome banner */
+  .welcome {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 14px 20px; margin-bottom: 16px; border-radius: 16px;
+    background: linear-gradient(100deg, rgba(255,79,216,.14), rgba(62,242,255,.10) 70%);
+    border: 1px solid var(--border); animation: fadeDown .6s ease both;
+  }
+  .welcome h2 { font-size: 18px; font-weight: 600; letter-spacing: .3px; }
+  .welcome p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .welcome p b { color: var(--text); font-weight: 600; }
+  .welcome-close { background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; padding: 4px 8px; }
+  .welcome-close:hover { color: var(--text); }
+
+  /* quick actions */
+  .qa { display: flex; flex-wrap: wrap; gap: 10px; }
+  .qa button {
+    font: inherit; font-size: 13px; color: var(--text); cursor: pointer;
+    padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  .qa button:hover { background: rgba(62,242,255,.12); box-shadow: 0 0 18px rgba(62,242,255,.35); transform: translateY(-2px); }
+  .qa button span { color: var(--cyan); margin-right: 8px; }
+
+  /* notifications */
+  .pill-count {
+    display: inline-block; min-width: 20px; margin-left: 8px; padding: 2px 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; text-align: center; color: #05070d;
+    background: var(--magenta); box-shadow: 0 0 10px var(--magenta);
+  }
+  .notif-list { list-style: none; max-height: 260px; overflow-y: auto; scrollbar-width: thin; }
+  .notif {
+    display: flex; gap: 10px; padding: 10px 8px; border-radius: 10px; cursor: pointer;
+    border-bottom: 1px solid rgba(120,140,255,.08); transition: background .2s ease;
+  }
+  .notif:hover { background: rgba(62,242,255,.05); }
+  .notif p { font-size: 13px; line-height: 1.4; }
+  .notif p b { color: var(--text); }
+  .notif small { font-size: 11px; color: var(--muted); font-family: "JetBrains Mono", Consolas, monospace; }
+  .notif-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .notif.read { opacity: .5; }
+  .notif.read .notif-dot { background: transparent; box-shadow: none; border: 1px solid var(--muted); }
+  .notif-empty { color: var(--muted); font-size: 13px; padding: 10px 8px; }
+
+  /* mini calendar */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .cal-grid span { padding: 6px 0; border-radius: 8px; position: relative; }
+  .cal-dow { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+  .cal-day.today { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #05070d; font-weight: 700; box-shadow: 0 0 14px rgba(62,242,255,.5); }
+  .cal-day.event::after {
+    content: ""; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: var(--magenta); box-shadow: 0 0 6px var(--magenta);
+  }
+  .cal-next { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  .cal-next div {
+    display: flex; justify-content: space-between; gap: 8px; padding-left: 10px;
+    border-left: 2px solid var(--magenta);
+  }
+  .cal-next small { color: var(--muted); white-space: nowrap; }
+
+  /* weather */
+  .wx-main { display: flex; align-items: center; gap: 14px; }
+  .wx-icon { font-size: 52px; filter: drop-shadow(0 0 14px rgba(255,200,87,.5)); animation: float 4s ease-in-out infinite; }
+  .wx-temp {
+    font-size: 40px; font-weight: 700; line-height: 1;
+    background: linear-gradient(180deg, #fff, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .wx-main small { color: var(--muted); font-size: 12px; }
+  .wx-meta { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .wx-forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+  .wx-forecast div {
+    text-align: center; padding: 8px 0; border-radius: 10px; font-size: 11px; color: var(--muted);
+    background: rgba(255,255,255,.03); border: 1px solid rgba(120,140,255,.1);
+  }
+  .wx-forecast b { display: block; font-size: 16px; font-weight: 400; color: var(--text); margin: 4px 0; }
+  @keyframes float { 50% { transform: translateY(-4px); } }
+
+  /* floating AI assistant */
+  .ai-fab {
+    position: fixed; right: 26px; bottom: 26px; z-index: 100;
+    width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(155,107,255,.6); cursor: pointer;
+    font-size: 22px; color: #05070d;
+    background: linear-gradient(135deg, var(--cyan), var(--violet) 55%, var(--magenta));
+    box-shadow: 0 0 24px rgba(155,107,255,.6), 0 0 60px rgba(62,242,255,.3);
+    animation: glow 2.4s ease-in-out infinite; transition: transform .2s ease;
+  }
+  .ai-fab:hover { transform: scale(1.08); }
+  @keyframes glow {
+    50% { box-shadow: 0 0 40px rgba(155,107,255,.9), 0 0 80px rgba(62,242,255,.45); }
+  }
+  .ai-panel {
+    position: fixed; right: 26px; bottom: 100px; z-index: 100;
+    width: min(370px, calc(100vw - 32px)); height: 480px; display: none; flex-direction: column;
+    border-radius: 18px; overflow: hidden; background: rgba(12,15,28,.94); border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(155,107,255,.25);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .ai-panel.open { display: flex; animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+  .ai-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .ai-head b { font-size: 14px; letter-spacing: 1px; }
+  .ai-head .tag { margin-left: auto; font-size: 10px; letter-spacing: 1.5px; color: var(--cyan); text-transform: uppercase; }
+  .ai-close { background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; }
+  .ai-close:hover { color: var(--text); }
+  .ai-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+  .ai-msg { max-width: 85%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; white-space: pre-wrap; }
+  .ai-msg.bot { align-self: flex-start; background: rgba(155,107,255,.14); border: 1px solid rgba(155,107,255,.3); }
+  .ai-msg.user { align-self: flex-end; background: rgba(62,242,255,.12); border: 1px solid rgba(62,242,255,.3); }
+  .ai-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+  .ai-form input {
+    flex: 1; min-width: 0; font: inherit; font-size: 13px; color: var(--text); outline: none;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px;
+  }
+  .ai-form input:focus { border-color: rgba(62,242,255,.6); box-shadow: 0 0 12px rgba(62,242,255,.3); }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; z-index: 120; pointer-events: none;
+    transform: translate(-50%, 20px); opacity: 0; transition: opacity .3s ease, transform .3s ease;
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; color: var(--lime);
+    background: rgba(12,15,28,.95); border: 1px solid rgba(125,255,158,.4); box-shadow: 0 0 24px rgba(125,255,158,.25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="grid-overlay"></div>
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <!-- Welcome banner -->
+  <div class="welcome" id="welcome">
+    <div>
+      <h2 id="welcome-title">Welcome back</h2>
+      <p id="welcome-sub"></p>
+    </div>
+    <button class="welcome-close" id="welcome-close" type="button" aria-label="Dismiss banner">×</button>
+  </div>
+
+  <header>
+    <div class="brand">
+      <h1><span class="emoji-bob">🎧</span> Support Command Center <span class="emoji-bob d2">🚀</span></h1>
+      <p>⚡ Live operations · 🧪 Sample data ✨</p>
+    </div>
+    <div class="header-right">
+      <div class="status-pill"><span class="dot"></span> 🟢 All systems nominal 🎉</div>
+      <div class="clock"><span>⏰ <span id="clock">--:--:--</span></span><small>📅 <span id="date">---</span></small></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Quick actions + notifications + calendar + weather -->
+    <div class="card cyan span-12" style="animation-delay:.02s">
+      <div class="card-title">Quick actions <span class="tag">One click</span></div>
+      <div class="qa">
+        <button type="button" data-action="new-ticket"><span>＋</span>New ticket</button>
+        <button type="button" data-action="export"><span>⤓</span>Export CSV</button>
+        <button type="button" data-action="escalate"><span>⚑</span>Escalate top ticket</button>
+        <button type="button" data-action="broadcast"><span>✉</span>Team broadcast</button>
+      </div>
+    </div>
+
+    <div class="card magenta span-4" style="animation-delay:.04s">
+      <div class="card-title">
+        <span>Notifications <span class="pill-count" id="notif-count">0</span></span>
+        <button class="btn" id="notif-readall" type="button">Mark all read</button>
+      </div>
+      <ul class="notif-list" id="notif-list"></ul>
+    </div>
+
+    <div class="card violet span-4" style="animation-delay:.06s">
+      <div class="card-title"><span id="cal-title">Calendar</span><span class="tag">Mini</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-next" id="cal-next"></div>
+    </div>
+
+    <div class="card amber span-4" style="animation-delay:.08s">
+      <div class="card-title">Weather <span class="tag">Sample</span></div>
+      <div class="wx-main">
+        <div class="wx-icon">⛅</div>
+        <div><div class="wx-temp">14°C</div><small>Partly cloudy</small></div>
+      </div>
+      <div class="wx-meta">Humidity 62% · Wind 12 km/h · Feels like 12°C</div>
+      <div class="wx-forecast" id="wx-forecast"></div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="card cyan span-3" style="animation-delay:.05s">
+      <div class="card-title">Open tickets <span class="tag">LIVE</span></div>
+      <div class="stat-value" id="kpi-open" style="--c:var(--cyan)">0</div>
+      <div class="stat-sub"><span class="delta-down" id="kpi-open-d">▲ 0</span> vs last hour</div>
+      <svg class="spark" id="spark-open" viewBox="0 0 200 46" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card violet span-3" style="animation-delay:.12s">
+      <div class="card-title">Avg first response <span class="tag">SLA 15m</span></div>
+      <div class="stat-value" id="kpi-resp" style="--c:var(--violet)">0<span class="unit">min</span></div>
+      <div class="stat-sub"><span class="delta-good" id="kpi-resp-d">▼ 0</span> vs yesterday</div>
+      <svg class="spark" id="spark-resp" viewBox="0 0 200 46" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card magenta span-3" style="animation-delay:.19s">
+      <div class="card-title">Customer satisfaction <span class="tag">CSAT</span></div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff4fd8"/><stop offset="100%" stop-color="#9b6bff"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="50" fill="none" stroke-width="10"/>
+          <circle id="ring-fg" class="ring-fg" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+          <text class="ring-text" id="ring-text" x="60" y="66" text-anchor="middle">0%</text>
+        </svg>
+        <div>
+          <div class="stat-sub" style="margin-top:0"><span class="delta-good" id="csat-d">▲ 0</span></div>
+          <div class="stat-sub" style="margin-top:6px">from <b id="csat-n" style="color:var(--text)">0</b> surveys</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card lime span-3" style="animation-delay:.26s">
+      <div class="card-title">Resolved today <span class="tag">24H</span></div>
+      <div class="stat-value" id="kpi-solved" style="--c:var(--lime)">0</div>
+      <div class="stat-sub"><span id="kpi-sla">SLA met</span></div>
+      <svg class="spark" id="spark-solved" viewBox="0 0 200 46" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- AI insights + goals -->
+    <div class="card violet span-7" style="animation-delay:.3s">
+      <div class="card-title">
+        <span>✦ AI insights <span class="tag" style="color:var(--magenta)">Generated · sample</span></span>
+        <button class="btn" id="insight-refresh" type="button">Regenerate</button>
+      </div>
+      <div id="insights"></div>
+    </div>
+
+    <div class="card lime span-5" style="animation-delay:.36s">
+      <div class="card-title">Team goals <span class="tag">This week</span></div>
+      <div id="goals"></div>
+    </div>
+
+    <!-- Ticket queue + queue breakdown -->
+    <div class="card cyan span-8" style="animation-delay:.33s">
+      <div class="card-title">Ticket queue <span class="tag" id="queue-count">0 shown</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Subject</th><th>Customer</th><th>Priority</th><th>Status</th><th>Assignee</th><th>SLA</th><th>Age</th></tr>
+          </thead>
+          <tbody id="tickets"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card amber span-4" style="animation-delay:.4s">
+      <div class="card-title">Queue by channel</div>
+      <div class="queue-bars" id="channels"></div>
+      <div class="card-title" style="margin-top:26px">Priority mix</div>
+      <div class="queue-bars" id="priorities"></div>
+    </div>
+
+    <!-- Shift + roster -->
+    <div class="card violet span-5" style="animation-delay:.47s">
+      <div class="card-title">Who is on shift <span class="tag" id="shift-label">Morning shift</span></div>
+      <div class="shift-banner">
+        <div class="shift-chip"><b id="on-count">0</b><small>On duty</small></div>
+        <div class="shift-chip"><b id="busy-count">0</b><small>Handling</small></div>
+        <div class="shift-chip"><b id="break-count">0</b><small>Break</small></div>
+      </div>
+      <div class="roster" id="roster"></div>
+    </div>
+
+    <!-- Response time chart -->
+    <div class="card cyan span-7" style="animation-delay:.54s">
+      <div class="card-title">Response time · last 24h <span class="tag">minutes</span></div>
+      <svg class="chart" id="resp-chart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg>
+      <div class="legend">
+        <span><i style="background:var(--cyan);color:var(--cyan)"></i>Avg first response</span>
+        <span><i style="background:var(--magenta);color:var(--magenta)"></i>Avg resolution</span>
+        <span><i style="background:rgba(125,136,176,.5);color:#7d88b0"></i>SLA target (15m)</span>
+      </div>
+    </div>
+
+    <!-- CSAT detail -->
+    <div class="card magenta span-5" style="animation-delay:.61s">
+      <div class="card-title">Satisfaction breakdown <span class="tag">7-day</span></div>
+      <div class="csat-breakdown" id="csat-breakdown"></div>
+      <div class="card-title" style="margin-top:22px">CSAT trend</div>
+      <svg class="chart" style="height:120px" id="csat-chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- Activity -->
+    <div class="card lime span-7" style="animation-delay:.68s">
+      <div class="card-title">Activity feed <span class="tag">● live</span></div>
+      <ul class="feed" id="feed"></ul>
+    </div>
+
+    <div class="card amber span-7" style="animation-delay:.7s">
+      <div class="card-title">Leaderboard <span class="tag">Resolved today</span></div>
+      <div class="lb" id="leaderboard"></div>
+    </div>
+
+    <div class="card violet span-5" style="animation-delay:.75s">
+      <div class="card-title">Top categories <span class="tag">this week</span></div>
+      <div class="queue-bars" id="categories"></div>
+    </div>
+  </div>
+
+  <div class="footer">Sample data · refreshes automatically</div>
+</div>
+
+<!-- Floating AI assistant -->
+<button class="ai-fab" id="ai-fab" type="button" aria-label="Open AI assistant" title="AI assistant">✦</button>
+<div class="ai-panel" id="ai-panel" role="dialog" aria-label="AI assistant">
+  <div class="ai-head">
+    <b>✦ Assistant</b><span class="tag">Sample</span>
+    <button class="ai-close" id="ai-close" type="button" aria-label="Close assistant">×</button>
+  </div>
+  <div class="ai-log" id="ai-log"></div>
+  <form class="ai-form" id="ai-form" autocomplete="off">
+    <input id="ai-input" type="text" placeholder="Ask about SLA, queue, CSAT…" />
+    <button class="btn" type="submit">Send</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randInt = (a, b) => Math.floor(rand(a, b + 1));
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  // ---------- starfield ----------
+  const cv = $('stars'), ctx = cv.getContext('2d');
+  let stars = [];
+  function resize() {
+    cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 9000) }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.4 + .2, s: Math.random() * .25 + .05,
+      hue: pick([185, 265, 310])
+    }));
+  }
+  function drawStars() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const s of stars) {
+      s.y += s.s; if (s.y > innerHeight) { s.y = 0; s.x = Math.random() * innerWidth; }
+      ctx.beginPath();
+      ctx.fillStyle = `hsla(${s.hue},100%,75%,${0.35 + s.r * 0.4})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(drawStars);
+  }
+  addEventListener('resize', resize); resize(); drawStars();
+
+  // ---------- clock ----------
+  function tick() {
+    const d = new Date();
+    $('clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    $('date').textContent = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- sample data ----------
+  const AGENTS = [
+    { name: 'Maya Chen',      role: 'Tier 2 · Billing',   color: '#3ef2ff', status: 'online', load: 4, cap: 6, csat: 96, resolved: 34 },
+    { name: 'Diego Ramirez',  role: 'Tier 1 · Chat',      color: '#9b6bff', status: 'busy',   load: 6, cap: 6, csat: 92, resolved: 29 },
+    { name: 'Priya Natarajan',role: 'Tier 3 · Engineering', color: '#ff4fd8', status: 'online', load: 2, cap: 4, csat: 98, resolved: 22 },
+    { name: 'Tomasz Nowak',   role: 'Tier 1 · Email',     color: '#7dff9e', status: 'busy',   load: 5, cap: 6, csat: 89, resolved: 27 },
+    { name: 'Aisha Bello',    role: 'Tier 2 · Technical', color: '#ffc857', status: 'break',  load: 0, cap: 5, csat: 94, resolved: 18 },
+    { name: 'Lucas Moreau',   role: 'Tier 1 · Phone',     color: '#ff5d7a', status: 'online', load: 3, cap: 5, csat: 91, resolved: 21 },
+    { name: 'Hana Kobayashi', role: 'Team lead',          color: '#7dd3ff', status: 'online', load: 1, cap: 3, csat: 97, resolved: 15 },
+    { name: 'Owen Reilly',    role: 'Tier 1 · Chat',      color: '#c3ff6b', status: 'off',    load: 0, cap: 6, csat: 90, resolved: 12 },
+  ];
+  const SUBJECTS = [
+    'Cannot log in after password reset', 'Invoice shows duplicate charge', 'API returning 503 on /v2/orders',
+    'Refund not received after 10 days', 'Feature request: bulk export', 'Webhook signature mismatch',
+    'SSO setup failing for Okta', 'Account locked after 3 attempts', 'Data missing in weekly report',
+    'Need to change billing address', 'Mobile app crashes on launch', 'Two-factor codes not arriving',
+    'Slow dashboard load times', 'Cancel subscription request', 'Import CSV stuck at 60%'
+  ];
+  const CUSTOMERS = ['Northwind Labs', 'Acme Corp', 'Blue Harbor', 'Kestrel Health', 'Orbit Retail', 'Lumen Media', 'Atlas Freight', 'Pioneer Edu'];
+  const CHANNELS = [
+    { name: 'Email', v: 38, c: '#3ef2ff' }, { name: 'Chat', v: 27, c: '#9b6bff' },
+    { name: 'Phone', v: 14, c: '#ff4fd8' }, { name: 'Social', v: 11, c: '#ffc857' }, { name: 'Web form', v: 10, c: '#7dff9e' }
+  ];
+  const PRIORITIES = [
+    { name: 'Urgent', v: 8, c: '#ff5d7a' }, { name: 'High', v: 22, c: '#ffc857' },
+    { name: 'Normal', v: 41, c: '#3ef2ff' }, { name: 'Low', v: 29, c: '#7d88b0' }
+  ];
+  const CATEGORIES = [
+    { name: 'Login & access', v: 82, c: '#3ef2ff' }, { name: 'Billing', v: 67, c: '#9b6bff' },
+    { name: 'API / integrations', v: 54, c: '#ff4fd8' }, { name: 'Bugs', v: 43, c: '#ffc857' },
+    { name: 'Feature requests', v: 21, c: '#7dff9e' }
+  ];
+
+  const state = {
+    open: 47, openHist: [], respHist: [], solvedHist: [], csatHist: [],
+    resp: 11.4, solved: 186, csat: 93.2, csatN: 412,
+    slaTarget: 15,
+    tickets: []
+  };
+  const priorityClass = { Urgent: 'p-urgent', High: 'p-high', Normal: 'p-normal', Low: 'p-low' };
+  const statusClass = { Open: 's-open', Pending: 's-pending', Solved: 's-solved' };
+  const presence = {
+    online: ['pr-online', 'Online'], busy: ['pr-busy', 'Handling'],
+    break: ['pr-break', 'On break'], off: ['pr-off', 'Off shift']
+  };
+
+  function makeTicket(i) {
+    const pri = pick(['Urgent','High','High','Normal','Normal','Normal','Low','Low']);
+    const agent = pick(AGENTS.filter(a => a.status !== 'off'));
+    return {
+      id: 4800 + i,
+      subject: pick(SUBJECTS),
+      customer: pick(CUSTOMERS),
+      priority: pri,
+      status: pick(['Open','Open','Open','Pending','Pending']),
+      assignee: agent,
+      age: randInt(2, 340),
+      sla: randInt(5, 100),
+    };
+  }
+  state.tickets = Array.from({ length: 14 }, (_, i) => makeTicket(i)).sort((a,b) => b.age - a.age);
+  let nextId = 4800 + 14;
+
+  // seed histories
+  for (let i = 0; i < 24; i++) {
+    state.openHist.push(rand(35, 60));
+    state.respHist.push(rand(8, 16));
+    state.solvedHist.push(rand(4, 14));
+    state.csatHist.push(rand(88, 97));
+  }
+
+  // ---------- rendering ----------
+  function renderTickets() {
+    const rows = state.tickets.map((t, idx) => {
+      const slaColor = t.sla > 70 ? '#7dff9e' : t.sla > 35 ? '#ffc857' : '#ff5d7a';
+      const hue = t.assignee.color;
+      const initials = t.assignee.name.split(' ').map(s => s[0]).join('');
+      return `<tr style="animation-delay:${idx * 0.03}s">
+        <td><span class="tid">#${t.id}</span></td>
+        <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis">${esc(t.subject)}</td>
+        <td style="color:var(--muted)">${esc(t.customer)}</td>
+        <td><span class="badge ${priorityClass[t.priority]}">${t.priority}</span></td>
+        <td><span class="badge ${statusClass[t.status]}">${t.status}</span></td>
+        <td><span class="avatar" style="background:${hue};color:${hue}"><span style="color:#05070d">${initials}</span></span><span class="agent-name">${esc(t.assignee.name.split(' ')[0])}</span></td>
+        <td><span class="sla-bar"><span style="width:${t.sla}%;background:${slaColor};box-shadow:0 0 8px ${slaColor}"></span></span><span style="color:var(--muted);font-size:11px">${t.sla}%</span></td>
+        <td style="font-family:'JetBrains Mono',Consolas,monospace;color:var(--muted)">${fmtAge(t.age)}</td>
+      </tr>`;
+    }).join('');
+    $('tickets').innerHTML = rows;
+    $('queue-count').textContent = state.tickets.length + ' shown';
+  }
+  function fmtAge(m) { return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm'; }
+
+  function renderBars(id, items, total) {
+    $(id).innerHTML = items.map(it => {
+      const pct = Math.round(it.v / total * 100);
+      return `<div class="qb-row"><span>${it.name}</span>
+        <div class="bar"><span style="width:${pct}%;--c:${it.c}"></span></div>
+        <span style="text-align:right;color:var(--muted)">${it.v}</span></div>`;
+    }).join('');
+  }
+
+  function renderRoster() {
+    const onDuty = AGENTS.filter(a => a.status !== 'off');
+    $('roster').innerHTML = AGENTS.map(a => {
+      const [pc, pl] = presence[a.status];
+      const pct = Math.round(a.load / a.cap * 100);
+      const initials = a.name.split(' ').map(s => s[0]).join('');
+      return `<div class="agent">
+        <div class="avatar" style="background:${a.color};color:${a.color}"><span style="color:#05070d">${initials}</span></div>
+        <div class="info">
+          <b>${esc(a.name)}</b><small>${esc(a.role)} · CSAT ${a.csat}%</small>
+          <div class="meter"><span style="width:${pct}%;background:${a.color};color:${a.color}"></span></div>
+        </div>
+        <span class="presence ${pc}">${pl}</span>
+      </div>`;
+    }).join('');
+    $('on-count').textContent = onDuty.length;
+    $('busy-count').textContent = AGENTS.filter(a => a.status === 'busy').length;
+    $('break-count').textContent = AGENTS.filter(a => a.status === 'break').length;
+  }
+
+  // sparkline builder
+  function spark(svgId, data, color) {
+    const svg = $(svgId);
+    const w = 200, h = 46, min = Math.min(...data), max = Math.max(...data), span = (max - min) || 1;
+    const pts = data.map((v, i) => [i / (data.length - 1) * w, h - 4 - (v - min) / span * (h - 10)]);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    const area = d + ` L ${w} ${h} L 0 ${h} Z`;
+    const gid = 'g' + svgId;
+    svg.innerHTML = `
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity=".6"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+      <path class="area" d="${area}" fill="url(#${gid})"/>
+      <path class="line" d="${d}" stroke="${color}" style="filter:drop-shadow(0 0 4px ${color})" pathLength="1000"/>`;
+  }
+
+  // line chart builder (response time)
+  function lineChart(svgId, seriesList, opts = {}) {
+    const svg = $(svgId);
+    const W = opts.w || 700, H = opts.h || 220, padL = 40, padR = 14, padT = 14, padB = 28;
+    const all = seriesList.flatMap(s => s.data);
+    const yMin = opts.yMin ?? 0, yMax = opts.yMax ?? Math.ceil(Math.max(...all) * 1.15);
+    const x = (i, n) => padL + i / (n - 1) * (W - padL - padR);
+    const y = (v) => padT + (1 - (v - yMin) / (yMax - yMin)) * (H - padT - padB);
+    let out = '';
+    // grid + y labels
+    for (let i = 0; i <= 4; i++) {
+      const v = yMin + (yMax - yMin) * i / 4, yy = y(v);
+      out += `<line class="grid-line" x1="${padL}" x2="${W - padR}" y1="${yy}" y2="${yy}"/>
+              <text x="${padL - 8}" y="${yy + 3}" text-anchor="end">${Math.round(v)}</text>`;
+    }
+    // x labels
+    const labels = opts.labels || [];
+    labels.forEach((l, i) => {
+      if (!l) return;
+      out += `<text x="${x(i, labels.length)}" y="${H - 8}" text-anchor="middle">${l}</text>`;
+    });
+    // target line
+    if (opts.target != null) {
+      out += `<line x1="${padL}" x2="${W - padR}" y1="${y(opts.target)}" y2="${y(opts.target)}" stroke="rgba(125,136,176,.6)" stroke-dasharray="4 6"/>`;
+    }
+    seriesList.forEach((s, si) => {
+      const n = s.data.length;
+      const d = s.data.map((v, i) => (i ? 'L' : 'M') + x(i, n).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+      const gid = `${svgId}-g${si}`;
+      out += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${s.color}" stop-opacity=".35"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs>`;
+      out += `<path d="${d} L ${x(n - 1, n)} ${H - padB} L ${padL} ${H - padB} Z" fill="url(#${gid})"/>`;
+      out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" style="filter:drop-shadow(0 0 5px ${s.color})"/>`;
+      const lastX = x(n - 1, n), lastY = y(s.data[n - 1]);
+      out += `<circle cx="${lastX}" cy="${lastY}" r="4" fill="${s.color}" style="filter:drop-shadow(0 0 8px ${s.color})"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = out;
+  }
+
+  function renderCsat() {
+    const rows = [
+      { label: '★★★★★', v: 58, c: '#7dff9e' }, { label: '★★★★☆', v: 24, c: '#3ef2ff' },
+      { label: '★★★☆☆', v: 9, c: '#ffc857' }, { label: '★★☆☆☆', v: 5, c: '#ff8a5c' }, { label: '★☆☆☆☆', v: 4, c: '#ff5d7a' }
+    ];
+    $('csat-breakdown').innerHTML = rows.map(r => `
+      <div class="csat-row">
+        <span style="color:${r.c};letter-spacing:1px">${r.label}</span>
+        <div class="bar"><span data-w="${r.v}" style="width:0;background:linear-gradient(90deg,${r.c}88,${r.c});box-shadow:0 0 10px ${r.c}"></span></div>
+        <em>${r.v}%</em>
+      </div>`).join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('#csat-breakdown .bar span').forEach(el => el.style.width = el.dataset.w + '%');
+    }));
+  }
+
+  function renderCsatRing() {
+    const pct = state.csat;
+    const circ = 2 * Math.PI * 50;
+    const fg = $('ring-fg');
+    fg.style.strokeDasharray = circ;
+    fg.style.strokeDashoffset = circ * (1 - pct / 100);
+    $('ring-text').textContent = Math.round(pct) + '%';
+  }
+
+  // ---------- feed ----------
+  const FEED_TEMPLATES = [
+    (a, t) => `${a} resolved <b>#${t}</b>`,
+    (a, t) => `${a} picked up <b>#${t}</b>`,
+    (a, t) => `New ticket <b>#${t}</b> from customer`,
+    (a, t) => `${a} received 5★ CSAT on <b>#${t}</b>`,
+    (a, t) => `SLA warning on <b>#${t}</b>`,
+    (a, t) => `${a} escalated <b>#${t}</b> to Engineering`,
+    (a, t) => `${a} started break`,
+    (a, t) => `${a} came back online`,
+  ];
+  const FEED_COLORS = ['#7dff9e', '#3ef2ff', '#9b6bff', '#ffc857', '#ff5d7a', '#ff4fd8'];
+  function addFeed(prepend = true) {
+    const a = pick(AGENTS);
+    const tk = randInt(4700, nextId);
+    const tpl = pick(FEED_TEMPLATES);
+    const color = pick(FEED_COLORS);
+    const li = document.createElement('li');
+    li.style.setProperty('--c', color);
+    li.innerHTML = `${tpl(esc(a.name), tk)}<small>${pad(new Date().getHours())}:${pad(new Date().getMinutes())}:${pad(new Date().getSeconds())}</small>`;
+    const feed = $('feed');
+    feed.prepend(li);
+    while (feed.children.length > 40) feed.lastElementChild.remove();
+  }
+
+  // ---------- KPI counters ----------
+  function animateNumber(el, to, decimals = 0, suffix = '') {
+    const from = parseFloat(el.dataset.v || '0');
+    el.dataset.v = to;
+    const start = performance.now(), dur = 900;
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      const v = from + (to - from) * e;
+      el.firstChild && el.firstChild.nodeType === 3
+        ? (el.firstChild.textContent = v.toFixed(decimals) + suffix)
+        : (el.textContent = v.toFixed(decimals) + suffix);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function setDelta(id, diff, unit, lowerIsGood) {
+    const el = $(id);
+    const up = diff >= 0;
+    const good = lowerIsGood ? !up : up;
+    el.className = good ? 'delta-good' : 'delta-down';
+    el.textContent = `${up ? '▲' : '▼'} ${Math.abs(diff).toFixed(unit === '%' ? 1 : 0)}${unit}`;
+  }
+
+  function renderKpis(initial) {
+    const openDiff = state.openHist[state.openHist.length - 1] - state.openHist[state.openHist.length - 4];
+    animateNumber($('kpi-open'), state.open);
+    setDelta('kpi-open-d', openDiff, '', true);
+    $('kpi-open-d').textContent = (openDiff >= 0 ? '▲ ' : '▼ ') + Math.abs(Math.round(openDiff));
+    spark('spark-open', state.openHist, '#3ef2ff');
+
+    animateNumber($('kpi-resp'), state.resp, 1);
+    const respDiff = -(rand(0.2, 1.6));
+    $('kpi-resp-d').className = 'delta-good';
+    $('kpi-resp-d').textContent = '▼ ' + Math.abs(respDiff).toFixed(1) + ' min';
+    spark('spark-resp', state.respHist, '#9b6bff');
+
+    animateNumber($('kpi-solved'), state.solved);
+    $('kpi-sla').innerHTML = `<span class="delta-good">${Math.round(82 + (state.solved % 10))}% within SLA</span>`;
+    spark('spark-solved', state.solvedHist, '#7dff9e');
+
+    animateNumber($('csat-n'), state.csatN);
+    $('csat-d').textContent = '▲ +' + (rand(0.2, 1.4)).toFixed(1) + ' pts';
+    renderCsatRing();
+  }
+
+  function renderCharts() {
+    const hours = Array.from({ length: 24 }, (_, i) => i % 4 === 0 ? pad((new Date().getHours() - 23 + i + 24) % 24) + ':00' : '');
+    const resp = Array.from({ length: 24 }, (_, i) => 10 + 4 * Math.sin(i / 3.2) + rand(-1.5, 1.5) + (i > 8 && i < 13 ? 4 : 0));
+    const res = resp.map(v => v * 4.2 + rand(-4, 6));
+    lineChart('resp-chart', [
+      { data: res, color: '#ff4fd8' },
+      { data: resp, color: '#3ef2ff' },
+    ], { labels: hours, target: 15, yMax: 70, w: 700, h: 220 });
+
+    const csat = state.csatHist;
+    lineChart('csat-chart', [{ data: csat, color: '#ff4fd8' }], {
+      w: 400, h: 120, yMin: 80, yMax: 100, labels: csat.map((_, i) => i % 6 === 0 ? i + 'h' : '')
+    });
+  }
+
+  function renderRest() {
+    renderBars('channels', CHANNELS, CHANNELS.reduce((s, c) => s + c.v, 0));
+    renderBars('priorities', PRIORITIES, PRIORITIES.reduce((s, c) => s + c.v, 0));
+    renderBars('categories', CATEGORIES, CATEGORIES[0].v);
+    renderCsat();
+    $('shift-label').textContent = shiftName();
+  }
+  function shiftName() {
+    const h = new Date().getHours();
+    return h < 8 ? 'Night shift' : h < 16 ? 'Morning shift' : h < 22 ? 'Evening shift' : 'Night shift';
+  }
+
+  // ---------- AI insights ----------
+  const INSIGHT_POOL = [
+    { c: '#ff4fd8', ico: '📈', kind: 'Trend', conf: 92,
+      title: 'Billing volume up <b>18%</b> vs last week',
+      body: 'The spike lines up with the Friday invoice run. A proactive banner could deflect around 9% of billing tickets.' },
+    { c: '#ff5d7a', ico: '⚠', kind: 'Anomaly', conf: 84,
+      title: 'Login failures cluster at <b>09:00–10:00</b>',
+      body: 'Reset emails are arriving late for two SSO tenants. Worth flagging to Engineering.' },
+    { c: '#7dff9e', ico: '★', kind: 'Coaching', conf: 88,
+      title: '<b>Maya Chen</b> leads Tier 2 on CSAT',
+      body: 'Highest CSAT on the team with the lowest reopen rate. A strong pick to pilot the new escalation macro.' },
+    { c: '#3ef2ff', ico: '⚡', kind: 'Suggestion', conf: 79,
+      title: 'A <b>“Password reset v2”</b> macro would cover 14% of volume',
+      body: 'Login &amp; access is the top category this week. Drafting it now should cut first-response time.' },
+    { c: '#ffc857', ico: '⏱', kind: 'Risk', conf: 90,
+      title: '<b>3 tickets</b> are due to breach SLA within 20 min',
+      body: 'All three are Pending on Tier 1 email. Reassigning one to Hana would keep the queue inside target.' },
+    { c: '#9b6bff', ico: '✦', kind: 'Pattern', conf: 76,
+      title: 'Chat CSAT dips once agents pass <b>six</b> concurrent chats',
+      body: 'Scores drop noticeably above that load. A soft cap in routing could protect satisfaction.' },
+  ];
+  let insightOffset = 0;
+  function renderInsights() {
+    $('insights').innerHTML = [0, 1, 2].map(i => {
+      const it = INSIGHT_POOL[(insightOffset + i) % INSIGHT_POOL.length];
+      return `<div class="insight" style="--c:${it.c};animation-delay:${i * 0.08}s">
+        <div class="ico">${it.ico}</div>
+        <div style="flex:1;min-width:0">
+          <p>${it.title}</p>
+          <p style="color:var(--muted);font-size:12px;margin-top:4px">${it.body}</p>
+          <div class="meta"><span style="color:${it.c}">${it.kind}</span><span>·</span><span class="conf">${it.conf}% confidence</span></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  $('insight-refresh').addEventListener('click', () => {
+    insightOffset = (insightOffset + 3) % INSIGHT_POOL.length;
+    renderInsights();
+  });
+
+  // ---------- goals ----------
+  const CLOSED_PENDING = 9; // sample value
+  const GOALS = [
+    { name: 'Resolve 250 tickets today', c: '#7dff9e',
+      label: () => `${AGENTS.reduce((s, a) => s + a.resolved, 0)} / 250`,
+      pct: () => AGENTS.reduce((s, a) => s + a.resolved, 0) / 250 },
+    { name: 'Hold CSAT at 95% or higher', c: '#ff4fd8',
+      label: () => `${state.csat.toFixed(1)}% / 95%`,
+      pct: () => state.csat / 95 },
+    { name: 'First response under 10 min', c: '#3ef2ff',
+      label: () => `${state.resp.toFixed(1)}m / ≤10m`,
+      pct: () => 10 / state.resp },
+    { name: 'Close 12 Pending tickets', c: '#ffc857',
+      label: () => `${CLOSED_PENDING} / 12 closed`,
+      pct: () => CLOSED_PENDING / 12 },
+  ];
+  function renderGoals() {
+    const box = $('goals');
+    const first = !box.children.length;
+    if (first) {
+      box.innerHTML = GOALS.map(g => `<div class="goal" style="--c:${g.c}">
+        <div class="goal-head"><span>${g.name}</span><small data-label></small></div>
+        <div class="track"><span></span></div>
+      </div>`).join('');
+    }
+    const update = () => [...box.children].forEach((el, i) => {
+      const g = GOALS[i];
+      const p = Math.max(0, Math.min(1, g.pct()));
+      el.classList.toggle('done', p >= 1);
+      el.querySelector('[data-label]').textContent = g.label() + (p >= 1 ? ' ✓' : '');
+      el.querySelector('.track span').style.width = (p * 100).toFixed(1) + '%';
+    });
+    // on first paint, wait a frame so the bars animate up from zero
+    if (first) requestAnimationFrame(() => requestAnimationFrame(update));
+    else update();
+  }
+
+  // ---------- leaderboard ----------
+  function renderLeaderboard() {
+    const ranked = [...AGENTS].filter(a => a.status !== 'off').sort((a, b) => b.resolved - a.resolved);
+    const max = ranked[0] ? ranked[0].resolved : 1;
+    $('leaderboard').innerHTML = ranked.map((a, i) => {
+      const initials = a.name.split(' ').map(s => s[0]).join('');
+      const rc = ['r1', 'r2', 'r3'][i] || '';
+      return `<div class="lb-row ${i === 0 ? 'top1' : ''}" style="--c:${a.color}">
+        <div class="rank ${rc}">${i + 1}</div>
+        <div class="lb-name">
+          <div class="avatar" style="background:${a.color};color:${a.color}"><span style="color:#05070d">${initials}</span></div>
+          <div style="min-width:0;flex:1">
+            <b>${esc(a.name)}</b><small>${esc(a.role)}</small>
+            <div class="meter"><span style="width:${Math.round(a.resolved / max * 100)}%;background:${a.color};color:${a.color}"></span></div>
+          </div>
+        </div>
+        <div class="lb-score"><b>${a.resolved}</b><small>resolved</small></div>
+        <div class="lb-csat">${a.csat}%<small>CSAT</small></div>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------- simulation ----------
+  function simulate() {
+    // open tickets drift
+    state.open = Math.max(20, Math.min(90, state.open + randInt(-3, 3)));
+    state.openHist.push(state.open); state.openHist.shift();
+    state.resp = Math.max(4, Math.min(30, state.resp + rand(-0.8, 0.8)));
+    state.respHist.push(state.resp); state.respHist.shift();
+    state.solved += randInt(0, 2);
+    state.solvedHist.push(randInt(4, 14)); state.solvedHist.shift();
+    state.csat = Math.max(80, Math.min(99.5, state.csat + rand(-0.4, 0.4)));
+    state.csatHist.push(state.csat); state.csatHist.shift();
+    state.csatN += randInt(0, 3);
+
+    // tickets: age, sla, occasional new / resolved
+    state.tickets.forEach(t => { t.age += 1; t.sla = Math.max(0, t.sla - rand(0, 1.2)); });
+    if (Math.random() < .5) {
+      state.tickets.unshift(makeTicket(nextId++ - 4800));
+      if (state.tickets.length > 18) state.tickets.pop();
+    }
+    if (Math.random() < .3 && state.tickets.length > 8) {
+      state.tickets.splice(randInt(0, state.tickets.length - 1), 1);
+    }
+    state.tickets.sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority) || b.age - a.age);
+
+    // agent load drift
+    AGENTS.forEach(a => {
+      if (a.status === 'off') return;
+      a.load = Math.max(0, Math.min(a.cap, a.load + randInt(-1, 1)));
+      if (Math.random() < 0.08) a.status = pick(['online', 'busy', 'busy', 'break']);
+      if (a.status !== 'break') a.status = a.load >= a.cap ? 'busy' : 'online';
+      if (Math.random() < 0.6) a.resolved += randInt(0, 1);
+    });
+
+    // recalc channel/priority splits slightly
+    CHANNELS.forEach(c => c.v = Math.max(4, c.v + randInt(-2, 2)));
+    PRIORITIES.forEach(p => p.v = Math.max(3, p.v + randInt(-2, 2)));
+
+    renderKpis();
+    renderTickets();
+    renderRoster();
+    renderRest();
+    renderCharts();
+    renderGoals();
+    renderLeaderboard();
+    addFeed();
+    flashNew();
+    if (Math.random() < .5) addNotif();
+    renderBanner();
+    renderNotifs();
+  }
+  function priorityRank(p) { return { Urgent: 0, High: 1, Normal: 2, Low: 3 }[p]; }
+  function flashNew() {
+    document.querySelectorAll('#tickets tr').forEach((tr, i) => { if (i === 0) tr.classList.add('flash'); });
+  }
+
+  // ---------- welcome banner ----------
+  function renderBanner() {
+    const h = new Date().getHours();
+    const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    const nearSla = state.tickets.filter(t => t.sla < 25).length;
+    const onDuty = AGENTS.filter(a => a.status !== 'off').length;
+    $('welcome-title').textContent = `${greet}, team`;
+    $('welcome-sub').innerHTML = `<b>${state.open}</b> open tickets · <b>${nearSla}</b> nearing SLA · <b>${onDuty}</b> agents on duty`;
+  }
+  $('welcome-close').addEventListener('click', () => { $('welcome').style.display = 'none'; });
+
+  // ---------- toast ----------
+  let toastTimer;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // ---------- quick actions ----------
+  const QUICK = {
+    'new-ticket': () => {
+      state.tickets.unshift(makeTicket(nextId++ - 4800));
+      state.open += 1;
+      renderTickets();
+      renderBanner();
+      toast('New ticket created');
+    },
+    'export': () => {
+      const rows = [['ID', 'Subject', 'Customer', 'Priority', 'Status', 'Assignee', 'SLA %', 'Age (min)']]
+        .concat(state.tickets.map(t => [t.id, t.subject, t.customer, t.priority, t.status, t.assignee.name, Math.round(t.sla), t.age]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'tickets.csv'; a.click();
+      URL.revokeObjectURL(url);
+      toast(`Exported ${state.tickets.length} tickets`);
+    },
+    'escalate': () => {
+      const t = state.tickets[0];
+      if (!t) return toast('No tickets to escalate');
+      t.priority = 'Urgent';
+      renderTickets();
+      toast(`#${t.id} escalated to Urgent`);
+    },
+    'broadcast': () => {
+      toast(`Broadcast sent to ${AGENTS.filter(a => a.status !== 'off').length} agents`);
+    },
+  };
+  document.querySelector('.qa').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (btn) QUICK[btn.dataset.action]();
+  });
+
+  // ---------- notifications ----------
+  const NOTIF_TEMPLATES = [
+    t => `SLA breach risk on <b>#${t}</b>`,
+    t => `Customer replied to <b>#${t}</b>`,
+    t => `<b>#${t}</b> was reopened by the customer`,
+    () => `Weekly report is ready to review`,
+    () => `Macro <b>“Password reset v2”</b> was updated`,
+    () => `Hana Kobayashi requested a handover`,
+  ];
+  const NOTIF_COLORS = ['#ff5d7a', '#3ef2ff', '#ffc857', '#9b6bff', '#7dff9e'];
+  let notifSeq = 0;
+  state.notifs = [];
+  function addNotif(unread = true) {
+    const now = new Date();
+    state.notifs.unshift({
+      id: notifSeq++,
+      text: pick(NOTIF_TEMPLATES)(randInt(4700, nextId)),
+      c: pick(NOTIF_COLORS),
+      time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+      read: !unread,
+    });
+    if (state.notifs.length > 20) state.notifs.pop();
+  }
+  function renderNotifs() {
+    const unread = state.notifs.filter(n => !n.read).length;
+    $('notif-count').textContent = unread;
+    $('notif-count').style.display = unread ? 'inline-block' : 'none';
+    $('notif-list').innerHTML = state.notifs.length
+      ? state.notifs.map(n => `<li class="notif ${n.read ? 'read' : ''}" style="--c:${n.c}" data-id="${n.id}">
+          <span class="notif-dot"></span>
+          <div style="flex:1;min-width:0"><p>${n.text}</p><small>${n.time}</small></div>
+        </li>`).join('')
+      : '<li class="notif-empty">You are all caught up</li>';
+  }
+  $('notif-list').addEventListener('click', (e) => {
+    const li = e.target.closest('.notif');
+    const n = li && state.notifs.find(x => x.id === Number(li.dataset.id));
+    if (n) { n.read = true; renderNotifs(); }
+  });
+  $('notif-readall').addEventListener('click', () => {
+    state.notifs.forEach(n => { n.read = true; });
+    renderNotifs();
+  });
+  for (let i = 0; i < 4; i++) addNotif(i < 3);
+
+  // ---------- mini calendar (sample events relative to today) ----------
+  const CAL_EVENTS = [
+    { off: 1, time: '09:30', title: 'Billing process review' },
+    { off: 4, time: '14:00', title: 'Tier 2 training' },
+    { off: 9, time: '11:00', title: 'Team retro' },
+  ];
+  function renderCalendar() {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const events = CAL_EVENTS.map(e => ({ ...e, date: new Date(y, m, today + e.off) }));
+    const eventDays = new Set(events.filter(e => e.date.getMonth() === m).map(e => e.date.getDate()));
+
+    $('cal-title').textContent = now.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    let html = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<span class="cal-dow">${d}</span>`).join('');
+    for (let i = 0; i < firstDow; i++) html += '<span></span>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cls = ['cal-day', d === today && 'today', eventDays.has(d) && 'event'].filter(Boolean).join(' ');
+      html += `<span class="${cls}">${d}</span>`;
+    }
+    $('cal-grid').innerHTML = html;
+    $('cal-next').innerHTML = events.map(e => {
+      const day = e.date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      return `<div><span>${esc(e.title)}</span><small>${day} · ${e.time}</small></div>`;
+    }).join('');
+  }
+
+  // ---------- weather (sample data, not live) ----------
+  const WX_FORECAST = [['⛅', 15, 9], ['🌧', 12, 8], ['🌦', 13, 9], ['☀️', 17, 10], ['☀️', 18, 11]];
+  function renderWeather() {
+    $('wx-forecast').innerHTML = WX_FORECAST.map(([ico, hi, lo], i) => {
+      const d = new Date();
+      d.setDate(d.getDate() + i + 1);
+      return `<div>${d.toLocaleDateString(undefined, { weekday: 'short' })}<b>${ico}</b>${hi}° / ${lo}°</div>`;
+    }).join('');
+  }
+
+  // ---------- floating AI assistant (local, rule-based; sample data only) ----------
+  const aiPanel = $('ai-panel'), aiLog = $('ai-log');
+  function aiSay(text, who) {
+    const el = document.createElement('div');
+    el.className = 'ai-msg ' + who;
+    el.textContent = text;
+    aiLog.appendChild(el);
+    aiLog.scrollTop = aiLog.scrollHeight;
+  }
+  function aiAnswer(q) {
+    const s = q.toLowerCase();
+    if (/\b(hi|hello|hey)\b/.test(s)) {
+      return 'Hi! Ask me about SLA risk, the ticket queue, CSAT, team capacity or top categories.';
+    }
+    if (/sla|breach|risk|due|overdue/.test(s)) {
+      const risk = [...state.tickets].sort((a, b) => a.sla - b.sla).slice(0, 3);
+      return 'Lowest SLA headroom:\n' + risk.map(t =>
+        `• #${t.id} ${t.subject} — ${Math.round(t.sla)}% left (${t.assignee.name.split(' ')[0]})`).join('\n');
+    }
+    if (/csat|satisf|score|happy/.test(s)) {
+      const top = [...AGENTS].sort((a, b) => b.csat - a.csat)[0];
+      return `CSAT is ${state.csat.toFixed(1)}% from ${state.csatN} surveys. Highest individual score: ${top.name} (${top.csat}%).`;
+    }
+    if (/agent|team|shift|capacity|available|who|staff/.test(s)) {
+      const on = AGENTS.filter(a => a.status !== 'off');
+      const free = on.filter(a => a.cap - a.load > 0)
+        .sort((a, b) => (b.cap - b.load) - (a.cap - a.load)).slice(0, 3);
+      const list = free.map(a => `${a.name} (${a.cap - a.load} free)`).join(', ') || 'nobody right now';
+      return `${on.length} agents on duty. Most capacity: ${list}.`;
+    }
+    if (/ticket|queue|open|urgent|backlog/.test(s)) {
+      const urgent = state.tickets.filter(t => t.priority === 'Urgent').length;
+      const oldest = [...state.tickets].sort((a, b) => b.age - a.age)[0];
+      return `${state.open} open tickets, ${urgent} marked Urgent in view. Oldest: #${oldest.id} (${fmtAge(oldest.age)}).`;
+    }
+    if (/categor|topic|trend/.test(s)) {
+      const top = [...CATEGORIES].sort((a, b) => b.v - a.v)[0];
+      return `Top category this week: ${top.name} (${top.v} tickets).`;
+    }
+    if (/export|report|csv/.test(s)) {
+      return 'Use “Export CSV” in Quick actions to download the current queue.';
+    }
+    return 'I can help with SLA risk, the ticket queue, CSAT, team capacity and categories. Try “which tickets are at risk?”';
+  }
+  $('ai-fab').addEventListener('click', () => {
+    aiPanel.classList.toggle('open');
+    if (aiPanel.classList.contains('open')) $('ai-input').focus();
+  });
+  $('ai-close').addEventListener('click', () => aiPanel.classList.remove('open'));
+  $('ai-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('ai-input'), q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    aiSay(q, 'user');
+    setTimeout(() => aiSay(aiAnswer(q), 'bot'), 300);
+  });
+  aiSay("Hi, I'm your support assistant. I answer from the sample data on this page.", 'bot');
+
+  // ---------- init ----------
+  // seed feed
+  for (let i = 0; i < 12; i++) addFeed();
+  renderKpis(true);
+  renderTickets();
+  renderRoster();
+  renderRest();
+  renderCharts();
+  renderCsatRing();
+  renderInsights();
+  renderGoals();
+  renderLeaderboard();
+
+  renderBanner();
+  renderNotifs();
+  renderCalendar();
+  renderWeather();
+
+  setInterval(simulate, 6000);
+  // keep the open-ticket counter in sync on the same cadence
+  // (simulate handles all panels)
+})();
+</script>
+</body>
+</html>

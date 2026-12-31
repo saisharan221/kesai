@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support dashboard</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --inset: #1c222b;
+    --line: #2a313c;
+    --text: #e6edf3;
+    --muted: #9ba6b5;
+    --accent: #6ea8fe;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --r-panel: 10px;
+    --r-ctl: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px; line-height: 1.45;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh;
+  }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .page { max-width: 1360px; margin: 0 auto; padding: 20px 24px 40px; }
+
+  /* top bar */
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .topbar h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .topbar p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    height: 36px; padding: 0 14px; border-radius: var(--r-ctl);
+    border: 1px solid var(--line); background: var(--inset);
+    font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { border-color: #3d4655; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.small { height: 28px; padding: 0 12px; font-size: 12px; }
+
+  /* panels */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 16px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .panel-head h2 { font-size: 15px; font-weight: 600; }
+  .panel-head small { color: var(--muted); font-size: 12px; }
+  .filter { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  select {
+    font: inherit; font-size: 13px; color: var(--text); background: var(--inset);
+    border: 1px solid var(--line); border-radius: var(--r-ctl); height: 32px; padding: 0 8px;
+  }
+  .sub-head { font-size: 12px; color: var(--muted); margin: 14px 0 8px; font-weight: 500; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .s-4 { grid-column: span 4; }
+  .s-5 { grid-column: span 5; }
+  .s-7 { grid-column: span 7; }
+  .s-8 { grid-column: span 8; }
+  .s-12 { grid-column: span 12; }
+  @media (max-width: 1100px) {
+    .s-4 { grid-column: span 6; }
+    .s-4.wide-tablet { grid-column: span 12; }
+    .s-5, .s-7, .s-8 { grid-column: span 12; }
+  }
+
+  /* KPI strip: one panel, cells divided by rules */
+  .kpis { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); padding: 0; overflow: hidden; margin-bottom: 16px; }
+  .kpi { padding: 16px 18px; border-left: 1px solid var(--line); min-width: 0; }
+  .kpi:first-child { border-left: 0; }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .value { font-size: 28px; font-weight: 600; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi.hero .value { font-size: 44px; }
+  .kpi .value small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .kpi .value.warn { color: var(--warn); }
+  .kpi .value.bad { color: var(--bad); }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi { border-left: 0; border-top: 1px solid var(--line); }
+    .kpi:nth-child(-n+2) { border-top: 0; }
+    .kpi:nth-child(even) { border-left: 1px solid var(--line); }
+    .kpi:last-child:nth-child(odd) { grid-column: span 2; }
+  }
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-weight: 500; font-size: 12px; color: var(--muted);
+    padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--inset); }
+  .table-scroll { overflow-x: auto; }
+  .queue-scroll { max-height: 470px; overflow: auto; }
+  thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .id { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .subj { font-weight: 500; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-urgent { color: var(--bad); font-weight: 600; }
+  .p-high { color: var(--warn); }
+  .p-low { color: var(--muted); }
+  .st-pending { color: var(--warn); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sla { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sla-track { width: 72px; height: 6px; border-radius: 6px; background: var(--inset); overflow: hidden; flex-shrink: 0; }
+  .sla-track span { display: block; height: 100%; border-radius: 6px; transition: width .6s ease; }
+  .who { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .initials {
+    display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--inset); border: 1px solid var(--line); font-size: 11px; font-weight: 600; flex-shrink: 0;
+  }
+
+  /* roster */
+  .summary-line { font-size: 13px; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .summary-line b { color: var(--text); font-weight: 600; }
+  .roster { max-height: 420px; overflow-y: auto; }
+  .person { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .person:first-child { border-top: 0; }
+  .person .initials { width: 28px; height: 28px; }
+  .person b { font-size: 13px; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .meter { height: 4px; background: var(--inset); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .meter span { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width .6s ease; }
+  .presence { font-size: 12px; text-align: right; white-space: nowrap; }
+  .presence small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .p-online { color: var(--ok); }
+  .p-handling { color: var(--text); }
+  .p-break, .p-off { color: var(--muted); }
+
+  /* bars (volume, categories, csat) */
+  .bars { display: flex; flex-direction: column; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 12px; align-items: center; font-size: 13px; }
+  .bar-row .track { height: 8px; border-radius: 8px; background: var(--inset); overflow: hidden; }
+  .bar-row .track span { display: block; height: 100%; border-radius: 8px; background: var(--c, var(--accent)); transition: width .6s ease; }
+  .bar-row .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar-row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* charts */
+  .chart { display: block; width: 100%; }
+  .chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 12px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--c); }
+  .legend i.dashed { border-top-style: dashed; }
+  .spark { display: block; width: 100%; height: 56px; margin-top: 6px; }
+
+  /* csat */
+  .csat-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 12px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+  .csat-row .track { height: 8px; border-radius: 8px; background: var(--inset); overflow: hidden; }
+  .csat-row .track span { display: block; height: 100%; border-radius: 8px; background: var(--accent); transition: width .6s ease; }
+  .csat-row em { font-style: normal; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .csat-big { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .csat-big b { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* lists: notifications, activity */
+  .list { list-style: none; max-height: 320px; overflow-y: auto; }
+  .list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .list li:first-child { border-top: 0; }
+  .list time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 1px; }
+  .notif { cursor: pointer; border-radius: 8px; margin: 0 -8px; padding-left: 8px !important; padding-right: 8px !important; }
+  .notif:hover { background: var(--inset); }
+  .notif.read { color: var(--muted); }
+  .notif.unread { font-weight: 500; }
+  .notif-empty { color: var(--muted); border: 0 !important; }
+  .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count b { color: var(--text); font-weight: 600; }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 50; pointer-events: none;
+    transform: translate(-50%, 12px); opacity: 0; transition: opacity .2s ease, transform .2s ease;
+    padding: 10px 16px; border-radius: var(--r-ctl); font-size: 13px;
+    background: var(--inset); border: 1px solid var(--line); color: var(--text);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .footnote { margin-top: 20px; font-size: 12px; color: var(--muted); }
+
+  /* phone */
+  @media (max-width: 640px) {
+    .page { padding: 14px 12px 32px; }
+    .topbar h1 { font-size: 18px; }
+    .actions { width: 100%; }
+    .actions .btn { flex: 1 1 auto; }
+    .grid { gap: 12px; }
+    .s-4, .s-4.wide-tablet, .s-5, .s-7, .s-8 { grid-column: span 12; }
+    .panel { padding: 14px; }
+    .kpi { padding: 14px; }
+    .kpi .value { font-size: 24px; }
+    .kpi.hero .value { font-size: 36px; }
+    .col-status, .col-age { display: none; }
+    .col-id, .col-assignee, .col-prio { display: none; }
+    .subj { max-width: 220px; }
+    td { padding: 12px 8px; }
+    th { padding: 8px 8px; }
+    .sla-track { width: 44px; }
+    .bar-row { grid-template-columns: 84px minmax(0, 1fr) 36px; }
+    .list time { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div>
+      <h1>Support dashboard</h1>
+      <p id="subtitle">Sample data, refreshes every 6 seconds</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="act-new" type="button">New ticket</button>
+      <button class="btn" id="act-export" type="button">Export CSV</button>
+      <button class="btn" id="act-escalate" type="button">Escalate top ticket</button>
+      <button class="btn" id="act-broadcast" type="button">Team broadcast</button>
+    </div>
+  </header>
+
+  <!-- Headline numbers: the first one is the one to act on -->
+  <section class="panel kpis" aria-label="Headline numbers">
+    <div class="kpi hero">
+      <div class="label">Nearing SLA</div>
+      <div class="value warn" id="kpi-near">0</div>
+      <div class="sub">tickets with under 25% of SLA time left</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Open tickets</div>
+      <div class="value" id="kpi-open">0</div>
+      <div class="sub" id="kpi-open-d">&nbsp;</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Avg first response</div>
+      <div class="value" id="kpi-resp">0<small>min</small></div>
+      <div class="sub">Target 15 min</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Satisfaction (CSAT)</div>
+      <div class="value" id="kpi-csat">0%</div>
+      <div class="sub" id="kpi-csat-n">&nbsp;</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Resolved today</div>
+      <div class="value" id="kpi-solved">0</div>
+      <div class="sub" id="kpi-sla">&nbsp;</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Queue and shift -->
+    <section class="panel s-8" aria-labelledby="h-queue">
+      <div class="panel-head">
+        <h2 id="h-queue">Ticket queue</h2>
+        <div class="filter">
+          <label class="small muted" for="queue-filter">Show</label>
+          <select id="queue-filter">
+            <option value="all">All open</option>
+            <option value="urgent">Urgent and high</option>
+            <option value="pending">Pending only</option>
+          </select>
+        </div>
+        <small id="queue-count" style="width:100%"></small>
+      </div>
+      <div class="table-scroll queue-scroll">
+        <table class="queue">
+          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Open tickets, most urgent first</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-id">ID</th>
+              <th scope="col">Subject</th>
+              <th scope="col" class="col-prio">Priority</th>
+              <th scope="col" class="col-status">Status</th>
+              <th scope="col" class="col-assignee">Assignee</th>
+              <th scope="col">SLA left</th>
+              <th scope="col" class="col-age num">Age</th>
+            </tr>
+          </thead>
+          <tbody id="tickets"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel s-4" aria-labelledby="h-shift">
+      <div class="panel-head">
+        <h2 id="h-shift">On shift</h2>
+        <small id="shift-label">Morning shift</small>
+      </div>
+      <div class="summary-line" id="shift-sum"></div>
+      <div class="roster" id="roster"></div>
+    </section>
+
+    <!-- Response time and volume -->
+    <section class="panel s-7" aria-labelledby="h-resp">
+      <div class="panel-head">
+        <h2 id="h-resp">Response time, last 24 hours</h2>
+        <small>minutes</small>
+      </div>
+      <svg class="chart" id="resp-chart" height="220" role="img" aria-label="Line chart of average first response and resolution time over 24 hours against the 15 minute target"></svg>
+      <div class="legend">
+        <span style="--c: var(--accent)"><i></i>First response</span>
+        <span style="--c: var(--muted)"><i></i>Resolution</span>
+        <span style="--c: var(--warn)"><i class="dashed"></i>SLA target, 15 min</span>
+      </div>
+    </section>
+
+    <section class="panel s-4 wide-tablet" aria-labelledby="h-volume">
+      <div class="panel-head">
+        <h2 id="h-volume">Volume</h2>
+        <small>open tickets</small>
+      </div>
+      <h3 class="sub-head" style="margin-top:0">By channel</h3>
+      <div class="bars" id="channels"></div>
+      <h3 class="sub-head">By priority</h3>
+      <div class="bars" id="priorities"></div>
+      <h3 class="sub-head">Top categories this week</h3>
+      <div class="bars" id="categories"></div>
+    </section>
+
+    <!-- Alerts, activity, satisfaction -->
+    <section class="panel s-4" aria-labelledby="h-notif">
+      <div class="panel-head">
+        <h2 id="h-notif">Notifications</h2>
+        <button class="btn small" id="notif-readall" type="button">Mark all read</button>
+      </div>
+      <div class="count" style="margin-bottom:4px"><b id="notif-count">0</b> unread</div>
+      <ul class="list" id="notif-list"></ul>
+    </section>
+
+    <section class="panel s-4" aria-labelledby="h-feed">
+      <div class="panel-head">
+        <h2 id="h-feed">Activity</h2>
+        <small>latest first</small>
+      </div>
+      <ul class="list" id="feed"></ul>
+    </section>
+
+    <section class="panel s-4 wide-tablet" aria-labelledby="h-csat">
+      <div class="panel-head">
+        <h2 id="h-csat">Satisfaction</h2>
+        <small>last 7 days</small>
+      </div>
+      <div class="csat-big"><b id="csat-big">0%</b><span class="muted small" id="csat-big-n"></span></div>
+      <div id="csat-breakdown"></div>
+      <h3 class="sub-head">Trend</h3>
+      <svg class="spark" id="csat-chart" role="img" aria-label="Satisfaction trend, recent readings"></svg>
+    </section>
+  </div>
+
+  <p class="footnote">Sample data. Nothing here is sent to customers or agents.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randInt = (a, b) => Math.floor(rand(a, b + 1));
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const initials = (name) => name.split(' ').map(s => s[0]).join('');
+  const firstName = (name) => name.split(' ')[0];
+  const fmtAge = (m) => m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm';
+  const SLA_TARGET = 15;
+
+  // ---------- sample data ----------
+  const AGENTS = [
+    { name: 'Maya Chen',       role: 'Tier 2, Billing',     status: 'online', load: 4, cap: 6, csat: 96, resolved: 34 },
+    { name: 'Diego Ramirez',   role: 'Tier 1, Chat',        status: 'busy',   load: 6, cap: 6, csat: 92, resolved: 29 },
+    { name: 'Priya Natarajan', role: 'Tier 3, Engineering', status: 'online', load: 2, cap: 4, csat: 98, resolved: 22 },
+    { name: 'Tomasz Nowak',    role: 'Tier 1, Email',       status: 'busy',   load: 5, cap: 6, csat: 89, resolved: 27 },
+    { name: 'Aisha Bello',     role: 'Tier 2, Technical',   status: 'break',  load: 0, cap: 5, csat: 94, resolved: 18 },
+    { name: 'Lucas Moreau',    role: 'Tier 1, Phone',       status: 'online', load: 3, cap: 5, csat: 91, resolved: 21 },
+    { name: 'Hana Kobayashi',  role: 'Team lead',            status: 'online', load: 1, cap: 3, csat: 97, resolved: 15 },
+    { name: 'Owen Reilly',     role: 'Tier 1, Chat',        status: 'off',    load: 0, cap: 6, csat: 90, resolved: 12 },
+  ];
+  const SUBJECTS = [
+    'Cannot log in after password reset', 'Invoice shows duplicate charge', 'API returning 503 on /v2/orders',
+    'Refund not received after 10 days', 'Feature request: bulk export', 'Webhook signature mismatch',
+    'SSO setup failing for Okta', 'Account locked after 3 attempts', 'Data missing in weekly report',
+    'Need to change billing address', 'Mobile app crashes on launch', 'Two-factor codes not arriving',
+    'Slow dashboard load times', 'Cancel subscription request', 'Import CSV stuck at 60%'
+  ];
+  const CUSTOMERS = ['Northwind Labs', 'Ferngate Dental', 'Blue Harbor', 'Kestrel Health', 'Orbit Retail', 'Lumen Media', 'Atlas Freight', 'Pioneer Edu'];
+  const CHANNELS = [
+    { name: 'Email', v: 38 }, { name: 'Chat', v: 27 }, { name: 'Phone', v: 14 }, { name: 'Social', v: 11 }, { name: 'Web form', v: 10 }
+  ];
+  const PRIORITIES = [
+    { name: 'Urgent', v: 8, c: 'var(--bad)' }, { name: 'High', v: 22, c: 'var(--warn)' },
+    { name: 'Normal', v: 41 }, { name: 'Low', v: 29, c: 'var(--muted)' }
+  ];
+  const CATEGORIES = [
+    { name: 'Login & access', v: 82 }, { name: 'Billing', v: 67 }, { name: 'API / integrations', v: 54 },
+    { name: 'Bugs', v: 43 }, { name: 'Feature requests', v: 21 }
+  ];
+  const FEED_TEMPLATES = [
+    (a, t) => `${a} resolved #${t}`,
+    (a, t) => `${a} picked up #${t}`,
+    (a, t) => `New ticket #${t} from customer`,
+    (a, t) => `${a} received a 5-star rating on #${t}`,
+    (a, t) => `SLA warning on #${t}`,
+    (a, t) => `${a} escalated #${t} to Engineering`,
+    (a, t) => `${a} started a break`,
+    (a, t) => `${a} came back online`,
+  ];
+  const NOTIF_TEMPLATES = [
+    t => `SLA breach risk on #${t}`,
+    t => `Customer replied to #${t}`,
+    t => `#${t} was reopened by the customer`,
+    () => `Weekly report is ready to review`,
+    () => `Macro “Password reset v2” was updated`,
+    () => `Hana Kobayashi requested a handover`,
+  ];
+
+  const PRESENCE = {
+    online: ['p-online', 'Online'], busy: ['p-handling', 'Handling'],
+    break: ['p-break', 'On break'], off: ['p-off', 'Off shift'],
+  };
+  const PRESENCE_RANK = { busy: 0, online: 1, break: 2, off: 3 };
+  const PRIORITY_RANK = { Urgent: 0, High: 1, Normal: 2, Low: 3 };
+  const PRIORITY_CLASS = { Urgent: 'p-urgent', High: 'p-high', Normal: '', Low: 'p-low' };
+
+  // ---------- state ----------
+  let nextId = 4814;
+  const state = {
+    open: 47, openAtLoad: 47,
+    openHist: [], respHist: [], resHist: [], solvedHist: [], csatHist: [],
+    resp: 11.4, solved: 186, withinSla: 88, csat: 93.2, csatN: 412,
+    tickets: [], notifs: [], notifSeq: 0,
+  };
+
+  function makeTicket() {
+    const agent = pick(AGENTS.filter(a => a.status !== 'off'));
+    return {
+      id: nextId++,
+      subject: pick(SUBJECTS),
+      customer: pick(CUSTOMERS),
+      priority: pick(['Urgent', 'High', 'High', 'Normal', 'Normal', 'Normal', 'Low', 'Low']),
+      status: pick(['Open', 'Open', 'Open', 'Pending', 'Pending']),
+      assignee: agent,
+      age: randInt(2, 340),
+      sla: randInt(5, 100),
+    };
+  }
+  function sortTickets() {
+    // most urgent first: least SLA time left, then higher priority
+    state.tickets.sort((a, b) => a.sla - b.sla || PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
+  }
+  state.tickets = Array.from({ length: 14 }, () => makeTicket());
+  sortTickets();
+
+  for (let i = 0; i < 24; i++) {
+    state.openHist.push(rand(35, 60));
+    state.respHist.push(rand(8, 16));
+    state.resHist.push(rand(40, 70));
+    state.solvedHist.push(rand(4, 14));
+    state.csatHist.push(rand(88, 97));
+  }
+
+  // ---------- render: tickets ----------
+  function slaColor(s) { return s < 15 ? 'var(--bad)' : s < 35 ? 'var(--warn)' : 'var(--accent)'; }
+  function visibleTickets() {
+    const f = $('queue-filter').value;
+    return state.tickets.filter(t =>
+      f === 'urgent' ? (t.priority === 'Urgent' || t.priority === 'High')
+      : f === 'pending' ? t.status === 'Pending' : true);
+  }
+  function renderTickets() {
+    const shown = visibleTickets();
+    $('tickets').innerHTML = shown.map(t => {
+      const sc = t.status === 'Pending' ? 'st-pending' : '';
+      const pct = Math.round(t.sla);
+      return `<tr>
+        <td class="id col-id">#${t.id}</td>
+        <td><div class="subj" title="${esc(t.subject)}">${esc(t.subject)}</div><div class="muted small">${esc(t.customer)}</div></td>
+        <td class="col-prio ${PRIORITY_CLASS[t.priority]}">${t.priority}</td>
+        <td class="col-status ${sc}">${t.status}</td>
+        <td class="col-assignee"><span class="who"><span class="initials">${initials(t.assignee.name)}</span><span class="name">${esc(firstName(t.assignee.name))}</span></span></td>
+        <td><div class="sla"><span class="sla-track"><span style="width:${pct}%;background:${slaColor(pct)}"></span></span>${pct}%</div></td>
+        <td class="col-age num muted">${fmtAge(t.age)}</td>
+      </tr>`;
+    }).join('');
+    $('queue-count').textContent = `${shown.length} of ${state.tickets.length} tickets, sorted by SLA time left`;
+  }
+
+  // ---------- render: roster ----------
+  function renderRoster() {
+    const list = [...AGENTS].sort((a, b) => PRESENCE_RANK[a.status] - PRESENCE_RANK[b.status]);
+    $('roster').innerHTML = list.map(a => {
+      const [pc, pl] = PRESENCE[a.status];
+      const pct = Math.round(a.load / a.cap * 100);
+      return `<div class="person">
+        <span class="initials">${initials(a.name)}</span>
+        <div style="min-width:0">
+          <b>${esc(a.name)}</b>
+          <small>${esc(a.role)}, CSAT ${a.csat}%</small>
+          <div class="meter" aria-hidden="true"><span style="width:${pct}%"></span></div>
+        </div>
+        <div class="presence ${pc}">${pl}<small>${a.load} of ${a.cap} open</small></div>
+      </div>`;
+    }).join('');
+    const on = AGENTS.filter(a => a.status !== 'off').length;
+    const busy = AGENTS.filter(a => a.status === 'busy').length;
+    const brk = AGENTS.filter(a => a.status === 'break').length;
+    $('shift-sum').innerHTML = `<b>${on}</b> on duty, <b>${busy}</b> handling, <b>${brk}</b> on break`;
+  }
+
+  // ---------- render: volume & categories ----------
+  function renderBars(id, items, max, color) {
+    $(id).innerHTML = items.map(it => {
+      const pct = Math.round(it.v / max * 100);
+      return `<div class="bar-row">
+        <span class="name" title="${esc(it.name)}">${esc(it.name)}</span>
+        <div class="track"><span style="width:${pct}%;${it.c ? `--c:${it.c}` : ''}"></span></div>
+        <span class="n">${it.v}</span>
+      </div>`;
+    }).join('');
+  }
+  function renderVolume() {
+    const chTotal = CHANNELS.reduce((s, c) => s + c.v, 0);
+    renderBars('channels', CHANNELS, chTotal);
+    const prTotal = PRIORITIES.reduce((s, c) => s + c.v, 0);
+    renderBars('priorities', PRIORITIES, prTotal);
+    const cats = [...CATEGORIES].sort((a, b) => b.v - a.v);
+    renderBars('categories', cats, cats[0].v);
+  }
+
+  // ---------- render: KPIs ----------
+  function renderKpis() {
+    const nearing = state.tickets.filter(t => t.sla < 25).length;
+    $('kpi-near').textContent = nearing;
+    $('kpi-open').textContent = state.open;
+    const d = state.open - state.openAtLoad;
+    $('kpi-open-d').textContent = `${d >= 0 ? '+' : ''}${d} since page load`;
+    $('kpi-resp').innerHTML = `${state.resp.toFixed(1)}<small>min</small>`;
+    $('kpi-csat').textContent = `${state.csat.toFixed(1)}%`;
+    $('kpi-csat-n').textContent = `${state.csatN} surveys`;
+    $('kpi-solved').textContent = state.solved;
+    $('kpi-sla').textContent = `${state.withinSla}% within SLA`;
+  }
+
+  // ---------- charts ----------
+  function lineChart(svg, series, o) {
+    const W = Math.max(280, svg.clientWidth || 600), H = o.h;
+    const pl = 36, pr = 8, pt = 8, pb = 24;
+    const yMin = o.yMin ?? 0, yMax = o.yMax;
+    const n = series[0].data.length;
+    const x = (i) => pl + i / (n - 1) * (W - pl - pr);
+    const y = (v) => pt + (1 - (v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = yMin + (yMax - yMin) * i / 4, yy = y(v);
+      out += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" style="stroke:var(--line)"/>`;
+      if (o.axis !== false) out += `<text x="${pl - 6}" y="${yy + 4}" text-anchor="end">${Math.round(v)}</text>`;
+    }
+    (o.labels || []).forEach((l, i) => {
+      if (l) out += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${l}</text>`;
+    });
+    if (o.target != null) {
+      out += `<line x1="${pl}" x2="${W - pr}" y1="${y(o.target)}" y2="${y(o.target)}" style="stroke:var(--warn)" stroke-dasharray="4 4"/>`;
+    }
+    series.forEach(s => {
+      const d = s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+      out += `<path d="${d}" fill="none" style="stroke:${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    svg.innerHTML = out;
+  }
+  function renderCharts() {
+    const now = new Date();
+    const labels = state.respHist.map((_, i) => {
+      const hr = (now.getHours() - 23 + i + 48) % 24;
+      return i % 4 === 0 ? pad(hr) + ':00' : '';
+    });
+    lineChart($('resp-chart'), [
+      { data: state.resHist, color: 'var(--muted)' },
+      { data: state.respHist, color: 'var(--accent)' },
+    ], { h: innerWidth > 1100 ? 400 : 240, yMax: 70, labels, target: SLA_TARGET });
+
+    lineChart($('csat-chart'), [{ data: state.csatHist, color: 'var(--accent)' }], {
+      h: 56, yMin: 80, yMax: 100, axis: false
+    });
+  }
+
+  // ---------- render: satisfaction ----------
+  function renderCsat() {
+    $('csat-big').textContent = `${state.csat.toFixed(1)}%`;
+    $('csat-big-n').textContent = `from ${state.csatN} surveys`;
+    const rows = [
+      { label: '5 stars', v: 58 }, { label: '4 stars', v: 24 }, { label: '3 stars', v: 9 },
+      { label: '2 stars', v: 5 }, { label: '1 star', v: 4 },
+    ];
+    $('csat-breakdown').innerHTML = rows.map(r => `
+      <div class="csat-row">
+        <span>${r.label}</span>
+        <div class="track"><span style="width:${r.v}%"></span></div>
+        <em>${r.v}%</em>
+      </div>`).join('');
+  }
+
+  // ---------- notifications & activity ----------
+  function addNotif(unread = true) {
+    const now = new Date();
+    state.notifs.unshift({
+      id: state.notifSeq++,
+      text: pick(NOTIF_TEMPLATES)(randInt(4700, nextId)),
+      time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+      read: !unread,
+    });
+    if (state.notifs.length > 20) state.notifs.pop();
+  }
+  function renderNotifs() {
+    const unread = state.notifs.filter(n => !n.read).length;
+    $('notif-count').textContent = unread;
+    $('notif-list').innerHTML = state.notifs.length
+      ? state.notifs.map(n => `<li class="notif ${n.read ? 'read' : 'unread'}" role="button" tabindex="0" data-id="${n.id}">
+          <span>${n.text}</span><time>${n.time}</time>
+        </li>`).join('')
+      : '<li class="notif-empty">You are all caught up</li>';
+  }
+  function addFeed() {
+    const a = pick(AGENTS).name;
+    const t = randInt(4700, nextId);
+    const text = pick(FEED_TEMPLATES)(esc(a), t);
+    const now = new Date();
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${text}</span><time>${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}</time>`;
+    const feed = $('feed');
+    feed.prepend(li);
+    while (feed.children.length > 40) feed.lastElementChild.remove();
+  }
+
+  // ---------- simulation (sample data drifts every 6 seconds) ----------
+  function simulate() {
+    state.open = Math.max(20, Math.min(90, state.open + randInt(-3, 3)));
+    state.openHist.push(state.open); state.openHist.shift();
+    state.resp = Math.max(4, Math.min(30, state.resp + rand(-0.8, 0.8)));
+    state.respHist.push(state.resp); state.respHist.shift();
+    state.resHist.push(state.resp * rand(3.8, 4.6)); state.resHist.shift();
+    state.solved += randInt(0, 2);
+    state.solvedHist.push(randInt(4, 14)); state.solvedHist.shift();
+    state.withinSla = Math.max(80, Math.min(95, state.withinSla + randInt(-1, 1)));
+    state.csat = Math.max(80, Math.min(99.5, state.csat + rand(-0.4, 0.4)));
+    state.csatHist.push(state.csat); state.csatHist.shift();
+    state.csatN += randInt(0, 3);
+
+    state.tickets.forEach(t => { t.age += 1; t.sla = Math.max(0, t.sla - rand(0, 1.2)); });
+    if (Math.random() < 0.5) {
+      state.tickets.unshift(makeTicket());
+      if (state.tickets.length > 18) state.tickets.pop();
+    }
+    if (Math.random() < 0.3 && state.tickets.length > 8) {
+      state.tickets.splice(randInt(0, state.tickets.length - 1), 1);
+    }
+    sortTickets();
+
+    AGENTS.forEach(a => {
+      if (a.status === 'off') return;
+      a.load = Math.max(0, Math.min(a.cap, a.load + randInt(-1, 1)));
+      if (Math.random() < 0.08) a.status = pick(['online', 'busy', 'busy', 'break']);
+      if (a.status !== 'break') a.status = a.load >= a.cap ? 'busy' : 'online';
+      if (Math.random() < 0.6) a.resolved += randInt(0, 1);
+    });
+
+    CHANNELS.forEach(c => c.v = Math.max(4, c.v + randInt(-2, 2)));
+    PRIORITIES.forEach(p => p.v = Math.max(3, p.v + randInt(-2, 2)));
+
+    renderAll();
+    addFeed();
+    if (Math.random() < 0.5) addNotif();
+    renderNotifs();
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderTickets();
+    renderRoster();
+    renderVolume();
+    renderCharts();
+    renderCsat();
+  }
+
+  // ---------- toast ----------
+  let toastTimer;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // ---------- actions ----------
+  $('queue-filter').addEventListener('change', renderTickets);
+  $('act-new').addEventListener('click', () => {
+    state.tickets.unshift(makeTicket());
+    state.open += 1;
+    sortTickets();
+    renderAll();
+    toast('New ticket created');
+  });
+  $('act-export').addEventListener('click', () => {
+    const rows = [['ID', 'Subject', 'Customer', 'Priority', 'Status', 'Assignee', 'SLA %', 'Age (min)']]
+      .concat(state.tickets.map(t => [t.id, t.subject, t.customer, t.priority, t.status, t.assignee.name, Math.round(t.sla), t.age]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'tickets.csv'; a.click();
+    URL.revokeObjectURL(url);
+    toast(`Exported ${state.tickets.length} tickets`);
+  });
+  $('act-escalate').addEventListener('click', () => {
+    const t = state.tickets[0];
+    if (!t) return toast('No tickets to escalate');
+    t.priority = 'Urgent';
+    renderTickets();
+    toast(`#${t.id} escalated to Urgent`);
+  });
+  $('act-broadcast').addEventListener('click', () => {
+    toast(`Broadcast sent to ${AGENTS.filter(a => a.status !== 'off').length} agents`);
+  });
+
+  function markRead(li) {
+    const n = state.notifs.find(x => x.id === Number(li.dataset.id));
+    if (n && !n.read) { n.read = true; renderNotifs(); }
+  }
+  $('notif-list').addEventListener('click', (e) => {
+    const li = e.target.closest('.notif');
+    if (li) markRead(li);
+  });
+  $('notif-list').addEventListener('keydown', (e) => {
+    const li = e.target.closest('.notif');
+    if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); markRead(li); }
+  });
+  $('notif-readall').addEventListener('click', () => {
+    state.notifs.forEach(n => { n.read = true; });
+    renderNotifs();
+  });
+
+  let resizeTimer;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCharts, 120);
+  });
+
+  // ---------- init ----------
+  for (let i = 0; i < 4; i++) addNotif(i < 3);
+  renderNotifs();
+  for (let i = 0; i < 12; i++) addFeed();
+  renderAll();
+  setInterval(simulate, 6000);
+})();
+</script>
+</body>
+</html>

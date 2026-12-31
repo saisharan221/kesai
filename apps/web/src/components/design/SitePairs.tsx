@@ -1,4 +1,4 @@
-// The proof: each site before and after Kesai, the same width, side by side on a band in the
+// The proof: each vibe-coded page before and after Kesai, the same width, side by side on a band in the
 // redesigned page's own colour. Where the browser can, both pages scroll in step with this one.
 // Nothing is drawn over the pictures.
 import type { CSSProperties } from "react";
@@ -8,7 +8,7 @@ const failed = (n: number) => `${n} ${n === 1 ? "check" : "checks"} failed`;
 
 function Page({ site, arm, eager }: { site: DemoSite; arm: "before" | "after"; eager: boolean }) {
   const shot = siteShots(site.id, arm);
-  const label = arm === "before" ? "Before" : "After Kesai";
+  const label = arm === "before" ? "Vibe coded" : "After Kesai";
   return (
     <figure className="min-w-0">
       <figcaption className="mb-3 flex flex-col gap-x-3 text-base sm:flex-row sm:text-lg">
@@ -61,7 +61,9 @@ export function SitePairs() {
               >
                 {site.kind}
               </h2>
-              <p className="mt-3">From a free template, {site.template}.</p>
+              <p className="mt-3 max-w-xl">
+                <strong className="font-semibold">We asked for:</strong> <q>{site.prompt}</q>
+              </p>
             </div>
             <div className="max-w-xl space-y-3">
               <p>

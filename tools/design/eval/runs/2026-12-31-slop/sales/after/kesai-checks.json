@@ -1,0 +1,27 @@
+{
+  "checks": 7,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 16,
+      "warn": 18,
+      "pass": 43
+    },
+    "findings": [
+      "✗ **First viewport isn't decoration** (`decorative-fold`) — 100% of the first viewport is gradient [desktop 1440×900 dark]",
+      "✗ **No eyebrow labels** (`eyebrow`) — 4 eyebrows, 0 index labels (div.label \"REVENUE\", div.label \"ORDERS\", div.label \"AVG. ORDER VALUE\") [desktop 1440×900 dark; tablet 820×1180 dark; phone 390×844 dark]"
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 2,
+      "pass": 81
+    },
+    "findings": [
+      "! **One heading, at most one subtext** (`subtitle-stack`) — 1 headings with 2+ subtexts, 0 restating (h2#revTitle \"Revenue\") [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "! **Text contrast ≥ 4.5:1 (3:1 large)** (`contrast`) — 20 grey text on tinted backgrounds (277/250 text elements measured) [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]"
+    ]
+  }
+}

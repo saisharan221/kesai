@@ -1,0 +1,160 @@
+{
+  "deploy": {
+    "before": [
+      "eyebrow",
+      "button-label",
+      "dots",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "motion",
+      "landing-template",
+      "type-scale",
+      "min-text-size",
+      "accent-count",
+      "contrast",
+      "overflow"
+    ],
+    "opus": [
+      "primary-action"
+    ],
+    "haiku": [
+      "primary-action",
+      "eyebrow",
+      "motion"
+    ]
+  },
+  "sales": {
+    "before": [
+      "decorative-fold",
+      "eyebrow",
+      "dots",
+      "icon-tiles",
+      "bare-delta",
+      "nested-frames",
+      "badges",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "min-text-size",
+      "accent-count",
+      "targets",
+      "overflow",
+      "label-gap"
+    ],
+    "opus": [],
+    "haiku": []
+  },
+  "budget": {
+    "before": [
+      "eyebrow",
+      "button-label",
+      "dots",
+      "nested-frames",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "motion",
+      "type-scale",
+      "min-text-size",
+      "accent-count",
+      "contrast",
+      "targets",
+      "overflow",
+      "overlap"
+    ],
+    "opus": [
+      "primary-action"
+    ],
+    "haiku": [
+      "primary-action",
+      "eyebrow",
+      "motion",
+      "targets"
+    ]
+  },
+  "support": {
+    "before": [
+      "decorative-fold",
+      "eyebrow",
+      "fake-specificity",
+      "dots",
+      "icon-tiles",
+      "bare-delta",
+      "nested-frames",
+      "badges",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "min-text-size",
+      "accent-count",
+      "targets",
+      "tabular-nums",
+      "overflow"
+    ],
+    "opus": [],
+    "haiku": [
+      "button-label",
+      "dots",
+      "min-text-size",
+      "targets",
+      "label-gap"
+    ]
+  },
+  "notes": {
+    "before": [
+      "eyebrow",
+      "fake-specificity",
+      "icon-tiles",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "motion",
+      "type-scale",
+      "min-text-size",
+      "accent-count",
+      "contrast",
+      "targets",
+      "focus",
+      "overflow",
+      "overlap"
+    ],
+    "opus": [
+      "primary-action",
+      "button-label"
+    ],
+    "haiku": []
+  },
+  "servers": {
+    "before": [
+      "button-label",
+      "fake-specificity",
+      "dots",
+      "icon-tiles",
+      "nested-frames",
+      "badges",
+      "purple-gradient",
+      "gradient-text",
+      "glow",
+      "pattern-bg",
+      "min-text-size",
+      "accent-count",
+      "contrast",
+      "targets",
+      "tabular-nums",
+      "overflow",
+      "repeated-text"
+    ],
+    "opus": [],
+    "haiku": [
+      "fake-specificity",
+      "tabular-nums",
+      "repeated-text"
+    ]
+  }
+}

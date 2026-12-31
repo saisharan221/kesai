@@ -1,0 +1,25 @@
+{
+  "checks": 6,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 17,
+      "warn": 16,
+      "pass": 44
+    },
+    "findings": [
+      "✗ **First viewport isn't decoration** (`decorative-fold`) — 100% of the first viewport is gradient [desktop 1440×900 dark]",
+      "✗ **No eyebrow labels** (`eyebrow`) — 6 eyebrows, 0 index labels (div.card-title \"OPEN TICKETS LIVE\", span.tag \"LIVE\", div.card-title \"AVG FIRST RESPONSE SLA 15M\") [desktop 1440×900 dark; tablet 820×1180 dark; phone 390×844 dark]",
+      "✗ **No placeholder or invented proof** (`fake-specificity`) — placeholder content: acme [desktop 1440×900 dark; tablet 820×1180 dark; phone 390×844 dark]"
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 82
+    },
+    "findings": []
+  }
+}

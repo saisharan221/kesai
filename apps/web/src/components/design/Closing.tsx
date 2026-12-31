@@ -4,12 +4,12 @@ import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { DOGFOOD } from "../../content/design-bench.ts";
-import { SITES, SITES_DATE, SITES_RUN } from "../../content/design-sites.ts";
+import { RESCORED, SITES, SITES_DATE, SITES_RUN } from "../../content/design-sites.ts";
 import { site } from "../../lib/site.ts";
 import { HeroAgent } from "../landing/HeroAgent.tsx";
 import { useCopied } from "../landing/mcp-ui.ts";
 
-const ASK = "Redesign this page with Kesai. Keep the facts.";
+const ASK = "This page looks vibe coded. Redesign it with Kesai.";
 
 function More({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -42,20 +42,30 @@ export function HowItWorked() {
       <div className="border-b border-line">
         <More title={`The ${SITES.length} redesigns`}>
           <p>
-            Each site began as a free, open-source template, filled in for a business we made up. On{" "}
-            {SITES_DATE}, Claude Opus 5.6 with only the Kesai MCP got one prompt per site: redesign
-            it, keep the facts. We published what came back.
+            On {SITES_DATE}, Claude Haiku 5.5 built each page from four lazy prompts: what it is,{" "}
+            <q>make it pop more!!</q>, more widgets, more emoji. We asked for this look on purpose.
+            The products and their numbers are made up.
           </p>
           <p className="mt-3">
-            The failed counts are Kesai's own, from the agent's first check and its last. Agents can
-            declare an exception with a reason, and some did. We didn't run the same prompts without
-            Kesai, so this shows what it does, not how much of it is the model.
+            Then Claude Opus 5.6, with only the Kesai MCP, got one prompt per page: redesign it. We
+            published what came back.
+          </p>
+          <p className="mt-3">
+            The counts above are Kesai's own, from the agent's first check and its last. Agents can
+            declare an exception with a reason, and some did.
+          </p>
+          <p className="mt-3">
+            Opus is a stronger model than Haiku, so we gave Haiku the same prompt and Kesai too.
+            Then we scored every page the same way, with no exceptions. The slop failed{" "}
+            {RESCORED.before.join(" to ")} checks a page, Opus's redesigns{" "}
+            {RESCORED.opus.join(" to ")} and Haiku's {RESCORED.haiku.join(" to ")}. We didn't run
+            either without Kesai.
           </p>
           <a
             href={`https://github.com/${site.GITHUB_REPO}/${SITES_RUN}`}
             className="mt-3 inline-flex min-h-11 items-center text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
           >
-            Prompts, pages and checks
+            Every prompt, page and check
           </a>
         </More>
         <More title={`What the agent does, in ${WORKFLOW.length} steps`}>

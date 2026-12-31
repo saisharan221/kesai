@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { TELLS } from "@cc/core/design-playbook";
 import { DECOYS, SPECIMEN_HTML, SPOTS } from "../components/design/spot-specimen.ts";
 import { SPECIMENS } from "./design-bench.ts";
-import { SITES, siteShots } from "./design-sites.ts";
+import { RESCORED, SITES, siteShots } from "./design-sites.ts";
 
 const PUBLIC = join(import.meta.dir, "../../public");
-const RUN = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-31-sites");
+const RUN = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-31-slop");
 
 describe("/design content", () => {
   test("every specimen ships with the page", () => {
@@ -22,13 +22,26 @@ describe("/design content", () => {
     }
   });
 
-  test("each site's pictures ship, and its counts are the ones Kesai gave the agent", () => {
+  test("each site's pictures ship, and its prompt and counts are the ones in the run", () => {
     for (const site of SITES) {
       for (const arm of ["before", "after"] as const)
         for (const src of Object.values(siteShots(site.id, arm)))
           expect(existsSync(join(PUBLIC, src))).toBe(true);
-      const run = JSON.parse(readFileSync(join(RUN, site.id, "kesai-checks.json"), "utf8"));
+      const run = JSON.parse(readFileSync(join(RUN, site.id, "after/kesai-checks.json"), "utf8"));
       expect(site.failed).toEqual([run.first.summary.fail, run.last.summary.fail]);
+      expect(readFileSync(join(RUN, site.id, "before/prompt-1.txt"), "utf8")).toContain(
+        site.prompt,
+      );
+    }
+  });
+
+  test("the like-for-like scores are the ones in the run", () => {
+    const pages: Record<string, string[]>[] = Object.values(
+      JSON.parse(readFileSync(join(RUN, "rescore.json"), "utf8")),
+    );
+    for (const [arm, range] of Object.entries(RESCORED)) {
+      const failed = pages.map((p) => p[arm]?.length ?? Number.NaN);
+      expect([Math.min(...failed), Math.max(...failed)]).toEqual([...range]);
     }
   });
 

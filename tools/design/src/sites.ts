@@ -37,22 +37,26 @@ const shoot = async (id: string, arm: string, view: "desktop" | "phone") => {
     viewport: VIEWPORTS[view],
     deviceScaleFactor: view === "phone" ? 2 : 1,
     colorScheme: "light",
-    reducedMotion: "reduce",
   });
   await page.goto(url(id, arm));
   await page.evaluate(async () => {
     await document.fonts.ready;
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
-      scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
+    // Slowly and without smooth scrolling, so everything that fades in on scroll has done so.
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 200) {
+      scrollTo({ top: y, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 120));
     }
-    scrollTo(0, 0);
+    scrollTo({ top: 0, behavior: "instant" });
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(900);
   const { width } = VIEWPORTS[view];
   const full = await page.evaluate(() => document.documentElement.scrollHeight);
   const height = Math.min(full, TALLEST);
-  const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height } });
+  const png = await page.screenshot({
+    animations: "disabled",
+    fullPage: true,
+    clip: { x: 0, y: 0, width, height },
+  });
   const name = `${id}-${arm}${view === "phone" ? "-phone" : ""}.webp`;
   await sharp(png).webp({ quality: 80 }).toFile(join(MEDIA, name));
   await page.close();

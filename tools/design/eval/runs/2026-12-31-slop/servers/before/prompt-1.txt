@@ -1,0 +1,1 @@
+i need a dashboard to monitor my servers. cpu, memory, traffic, errors, deploys. dark, purple and cyan glow, gradient stat cards, cool graphs, very modern and techy. use sample data. put everything in one index.html

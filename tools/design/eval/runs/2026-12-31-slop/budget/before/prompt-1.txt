@@ -1,0 +1,1 @@
+create a landing page for Pennyduet, a budgeting app for couples. modern gradient purple pink design, rounded cards, emojis, glow, lots of cool sections. make it beautiful and eye catching. put everything in one index.html

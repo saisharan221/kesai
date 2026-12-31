@@ -1,0 +1,215 @@
+{
+  "checks": 3,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "verdict": "fix",
+    "summary": {
+      "fail": 15,
+      "warn": 21,
+      "pass": 40,
+      "skipped": 16,
+      "exitCode": 1
+    },
+    "findings": [
+      {
+        "id": "primary-action",
+        "status": "fail",
+        "measured": "\"Start budgeting free ✨\" not among first-viewport buttons [Dismiss announcement, Close offer, Open chat, Log in, See how it works ▶]"
+      },
+      {
+        "id": "eyebrow",
+        "status": "fail",
+        "measured": "11 eyebrows, 0 index labels (span.eyebrow \"FEATURES ✨\")"
+      },
+      {
+        "id": "button-label",
+        "status": "fail",
+        "measured": "5-word label: \"See how it works ▶\""
+      },
+      {
+        "id": "dots",
+        "status": "fail",
+        "measured": "7 '·' separators, 1 status dots, 0 without a label"
+      },
+      {
+        "id": "nested-frames",
+        "status": "fail",
+        "measured": "7 frames inside frames, 0 around tables/lists (div.mini-card \"🍕 Date night Alex · Tonight -$64\" in div.pho)"
+      },
+      {
+        "id": "purple-gradient",
+        "status": "fail",
+        "measured": "purple/blue gradient (indigo, violet, pink, orange)"
+      },
+      {
+        "id": "gradient-text",
+        "status": "fail",
+        "measured": "13 gradient text"
+      },
+      {
+        "id": "glow",
+        "status": "fail",
+        "measured": "41 glowing boxes, 23 glowing text, 7 halos/blobs"
+      },
+      {
+        "id": "pattern-bg",
+        "status": "fail",
+        "measured": "0 pattern backgrounds, 49 decorative loops"
+      },
+      {
+        "id": "motion",
+        "status": "fail",
+        "measured": "1 text blocks invisible until scroll/animation"
+      },
+      {
+        "id": "type-scale",
+        "status": "fail",
+        "measured": "16 sizes (12.8/13.3/13.6/14.4/14.7/15.2/15.7/16/16.8/17.3/17.6/18.4/19.2/21.6/22.4/54.4px), 5 weights, 1 families"
+      },
+      {
+        "id": "min-text-size",
+        "status": "fail",
+        "measured": "183 characters under the 13px floor (12px div.screen > div.mini-card > div.info > small [1015,469)"
+      },
+      {
+        "id": "accent-count",
+        "status": "fail",
+        "measured": "5 accents (pink, violet, indigo, orange, teal) + status yellow"
+      },
+      {
+        "id": "contrast",
+        "status": "fail",
+        "measured": "1 of 151 text nodes below contrast (\"💬\" 1.1:1) (151/270 text elements measured)"
+      },
+      {
+        "id": "overflow",
+        "status": "fail",
+        "measured": "1 text elements overflow their box"
+      },
+      {
+        "id": "decorative-fold",
+        "status": "warn",
+        "measured": "100% of the first viewport is gradient"
+      },
+      {
+        "id": "subtitle-stack",
+        "status": "warn",
+        "measured": "10 headings with 2+ subtexts, 1 restating (h1 \"🤑 Money talks. 💬 Let's make it swe\")"
+      },
+      {
+        "id": "text-economy",
+        "status": "warn",
+        "measured": "1 paragraphs wider than ~90 characters per line"
+      },
+      {
+        "id": "fake-specificity",
+        "status": "warn",
+        "measured": "check these are real: loved by, join thousands"
+      },
+      {
+        "id": "icon-tiles",
+        "status": "warn",
+        "measured": "0 icon tiles, 23 emoji in UI labels, 3 sparkle icons"
+      },
+      {
+        "id": "carded",
+        "status": "warn",
+        "measured": "34.4% of the main area in cards, 8 cards with border + wide shadow"
+      },
+      {
+        "id": "card-row",
+        "status": "warn",
+        "measured": "1 row(s) of 4 equal KPI cards"
+      },
+      {
+        "id": "glass",
+        "status": "warn",
+        "measured": "6 glass surfaces"
+      },
+      {
+        "id": "uniform-shape",
+        "status": "warn",
+        "measured": "7 different radii (28/18/14/22/20/50/12/0px)"
+      },
+      {
+        "id": "spacing-scale",
+        "status": "warn",
+        "measured": "30 distinct steps (4/5/6/7/8/10/11/12/13/14/15/16/18/20/22/24/26/28/32/34/36/40/48/64/72/80/88/112/144px), more than a 5–8 step scale; used ≤2×: 4/6/22/72/80/88/144px; top off-grid: 10px ×80, 26px ×48, 14px ×41, 15px ×32, 13px ×30"
+      },
+      {
+        "id": "visual-appeal",
+        "status": "warn",
+        "measured": "2 marquees (reduced-motion safe); 0/9 sections visual"
+      },
+      {
+        "id": "type-details",
+        "status": "warn",
+        "measured": "3 text blocks touching the viewport edge"
+      },
+      {
+        "id": "targets",
+        "status": "warn",
+        "measured": "5 controls under 44px on phone (28×28 button#announceClose \"✕\")"
+      },
+      {
+        "id": "apca-contrast",
+        "status": "warn",
+        "measured": "1 text node below APCA Lc 45/30 (\"💬\" Lc 0 at 27.2px)"
+      },
+      {
+        "id": "invisible-borders",
+        "status": "warn",
+        "measured": "4 borders under 1.12:1 on both sides (span \"👩\" border 1.1:1)"
+      },
+      {
+        "id": "vertical-rhythm",
+        "status": "warn",
+        "measured": "section gaps almost match (96px vs 104px)"
+      },
+      {
+        "id": "heading-breaks",
+        "status": "warn",
+        "measured": "1 widowed heading"
+      },
+      {
+        "id": "headings",
+        "status": "warn",
+        "measured": "1 skipped levels; 3 headings closer to the section above"
+      },
+      {
+        "id": "polish-cramped",
+        "status": "warn",
+        "measured": "2 cramped filled buttons"
+      },
+      {
+        "id": "polish-shadows",
+        "status": "warn",
+        "measured": "22 different shadows"
+      },
+      {
+        "id": "line-length",
+        "status": "warn",
+        "measured": "1 text blocks over 75ch, widest 83ch"
+      }
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "verdict": "pass",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 83,
+      "skipped": 9,
+      "exitCode": 0
+    },
+    "findings": [
+      {
+        "id": "contrast",
+        "status": "pass",
+        "measured": "12 grey text on tinted backgrounds (158/158 text elements measured)",
+        "exception": "the 12 items are pure white text on solid raspberry and teal, with 0 contrast failures measured"
+      }
+    ]
+  }
+}

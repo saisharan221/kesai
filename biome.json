@@ -14,7 +14,7 @@
       "!**/.wrangler",
       "!**/routeTree.gen.ts",
       "!**/drizzle",
-      "!tools/design/eval/runs/2026-12-31-sites",
+      "!tools/design/eval/runs/2026-12-31-slop",
       "!tools/kits/records",
       "!skills/**/SKILL.md",
       "!apps/web/src/content/mcp-tools.json",

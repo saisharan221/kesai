@@ -1,0 +1,1 @@
+build a sales dashboard for my online store. orders, revenue, top products, recent customers. dark mode, purple neon glow, glassmorphism cards, charts, make it look futuristic and premium. use sample data. put everything in one index.html

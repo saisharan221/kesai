@@ -1,0 +1,1 @@
+in index.html: add a welcome banner on top, quick actions, a notifications panel, a mini calendar and a weather widget. also put a floating ai assistant button
