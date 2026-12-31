@@ -95,21 +95,23 @@ const panel = (id: string) => {
   return { l, c, h };
 };
 /** What each is torn from: how dark the lowest sheet is, how far its colour has turned by then, and
-    the shadow on the next one. */
+    the shadow on the next one. `from` is the stretch of its tear that a narrow window gets, one
+    that passes between two lines of the page without touching a word or a day. */
 const TORN = [
-  { id: "halden", deep: 0.46, turn: -8, shadow: oklch(0.2, 0.05, 80) },
-  { id: "voltline", deep: 0.6, turn: -18, shadow: oklch(0.13, 0.03, 165) },
-  { id: "fennel", deep: 0.46, turn: 6, shadow: oklch(0.2, 0.05, 255) },
+  { id: "halden", deep: 0.46, turn: -8, shadow: oklch(0.2, 0.05, 80), from: 1900 },
+  { id: "voltline", deep: 0.6, turn: -18, shadow: oklch(0.13, 0.03, 165), from: 3300 },
+  { id: "fennel", deep: 0.46, turn: 6, shadow: oklch(0.2, 0.05, 255), from: 2030 },
 ];
 const DOWN = [0.075, 0.17, 0.285, 0.42, 0.575, 0.75];
 
 /** A tear runs from top to bottom beside what is printed, or on a narrow window from left to right
-    below it. It is `at` from the left of its picture, or from the top. */
+    below it, where all of it is smaller. It is `at` from the left of its picture, or from the top. */
 const TEAR = { long: 1100, wide: 120, at: 34 };
+const SMALL = 0.7;
 
 const tears: { beside: string; below: string }[] = [];
 if (!only || only === "brands") {
-  for (const [n, { id, deep, turn, shadow }] of TORN.entries()) {
+  for (const [n, { id, deep, turn, shadow, from }] of TORN.entries()) {
     const { l, c, h } = panel(id);
     const tone = oklch(l, c, h);
     const seed = 11.3 + n * 36.7;
@@ -138,7 +140,12 @@ if (!only || only === "brands") {
       shadow: { off: 13, soft: 15, dark: 0.62, tone: shadow },
     } as const;
     const beside = { w: TEAR.wide, h: TEAR.long, height: (x: number, y: number) => height(y, x) };
-    const under = { w: TEAR.long, h: TEAR.wide, height };
+    const under = {
+      w: TEAR.long,
+      h: TEAR.wide,
+      height: (x: number, y: number) => height(from + x / SMALL, TEAR.at + (y - TEAR.at) / SMALL),
+      shadow: { ...paper.shadow, off: paper.shadow.off * SMALL, soft: paper.shadow.soft * SMALL },
+    };
     await picture(`home/tear-${id}`, { ...paper, ...beside });
     await picture(`home/tear-${id}-flat`, { ...paper, ...under });
     tears.push({

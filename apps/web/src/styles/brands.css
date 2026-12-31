@@ -333,9 +333,9 @@
     /* The part is 449px high, and six weeks. */
     --high: calc(var(--top) + 449px + 6 * var(--day) + 5rem);
     /* Where the sheets are torn, from the top. */
-    --t0: calc(var(--top) + 177px);
-    --t1: calc(var(--top) + 292px);
-    --t2: calc(var(--top) + 409px + 2 * var(--day));
+    --t0: calc(var(--top) + 174px);
+    --t1: calc(var(--top) + 297px);
+    --t2: calc(var(--top) + 425px + 1.8 * var(--day));
   }
   .brands-stage[data-at="torn"] .brands-tabs button:first-child {
     --front: 1;
