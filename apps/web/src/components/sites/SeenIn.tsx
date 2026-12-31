@@ -6,7 +6,7 @@ import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { SeenInPart } from "../../lib/sites.server.ts";
 import { partSlug } from "../../lib/sites.ts";
-import { LibMark } from "../CompareGrid.tsx";
+import { LibMark } from "../LibMark.tsx";
 import { CropStage } from "./Crop.tsx";
 import { Claim } from "./Inspector.tsx";
 import { SiteLogo } from "./SiteLogo.tsx";

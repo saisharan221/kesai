@@ -258,8 +258,8 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
           </div>
         )}
         <CommandMenu flags={flags} />
-        <ConsentBanner platform={platform} />
         <ShortlistTray />
+        <ConsentBanner />
         <Toaster />
         <Scripts />
       </body>

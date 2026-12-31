@@ -14,13 +14,14 @@ import {
   type SearchSchemaInput,
   stripSearchParams,
 } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import {
   Breadcrumbs,
   CompareGrid,
   type CompareState,
   crumbLink,
 } from "../../components/CompareGrid.tsx";
+import { useCopied } from "../../components/mcp-ui.ts";
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
@@ -38,7 +39,6 @@ import {
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSeenIn } from "../../lib/sites.functions.ts";
-import { copyText } from "../../lib/store.ts";
 import { track } from "../../lib/track.ts";
 
 // Keep canonical URLs clean: default-valued params are omitted from the URL.
@@ -214,21 +214,16 @@ function CompareType() {
   const label = page?.label ?? typeLabel(type);
   const entries = page?.entries ?? [];
   const libCount = page?.libraryCount ?? 0;
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(promptTimer.current), []);
+  const { copied, copy } = useCopied();
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = compareAgentPrompt(type, label, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${label}`);
+    if (!(await copy("prompt", prompt, `Agent prompt copied for ${label}`))) return;
     track("copy_part", { part: type, placement: "compare" });
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
       posthog.capture("agent_prompt_copied", {
         surface: "compare_page",
@@ -293,11 +288,11 @@ function CompareType() {
             <button
               type="button"
               onClick={copyPrompt}
-              className={button("secondary", "md")}
+              className={button("secondary", "md", "tip-end")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
-              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+              <Icon name={copied ? "check" : "copy"} size={15} />
+              {copied ? "Prompt copied" : "Copy agent prompt"}
             </button>
           )}
         </div>

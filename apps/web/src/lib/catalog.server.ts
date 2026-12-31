@@ -202,12 +202,14 @@ export interface SearchHit {
   kind: SearchKind;
   title: string;
   sub: string;
+  /** What tells hits of one kind apart, for a row that already says which kind it is. */
+  detail: string;
   url: string;
   /** Library hits only: measured live previews (0 means the library is indexed only). */
   previewCount?: number;
   /** Library hits only: true when the library has at least one live preview. */
   hasPreviews?: boolean;
-  /** The library's or product's own mark, where there is one. */
+  /** The mark of the library or product it is from, where there is one. */
   logo?: { url: string; tone: "dark" | "light" | null } | null;
 }
 
@@ -729,7 +731,7 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
         )
         .limit(Math.max(SEARCH_LIBRARY_POOL, max)),
       db
-        .select({ preview: previews, libraryName: libraries.name })
+        .select({ preview: previews, libraryName: libraries.name, logoUrl: libraries.logoUrl })
         .from(previews)
         .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
         .where(
@@ -770,22 +772,21 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
     const rankedLibs = libRows
       .map((l, i) => ({ l, i, n: counts.get(l.slug) ?? 0 }))
       .sort((a, b) => Number(b.n > 0) - Number(a.n > 0) || a.i - b.i);
-    const libraryHit = ({ l, n }: { l: Library; n: number }): SearchHit => ({
-      id: `library:${l.slug}`,
-      kind: "library",
-      title: l.name,
-      sub: [
-        n > 0 ? livePreviewsLabel(n) : "Indexed only",
-        ADAPTER_LABELS[l.adapter],
-        libraryLicence(l),
-      ]
-        .filter(Boolean)
-        .join(", "),
-      url: `/libraries/${encodePathSegment(l.slug)}`,
-      previewCount: n,
-      hasPreviews: n > 0,
-      logo: l.logoUrl ? { url: previewAsset(l.logoUrl), tone: null } : null,
-    });
+    const markOf = (path: string | null) => (path ? { url: previewAsset(path), tone: null } : null);
+    const libraryHit = ({ l, n }: { l: Library; n: number }): SearchHit => {
+      const live = n > 0 ? livePreviewsLabel(n) : "No live previews";
+      return {
+        id: `library:${l.slug}`,
+        kind: "library",
+        title: l.name,
+        sub: [live, ADAPTER_LABELS[l.adapter], libraryLicence(l)].filter(Boolean).join(", "),
+        detail: live,
+        url: `/libraries/${encodePathSegment(l.slug)}`,
+        previewCount: n,
+        hasPreviews: n > 0,
+        logo: markOf(l.logoUrl),
+      };
+    };
     const hits: SearchHit[] = [
       ...setRows.map(
         (s): SearchHit => ({
@@ -793,24 +794,31 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
           kind: "compare",
           title: s.label || typeLabel(s.type),
           sub: `${s.libraryCount} libraries side by side`,
+          detail: `${s.libraryCount} libraries`,
           url: `/compare/${encodePathSegment(s.type)}`,
         }),
       ),
-      ...previewRows.map(
-        ({ preview: p, libraryName }): SearchHit => ({
+      ...previewRows.map(({ preview: p, libraryName, logoUrl }): SearchHit => {
+        const library = libraryName ?? humanizeSlug(p.librarySlug);
+        return {
           id: `component:${p.id}`,
           kind: "component",
           title: displayTitle(p.title, p.itemName),
-          sub: `${typeLabel(p.componentType)} from ${libraryName ?? humanizeSlug(p.librarySlug)}`,
+          sub: `${typeLabel(p.componentType)} from ${library}`,
+          detail: library,
           url: componentPath(p.librarySlug, p.itemName),
-        }),
-      ),
+          logo: markOf(logoUrl),
+        };
+      }),
       ...rankedLibs.filter((r) => r.n > 0).map(libraryHit),
       ...rankedLibs.filter((r) => r.n === 0).map(libraryHit),
     ];
     // Sites run on their own connection, and search answers without them (no sites tables yet).
     const siteHits = await orWithout(searchSites(term, max >= 30 ? 8 : 4), []);
-    return balanceHits([...hits, ...siteHits.map((h): SearchHit => ({ ...h, kind: "site" }))], max);
+    return balanceHits(
+      [...hits, ...siteHits.map((h): SearchHit => ({ ...h, kind: "site", detail: h.sub }))],
+      max,
+    );
   });
 }
 

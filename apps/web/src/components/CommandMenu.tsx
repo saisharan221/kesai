@@ -1,65 +1,63 @@
 // ⌘K: keyboard-first search over the catalog (GET /api/search), recent terms remembered locally.
-// Empty query: recent searches, popular comparisons and quick navigation. Typing filters the local
+// Empty query: recent searches, popular comparisons and the site's pages. Typing filters the local
 // entries instantly while the catalog search runs behind a 150ms debounce (a newer keystroke
 // aborts the request in flight); previous results stay on screen until fresh ones land, so the
 // list never flickers. While searching, a last row (and ⌘↵) opens the shareable `/search?q=` page.
-import { TELLS } from "@cc/core/design-playbook";
 import { cn, Icon, type IconName, kbd } from "@cc/ui";
 import { useRouter } from "@tanstack/react-router";
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SearchHit, SearchKind } from "../lib/catalog.server.ts";
-import { hasPage, type NavFlags, type NavKey } from "../lib/nav.ts";
+import {
+  BROWSE,
+  CONNECT,
+  hasPage,
+  type NavFlags,
+  type NavKey,
+  PAGES,
+  RESOURCES,
+  SHORTLIST,
+  SUBMIT,
+} from "../lib/nav.ts";
 import { recents } from "../lib/store.ts";
+import { LibMark } from "./LibMark.tsx";
+import { Modal } from "./Modal.tsx";
 import { SiteLogo } from "./sites/SiteLogo.tsx";
 
-type GroupKey = "recent" | "popular" | SearchKind | "nav" | "all";
-type Badge = "Compare" | "Library" | "Indexed" | "Component" | "Site" | "MCP" | "Page";
+type GroupKey = "recent" | "popular" | SearchKind | "page" | "all";
 
 interface Hit {
   id: string;
   group: GroupKey;
   title: string;
-  sub?: string;
+  /** Beside the title: what tells it from the rows around it. */
+  detail?: string;
   url?: string;
   icon: IconName;
-  badge?: Badge;
   /** Extra words the local filter matches on. */
   keywords?: string;
   /** Recent searches fill the input instead of navigating. */
   term?: string;
-  /** Site hits: the product's own icon instead of a glyph. */
   logo?: SearchHit["logo"];
 }
 
-const GROUP_LABEL: Record<GroupKey, (searching: boolean) => string> = {
-  recent: () => "Recent searches",
-  popular: () => "Popular comparisons",
-  compare: () => "Comparisons",
-  library: () => "Libraries",
-  component: () => "Components",
-  site: () => "Teardowns",
-  nav: (searching) => (searching ? "Pages" : "Quick navigation"),
-  all: () => "",
+const GROUP_LABEL: Record<Exclude<GroupKey, "all">, string> = {
+  recent: "Recent searches",
+  popular: "Popular comparisons",
+  compare: "Comparisons",
+  library: "Libraries",
+  component: "Components",
+  site: "Teardowns",
+  page: "Pages",
 };
-const EMPTY_ORDER: GroupKey[] = ["recent", "popular", "nav"];
+const EMPTY_ORDER: GroupKey[] = ["recent", "popular", "page"];
 // Comparisons and live components lead; libraries (live first, then indexed only) follow.
-const SEARCH_ORDER: GroupKey[] = ["compare", "component", "site", "library", "nav", "all"];
+const SEARCH_ORDER: GroupKey[] = ["compare", "component", "site", "library", "page", "all"];
 
-const KIND_META: Record<SearchKind, { icon: IconName; badge: Badge }> = {
-  compare: { icon: "layers", badge: "Compare" },
-  library: { icon: "book", badge: "Library" },
-  component: { icon: "grid", badge: "Component" },
-  site: { icon: "desktop", badge: "Site" },
-};
-
-const BADGE_CLASS: Record<Badge, string> = {
-  Compare: "bg-accent-soft text-accent-ink",
-  Library: "bg-surface-2 text-fg-muted",
-  Indexed: "border border-line text-fg-subtle",
-  Component: "bg-surface-2 text-fg-muted",
-  Site: "bg-surface-2 text-fg-muted",
-  MCP: "bg-accent text-accent-fg",
-  Page: "bg-surface-2 text-fg-subtle",
+const KIND_ICON: Record<SearchKind, IconName> = {
+  compare: "layers",
+  library: "book",
+  component: "grid",
+  site: "desktop",
 };
 
 const POPULAR: Hit[] = (
@@ -74,155 +72,51 @@ const POPULAR: Hit[] = (
   id: `compare:${type}`,
   group: "popular",
   title,
-  sub: "Every library, side by side",
   url: `/compare/${type}`,
   icon: "layers",
-  badge: "Compare",
   keywords,
 }));
 
-const QUICK_NAV: Hit[] = [
-  {
-    id: "nav:mcp",
-    group: "nav",
-    title: "Connect your agent",
-    sub: "Add Kesai to Claude Code, Cursor, Codex and more",
-    url: "/#mcp",
-    icon: "terminal",
-    badge: "MCP",
-    keywords: "ai agent claude cursor codex mcp server install oauth skill model context protocol",
-  },
-  {
-    id: "nav:design",
-    group: "nav",
-    title: "How it works",
-    sub: "What your agent does with Kesai",
-    url: "/design",
-    icon: "eye",
-    badge: "Page",
-    keywords: "design workflow references playbook check_design ai slop not ai looking",
-  },
-  {
-    id: "nav:skill",
-    group: "nav",
-    title: "Skill",
-    sub: "Teaches your agent the method",
-    url: "/skill",
-    icon: "book",
-    badge: "Page",
-    keywords: "agent skill claude code cursor codex npx skills add design skill",
-  },
-  {
-    id: "nav:docs",
-    group: "nav",
-    title: "Docs",
-    sub: "Setup, every tool, troubleshooting",
-    url: "/docs",
-    icon: "book",
-    badge: "Page",
-    keywords: "documentation quickstart mcp tools reference troubleshooting auth",
-  },
-  {
-    id: "nav:sites",
-    group: "nav",
-    title: "Teardowns",
-    sub: "Real product UI, part by part",
-    url: "/sites",
-    icon: "desktop",
-    badge: "Site",
-    keywords: "teardown real products twenty cal.com umami plane medusa docmost parts install",
-  },
-  {
-    id: "nav:compare",
-    group: "nav",
-    title: "Compare components",
-    sub: "All comparisons",
-    url: "/compare",
-    icon: "layers",
-    badge: "Compare",
-    keywords: "side by side",
-  },
-  {
-    id: "nav:components",
-    group: "nav",
-    title: "Browse components",
-    sub: "Every component type",
-    url: "/components",
-    icon: "grid",
-    badge: "Component",
-    keywords: "types catalog",
-  },
-  {
-    id: "nav:libraries",
-    group: "nav",
-    title: "Browse libraries",
-    sub: "The full directory",
-    url: "/libraries",
-    icon: "book",
-    badge: "Library",
-    keywords: "directory design systems",
-  },
-  {
-    id: "nav:sections",
-    group: "nav",
-    title: "Sections",
-    sub: "Landing-page sections, traced to source",
-    url: "/sections",
-    icon: "menu",
-    keywords: "landing page hero bento footer testimonials cta source extract",
-  },
-  {
-    id: "nav:tells",
-    group: "nav",
-    title: "AI slop signs",
-    sub: `${TELLS.length} of them, each beside its fix`,
-    url: "/design/tells",
-    icon: "check",
-    badge: "Page",
-    keywords:
-      "ai slop tells catalogue dots accent stripe eyebrow icon tiles gradient generated ui examples",
-  },
-  {
-    id: "nav:blog",
-    group: "nav",
-    title: "Blog",
-    sub: "Engineering & UI guides",
-    url: "/blog",
-    icon: "list",
-    badge: "Page",
-    keywords: "articles posts guides news engineering rss",
-  },
-  {
-    id: "nav:shortlist",
-    group: "nav",
-    title: "Your shortlist",
-    sub: "Starred components",
-    url: "/shortlist",
-    icon: "star",
-    badge: "Page",
-    keywords: "starred saved favourites favorites",
-  },
-  {
-    id: "nav:submit",
-    group: "nav",
-    title: "Submit a library",
-    sub: "Submit, claim or opt out",
-    url: "/submit",
-    icon: "arrowUpRight",
-    badge: "Page",
-    keywords: "add claim opt out correct",
-  },
-];
+/** Words people use for a page that its name and hint in the menus don't have. */
+const KEYWORDS: Partial<Record<NavKey, string>> = {
+  mcp: "ai agent claude cursor codex mcp server install oauth skill model context protocol",
+  design: "design workflow references playbook check_design ai slop not ai looking",
+  skill: "agent skill claude code cursor codex npx skills add design skill",
+  docs: "documentation quickstart mcp tools reference troubleshooting auth",
+  sites: "teardown real products twenty cal.com umami plane medusa docmost parts install",
+  compare: "side by side comparison",
+  components: "types catalog",
+  libraries: "directory design systems",
+  sections: "landing page hero bento footer testimonials cta source extract",
+  tells: "ai slop tells catalogue dots accent stripe eyebrow icon tiles gradient generated ui",
+  blog: "articles posts guides news engineering rss",
+  shortlist: "starred saved favourites favorites",
+  submit: "add claim opt out correct",
+};
 
-function matches(hit: Hit, q: string): boolean {
-  return `${hit.title} ${hit.sub ?? ""} ${hit.keywords ?? ""}`.toLowerCase().includes(q);
+/** The site's pages, by the names the menus give them: only the ones this deployment has. */
+function pages(flags: NavFlags): Hit[] {
+  return [CONNECT, ...PAGES, ...BROWSE.items, ...RESOURCES.items, SHORTLIST, SUBMIT]
+    .filter((item) => hasPage(item.key, flags))
+    .map((item) => ({
+      id: `page:${item.key}`,
+      group: "page",
+      title: item.label,
+      detail: item.hint,
+      url: item.hash ? `${item.to}#${item.hash}` : item.to,
+      icon: item.icon,
+      keywords: KEYWORDS[item.key],
+    }));
 }
 
-function toHit(r: SearchHit): Hit {
-  const hit: Hit = { ...r, group: r.kind, ...KIND_META[r.kind] };
-  // Index-only libraries have no live demo; say so before the click.
-  if (r.kind === "library" && r.hasPreviews === false) hit.badge = "Indexed";
-  return hit;
+function matches(hit: Hit, q: string): boolean {
+  return `${hit.title} ${hit.detail ?? ""} ${hit.keywords ?? ""}`.toLowerCase().includes(q);
+}
+
+const startsWith = (hit: Hit, q: string) => hit.title.toLowerCase().startsWith(q);
+
+function toHit({ id, kind, title, detail, url, logo }: SearchHit): Hit {
+  return { id, group: kind, title, detail, url, logo, icon: KIND_ICON[kind] };
 }
 
 /** The shareable results page for a query. */
@@ -241,11 +135,6 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
 }
 
-/** Pages offered in ⌘K: only the ones this deployment has. */
-function quickNav(flags: NavFlags): Hit[] {
-  return QUICK_NAV.filter((h) => hasPage(h.id.replace("nav:", "") as NavKey, flags));
-}
-
 export function CommandMenu({ flags }: { flags: NavFlags }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -257,19 +146,14 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const returnFocus = useRef<HTMLElement | null>(null);
   const recentTerms = recents.use();
 
-  const show = useCallback(() => {
-    returnFocus.current = document.activeElement as HTMLElement | null;
-    setOpen(true);
-  }, []);
+  const show = useCallback(() => setOpen(true), []);
   const hide = useCallback(() => {
     setOpen(false);
     setQuery("");
     setResults([]);
     setActiveId(null);
-    returnFocus.current?.focus?.();
   }, []);
 
   // ⌘K / Ctrl+K toggles; "/" opens when not typing.
@@ -294,13 +178,7 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
   }, [open, show, hide]);
 
   useEffect(() => {
-    if (!open) return;
-    inputRef.current?.focus();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    if (open) inputRef.current?.focus();
   }, [open]);
 
   // Debounced fetch; a newer keystroke aborts the request in flight. Results from the previous
@@ -357,7 +235,7 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
           }),
         ),
         ...POPULAR,
-        ...quickNav(flags),
+        ...pages(flags),
       ];
     } else {
       order = SEARCH_ORDER;
@@ -367,7 +245,10 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
       const localCompare = POPULAR.filter((h) => matches(h, q) && !seen.has(h.url)).map(
         (h): Hit => ({ ...h, group: "compare" }),
       );
-      const pages = quickNav(flags).filter((h) => matches(h, q));
+      const local = pages(flags).filter((h) => matches(h, q));
+      // Somebody who types a page's name ("docs", "mcp") is on their way there.
+      const named = q.length > 2 && local.some((h) => h.id === `page:${q}` || startsWith(h, q));
+      if (named) order = ["page", ...SEARCH_ORDER.filter((g) => g !== "page")];
       const term = query.trim();
       const all: Hit = {
         id: "all:search",
@@ -376,12 +257,14 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
         url: searchPageUrl(term),
         icon: "search",
       };
-      hits = [...remote, ...localCompare, ...pages, all];
+      hits = [...remote, ...localCompare, ...local];
+      // Nothing found here is nothing found there.
+      if (hits.length || loading) hits.push(all);
     }
     return order
       .map((group) => ({ group, hits: hits.filter((h) => h.group === group) }))
       .filter((g) => g.hits.length);
-  }, [q, query, results, recentTerms, flags]);
+  }, [q, query, results, loading, recentTerms, flags]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.hits), [groups]);
   /** Rows that are actual matches (everything but the "See all results" row). */
@@ -404,10 +287,7 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
     }
     if (!hit.url) return;
     if (query.trim()) recents.push(query);
-    setOpen(false);
-    setQuery("");
-    setResults([]);
-    setActiveId(null);
+    hide();
     const url = hit.url;
     void router.navigate({ href: url }).then(() => {
       // Same-page hash links (e.g. `/#mcp` from `/`) don't change the path; scroll explicitly.
@@ -440,203 +320,178 @@ export function CommandMenu({ flags }: { flags: NavFlags }) {
         e.preventDefault();
         go(hit);
       }
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      hide();
     }
   };
 
   if (!open) return null;
-  const searching = Boolean(q);
-  const pending = searching && loading;
-  let n = -1;
-  return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] max-sm:pt-4">
-      <button
-        type="button"
-        aria-label="Close search"
-        tabIndex={-1}
-        className="absolute inset-0 cursor-default bg-scrim backdrop-blur-sm animate-[fade-in_0.15s_ease]"
-        onClick={hide}
-      />
+  const pending = Boolean(q) && loading;
+  const all = groups.find((g) => g.group === "all");
+  const row = (h: Hit) => {
+    const i = flat.indexOf(h);
+    const selected = i === active;
+    return (
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Search"
-        className="relative w-full max-w-[640px] overflow-hidden rounded-card bg-bg-raised shadow-pop animate-[pop-in_0.22s_var(--ease-out)]"
+        key={h.id}
+        id={`cmdk-${i}`}
+        data-index={i}
+        role="option"
+        tabIndex={-1}
+        aria-selected={selected}
+        onMouseMove={() => {
+          if (!selected) setActiveId(h.id);
+        }}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => go(h)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") go(h);
+        }}
+        className={cn(
+          // The scroll margins keep a group's name in sight when its first row is reached.
+          "flex h-11 scroll-mt-12 scroll-mb-4 cursor-pointer items-center gap-3 rounded-tile px-3",
+          selected && "bg-surface-2",
+        )}
       >
-        <div className="p-2 pb-0">
-          <div className="flex h-13 items-center gap-3 rounded-full bg-surface px-4.5">
-            <Icon
-              name="search"
-              size={18}
+        <RowMark hit={h} />
+        <span className="flex min-w-0 flex-1 items-baseline gap-2.5">
+          <span className="truncate text-ui text-fg">{h.title}</span>
+          {h.detail && (
+            <span
               className={cn(
-                "shrink-0 transition-colors",
-                pending ? "animate-pulse text-accent-ink" : "text-fg-subtle",
+                "text-meta text-fg-muted",
+                // A page's name says enough where there is no room for the rest.
+                h.group === "page"
+                  ? "min-w-0 flex-1 truncate max-sm:hidden"
+                  : "max-w-1/2 shrink-0 truncate",
               )}
-            />
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={onKeyDown}
-              placeholder="Search components, libraries, comparisons…"
-              className="h-full min-w-0 flex-1 bg-transparent text-ui text-fg outline-none placeholder:text-fg-subtle"
-              role="combobox"
-              aria-expanded="true"
-              aria-controls="cmdk-list"
-              aria-activedescendant={flat[active] ? `cmdk-${active}` : undefined}
-              aria-autocomplete="list"
-              aria-busy={pending}
-              spellCheck={false}
-              maxLength={64}
-            />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  setQuery("");
-                  inputRef.current?.focus();
-                }}
-                className="flex size-6 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
-              >
-                <Icon name="x" size={14} />
-              </button>
-            )}
-            <span className={cn(kbd, "shrink-0")}>esc</span>
-          </div>
-        </div>
-        <div
-          ref={listRef}
-          id="cmdk-list"
-          role="listbox"
-          aria-label="Results"
-          className="max-h-[min(60vh,520px)] overflow-y-auto overscroll-contain p-2"
-        >
-          {searching && failed && (
-            <p className="px-3 pt-4 pb-2 text-center text-sm text-fg-subtle">
-              Catalog search is unavailable right now.
-            </p>
-          )}
-          {searching && !matchCount && !failed && (
-            <p className="px-3 py-8 text-center text-sm text-fg-subtle">
-              {pending ? "Searching…" : `No matches for “${query.trim()}”`}
-            </p>
-          )}
-          {groups.map((g) => (
-            <div
-              key={g.group}
-              role="presentation"
-              className={cn(g.group === "all" && "mt-2 border-t border-line/60 pt-2")}
             >
-              {g.group !== "all" && (
-                <div className="meta-label px-3 pt-3 pb-1.5" aria-hidden="true">
-                  {GROUP_LABEL[g.group](searching)}
-                </div>
-              )}
-              {g.hits.map((h) => {
-                n += 1;
-                const i = n;
-                const selected = i === active;
-                return (
-                  <div
-                    key={h.id}
-                    id={`cmdk-${i}`}
-                    data-index={i}
-                    role="option"
-                    tabIndex={-1}
-                    aria-selected={selected}
-                    onMouseMove={() => {
-                      if (!selected) setActiveId(h.id);
-                    }}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => go(h)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") go(h);
-                    }}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-3 rounded-tile px-3",
-                      h.sub ? "h-14" : "h-11",
-                      selected && "bg-surface",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "flex shrink-0 items-center justify-center rounded-item text-fg-muted",
-                        h.sub ? "size-9" : "size-7",
-                        selected ? "bg-surface-2 text-fg" : "bg-surface",
-                      )}
-                    >
-                      {h.logo ? (
-                        <SiteLogo name={h.title} logo={h.logo} size={20} />
-                      ) : (
-                        <Icon name={h.icon} size={15} />
-                      )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={cn(
-                          "block truncate text-sm font-medium",
-                          h.group === "all" ? "text-accent-ink" : "text-fg",
-                        )}
-                      >
-                        {h.title}
-                      </span>
-                      {h.sub && (
-                        <span className="block truncate text-meta text-fg-subtle">{h.sub}</span>
-                      )}
-                    </span>
-                    {h.badge && h.badge !== "Page" && (
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-full px-2 py-0.5 text-meta font-medium",
-                          BADGE_CLASS[h.badge],
-                        )}
-                      >
-                        {h.badge}
-                      </span>
-                    )}
-                    {h.group === "all" ? (
-                      <span className="flex shrink-0 gap-1" aria-hidden="true">
-                        <span className={kbd}>⌘</span>
-                        <span className={kbd}>↵</span>
-                      </span>
-                    ) : (
-                      <span
-                        className={cn(kbd, "shrink-0", !selected && "invisible")}
-                        aria-hidden="true"
-                      >
-                        ↵
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-        <div
-          className="flex items-center gap-5 border-t border-line/60 px-5 py-3 text-meta text-fg-subtle max-sm:hidden"
-          aria-hidden="true"
-        >
-          <span className="flex items-center gap-1.5">
-            <span className={kbd}>↑</span>
-            <span className={kbd}>↓</span>Navigate
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className={kbd}>↵</span>Open
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className={kbd}>esc</span>Close
-          </span>
-          <span className="ml-auto flex items-center gap-1.5">
+              {h.detail}
+            </span>
+          )}
+        </span>
+        {h.group === "all" ? (
+          <span className="flex shrink-0 gap-1 touch:hidden" aria-hidden="true">
             <span className={kbd}>⌘</span>
-            <span className={kbd}>K</span>Toggle
+            <span className={kbd}>↵</span>
           </span>
-        </div>
+        ) : (
+          selected && (
+            <span className={cn(kbd, "shrink-0 touch:hidden")} aria-hidden="true">
+              ↵
+            </span>
+          )
+        )}
       </div>
-    </div>
+    );
+  };
+  return (
+    <Modal
+      label="Search"
+      onClose={hide}
+      place="items-start justify-center px-4 pt-[12vh] max-sm:pt-4"
+      className="max-w-[640px] overflow-hidden"
+    >
+      <div className="flex h-15 items-center gap-3 border-b border-line/60 pr-4 pl-5">
+        <span className="flex size-7 shrink-0 items-center justify-center">
+          <Icon
+            name="search"
+            size={18}
+            className={cn(
+              "transition-colors",
+              pending ? "animate-pulse text-accent-ink" : "text-fg-subtle",
+            )}
+          />
+        </span>
+        <input
+          ref={inputRef}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder="Search components"
+          className="h-full min-w-0 flex-1 bg-transparent text-ui text-fg outline-none placeholder:text-fg-subtle"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmdk-list"
+          aria-activedescendant={flat[active] ? `cmdk-${active}` : undefined}
+          aria-autocomplete="list"
+          aria-busy={pending}
+          spellCheck={false}
+          maxLength={64}
+        />
+        {query && (
+          <button
+            type="button"
+            aria-label="Clear search"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+            className="tap flex size-6 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
+          >
+            <Icon name="x" size={14} />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={hide}
+          aria-label="Close search"
+          className="tap shrink-0 rounded-mini text-ui text-fg-muted hover:text-fg"
+        >
+          <span className={cn(kbd, "touch:hidden")}>esc</span>
+          <span className="hidden touch:inline">Close</span>
+        </button>
+      </div>
+      {q && !matchCount && (
+        <p role="status" className="px-6 py-10 text-center text-ui text-fg-muted">
+          {failed
+            ? "Search isn't answering right now. Try again in a minute."
+            : pending
+              ? "Searching…"
+              : `Nothing for “${query.trim()}”. Try a component like “dialog”, or a library.`}
+        </p>
+      )}
+      <div id="cmdk-list" role="listbox" aria-label="Results">
+        {matchCount > 0 && (
+          <div
+            ref={listRef}
+            role="presentation"
+            className="flex max-h-[min(60vh,520px)] flex-col gap-5 overflow-y-auto overscroll-contain px-2 py-4"
+          >
+            {groups.map(
+              (g) =>
+                g.group !== "all" && (
+                  <div key={g.group} role="presentation">
+                    <div className="meta-label px-3 pb-1.5" aria-hidden="true">
+                      {GROUP_LABEL[g.group]}
+                    </div>
+                    {g.hits.map(row)}
+                  </div>
+                ),
+            )}
+          </div>
+        )}
+        {all && (
+          <div role="presentation" className="border-t border-line/60 p-2">
+            {all.hits.map(row)}
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+/** Whose it is, or what kind of page it opens. All of them take the same room, so names line up. */
+function RowMark({ hit: h }: { hit: Hit }) {
+  if (h.group === "library") return <LibMark name={h.title} logo={h.logo?.url} size="sm" />;
+  if (h.group === "component")
+    return <LibMark name={h.detail ?? h.title} logo={h.logo?.url} size="sm" />;
+  return (
+    <span className="flex size-7 shrink-0 items-center justify-center text-fg-muted">
+      {h.logo ? (
+        <SiteLogo name={h.title} logo={h.logo} size={24} />
+      ) : (
+        <Icon name={h.icon} size={17} />
+      )}
+    </span>
   );
 }

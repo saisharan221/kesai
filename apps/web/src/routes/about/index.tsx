@@ -132,7 +132,7 @@ function AboutPage() {
           <Link
             to="/submit"
             search={{ kind: "opt_out" }}
-            className={button("secondary", "md")}
+            className={button("secondary", "md", "tip-start")}
             data-tip="Correct or remove a library"
           >
             Tell us

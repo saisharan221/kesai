@@ -12,7 +12,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { LibMark } from "../components/CompareGrid.tsx";
+import { LibMark } from "../components/LibMark.tsx";
 import { PreviewCard } from "../components/PreviewCard.tsx";
 import { SiteLogo } from "../components/sites/SiteLogo.tsx";
 import { TypeCard } from "../components/TypeCard.tsx";

@@ -3,7 +3,7 @@
 // Clerk users can also save shortlists to their account and share public ones (`?list=<slug>`).
 
 import type { CompareEntry } from "@cc/core";
-import { button, buttonRow, cn, Icon, input } from "@cc/ui";
+import { button, buttonRow, cn, Icon, input, switchTrack } from "@cc/ui";
 import { Show, SignInButton } from "@clerk/tanstack-react-start";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -22,7 +22,6 @@ import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { CompareGrid } from "./CompareGrid.tsx";
-import { switchTrack } from "./ThemePopover.tsx";
 
 export function parseItems(raw: string | undefined): string[] {
   if (!raw) return [];
@@ -50,7 +49,7 @@ function useEntries(ids: readonly string[]) {
   const [error, setError] = useState(false);
   const missingKey = ids.filter((id) => !(id in cache)).join(",");
   useEffect(() => {
-    if (!missingKey) return;
+    if (!missingKey || error) return;
     let cancelled = false;
     const missing = missingKey.split(",");
     fetchPreviewsByIds({ data: { ids: missing } })
@@ -62,7 +61,6 @@ function useEntries(ids: readonly string[]) {
           for (const id of missing) next[id] = byId.get(id) ?? null;
           return next;
         });
-        setError(false);
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -70,12 +68,12 @@ function useEntries(ids: readonly string[]) {
     return () => {
       cancelled = true;
     };
-  }, [missingKey]);
+  }, [missingKey, error]);
   const entries = ids.flatMap((id) => {
     const entry = cache[id];
     return entry ? [entry] : [];
   });
-  return { entries, loading: Boolean(missingKey) && !error, error };
+  return { entries, loading: Boolean(missingKey) && !error, error, retry: () => setError(false) };
 }
 
 export interface ShortlistViewProps {
@@ -112,7 +110,7 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
     if (idsKey !== parseItems(items).join(",")) onItemsChange(idsKey ? idsKey.split(",") : []);
   }, [ready, idsKey, items, onItemsChange]);
 
-  const { entries, loading, error } = useEntries(ids);
+  const { entries, loading, error, retry } = useEntries(ids);
 
   if (!ready || (loading && !entries.length)) {
     return <p className="py-24 text-center text-sm text-fg-subtle">Loading your shortlist…</p>;
@@ -135,10 +133,16 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
                 ? "None of these components are in the catalog yet."
                 : "Star components on any compare page to collect them here."}
           </p>
-          <Link to="/compare" className={button("accent", "lg", "mt-2")}>
-            Browse comparisons
-            <Icon name="arrowRight" size={16} />
-          </Link>
+          {error ? (
+            <button type="button" onClick={retry} className={button("accent", "lg", "mt-2")}>
+              Try again
+            </button>
+          ) : (
+            <Link to="/compare" className={button("accent", "lg", "mt-2")}>
+              Browse comparisons
+              <Icon name="arrowRight" size={16} />
+            </Link>
+          )}
         </div>
       ) : (
         <div>
@@ -247,15 +251,17 @@ function AccountShortlists({ ids }: { ids: string[] }) {
 
 function SavedShortlists({ ids }: { ids: string[] }) {
   const [lists, setLists] = useState<SavedShortlist[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [title, setTitle] = useState("");
   const [isPublic, setIsPublic] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const reload = useCallback(async () => {
+    setFailed(false);
     try {
       setLists(await listMyShortlists());
     } catch {
-      setLists([]);
+      setFailed(true);
     }
   }, []);
   useEffect(() => {
@@ -337,7 +343,16 @@ function SavedShortlists({ ids }: { ids: string[] }) {
           Save {ids.length ? `${ids.length} ` : ""}to account
         </button>
       </form>
-      {lists === null ? (
+      {failed ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm text-fg-muted">
+            Couldn&apos;t load your saved shortlists right now.
+          </p>
+          <button type="button" onClick={reload} className={button("secondary", "sm")}>
+            Try again
+          </button>
+        </div>
+      ) : lists === null ? (
         <p className="text-sm text-fg-subtle">Loading saved shortlists…</p>
       ) : lists.length === 0 ? (
         <p className="text-sm text-fg-subtle">No saved shortlists yet.</p>
@@ -398,8 +413,11 @@ export function PublicShortlistView({ slug }: { slug: string }) {
   const [state, setState] = useState<
     | { status: "loading" }
     | { status: "missing" }
+    | { status: "failed" }
     | { status: "ok"; title: string; entries: CompareEntry[] }
   >({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  // Another attempt reads the same list again.
   useEffect(() => {
     let cancelled = false;
     setState({ status: "loading" });
@@ -411,25 +429,38 @@ export function PublicShortlistView({ slug }: { slug: string }) {
         );
       })
       .catch(() => {
-        if (!cancelled) setState({ status: "missing" });
+        if (!cancelled) setState({ status: "failed" });
       });
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, attempt]);
 
   if (state.status === "loading") {
     return <p className="py-24 text-center text-sm text-fg-subtle">Loading shortlist…</p>;
   }
-  if (state.status === "missing") {
+  if (state.status !== "ok") {
+    const failed = state.status === "failed";
     return (
       <div className="flex flex-col items-center gap-5 rounded-stage bg-surface px-6 py-24 text-center shadow-tile">
         <p className="max-w-sm text-ui text-fg-muted">
-          This shortlist doesn&apos;t exist or isn&apos;t public.
+          {failed
+            ? "Couldn't load this shortlist right now."
+            : "This shortlist doesn't exist or isn't public."}
         </p>
-        <Link to="/shortlist" className={button("secondary", "md")}>
-          Your shortlist
-        </Link>
+        {failed ? (
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className={button("accent", "md")}
+          >
+            Try again
+          </button>
+        ) : (
+          <Link to="/shortlist" className={button("secondary", "md")}>
+            Your shortlist
+          </Link>
+        )}
       </div>
     );
   }

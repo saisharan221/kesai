@@ -39,6 +39,17 @@
   }
 }
 
+/* What floats at the bottom of a small screen, the shortlist or the question about cookies: a toast
+   shows above it, not on it. */
+@media (max-width: 63.99rem) {
+  body:has([data-tray]) {
+    --dock: 3.5rem;
+  }
+  body:has([data-consent]) {
+    --dock: 10rem;
+  }
+}
+
 /* A card in a long list, painted only when it nears the screen. The browser cuts such a card off
    at its box, so the box reaches past the card far enough to keep its edge and shadow. At most the
    smallest gap between cards (gap-3), or it would cover the next one. */

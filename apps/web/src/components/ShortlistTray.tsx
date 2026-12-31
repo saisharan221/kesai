@@ -1,23 +1,25 @@
 import { Icon } from "@cc/ui";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { isPlatformPath } from "../lib/nav.ts";
 import { shortlist, shortlistSearch } from "../lib/store.ts";
 
-/** Floating "Shortlist (n)" pill, shown once something is shortlisted. Hidden on /shortlist. */
+/** The shortlist and its count, floating over the catalogue once something is starred. Only where
+ *  the header has no room for its star and there is no sidebar. */
 export function ShortlistTray() {
   const ids = shortlist.use();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (!ids.length || pathname.startsWith("/shortlist")) return null;
+  if (!ids.length || !isPlatformPath(pathname) || pathname.startsWith("/shortlist")) return null;
   return (
     <Link
       to="/shortlist"
       search={shortlistSearch(ids)}
-      className="glass fixed right-6 bottom-6 z-[70] flex h-12 items-center gap-2.5 rounded-full pr-5 pl-4 text-sm font-medium text-fg transition-transform duration-200 animate-[pop-in_0.3s_var(--ease-bounce)] hover:-translate-y-0.5"
+      data-tray
+      // Under the header, so its open menu covers it.
+      className="fixed right-4 bottom-4 z-30 flex h-12 items-center gap-2.5 rounded-full bg-surface-2 px-4 text-sm font-medium text-fg shadow-pop animate-[pop-in_0.3s_var(--ease-bounce)] lg:hidden"
     >
       <Icon name="star" size={16} filled className="text-star" />
       Shortlist
-      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 font-mono text-2xs font-medium text-accent-fg tabular-nums">
-        {ids.length}
-      </span>
+      <span className="font-mono text-meta text-fg-muted tabular-nums">{ids.length}</span>
     </Link>
   );
 }

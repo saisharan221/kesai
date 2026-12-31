@@ -39,6 +39,8 @@ import { site } from "../lib/site.ts";
 import { CLOSE_LIFT, closeUp, PHONE_STAGE } from "../lib/stage.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
+import { LibMark } from "./LibMark.tsx";
+import { useCopied } from "./mcp-ui.ts";
 import { ShortlistToggle } from "./ShortlistButton.tsx";
 import { ShowMore, useProgressive } from "./ShowMore.tsx";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
@@ -77,17 +79,11 @@ export interface CompareGridProps {
   entries: CompareEntry[];
   typeLabel: string;
   previewOrigin?: string;
-  /** "stage": compact mini-compare (no filters, URL state or shortlist bar). */
+  /** "stage": small tiles of mixed components, as on the shortlist (no filters, no URL state). */
   variant?: "page" | "stage";
   /** Page variant: state owned by the router's search params. */
   state?: CompareState;
   onStateChange?: (patch: Partial<CompareState>) => void;
-  /** Stage variant: link to the full comparison. */
-  fullHref?: { type: string };
-  /** Stage variant: heading shown in the same row as the controls. */
-  stageTitle?: string;
-  /** Stage variant: how many libraries the full comparison has, shown beside the heading. */
-  stageCount?: number;
 }
 
 function originOf(url: string): string {
@@ -122,9 +118,6 @@ export function CompareGrid({
   variant = "page",
   state: controlled,
   onStateChange,
-  fullHref,
-  stageTitle,
-  stageCount,
 }: CompareGridProps) {
   const stage = variant === "stage";
   const [local, setLocal] = useState<CompareState>(DEFAULT_COMPARE_STATE);
@@ -270,7 +263,11 @@ export function CompareGrid({
   const openToggle = (
     <button
       type="button"
-      className={opened ? button("secondary", "md") : button(stage ? "primary" : "accent", "md")}
+      className={button(
+        opened || stage ? "secondary" : "accent",
+        "md",
+        stage ? undefined : "tip-start",
+      )}
       aria-pressed={opened}
       onClick={opened ? doCloseAll : doOpenAll}
       data-tip={opened ? "Close every open preview (Esc)" : "Open every visible preview at once"}
@@ -286,7 +283,10 @@ export function CompareGrid({
       className={toggle(
         view === "phone",
         "md",
-        view === "phone" ? "max-sm:aspect-square max-sm:px-0" : "max-sm:hidden",
+        cn(
+          stage && "tip-start",
+          view === "phone" ? "max-sm:aspect-square max-sm:px-0" : "max-sm:hidden",
+        ),
       )}
       aria-pressed={view === "phone"}
       aria-label="Phone"
@@ -313,36 +313,17 @@ export function CompareGrid({
     <div>
       {stage && (
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          {stageTitle && (
-            <h2 className="mr-auto flex w-full items-baseline gap-3 pl-1 text-xl font-semibold tracking-[-0.03em] text-fg sm:w-auto">
-              {stageTitle}
-              {stageCount ? (
-                <span className="text-ui font-medium tracking-normal text-fg-subtle tabular-nums">
-                  {stageCount} libraries
-                </span>
-              ) : null}
-            </h2>
-          )}
           {phoneToggle}
           {openToggle}
-          {fullHref && (
-            <Link
-              to="/compare/$type"
-              params={{ type: fullHref.type }}
-              className={button("ghost", "md", cn("max-sm:hidden", !stageTitle && "ml-auto"))}
-            >
-              Full comparison
-              <Icon name="arrowRight" size={15} />
-            </Link>
-          )}
         </div>
       )}
 
       {!stage && (
-        <div className="tips-below pinned top-(--header-h) z-30 -mx-(--frame-x) mb-8 px-(--frame-x) py-3 max-sm:static sm:sticky">
+        // While its View panel is open the bar goes over the floating shortlist too.
+        <div className="tips-below pinned z-30 -mx-(--frame-x) mb-8 px-(--frame-x) py-3 has-[[role=dialog]]:z-35 max-sm:relative sm:sticky sm:top-(--header-h)">
           {/* One line where it fits. On a small laptop the link button gives up its label for that,
               and below that the sources take a line of their own, as they do on a phone. */}
-          <div className="@container flex flex-wrap items-center gap-3">
+          <div className="@container relative flex flex-wrap items-center gap-3">
             {openToggle}
             {phoneToggle}
             <button
@@ -437,7 +418,7 @@ export function CompareGrid({
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
             openSignal={openSignal}
-            typeLabel={typeLabel}
+            what={stage ? e.title : typeLabel}
             compact={stage}
           />
         ))}
@@ -467,56 +448,6 @@ export function CompareGrid({
         </div>
       )}
     </div>
-  );
-}
-
-/** The library's own mark, or its initials on a quiet disc when it has none. */
-export function LibMark({
-  name,
-  logo,
-  size = "md",
-}: {
-  name: string;
-  logo?: string | null;
-  size?: "sm" | "md" | "lg";
-}) {
-  const cls =
-    size === "lg"
-      ? "size-16 rounded-tile"
-      : size === "md"
-        ? "size-9 rounded-item"
-        : "size-7 rounded-mini";
-  if (logo) {
-    return (
-      <img
-        src={logo}
-        alt=""
-        width={size === "lg" ? 64 : 36}
-        height={size === "lg" ? 64 : 36}
-        loading="lazy"
-        decoding="async"
-        className={cn("shrink-0 bg-surface-2 object-cover", cls)}
-      />
-    );
-  }
-  const letters = name
-    .replace(/[^A-Za-z0-9 ]/g, "")
-    .split(/\s+/)
-    .map((w) => w[0] ?? "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex shrink-0 items-center justify-center bg-surface-2 font-mono text-fg-muted",
-        size === "lg" ? "text-base" : "text-meta",
-        cls,
-      )}
-    >
-      {letters || "?"}
-    </span>
   );
 }
 
@@ -702,7 +633,8 @@ interface TileProps {
   themeParam: string | null;
   themeOn: boolean;
   openSignal: number;
-  typeLabel: string;
+  /** The component it shows, in the words of its picture. */
+  what: string;
   compact?: boolean;
 }
 
@@ -719,7 +651,7 @@ function Tile({
   themeParam,
   themeOn,
   openSignal,
-  typeLabel,
+  what,
   compact = false,
 }: TileProps) {
   const ref = useRef<HTMLLIElement>(null);
@@ -729,10 +661,9 @@ function Tile({
   const [ready, setReady] = useState(false);
   const [width, setWidth] = useState(0);
   const [copying, setCopying] = useState(false);
-  const [copiedInstall, setCopiedInstall] = useState(false);
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const { copied, copy } = useCopied();
+  const copiedInstall = copied === "install";
+  const copiedPrompt = copied === "prompt";
   const pendingOpen = useRef(false);
   const readyRef = useRef(false);
   readyRef.current = ready;
@@ -780,13 +711,6 @@ function Tile({
   );
 
   useEffect(() => () => releaseSlot(e.id), [e.id]);
-  useEffect(
-    () => () => {
-      clearTimeout(copiedTimer.current);
-      clearTimeout(promptTimer.current);
-    },
-    [],
-  );
 
   // Live on hover intent or focus only. Tiles never swap on their own while the page scrolls:
   // a pointer resting for a beat means interest, one passing over on the way down doesn't.
@@ -929,12 +853,7 @@ function Tile({
   };
 
   const copyInstall = async () => {
-    if (!e.install) return;
-    if (!(await copyText(e.install, "Install command copied"))) return;
-    taken();
-    setCopiedInstall(true);
-    clearTimeout(copiedTimer.current);
-    copiedTimer.current = setTimeout(() => setCopiedInstall(false), 1600);
+    if (e.install && (await copy("install", e.install, "Install command copied"))) taken();
   };
 
   const copyPrompt = async () => {
@@ -943,7 +862,7 @@ function Tile({
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    if (!(await copyText(prompt, "Agent prompt copied"))) return;
+    if (!(await copy("prompt", prompt, "Agent prompt copied"))) return;
     taken();
     if (POSTHOG_ENABLED) {
       posthog.capture("agent_prompt_copied", {
@@ -952,9 +871,6 @@ function Tile({
         item: e.item,
       });
     }
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1600);
   };
 
   return (
@@ -979,7 +895,7 @@ function Tile({
         className={cn("flex items-center", compact ? "gap-2.5 px-0.5 pb-2.5" : "gap-3 px-1 pb-3.5")}
       >
         <LibMark name={e.library} logo={e.logo} size={compact ? "sm" : "md"} />
-        <div className="min-w-0 flex-1">
+        <div className={cn("min-w-0 flex-1", compact && "flex items-baseline gap-2.5")}>
           <Link
             to="/libraries/$slug"
             params={{ slug: e.lib }}
@@ -991,17 +907,19 @@ function Tile({
           >
             {e.library}
           </Link>
-          {!compact && (
-            <Link
-              to="/c/$lib/$"
-              params={{ lib: e.lib, _splat: e.item }}
-              className="block truncate text-meta leading-6 text-fg-subtle transition-colors hover:text-fg-muted"
-            >
-              {e.title}
-            </Link>
-          )}
+          <Link
+            to="/c/$lib/$"
+            params={{ lib: e.lib, _splat: e.item }}
+            className="block truncate text-meta leading-6 text-fg-subtle transition-colors hover:text-fg-muted"
+          >
+            {e.title}
+          </Link>
         </div>
-        <ShortlistToggle id={e.id} name={e.library} className="tip-end" />
+        <ShortlistToggle
+          id={e.id}
+          name={compact ? `${e.library} ${e.title}` : e.library}
+          className="tip-end"
+        />
       </header>
 
       <div
@@ -1023,7 +941,7 @@ function Tile({
             <img
               key={p.src}
               src={p.src}
-              alt={`${e.library} ${typeLabel.toLowerCase()}`}
+              alt={`${e.library} ${what.toLowerCase()}`}
               // Lazy even at the top: the hidden theme's picture is then never downloaded.
               loading="lazy"
               fetchPriority={index < 4 ? "high" : "auto"}
@@ -1049,7 +967,7 @@ function Tile({
             key={attempt}
             ref={frameRef}
             src={src}
-            title={`${e.library} ${typeLabel.toLowerCase()}, live preview`}
+            title={`${e.library} ${what.toLowerCase()}, live preview`}
             sandbox={PREVIEW_SANDBOX}
             loading="eager"
             className={cn(
@@ -1131,7 +1049,7 @@ function Tile({
                 <EntryFacts entry={e} />
                 <button
                   type="button"
-                  className={button("secondary", "sm", "mt-4")}
+                  className={button("secondary", "sm", "tip-start mt-4")}
                   onClick={copyCode}
                   disabled={copying || !e.sourceFile}
                   data-tip="Copies every file, with a credit header"
@@ -1211,7 +1129,7 @@ function hostOf(url: string): string {
   }
 }
 
-/** The measured facts for one entry, as a definition list. */
+/** What the tile doesn't show already: its size, licence and install command are on it. */
 export function EntryFacts({ entry: e }: { entry: CompareEntry }) {
   const packages = e.facts.packages.length
     ? e.facts.packages
@@ -1230,22 +1148,12 @@ export function EntryFacts({ entry: e }: { entry: CompareEntry }) {
       <dd>{e.facts.engines.join(", ") || "None"}</dd>
       <dt className="text-fg-subtle">Packages</dt>
       <dd className="break-words">{packages}</dd>
-      <dt className="text-fg-subtle">Size</dt>
-      <dd className="tabular-nums">{e.sizeKB ? `${e.sizeKB} KB gzipped` : "Not measured"}</dd>
-      <dt className="text-fg-subtle">Licence</dt>
-      <dd>{e.licence}</dd>
       <dt className="text-fg-subtle">Registry item</dt>
       <dd className="font-mono text-meta break-all">{e.item}</dd>
       {e.author && (
         <>
           <dt className="text-fg-subtle">Author</dt>
           <dd>{e.author}</dd>
-        </>
-      )}
-      {e.install && (
-        <>
-          <dt className="text-fg-subtle">Install</dt>
-          <dd className="font-mono text-meta break-all">{e.install}</dd>
         </>
       )}
       {e.homepage && (

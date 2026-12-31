@@ -2,7 +2,7 @@ import { ADAPTER_LABELS, compactNumber } from "@cc/core";
 import { chip, chipCount, cn, Icon, input, segment, segmented } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { LibMark } from "../../components/CompareGrid.tsx";
+import { LibMark } from "../../components/LibMark.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";

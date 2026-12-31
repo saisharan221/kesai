@@ -1,14 +1,13 @@
 import type { CompareEntry } from "@cc/core";
 import { cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
 import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { pictureOf } from "../lib/collage.ts";
 import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
-import { copyText } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
-import { LibMark } from "./CompareGrid.tsx";
+import { LibMark } from "./LibMark.tsx";
+import { useCopied } from "./mcp-ui.ts";
 import { PreviewPicture } from "./PreviewPicture.tsx";
 
 /** One previewed component in a grid: its thumbnail, library, title, and 1-click agent prompt. */
@@ -21,21 +20,17 @@ export function PreviewCard({
   showLibrary?: boolean;
   eager?: boolean;
 }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const { copied, copy } = useCopied();
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = componentAgentPrompt(e, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${e.library} ${e.title}`);
+    const done = await copy("prompt", prompt, `Agent prompt copied for ${e.library} ${e.title}`);
+    if (!done) return;
     track("copy_part", { part: e.id, placement: "card" });
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1800);
     if (POSTHOG_ENABLED) {
       posthog.capture("agent_prompt_copied", {
         surface: "preview_card",

@@ -1,9 +1,10 @@
 import { plural, typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { useCopied } from "../../components/mcp-ui.ts";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
@@ -22,7 +23,6 @@ import {
   seo,
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
-import { copyText } from "../../lib/store.ts";
 import { track } from "../../lib/track.ts";
 
 const TYPE_PATTERN = /^[a-z0-9-]{1,80}$/;
@@ -95,23 +95,18 @@ function ComponentTypePage() {
   const { type } = Route.useParams();
   const { page } = Route.useLoaderData();
   const [adapter, setAdapter] = useState<string>("all");
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(promptTimer.current), []);
+  const { copied, copy } = useCopied();
   const pages = useProgressive(`${type}|${adapter}`);
   const label = page?.label ?? typeLabel(type);
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = compareAgentPrompt(type, label, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${label}`);
+    if (!(await copy("prompt", prompt, `Agent prompt copied for ${label}`))) return;
     track("copy_part", { part: type, placement: "component" });
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
       posthog.capture("agent_prompt_copied", {
         surface: "components_type_page",
@@ -150,23 +145,6 @@ function ComponentTypePage() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0">
             <h1 className="list-title">{label}</h1>
-            <p className="mt-3 max-w-xl text-ui text-fg-muted lg:hidden">
-              Every live {label.toLowerCase()} preview in the catalog.
-              {page.compareCount > 0 && (
-                <>
-                  {" "}
-                  You can also{" "}
-                  <Link
-                    to="/compare/$type"
-                    params={{ type: page.type }}
-                    className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
-                  >
-                    line them up side by side
-                  </Link>
-                  .
-                </>
-              )}
-            </p>
             <p className="mt-3 text-ui text-fg-muted lg:mt-2">
               {plural(page.previewCount, "live preview")} from{" "}
               {plural(page.libraryCount, "library", "libraries")}
@@ -187,11 +165,11 @@ function ComponentTypePage() {
             <button
               type="button"
               onClick={copyPrompt}
-              className={button("secondary", "lg", "lg:h-10 lg:px-[1.125rem] lg:text-sm")}
+              className={button("secondary", "lg", "tip-end lg:h-10 lg:px-[1.125rem] lg:text-sm")}
               data-tip="Paste into Claude Code, Cursor or any coding agent"
             >
-              <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
-              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+              <Icon name={copied ? "check" : "copy"} size={15} />
+              {copied ? "Prompt copied" : "Copy agent prompt"}
             </button>
           </div>
         </div>

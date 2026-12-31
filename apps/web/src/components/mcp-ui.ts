@@ -2,7 +2,8 @@
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 import { copyText } from "../lib/store.ts";
 
-/** Copy with a short-lived checkmark. `copied` holds the key of the last thing copied. */
+/** Copy with a short-lived checkmark. `copied` holds the key of the last thing copied, and `copy`
+ *  says whether it worked. */
 export function useCopied(ms = 1600) {
   const [copied, setCopied] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -10,10 +11,12 @@ export function useCopied(ms = 1600) {
   const copy = useCallback(
     async (key: string, text: string, message: string) => {
       const ok = await copyText(text, message);
-      if (!ok) return;
-      setCopied(key);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(null), ms);
+      if (ok) {
+        setCopied(key);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setCopied(null), ms);
+      }
+      return ok;
     },
     [ms],
   );

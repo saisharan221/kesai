@@ -1,7 +1,7 @@
 // "Try in my theme": off by default, registry entries only, never changes copied code. Sends shadcn
 // CSS variables to each preview as ?theme=<base64url JSON>; the preview runtime applies them
 // before paint.
-import { cn, segment, segmented } from "@cc/ui";
+import { cn, segment, segmented, switchTrack } from "@cc/ui";
 import { useState } from "react";
 
 export interface PreviewTheme {
@@ -80,10 +80,6 @@ export function primaryContrast(t: PreviewTheme): number {
   const bg = luminance(PRIMARY_L, t.chroma, t.hue);
   return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
 }
-
-/** A pill switch drawn after a visually hidden checkbox (`peer`). */
-export const switchTrack =
-  "relative h-5 w-9 shrink-0 rounded-full bg-surface-3 transition-colors peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-accent after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-fg after:transition-transform peer-checked:after:translate-x-4 peer-checked:after:bg-accent-fg";
 
 /** "Try in my theme": an on/off switch, then colour, radius and font. Used inside the View menu. */
 export function ThemeControls({

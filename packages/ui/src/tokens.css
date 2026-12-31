@@ -262,13 +262,6 @@
     box-shadow: var(--shadow-tile);
   }
 
-  /* Frosted surface for floating UI (tray, pills over imagery). */
-  .glass {
-    background: color-mix(in oklab, var(--surface-2) 78%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: var(--shadow-lift);
-  }
-
   /* A bar that is pinned while the page passes under it. Only a breath of that shows through: any
      more, and the bar takes on its colours. */
   .pinned {
@@ -336,6 +329,13 @@
   }
 }
 
+/* An iPhone zooms the page into a field with smaller text than this, and leaves it zoomed. */
+@media (pointer: coarse) {
+  :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
+
 /* Tooltip: [data-tip] on any element. CSS only, appears after a short delay. The position rule is
    layered (above) so utilities like `absolute` still win; the text is decorative to assistive tech
    (the control's own name or aria-label says what it does). */
@@ -379,8 +379,21 @@
     opacity: 0;
   }
 }
+/* A tap leaves a control hovered, and its tooltip standing over what it just changed. */
+@media (hover: none) {
+  [data-tip]:hover:not(:focus-visible)::after {
+    display: none;
+  }
+}
+/* A window as narrow as a phone has no room for one. */
+@media (width <= 48rem) {
+  [data-tip]:is(:hover, :focus-visible)::after {
+    display: none;
+  }
+}
 /* `.tips-below` on a container: its tooltips open under the controls (a sticky bar at the top).
-   `.tip-end` on a control at a right edge: the tooltip aligns to its right side. */
+   `.tip-start` and `.tip-end` on a control at a left or right edge: the tooltip lines up with that
+   side of it, so neither the window nor the sidebar cuts it off. */
 .tips-below [data-tip]::after {
   top: calc(100% + 8px);
   bottom: auto;
@@ -390,14 +403,21 @@
 .tips-below [data-tip]:focus-visible::after {
   translate: -50% 0;
 }
+[data-tip].tip-start::after {
+  left: 0;
+  translate: 0 4px;
+}
 [data-tip].tip-end::after {
   left: auto;
   right: 0;
   translate: 0 4px;
 }
+.tips-below [data-tip].tip-start::after,
 .tips-below [data-tip].tip-end::after {
   translate: 0 -4px;
 }
+[data-tip].tip-start:hover::after,
+[data-tip].tip-start:focus-visible::after,
 [data-tip].tip-end:hover::after,
 [data-tip].tip-end:focus-visible::after {
   translate: 0 0;

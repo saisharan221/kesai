@@ -1,9 +1,10 @@
 import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
 import { button, card, chip, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Breadcrumbs, crumbLink, LibMark } from "../../components/CompareGrid.tsx";
+import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
+import { LibMark } from "../../components/LibMark.tsx";
+import { useCopied } from "../../components/mcp-ui.ts";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
@@ -18,7 +19,6 @@ import {
   seo,
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
-import { copyText } from "../../lib/store.ts";
 import { track } from "../../lib/track.ts";
 
 export const Route = createFileRoute("/libraries/$slug")({
@@ -104,21 +104,16 @@ const capital = (word: string | null) => word && word.charAt(0).toUpperCase() + 
 
 function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   const { library: l, previews, items, compareTypes } = detail;
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(promptTimer.current), []);
+  const { copied, copy } = useCopied();
 
-  const copyPrompt = () => {
+  const copyPrompt = async () => {
     const prompt = libraryAgentPrompt(l.slug, l.name, {
       siteUrl: site.SITE_URL,
       mcpUrl: site.MCP_URL,
       githubRepo: site.GITHUB_REPO,
     });
-    copyText(prompt, `Agent prompt copied for ${l.name}`);
+    if (!(await copy("prompt", prompt, `Agent prompt copied for ${l.name}`))) return;
     track("copy_part", { part: l.slug, placement: "library" });
-    setCopiedPrompt(true);
-    clearTimeout(promptTimer.current);
-    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
     if (POSTHOG_ENABLED) {
       posthog.capture("agent_prompt_copied", {
         surface: "library_page",
@@ -158,11 +153,11 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
           <button
             type="button"
             onClick={copyPrompt}
-            className={button("primary", "md")}
+            className={button("primary", "md", "tip-start")}
             data-tip="Paste into Claude Code, Cursor or any coding agent"
           >
-            <Icon name={copiedPrompt ? "check" : "copy"} size={15} />
-            {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+            <Icon name={copied ? "check" : "copy"} size={15} />
+            {copied ? "Prompt copied" : "Copy agent prompt"}
           </button>
           {l.homepage && (
             <a

@@ -106,6 +106,10 @@ export const kbd =
 export const input =
   "h-10 w-full rounded-full bg-surface-2 px-4 text-sm text-fg placeholder:text-fg-subtle outline-none transition-shadow focus:shadow-[0_0_0_2px_var(--accent)]";
 
+/** An on/off switch, drawn after a visually hidden checkbox (`peer sr-only`) in the same label. */
+export const switchTrack =
+  "relative h-5 w-9 shrink-0 rounded-full bg-surface-3 transition-colors peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-fg after:transition-transform peer-checked:after:translate-x-4 peer-checked:after:bg-accent-fg";
+
 /** A row in a menu or popover. */
 export const menuItem =
   "flex h-10 w-full items-center gap-2.5 rounded-item px-3 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg";

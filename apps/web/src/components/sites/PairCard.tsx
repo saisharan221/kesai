@@ -5,7 +5,7 @@ import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { GalleryPart } from "../../lib/sites.server.ts";
 import { partSlug } from "../../lib/sites.ts";
-import { LibMark } from "../CompareGrid.tsx";
+import { LibMark } from "../LibMark.tsx";
 import { CropStage, MatchThumb } from "./Crop.tsx";
 import { SiteLogo } from "./SiteLogo.tsx";
 
