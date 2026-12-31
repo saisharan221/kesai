@@ -27,12 +27,9 @@ export function ExtractabilityBadge({
 
 export function SectionCard({
   section,
-  showKind = true,
   eager = false,
 }: {
   section: SectionCardData;
-  /** Off when every card on screen shares the kind (a filtered gallery, "more of this kind"). */
-  showKind?: boolean;
   eager?: boolean;
 }) {
   return (
@@ -55,10 +52,7 @@ export function SectionCard({
       </span>
       <span className="flex flex-col gap-1 px-1">
         <span className="text-ui font-medium text-pretty text-fg">{section.name}</span>
-        <span className="text-meta text-fg-subtle">
-          {section.siteName}
-          {showKind && `, ${section.kindLabel.toLowerCase()}`}
-        </span>
+        <span className="text-meta text-fg-subtle">{section.siteName}</span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <ExtractabilityBadge level={section.extractability} />
           {section.sourceReady && (

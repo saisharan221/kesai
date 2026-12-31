@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { ExtractabilityBadge, SectionCard } from "../../components/sections/SectionCard.tsx";
 import { fetchSection } from "../../lib/sections.functions.ts";
-import { fileLines, specLabel } from "../../lib/sections.ts";
+import { fileLines, KIND_NAMES, specLabel } from "../../lib/sections.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { shortUrl } from "../../lib/sites.ts";
@@ -114,7 +114,7 @@ function SectionPage() {
 
   return (
     <div className="frame pt-10 pb-16 lg:pt-8 [&_:focus-visible]:outline-fg">
-      <article className="mx-auto max-w-3xl">
+      <article className="max-w-3xl">
         <Breadcrumbs
           className="mb-5"
           trail={[
@@ -127,9 +127,7 @@ function SectionPage() {
           ]}
           current={s.site.name}
         />
-        <h1 className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl sm:tracking-[-0.04em]">
-          {s.name}
-        </h1>
+        <h1 className="list-title text-balance">{s.name}</h1>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href={s.site.url}
@@ -243,7 +241,7 @@ function SectionPage() {
           <section aria-labelledby="more-sections" className="mt-24">
             <div className="flex items-baseline justify-between gap-4">
               <h2 id="more-sections" className="text-xl font-semibold tracking-[-0.025em]">
-                More {kindLabel.toLowerCase()} sections
+                More {KIND_NAMES[s.kind].many}
               </h2>
               <Link
                 to="/sections"
@@ -256,7 +254,7 @@ function SectionPage() {
             <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-3">
               {more.map((m) => (
                 <li key={m.slug} className="min-w-0">
-                  <SectionCard section={m} showKind={false} />
+                  <SectionCard section={m} />
                 </li>
               ))}
             </ul>

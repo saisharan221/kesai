@@ -25,6 +25,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-31-sections-by-kind",
+    date: "2026-12-31",
+    tag: "catalog",
+    title: "Landing-page sections, by kind",
+    summary:
+      "333 sections of shipped open-source sites, each with how it is built and where its code is.",
+    details: [
+      "- [Sections](/sections) shows a few of each kind, in the order a landing page has them.",
+      "- Every kind has a page of its own, such as [hero sections](/sections?kind=hero) and [bento grids](/sections?kind=bento).",
+      "- Over MCP, `find_sections` finds the ones that suit a page, and `get_section` gives your agent the specs and source of one.",
+    ].join("\n"),
+  },
+  {
     id: "2026-12-30-real-product-ui",
     date: "2026-12-30",
     tag: "design",

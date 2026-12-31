@@ -4,6 +4,7 @@ import { getSitemapEntries, type SitemapEntry } from "../lib/catalog.server.ts";
 import { PUBLIC_CACHE_CONTROL } from "../lib/http-policy.ts";
 import { getSitemapEligibility } from "../lib/indexing.server.ts";
 import { filterIndexableSitemapEntries } from "../lib/indexing.ts";
+import { sectionPaths } from "../lib/sections.server.ts";
 import { canonicalUrl } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { getSitesSitemapEntries } from "../lib/sites.server.ts";
@@ -60,7 +61,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         ]);
         const entries: SitemapEntry[] = filterIndexableSitemapEntries(
           [
-            ...STATIC_PATHS.map((path) => ({ path, lastmod: null })),
+            ...[...STATIC_PATHS, ...sectionPaths()].map((path) => ({ path, lastmod: null })),
             ...blog,
             ...siteEntries,
             ...dynamic,
