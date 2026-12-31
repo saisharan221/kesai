@@ -2,8 +2,8 @@
 // order: its prints on the sheet, its line in the list, its packing slip.
 import { useState } from "react";
 import { DECKLE } from "../example.ts";
-import { type AppProps, Room, useBuild } from "../Room.tsx";
-import { ORDERS, type Order, PRINTED, stateOf } from "./data.ts";
+import { type AppProps, Room, useBuild, useCheck } from "../Room.tsx";
+import { ORDERS, type Order, PRINTED, stateOf, TRIED } from "./data.ts";
 import { Orders } from "./Orders.tsx";
 import { Sheet } from "./Sheet.tsx";
 import { Slip } from "./Slip.tsx";
@@ -22,6 +22,8 @@ export function Deckle({ take, onAgain }: AppProps) {
     build.finish();
     setChosen(id);
   };
+  const pack = (id: string) => setPacked((p) => [...p, id]);
+  useCheck(build, [() => setChosen(TRIED[0]), () => setChosen(TRIED[1]), () => pack(TRIED[1])]);
   return (
     <Room example={DECKLE} build={build} take={take} onAgain={onAgain} className="dk">
       <div className="dk-bar-top">
@@ -59,7 +61,7 @@ export function Deckle({ take, onAgain }: AppProps) {
         state={stateOf(order, at, packed)}
         onPack={() => {
           build.finish();
-          setPacked((p) => [...p, chosen]);
+          pack(chosen);
         }}
       />
       <Sold />

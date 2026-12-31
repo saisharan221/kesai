@@ -188,9 +188,6 @@
   background: oklch(1 0 0 / 0.1);
   color: oklch(0.99 0 0);
 }
-.ex-lens {
-  display: none;
-}
 @container (min-width: 44rem) {
   .ex-agent {
     top: 0.625rem;
@@ -244,7 +241,7 @@
     --add-2: 4150ms;
     --add-3: 4900ms;
     --check: 5850ms;
-    --done: 7100ms;
+    --done: 7350ms;
   }
   .ex-app[data-building] .ex-part {
     --at: calc(var(--add-1) + 60ms);
@@ -265,10 +262,10 @@
 
   /* The agent's steps, one after the other in the same place. */
   .ex-app[data-building] .ex-agent {
-    animation: ex-agent 7500ms var(--ease-hero) backwards;
+    animation: ex-agent 7750ms var(--ease-hero) backwards;
   }
   .ex-app[data-building] .ex-mark b {
-    animation: ex-work 440ms ease-in-out 16 alternate;
+    animation: ex-work 440ms ease-in-out 17 alternate;
   }
   .ex-app[data-building] .ex-mark b + b {
     animation-delay: -440ms;
@@ -333,24 +330,6 @@
   .ex-app[data-building] .ex-again {
     animation: ex-pop 460ms var(--spring) calc(var(--done) + 200ms) backwards;
   }
-
-  /* The check: a lens in the shape of the mark passes over the page once. */
-  .ex-app[data-building] .ex-lens {
-    position: absolute;
-    z-index: 1;
-    top: 4.25rem;
-    bottom: 0.75rem;
-    left: 0;
-    display: block;
-    width: 5.5rem;
-    border-radius: 999px;
-    box-shadow:
-      inset 0 0 0 1.5px oklch(1 0 0 / 0.55),
-      inset 0 0 28px oklch(0.8 0.12 255 / 0.35),
-      0 24px 60px -10px oklch(0.05 0.02 268 / 0.7);
-    backdrop-filter: brightness(1.35) saturate(1.2);
-    animation: ex-scan 1250ms cubic-bezier(0.55, 0, 0.35, 1) calc(var(--check) + 60ms) both;
-  }
 }
 @keyframes ex-land {
   from {
@@ -414,46 +393,32 @@
 /* Its width follows what it says (example.ts). */
 @keyframes ex-agent {
   0%,
-  19.3% {
+  18.7% {
     width: var(--w0);
   }
-  24.4%,
-  40.6% {
+  23.6%,
+  39.4% {
     width: var(--w1);
   }
-  45.7%,
-  55.3% {
+  44.3%,
+  53.5% {
     width: var(--w2);
   }
-  60.4%,
-  65.3% {
+  58.5%,
+  63.2% {
     width: var(--w3);
   }
-  70.4%,
-  78% {
+  68.1%,
+  75.5% {
     width: var(--w4);
   }
-  83.1%,
-  94.6% {
+  80.4%,
+  94.8% {
     width: var(--w5);
   }
   99.7%,
   100% {
     width: var(--w-done);
-  }
-}
-@keyframes ex-scan {
-  0% {
-    opacity: 0;
-    transform: translateX(-6rem);
-  }
-  8%,
-  92% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(75rem);
   }
 }
 
@@ -464,8 +429,7 @@
     /* biome-ignore lint/complexity/noImportantStyles: beats every step of the timeline above. */
     animation: none !important;
   }
-  .ex-app[data-building="first"] .ex-say:not([data-step="done"]),
-  .ex-app[data-building="first"] .ex-lens {
+  .ex-app[data-building="first"] .ex-say:not([data-step="done"]) {
     visibility: hidden;
   }
 }

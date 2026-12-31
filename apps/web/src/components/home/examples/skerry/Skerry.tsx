@@ -2,7 +2,7 @@
 // sailing: its crossing on the chart, its seats on deck.
 import { useEffect, useRef, useState } from "react";
 import { SKERRY } from "../example.ts";
-import { type AppProps, Room, useBuild } from "../Room.tsx";
+import { type AppProps, Room, useBuild, useCheck } from "../Room.tsx";
 import { Deck } from "./Deck.tsx";
 import { Departures } from "./Departures.tsx";
 import { NOW, SAILINGS, type Sailing } from "./data.ts";
@@ -17,6 +17,7 @@ export default function Skerry({ take, onAgain }: AppProps) {
   const chart = useRef<SVGSVGElement>(null);
   const [chosen, setChosen] = useState<Sailing>(SAILINGS[0]);
   const [aboard, setAboard] = useState<number>(SAILINGS[0].aboard);
+  useCheck(build, [() => setChosen(SAILINGS[2]), () => setChosen(SAILINGS[0])]);
   const boarding = build.running && !build.building && aboard < SAILINGS[0].booked;
   useEffect(() => {
     if (!boarding) return;

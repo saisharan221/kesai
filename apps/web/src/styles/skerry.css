@@ -120,9 +120,6 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
-.sk-way-light {
-  display: none;
-}
 .sk-berth {
   fill: none;
   stroke: var(--sk-chart-ink);
@@ -557,17 +554,6 @@
     stroke-dasharray: 1;
     animation: sk-draw 800ms var(--ease-out) backwards;
   }
-  /* A light runs down the chosen crossing, the way the boat will go. */
-  .sk[data-running] .sk-way-light {
-    display: block;
-    fill: none;
-    stroke: var(--sk-light-0);
-    stroke-width: 2.75;
-    stroke-linecap: round;
-    stroke-dasharray: 0.07 1.2;
-    stroke-dashoffset: 0.08;
-    animation: sk-run 3.6s 1s cubic-bezier(0.45, 0, 0.4, 1) infinite;
-  }
   .sk-fill {
     animation: sk-fill 760ms var(--ease-out) backwards;
   }
@@ -593,14 +579,11 @@
     transform-origin: bottom;
     animation: ex-grow 700ms var(--spring) calc(var(--at) + 240ms + var(--i) * 24ms) backwards;
   }
-  .sk[data-building] .sk-way {
+  .sk[data-building]:not([data-checking]) .sk-way {
     animation-duration: 900ms;
     animation-delay: calc(var(--add-1) + 480ms);
   }
-  .sk[data-building] .sk-way-light {
-    animation-delay: calc(var(--add-1) + 1400ms);
-  }
-  .sk[data-building] .sk-fill {
+  .sk[data-building]:not([data-checking]) .sk-fill {
     animation-duration: 1000ms;
     animation-delay: calc(var(--at) + 280ms);
   }
@@ -608,15 +591,6 @@
 @keyframes sk-draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-@keyframes sk-run {
-  0% {
-    stroke-dashoffset: 0.08;
-  }
-  70%,
-  100% {
-    stroke-dashoffset: -1.08;
   }
 }
 @keyframes sk-fill {

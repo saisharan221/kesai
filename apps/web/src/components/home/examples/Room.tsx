@@ -31,6 +31,9 @@ export interface Build {
   watched: boolean;
   /** The agent is still at work. */
   building: boolean;
+  /** It tries out what it has built. */
+  checking: boolean;
+  check: () => void;
   /** The visitor has started to use what is there. */
   finish: () => void;
 }
@@ -43,17 +46,43 @@ export function useBuild(take: number): Build {
   const running = useOnScreen(root);
   const watched = useOnScreen(root, 0, WATCHED);
   const [building, setBuilding] = useState(true);
+  const [checks, setChecks] = useState(false);
   useEffect(() => {
     // Where the build doesn't play by itself, there is nothing to wait for.
     if (reduceMotion() || (take === 0 && matchMedia("(max-width: 40rem)").matches))
       setBuilding(false);
   }, [take]);
-  return { root, running, watched, building, finish: () => setBuilding(false) };
+  return {
+    root,
+    running,
+    watched,
+    building,
+    checking: building && checks,
+    check: () => setChecks(true),
+    finish: () => setBuilding(false),
+  };
+}
+
+/** The check is as long as in examples.css (ms), and ends on what was tried last. */
+const CHECK = { begins: 200, tries: 1260 };
+
+/** What the agent does to check the app: it uses it, the way a visitor will. */
+export function useCheck({ checking }: Build, tries: readonly (() => void)[]) {
+  const all = useRef(tries);
+  all.current = tries;
+  useEffect(() => {
+    if (!checking) return;
+    const { length } = all.current;
+    const timers = all.current.map((_, i) =>
+      window.setTimeout(() => all.current[i]?.(), CHECK.begins + (i * CHECK.tries) / length),
+    );
+    return () => timers.forEach(window.clearTimeout);
+  }, [checking]);
 }
 
 export function Room({
   example,
-  build: { root, running, watched, building, finish },
+  build: { root, running, watched, building, checking, check, finish },
   take,
   onAgain,
   className,
@@ -68,11 +97,12 @@ export function Room({
   }, [wait, watched]);
   // While the agent studies a product, that product's screen rises from the landscape, and it lies
   // down again for somebody who scrolls on.
-  const studies = (e: AnimationEvent) => {
-    const { capture } = (e.target as HTMLElement).dataset;
+  const begins = (e: AnimationEvent) => {
+    const { capture, step } = (e.target as HTMLElement).dataset;
     if (e.animationName === "ex-pop" && capture && running)
       read(SCREENS.findIndex((s) => s.capture === capture));
     if (e.animationName === "ex-land") read(null);
+    if (e.animationName === "ex-say-in" && step === "check") check();
   };
   useEffect(() => (running ? () => read(null) : undefined), [running, read]);
   const last = example.studied.at(-1)?.capture;
@@ -86,11 +116,11 @@ export function Room({
       data-building={building ? (take === 0 ? "first" : "again") : undefined}
       data-running={running || undefined}
       data-wait={building ? wait : undefined}
-      onAnimationStart={studies}
+      data-checking={checking || undefined}
+      onAnimationStart={begins}
       onAnimationEnd={studied}
     >
       {children}
-      {building && <span className="ex-lens" aria-hidden="true" />}
       <Agent example={example} onAgain={onAgain} onDone={finish} />
     </div>
   );

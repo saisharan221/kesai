@@ -46,12 +46,7 @@ export function Slip({ order, state, onPack }: { order: Order; state: State; onP
             <i key={i} style={{ width: `${w}px` }} />
           ))}
         </span>
-        <button
-          type="button"
-          className="dk-pack"
-          disabled={packed || state === "stuck"}
-          onClick={onPack}
-        >
+        <button type="button" className="dk-pack" disabled={state !== "ready"} onClick={onPack}>
           {packed && <Icon name="check" size={16} />}
           {packed ? "Packed" : "Print label"}
         </button>

@@ -60,12 +60,6 @@ export function SeaChart({
           <path key={r} d={routePath(r)} className="sk-route" />
         ))}
         <path key={sailing.id} d={routePath(sailing.route)} pathLength={1} className="sk-way" />
-        <path
-          key={`${sailing.id}-light`}
-          d={routePath(sailing.route)}
-          pathLength={1}
-          className="sk-way-light"
-        />
         <g transform={`translate(${HARBOUR.join(" ")}) rotate(12)`}>
           {BERTHS.map((b) => (
             <path

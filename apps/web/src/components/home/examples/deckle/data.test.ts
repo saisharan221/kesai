@@ -12,6 +12,7 @@ import {
   SHEET,
   SOLD,
   stateOf,
+  TRIED,
 } from "./data.ts";
 
 const boxes = PLACED.map((p) => ({ ...p, ...measure(p.size) }));
@@ -53,4 +54,11 @@ test("today's sales, their change and the week's best add up", () => {
   expect(euros(SOLD.today)).toBe("€1,284");
   const sold = BEST.map((b) => b.sold as number);
   expect([...sold].sort((a, b) => b - a)).toEqual(sold);
+});
+
+test("what the agent tries out can be packed", () => {
+  for (const id of TRIED) {
+    const order = ORDERS.find((o) => o.id === id);
+    expect(order && stateOf(order, PRINTED, [])).toBe("ready");
+  }
 });

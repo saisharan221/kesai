@@ -1,11 +1,11 @@
-// The sheet on the printer: today's prints as they lie on the paper. What the printer has passed is
-// in colour, the rest is still a plan. Picking a print picks its order.
-import { type CSSProperties, type MouseEvent, useEffect, useState } from "react";
+// The sheet on the printer: today's prints as they lie on the paper. They come out in colour from
+// under the print bar, the rest is still a plan. Picking a print picks its order.
+import { type CSSProperties, type MouseEvent, useEffect } from "react";
 import { reduceMotion } from "../../../../lib/motion.ts";
 import { done, measure, PLACED, PRINTS, SHEET } from "./data.ts";
 
-/** Every pass of the carriage prints this much (cm). */
-const PASS = 1.6;
+/** The bar glides on by this much (cm) in this time (ms, as in deckle.css), without a stop between. */
+const STEP = { cm: 3, ms: 1500 };
 
 const percent = (cm: number, of: number) => `${((cm / of) * 100).toFixed(3)}%`;
 const places = PLACED.map((p) => {
@@ -14,6 +14,7 @@ const places = PLACED.map((p) => {
     ...p,
     w,
     h,
+    id: `${p.x}-${p.y}`,
     style: {
       left: percent(p.x, SHEET.w),
       top: percent(p.y, SHEET.h),
@@ -34,13 +35,19 @@ export function Sheet({
   at: number;
   chosen: string;
   running: boolean;
-  /** One more pass is done. */
-  onPrint: (cm: number) => void;
+  /** The bar goes on. */
+  onPrint: (next: (cm: number) => number) => void;
   onChoose: (order: string) => void;
 }) {
-  const [still, setStill] = useState(true);
-  useEffect(() => setStill(reduceMotion()), []);
   const over = at >= SHEET.w;
+  const prints = running && !over;
+  useEffect(() => {
+    if (!prints || reduceMotion()) return;
+    const on = () => onPrint((cm) => Math.min(SHEET.w, cm + STEP.cm));
+    on();
+    const timer = window.setInterval(on, STEP.ms);
+    return () => window.clearInterval(timer);
+  }, [prints, onPrint]);
   const pick = (e: MouseEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - box.left) / box.width) * SHEET.w;
@@ -62,49 +69,43 @@ export function Sheet({
         {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: see above */}
         <div
           className="dk-paper"
-          style={{ "--dk-at": percent(at, SHEET.w) } as CSSProperties}
+          style={{ "--dk-at": at / SHEET.w } as CSSProperties}
           onClick={pick}
         >
-          <div className="dk-plan" aria-hidden="true">
-            {places.map((p) => (
-              <span key={p.x * 100 + p.y} style={p.style}>
-                {p.h > 25 && (
-                  <small
-                    data-narrow={p.w < 40 || undefined}
-                    style={{ "--x": p.style.left } as CSSProperties}
-                  >
-                    <b>{PRINTS[p.print]}</b>
-                    <span>{p.size}</span>
-                  </small>
-                )}
-              </span>
-            ))}
-          </div>
-          <div className="dk-ink" aria-hidden="true">
-            {places.map((p) => (
-              <img
-                key={p.x * 100 + p.y}
-                loading="lazy"
-                src={`/media/home/prints/${p.print}.webp`}
-                alt=""
-                style={p.style}
-                draggable={false}
-              />
-            ))}
-          </div>
-          <div className="dk-picked" aria-hidden="true">
-            {places
-              .filter((p) => p.order === chosen)
-              .map((p) => (
-                <span key={p.x * 100 + p.y} style={p.style} />
+          <div className="dk-face" aria-hidden="true">
+            <div className="dk-plan">
+              {places.map((p) => (
+                <span key={p.id} style={p.style} data-up={p.order === chosen || undefined}>
+                  {p.h > 25 && (
+                    <small
+                      data-narrow={p.w < 40 || undefined}
+                      style={{ "--x": p.x / SHEET.w } as CSSProperties}
+                    >
+                      <b>{PRINTS[p.print]}</b>
+                      <span>{p.size}</span>
+                    </small>
+                  )}
+                </span>
               ))}
+            </div>
+            {/* The printed end of the sheet, cut off where the bar is. */}
+            <div className="dk-ink">
+              <div>
+                {places.map((p) => (
+                  <img
+                    key={p.id}
+                    loading="lazy"
+                    src={`/media/home/prints/${p.print}.webp`}
+                    alt=""
+                    style={p.style}
+                    data-up={p.order === chosen || undefined}
+                    draggable={false}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-          <span className="dk-gantry" aria-hidden="true">
-            <i
-              data-runs={(running && !still && !over) || undefined}
-              onAnimationIteration={() => onPrint(Math.min(SHEET.w, at + PASS))}
-            />
-          </span>
+          <span className="dk-head" aria-hidden="true" />
         </div>
       </div>
     </section>

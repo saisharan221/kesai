@@ -102,6 +102,9 @@ export function box(order: string) {
 /** Where the printer is when the page opens: this many cm of the sheet are done. */
 export const PRINTED = 207;
 
+/** The orders the agent opens to check the page. It packs the second one. */
+export const TRIED = ["2053", "2054"] as const;
+
 export type State = "packed" | "ready" | "printing" | "waiting" | "stuck";
 
 /** How far an order is, once this much of the sheet is printed. */
