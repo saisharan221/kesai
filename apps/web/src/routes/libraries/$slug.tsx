@@ -10,6 +10,7 @@ import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchLibraryDetail } from "../../lib/catalog.functions.ts";
 import type { LibraryDetail } from "../../lib/catalog.server.ts";
+import { libraryComponents, libraryDescription, libraryTitle } from "../../lib/library-copy.ts";
 import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
@@ -34,7 +35,12 @@ export const Route = createFileRoute("/libraries/$slug")({
     const path = `/libraries/${encodePathSegment(params.slug)}`;
     const previewCount = loaderData?.detail?.previews.length ?? 0;
     const description = lib
-      ? `${name}: ${lib.description ? lib.description.slice(0, 120) : "UI component library"}. ${previewCount ? `${previewCount} live previews, ` : ""}${lib.licence}.`
+      ? libraryDescription({
+          name,
+          description: lib.description,
+          licence: lib.licenceClass === "not-stated" ? null : lib.licence,
+          previews: previewCount,
+        })
       : undefined;
     const scripts = [
       jsonLdScript(
@@ -49,7 +55,7 @@ export const Route = createFileRoute("/libraries/$slug")({
         jsonLdScript({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `${name} components`,
+          name: libraryComponents(name),
           url: canonicalUrl(site.SITE_URL, path),
           ...(description ? { description } : {}),
           about: {
@@ -65,7 +71,7 @@ export const Route = createFileRoute("/libraries/$slug")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: name,
+      title: libraryTitle({ name, previews: previewCount }),
       description,
       path,
     });

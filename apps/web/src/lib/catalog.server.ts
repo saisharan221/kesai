@@ -22,6 +22,7 @@ import {
   type PreviewFacts,
   shownBox,
   showsComponent,
+  stripEmoji,
   typeLabel,
 } from "@cc/core";
 import {
@@ -341,7 +342,7 @@ function toLibrarySummary(lib: Library, previewCount = 0): LibrarySummary {
   return {
     slug: lib.slug,
     name: lib.name,
-    description: lib.description,
+    description: lib.description && stripEmoji(lib.description),
     adapter: lib.adapter,
     adapterLabel: ADAPTER_LABELS[lib.adapter] ?? lib.adapter,
     framework: lib.framework,
