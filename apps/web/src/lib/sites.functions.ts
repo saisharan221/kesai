@@ -2,7 +2,7 @@
 // imports are only referenced inside handlers, which the Start compiler strips from the client.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { isDbConfigured } from "./db.server.ts";
+import { isDbConfigured, orWithout } from "./db.server.ts";
 import { getSeenIn, getSitePage, listSites } from "./sites.server.ts";
 
 const slug = z
@@ -35,4 +35,4 @@ export const fetchSeenIn = createServerFn({ method: "GET" })
         .regex(/^[a-z0-9-]+$/),
     }),
   )
-  .handler(({ data }) => getSeenIn(data.type));
+  .handler(({ data }) => orWithout(getSeenIn(data.type), []));

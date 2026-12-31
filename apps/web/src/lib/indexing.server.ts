@@ -1,42 +1,10 @@
-import { isCompareExcluded } from "@cc/core";
 import { isLegacyPart } from "@cc/core/sites";
-import {
-  and,
-  comparablePreview,
-  count,
-  eq,
-  previews,
-  shownPreview,
-  siteParts,
-  siteScreens,
-  sites,
-} from "@cc/db";
-import { getComparePageData } from "./catalog.server.ts";
+import { and, count, eq, previews, shownPreview, siteParts, siteScreens, sites } from "@cc/db";
 import { isDbConfigured, withDb } from "./db.server.ts";
-import {
-  MIN_INDEXABLE_LIBRARY_PREVIEWS,
-  resolveCatalogPage,
-  type SitemapEligibility,
-} from "./indexing.ts";
+import { MIN_INDEXABLE_LIBRARY_PREVIEWS, type SitemapEligibility } from "./indexing.ts";
 import { encodePathSegment } from "./seo.ts";
 import { sitePath } from "./sites.ts";
 import { TtlCache } from "./ttl-cache.ts";
-
-/** Keep catalog outages as errors, never as false not-found responses. */
-export function getComparisonPageForRoute(type: string) {
-  return resolveCatalogPage(
-    isDbConfigured(),
-    () => getComparePageData(type),
-    () =>
-      withDb(async (db) => {
-        const rows = await db
-          .select({ name: previews.itemName, title: previews.title, lib: previews.librarySlug })
-          .from(previews)
-          .where(and(eq(previews.componentType, type), comparablePreview()));
-        return rows.some((row) => !isCompareExcluded(row, type, row.lib));
-      }),
-  );
-}
 
 const eligibilityCache = new TtlCache<SitemapEligibility>({
   ttlMs: 60 * 60_000,

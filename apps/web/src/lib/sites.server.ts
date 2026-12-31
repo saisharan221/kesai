@@ -1,6 +1,6 @@
-// Sites reads (`app.sites`, `app.site_screens`, `app.site_parts`). Kept apart from the catalog:
-// every function catches its own failure, so a database without the sites tables yet (before
-// `bun run db:migrate` has run) only empties /sites and never breaks another page.
+// Sites reads (`app.sites`, `app.site_screens`, `app.site_parts`). Kept apart from the catalog: other
+// pages can do without what they take from here (`orWithout`), so a database without the sites
+// tables yet (before `bun run db:migrate` has run) only breaks /sites.
 import { type CompareEntry, typeLabel } from "@cc/core";
 import {
   type BuiltWithClaim,
@@ -32,7 +32,7 @@ import {
   sql,
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
-import { isDbConfigured, withDb } from "./db.server.ts";
+import { isDbConfigured, readDb } from "./db.server.ts";
 import { LOCAL_ON, localDesignMd, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
@@ -70,12 +70,7 @@ const seenInCache = new TtlCache<SeenInPart[]>({
   ttlMs: SITES_TTL_MS,
   maxEntries: 64,
 });
-const teardownCountCache = new TtlCache<number | null>({
-  ttlMs: SITES_TTL_MS,
-  maxEntries: 1,
-  // None is an answer too, and every page asks; a failed read is not.
-  shouldCache: (n) => n !== null,
-});
+const teardownCountCache = new TtlCache<number>({ ttlMs: SITES_TTL_MS, maxEntries: 1 });
 const sitesSitemapCache = new TtlCache<{ path: string; lastmod: string | null }[]>({
   ttlMs: SITES_SITEMAP_TTL_MS,
   maxEntries: 2,
@@ -238,15 +233,6 @@ export interface SeenInPart extends GalleryPart {
   url: string;
 }
 
-async function safe<T>(label: string, fallback: T, fn: (db: Database) => Promise<T>): Promise<T> {
-  try {
-    return (await withDb(fn)) ?? fallback;
-  } catch (error) {
-    console.error(`[sites] ${label} failed`, error);
-    return fallback;
-  }
-}
-
 /** Resolves a stored image key to an absolute URL ("" when it can't be served). */
 export type AssetUrl = (key: string | null | undefined) => string;
 
@@ -297,18 +283,16 @@ function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | 
 }
 
 /**
- * Catalogue entries for these preview ids from the database, or null when no database is
- * configured. Local dev uses this so a local bundle matches against the real catalogue.
- */
-/**
- * Previews by id from the database catalogue: null when there's no database or it can't be read
- * (callers fall back), an empty map when it's reachable and has none of these ids.
+ * Previews by id from the database catalogue, for a local bundle to match against in dev: null when
+ * there's no database or it can't be read (callers fall back), an empty map when it's reachable and
+ * has none of these ids.
  */
 export async function catalogEntries(
   ids: readonly string[],
 ): Promise<Map<string, MatchEntry> | null> {
-  if (!isDbConfigured()) return null;
-  return safe<Map<string, MatchEntry> | null>("catalogEntries", null, (db) => entries(db, ids));
+  return readDb<Map<string, MatchEntry> | null>("catalogEntries", null, (db) =>
+    entries(db, ids),
+  ).catch(() => null);
 }
 
 /** Previews by id as compare entries with card images (gone or archived ones dropped). */
@@ -551,14 +535,11 @@ async function gallery(db: Database): Promise<SitesGallery> {
   return galleryOf(siteRows, parts, refs, stateCounts, previewAsset);
 }
 
-/**
- * Every published product and part. A failed read throws: an empty list means nothing is published,
- * which the page says and which keeps it out of search.
- */
+/** Every published product and part: with none, the page says so and stays out of search. */
 export async function listSites(): Promise<SitesGallery> {
   const none: SitesGallery = { sites: [], parts: [] };
   const live = isDbConfigured()
-    ? await sitesGalleryCache.getOrLoad("gallery", async () => (await withDb(gallery)) ?? none)
+    ? await sitesGalleryCache.getOrLoad("gallery", () => readDb("listSites", none, gallery))
     : none;
   if (!LOCAL_ON) return live;
   // Dev: add the local bundle's sites the database doesn't have (or all of them, without one).
@@ -574,7 +555,7 @@ export async function listSites(): Promise<SitesGallery> {
 export async function countTeardowns(): Promise<number> {
   const live = isDbConfigured()
     ? await teardownCountCache.getOrLoad("count", () =>
-        safe<number | null>("countTeardowns", null, async (db) => {
+        readDb("countTeardowns", 0, async (db) => {
           const [row] = await db
             .select({ n: sql<number>`count(distinct ${siteParts.siteSlug})::int` })
             .from(siteParts)
@@ -592,13 +573,13 @@ export async function countTeardowns(): Promise<number> {
         }),
       )
     : 0;
-  return LOCAL_ON ? Math.max(live ?? 0, (await localGallery()).sites.length) : (live ?? 0);
+  return LOCAL_ON ? Math.max(live, (await localGallery()).sites.length) : live;
 }
 
 /** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */
 export async function getSiteDesignMd(slug: string): Promise<string | null> {
   const fromDb = isDbConfigured()
-    ? await safe("getSiteDesignMd", null, async (db) => {
+    ? await readDb("getSiteDesignMd", null, async (db) => {
         const [row] = await db
           .select({ designMd: sites.designMd })
           .from(sites)
@@ -692,7 +673,7 @@ export function sitePageOf(
 
 function getLiveSitePage(slug: string): Promise<SitePage | null> {
   return sitePageCache.getOrLoad(slug, () =>
-    safe("getSitePage", null, async (db) => {
+    readDb("getSitePage", null, async (db) => {
       const [site] = await db
         .select()
         .from(sites)
@@ -723,7 +704,7 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
 export async function getSeenIn(type: string, limit = 8): Promise<SeenInPart[]> {
   const live = isDbConfigured()
     ? await seenInCache.getOrLoad(`${type}:${limit}`, () =>
-        safe("getSeenIn", [], async (db) =>
+        readDb("getSeenIn", [], async (db) =>
           (await galleryParts(db, type, limit)).map((p) => ({
             ...p,
             url: sitePath(p.site, p.key),
@@ -755,7 +736,7 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
   const pattern = `%${literal(q)}%`;
   // "date picker" should find parts of type `date-picker`.
   const typePattern = `%${literal(q.toLowerCase().replace(/\s+/g, "-"))}%`;
-  return safe("searchSites", [], async (db) => {
+  return readDb("searchSites", [], async (db) => {
     const [siteRows, partRows] = await Promise.all([
       db
         .select()
@@ -832,7 +813,7 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
 export function getSitesSitemapEntries(): Promise<{ path: string; lastmod: string | null }[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
   return sitesSitemapCache.getOrLoad("sites-sitemap", () =>
-    safe("getSitesSitemapEntries", [], async (db) => {
+    readDb("getSitesSitemapEntries", [], async (db) => {
       const rows = await db
         .select({ slug: sites.slug, part: siteParts.slug, updatedAt: sites.updatedAt })
         .from(sites)

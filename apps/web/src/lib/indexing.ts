@@ -25,17 +25,3 @@ export function filterIndexableSitemapEntries<T extends { path: string }>(
     return true;
   });
 }
-
-/** A failed catalog read is not proof that a URL does not exist. */
-export async function resolveCatalogPage<T>(
-  configured: boolean,
-  read: () => Promise<T | null>,
-  exists: () => Promise<boolean | null>,
-): Promise<T | null> {
-  if (!configured) return null;
-  const page = await read();
-  if (page !== null) return page;
-  // The existing catalog reader catches DB errors. Independently prove absence before 404.
-  if ((await exists()) !== false) throw new Error("Catalog page temporarily unavailable");
-  return null;
-}

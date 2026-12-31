@@ -7,9 +7,11 @@ import { z } from "zod";
 import {
   type ChromeSummary,
   type CompareHubSet,
+  EMPTY_ROOT_SHELL,
   getCatalogNav,
   getChromeSummary,
   getCompareHubData,
+  getComparePageData,
   getComponentDetail,
   getComponentTypePageData,
   getLibraryDetail,
@@ -22,9 +24,8 @@ import {
   type SearchKind,
   searchCatalog,
 } from "./catalog.server.ts";
-import { isDbConfigured } from "./db.server.ts";
+import { isDbConfigured, orWithout } from "./db.server.ts";
 import { getClerkPublishableKey, serverEnv } from "./env.server.ts";
-import { getComparisonPageForRoute } from "./indexing.server.ts";
 import { previewIdsInput } from "./schemas.ts";
 import { countTeardowns } from "./sites.server.ts";
 
@@ -34,7 +35,7 @@ export const fetchComparePage = createServerFn({ method: "GET" })
   .validator(z.object({ type: slugSchema }))
   .handler(async ({ data }) => {
     const dbConfigured = isDbConfigured();
-    const page = await getComparisonPageForRoute(data.type);
+    const page = await getComparePageData(data.type);
     if (dbConfigured && !page) throw notFound();
     return { dbConfigured, page };
   });
@@ -78,11 +79,17 @@ export interface ChromeData extends ChromeSummary {
   teardownCount: number;
 }
 
-/** Header, rail and footer data (counts, popular comparisons, top libraries). */
+/**
+ * Header, rail and footer data (counts, popular comparisons, top libraries). Like the rest of the
+ * shell, a page can do without it.
+ */
 export const fetchChromeSummary = createServerFn({ method: "GET" }).handler(
   async (): Promise<ChromeData> => {
     const env = serverEnv();
-    const [summary, teardownCount] = await Promise.all([getChromeSummary(), countTeardowns()]);
+    const [summary, teardownCount] = await Promise.all([
+      orWithout(getChromeSummary(), EMPTY_ROOT_SHELL.chrome),
+      orWithout(countTeardowns(), 0),
+    ]);
     return {
       ...summary,
       teardownCount,
@@ -102,7 +109,10 @@ export const fetchCompareHub = createServerFn({ method: "GET" }).handler(async (
 /** Root shell payload (auth key, chrome summary, sidebar nav, library facets) in one RPC. */
 export const fetchRootShell = createServerFn({ method: "GET" }).handler(async () => {
   const env = serverEnv();
-  const [shell, teardownCount] = await Promise.all([getRootShellData(), countTeardowns()]);
+  const [shell, teardownCount] = await Promise.all([
+    orWithout(getRootShellData(), EMPTY_ROOT_SHELL),
+    orWithout(countTeardowns(), 0),
+  ]);
   return {
     clerkPublishableKey: getClerkPublishableKey(env),
     chrome: {

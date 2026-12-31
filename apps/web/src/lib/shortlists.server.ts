@@ -7,7 +7,7 @@ import { getRequest, setResponseHeader, setResponseStatus } from "@tanstack/reac
 import type { z } from "zod";
 import { currentUserId } from "./auth.server.ts";
 import { getPreviewsByIds } from "./catalog.server.ts";
-import { isDbConfigured, withDb } from "./db.server.ts";
+import { isDbConfigured, readDb, withDb } from "./db.server.ts";
 import { RATE_LIMIT_WINDOW_SECONDS, rateLimitExceeded } from "./rate-limit.ts";
 import type { saveShortlistInput } from "./schemas.ts";
 
@@ -42,41 +42,34 @@ export function shortlistSlug(title: string): string {
 
 export async function listMyShortlists(): Promise<SavedShortlist[]> {
   const userId = await currentUserId();
-  if (!userId || !isDbConfigured()) return [];
-  try {
-    const rows =
-      (await withDb(async (db) => {
-        const lists = await db
-          .select()
-          .from(shortlists)
-          .where(eq(shortlists.clerkUserId, userId))
-          .orderBy(desc(shortlists.createdAt))
-          .limit(50);
-        if (!lists.length) return [];
-        const itemRows = await db
-          .select()
-          .from(shortlistItems)
-          .where(
-            inArray(
-              shortlistItems.shortlistId,
-              lists.map((l) => l.id),
-            ),
-          )
-          .orderBy(asc(shortlistItems.position));
-        return lists.map((l) => ({
-          id: l.id,
-          slug: l.slug,
-          title: l.title,
-          isPublic: l.isPublic,
-          createdAt: l.createdAt.toISOString(),
-          previewIds: itemRows.filter((i) => i.shortlistId === l.id).map((i) => i.previewId),
-        }));
-      })) ?? [];
-    return rows;
-  } catch (error) {
-    console.error("[shortlists] list failed", error);
-    return [];
-  }
+  if (!userId) return [];
+  return readDb("listMyShortlists", [], async (db) => {
+    const lists = await db
+      .select()
+      .from(shortlists)
+      .where(eq(shortlists.clerkUserId, userId))
+      .orderBy(desc(shortlists.createdAt))
+      .limit(50);
+    if (!lists.length) return [];
+    const itemRows = await db
+      .select()
+      .from(shortlistItems)
+      .where(
+        inArray(
+          shortlistItems.shortlistId,
+          lists.map((l) => l.id),
+        ),
+      )
+      .orderBy(asc(shortlistItems.position));
+    return lists.map((l) => ({
+      id: l.id,
+      slug: l.slug,
+      title: l.title,
+      isPublic: l.isPublic,
+      createdAt: l.createdAt.toISOString(),
+      previewIds: itemRows.filter((i) => i.shortlistId === l.id).map((i) => i.previewId),
+    }));
+  });
 }
 
 export async function saveShortlist(
@@ -165,25 +158,20 @@ export interface PublicShortlist {
 }
 
 export async function getPublicShortlist(slug: string): Promise<PublicShortlist | null> {
-  try {
-    const found = await withDb(async (db) => {
-      const [list] = await db
-        .select()
-        .from(shortlists)
-        .where(and(eq(shortlists.slug, slug), eq(shortlists.isPublic, true)))
-        .limit(1);
-      if (!list) return null;
-      const itemRows = await db
-        .select({ previewId: shortlistItems.previewId })
-        .from(shortlistItems)
-        .where(eq(shortlistItems.shortlistId, list.id))
-        .orderBy(asc(shortlistItems.position));
-      return { slug: list.slug, title: list.title, ids: itemRows.map((r) => r.previewId) };
-    });
-    if (!found) return null;
-    return { slug: found.slug, title: found.title, entries: await getPreviewsByIds(found.ids) };
-  } catch (error) {
-    console.error("[shortlists] public read failed", error);
-    return null;
-  }
+  const found = await readDb("getPublicShortlist", null, async (db) => {
+    const [list] = await db
+      .select()
+      .from(shortlists)
+      .where(and(eq(shortlists.slug, slug), eq(shortlists.isPublic, true)))
+      .limit(1);
+    if (!list) return null;
+    const itemRows = await db
+      .select({ previewId: shortlistItems.previewId })
+      .from(shortlistItems)
+      .where(eq(shortlistItems.shortlistId, list.id))
+      .orderBy(asc(shortlistItems.position));
+    return { slug: list.slug, title: list.title, ids: itemRows.map((r) => r.previewId) };
+  });
+  if (!found) return null;
+  return { slug: found.slug, title: found.title, entries: await getPreviewsByIds(found.ids) };
 }

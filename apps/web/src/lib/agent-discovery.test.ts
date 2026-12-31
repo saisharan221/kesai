@@ -221,6 +221,17 @@ describe("agent-discovery endpoints", () => {
     expect(body).toContain("https://kesai.dev/compare/dialog");
   });
 
+  it("says that search can't answer instead of listing nothing", async () => {
+    const res = await handleAgentDiscovery(
+      new Request("https://kesai.dev/.well-known/search?q=dialog"),
+      "/.well-known/search",
+      { site: SITE, search: () => Promise.reject(new Error("offline")) },
+    );
+    expect(res?.status).toBe(503);
+    expect(res?.headers.get("cache-control")).toBe("no-store");
+    expect(res?.headers.get("retry-after")).toBe("60");
+  });
+
   it("negotiates Markdown on Accept: text/markdown while leaving HTML default for browsers", async () => {
     const mdReq = new Request("https://kesai.dev/", {
       headers: { Accept: "text/markdown" },

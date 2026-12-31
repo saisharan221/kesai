@@ -234,6 +234,7 @@ export function buildOpenApiSpec(site: AgentDiscoverySite) {
               },
             },
             "429": { description: "Rate limit exceeded (60 requests per 60s per IP)." },
+            "503": { description: "The catalogue can't be read right now." },
           },
         },
       },
@@ -284,6 +285,7 @@ export function buildOpenApiSpec(site: AgentDiscoverySite) {
               },
             },
             "429": { description: "Rate limit exceeded." },
+            "503": { description: "The catalogue can't be read right now." },
           },
         },
       },
@@ -931,6 +933,18 @@ function respondBody(
   return new Response(method === "HEAD" ? null : body, { status: 200, headers });
 }
 
+function retryLater(status: number, why: string): Response {
+  return new Response(`${why} Retry in 60 seconds.\n`, {
+    status,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "retry-after": "60",
+      "cache-control": NO_STORE,
+      ...CORS_GET_HEADERS,
+    },
+  });
+}
+
 function optionsResponse(): Response {
   return new Response(null, { status: 204, headers: { ...CORS_GET_HEADERS } });
 }
@@ -1138,18 +1152,11 @@ export async function handleAgentDiscovery(
     }
     if (path === "/.well-known/search") {
       if (options.isSearchRateLimited && (await options.isSearchRateLimited(request))) {
-        return new Response("Rate limit exceeded. Retry in 60 seconds.\n", {
-          status: 429,
-          headers: {
-            "content-type": "text/plain; charset=utf-8",
-            "retry-after": "60",
-            "cache-control": NO_STORE,
-            ...CORS_GET_HEADERS,
-          },
-        });
+        return retryLater(429, "Rate limit exceeded.");
       }
       const q = (new URL(request.url).searchParams.get("q") ?? "").trim().slice(0, 64);
-      const hits = q && options.search ? await options.search(q) : [];
+      const hits = q && options.search ? await options.search(q).catch(() => null) : [];
+      if (!hits) return retryLater(503, "Search can't be read right now.");
       const markdown = formatSearchMarkdown(q, hits, site);
       return respondBody(method, markdown, "text/markdown; charset=utf-8", {
         "accept-query": "q",

@@ -31,9 +31,9 @@ import { partSlug } from "./sites.ts";
 
 type Found = PageMarkdown | null;
 
-/** These lists are never empty: a failed read is answered with [] (catalog.server.ts). */
+/** These lists are only empty without a database: then the answer says where the data is. */
 function filled<T>(rows: T[], what: string): T[] {
-  if (!rows.length) throw new Error(`No ${what} could be read`);
+  if (!rows.length) throw new Error(`No ${what} to read`);
   return rows;
 }
 

@@ -1,5 +1,5 @@
 import { button } from "@cc/ui";
-import { createRouter, type ErrorComponentProps, Link } from "@tanstack/react-router";
+import { createRouter, Link, useRouter } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { routeTree } from "./routeTree.gen.ts";
 
@@ -35,10 +35,12 @@ function NotFound() {
   );
 }
 
-function ErrorPage({ reset }: ErrorComponentProps) {
+function ErrorPage() {
+  const router = useRouter();
   return (
     <StatusPage title="Something went wrong" line="This page failed to load. Try it again.">
-      <button type="button" onClick={reset} className={button("accent", "md")}>
+      {/* Loads the page's data again; the `reset` it is given only shows the same failure again. */}
+      <button type="button" onClick={() => router.invalidate()} className={button("accent", "md")}>
         Try again
       </button>
       <Link to="/" className={button("secondary", "md")}>
