@@ -22,7 +22,7 @@ import { site } from "../lib/site.ts";
 /** The board's type when nothing is published yet (the section shows its empty callout). */
 const DEFAULT_STAGE_TYPE = "card";
 const HOME_DESCRIPTION =
-  "Compare UI components across libraries with live previews, measured sizes, and Kesai MCP so your AI coding agent installs the component you choose.";
+  "Move beyond your AI agent's default UI. Compare real components live across libraries, choose what fits your product, and let your agent install your pick.";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchLandingData(),
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
     const meta = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "Compare UI Components Across Libraries",
+      title: "Build distinctive UI. Compare real components",
       description: HOME_DESCRIPTION,
     });
     return {

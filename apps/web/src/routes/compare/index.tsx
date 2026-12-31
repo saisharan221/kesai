@@ -23,9 +23,9 @@ export const Route = createFileRoute("/compare/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Compare components",
+        title: "Compare UI components beyond your agent's defaults",
         description:
-          "Pick a component type to compare live previews across open-source UI libraries.",
+          "Your agent has defaults. You have options. Compare live UI components side by side across libraries and choose what fits your product's visual direction.",
         path: "/compare",
       }),
       scripts: sets.length
