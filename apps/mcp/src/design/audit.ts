@@ -305,26 +305,35 @@ const SOURCE = String.raw`(() => {
   const SP_KEYS = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginBottom", "rowGap", "columnGap"];
   const SP_CSS = { paddingTop: /padding(?:-top|-block)?/, paddingRight: /padding(?:-right|-inline)?/, paddingBottom: /padding(?:-bottom|-block)?/, paddingLeft: /padding(?:-left|-inline)?/, marginTop: /margin(?:-top|-block)?/, marginBottom: /margin(?:-bottom|-block)?/, rowGap: /(?:row-)?gap/, columnGap: /(?:column-)?gap/ };
   const FLUID_RE = /clamp\(|min\(|max\(|\d(?:\.\d+)?(?:vw|vh|vi|vb|vmin|vmax|cqi|cqw)/i;
-  const scanStyleRules = (rules) => {
+  // What a rule applies to. In a nested one & stands for the rule around it (alone it would fit every
+  // element), and what is declared in there without a selector belongs to that rule.
+  const SEL = /(?:[^,()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+/g;
+  const selsOf = (u, outer) => {
+    if (!u.selectorText) return outer;
+    const own = u.selectorText.match(SEL) || [], is = ":is(" + outer.join() + ")";
+    return outer.length ? own.map((s) => s.includes("&") ? s.split("&").join(is) : is + " " + s) : own;
+  };
+  const FOCUS = /(^|[^\\]):focus(?:-visible)?(?![\w-])/g;
+  const scanStyleRules = (rules, outer = []) => {
     if (!rules) return;
     for (const u of Array.from(rules)) {
-      if (u.selectorText && u.style) {
-        const stxt = u.cssText || "";
-        if (/:focus(?:-visible)?\b/.test(u.selectorText) && !/outline\s*:\s*(?:none|0)\b/.test(u.style.outline || "") && ((u.style.outline && u.style.outline !== "none") || (u.style.outlineStyle && u.style.outlineStyle !== "none") || (u.style.boxShadow && u.style.boxShadow !== "none") || u.style.borderColor || u.style.backgroundColor || u.style.textDecoration)) {
-          for (const part of u.selectorText.split(",")) {
-            if (!/:focus(?:-visible)?\b/.test(part)) continue;
-            const base = part.replace(/:focus(?:-visible)?\b/g, "").trim();
+      const sels = selsOf(u, outer);
+      if (sels.length && u.style) {
+        const decl = u.style.cssText;
+        if (sels.some((s) => s.search(FOCUS) >= 0) && !/outline\s*:\s*(?:none|0)\b/.test(u.style.outline || "") && ((u.style.outline && u.style.outline !== "none") || (u.style.outlineStyle && u.style.outlineStyle !== "none") || (u.style.boxShadow && u.style.boxShadow !== "none") || u.style.borderColor || u.style.backgroundColor || u.style.textDecoration)) {
+          for (const part of sels) {
+            if (part.search(FOCUS) < 0) continue;
+            const base = part.replace(FOCUS, "$1").trim();
             if (base && fvSels.length < 120) fvSels.push(base);
           }
         }
-        if (FLUID_RE.test(stxt)) {
-          const decl = stxt.slice(stxt.indexOf("{"));
+        if (FLUID_RE.test(decl)) {
           for (const k of SP_KEYS) {
-            if (new RegExp(SP_CSS[k].source + "\\s*:[^;]*(?:" + FLUID_RE.source + ")", "i").test(decl) && fluidSp.length < 160) fluidSp.push([u.selectorText, k]);
+            if (new RegExp(SP_CSS[k].source + "\\s*:[^;]*(?:" + FLUID_RE.source + ")", "i").test(decl) && fluidSp.length < 160) fluidSp.push([sels.join(), k]);
           }
         }
       }
-      if (u.cssRules && u.cssRules.length) scanStyleRules(u.cssRules);
+      if (u.cssRules && u.cssRules.length) scanStyleRules(u.cssRules, sels);
     }
   };
   try { for (const sh of Array.from(document.styleSheets || [])) { try { scanStyleRules(sh.cssRules); } catch {} } } catch {}
@@ -653,23 +662,25 @@ const SOURCE = String.raw`(() => {
 
   // Focus visibility (last: it moves focus) ------------------------------------------------------
   const snap = (el) => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderTopColor, s.backgroundColor, s.textDecorationLine].join("|"); };
-  // The ring may also stand around the row or the card the control is the only one in, and on each of
-  // them it can be the outline of a ::before or ::after.
+  // The ring may also be on something in the control or right after it, as on a switch drawn beside its
+  // own checkbox, or around the row or the card the control is the only one in. On each of them it can
+  // be the outline of a ::before or ::after.
   const ringOf = (el) => ["::before", "::after"].map((p) => { const s = getComputedStyle(el, p); return s.outlineStyle === "none" ? "" : [s.outlineStyle, s.outlineWidth, s.outlineColor].join(" "); }).join("|");
   const around = (el) => { const up = []; for (let p = el.parentElement; p && p !== document.body && up.length < 4; p = p.parentElement) { if (up.length && interactive.some((o) => o !== el && p.contains(o) && !el.contains(o))) break; up.push(p); } return up; };
-  const look = (el, up) => [el, ...up].map((e) => snap(e) + ringOf(e)).join("/");
-  const hasCssFocus = (el) => fvSels.some((q) => { try { return el.matches(q); } catch { return false; } });
+  const partsOf = (el) => { const own = [el, ...Array.from(el.querySelectorAll("*")).slice(0, 20)]; for (let n = el.nextElementSibling; n && own.length < 24 && !interactive.some((o) => n.contains(o)); n = n.nextElementSibling) own.push(n); return own; };
+  const look = (els) => els.map((e) => snap(e) + ringOf(e)).join("/");
+  const hasCssFocus = (els) => fvSels.some((q) => { try { return els.some((e) => e.matches(q)); } catch { return false; } });
   const prev = document.activeElement, sx = scrollX, sy = scrollY;
   let tested = 0, noRing = 0, unv = 0, fv = false; const focusEx = [], unvEx = [];
   for (const el of interactive.slice(0, 40)) {
-    const up = around(el), before = look(el, up);
+    const own = partsOf(el), els = [...own, ...around(el)], before = look(els);
     try { el.focus({ preventScroll: true, focusVisible: true }); } catch { el.focus({ preventScroll: true }); }
     if (document.activeElement !== el) continue;
     tested++;
     const matchedFv = el.matches(":focus-visible");
     if (matchedFv) fv = true;
-    if (look(el, up) === before) {
-      if (hasCssFocus(el)) { fv = true; }
+    if (look(els) === before) {
+      if (hasCssFocus(own)) { fv = true; }
       else if (!matchedFv) { unv++; ex2(unvEx, at(el)); }
       else { noRing++; ex(focusEx, el); }
     }
@@ -1261,12 +1272,13 @@ const SOURCE = String.raw`(() => {
   if (mAnim.length) {
     const cov = new Set();
     const stops = (z) => z && (z.animationName === "none" || z.animation === "none" || z.animationPlayState === "paused" || /^0(?:\.0+)?m?s$/.test((z.animationDuration || "").trim()));
-    const scanRM = (rules, hit) => {
+    const scanRM = (rules, hit, outer = []) => {
       if (!rules) return;
       for (const u of Array.from(rules)) {
+        const sels = selsOf(u, outer);
         const rm = hit || /prefers-reduced-motion\s*:\s*reduce/i.test(u.conditionText || (u.media && u.media.mediaText) || "");
-        if (rm && u.selectorText && stops(u.style)) for (const el of mAnim) { try { if (el.matches(u.selectorText)) cov.add(el); } catch {} }
-        if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm);
+        if (rm && sels.length && stops(u.style)) for (const el of mAnim) { try { if (el.matches(sels.join())) cov.add(el); } catch {} }
+        if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm, sels);
       }
     };
     try { for (const sh of Array.from(document.styleSheets || [])) { try { scanRM(sh.cssRules, false); } catch { rmUnk = true; } } } catch { rmUnk = true; }

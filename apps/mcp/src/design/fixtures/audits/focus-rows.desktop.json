@@ -11,13 +11,13 @@
     "h": 900
   },
   "theme": "light",
-  "elements": 29,
+  "elements": 39,
   "truncated": false,
-  "textChars": 114,
+  "textChars": 154,
   "type": {
-    "sizes": [[16, 108], [32, 6]],
-    "weights": [[400, 108], [700, 6]],
-    "families": [["system-ui", 114]],
+    "sizes": [[16, 148], [32, 6]],
+    "weights": [[400, 148], [700, 6]],
+    "families": [["system-ui", 154]],
     "bodyPx": 16,
     "h1Px": 32,
     "small": 0,
@@ -60,7 +60,7 @@
     "hype": [],
     "fake": [],
     "emDash": 0,
-    "words": 20
+    "words": 27
   },
   "color": {
     "families": []
@@ -90,8 +90,8 @@
     "slowTransitions": 0
   },
   "shape": {
-    "surfaces": 0,
-    "pills": 0,
+    "surfaces": 1,
+    "pills": 1,
     "radius": [],
     "topRadiusShare": 0,
     "roles": {
@@ -105,13 +105,17 @@
     "radiusExamples": {}
   },
   "spacing": {
-    "values": [[8, 14], [24, 8], [21, 2]],
-    "distinct": 3,
-    "off4": 83.3,
-    "off": [[21, 2]],
-    "total": 24,
-    "all": [[8, 14], [24, 8], [21, 2]],
-    "off4Examples": ["h1 [40,40 1360×48] marginTop=21px", "h1 [40,40 1360×48] marginBottom=21px"]
+    "values": [[8, 16], [24, 10], [21, 2], [10, 2]],
+    "distinct": 4,
+    "off4": 133.3,
+    "off": [[21, 2], [10, 2]],
+    "total": 30,
+    "all": [[8, 16], [24, 10], [21, 2], [10, 2]],
+    "off4Examples": [
+      "h1 [40,40 1360×48] marginTop=21px",
+      "h1 [40,40 1360×48] marginBottom=21px",
+      "label.switch > input [40,566 44×24] marginTop=10px"
+    ]
   },
   "frames": {
     "n": 0,
@@ -152,7 +156,7 @@
     "px": 0
   },
   "buttons": {
-    "n": 5,
+    "n": 6,
     "maxWords": 2,
     "long": [],
     "unnamed": 0,
@@ -164,7 +168,7 @@
     "mixedCols": 0
   },
   "contrast": {
-    "checked": 12,
+    "checked": 15,
     "fails": 0,
     "greyOnTint": 0,
     "worst": [],
@@ -175,14 +179,14 @@
     }
   },
   "targets": {
-    "n": 7,
+    "n": 9,
     "under24": 0,
     "under44": 0,
     "examples": [],
     "examples44": []
   },
   "focus": {
-    "tested": 7,
+    "tested": 9,
     "none": 3,
     "fv": true,
     "unverified": 0,
@@ -190,7 +194,7 @@
     "unverifiedExamples": []
   },
   "fold": {
-    "buttons": ["Low Tide", "Undergrowth", "Canyon", "Delete Canyon", "Move up"],
+    "buttons": ["Low Tide", "Undergrowth", "Canyon", "Delete Canyon", "Paper stock", "Move up"],
     "anchors": [["Dunes", ""]],
     "filled": 0,
     "headings": ["Orders"],
@@ -235,7 +239,7 @@
     "crushedExamples": []
   },
   "overlap": {
-    "sampled": 36,
+    "sampled": 45,
     "text": 0,
     "textExamples": [],
     "floatingBars": 0,
@@ -378,7 +382,7 @@
     "claims": {
       "empty": [],
       "counts": [],
-      "items": 5
+      "items": 6
     }
   },
   "quality": {
@@ -386,9 +390,9 @@
     "ghostFields": 0,
     "ghostExamples": [],
     "rhythm": {
-      "gaps": [30, 46, 46, 30, 30],
-      "near": 0,
-      "examples": []
+      "gaps": [30, 46, 46, 30, 30, 40, 40],
+      "near": 2,
+      "examples": ["32px vs 40px", "40px vs 48px"]
     },
     "thumbs": 0,
     "thumbExamples": [],
@@ -415,8 +419,8 @@
     }
   },
   "coverage": {
-    "textElements": 12,
-    "contrastChecked": 12
+    "textElements": 15,
+    "contrastChecked": 15
   },
   "shadowRoots": 0
 }

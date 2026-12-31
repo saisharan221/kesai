@@ -578,18 +578,28 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(clip.chartCollide).toBe(0);
   });
 
-  test("a focus ring can stand around the row or the card a control stands for", () => {
-    // Real Chromium, seven controls with no outline of their own. Two are alone in a row that gets
-    // the ring, one draws it with an ::after laid over its card, and a question has it around the
-    // sign beside it, a ::before of its <details>. Two share a row, so its ring doesn't say which of
-    // them is meant, and the last one only shows a tip.
+  test("a focus ring can stand around the row or the card a control stands for, or on its name", () => {
+    // Real Chromium, nine controls with no outline of their own. Two are alone in a row that gets the
+    // ring, one draws it with an ::after laid over its card, and a question has it around the sign
+    // beside it, a ::before of its <details>. One has it on the name inside it, and a checkbox on the
+    // switch drawn next to it. Two share a row, so its ring doesn't say which of them is meant, and
+    // the last one only shows a tip.
     const { focus } = JSON.parse(audit("focus-rows", "desktop"));
-    expect(focus.tested).toBe(7);
+    expect(focus.tested).toBe(9);
     expect(focus.examples).toEqual([
       'button "Canyon"',
       'button "Delete Canyon"',
       'button "Move up"',
     ]);
+  });
+
+  test("a rule inside a rule belongs to the one around it, not to the whole page", () => {
+    // Real Chromium, a stylesheet with nesting. Three controls have a ring in a nested
+    // &:focus-visible, one of them only after a transition, and "Cancel" has none. The line of news
+    // that runs on by itself stands still under a nested prefers-reduced-motion.
+    const { focus, visuals } = JSON.parse(audit("nested-css", "desktop"));
+    expect(focus).toMatchObject({ tested: 4, none: 1, examples: ['button "Cancel"'] });
+    expect(visuals).toMatchObject({ marqueeTracks: 1, reducedMotionSafe: true });
   });
 
   test("names, rows and empty states are read the way somebody using the page meets them", () => {
@@ -1842,8 +1852,8 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     // 1. Audit script counts each accented span within a heading (not just once per heading)
     expect(AUDIT_SCRIPT).toContain("accentWord += accSpans.length");
     // And checks marquee reduced-motion strictly against the animated element (not a non-animated wrapper)
-    expect(AUDIT_SCRIPT).toContain("if (el.matches(u.selectorText)) cov.add(el)");
-    expect(AUDIT_SCRIPT).not.toContain("mr0.matches(u.selectorText)");
+    expect(AUDIT_SCRIPT).toContain("if (el.matches(sels.join())) cov.add(el)");
+    expect(AUDIT_SCRIPT).not.toContain("mr0.matches(");
 
     // 2. Two accented words in one website headline trigger gradient-text warn
     const twoAccentsAudit = makeAudit((a) => {
