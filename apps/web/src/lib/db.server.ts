@@ -1,6 +1,6 @@
 import { env as cfEnv, waitUntil } from "cloudflare:workers";
 import { type CreateDbOptions, type Database, withDbClient } from "@cc/db";
-import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { serverEnv } from "./env.server.ts";
 
 function resolveConnectionString(): string | null {
@@ -50,29 +50,16 @@ export async function readDb<T>(
 }
 
 /**
- * A faster way to read, on trial. It can only be tried on production, where Hyperdrive stands
- * between the site and its database, so for now a request has to ask for it: `1` sends each query in
- * one trip instead of two, `2` also sends queries that don't depend on each other together.
+ * Read from the catalogue, which is the same for everyone and refreshed once a week. Each query goes
+ * out in one trip, together with the others that don't wait for it, and Hyperdrive may answer it
+ * from a minute ago. What somebody has just saved is read with `readDb`.
  */
-function trial(): CreateDbOptions | undefined {
-  let asked: string | undefined;
-  try {
-    asked = getRequestHeader("x-db-trial");
-  } catch {
-    // Read outside of a request, as the tests do.
-  }
-  if (asked === "1") return { oneTrip: true, maxPipeline: 1 };
-  if (asked === "2") return { oneTrip: true };
-  return undefined;
-}
-
-/** Read from the catalogue: the same for everyone, and refreshed once a week. */
 export function readCatalogue<T>(
   label: string,
   none: T,
   read: (db: Database) => Promise<T>,
 ): Promise<T> {
-  return readDb(label, none, read, trial());
+  return readDb(label, none, read, { oneTrip: true });
 }
 
 /** For what a page can do without: it answers with less, and neither browser nor edge keeps that. */

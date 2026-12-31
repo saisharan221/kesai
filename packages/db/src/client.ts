@@ -15,8 +15,6 @@ export interface CreateDbOptions {
    * this is for the catalogue and never for what somebody has just saved.
    */
   oneTrip?: boolean;
-  /** Queries under way at once on one connection. The driver's own default is 100. */
-  maxPipeline?: number;
   /** Lets the connection close after the answer has gone out: a Worker's `waitUntil`. */
   waitUntil?: (closing: Promise<unknown>) => void;
 }
@@ -53,7 +51,6 @@ export function openDb(connectionString: string, options: CreateDbOptions = {}) 
     // callers surface the error, and a retry on a non-idempotent insert would duplicate a row.
     connect_timeout: 10,
     idle_timeout: 20,
-    ...(options.maxPipeline && { max_pipeline: options.maxPipeline }),
   });
   const db = drizzle(options.oneTrip ? withoutAsking(sql) : sql, { schema });
   return {
