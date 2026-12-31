@@ -23,6 +23,8 @@
   --cap-down: linear-gradient(150deg, #e9ecf4, #ced3e0);
   --cap-down-lies:
     inset 1px 1.5px 0 #fff, 0 1px 1px rgb(2 4 14 / 0.4), 1px 2px 2px rgb(2 4 14 / 0.6);
+  /* The shadow of a screen, or a piece of one, that is above what is around it. */
+  --above: 3px 5px 10px rgb(2 4 14 / 0.4), 10px 18px 44px rgb(2 4 14 / 0.45);
 }
 :root[data-theme="light"] {
   --deep: rgb(120 154 232);
@@ -37,6 +39,9 @@
     5px 10px 13px rgb(24 44 108 / 0.19);
   --cap-down: linear-gradient(150deg, #f4f6fb, #e2e7f2);
   --cap-down-lies: inset 1px 1.5px 0 #fff, 1px 1px 2px rgb(24 44 108 / 0.42);
+  --above:
+    3px 5px 10px rgb(28 50 128 / 0.14), 8px 14px 30px rgb(28 50 128 / 0.1),
+    12px 22px 52px rgb(28 50 128 / 0.15);
 }
 /* Deeper by day where white is read on it. */
 :root[data-theme="light"] .deeper {
@@ -305,9 +310,7 @@
   --ground: rgb(13 17 38);
   --hole: url("/media/stage/hole-dark-phone.webp");
   /* Its edge catches the light the paper is in, which comes from the upper left. */
-  --lies:
-    -0.5px -1px 0 0.5px rgb(150 172 255 / 0.3), 3px 5px 10px rgb(2 4 14 / 0.4),
-    10px 18px 44px rgb(2 4 14 / 0.45);
+  --lies: -0.5px -1px 0 0.5px rgb(150 172 255 / 0.3), var(--above);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -316,9 +319,7 @@
 :root[data-theme="light"] .page-hole {
   --ground: rgb(203 218 250);
   --hole: url("/media/stage/hole-light-phone.webp");
-  --lies:
-    3px 5px 10px rgb(28 50 128 / 0.14), 8px 14px 30px rgb(28 50 128 / 0.1),
-    12px 22px 52px rgb(28 50 128 / 0.15);
+  --lies: var(--above);
 }
 .page-hole::after {
   position: absolute;

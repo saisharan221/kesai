@@ -27,7 +27,8 @@ export function Studied() {
           First, it studies a real product
         </h2>
         <p className="section-lede">
-          Kesai showed it Umami, an open-source analytics app, with notes on why the screen works.
+          Kesai showed it Umami, an <span className="whitespace-nowrap">open-source</span> analytics
+          app, with notes on why the screen works.
         </p>
       </div>
       <div className="run-camera" style={place(at)}>
