@@ -9,7 +9,7 @@ mock.module("@tanstack/react-start/server", () => ({
   setResponseHeader: (name: string, value: string) => headers.set(name, value),
 }));
 
-const { orWithout, readDb } = await import("./db.server.ts");
+const { orWithout, readCatalogue, readDb } = await import("./db.server.ts");
 const catalog = await import("./catalog.server.ts");
 const teardowns = await import("./sites.server.ts");
 
@@ -53,6 +53,22 @@ describe("while the database can't be reached", () => {
     const error = await catalog.getLibraryDetail("coss").catch((e: Error) => e);
     expect(String(error)).toBe("Error: getLibraryDetail failed");
     expect((error as Error).cause).toBeUndefined();
+  });
+
+  test("the catalogue is read once more before giving up", async () => {
+    let reads = 0;
+    const second = async () => {
+      if (++reads < 2) throw new Error("connection lost");
+      return "the catalogue";
+    };
+    expect(await readCatalogue("anything", "nothing", second)).toBe("the catalogue");
+    const never = async () => {
+      reads++;
+      throw new Error("connection lost");
+    };
+    reads = 0;
+    await expect(readCatalogue("anything", "nothing", never)).rejects.toThrow("anything failed");
+    expect(reads).toBe(2);
   });
 
   test("a page answers without what it can do without, and isn't kept", async () => {
