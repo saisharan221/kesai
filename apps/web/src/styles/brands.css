@@ -1,5 +1,5 @@
-/* "Make it look like yours" (components/home/brands): the page is cut open onto four sheets of
-   coloured paper with one booking page across them. */
+/* "Make it look like yours" (components/home/brands): a register of four coloured sheets, with a tab
+   above each and one booking page across all of them. */
 /* Their typefaces, only the letters needed here; the browser asks for them when they are near. */
 @font-face {
   font-family: "Source Serif 4 Variable";
@@ -34,43 +34,124 @@
     format("woff2-variations");
 }
 
-.brands {
-  position: relative;
-}
 .brands-words {
-  padding-block: 5rem 3.25rem;
+  padding-block: 5rem 3.5rem;
 }
 .brands-words .section-lede {
   max-width: 46rem;
 }
 .brands-stage {
-  position: relative;
-  container-type: inline-size;
-}
-/* Its pictures and typefaces are only asked for when it is near. */
-.brands-hole {
+  --inset: 0.5rem;
+  --round: clamp(1rem, 5.5vw, 2.5rem);
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  width: min(100% - 2 * var(--inset), 120rem);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+/* ---------- The tabs ---------- */
+.brands-tabs {
+  --tab: 3.25rem;
+  --mark: clamp(0.8125rem, 3.9cqw, 1.5rem);
+  --foot: clamp(0.5rem, 2cqw, 0.75rem);
+  /* How much lower one is that waits behind the sheets. */
+  --lower: 6px;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.2cqw, 2rem);
+}
+.brands-tabs button {
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+.brands-tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--tab);
+  /* It goes on behind the sheets, so that no gap shows between the two. */
+  margin-bottom: -2px;
+  padding: 0 clamp(0.25rem, 7.5cqw - 1.25rem, 1.5rem) 2px;
+  border-radius: calc(var(--tab) * 0.3) calc(var(--tab) * 0.3) 0 0;
+  background: var(--panel);
+  color: var(--on-panel);
+  /* In the shade of the sheet it waits behind. */
+  box-shadow: inset 0 calc(-1.25rem - var(--lower)) 1rem -1rem
+    rgb(0 0 0 / calc(0.32 * (1 - var(--front, 0))));
+  transform: translateY(calc(var(--lower) * (1 - var(--front, 0))));
+}
+/* Where it is one with its sheet, both of its sides run out into the sheet's upper edge. */
+.brands-tab::before,
+.brands-tab::after {
+  --curve: transparent calc(var(--foot) - 0.5px), var(--panel) calc(var(--foot) + 0.5px);
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: var(--foot);
+  height: var(--foot);
+  scale: var(--front, 0);
+}
+.brands-tab::before {
+  right: calc(100% - 0.5px);
+  background: radial-gradient(circle at 0 0, var(--curve));
+  transform-origin: 100% 100%;
+}
+.brands-tab::after {
+  left: calc(100% - 0.5px);
+  background: radial-gradient(circle at 100% 0, var(--curve));
+  transform-origin: 0 100%;
+}
+.brands-tabs [aria-pressed="true"] {
+  --front: 1;
+}
+.brands-wordmark {
+  height: var(--mark);
+  width: calc(var(--width) * var(--mark));
+  border-radius: 3px;
+  overflow: visible;
+}
+.brands-tabs button:focus-visible .brands-wordmark {
+  outline: 2px solid;
+  outline-offset: 0.375rem;
+}
+
+/* ---------- The sheets ---------- */
+/* Its pictures and typefaces are only asked for when it is near. */
+.brands-sheets {
+  position: relative;
+  z-index: 1;
   height: var(--high);
+  overflow: clip;
   content-visibility: auto;
   contain-intrinsic-size: auto var(--high);
 }
-.brands-sheets {
+/* The page over their corners. Clipped round, each sheet would show at the edge of the one above. */
+.brands-sheets::after {
+  --corner: transparent calc(var(--round) - 0.5px), var(--bg) calc(var(--round) + 0.5px);
+  content: "";
   position: absolute;
-  inset: 16px 0;
-  overflow: clip;
+  inset: -1px;
+  background:
+    radial-gradient(circle at 100% 100%, var(--corner)) 0 0,
+    radial-gradient(circle at 0 100%, var(--corner)) 100% 0,
+    radial-gradient(circle at 100% 0, var(--corner)) 0 100%,
+    radial-gradient(circle at 0 0, var(--corner)) 100% 100%;
+  background-size: calc(var(--round) + 1px) calc(var(--round) + 1px);
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 .brands-sheet {
   position: absolute;
-  inset: -16px 0;
+  inset: 0;
   pointer-events: none;
 }
 .brands-sheet[data-now] {
   pointer-events: auto;
 }
 /* A sheet up to where it is torn, and what is printed on it, which stays where it is when the
-   sheet is drawn out of the window. */
+   sheet is drawn out to the side. */
 .brands-cut,
 .brands-print,
 .brands-tear {
@@ -82,7 +163,6 @@
   width: 100cqw;
   height: var(--high);
   background: var(--panel);
-  color: var(--on-panel);
 }
 .brands-app {
   position: absolute;
@@ -98,65 +178,98 @@
   width: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .brands-stage {
+    --takes: 1300ms;
+    --ease: cubic-bezier(0.65, 0, 0.15, 1);
+  }
+  /* Faster for a visitor who asked for it, and for one who only points at a sheet. */
+  .brands-stage[data-picked] {
+    --takes: 900ms;
+    --ease: cubic-bezier(0.35, 0, 0.1, 1);
+  }
+  .brands-stage[data-at="torn"][data-over] {
+    --takes: 350ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
   .brands-cut,
   .brands-tear,
   .brands-print {
-    transition: transform 1300ms cubic-bezier(0.65, 0, 0.15, 1);
+    transition: transform var(--takes) var(--ease);
   }
-  /* Faster for a visitor who asked for it, and for one who only points at a sheet. */
-  .brands-stage[data-picked] :is(.brands-cut, .brands-tear, .brands-print) {
-    transition-duration: 900ms;
-    transition-timing-function: cubic-bezier(0.35, 0, 0.1, 1);
+  .brands-tab {
+    transition:
+      transform 450ms cubic-bezier(0.3, 1.3, 0.5, 1),
+      box-shadow 300ms;
   }
-  .brands-stage[data-at="torn"][data-over] :is(.brands-cut, .brands-tear, .brands-print) {
-    transition-duration: 350ms;
-    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  .brands-tab::before,
+  .brands-tab::after {
+    transition: scale 200ms;
   }
-}
-
-/* ---------- The page around it ---------- */
-.brands-edge {
-  --edge: url("/media/home/page-above-dark.webp");
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  height: 128px;
-  /* It begins in exactly the page's colour, which a compressed picture can't promise. */
-  background:
-    linear-gradient(var(--from, 180deg), var(--bg), transparent 0.75rem),
-    var(--edge) 50% 0 / 1600px 128px;
-  pointer-events: none;
-}
-.brands-edge[data-below] {
-  --edge: url("/media/home/page-below-dark.webp");
-  --from: 0deg;
-  inset: auto 0 0;
-}
-:root[data-theme="light"] .brands-edge {
-  --edge: url("/media/home/page-above-light.webp");
-}
-:root[data-theme="light"] .brands-edge[data-below] {
-  --edge: url("/media/home/page-below-light.webp");
+  /* It comes up when its sheet has arrived below it. */
+  .brands-tabs [aria-pressed="true"] .brands-tab,
+  .brands-tabs [aria-pressed="true"] .brands-tab::before,
+  .brands-tabs [aria-pressed="true"] .brands-tab::after {
+    transition-delay: calc(var(--takes) * 0.45);
+  }
 }
 
 /* ---------- On a wide window ---------- */
-/* The tears run from top to bottom, and the names are printed on the sheets. */
+/* The tears run from top to bottom, and each tab stands above its own part of the page. */
 @media (min-width: 1080px) {
   .brands-stage {
+    /* There is room for more around the page as the window grows. */
+    --inset: clamp(0rem, 50vw - 544px, 1.5rem);
+    --round: clamp(1rem, 25vw - 260px, 2.5rem);
     --wide: 1040px;
-    --high: 57rem;
-    --names: 8.75rem;
-    --top: 15rem;
-    /* Where the sheets are torn, from the middle. */
+    --high: 44rem;
+    --top: 6.5rem;
+    /* Where the sheets are torn, from the middle, and how far above them the tears begin: so they
+       pass between the days. */
     --t0: -258px;
     --t1: -43px;
     --t2: 214px;
-    /* Each name stands over what begins there: the details, the days on both sides, the times. */
-    --from-0: -496px;
-    --from-1: -216px;
-    --from-2: 10px;
-    --from-3: 260px;
+    --rise: 8.5rem;
   }
+  .brands-tabs {
+    --tab: 4.5rem;
+    --mark: 1.6875rem;
+    --foot: 1rem;
+    --lower: 10px;
+    justify-content: start;
+    gap: 6.375rem;
+    padding-left: max(50cqw - var(--wide) / 2, var(--round) + var(--foot));
+  }
+  .brands-tabs button:nth-child(1) {
+    --r: var(--t0);
+  }
+  .brands-tabs button:nth-child(2) {
+    --l: var(--t0);
+    --r: var(--t1);
+  }
+  .brands-tabs button:nth-child(3) {
+    --l: var(--t1);
+    --r: var(--t2);
+  }
+  .brands-tabs button:nth-child(4) {
+    --l: var(--t2);
+  }
+  .brands-stage[data-at="torn"] .brands-tabs button {
+    --front: 1;
+  }
+  .brands-stage:not([data-at="torn"]) [aria-pressed="false"]:hover {
+    --lower: 5px;
+  }
+  /* While they are torn, a brand can be picked anywhere on its sheet. */
+  .brands-stage[data-at="torn"] .brands-tabs button::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 4.5rem;
+    bottom: 0;
+    left: calc(50cqw + var(--l, -50cqw));
+    right: calc(50cqw - var(--r, 50cqw));
+  }
+
   .brands-sheet[data-brand="halden"] {
     --at: calc(50cqw + var(--t0));
   }
@@ -166,7 +279,7 @@
   .brands-sheet[data-brand="fennel"] {
     --at: calc(50cqw + var(--t2));
   }
-  /* Just out of the window, with the shadow. */
+  /* Just out of the register, with the shadow. */
   .brands-sheet[data-gone="before"] {
     --go: calc(var(--at) * -1 - 90px);
   }
@@ -174,19 +287,20 @@
     --go: calc(100cqw - var(--at) + 40px);
   }
   .brands-cut {
-    top: 0;
+    top: calc(var(--rise) * -1);
     left: calc(var(--at) - 4000px);
     width: 4100px;
-    height: 100%;
+    height: calc(100% + var(--rise));
     clip-path: var(--beside);
   }
   .brands-cut .brands-print {
+    top: var(--rise);
     left: calc(4000px - var(--at));
-    transform: translateX(calc(var(--go, calc(var(--leans) * 12px)) * -1));
+    transform: translateX(calc(var(--go, calc(var(--leans) * 10px)) * -1));
   }
   /* The paper it was torn from, below it, with its shadow on the next one. */
   .brands-tear {
-    top: 0;
+    top: calc(var(--rise) * -1);
     left: calc(var(--at) - 34px);
     width: 120px;
     height: 1100px;
@@ -194,98 +308,37 @@
   }
   .brands-cut,
   .brands-tear {
-    transform: translateX(var(--go, calc(var(--leans) * 12px)));
+    transform: translateX(var(--go, calc(var(--leans) * 10px)));
   }
 
   /* The part's own lines between its columns would run along the tears. */
   .brands-stage[data-at="torn"] .kbk :is(.kbk-cal, .kbk-slots) {
     border-color: transparent;
   }
-
-  .brands-wordmark {
-    box-sizing: content-box;
-    position: absolute;
-    top: var(--names);
-    left: calc(50cqw + var(--from) - 1.125rem);
-    height: 2.375rem;
-    width: calc(var(--width) * 2.375rem);
-    padding: 0.5rem 1.125rem;
-    border-radius: 999px;
-    overflow: visible;
-  }
-  .brands-sheet[data-now] .brands-wordmark[data-on] {
-    background: color-mix(in oklab, var(--on-panel) 13%, transparent);
-  }
-  /* A button is as large as its sheet, and only as high as the names when one fills the window.
-     Its own name lies over the printed one, to show where the keyboard or the pointer is. */
-  .brands-names button {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    bottom: 0;
-    left: calc(50cqw + var(--l, -50cqw));
-    right: calc(50cqw - var(--r, 50cqw));
-    cursor: pointer;
-    outline: none;
-  }
-  .brands-stage:not([data-at="torn"]) .brands-names button {
-    bottom: auto;
-    height: var(--top);
-  }
-  .brands-names button:nth-child(1) {
-    --r: var(--t0);
-  }
-  .brands-names button:nth-child(2) {
-    --l: var(--t0);
-    --r: var(--t1);
-  }
-  .brands-names button:nth-child(3) {
-    --l: var(--t1);
-    --r: var(--t2);
-  }
-  .brands-names button:nth-child(4) {
-    --l: var(--t2);
-  }
-  .brands-names .brands-wordmark {
-    left: calc(var(--from) - var(--l, -50cqw) - 1.125rem);
-    color: transparent;
-  }
-  /* In the ink of the sheet it lies on: the one that fills the window, or its own. */
-  .brands-names {
-    --ink: var(--on-panel);
-  }
-  .brands-names button:focus-visible .brands-wordmark {
-    outline: 2px solid var(--ink, var(--on-panel));
-  }
-  .brands-stage:not([data-at="torn"]) .brands-names [aria-pressed="false"]:hover svg {
-    background: rgb(128 128 128 / 0.18);
-  }
 }
 @media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
   .brands .kbk :is(.kbk-cal, .kbk-slots) {
     transition: border-color 300ms;
   }
-  .brands-wordmark {
-    transition: background-color 300ms;
-  }
-  .brands-sheet[data-now] .brands-wordmark[data-on] {
-    transition-delay: 450ms;
-  }
 }
 
 /* ---------- On a narrow window ---------- */
-/* The part is one column there, so the sheets are torn below each other, and their names stand
-   above them. */
+/* The part is one column there, so the sheets are torn below each other: the first one is at the
+   front, and the other tabs wait behind it. */
 @media (max-width: 1079.98px) {
   .brands-stage {
-    --wide: min(100cqw - 2.5rem, 27rem);
+    --wide: min(100cqw - 2rem, 27rem);
     --day: calc((var(--wide) - 64px) / 7);
-    --high: calc(46.75rem + 5 * var(--day));
-    --top: 8rem;
+    --top: 4.5rem;
+    /* The part is 449px high, and six weeks. */
+    --high: calc(var(--top) + 449px + 6 * var(--day) + 5rem);
     /* Where the sheets are torn, from the top. */
     --t0: calc(var(--top) + 177px);
     --t1: calc(var(--top) + 292px);
-    --t2: calc(var(--top) + 414px + 2 * var(--day));
+    --t2: calc(var(--top) + 406px + 2 * var(--day));
+  }
+  .brands-stage[data-at="torn"] .brands-tabs button:first-child {
+    --front: 1;
   }
   .brands-sheet[data-brand="halden"] {
     --at: var(--t0);
@@ -331,36 +384,8 @@
   .brands .kbk .kbk-desc {
     height: 40px;
   }
-  .brands .kbk .kbk-slots,
-  .brands-print .brands-wordmark {
+  .brands .kbk .kbk-slots {
     display: none;
-  }
-  .brands-names {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-    gap: 0.75rem;
-    width: min(100% - 2 * var(--frame-x), 48rem);
-    margin: 0 auto 2rem;
-  }
-  .brands-names button {
-    display: grid;
-    place-items: center;
-    height: 3.25rem;
-    border-radius: 999px;
-    background: var(--panel);
-    color: var(--on-panel);
-    cursor: pointer;
-    outline-offset: 3px;
-  }
-  .brands-names button[aria-pressed="true"] {
-    outline: 2px solid var(--fg);
-  }
-  .brands-names button:focus-visible {
-    outline: 2px solid var(--accent);
-  }
-  .brands-names .brands-wordmark {
-    height: 1.4375rem;
-    width: calc(var(--width) * 1.4375rem);
   }
 }
 

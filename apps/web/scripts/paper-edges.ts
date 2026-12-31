@@ -4,7 +4,6 @@
  *   src/components/home/apart/outlines.ts    the sheets a part is made of
  *   src/components/home/brands/tears.ts      where the sheets of the four brands are torn
  *   public/media/home/tear-*.webp            the paper below each of those tears
- *   public/media/home/page-*.webp            the edge of the page around them
  *   public/media/home/trays-*.webp           the trays the board's cards lie in, side by side
  *   public/media/stage/hole-*.webp           the hole a whole app lies in, on /design and /skill
  *
@@ -81,9 +80,9 @@ export const OUTLINES = ${list(outlines)} as const;
 
 /* ---------- The sheets of the four brands ---------- */
 /** How high the edge of a sheet still is, so far out from where it is torn (px): it falls steeply
-    at first, and `soft` says how soon it flattens. */
-const falls = (out: number, soft: number) =>
-  out < 0 ? 1 - Math.exp(out / 60) : 0.98 * (Math.exp(-out / soft) - 1);
+    at first, and flattens soon. */
+const falls = (out: number) =>
+  out < 0 ? 1 - Math.exp(out / 60) : 0.98 * (Math.exp(-out / 15) - 1);
 
 /** The colour of a brand's sheet, from the stylesheet. */
 const styles = await Bun.file(`${root}apps/web/src/styles/brands.css`).text();
@@ -117,7 +116,7 @@ if (!only || only === "brands") {
     /** Along the tear it wanders far and slowly, and near and fast. */
     const height = (along: number, across: number) => {
       const bend = fbm(along * 0.0062 + seed, 3.7, 3) * 54;
-      const h = falls(across - TEAR.at - bend, 15);
+      const h = falls(across - TEAR.at - bend);
       const near = smooth(-0.98, -0.5, h);
       return (
         h +
@@ -133,7 +132,7 @@ if (!only || only === "brands") {
           tone: oklch(l * mix(1.08, deep, t ** 0.9), c * mix(1.04, 0.74, t), h + turn * t),
         };
       }),
-      top: { tone: () => tone, rim: tone, there: () => 1 },
+      top: { tone, rim: tone, there: () => 1 },
       shade: 0.8,
       lit: [0.22, 1],
       shadow: { off: 13, soft: 15, dark: 0.62, tone: shadow },
@@ -159,16 +158,7 @@ ${tears.map((t) => `  {\n    beside: "${t.beside}",\n    below: "${t.below}",\n 
   );
 }
 
-/* ---------- The page around them ---------- */
-/** One picture is laid side by side with itself, so its ends have to meet. */
-const EDGE = { w: 1600, h: 128, at: 32, meet: 320 };
-const around =
-  (field: Field): Field =>
-  (x, y) => {
-    const into = ((x % EDGE.w) + EDGE.w) % EDGE.w;
-    const t = smooth(EDGE.w - EDGE.meet, EDGE.w, into);
-    return t > 0 ? mix(field(into, y), field(into - EDGE.w, y), t) : field(into, y);
-  };
+/* ---------- What is cut into the page ---------- */
 /** The colours of the landscape's sheets: 0 is the highest one below the page, 1 the deepest. */
 const COBALT = {
   dark: (t: number) =>
@@ -180,46 +170,11 @@ const COBALT = {
       ? blend(rgb(236, 242, 254), rgb(186, 208, 250), t / 0.45)
       : blend(rgb(186, 208, 250), rgb(143, 176, 243), (t - 0.45) / 0.55),
 };
+/** The page where it is cut: near its rim, and the rim itself. */
 const PAGE = {
-  dark: { ground: rgb(9, 9, 11), shore: rgb(20, 22, 29), rim: rgb(74, 92, 150) },
-  light: { ground: rgb(249, 250, 252), shore: rgb(249, 250, 252), rim: rgb(255, 255, 255) },
+  dark: { shore: rgb(20, 22, 29), rim: rgb(74, 92, 150) },
+  light: { shore: rgb(249, 250, 252), rim: rgb(255, 255, 255) },
 };
-const FLOORS = [0.04, 0.095, 0.165, 0.255, 0.365, 0.495, 0.645];
-
-if (!only || only === "brands") {
-  for (const side of ["above", "below"] as const) {
-    const height = around((x, out) => {
-      const seed = side === "above" ? 131.7 : 71.2;
-      const bend = fbm(x * 0.0046 + seed, 8.3, 3) * 36;
-      const h = falls(out - EDGE.at - bend, 26);
-      const near = smooth(-0.98, -0.5, h);
-      return (
-        h +
-        fbm(x * 0.006 + seed, out * 0.006 + 40, 3) * 0.34 * near +
-        fbm(x * 0.017 + seed, out * 0.017 + 11, 5) * 0.62 * near +
-        fbm(x * 0.062 + seed, out * 0.062 + 5, 3) * 0.09 * near
-      );
-    });
-    for (const theme of ["dark", "light"] as const) {
-      const { ground, shore, rim } = PAGE[theme];
-      const day = theme === "light";
-      await picture(`home/page-${side}-${theme}`, {
-        w: EDGE.w,
-        h: EDGE.h,
-        height: side === "above" ? height : (x, y) => height(x, EDGE.h - y),
-        sheets: FLOORS.map((down, i) => ({ down, tone: COBALT[theme](i / 7) })),
-        top: {
-          tone: (inside) => blend(ground, shore, Math.exp(-inside / 12) * 0.5),
-          rim,
-          there: (_, y) => smooth(0, 12, side === "above" ? y : EDGE.h - y),
-        },
-        shade: day ? 0.34 : 1,
-        lit: day ? [0, 0.1] : [0, 0.85],
-        shadow: { off: 16, soft: 22, dark: day ? 0.3 : 0.5, tone: rgb(6, 9, 24) },
-      });
-    }
-  }
-}
 
 /** How low the paper is, so far in from the rim of a hole. The page is cut with a knife, and so is the
     sheet below it. The others were torn, each a little further in: `off` is by how much. */
@@ -274,7 +229,7 @@ if (!only || only === "trays") {
         })),
         { down: 99, tone: day ? rgb(203, 218, 250) : rgb(13, 17, 38) },
       ],
-      top: { tone: () => shore, rim, there: (x, y) => smooth(-2.5, -0.5, into(x, y)) },
+      top: { tone: shore, rim, there: (x, y) => smooth(-2.5, -0.5, into(x, y)) },
       shade: day ? 0.5 : 1,
       lit: day ? [0, 0.12] : [0, 0.85],
       reached: (x, y) => {
@@ -340,7 +295,7 @@ if (!only || only === "hole") {
           down: d / 40,
           tone: COBALT[theme](0.02 + (i / DEEP.length) * 0.66),
         })),
-        top: { tone: () => shore, rim, there: (x, y) => smooth(-2.5, -0.5, into(x, y)) },
+        top: { tone: shore, rim, there: (x, y) => smooth(-2.5, -0.5, into(x, y)) },
         shade: day ? 0.5 : 1,
         lit: day ? [0, 0.12] : [0, 0.85],
         reached: (x, y) => {

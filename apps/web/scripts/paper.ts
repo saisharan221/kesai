@@ -169,9 +169,9 @@ export interface Relief extends Size {
   height: Field;
   /** Down to where each sheet below it reaches, and its colour. */
   sheets: readonly { down: number; tone: Tone }[];
-  /** The paper on top: its colour so far in from its rim (px), that of the rim where it faces the
-      light, and how much of it is painted at a point; the rest is left out of the picture. */
-  top: { tone: (inside: number) => Tone; rim: Tone; there: Field };
+  /** The paper on top: its colour, that of its rim where it faces the light, and how much of it is
+      painted at a point; the rest is left out of the picture. */
+  top: { tone: Tone; rim: Tone; there: Field };
   /** How dark a sheet is under the ones above it, and how much brighter its rim is: at least, and
       where it faces the light. */
   shade: number;
@@ -253,7 +253,7 @@ export function paint(relief: Relief, scale: number) {
         if (n === 0) {
           const rim = smooth(2.4, 0.3, d) * (0.35 + 0.65 * facing);
           const much = there * top.there((x + 0.5) / scale, (y + 0.5) / scale);
-          add(blend(top.tone(d), top.rim, rim), much);
+          add(blend(top.tone, top.rim, rim), much);
         } else {
           let bright = reached((x + 0.5) / scale, (y + 0.5) / scale); // under the sheets above it
           for (let m = n - 1; m >= Math.max(0, n - 4); m--) {

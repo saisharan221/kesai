@@ -1,6 +1,7 @@
-// "Make it look like yours": the page is cut open onto four sheets of coloured paper, torn, with one
-// booking page across all of them. It is the same part four times, in four themes, so a day picked
-// in one is picked in the others. Choosing a brand pulls the other sheets out of the window.
+// "Make it look like yours": a register of four coloured sheets, each with its brand's tab above it.
+// They are torn, with one booking page across all of them. It is the same part four times, in four
+// themes, so a day picked in one is picked in the others. Choosing a brand draws the other sheets
+// out to the sides, and their tabs wait behind the one that is left.
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { reduceMotion } from "../../../lib/motion.ts";
 import { track } from "../../../lib/track.ts";
@@ -29,9 +30,9 @@ const OPEN = ["09:00", "09:30", "10:00", "11:00", "11:30", "13:00", "14:30", "15
 const times = (day: Date) => (day.getDay() % 6 ? OPEN : []);
 
 export function Brands() {
-  const hole = useRef<HTMLDivElement>(null);
-  const seen = useOnScreen(hole, 0.6);
-  const near = useNear(hole);
+  const sheets = useRef<HTMLDivElement>(null);
+  const seen = useOnScreen(sheets, 0.6);
+  const near = useNear(sheets);
   const [picked, setPicked] = useState<number>();
   const [over, setOver] = useState<number>();
   const [stop, setStop] = useState(TOUR.length - 1);
@@ -58,8 +59,7 @@ export function Brands() {
           Make it look like yours
         </h2>
         <p className="section-lede">
-          One booking page on four <span className="whitespace-nowrap">made-up</span> brands. It
-          takes its colours and type from their theme.
+          One booking page, four example brands. It takes its colours and type from your theme.
         </p>
       </div>
       <div
@@ -68,7 +68,7 @@ export function Brands() {
         data-over={over !== undefined || undefined}
         data-picked={picked !== undefined || undefined}
       >
-        <div className="brands-names" data-brand={BRANDS[at]?.id}>
+        <div className="brands-tabs">
           {BRANDS.map(({ id, name }, i) => (
             <button
               key={id}
@@ -80,44 +80,42 @@ export function Brands() {
               onPointerEnter={(e) => setOver(e.pointerType === "mouse" ? i : undefined)}
               onPointerLeave={() => setOver(undefined)}
             >
-              <Wordmark id={id} n={i} />
+              <span className="brands-tab">
+                <Wordmark id={id} />
+              </span>
             </button>
           ))}
         </div>
-        <div ref={hole} className="brands-hole">
-          <div className="brands-sheets" data-kesai-reproduction="calcom/booker">
-            {/* The one on the left lies on top, so it comes last. */}
-            {BRANDS.map((brand, n) => (
-              <Sheet
-                key={brand.id}
-                brand={brand}
-                n={n}
-                at={at}
-                leans={at === TORN && over !== undefined ? leansBy(n, over) : 0}
-              >
-                {near ? (
-                  <Later instead={<Picture of={brand} />}>
-                    <Booker
-                      theme="host"
-                      event={brand.event}
-                      timezone="Europe/London"
-                      today={TODAY}
-                      selectedDate={day}
-                      onSelectDate={setDay}
-                      availability={times}
-                      stackedHeight="auto"
-                    />
-                  </Later>
-                ) : (
-                  <noscript>
-                    <Picture of={brand} />
-                  </noscript>
-                )}
-              </Sheet>
-            )).reverse()}
-          </div>
-          <div className="brands-edge" />
-          <div className="brands-edge" data-below />
+        <div ref={sheets} className="brands-sheets" data-kesai-reproduction="calcom/booker">
+          {/* The one on the left lies on top, so it comes last. */}
+          {BRANDS.map((brand, n) => (
+            <Sheet
+              key={brand.id}
+              brand={brand}
+              n={n}
+              at={at}
+              leans={at === TORN && over !== undefined ? leansBy(n, over) : 0}
+            >
+              {near ? (
+                <Later instead={<Picture of={brand} />}>
+                  <Booker
+                    theme="host"
+                    event={brand.event}
+                    timezone="Europe/London"
+                    today={TODAY}
+                    selectedDate={day}
+                    onSelectDate={setDay}
+                    availability={times}
+                    stackedHeight="auto"
+                  />
+                </Later>
+              ) : (
+                <noscript>
+                  <Picture of={brand} />
+                </noscript>
+              )}
+            </Sheet>
+          )).reverse()}
         </div>
       </div>
     </section>
@@ -160,11 +158,8 @@ function Sheet({
   const left = LEFT[n];
   const gone = left && at !== TORN ? (n < at ? "before" : "after") : undefined;
   const print = (
-    // Only the page that fills the window can be used; the others are there to be seen.
+    // Only the page that fills the register can be used; the others are there to be seen.
     <div className="brands-print" inert={n !== at}>
-      {BRANDS.map(({ id }, i) => (
-        <Wordmark key={id} id={id} n={i} on={i === n} />
-      ))}
       <div className="brands-app">{children}</div>
     </div>
   );
@@ -190,15 +185,14 @@ function Sheet({
   );
 }
 
-function Wordmark({ id, n, on }: { id: Brand["id"]; n: number; on?: boolean }) {
+function Wordmark({ id }: { id: Brand["id"] }) {
   const { path, size = 1, ...drawn } = WORDMARKS[id];
   const width = drawn.width * size;
   return (
     <svg
       viewBox={`0 -76 ${width} 100`}
       className="brands-wordmark"
-      data-on={on || undefined}
-      style={{ "--from": `var(--from-${n})`, "--width": width / 100 } as CSSProperties}
+      style={{ "--width": width / 100 } as CSSProperties}
       aria-hidden="true"
     >
       <path d={path} transform={`scale(${size})`} fill="currentColor" />
