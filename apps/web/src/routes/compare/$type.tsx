@@ -378,7 +378,7 @@ function CompareType() {
             <h2 id="about" className="text-xl font-semibold tracking-[-0.025em]">
               About this comparison
             </h2>
-            <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
+            <div className="max-w-prose space-y-3 text-sm leading-relaxed text-fg-muted">
               <p>{comparisonFacts(label, entries).join(" ")}</p>
               <p>
                 Entries are ordered featured first, then by registry ranking, then by name.

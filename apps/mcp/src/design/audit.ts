@@ -697,6 +697,12 @@ const SOURCE = String.raw`(() => {
     const s = st(el), c = rgba(s.backgroundColor);
     return !!((c && c.a >= 0.35) || (s.backgroundImage && s.backgroundImage !== "none") || pseudoPaint(el));
   };
+  // Anchored to an edge of the screen, or hanging from a bar that is (a toolbar under the header).
+  const anchoredTo = (bar, depth) => {
+    const r = bar.getBoundingClientRect();
+    if (r.top <= 8 || r.bottom >= H - 8 || r.height >= H * 0.6) return true;
+    return depth < 3 && [r.top - 2, r.bottom + 2].some((y) => { const h = document.elementFromPoint(r.left + r.width / 2, y), next = h && pinned(h); return !!next && next !== bar && anchoredTo(next, depth + 1); });
+  };
   // The part of an element that can show: its box cut by every overflow-clipping ancestor.
   const vrCache = new Map();
   const visRect = (el) => {
@@ -778,7 +784,7 @@ const SOURCE = String.raw`(() => {
               const pr = pin.getBoundingClientRect(), mid = (pr.top + pr.bottom) / 2;
               // A bar anchored to a viewport edge only hides what can never scroll out from under it
               // (first or last screen); a bar floating mid-screen covers whatever passes under it.
-              const anchored = pr.top <= 8 || pr.bottom >= H - 8 || pr.height >= H * 0.6;
+              const anchored = anchoredTo(pin, 0);
               const atTrueBottom = y >= trueEndY - 2;
               if (anchored && !((i === 0 && mid < H / 2) || (atTrueBottom && mid >= H / 2))) continue;
               if (!anchored) floatingBars.add(pin);

@@ -608,6 +608,15 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(read.emptyClaims).toEqual({ n: 1, examples: ['p "No members yet." beside 1 items'] });
   });
 
+  test("a toolbar pinned under a pinned header is anchored to the edge, as the header is", () => {
+    // Real Chromium: a header at the top, a toolbar under it and a bar halfway down the screen, all
+    // pinned, over a long list. Only what passes under the last one stays covered.
+    const { overlap } = JSON.parse(audit("pinned-bars", "desktop"));
+    expect(overlap.floatingBars).toBe(1);
+    expect(overlap.textExamples.length).toBeGreaterThan(0);
+    for (const e of overlap.textExamples) expect(e).toContain("covered by div.float");
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.

@@ -71,7 +71,7 @@ export function ShortlistToggle({
         toast(on ? `${name} shortlisted` : `${name} removed`, on ? "ok" : "default");
       }}
       className={cn(
-        "inline-flex size-8 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg",
+        "tap inline-flex size-8 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg",
         picked && "text-star hover:text-star",
         className,
       )}
