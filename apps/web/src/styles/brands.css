@@ -335,7 +335,7 @@
     /* Where the sheets are torn, from the top. */
     --t0: calc(var(--top) + 177px);
     --t1: calc(var(--top) + 292px);
-    --t2: calc(var(--top) + 406px + 2 * var(--day));
+    --t2: calc(var(--top) + 409px + 2 * var(--day));
   }
   .brands-stage[data-at="torn"] .brands-tabs button:first-child {
     --front: 1;
