@@ -378,7 +378,12 @@ function LibraryCard({ lib }: { lib: LibrarySummary }) {
           <span className="block truncate text-ui font-medium text-fg">{lib.name}</span>
           <span className="block truncate text-meta text-fg-subtle">
             {lib.adapterLabel}
-            {lib.framework ? <span className="ml-2.5">{lib.framework}</span> : null}
+            {lib.framework && (
+              <>
+                {" "}
+                <span className="ml-1.5">{lib.framework}</span>
+              </>
+            )}
           </span>
         </span>
         {lib.featured && <span className="text-meta font-medium text-fg-subtle">Featured</span>}

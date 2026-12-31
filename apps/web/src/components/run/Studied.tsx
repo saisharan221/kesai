@@ -2,6 +2,7 @@
 // the camera goes to the place it is about, and that piece of the screen comes forward.
 import { type CSSProperties, useId, useState } from "react";
 import { RUN_NOTES, type RunNote } from "../../content/run.ts";
+import { Unbroken } from "../Unbroken.tsx";
 
 const place = ({ box, view, phone }: RunNote) =>
   ({
@@ -27,8 +28,9 @@ export function Studied() {
           First, it studies a real product
         </h2>
         <p className="section-lede">
-          Kesai showed it Umami, an <span className="whitespace-nowrap">open-source</span> analytics
-          app, with notes on why the screen works.
+          <Unbroken>
+            Kesai showed it Umami, an open-source analytics app, with notes on why the screen works.
+          </Unbroken>
         </p>
       </div>
       <div className="run-camera" style={place(at)}>

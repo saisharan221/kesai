@@ -1,4 +1,4 @@
-import { groupTypes, LEAD_TYPES, TYPE_GROUPS, typeLabel } from "@cc/core";
+import { groupTypes, LEAD_TYPES, plural, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
@@ -70,21 +70,10 @@ function CompareIndex() {
     <div className="frame pt-14 pb-10 lg:pt-10">
       <h1 className="list-title">Compare components</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        One component type, every library, live and side by side.
+        {libraryTotal > 1
+          ? `${plural(comparisons, "component type")} from up to ${libraryTotal} libraries each, live and side by side.`
+          : "One component type, every library, live and side by side."}
       </p>
-      {comparisons > 0 && (
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-caption text-fg-subtle">
-          <span>
-            <span className="text-fg tabular-nums">{comparisons}</span>{" "}
-            {comparisons === 1 ? "comparison" : "comparisons"}
-          </span>
-          {libraryTotal > 0 && (
-            <span>
-              up to <span className="text-fg tabular-nums">{libraryTotal}</span> libraries each
-            </span>
-          )}
-        </p>
-      )}
 
       {comparisons === 0 ? (
         <section className="mt-12 space-y-12">
@@ -148,7 +137,7 @@ function CompareIndex() {
                     key={s.type}
                     type={s.type}
                     label={s.label}
-                    count={s.libraryCount}
+                    fact={plural(s.libraryCount, "library", "libraries")}
                     collage={s.collage}
                     eager={i < 4}
                   />
@@ -167,7 +156,7 @@ function CompareIndex() {
                     key={s.type}
                     type={s.type}
                     label={s.label}
-                    count={s.libraryCount}
+                    fact={plural(s.libraryCount, "library", "libraries")}
                     collage={s.collage}
                   />
                 ))}

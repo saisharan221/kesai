@@ -1,8 +1,9 @@
 import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
-import { Badge, button, card, chip, Icon } from "@cc/ui";
+import { button, card, chip, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Breadcrumbs, crumbLink, LibMark } from "../../components/CompareGrid.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
@@ -147,22 +148,11 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
         <LibMark name={l.name} logo={l.logo} size="lg" />
         <div className="min-w-0 flex-1 md:basis-64">
           <h1 className="list-title">{l.name}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Badge
-              className={
-                l.licenceClass === "osi"
-                  ? "bg-accent-soft text-accent-ink"
-                  : l.licenceClass === "not-stated"
-                    ? "text-warn"
-                    : undefined
-              }
-            >
-              {l.licence}
-            </Badge>
-            <Badge>{l.adapterLabel}</Badge>
-            {l.featured && <Badge>Featured</Badge>}
-            {l.archived && <Badge className="text-warn">Archived</Badge>}
-          </div>
+          {l.archived ? (
+            <p className="mt-2 text-ui text-warn">Archived by its author</p>
+          ) : (
+            l.featured && <p className="mt-2 text-ui text-fg-muted">Featured library</p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -241,14 +231,24 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
           </p>
         </div>
         <dl
-          className={card(false, "grid grid-cols-[8rem_minmax(0,1fr)] gap-x-4 gap-y-3 p-6 text-sm")}
+          className={card(
+            false,
+            "grid grid-cols-[8rem_minmax(0,1fr)] gap-x-4 gap-y-3 self-start p-6 text-sm max-md:order-first",
+          )}
         >
           {meta
             .filter((m): m is [string, string] => Boolean(m[1]))
             .map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="text-fg-subtle">{k}</dt>
-                <dd className="break-words text-fg">{v}</dd>
+                <dd
+                  className={cn(
+                    "break-words",
+                    k === "Licence" && l.licenceClass === "not-stated" ? "text-warn" : "text-fg",
+                  )}
+                >
+                  {v}
+                </dd>
               </div>
             ))}
         </dl>
@@ -256,9 +256,9 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
 
       {previews.length > 0 && (
         <section className="mt-20" aria-labelledby="previews">
-          <h2 id="previews" className="mb-6 text-2xl font-semibold tracking-[-0.03em]">
-            Live previews <span className="text-fg-subtle tabular-nums">{previews.length}</span>
-          </h2>
+          <GroupHeading id="previews" count={previews.length}>
+            Live previews
+          </GroupHeading>
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {shownPreviews.map((p, i) => (
               <div key={p.id} className="lazy-cell [contain-intrinsic-size:auto_320px]">
@@ -278,12 +278,12 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
 
       {items.length > 0 && (
         <section className="mt-20" aria-labelledby="items">
-          <h2 id="items" className="mb-6 text-2xl font-semibold tracking-[-0.03em]">
-            Registry items{" "}
-            <span className="text-fg-subtle tabular-nums">
-              {l.itemCount > items.length ? `${items.length} of ${l.itemCount}` : items.length}
-            </span>
-          </h2>
+          <GroupHeading
+            id="items"
+            count={l.itemCount > items.length ? `${items.length} of ${l.itemCount}` : items.length}
+          >
+            Registry items
+          </GroupHeading>
           <div className="overflow-x-auto rounded-card bg-surface shadow-tile">
             <table className="w-full text-left text-sm">
               <thead className="text-meta text-fg-subtle">

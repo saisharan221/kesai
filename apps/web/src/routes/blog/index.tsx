@@ -220,7 +220,7 @@ function Pagination({ data }: { data: BlogIndexData }) {
           Newer
         </span>
       )}
-      <p className="text-meta text-fg-subtle tabular-nums">
+      <p className="text-meta text-fg-subtle">
         Page {data.page} of {data.totalPages}
       </p>
       {next ? (

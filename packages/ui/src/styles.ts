@@ -27,7 +27,7 @@ const sizes: Record<ButtonSize, string> = {
 };
 
 const iconSizes: Record<ButtonSize, string> = {
-  sm: "size-8",
+  sm: "size-8 tap",
   md: "size-10 touch:size-11",
   lg: "size-12",
   xl: "size-14",

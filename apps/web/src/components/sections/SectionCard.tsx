@@ -1,29 +1,9 @@
 // One curated section as a gallery card: the top of its screenshot in a fixed crop, then its name,
 // where it is from and how hard it is to reuse.
-import { cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { SectionCard as SectionCardData } from "../../lib/sections.functions.ts";
 import { EXTRACTABILITY_LABELS } from "../../lib/sections.ts";
-
-/** How much work reuse takes, as one quiet label. */
-export function ExtractabilityBadge({
-  level,
-  className,
-}: {
-  level: SectionCardData["extractability"];
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "inline-flex h-6 shrink-0 items-center rounded-full bg-surface-2 px-2.5 text-2xs font-medium text-fg-muted",
-        className,
-      )}
-    >
-      {EXTRACTABILITY_LABELS[level]}
-    </span>
-  );
-}
+import { Unbroken } from "../Unbroken.tsx";
 
 export function SectionCard({
   section,
@@ -51,16 +31,13 @@ export function SectionCard({
         />
       </span>
       <span className="flex flex-col gap-1 px-1">
-        <span className="text-ui font-medium text-pretty text-fg">{section.name}</span>
-        <span className="text-meta text-fg-subtle">{section.siteName}</span>
-        <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <ExtractabilityBadge level={section.extractability} />
-          {section.sourceReady && (
-            <span className="inline-flex items-center gap-1 text-meta text-fg-muted">
-              <Icon name="check" size={13} />
-              Source ready
-            </span>
-          )}
+        <span className="text-ui font-medium text-pretty text-fg">
+          <Unbroken>{section.name}</Unbroken>
+        </span>
+        <span className="text-meta text-fg-muted">{section.siteName}</span>
+        <span className="text-meta text-fg-subtle">
+          {EXTRACTABILITY_LABELS[section.extractability]}
+          {section.sourceReady && ", source ready"}
         </span>
       </span>
     </Link>

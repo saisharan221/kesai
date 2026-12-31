@@ -107,12 +107,13 @@
 :root {
   --frame-x: 1.25rem;
   --frame-w: min(100% - var(--frame-x) * 2, 76rem);
-  --header-h: 4rem;
+  --header-h: 3.5rem;
 }
 
 @media (min-width: 64rem) {
   :root {
     --frame-x: 2.5rem;
+    --header-h: 4rem;
   }
 }
 
@@ -266,6 +267,26 @@
     background: color-mix(in oklab, var(--surface-2) 78%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
     box-shadow: var(--shadow-lift);
+  }
+
+  /* A bar that is pinned while the page passes under it. Only a breath of that shows through: any
+     more, and the bar takes on its colours. */
+  .pinned {
+    background: color-mix(in oklab, var(--bg) 94%, transparent);
+    backdrop-filter: blur(24px);
+  }
+
+  /* A control that stays small on a touch screen: a finger has 44px to hit it all the same. (Its
+     ::after may be a tooltip.) */
+  .tap {
+    position: relative;
+  }
+  @media (pointer: coarse), (width <= 48rem) {
+    .tap::before {
+      position: absolute;
+      inset: min(0px, (100% - 2.75rem) / 2);
+      content: "";
+    }
   }
 
   /* A page's heading: one under the site's header, and one in the catalogue, where the list under

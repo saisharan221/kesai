@@ -321,13 +321,13 @@ function CompareType() {
               )}
               <dt className="sr-only">Libraries</dt>
               <dd className="text-fg-muted">
-                <span className="font-medium text-fg tabular-nums">{libCount}</span> libraries
+                <span className="font-medium text-fg">{libCount}</span> libraries
               </dd>
             </div>
             {atAGlance(entries).map((f) => (
               <div key={f.label} className="flex items-baseline gap-2">
                 <dt className="text-fg-subtle">{f.label}</dt>
-                <dd className="text-fg tabular-nums">{f.value}</dd>
+                <dd className="text-fg">{f.value}</dd>
               </div>
             ))}
           </dl>

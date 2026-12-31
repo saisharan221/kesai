@@ -1,5 +1,5 @@
 // A component type as a card: a few libraries' versions on one surface, arranged the way that type
-// of component fits, with the type's name and how many libraries have one.
+// of component fits, with the type's name and how many there are of it.
 import { cn } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { Collage } from "../lib/catalog.server.ts";
@@ -9,8 +9,8 @@ import { PreviewPicture } from "./PreviewPicture.tsx";
 export interface TypeCardProps {
   type: string;
   label: string;
-  /** Libraries with one. */
-  count: number;
+  /** How many there are: "35 libraries". */
+  fact: string;
   collage: Collage;
   /** Where the card leads: the type's compare page (default) or its components page. */
   to?: "compare" | "components";
@@ -28,7 +28,7 @@ const GRID: Record<Collage["layout"], string> = {
 export function TypeCard({
   type,
   label,
-  count,
+  fact,
   collage: { layout, tiles, closeUp },
   to = "compare",
   eager = false,
@@ -70,11 +70,9 @@ export function TypeCard({
           </div>
         )}
       </div>
-      <div className="mt-3 flex items-baseline gap-3 px-1 sm:mt-3.5">
-        <h3 className="min-w-0 flex-1 truncate text-ui font-medium text-fg">{label}</h3>
-        <span className="shrink-0 text-meta text-fg-subtle tabular-nums">
-          {count.toLocaleString("en")} {count === 1 ? "library" : "libraries"}
-        </span>
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 px-1 sm:mt-3.5">
+        <h3 className="text-ui font-medium text-fg">{label}</h3>
+        <span className="text-meta text-fg-subtle">{fact}</span>
       </div>
     </Link>
   );

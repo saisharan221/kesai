@@ -4,9 +4,10 @@ import { button, Icon, iconButton } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
-import { ExtractabilityBadge, SectionCard } from "../../components/sections/SectionCard.tsx";
+import { SectionCard } from "../../components/sections/SectionCard.tsx";
+import { Unbroken } from "../../components/Unbroken.tsx";
 import { fetchSection } from "../../lib/sections.functions.ts";
-import { fileLines, KIND_NAMES, specLabel } from "../../lib/sections.ts";
+import { EXTRACTABILITY_LABELS, fileLines, KIND_NAMES, specLabel } from "../../lib/sections.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { shortUrl } from "../../lib/sites.ts";
@@ -127,8 +128,10 @@ function SectionPage() {
           ]}
           current={s.site.name}
         />
-        <h1 className="list-title text-balance">{s.name}</h1>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <h1 className="list-title">
+          <Unbroken>{s.name}</Unbroken>
+        </h1>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
             href={s.site.url}
             target="_blank"
@@ -139,7 +142,9 @@ function SectionPage() {
             {shortUrl(s.site.url)}
             <Icon name="arrowUpRight" size={13} />
           </a>
-          <ExtractabilityBadge level={s.extractability} className="h-8 px-3.5 text-meta" />
+          <span className="text-caption text-fg-muted">
+            {EXTRACTABILITY_LABELS[s.extractability]}
+          </span>
         </div>
 
         <img

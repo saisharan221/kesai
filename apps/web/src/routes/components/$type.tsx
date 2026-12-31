@@ -167,15 +167,9 @@ function ComponentTypePage() {
                 </>
               )}
             </p>
-            <p className="mt-3 flex flex-wrap gap-x-5 text-sm text-fg-subtle">
-              <span>
-                <span className="text-fg tabular-nums">{page.previewCount}</span>{" "}
-                {page.previewCount === 1 ? "live preview" : "live previews"}
-              </span>
-              <span>
-                <span className="text-fg tabular-nums">{page.libraryCount}</span>{" "}
-                {page.libraryCount === 1 ? "library" : "libraries"}
-              </span>
+            <p className="mt-3 text-ui text-fg-muted lg:mt-2">
+              {plural(page.previewCount, "live preview")} from{" "}
+              {plural(page.libraryCount, "library", "libraries")}
             </p>
           </div>
           <div className={buttonRow}>

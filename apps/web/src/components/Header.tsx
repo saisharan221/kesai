@@ -235,7 +235,7 @@ export function MobileMenu({
         // drawer takes an explicit height rather than `bottom-0`.
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-14 z-[60] h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line/60 bg-bg animate-[fade-in_0.15s_ease]"
+          className="fixed inset-x-0 top-(--header-h) z-[60] h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-line/60 bg-bg animate-[fade-in_0.15s_ease]"
         >
           <nav aria-label="Mobile" className="frame flex flex-col gap-6 py-5">
             <RowList
@@ -331,12 +331,9 @@ export function Header({
 }) {
   return (
     <header
-      className={cn(
-        "site-header sticky top-0 z-40 border-b border-line/60 bg-bg/94 backdrop-blur-xl",
-        className,
-      )}
+      className={cn("site-header pinned sticky top-0 z-40 border-b border-line/60", className)}
     >
-      <div className="frame flex h-14 items-center gap-3 lg:h-[var(--header-h)] lg:gap-5">
+      <div className="frame flex h-(--header-h) items-center gap-3 lg:gap-5">
         <Logo className="shrink-0" />
 
         <NavMenus flags={flags} />

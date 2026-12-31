@@ -12,6 +12,7 @@ import {
   resolvePostAuthors,
 } from "../../components/BlogCards.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { Unbroken } from "../../components/Unbroken.tsx";
 import { fetchBlogPost } from "../../lib/blog.functions.ts";
 import { blogImageSrcSet, blogImageUrl, formatBlogDate, wasUpdated } from "../../lib/blog.ts";
 import { blogPostingJsonLd, breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -168,7 +169,9 @@ function Article({ post }: { post: BlogPostDetail }) {
           current={post.title}
         />
         <CategoryPills categories={post.categories} max={3} className="mt-10" />
-        <h1 className="section-title mt-4 text-fg">{post.title}</h1>
+        <h1 className="section-title mt-4 text-fg">
+          <Unbroken>{post.title}</Unbroken>
+        </h1>
         {post.excerpt && (
           <p className="mt-5 text-lg leading-relaxed text-fg-muted sm:text-xl sm:leading-relaxed">
             {post.excerpt}
@@ -178,10 +181,7 @@ function Article({ post }: { post: BlogPostDetail }) {
           <PostMeta post={post} avatar={28} />
           {updated && (
             <span className="text-meta text-fg-subtle">
-              Updated{" "}
-              <time dateTime={post.updatedAt} className="tabular-nums">
-                {updated}
-              </time>
+              Updated <time dateTime={post.updatedAt}>{updated}</time>
             </span>
           )}
         </div>

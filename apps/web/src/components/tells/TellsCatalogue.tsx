@@ -234,7 +234,7 @@ function GroupChips({
   return (
     <nav
       aria-label="Categories"
-      className="sticky top-[var(--header-h)] z-30 mt-8 bg-bg py-3 lg:hidden"
+      className="pinned sticky top-(--header-h) z-30 -mx-(--frame-x) mt-8 px-(--frame-x) py-3 lg:hidden"
     >
       <div ref={row} className="chip-row">
         {groups.map((g) => (
@@ -297,11 +297,11 @@ function TellEntry({ tell }: { tell: Tell }) {
         </div>
       )}
 
-      <dl className="mt-8 grid max-w-3xl gap-x-8 gap-y-4 text-base leading-relaxed sm:grid-cols-[11rem_minmax(0,1fr)]">
+      <dl className="mt-8 grid max-w-3xl gap-x-6 gap-y-4 text-base leading-relaxed sm:grid-cols-[max-content_minmax(0,1fr)]">
         <Fact term="Looks like">
           <samp className="font-sans text-fg-muted">{tell.looks}</samp>
         </Fact>
-        <Fact term="Why it reads as generated">
+        <Fact term="Why">
           <span className="text-fg-muted">{tell.why}</span>
         </Fact>
         <Fact term="Fix">

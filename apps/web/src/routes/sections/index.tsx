@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { SectionCard } from "../../components/sections/SectionCard.tsx";
+import { Unbroken } from "../../components/Unbroken.tsx";
 import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { fetchSections, type SectionGroup } from "../../lib/sections.functions.ts";
 import { KIND_NAMES, sectionsPath } from "../../lib/sections.ts";
@@ -142,15 +143,14 @@ function FrontGroup({ group, eager }: { group: SectionGroup; eager: boolean }) {
     <section aria-labelledby={id}>
       <GroupHeading
         id={id}
-        count={group.count}
         more={
           <Link
             to="/sections"
             search={{ kind: group.kind }}
-            aria-label={`See all ${KIND_NAMES[group.kind].many}`}
-            className="-my-2 shrink-0 py-2 text-ui font-medium text-fg-muted transition-colors hover:text-fg"
+            aria-label={`See all ${group.count} ${KIND_NAMES[group.kind].many}`}
+            className="tap shrink-0 text-ui text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg"
           >
-            See all
+            See all {group.count}
           </Link>
         }
       >
@@ -202,7 +202,9 @@ function SectionsIndex() {
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
       <h1 className="list-title">{one ? KIND_NAMES[one.kind].title : "Sections"}</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        Real sections from shipped open-source sites, each traced to the exact source lines.
+        <Unbroken>
+          Real sections from shipped open-source sites, each traced to the exact source lines.
+        </Unbroken>
       </p>
 
       <KindFilter current={kind} kinds={kinds} total={total} />

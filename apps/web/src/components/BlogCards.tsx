@@ -135,12 +135,8 @@ export function PostMeta({
           <span className="truncate font-medium text-fg-muted">{byline}</span>
         </span>
       )}
-      {date && (
-        <time dateTime={post.publishedAt} className="tabular-nums">
-          {date}
-        </time>
-      )}
-      <span className="tabular-nums">{post.readingMinutes} min read</span>
+      {date && <time dateTime={post.publishedAt}>{date}</time>}
+      <span>{post.readingMinutes} min read</span>
     </div>
   );
 }

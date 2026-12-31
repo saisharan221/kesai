@@ -287,7 +287,7 @@ function Types({ sets }: { sets: CompareHubSet[] }) {
           key={s.type}
           type={s.type}
           label={s.label}
-          count={s.libraryCount}
+          fact={plural(s.libraryCount, "library", "libraries")}
           collage={s.collage}
           eager={i < 4}
         />

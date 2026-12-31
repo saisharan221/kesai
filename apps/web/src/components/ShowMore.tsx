@@ -40,7 +40,7 @@ export function ShowMore({
   const next = Math.min(page, remaining);
   return (
     <div className="mt-10 flex flex-col items-center gap-3">
-      <p className="text-meta text-fg-subtle tabular-nums">
+      <p className="text-meta text-fg-subtle">
         Showing {shown.toLocaleString("en")} of {total.toLocaleString("en")} {noun}
       </p>
       <div className="flex flex-wrap justify-center gap-2">

@@ -60,7 +60,7 @@ function AboutPage() {
   return (
     <article className="frame pt-14 pb-20 sm:pt-20">
       <h1 className="section-title">About {site.SITE_NAME}</h1>
-      <p className="mt-6 mb-16 max-w-2xl text-xl leading-relaxed text-pretty text-fg sm:mb-20">
+      <p className="mt-6 max-w-2xl text-xl leading-relaxed text-pretty text-fg">
         Ask a coding agent for a dashboard and it draws one from memory, so it looks like everyone
         else&apos;s. {site.SITE_NAME} gives it something real to build with.
       </p>
@@ -85,15 +85,12 @@ function AboutPage() {
           {data.previewCount > 0 && data.previewLibraryCount > 0 && (
             <>
               {" "}
-              Today that is <span className="tabular-nums">{num(data.previewCount)}</span> live
-              previews from <span className="tabular-nums">{num(data.previewLibraryCount)}</span>{" "}
+              Today that is {num(data.previewCount)} live previews from{" "}
+              {num(data.previewLibraryCount)}{" "}
               {data.previewLibraryCount === 1 ? "library" : "libraries"}
               {updated && data.updatedAt && (
                 <>
-                  , last updated on{" "}
-                  <time dateTime={data.updatedAt} className="tabular-nums">
-                    {updated}
-                  </time>
+                  , last updated on <time dateTime={data.updatedAt}>{updated}</time>
                 </>
               )}
               .
@@ -148,11 +145,9 @@ function AboutPage() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-12 gap-y-4 border-t border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,42rem)]">
-      <h2 className="max-w-xs text-2xl leading-tight font-medium tracking-[-0.03em] text-balance text-fg">
-        {title}
-      </h2>
-      <div className="space-y-4 text-base leading-relaxed text-fg-muted">{children}</div>
+    <section className="mt-14 max-w-2xl sm:mt-16">
+      <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg">{title}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-fg-muted">{children}</div>
     </section>
   );
 }

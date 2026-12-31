@@ -339,7 +339,7 @@ export function CompareGrid({
       )}
 
       {!stage && (
-        <div className="tips-below top-[var(--header-h)] max-sm:static sm:sticky z-30 -mx-[var(--frame-x)] mb-8 bg-bg/85 px-[var(--frame-x)] py-3 backdrop-blur-xl">
+        <div className="tips-below pinned top-(--header-h) z-30 -mx-(--frame-x) mb-8 px-(--frame-x) py-3 max-sm:static sm:sticky">
           {/* One line where it fits. On a small laptop the link button gives up its label for that,
               and below that the sources take a line of their own, as they do on a phone. */}
           <div className="@container flex flex-wrap items-center gap-3">
@@ -678,7 +678,7 @@ export function LiveCue({
       className={cn(
         live
           ? "sr-only"
-          : "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center rounded-full bg-bg/90 px-3 text-meta font-medium text-fg opacity-0 shadow-tile focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+          : "tap absolute bottom-3 left-3 z-10 inline-flex h-7 items-center rounded-full bg-bg/90 px-3 text-meta font-medium text-fg opacity-0 shadow-tile focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
         className,
       )}
     >
@@ -1101,7 +1101,7 @@ function Tile({
         <div className="flex min-w-0 flex-col [container-type:inline-size]">
           <div className="flex items-start gap-3 px-1 pt-4">
             <details className="group min-w-0 flex-1 text-meta">
-              <summary className="flex min-h-8 min-w-0 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-8 min-w-0 touch:min-h-11 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                   <span className={cn(factPill, "font-medium text-fg")} title="Headless base">
                     {headless}
@@ -1144,18 +1144,13 @@ function Tile({
           </div>
           {e.install ? (
             <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-1.5 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-meta text-fg-subtle select-none"
-              >
-                $
+              <span className="flex min-w-0 flex-1 gap-1.5 font-mono text-meta">
+                <span aria-hidden="true" className="shrink-0 text-fg-subtle select-none">
+                  $
+                </span>
+                {/* Never cut off: what the libraries differ in is at its end. */}
+                <code className="min-w-0 break-words text-fg">{e.install}</code>
               </span>
-              <code
-                className="min-w-0 flex-1 truncate font-mono text-meta text-fg"
-                title={e.install}
-              >
-                {e.install}
-              </code>
               <button
                 type="button"
                 onClick={copyPrompt}
@@ -1165,7 +1160,7 @@ function Tile({
                     : `Copy agent prompt for ${e.library} ${e.title}`
                 }
                 title="Copy prompt for your coding agent"
-                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-meta font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+                className="tap inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-meta font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 <Icon
                   name={copiedPrompt ? "check" : "copy"}
@@ -1180,7 +1175,7 @@ function Tile({
                 aria-label={
                   copiedInstall ? "Install command copied" : `Copy install command: ${e.install}`
                 }
-                className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
+                className="tap inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 <Icon
                   name={copiedInstall ? "check" : "copy"}
