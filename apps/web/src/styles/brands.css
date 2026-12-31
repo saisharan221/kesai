@@ -82,15 +82,18 @@
     rgb(0 0 0 / calc(0.32 * (1 - var(--front, 0))));
   transform: translateY(calc(var(--lower) * (1 - var(--front, 0))));
 }
-/* Where it is one with its sheet, both of its sides run out into the sheet's upper edge. */
+/* Where it is one with its sheet, both of its sides run out into the sheet's upper edge. They go
+   on behind it as well. Their curve starts from next to nothing of their colour: some browsers
+   would draw a dark rim if it came from `transparent`. */
 .brands-tab::before,
 .brands-tab::after {
-  --curve: transparent calc(var(--foot) - 0.5px), var(--panel) calc(var(--foot) + 0.5px);
+  --none: color-mix(in srgb, var(--panel) 0.1%, transparent);
+  --curve: var(--none) calc(var(--foot) - 0.5px), var(--panel) calc(var(--foot) + 0.5px);
   content: "";
   position: absolute;
-  bottom: 2px;
+  bottom: 0;
   width: var(--foot);
-  height: var(--foot);
+  height: calc(var(--foot) + 2px);
   scale: var(--front, 0);
 }
 .brands-tab::before {
@@ -118,21 +121,30 @@
 }
 
 /* ---------- The sheets ---------- */
-/* Its pictures and typefaces are only asked for when it is near. */
+/* All four are cut out at once, by the mask. Clipped one by one, each would show at the edge of the
+   one above it: so what clips them lies further out. Their pictures and typefaces are only asked
+   for when they are near. */
 .brands-sheets {
+  --out: 4px;
   position: relative;
   z-index: 1;
+  box-sizing: content-box;
   height: var(--high);
+  margin: calc(var(--out) * -1);
+  padding: var(--out);
+  mask: linear-gradient(#000 0 0) content-box;
   overflow: clip;
   content-visibility: auto;
   contain-intrinsic-size: auto var(--high);
+  pointer-events: none;
 }
-/* The page over their corners. Clipped round, each sheet would show at the edge of the one above. */
+/* The page over their corners: not every browser would round the mask. */
 .brands-sheets::after {
-  --corner: transparent calc(var(--round) - 0.5px), var(--bg) calc(var(--round) + 0.5px);
+  --none: color-mix(in srgb, var(--bg) 0.1%, transparent);
+  --corner: var(--none) calc(var(--round) - 0.5px), var(--bg) calc(var(--round) + 0.5px);
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: calc(var(--out) - 1px);
   background:
     radial-gradient(circle at 100% 100%, var(--corner)) 0 0,
     radial-gradient(circle at 0 100%, var(--corner)) 100% 0,
@@ -140,12 +152,10 @@
     radial-gradient(circle at 0 0, var(--corner)) 100% 100%;
   background-size: calc(var(--round) + 1px) calc(var(--round) + 1px);
   background-repeat: no-repeat;
-  pointer-events: none;
 }
 .brands-sheet {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
+  inset: var(--out);
 }
 .brands-sheet[data-now] {
   pointer-events: auto;
@@ -163,6 +173,8 @@
   width: 100cqw;
   height: var(--high);
   background: var(--panel);
+  /* A little more than fits, or the sheet below it could show at the edge. */
+  box-shadow: 0 0 0 2px var(--panel);
 }
 .brands-app {
   position: absolute;
