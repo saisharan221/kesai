@@ -3,6 +3,7 @@ import {
   type CompareSearchParams,
   compareSearchSchema,
   LEAD_TYPES,
+  midSentence,
   TYPE_GROUPS,
   typeGroup,
   typeLabel,
@@ -336,7 +337,7 @@ function CompareType() {
           <section className="frame">
             <div className="hairline flex flex-col items-start gap-4 rounded-stage p-8 sm:p-12">
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-                No live {label.toLowerCase()} previews yet
+                No live {midSentence(label)} previews yet
               </h2>
               <p className="max-w-2xl text-fg-muted">
                 {dbConfigured
@@ -393,7 +394,7 @@ function CompareType() {
           aria-labelledby="more"
         >
           <h2 id="more" className="text-xl font-semibold tracking-[-0.025em]">
-            More {group.label.toLowerCase()}
+            More {midSentence(group.label)}
           </h2>
           <div className="flex flex-wrap gap-2.5">
             {siblings.map((s) => (

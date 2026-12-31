@@ -1,4 +1,4 @@
-import { plural, typeLabel } from "@cc/core";
+import { midSentence, plural, typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
@@ -11,7 +11,7 @@ import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
 import { pictureOf } from "../../lib/collage.ts";
-import { componentTypeMetadata } from "../../lib/compare-metadata.ts";
+import { builtOn, componentTypeMetadata } from "../../lib/compare-metadata.ts";
 import { componentName } from "../../lib/component-copy.ts";
 import { MIN_INDEXABLE_TYPE_PREVIEWS } from "../../lib/indexing.ts";
 import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
@@ -227,15 +227,14 @@ function ComponentTypePage() {
       )}
 
       <section className="frame mt-24" aria-labelledby="about">
-        <GroupHeading id="about">About {label.toLowerCase()} components</GroupHeading>
+        <GroupHeading id="about">About {midSentence(label)} components</GroupHeading>
         <div className="max-w-2xl text-ui leading-relaxed text-fg-muted">
           <p>
-            {plural(page.previewCount, `${label.toLowerCase()} component`)} from{" "}
-            {plural(page.libraryCount, "library", "libraries")}, each rendered from its own source
-            in its default styling.
-            {primitives.length
-              ? ` ${primitives.map((p) => `${p.count} build on ${p.name}`).join(", ")}.`
-              : ""}{" "}
+            {plural(page.previewCount, `${midSentence(label)} component`)} from{" "}
+            {plural(page.libraryCount, "library", "libraries")},
+            {page.previewCount === 1 ? " " : " each "}rendered from its own source in its default
+            styling.
+            {primitives.length ? ` ${builtOn(primitives)}` : ""}{" "}
             {page.compareCount > 0 && (
               <>
                 See them{" "}

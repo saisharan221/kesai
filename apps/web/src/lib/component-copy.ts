@@ -1,5 +1,5 @@
 // The words on one component's page: its title and description in search, and its "About" line.
-import { withArticle } from "@cc/core";
+import { midSentence, withArticle } from "@cc/core";
 
 export interface ComponentFacts {
   title: string;
@@ -45,5 +45,5 @@ export function componentAbout(
   if (description) return description.replace(/([^.!?])$/, "$1.");
   if (!type) return `${title} is a component from ${library}.`;
   if (title.toLowerCase().includes(type.toLowerCase())) return `${title} is part of ${library}.`;
-  return `${title} is ${withArticle(type.toLowerCase())} from ${library}.`;
+  return `${title} is ${withArticle(midSentence(type))} from ${library}.`;
 }

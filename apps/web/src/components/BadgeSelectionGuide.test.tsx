@@ -36,7 +36,7 @@ describe("badge selection guidance", () => {
   test("only adds guidance to badges after the existing gallery and about copy", () => {
     expect(route).toContain('{type === "badge" && <BadgeSelectionGuide />}');
     expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(
-      route.indexOf("About {label.toLowerCase()} components"),
+      route.indexOf("About {midSentence(label)} components"),
     );
     expect(route.indexOf("<BadgeSelectionGuide />")).toBeGreaterThan(route.indexOf("<ShowMore"));
   });

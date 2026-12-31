@@ -12,6 +12,7 @@ import {
   factsLine,
   followsSystemTheme,
   MIN_STAGE,
+  midSentence,
   placePicture,
   releaseSlot,
   restingStage,
@@ -418,7 +419,7 @@ export function CompareGrid({
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
             openSignal={openSignal}
-            what={stage ? e.title : typeLabel}
+            what={stage ? e.title : midSentence(typeLabel)}
             compact={stage}
           />
         ))}
@@ -941,7 +942,7 @@ function Tile({
             <img
               key={p.src}
               src={p.src}
-              alt={`${e.library} ${what.toLowerCase()}`}
+              alt={`${e.library} ${what}`}
               // Lazy even at the top: the hidden theme's picture is then never downloaded.
               loading="lazy"
               fetchPriority={index < 4 ? "high" : "auto"}
@@ -967,7 +968,7 @@ function Tile({
             key={attempt}
             ref={frameRef}
             src={src}
-            title={`${e.library} ${what.toLowerCase()}, live preview`}
+            title={`${e.library} ${what}, live preview`}
             sandbox={PREVIEW_SANDBOX}
             loading="eager"
             className={cn(

@@ -1,6 +1,7 @@
 // A real part and the closest live component in one frame, joined by an arrow: "this, built with
 // that". The gallery's unit, and the whole idea of Sites in one glance. Both tiles share a height
 // and padding; captions sit under the tile they describe.
+import { midSentence } from "@cc/core";
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { GalleryPart } from "../../lib/sites.server.ts";
@@ -49,7 +50,7 @@ export function PairCard({
             <MatchThumb entry={m} eager={eager} window className="aspect-[16/10]" />
           ) : (
             <span className="flex aspect-[16/10] items-center justify-center rounded-card bg-stage p-4 text-center text-meta text-fg-subtle">
-              No live {part.typeLabel.toLowerCase()} yet
+              No live {midSentence(part.typeLabel)} yet
             </span>
           )}
           <span
@@ -63,7 +64,7 @@ export function PairCard({
           <span className="min-w-0">
             <span className="block truncate font-medium text-fg">{part.label}</span>
             <span className="block truncate text-fg-subtle">
-              {part.siteName}, {part.typeLabel.toLowerCase()}
+              {part.siteName}, {midSentence(part.typeLabel)}
             </span>
           </span>
           {m ? (

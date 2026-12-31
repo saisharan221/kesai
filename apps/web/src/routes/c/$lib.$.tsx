@@ -1,4 +1,4 @@
-import { factsLine, humanizeSlug } from "@cc/core";
+import { factsLine, humanizeSlug, midSentence } from "@cc/core";
 import { button, card, cn, Icon, quietLink } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -240,7 +240,7 @@ function ComponentDetailPage() {
               to="/compare/$type"
               params={{ type: componentType }}
               search={{ pick: e.id }}
-              data-tip={`Side by side: ${label.toLowerCase()} in every library`}
+              data-tip={`Side by side: ${midSentence(label)} in every library`}
               className={button("secondary", "md", "w-full")}
             >
               <Icon name="expand" size={15} />

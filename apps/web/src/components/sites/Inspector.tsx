@@ -2,7 +2,13 @@
 // (partPrompt), where it lives in the source as label/value rows (SourceRows), how it behaves
 // (Behaviour), and the closest installable match (MatchSection). The page lays them out under one
 // heading each; nothing here carries its own section heading.
-import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
+import {
+  acquire,
+  type CompareEntry,
+  midSentence,
+  releaseSlot,
+  THUMB_CAPTURE_WIDTH,
+} from "@cc/core";
 import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
@@ -792,7 +798,7 @@ export function MatchSection({ siteName, part }: { siteName: string; part: PartV
     part.matches[0] ??
     null;
   const graded = picked ? gradeOf(t, picked.id) : null;
-  const typeLower = part.typeLabel.toLowerCase();
+  const typeLower = midSentence(part.typeLabel);
 
   if (!picked) {
     return (

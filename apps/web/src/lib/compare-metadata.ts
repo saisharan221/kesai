@@ -1,4 +1,4 @@
-import { type CompareEntry, plural } from "@cc/core";
+import { type CompareEntry, midSentence, plural } from "@cc/core";
 
 interface ComparisonMetadataInput {
   type: string;
@@ -47,7 +47,7 @@ export function comparisonMetadata({
       : `${label} components compared`,
     description: names.length
       ? `${label} components from ${listed(names, 3)}, live and side by side. Licence, install command and measured size for each.`
-      : `Compare ${label.toLowerCase()} components across open-source UI libraries.`,
+      : `Compare ${midSentence(label)} components across open-source UI libraries.`,
   };
 }
 
@@ -69,7 +69,7 @@ export function componentTypeMetadata({
       description: `Compare ${previewCount} live React badge previews across ${libraryCount} libraries. Explore status labels, unread indicators, removable tags and color variants.`,
     };
   }
-  const noun = `${label.toLowerCase()} component`;
+  const noun = `${midSentence(label)} component`;
   const names = libraryNames(entries);
   return {
     title:
@@ -80,6 +80,17 @@ export function componentTypeMetadata({
       ? `${plural(previewCount, noun)} from ${listed(names, 3, libraryCount)}, running live. Open one for its install command, source and licence.`
       : `${label} components from open-source UI libraries, running live.`,
   };
+}
+
+/** "11 build on Radix UI, 7 on Base UI and 1 on Ark UI." Only the first count carries the verb. */
+export function builtOn(primitives: ReadonlyArray<{ name: string; count: number }>): string {
+  const [first, ...rest] = primitives;
+  if (!first) return "";
+  const parts = [
+    `${first.count} ${first.count === 1 ? "builds" : "build"} on ${first.name}`,
+    ...rest.map((p) => `${p.count} on ${p.name}`),
+  ];
+  return `${listed(parts, parts.length)}.`;
 }
 
 type ComparedEntry = Pick<CompareEntry, "library" | "facts" | "sizeKB" | "licence">;
@@ -94,7 +105,7 @@ export function comparisonFacts(label: string, entries: readonly ComparedEntry[]
   if (!entries.length) return [];
   const names = libraryNames(entries);
   const facts = [
-    `${plural(entries.length, `${label.toLowerCase()} preview`)} from ${listed(names, 8)}, each rendered from its own source in its default styling.`,
+    `${plural(entries.length, `${midSentence(label)} preview`)} from ${listed(names, 8)}, ${entries.length === 1 ? "" : "each "}rendered from its own source in its default styling.`,
   ];
 
   const bases = new Map<string, number>();

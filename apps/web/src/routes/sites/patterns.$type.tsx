@@ -177,7 +177,7 @@ function PatternPage() {
           to="/compare/$type"
           params={{ type }}
           className="tip-end inline-flex min-h-6 items-center gap-2 touch:min-h-11 text-ui text-fg-muted hover:text-fg"
-          data-tip={`Every library's ${label.toLowerCase()}, compared`}
+          data-tip={`Every library's ${midSentence(label)}, compared`}
         >
           See libraries
           <Icon name="arrowRight" size={13} />

@@ -319,7 +319,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
           "Context rules:",
           ...CONTEXT_RULES.map((r) => `- ${r}`),
         ])
-      : block(args.pattern ? `Tells to avoid on a ${args.pattern}` : "Universal tells", [
+      : block(args.pattern ? `Tells to avoid on ${args.pattern} screens` : "Universal tells", [
           ...relevant.map(tellShort),
           `Full catalogue (${TELLS.length} tells with why/instead, context rules): \`section: "tells"\`.`,
         ]),

@@ -5,6 +5,7 @@
 // the kit itself, which stays if the demo never says it has this part (a stale build). Kits without
 // a captured poster show the product's screenshot first instead. "In <product>" is the whole
 // captured screen with the part lit.
+import { midSentence } from "@cc/core";
 import {
   KIT_FIT_OVER,
   KIT_MAX_H,
@@ -400,7 +401,7 @@ function InProduct({
   const img = (src: string, cls: string) => (
     <img
       src={src}
-      alt={`${siteName}, ${screen.title}, with the ${part.label.toLowerCase()} highlighted`}
+      alt={`${siteName}, ${screen.title}, with the ${midSentence(part.label)} highlighted`}
       width={screen.width}
       height={screen.height}
       decoding="async"

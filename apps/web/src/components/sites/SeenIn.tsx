@@ -2,6 +2,7 @@
 // each: the part, what the product builds it with (pinned source for teardowns, the evidence link
 // otherwise), and the closest component in this comparison with its grade. The licence lives on
 // the part page, said once there.
+import { midSentence } from "@cc/core";
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { SeenInPart } from "../../lib/sites.server.ts";
@@ -33,7 +34,7 @@ export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typ
           to="/sites/patterns/$type"
           params={{ type: rows[0]?.type ?? "" }}
           className="tip-end inline-flex min-h-6 items-center gap-2 text-ui text-fg-muted hover:text-fg"
-          data-tip={`Every product's ${typeLabel.toLowerCase()}, side by side`}
+          data-tip={`Every product's ${midSentence(typeLabel)}, side by side`}
         >
           See it in real products
           <Icon name="arrowRight" size={13} />

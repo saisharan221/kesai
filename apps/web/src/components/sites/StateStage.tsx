@@ -6,6 +6,7 @@
 // kit's running demo instead of the stills. "Keyboard" replays the recording key by key with what
 // the screen reader said; "Inspect" draws the measured values over the default capture. v1 parts
 // (no teardown) get "On screen" plus one crop.
+import { midSentence } from "@cc/core";
 import { chip, cn, segment, segmented } from "@cc/ui";
 import { useId, useMemo, useState } from "react";
 import { DEMO_SANDBOX, kitDemoUrl } from "../../lib/kit-demo.ts";
@@ -100,7 +101,7 @@ function KitLive({
       <iframe
         key={src}
         src={src}
-        title={`The kit's ${label.toLowerCase()}, running`}
+        title={`The kit's ${midSentence(label)}, running`}
         sandbox={DEMO_SANDBOX}
         onLoad={() => setLoaded(src)}
         className={cn(
@@ -173,7 +174,7 @@ export function StateStage({
   const caption = live
     ? null
     : shownKey === SCREEN
-      ? `Where it sits on the ${screen.title.toLowerCase()} screen.`
+      ? `Where it sits on the ${midSentence(screen.title)} screen.`
       : shownKey === KEYBOARD
         ? null
         : (state?.note ?? null);

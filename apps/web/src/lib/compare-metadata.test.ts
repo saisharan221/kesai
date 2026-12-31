@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { comparisonFacts, comparisonMetadata, componentTypeMetadata } from "./compare-metadata.ts";
+import {
+  builtOn,
+  comparisonFacts,
+  comparisonMetadata,
+  componentTypeMetadata,
+} from "./compare-metadata.ts";
 
 const accordion = {
   type: "accordion",
@@ -95,6 +100,20 @@ describe("componentTypeMetadata", () => {
   });
 });
 
+describe("builtOn", () => {
+  it("counts who builds on what in one sentence", () => {
+    expect(
+      builtOn([
+        { name: "Radix UI", count: 11 },
+        { name: "Base UI", count: 7 },
+        { name: "Ark UI", count: 1 },
+      ]),
+    ).toBe("11 build on Radix UI, 7 on Base UI and 1 on Ark UI.");
+    expect(builtOn([{ name: "Base UI", count: 1 }])).toBe("1 builds on Base UI.");
+    expect(builtOn([])).toBe("");
+  });
+});
+
 describe("comparisonFacts", () => {
   const entry = (
     library: string,
@@ -122,6 +141,12 @@ describe("comparisonFacts", () => {
       "Gzipped, the previews run from 48.2 KB (Bencho) to 74 KB (coss ui).",
       "3 of 4 have an open-source licence.",
     ]);
+  });
+
+  it("reads right for one entry, and keeps the capitals of an abbreviation", () => {
+    expect(comparisonFacts("OTP input", [entry("A", [], null)])[0]).toBe(
+      "1 OTP input preview from A, rendered from its own source in its default styling.",
+    );
   });
 
   it("leaves out what nobody measured", () => {

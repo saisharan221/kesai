@@ -6,8 +6,10 @@ import {
   bundleSource,
   type CreditInfo,
   LICENCE_CLASSES,
+  midSentence,
   type SourceFile,
   typeLabel,
+  withArticle,
 } from "@cc/core";
 import type { RecentLooksStore } from "@cc/core/landing-craft";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -1376,7 +1378,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         args.requirements ? `- requirements: ${args.requirements}` : null,
       ].filter(Boolean);
       const text = [
-        `Pick the best ${typeLabel(type).toLowerCase()} (\`${type}\`) for this project using Kesai.`,
+        `Pick the best ${midSentence(typeLabel(type))} (\`${type}\`) for this project using Kesai.`,
         "",
         "Constraints:",
         ...(constraints.length ? constraints : ["- none beyond fitting the existing stack"]),
@@ -1388,7 +1390,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         "4. For the chosen pick, call `get_component_source` with its `id` and keep the credit header.",
       ].join("\n");
       return {
-        description: `Pick a ${type} on Kesai`,
+        description: `Pick ${withArticle(midSentence(typeLabel(type)))} on Kesai`,
         messages: [{ role: "user", content: { type: "text", text } }],
       };
     },

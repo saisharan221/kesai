@@ -1,7 +1,7 @@
 // Sites on MCP: real product UI, outlined part by part, with the closest installable components.
 // Only approved parts of non-archived sites are visible here, exactly like kesai.dev/sites.
 
-import { typeLabel } from "@cc/core";
+import { midSentence, typeLabel } from "@cc/core";
 import {
   BUILT_WITH_LABELS,
   type BuiltWithClaim,
@@ -965,7 +965,7 @@ export function registerSiteTools(
               ...v.matches.map(matchLine),
             ]),
           ].join("\n")
-        : `No site part of type \`${type}\` yet. Use compare_components to compare ${typeLabel(type).toLowerCase()} components directly.`;
+        : `No site part of type \`${type}\` yet. Use compare_components to compare ${midSentence(typeLabel(type))} components directly.`;
       return ok(md, { type, parts: views }, provider.configured);
     }),
   );

@@ -1,5 +1,6 @@
 // A component type as a card: a few libraries' versions on one surface, arranged the way that type
 // of component fits, with the type's name and how many there are of it.
+import { midSentence } from "@cc/core";
 import { cn } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { Collage } from "../lib/catalog.server.ts";
@@ -51,7 +52,7 @@ export function TypeCard({
         ) : layout === "whole" ? (
           <PreviewPicture
             picture={{ ...first.picture, size: null }}
-            alt={`${first.library} ${label.toLowerCase()}`}
+            alt={`${first.library} ${midSentence(label)}`}
             closeUp={closeUp}
             eager={eager}
             className="size-full"
@@ -62,7 +63,7 @@ export function TypeCard({
               <PreviewPicture
                 key={t.id}
                 picture={t.picture}
-                alt={`${t.library} ${label.toLowerCase()}`}
+                alt={`${t.library} ${midSentence(label)}`}
                 zoom={1}
                 eager={eager}
               />
@@ -95,7 +96,7 @@ function Crop({
     <img
       key={src}
       src={src}
-      alt={`${tile.library} ${label.toLowerCase()}`}
+      alt={`${tile.library} ${midSentence(label)}`}
       loading="lazy"
       fetchPriority={eager ? "high" : "auto"}
       decoding="async"
