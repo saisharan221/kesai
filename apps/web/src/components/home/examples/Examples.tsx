@@ -36,38 +36,35 @@ export function Examples() {
   };
   return (
     <div className="ex" onClickCapture={use}>
-      <div className="ex-head">
-        <div
-          role="tablist"
-          aria-label="Examples of what an agent builds"
-          className="ex-tabs"
-          onKeyDown={(e) =>
-            tabKeys(
-              e,
-              EXAMPLES.map((x) => x.id),
-              id,
-              pick,
-            )
-          }
-        >
-          {EXAMPLES.map((e) => (
-            <button
-              key={e.id}
-              type="button"
-              role="tab"
-              id={`${uid}-${e.id}`}
-              data-tab={e.id}
-              aria-selected={e.id === id}
-              aria-controls={`${uid}-app`}
-              tabIndex={e.id === id ? 0 : -1}
-              className="ex-tab"
-              onClick={() => pick(e.id)}
-            >
-              {e.tab}
-            </button>
-          ))}
-        </div>
-        <p className="ex-note">Examples. The companies are made up.</p>
+      <div
+        role="tablist"
+        aria-label="Examples of what an agent builds"
+        className="ex-tabs"
+        onKeyDown={(e) =>
+          tabKeys(
+            e,
+            EXAMPLES.map((x) => x.id),
+            id,
+            pick,
+          )
+        }
+      >
+        {EXAMPLES.map((e) => (
+          <button
+            key={e.id}
+            type="button"
+            role="tab"
+            id={`${uid}-${e.id}`}
+            data-tab={e.id}
+            aria-selected={e.id === id}
+            aria-controls={`${uid}-app`}
+            tabIndex={e.id === id ? 0 : -1}
+            className="ex-tab"
+            onClick={() => pick(e.id)}
+          >
+            {e.tab}
+          </button>
+        ))}
       </div>
       <div
         ref={app}

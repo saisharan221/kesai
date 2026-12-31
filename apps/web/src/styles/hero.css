@@ -37,7 +37,7 @@
    at its lower end (--opens in world.css). */
 @media (min-width: 48rem) {
   .hero {
-    /* The row above the app, with the space below it (.ex-head). */
+    /* The row above the app, with the space below it (.ex-tabs). */
     --tabs: 3rem;
     padding-block: 0 8rem;
   }
