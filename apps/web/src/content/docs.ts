@@ -82,12 +82,12 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "claude-code",
     title: "Claude Code",
-    summary: "One command — ready immediately with no sign-in required.",
+    summary: "One command, and no sign-in.",
     steps: ({ mcpUrl }) =>
       [
         "Run once. `-s user` makes Kesai available in every project; drop it to add it to this project only.",
         fence("bash", `claude mcp add --transport http -s user kesai ${mcpUrl}`),
-        "Restart Claude Code and start calling Kesai tools immediately — no sign-in or API key required. Optional: type `/mcp` and pick **kesai** to sign in for higher rate limits (120 req/min) and hosted audit uploads.",
+        "Restart Claude Code, and Kesai's tools are there. You need no account and no API key. Optional: type `/mcp` and pick **kesai** to sign in for higher rate limits (120 req/min) and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -104,7 +104,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "antigravity",
     title: "Antigravity",
-    summary: "serverUrl in mcp_config.json — works immediately.",
+    summary: "One command, or one line in mcp_config.json.",
     steps: ({ mcpUrl }) =>
       [
         "From the Antigravity CLI:",
@@ -118,7 +118,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "kiro",
     title: "Kiro",
-    summary: "url in .kiro/settings/mcp.json — works immediately.",
+    summary: "One line in .kiro/settings/mcp.json.",
     steps: ({ mcpUrl }) =>
       [
         "Add Kesai to `.kiro/settings/mcp.json` (this workspace) or `~/.kiro/settings/mcp.json` (every workspace). Workspace settings win when both exist.",
@@ -129,7 +129,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "opencode",
     title: "OpenCode",
-    summary: "opencode mcp add — ready immediately.",
+    summary: "One command, or an entry in opencode.json.",
     steps: ({ mcpUrl }) =>
       [
         "Add it from the CLI (`--global` for every project):",
@@ -150,11 +150,11 @@ export const DOC_PAGES: readonly DocPage[] = [
   client({
     slug: "codex",
     title: "Codex",
-    summary: "codex mcp add — works immediately with no sign-in.",
+    summary: "One command, and no sign-in.",
     steps: ({ mcpUrl }) =>
       [
         fence("bash", `codex mcp add kesai --url ${mcpUrl}`),
-        "Start calling Kesai tools immediately — no sign-in or API key required. Optional OAuth sign-in is available if you want higher rate limits and hosted audit uploads.",
+        "Kesai's tools are there right away. You need no account and no API key. Optional: sign in over OAuth for higher rate limits and hosted audit uploads.",
       ].join("\n\n"),
   }),
   client({
@@ -180,7 +180,7 @@ export const DOC_PAGES: readonly DocPage[] = [
       [
         "Open **Settings → Connectors → Add custom connector**, name it **Kesai** and paste:",
         fence("text", mcpUrl),
-        "Click **Connect** — no sign-in required to start using tools. Works in Claude Desktop and on claude.ai.",
+        "Click **Connect**. The tools work without signing in, in Claude Desktop and on claude.ai.",
       ].join("\n\n"),
   }),
   {

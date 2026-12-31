@@ -63,7 +63,7 @@ export const Route = createFileRoute("/sections/")({
         ...base,
         title: "Sections: real landing-page sections, traced to source",
         description:
-          "Landing-page sections from shipped open-source websites: heroes, bento grids, code showcases, footers and more, each traced to the exact source lines, with how it is built and what to change before reusing it.",
+          "Heroes, bento grids, code showcases, footers and more from shipped open-source websites, each with how it is built and the exact source lines.",
         path: sectionsPath(),
         noindex: Boolean(match.search.kind),
       }),

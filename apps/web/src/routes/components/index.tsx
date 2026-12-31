@@ -27,7 +27,7 @@ export const Route = createFileRoute("/components/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Components",
+        title: "UI components by type, running live",
         description: previews
           ? `${previews.toLocaleString("en")} live UI component previews across ${types.length} types, grouped by what they do.`
           : "Live UI component previews from open-source libraries, grouped by type.",
