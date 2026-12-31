@@ -23,14 +23,14 @@
     "@cc/config": "workspace:*",
     "@cc/core": "workspace:*",
     "@cc/db": "workspace:*",
-    "axe-core": "4.11.0",
-    "playwright": "^1.56.0",
-    "sharp": "^0.35.5",
+    "axe-core": "4.14.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@cc/tsconfig": "workspace:*",
-    "@guidepup/virtual-screen-reader": "0.33.0",
+    "@guidepup/virtual-screen-reader": "0.36.0",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:"
