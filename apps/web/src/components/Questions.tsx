@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import type { QA } from "../content/faq.ts";
 import { site } from "../lib/site.ts";
+import { ReadMore } from "./ReadMore.tsx";
 
 export function Questions({ items }: { items: readonly QA[] }) {
   const uid = useId();
@@ -31,12 +32,7 @@ export function Questions({ items }: { items: readonly QA[] }) {
               </summary>
               <p>
                 {item.a}
-                {item.more && (
-                  <>
-                    {" "}
-                    <Link to={item.more.to}>{item.more.label}</Link>
-                  </>
-                )}
+                <ReadMore more={item.more} />
               </p>
             </details>
           ))}

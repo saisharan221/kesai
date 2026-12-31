@@ -10,8 +10,8 @@ export const RUN = {
   minutes: 18,
   /** At list price; a subscription covers it. */
   price: "$6.26",
-  /** The app it built, as it built it, in one file (tools/design/src/publish-app.ts). */
-  build: "/media/design/builds/2026-12-29/dashboard.html",
+  /** The app it built, as it built it, in one .html file (tools/design/src/publish-app.ts). */
+  build: "/media/design/builds/2026-12-29/dashboard",
   /** The run's folder in the repository (`https://github.com/<repo>/<record>`). */
   record: "tree/main/tools/design/eval/runs/2026-12-29",
 } as const;

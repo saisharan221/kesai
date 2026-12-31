@@ -1,7 +1,17 @@
 import { isLegacyPart } from "@cc/core/sites";
-import { and, count, eq, previews, shownPreview, siteParts, siteScreens, sites } from "@cc/db";
+import {
+  and,
+  count,
+  eq,
+  libraries,
+  previews,
+  shownPreview,
+  siteParts,
+  siteScreens,
+  sites,
+} from "@cc/db";
 import { isDbConfigured, withDb } from "./db.server.ts";
-import { MIN_INDEXABLE_LIBRARY_PREVIEWS, type SitemapEligibility } from "./indexing.ts";
+import { isIndexableLibrary, type SitemapEligibility } from "./indexing.ts";
 import { encodePathSegment } from "./seo.ts";
 import { sitePath } from "./sites.ts";
 import { TtlCache } from "./ttl-cache.ts";
@@ -18,10 +28,14 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
     const result = await withDb(async (db) => {
       const [libraryRows, siteRows] = await Promise.all([
         db
-          .select({ slug: previews.librarySlug, n: count() })
-          .from(previews)
-          .where(shownPreview())
-          .groupBy(previews.librarySlug),
+          .select({
+            slug: libraries.slug,
+            items: libraries.itemCount,
+            previews: count(previews.id),
+          })
+          .from(libraries)
+          .leftJoin(previews, and(eq(previews.librarySlug, libraries.slug), shownPreview()))
+          .groupBy(libraries.slug, libraries.itemCount),
         db
           .select({ slug: sites.slug, part: siteParts })
           .from(sites)
@@ -38,7 +52,9 @@ export async function getSitemapEligibility(): Promise<SitemapEligibility> {
       return {
         libraryPaths: new Set(
           libraryRows
-            .filter((row) => Number(row.n) >= MIN_INDEXABLE_LIBRARY_PREVIEWS)
+            .filter((row) =>
+              isIndexableLibrary({ previews: Number(row.previews), items: row.items }),
+            )
             .map((row) => `/libraries/${encodePathSegment(row.slug)}`),
         ),
         sitePaths: new Set(

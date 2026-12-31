@@ -2,9 +2,11 @@ import { SUBMISSION_KINDS, type SubmissionKind } from "@cc/core";
 import { button, cn, input, SegmentedControl } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { type FormEvent, type ReactNode, useState } from "react";
+import { Answers } from "../components/Answers.tsx";
+import { REQUESTS } from "../content/catalogue.ts";
 import { POSTHOG_ENABLED, posthog } from "../lib/posthog.ts";
 import { submissionInput } from "../lib/schemas.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
+import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { createSubmission } from "../lib/submissions.functions.ts";
 
@@ -34,6 +36,10 @@ const COPY: Record<SubmissionKind, { label: string; title: string; body: string;
   },
 };
 
+const TITLE = "Submit a UI component library";
+const DESCRIPTION =
+  "Add an open-source UI library to Kesai: a shadcn registry, an npm package or an HTML and CSS kit. Or claim your library's page, or have it taken down.";
+
 export const Route = createFileRoute("/submit")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SubmitSearch => {
     const kind = (SUBMISSION_KINDS as readonly string[]).includes(String(search.kind))
@@ -49,15 +55,21 @@ export const Route = createFileRoute("/submit")({
     ...seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "Submit, claim or opt out",
-      description:
-        "Add a UI component library to Kesai, claim its page, or ask us to take it down.",
+      title: TITLE,
+      description: DESCRIPTION,
       path: "/submit",
     }),
     scripts: [
-      jsonLdScript(
+      jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "ContactPage",
+          name: TITLE,
+          path: "/submit",
+          description: DESCRIPTION,
+        }),
         breadcrumbJsonLd(site.SITE_URL, [{ name: "Submit a library", path: "/submit" }]),
-      ),
+        faqPageJsonLd(REQUESTS),
+      ]),
     ],
   }),
   component: SubmitPage,
@@ -239,6 +251,8 @@ function SubmitPage() {
           </button>
         </form>
       )}
+
+      <Answers title="About these requests" items={REQUESTS} />
     </div>
   );
 }

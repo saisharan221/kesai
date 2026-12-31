@@ -2,9 +2,12 @@ import { ADAPTER_LABELS, compactNumber } from "@cc/core";
 import { chip, chipCount, cn, Icon, segment, segmented } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Answers } from "../../components/Answers.tsx";
 import { LibMark } from "../../components/LibMark.tsx";
+import { LibraryIndex } from "../../components/LibraryIndex.tsx";
 import { SearchField } from "../../components/SearchField.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
+import { LISTING } from "../../content/catalogue.ts";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";
 import { MIN_INDEXABLE_LIBRARY_PREVIEWS } from "../../lib/indexing.ts";
@@ -17,6 +20,7 @@ import {
 import {
   breadcrumbJsonLd,
   encodePathSegment,
+  faqPageJsonLd,
   itemListJsonLd,
   jsonLdScript,
   seo,
@@ -36,9 +40,9 @@ const SORTS = [
 type Sort = (typeof SORTS)[number]["value"];
 const SORT_VALUES = SORTS.map((s) => s.value);
 const SEARCH_MAX = 80;
-const TITLE = "UI component libraries";
-const DESCRIPTION =
-  "A directory of open-source UI component libraries with licence, source, stars and live previews.";
+const TITLE = "Open-source React UI component libraries";
+const describe = (count: number) =>
+  `${count || "Many"} React component libraries and shadcn registries, each with its licence, stars and install commands, and live previews of the ones we can build.`;
 const SEARCH_DEBOUNCE_MS = 200;
 
 interface LibrariesSearch {
@@ -80,16 +84,16 @@ export const Route = createFileRoute("/libraries/")({
   },
   loader: () => fetchLibraries(),
   head: ({ loaderData }) => {
-    // The ones worth a visit: the rest have no previews, and their pages stay out of search.
-    const listed = (loaderData?.libraries ?? []).filter(
-      (l) => l.previewCount >= MIN_INDEXABLE_LIBRARY_PREVIEWS,
-    );
+    const libraries = loaderData?.libraries ?? [];
+    const description = describe(libraries.length);
+    // The ones with something to see. All of them are links on the page (LibraryIndex).
+    const listed = libraries.filter((l) => l.previewCount >= MIN_INDEXABLE_LIBRARY_PREVIEWS);
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
         title: TITLE,
-        description: DESCRIPTION,
+        description,
         path: "/libraries",
       }),
       scripts: [
@@ -98,7 +102,7 @@ export const Route = createFileRoute("/libraries/")({
             type: "CollectionPage",
             name: TITLE,
             path: "/libraries",
-            description: DESCRIPTION,
+            description,
           }),
           breadcrumbJsonLd(site.SITE_URL, [{ name: "Libraries", path: "/libraries" }]),
           ...(listed.length
@@ -113,6 +117,7 @@ export const Route = createFileRoute("/libraries/")({
                 ),
               ]
             : []),
+          faqPageJsonLd(LISTING),
         ]),
       ],
     };
@@ -201,7 +206,7 @@ function LibrariesIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <h1 className="list-title">Libraries</h1>
+      <h1 className="list-title">UI component libraries</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         {libraries.length
           ? `${libraries.length} open-source UI libraries, ${withPreviews} with live previews.`
@@ -352,8 +357,10 @@ function LibrariesIndex() {
           {filtered.length === 0 && (
             <p className="py-16 text-center text-sm text-fg-subtle">No libraries match.</p>
           )}
+          <LibraryIndex libraries={libraries} />
         </>
       )}
+      <Answers title="About these libraries" items={LISTING} />
     </div>
   );
 }

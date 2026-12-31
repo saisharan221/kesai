@@ -25,7 +25,7 @@ describe("/skill", () => {
 
   test("each result has its page, its pictures and the prompt that is on record", () => {
     for (const result of SKILL_RESULTS) {
-      expect(existsSync(publicFile(result.build))).toBe(true);
+      expect(existsSync(publicFile(`${result.build}.html`))).toBe(true);
       for (const end of ["dark", "light", "dark-phone", "light-phone"]) {
         expect(existsSync(publicFile(`${result.picture}-${end}.webp`))).toBe(true);
       }

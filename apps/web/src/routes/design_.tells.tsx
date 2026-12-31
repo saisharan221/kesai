@@ -17,7 +17,7 @@ interface TellsSearch {
 
 const HEADING = `${TELLS.length} signs of AI slop in UI`;
 const TITLE = `${HEADING} design, and how to fix each`;
-const DESCRIPTION = `Dot separators, accent stripes, icon tiles, eyebrows and ${TELLS.length - 4} more habits that make an interface look AI-generated. See each one beside its fix, with why it reads as slop.`;
+const DESCRIPTION = `Accent stripes, icon tiles, eyebrows and ${TELLS.length - 3} more habits that make an interface look AI-generated. See each one beside its fix, with why it reads as slop.`;
 
 export const Route = createFileRoute("/design_/tells")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): TellsSearch => ({

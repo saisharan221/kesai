@@ -3,6 +3,11 @@ import { OG_IMAGES } from "./og-images.ts";
 
 type JsonLd = Record<string, unknown>;
 
+/** About as much of a title as a search engine shows. */
+export const TITLE_MAX = 60;
+/** And of a description. */
+export const DESCRIPTION_MAX = 160;
+
 export function encodePathSegment(segment: string): string {
   return encodeURIComponent(segment);
 }
@@ -68,7 +73,9 @@ export function seo({
   noindex = false,
 }: SeoInput) {
   const url = canonicalUrl(siteUrl, path);
-  const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+  // The name goes at the end, unless the title begins with it or needs the room.
+  const named = `${title} | ${siteName}`;
+  const fullTitle = title.startsWith(siteName) || named.length > TITLE_MAX ? title : named;
   const imageUrl = image ?? `${siteUrl.replace(/\/+$/, "")}${OG_IMAGES.main}`;
   const width = image ? imageWidth : 1200;
   const height = image ? imageHeight : 630;
@@ -183,18 +190,23 @@ export function identityJsonLd(input: IdentityInput): JsonLd[] {
 }
 
 export interface WebPageInput {
-  type: "AboutPage" | "Blog" | "CollectionPage" | "TechArticle" | "WebPage";
+  type: "AboutPage" | "Blog" | "CollectionPage" | "ContactPage" | "TechArticle" | "WebPage";
   name: string;
   path: string;
   description?: string;
+  /** Absolute address of the picture the page is about. */
+  image?: string;
+  /** What it is about, when that isn't Kesai itself. */
+  about?: JsonLd;
 }
 
 /** What a page is, tied to the site and product that `identityJsonLd` describes on the home page. */
 export function webPageJsonLd(
   siteUrl: string,
-  { type, name, path, description }: WebPageInput,
+  { type, name, path, description, image, about }: WebPageInput,
 ): JsonLd {
   const root = canonicalUrl(siteUrl);
+  const ours = type === "AboutPage" || type === "TechArticle";
   return {
     "@context": "https://schema.org",
     "@type": type,
@@ -203,9 +215,8 @@ export function webPageJsonLd(
     ...(description ? { description } : {}),
     isPartOf: { "@id": `${root}#website` },
     publisher: { "@id": `${root}#organization` },
-    ...(type === "AboutPage" || type === "TechArticle"
-      ? { about: { "@id": `${root}#software` } }
-      : {}),
+    ...(image ? { image } : {}),
+    ...(about || ours ? { about: about ?? { "@id": `${root}#software` } } : {}),
   };
 }
 

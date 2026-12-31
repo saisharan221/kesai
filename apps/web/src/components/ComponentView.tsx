@@ -42,10 +42,17 @@ const TABS: { value: Tab; label: string; icon: "eye" | "code" }[] = [
 /** Kept free at the sides of the stage, and above what is on it (CSS px). */
 const INSET = 16;
 
-export function ComponentView({ entry: e }: { entry: CompareEntry }) {
+/** Give it the entry's id as its key: the files, the tab and the height all belong to one component. */
+export function ComponentView({
+  entry: e,
+  opensOn = "preview",
+}: {
+  entry: CompareEntry;
+  opensOn?: Tab;
+}) {
   const pageTheme = useDocumentTheme();
   const systemTheme = useSystemTheme();
-  const [tab, setTab] = useState<Tab>("preview");
+  const [tab, setTab] = useState<Tab>(e.sourceFile ? opensOn : "preview");
   const [view, setView] = useState<CompareView>("desktop");
   const [picked, setPicked] = useState<PreviewMode>();
   const held = heldMode(e, picked);
@@ -289,6 +296,8 @@ export function ComponentView({ entry: e }: { entry: CompareEntry }) {
               loading="lazy"
               fetchPriority="high"
               decoding="async"
+              // Desktop captures; the ratio holds their place before they load.
+              {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
               className={cn(
                 "stage-picture pointer-events-none absolute max-w-none text-transparent transition-opacity duration-300",
                 ready ? "opacity-0" : "opacity-100",

@@ -25,6 +25,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-31-components-by-size",
+    date: "2026-12-31",
+    tag: "catalog",
+    title: "Every comparison, by size",
+    summary:
+      "Below the live previews, a table lists every component by its gzipped size, with what it is built on, the packages it adds and its licence.",
+    details: [
+      "- See it on [date pickers](/compare/date-picker#in-numbers) or [toasts](/compare/toast#in-numbers).",
+      "- [Component search](/docs/component-search) shows how your agent finds one by size, licence or headless library.",
+      "- [Libraries](/libraries) now lists every library from A to Z.",
+    ].join("\n"),
+  },
+  {
     id: "2026-12-31-sections-by-kind",
     date: "2026-12-31",
     tag: "catalog",

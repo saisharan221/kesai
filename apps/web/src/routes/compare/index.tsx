@@ -1,12 +1,25 @@
 import { groupTypes, LEAD_TYPES, plural, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Answers } from "../../components/Answers.tsx";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { TypeCard } from "../../components/TypeCard.tsx";
+import { COMPARING } from "../../content/catalogue.ts";
 import { fetchCatalogNav, fetchCompareHub } from "../../lib/catalog.functions.ts";
 import { preloadPicture } from "../../lib/preload.ts";
-import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  itemListJsonLd,
+  jsonLdScript,
+  seo,
+  webPageJsonLd,
+} from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+
+const TITLE = "Compare React UI components side by side, live";
+const DESCRIPTION =
+  "The same component from many open-source libraries, live and side by side: try it, check its size, base and licence, then copy the one that fits.";
 
 export const Route = createFileRoute("/compare/")({
   // The hub's ranked sets, plus the types whose page is built from their previews.
@@ -23,29 +36,38 @@ export const Route = createFileRoute("/compare/")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: "Compare UI components across libraries",
-      description:
-        "Go beyond your agent's defaults: see the same component live from many open-source libraries, side by side, and copy the one that fits your product.",
+      title: TITLE,
+      description: DESCRIPTION,
       path: "/compare",
     });
     const firstCard = sets[0]?.collage.tiles ?? [];
     return {
       ...head,
       links: [...head.links, ...firstCard.flatMap((t) => preloadPicture(t.picture))],
-      scripts: sets.length
-        ? [
-            jsonLdScript(
-              itemListJsonLd(
-                site.SITE_URL,
-                "Component comparisons",
-                sets.map((s) => ({
-                  name: s.label,
-                  path: `/compare/${encodeURIComponent(s.type)}`,
-                })),
-              ),
-            ),
-          ]
-        : [],
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "CollectionPage",
+            name: TITLE,
+            path: "/compare",
+            description: DESCRIPTION,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "Compare", path: "/compare" }]),
+          ...(sets.length
+            ? [
+                itemListJsonLd(
+                  site.SITE_URL,
+                  "Component comparisons",
+                  sets.map((s) => ({
+                    name: s.label,
+                    path: `/compare/${encodeURIComponent(s.type)}`,
+                  })),
+                ),
+              ]
+            : []),
+          faqPageJsonLd(COMPARING),
+        ]),
+      ],
     };
   },
   component: CompareIndex,
@@ -68,7 +90,7 @@ function CompareIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <h1 className="list-title">Compare components</h1>
+      <h1 className="list-title">Compare UI components</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         {libraryTotal > 1
           ? `${plural(comparisons, "component type")} from up to ${libraryTotal} libraries each, live and side by side.`
@@ -165,6 +187,7 @@ function CompareIndex() {
           ))}
         </div>
       )}
+      <Answers title="How comparing works" items={COMPARING} />
     </div>
   );
 }

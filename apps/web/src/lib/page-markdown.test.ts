@@ -53,7 +53,7 @@ describe("comparisonPage", () => {
 
   it("has a row for each component, with everything needed to choose and install it", () => {
     const { title, body } = page([entry("one"), entry("two", { sizeKB: null, install: "" })]);
-    expect(title).toBe("Dialog: 2 libraries compared");
+    expect(title).toBe("React dialog: 2 libraries compared");
     expect(body).toContain(
       "| [Dialog](https://kesai.dev/c/one/dialog) | [ONE](https://kesai.dev/libraries/one) | Radix UI | 9 KB | MIT | `npx shadcn@latest add @one/dialog` |",
     );
@@ -82,6 +82,7 @@ describe("componentPage", () => {
   const detail = (e: CompareEntry): ComponentDetail => ({
     entry: e,
     indexable: true,
+    shown: true,
     description: null,
     componentType: "dialog",
     typeLabel: "Dialog",

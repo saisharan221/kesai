@@ -50,6 +50,14 @@ export function capText(text: string, max: number): string {
   return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,.;:·-]+$/, "")}…`;
 }
 
+/** As many whole sentences as fit in `max`, or the text cut at a word when that is under half. */
+export function wholeSentences(text: string, max: number): string {
+  const full = /[.!?…]$/.test(text) ? text : `${text}.`;
+  if (full.length <= max) return full;
+  const whole = full.slice(0, max + 1).match(/^.*[.!?](?=\s)/s)?.[0] ?? "";
+  return whole.length > max / 2 ? whole : capText(full, max);
+}
+
 /** Hostname without "www.", or the input unchanged when it isn't a URL. */
 export function domainOf(url: string): string {
   try {

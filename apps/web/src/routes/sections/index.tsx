@@ -38,7 +38,7 @@ export const Route = createFileRoute("/sections/")({
         ...seo({
           ...base,
           title: `${title}: ${one.count} real examples, with source`,
-          description: `${one.count} ${many} from shipped open-source websites, each with how it is built, its measurements, the exact source lines and what to change before reusing it.`,
+          description: `${one.count} ${many} from shipped open-source sites, each with how it is built, its measurements, its source lines and what to change before reusing it.`,
           path,
         }),
         scripts: [

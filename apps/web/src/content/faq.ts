@@ -5,7 +5,10 @@ export interface QA {
   q: string;
   a: string;
   /** Where to read more. Shown on the page, left out of the structured data. */
-  more?: { to: "/compare" | "/design/tells" | "/docs" | "/skill" | "/submit"; label: string };
+  more?: { label: string } & (
+    | { to: "/about/methodology" | "/compare" | "/design/tells" | "/docs" | "/skill" | "/submit" }
+    | { to: "/docs/$slug"; params: { slug: string } }
+  );
 }
 
 export const FAQ: readonly QA[] = [

@@ -12,6 +12,7 @@ const accordion: ComponentFacts = {
   library: "Mantine",
   licence: "MIT",
   type: "Accordion",
+  shown: true,
   installable: true,
   hasSource: true,
   others: 19,
@@ -22,6 +23,33 @@ describe("a component's page", () => {
     expect(componentTitle(accordion)).toBe("Mantine Accordion: live preview and code");
     expect(componentTitle({ ...accordion, hasSource: false })).toBe(
       "Mantine Accordion: live preview",
+    );
+  });
+
+  test("keeps the name whole when the title would be cut", () => {
+    const long = {
+      ...accordion,
+      title: "Radio Group 10 - Billing Period",
+      library: "shadcn-space",
+    };
+    expect(componentTitle({ ...long, title: "Radio Group Card" })).toBe(
+      "shadcn-space Radio Group Card: live preview and code",
+    );
+    expect(componentTitle(long)).toBe("shadcn-space Radio Group 10 - Billing Period: live preview");
+    expect(componentTitle({ ...long, title: `${long.title} Toggle` })).toBe(
+      "shadcn-space Radio Group 10 - Billing Period Toggle",
+    );
+    expect(componentTitle({ ...long, title: `${long.title} Segmented Control` })).toBe(
+      "shadcn-space Radio Group 10 - Billing Period Segmented…",
+    );
+  });
+
+  test("promises the code alone when the preview doesn't show it", () => {
+    const badge = { ...accordion, title: "Badge", type: "Badge", shown: false, others: 0 };
+    expect(componentTitle(badge)).toBe("Mantine Badge: code and install command");
+    expect(componentTitle({ ...badge, installable: false })).toBe("Mantine Badge: code");
+    expect(componentDescription(badge)).toBe(
+      "Badge from Mantine. Get the install command and the source. Licence: MIT.",
     );
   });
 
@@ -39,6 +67,21 @@ describe("a component's page", () => {
     expect(
       componentDescription({ ...accordion, others: 0, installable: false, hasSource: false }),
     ).toBe("Accordion from Mantine, live in light and dark, on desktop and phone. Licence: MIT.");
+    expect(componentDescription({ ...accordion, licence: null })).toEndWith(
+      "with 19 others. No licence stated.",
+    );
+  });
+
+  test("says less when the name is long", () => {
+    const long = componentDescription({
+      ...accordion,
+      title: "Interactive form star rating",
+      library: "shadcnblocks",
+    });
+    expect(long).toBe(
+      "Interactive form star rating from shadcnblocks, live. Get the install command and the source, or compare it with 19 others. Licence: MIT.",
+    );
+    expect(long.length).toBeLessThanOrEqual(160);
   });
 
   test("says what it is once", () => {

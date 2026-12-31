@@ -8,7 +8,7 @@ import {
   typeGroup,
   typeLabel,
 } from "@cc/core";
-import { avatar, button, chip, chipCount, cn, Icon } from "@cc/ui";
+import { avatar, button, chip, chipCount, cn, Icon, quietLink } from "@cc/ui";
 import {
   createFileRoute,
   Link,
@@ -22,12 +22,13 @@ import {
   type CompareState,
   crumbLink,
 } from "../../components/CompareGrid.tsx";
+import { InNumbers } from "../../components/InNumbers.tsx";
 import { markTile } from "../../components/LibMark.tsx";
 import { useCopied } from "../../components/mcp-ui.ts";
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
-import { comparisonFacts, comparisonMetadata } from "../../lib/compare-metadata.ts";
+import { comparisonMetadata } from "../../lib/compare-metadata.ts";
 import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
 import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
@@ -285,7 +286,7 @@ function CompareType() {
           current={label}
         />
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="list-title">{label}</h1>
+          <h1 className="list-title">Compare {midSentence(label)} components</h1>
           {entries.length > 0 && (
             <button
               type="button"
@@ -308,6 +309,7 @@ function CompareType() {
                       key={e.lib}
                       src={e.logo ?? ""}
                       alt=""
+                      aria-hidden="true"
                       width={28}
                       height={28}
                       className={cn(avatar, markTile(e.logo ?? ""))}
@@ -368,23 +370,16 @@ function CompareType() {
             />
           </div>
           <SeenIn parts={seenIn} typeLabel={label} />
-          <section
-            className="frame mt-24 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
-            aria-labelledby="about"
-          >
-            <h2 id="about" className="text-xl font-semibold tracking-[-0.025em]">
-              About this comparison
-            </h2>
-            <div className="max-w-prose space-y-3 text-sm leading-relaxed text-fg-muted">
-              <p>{comparisonFacts(label, entries).join(" ")}</p>
-              <p>
-                Entries are ordered featured first, then by registry ranking, then by name.
-                Libraries we can only picture in light come after those, and retro and novelty
-                styles last. We never rank by taste. Copied code always keeps a header with the
-                library, author, licence and source.
-              </p>
-            </div>
-          </section>
+          <InNumbers label={label} entries={entries}>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-subtle">
+              The size is what a component adds on top of the code its library shares. The previews
+              above are in another order: featured libraries first, then by registry ranking, then
+              by name, with those we can only picture in light and novelty styles last.{" "}
+              <Link to="/about/methodology" className={quietLink}>
+                How previews are made
+              </Link>
+            </p>
+          </InNumbers>
         </>
       )}
 

@@ -28,6 +28,20 @@ describe("seo", () => {
     expect(meta[0]?.title).toBe("Docs | Kesai");
   });
 
+  it("doesn't end with the name when the title begins with it", () => {
+    const title = "Kesai: real product UI for your coding agent";
+    const { meta } = seo({ siteUrl: "https://kesai.dev", siteName: "Kesai", title });
+    expect(meta[0]?.title).toBe(title);
+  });
+
+  it("gives the room to a long title rather than to the site's name", () => {
+    const titleOf = (title: string) =>
+      seo({ siteUrl: "https://kesai.dev", siteName: "Kesai", title }).meta[0]?.title;
+    const fits = "a".repeat(52);
+    expect(titleOf(fits)).toBe(`${fits} | Kesai`);
+    expect(titleOf(`${fits}a`)).toBe(`${fits}a`);
+  });
+
   it("emits article metadata and the article's own image for blog posts", () => {
     const { meta } = seo({
       siteUrl: "https://kesai.dev",
@@ -86,6 +100,21 @@ describe("webPageJsonLd", () => {
     });
     expect(list).toMatchObject({ name: "UI component libraries" });
     expect(list).not.toHaveProperty("about");
+  });
+
+  it("says what a page is about when that isn't Kesai", () => {
+    const about = { "@type": "WebSite", name: "Polar", url: "https://polar.sh" };
+    const section = webPageJsonLd("https://kesai.dev", {
+      type: "TechArticle",
+      name: "Shared-border quote cells",
+      path: "/sections/polar-testimonials",
+      image: "https://kesai.dev/sections/polar-testimonials.webp",
+      about,
+    });
+    expect(section).toMatchObject({
+      about,
+      image: "https://kesai.dev/sections/polar-testimonials.webp",
+    });
   });
 });
 

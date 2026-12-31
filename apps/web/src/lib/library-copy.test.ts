@@ -6,16 +6,25 @@ const magic = {
   description: "UI Library for Design Engineers",
   licence: "MIT",
   previews: 20,
+  items: 150,
 };
 
 describe("a library's page", () => {
   test("leads with the words people search for", () => {
     expect(libraryTitle(magic)).toBe("Magic UI components: 20 live previews");
     expect(libraryTitle({ ...magic, previews: 1 })).toBe("Magic UI components: 1 live preview");
-    expect(libraryTitle({ ...magic, previews: 0 })).toBe("Magic UI components");
-    expect(libraryTitle({ name: "Fancy Components", previews: 7 })).toBe(
+    expect(libraryTitle({ name: "Fancy Components", previews: 7, items: 0 })).toBe(
       "Fancy Components: 7 live previews",
     );
+  });
+
+  test("offers what there is when nothing runs yet", () => {
+    const listed = { ...magic, previews: 0, items: 1613 };
+    expect(libraryTitle(listed)).toBe("Magic UI components and install commands");
+    expect(libraryDescription(listed)).toBe(
+      "Magic UI: UI Library for Design Engineers. 1,613 items to install. Licence: MIT.",
+    );
+    expect(libraryTitle({ ...listed, items: 0 })).toBe("Magic UI components");
   });
 
   test("ends every sentence once", () => {
@@ -35,7 +44,8 @@ describe("a library's page", () => {
   });
 
   test("says what is missing instead of leaving a gap", () => {
-    expect(libraryDescription({ ...magic, description: null, licence: null, previews: 0 })).toBe(
+    const nothing = { description: null, licence: null, previews: 0, items: 0 };
+    expect(libraryDescription({ ...magic, ...nothing })).toBe(
       "Magic UI: UI component library. No licence stated.",
     );
   });

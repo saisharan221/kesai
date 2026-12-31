@@ -1,6 +1,7 @@
 import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
 import { button, card, chip, cn, Icon, iconButton } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { CatalogTable, tableRow } from "../../components/CatalogTable.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { LibMark } from "../../components/LibMark.tsx";
@@ -10,6 +11,7 @@ import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchLibraryDetail } from "../../lib/catalog.functions.ts";
 import type { LibraryDetail } from "../../lib/catalog.server.ts";
+import { isIndexableLibrary } from "../../lib/indexing.ts";
 import { libraryComponents, libraryDescription, libraryTitle } from "../../lib/library-copy.ts";
 import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import {
@@ -40,6 +42,7 @@ export const Route = createFileRoute("/libraries/$slug")({
           description: lib.description,
           licence: lib.licenceClass === "not-stated" ? null : lib.licence,
           previews: previewCount,
+          items: lib.itemCount,
         })
       : undefined;
     const scripts = [
@@ -71,12 +74,14 @@ export const Route = createFileRoute("/libraries/$slug")({
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: libraryTitle({ name, previews: previewCount }),
+      title: libraryTitle({ name, previews: previewCount, items: lib?.itemCount ?? 0 }),
       description,
       path,
     });
-    // Thin pages (no previews) stay out of the index.
-    if (lib && previewCount < 3) head.meta.push({ name: "robots", content: "noindex" });
+    // A page with next to nothing on it stays out of search.
+    if (lib && !isIndexableLibrary({ previews: previewCount, items: lib.itemCount })) {
+      head.meta.push({ name: "robots", content: "noindex" });
+    }
     return { ...head, scripts };
   },
   component: LibraryDetailPage,
@@ -214,6 +219,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
             <Link
               to="/submit"
               search={{ kind: "claim", library: l.slug }}
+              rel="nofollow"
               className="text-fg underline decoration-line-strong underline-offset-4"
             >
               Claim this page
@@ -222,6 +228,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
             <Link
               to="/submit"
               search={{ kind: "opt_out", library: l.slug }}
+              rel="nofollow"
               className="text-fg underline decoration-line-strong underline-offset-4"
             >
               opt out
@@ -323,61 +330,59 @@ function RegistryItems({
       >
         Registry items
       </GroupHeading>
-      <div className="rounded-card bg-surface shadow-tile">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-meta text-fg-subtle">
-            <tr className="*:py-3 *:align-baseline *:font-medium">
-              <th className="pr-4 pl-5 md:w-2/5">Item</th>
-              <th className="w-40 px-4 max-md:hidden">Type</th>
-              <th className="max-md:w-19 max-md:pr-5 max-md:text-right md:pl-4">
-                Install
-                {lead && (
-                  <span className="max-md:hidden">
-                    {" "}
-                    with <code className="ml-0.5 font-mono font-normal">{lead.trim()}</code>
-                  </span>
+      <CatalogTable
+        label="items"
+        head={
+          <>
+            <th className="pr-4 pl-5 md:w-2/5">Item</th>
+            <th className="w-40 px-4 max-md:hidden">Type</th>
+            <th className="max-md:w-19 max-md:pr-5 max-md:text-right md:pl-4">
+              Install
+              {lead && (
+                <span className="max-md:hidden">
+                  {" "}
+                  with <code className="ml-0.5 font-mono font-normal">{lead.trim()}</code>
+                </span>
+              )}
+            </th>
+          </>
+        }
+      >
+        {shown.map((item) => (
+          <tr key={item.id} className={tableRow}>
+            <td className="pr-4 pl-5 [overflow-wrap:anywhere]">
+              <span className="block font-medium text-fg">{item.title}</span>
+              {/* On a wide screen it stands at the end of the command. */}
+              <span className="block font-mono text-meta text-fg-subtle md:hidden">
+                {item.name}
+              </span>
+            </td>
+            <td className="px-4 text-fg-muted max-md:hidden">
+              {item.componentType && item.componentType !== "other"
+                ? typeLabel(item.componentType)
+                : "Other"}
+            </td>
+            <td className="pr-2.5 md:pl-4">
+              <div className="flex items-start justify-end gap-3">
+                <code className="min-w-0 flex-1 font-mono text-meta text-fg-muted [overflow-wrap:anywhere] max-md:hidden">
+                  {item.installCmd?.slice(lead.length) ?? "None"}
+                </code>
+                {item.installCmd && (
+                  <button
+                    type="button"
+                    aria-label={`Copy the install command of ${item.title}`}
+                    data-tip="Copy install command"
+                    className={iconButton("ghost", "sm", "tip-end -my-1.5")}
+                    onClick={() => copyInstall(item)}
+                  >
+                    <Icon name={copied === item.id ? "check" : "copy"} size={14} />
+                  </button>
                 )}
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {shown.map((item) => (
-              <tr key={item.id} className="align-top *:py-3.5 md:*:align-baseline">
-                <td className="pr-4 pl-5 [overflow-wrap:anywhere]">
-                  <span className="block font-medium text-fg">{item.title}</span>
-                  {/* On a wide screen it stands at the end of the command. */}
-                  <span className="block font-mono text-meta text-fg-subtle md:hidden">
-                    {item.name}
-                  </span>
-                </td>
-                <td className="px-4 text-fg-muted max-md:hidden">
-                  {item.componentType && item.componentType !== "other"
-                    ? typeLabel(item.componentType)
-                    : "Other"}
-                </td>
-                <td className="pr-2.5 md:pl-4">
-                  <div className="flex items-start justify-end gap-3">
-                    <code className="min-w-0 flex-1 font-mono text-meta text-fg-muted [overflow-wrap:anywhere] max-md:hidden">
-                      {item.installCmd?.slice(lead.length) ?? "None"}
-                    </code>
-                    {item.installCmd && (
-                      <button
-                        type="button"
-                        aria-label={`Copy the install command of ${item.title}`}
-                        data-tip="Copy install command"
-                        className={iconButton("ghost", "sm", "tip-end -my-1.5")}
-                        onClick={() => copyInstall(item)}
-                      >
-                        <Icon name={copied === item.id ? "check" : "copy"} size={14} />
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </CatalogTable>
       <ShowMore
         shown={shown.length}
         total={items.length}

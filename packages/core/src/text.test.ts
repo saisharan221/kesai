@@ -12,6 +12,7 @@ import {
   typeLabel,
   uniqueTitle,
   uniqueTitles,
+  wholeSentences,
   withArticle,
 } from "./text.ts";
 import { compareSearchSchema } from "./types.ts";
@@ -165,5 +166,23 @@ describe("uniqueTitles", () => {
     const title = uniqueTitles([item("a/x", long, "Lib")]).get("a/x") ?? "";
     expect(title.length).toBeLessThanOrEqual(60);
     expect(title.endsWith("…")).toBe(true);
+  });
+});
+
+describe("wholeSentences", () => {
+  it("keeps what fits, and ends every sentence", () => {
+    expect(wholeSentences("One. Two", 20)).toBe("One. Two.");
+    expect(wholeSentences("It opens one item. It closes the others by itself.", 30)).toBe(
+      "It opens one item.",
+    );
+  });
+
+  it("cuts at a word when the first sentence is too long to keep, or too short to do", () => {
+    expect(wholeSentences("A headless library has no look of its own", 30)).toBe(
+      "A headless library has no…",
+    );
+    expect(wholeSentences("No. A headless library has no look of its own.", 30)).toBe(
+      "No. A headless library has…",
+    );
   });
 });

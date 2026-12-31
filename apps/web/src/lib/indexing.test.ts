@@ -1,6 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFile } from "node:fs/promises";
-import { filterIndexableSitemapEntries, MIN_INDEXABLE_LIBRARY_PREVIEWS } from "./indexing.ts";
+import { filterIndexableSitemapEntries, isIndexableLibrary } from "./indexing.ts";
 
 const eligibility = {
   libraryPaths: new Set(["/libraries/ready"]),
@@ -46,13 +45,13 @@ describe("sitemap route eligibility", () => {
     expect(filterIndexableSitemapEntries(entries, none)).toEqual([{ path: "/" }]);
     expect(filterIndexableSitemapEntries(entries, eligibility)).toEqual(entries);
   });
+});
 
-  test("preview threshold remains aligned with library robots metadata", async () => {
-    expect(MIN_INDEXABLE_LIBRARY_PREVIEWS).toBe(3);
-    const source = await readFile(
-      new URL("../routes/libraries/$slug.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain("previewCount < 3");
+describe("a library's page in search", () => {
+  test("has a few components to see, or many to read through", () => {
+    expect(isIndexableLibrary({ previews: 3, items: 0 })).toBe(true);
+    expect(isIndexableLibrary({ previews: 0, items: 20 })).toBe(true);
+    expect(isIndexableLibrary({ previews: 2, items: 19 })).toBe(false);
+    expect(isIndexableLibrary({ previews: 0, items: 0 })).toBe(false);
   });
 });

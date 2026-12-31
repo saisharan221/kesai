@@ -66,7 +66,7 @@ export const DOC_PAGES: readonly DocPage[] = [
                 '- _"Add a command menu like Twenty\'s."_ It finds the part (`find_teardown`) and installs its code (`get_build_kit`).',
               ]
             : []),
-          '- _"Find an accessible date range picker under 10 KB."_ It searches the catalogue (`search_components`) and compares what it finds (`compare_components`).',
+          '- _"Find an open-source date range picker under 10 KB."_ It searches the catalogue by [size, licence and more](/docs/component-search) (`search_components`).',
           '- _"Find a dark hero for a developer tool."_ It searches landing-page sections of real open-source sites (`find_sections`).',
         ].join("\n"),
         "## Make it a habit",
@@ -184,10 +184,53 @@ export const DOC_PAGES: readonly DocPage[] = [
       ].join("\n\n"),
   }),
   {
+    slug: "component-search",
+    group: "Use",
+    title: "Component search",
+    summary:
+      "Let your agent pick a UI component by gzipped size, licence, headless library or how it installs: searches to copy, and what each limit means.",
+    body: () =>
+      [
+        "Kesai has measured every component it previews, so your agent can choose by facts instead of from memory. Say what you need in your own words, and it turns that into one of these calls.",
+        "## Search with limits",
+        '_"Find an open-source date range picker under 10 KB."_ The agent calls `search_components` with:',
+        fence(
+          "json",
+          json({
+            query: "date range picker",
+            type: "date-range-picker",
+            licenceClass: "osi",
+            maxSizeKb: 10,
+          }),
+        ),
+        '_"We use shadcn and Radix. Which dialogs fit?"_',
+        fence(
+          "json",
+          json({ query: "dialog", type: "dialog", adapter: "registry", primitive: "radix" }),
+        ),
+        "Each result comes with its library, gzipped size, licence, what it is built on, the npm packages it needs, its install command where there is one, and a picture in light and in dark.",
+        "## What the limits mean",
+        [
+          "- `type` is the kind of component, such as `date-picker`, `dialog` or `toast`. [All types](/components)",
+          "- `maxSizeKb` is the most it may weigh, gzipped. Code it shares with the rest of its library isn't counted.",
+          "- `licenceClass` set to `osi` keeps to approved open-source licences. MIT and Apache-2.0 are among them, and so is the GPL, so read the one named in the result.",
+          "- `primitive` is the headless library it is built on, such as `radix`, `base ui` or `react aria`.",
+          "- `adapter` is how it installs: `registry` for components the shadcn command copies into your project, `npm` for packages.",
+        ].join("\n"),
+        "How each of these is measured is on [the methodology page](/about/methodology).",
+        "## Compare a whole type",
+        '_"Which toast should we use?"_ With `{ "type": "toast" }`, `compare_components` answers in one table: every library\'s version with its size, base, licence and install command, and which one is the lightest. To see them for yourself, open [the same comparison](/compare/toast), where they all run side by side.',
+        "## Get the code",
+        "`get_component_source` takes the `id` of a result, such as `beui/date-range-picker`. It returns the install command and the source files, under a header that names the library, author, licence and source. Keep that header when you reuse the code.",
+        "Every parameter is in the [tool reference](/docs/tools).",
+      ].join("\n\n"),
+  },
+  {
     slug: "auth",
     group: "Use",
     title: "Sign-in and OAuth",
-    summary: "How clients sign in, and how headless agents get a token.",
+    summary:
+      "Kesai works without an account. How to sign in over OAuth for a higher rate limit, and how an agent without a browser gets a token of its own.",
     body: ({ mcpUrl, siteUrl }) => {
       const origin = new URL(mcpUrl).origin;
       return [
@@ -211,7 +254,8 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "tools",
     group: "Use",
     title: "Tool reference",
-    summary: "Every tool and parameter, generated from the server.",
+    summary:
+      "Every tool on the Kesai MCP server, with its parameters, types, defaults and allowed values, taken from the server's own list.",
     body: () =>
       "Generated from the live server's `tools/list`, so names, types, defaults and allowed values match exactly what your agent sees. Read-only tools never change anything.",
   },
@@ -219,7 +263,8 @@ export const DOC_PAGES: readonly DocPage[] = [
     slug: "troubleshooting",
     group: "Use",
     title: "Troubleshooting",
-    summary: "Fixes for the errors agents actually hit.",
+    summary:
+      "Fixes for what goes wrong with the Kesai MCP server: missing tools, repeated sign-ins, expired upload tokens, rejected arguments and rate limits.",
     body: ({ mcpUrl }) =>
       [
         "## The tools don't show up",

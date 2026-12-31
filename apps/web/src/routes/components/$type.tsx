@@ -145,7 +145,7 @@ function ComponentTypePage() {
         <Breadcrumb label={label} />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0">
-            <h1 className="list-title">{label}</h1>
+            <h1 className="list-title">{label} components</h1>
             <p className="mt-3 text-ui text-fg-muted lg:mt-2">
               {plural(page.previewCount, "live preview")} from{" "}
               {plural(page.libraryCount, "library", "libraries")}

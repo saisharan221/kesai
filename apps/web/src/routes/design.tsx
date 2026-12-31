@@ -13,7 +13,7 @@ import runStylesheet from "../styles/run.css?url";
 
 const TITLE = "How Claude Code designs a dashboard with Kesai";
 const DESCRIPTION =
-  "One prompt, 18 minutes, one finished dashboard. See the product screen Claude Code studied with Kesai, the parts it installed and what the design check made it fix.";
+  "One prompt, 18 minutes, one finished dashboard. See the screen Claude Code studied with Kesai, the parts it installed and what the design check made it fix.";
 
 export const Route = createFileRoute("/design")({
   head: () => {

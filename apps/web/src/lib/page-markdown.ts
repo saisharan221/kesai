@@ -12,7 +12,7 @@ import type {
   LibraryDetail,
   LibrarySummary,
 } from "./catalog.server.ts";
-import { comparisonFacts } from "./compare-metadata.ts";
+import { comparisonFacts, kindOf } from "./compare-metadata.ts";
 import { componentAbout, componentName } from "./component-copy.ts";
 import { EXTRACTABILITY_LABELS, fileLines, specLabel } from "./sections.ts";
 import type { PartView, SitePage, SitesGallery } from "./sites.server.ts";
@@ -79,10 +79,11 @@ export function comparisonPage(
   ctx: MarkdownContext,
 ): PageMarkdown {
   const page = `${ctx.siteUrl}/compare/${type}`;
+  const title = `${kindOf(label, entries)}: ${plural(libraryCount, "library", "libraries")} compared`;
   return {
-    title: `${label}: ${plural(libraryCount, "library", "libraries")} compared`,
+    title,
     body: lines(
-      `# ${label}: ${plural(libraryCount, "library", "libraries")} compared`,
+      `# ${title}`,
       "",
       comparisonFacts(label, entries).join(" "),
       "",
@@ -109,7 +110,7 @@ export function typePage(
   { type, label, libraryCount, previewCount, compareCount, entries }: ComponentTypePageData,
   ctx: MarkdownContext,
 ): PageMarkdown {
-  const title = `${label} components from ${plural(libraryCount, "library", "libraries")}`;
+  const title = `${kindOf(label, entries)} components from ${plural(libraryCount, "library", "libraries")}`;
   return {
     title,
     body: lines(

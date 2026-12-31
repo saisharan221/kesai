@@ -72,7 +72,7 @@ export function buildAgentGuide(input: AgentGuideInput): string {
     `- [Compare components](${base}/compare): one component type, such as a [date picker](${base}/compare/date-picker) or a [dialog](${base}/compare/dialog), live from many libraries side by side`,
     `- [Components](${base}/components): every component type with live previews`,
     `- [Libraries](${base}/libraries): open-source component libraries, such as [shadcn/ui](${base}/libraries/shadcn), [MUI](${base}/libraries/mui) or [Mantine](${base}/libraries/mantine), with licence, stars and framework`,
-    `- [Docs](${base}/docs): setup for every client, sign-in and troubleshooting ([one Markdown file](${base}/docs.md), [tool reference](${base}/docs/tools))`,
+    `- [Docs](${base}/docs): setup for every client, sign-in and troubleshooting ([one Markdown file](${base}/docs.md), [tool reference](${base}/docs/tools), [component search](${base}/docs/component-search) by size, licence and base)`,
     `- [How previews are made](${base}/about/methodology): how each one is installed, built and measured`,
     `- [Changelog](${base}/changelog): what shipped, newest first ([RSS](${base}/changelog/rss.xml))`,
     `- [Blog](${base}/blog): guides to open-source UI, also as Markdown ([RSS](${base}/blog/rss.xml))`,

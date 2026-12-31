@@ -1,17 +1,35 @@
 import { describe, expect, it } from "bun:test";
 import {
   builtOn,
+  bySize,
   comparisonFacts,
   comparisonMetadata,
   componentTypeMetadata,
+  kindOf,
 } from "./compare-metadata.ts";
+
+const from = (...libraries: string[]) =>
+  libraries.map((library) => ({ library, adapter: "registry" as const }));
 
 const accordion = {
   type: "accordion",
   label: "Accordion",
   libraryCount: 2,
-  entries: [{ library: "shadcn/ui" }, { library: "Mantine" }],
+  entries: from("shadcn/ui", "Mantine"),
 };
+
+describe("kindOf", () => {
+  it("says React when all of them are", () => {
+    expect(kindOf("Date picker", from("Mantine"))).toBe("React date picker");
+    expect(kindOf("OTP input", from("Mantine"))).toBe("React OTP input");
+  });
+
+  it("doesn't when one is plain HTML, or when there is nothing to go by", () => {
+    const mixed = [...from("Mantine"), { library: "Pico", adapter: "html" as const }];
+    expect(kindOf("Date picker", mixed)).toBe("Date picker");
+    expect(kindOf("Date picker", [])).toBe("Date picker");
+  });
+});
 
 describe("comparisonMetadata", () => {
   it("names shadcn/ui only when it is among the loaded accordion alternatives", () => {
@@ -23,9 +41,9 @@ describe("comparisonMetadata", () => {
   it("does not confuse shadcn registries with shadcn/ui itself", () => {
     const result = comparisonMetadata({
       ...accordion,
-      entries: [{ library: "shadcnblocks" }, { library: "Mantine" }],
+      entries: from("shadcnblocks", "Mantine"),
     });
-    expect(result.title).toBe("Accordion: 2 libraries compared live");
+    expect(result.title).toBe("React accordion: 2 libraries compared live");
     expect(result.description).not.toContain("shadcn/ui");
   });
 
@@ -33,9 +51,9 @@ describe("comparisonMetadata", () => {
     const result = comparisonMetadata({
       ...accordion,
       libraryCount: 1,
-      entries: [{ library: "shadcn/ui" }],
+      entries: from("shadcn/ui"),
     });
-    expect(result.title).toBe("Accordion: 1 library compared live");
+    expect(result.title).toBe("React accordion: 1 library compared live");
     expect(result.description).not.toContain("alternatives");
   });
 
@@ -48,19 +66,19 @@ describe("comparisonMetadata", () => {
 
   it("names the libraries a comparison leads with", () => {
     expect(comparisonMetadata({ ...accordion, type: "tabs", label: "Tabs" })).toEqual({
-      title: "Tabs: 2 libraries compared live",
+      title: "React tabs: 2 libraries compared live",
       description:
-        "Tabs components from shadcn/ui and Mantine, live and side by side. Licence, install command and measured size for each.",
+        "React tabs components from shadcn/ui and Mantine, live and side by side. Licence, install command and measured size for each.",
     });
-    const many = ["shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui", "HeroUI"];
+    const many = from("shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui", "HeroUI");
     expect(
       comparisonMetadata({
         type: "tabs",
         label: "Tabs",
         libraryCount: 5,
-        entries: many.map((library) => ({ library })),
+        entries: many,
       }).description,
-    ).toStartWith("Tabs components from shadcn/ui, Mantine, Ant Design and 2 more,");
+    ).toStartWith("React tabs components from shadcn/ui, Mantine, Ant Design and 2 more,");
   });
 });
 
@@ -72,12 +90,10 @@ describe("componentTypeMetadata", () => {
         label: "Slider",
         previewCount: 50,
         libraryCount: 39,
-        entries: ["shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui"].map((library) => ({
-          library,
-        })),
+        entries: from("shadcn/ui", "Mantine", "Mantine", "Ant Design", "coss ui"),
       }),
     ).toEqual({
-      title: "Slider components from 39 libraries",
+      title: "React slider components from 39 libraries",
       description:
         "50 slider components from shadcn/ui, Mantine, Ant Design and 36 more, running live. Open one for its install command, source and licence.",
     });
@@ -90,10 +106,10 @@ describe("componentTypeMetadata", () => {
         label: "Footer",
         previewCount: 1,
         libraryCount: 1,
-        entries: [{ library: "Fancy" }],
+        entries: from("Fancy"),
       }),
     ).toEqual({
-      title: "Footer components",
+      title: "React footer components",
       description:
         "1 footer component from Fancy, running live. Open one for its install command, source and licence.",
     });
@@ -156,5 +172,29 @@ describe("comparisonFacts", () => {
       "All of them have an open-source licence.",
     ]);
     expect(comparisonFacts("Slider", [])).toEqual([]);
+  });
+});
+
+describe("a description with long names in it", () => {
+  it("names fewer libraries instead of running over", () => {
+    const entries = from("Motion Primitives for React", "Tailwind Components Studio", "Kokonut UI");
+    const { description } = comparisonMetadata({
+      type: "text-effect",
+      label: "Text effect",
+      libraryCount: 3,
+      entries,
+    });
+    expect(description).toStartWith(
+      "React text effect components from Motion Primitives for React",
+    );
+    expect(description).toContain("and 2 more, live and side by side.");
+    expect(description?.length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe("bySize", () => {
+  it("starts with the lightest and ends with what nobody measured", () => {
+    const sizes = [12, null, 3.5, null, 12.5].map((sizeKB, n) => ({ n, sizeKB }));
+    expect(bySize(sizes).map((e) => e.n)).toEqual([2, 0, 4, 1, 3]);
   });
 });

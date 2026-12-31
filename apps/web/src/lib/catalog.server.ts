@@ -184,8 +184,10 @@ export interface LibraryDetail {
 
 export interface ComponentDetail {
   entry: CompareEntry;
-  /** Worth a place in a search engine: the preview shows a component, and more than one icon. */
+  /** Worth a place in a search engine: a component, not one icon out of a set. */
   indexable: boolean;
+  /** The preview shows the component. Where it doesn't, the page opens on the code. */
+  shown: boolean;
   description: string | null;
   componentType: string;
   typeLabel: string;
@@ -646,7 +648,8 @@ export function getComponentDetail(lib: string, item: string): Promise<Component
       );
       return {
         entry,
-        indexable: shown && !isIconPackLibrary(lib) && !isStandaloneIconItem(named),
+        indexable: !isIconPackLibrary(lib) && !isStandaloneIconItem(named),
+        shown,
         description: p.description,
         componentType: p.componentType ?? undefined,
         typeLabel: typeLabel(p.componentType),
@@ -856,30 +859,43 @@ export function getSitemapEntries(): Promise<SitemapEntry[]> {
             title: previews.title,
             type: previews.componentType,
             updatedAt: previews.updatedAt,
+            shown: sql<boolean>`${shownPreview()}`,
+            comparable: sql<boolean>`${comparablePreview()}`,
           })
           .from(previews)
           // The pages `ComponentDetail.indexable` leaves out carry a noindex, so they stay out here.
-          .where(and(shownPreview(), not(inArray(previews.librarySlug, [...ICON_PACK_LIBRARIES]))))
+          .where(not(inArray(previews.librarySlug, [...ICON_PACK_LIBRARIES])))
           .limit(20_000)
           .then((rows) =>
             rows.filter((r) => !isStandaloneIconItem({ name: r.item, title: r.title })),
           ),
       ]);
-      const types = new Map<string, { previews: number; updated: number }>();
+      const types = new Map<string, { previews: number; libs: Set<string>; updated: number }>();
       for (const row of previewRows) {
+        // The page of a type lists only what a preview shows.
+        if (!row.shown) continue;
         if (!/^[a-z0-9-]{1,80}$/.test(row.type) || row.type === "other") continue;
         if (isCompareExcluded({ name: row.item, title: row.title }, row.type, row.lib)) continue;
-        const seen = types.get(row.type) ?? { previews: 0, updated: 0 };
+        const seen = types.get(row.type) ?? { previews: 0, libs: new Set(), updated: 0 };
         types.set(row.type, {
           previews: seen.previews + 1,
+          libs: row.comparable ? seen.libs.add(row.lib) : seen.libs,
           updated: Math.max(seen.updated, row.updatedAt.getTime()),
         });
       }
+      const ranked = new Set(setRows.map((s) => s.type));
       return [
         ...setRows.map((s) => ({
           path: `/compare/${encodePathSegment(s.type)}`,
           lastmod: s.updatedAt.toISOString(),
         })),
+        // Too new for a ranking, but `getComparePageData` compares them all the same.
+        ...[...types]
+          .filter(([type, t]) => !ranked.has(type) && t.libs.size >= MIN_COMPARED_LIBRARIES)
+          .map(([type, t]) => ({
+            path: `/compare/${encodePathSegment(type)}`,
+            lastmod: new Date(t.updated).toISOString(),
+          })),
         ...[...types]
           .filter(([, t]) => t.previews >= MIN_INDEXABLE_TYPE_PREVIEWS)
           .map(([type, t]) => ({

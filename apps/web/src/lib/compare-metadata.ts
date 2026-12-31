@@ -1,10 +1,20 @@
 import { type CompareEntry, midSentence, plural } from "@cc/core";
+import { DESCRIPTION_MAX } from "./seo.ts";
 
 interface ComparisonMetadataInput {
   type: string;
   label: string;
   libraryCount: number;
-  entries: ReadonlyArray<{ library: string }>;
+  entries: ReadonlyArray<Pick<CompareEntry, "library" | "adapter">>;
+}
+
+/**
+ * "React date picker": the word most people search for with it. Every preview is React, unless it
+ * is plain HTML.
+ */
+export function kindOf(label: string, entries: ComparisonMetadataInput["entries"]): string {
+  const react = entries.length > 0 && entries.every((e) => e.adapter !== "html");
+  return react ? `React ${midSentence(label)}` : label;
 }
 
 /** The libraries on the page in its own order, each once. */
@@ -25,6 +35,12 @@ function listed(names: readonly string[], max: number, total = names.length): st
     : `${first.slice(0, -1).join(", ")} and ${first.at(-1)}`;
 }
 
+/** A description that names up to three of the libraries: as many as it has room for. */
+function naming(names: readonly string[], total: number, say: (libraries: string) => string) {
+  const said = [3, 2, 1].map((n) => say(listed(names, n, total)));
+  return said.find((text) => text.length <= DESCRIPTION_MAX) ?? said.at(-1);
+}
+
 /** Keep comparison metadata grounded in the libraries actually loaded on the page. */
 export function comparisonMetadata({
   type,
@@ -43,10 +59,15 @@ export function comparisonMetadata({
   const names = libraryNames(entries);
   return {
     title: libraryCount
-      ? `${label}: ${libraryCount} ${libraryCount === 1 ? "library" : "libraries"} compared live`
+      ? `${kindOf(label, entries)}: ${plural(libraryCount, "library", "libraries")} compared live`
       : `${label} components compared`,
     description: names.length
-      ? `${label} components from ${listed(names, 3)}, live and side by side. Licence, install command and measured size for each.`
+      ? naming(
+          names,
+          names.length,
+          (who) =>
+            `${kindOf(label, entries)} components from ${who}, live and side by side. Licence, install command and measured size for each.`,
+        )
       : `Compare ${midSentence(label)} components across open-source UI libraries.`,
   };
 }
@@ -74,10 +95,15 @@ export function componentTypeMetadata({
   return {
     title:
       libraryCount > 1
-        ? `${label} components from ${libraryCount} libraries`
-        : `${label} components`,
+        ? `${kindOf(label, entries)} components from ${libraryCount} libraries`
+        : `${kindOf(label, entries)} components`,
     description: names.length
-      ? `${plural(previewCount, noun)} from ${listed(names, 3, libraryCount)}, running live. Open one for its install command, source and licence.`
+      ? naming(
+          names,
+          libraryCount,
+          (who) =>
+            `${plural(previewCount, noun)} from ${who}, running live. Open one for its install command, source and licence.`,
+        )
       : `${label} components from open-source UI libraries, running live.`,
   };
 }
@@ -141,4 +167,11 @@ export function comparisonFacts(label: string, entries: readonly ComparedEntry[]
       : `${open} of ${entries.length} have an open-source licence.`,
   );
   return facts;
+}
+
+/** A comparison by the size of its components: the lightest first, and last what nobody measured. */
+export function bySize<T extends Pick<CompareEntry, "sizeKB">>(entries: readonly T[]): T[] {
+  return [...entries].sort(
+    (a, b) => (a.sizeKB ?? Number.POSITIVE_INFINITY) - (b.sizeKB ?? Number.POSITIVE_INFINITY) || 0,
+  );
 }

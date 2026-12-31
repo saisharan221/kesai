@@ -1,5 +1,13 @@
-/** Match the library detail route's existing preview threshold. */
+/** A library's page is worth finding with this many components to look at. */
 export const MIN_INDEXABLE_LIBRARY_PREVIEWS = 3;
+
+/** Or with this many to read through, each with its type and its install command. */
+export const MIN_INDEXABLE_LIBRARY_ITEMS = 20;
+
+/** Asked by the page itself and by the sitemap, so the two never disagree. */
+export function isIndexableLibrary({ previews, items }: { previews: number; items: number }) {
+  return previews >= MIN_INDEXABLE_LIBRARY_PREVIEWS || items >= MIN_INDEXABLE_LIBRARY_ITEMS;
+}
 
 /** `/components/<type>` pages with fewer previews than this stay out of search and the sitemap. */
 export const MIN_INDEXABLE_TYPE_PREVIEWS = 3;

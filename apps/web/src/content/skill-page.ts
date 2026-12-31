@@ -22,7 +22,7 @@ export const SKILL_RESULTS: readonly SkillResult[] = [
     id: "members",
     label: "Members page",
     app: "Northstar",
-    build: "/media/design/builds/2026-12-29/members.html",
+    build: "/media/design/builds/2026-12-29/members",
     picture: "/media/run/members",
     alt: "Northstar's Members page: seats in use, search and a role filter above a list of people with their role and when they were last active",
     prompt: [

@@ -1,5 +1,6 @@
 // The words on one library's page in search: its title and its description.
-import { capText, plural } from "@cc/core";
+import { plural, wholeSentences } from "@cc/core";
+import { DESCRIPTION_MAX } from "./seo.ts";
 
 export interface LibraryFacts {
   name: string;
@@ -9,26 +10,34 @@ export interface LibraryFacts {
   licence: string | null;
   /** Its components that run on the page. */
   previews: number;
+  /** Everything its registry lists. */
+  items: number;
 }
-
-/** About as much as a search engine shows. */
-const DESCRIPTION_MAX = 160;
 
 /** "Magic UI components", but just "Fancy Components". */
 export function libraryComponents(name: string): string {
   return /\bcomponents?$/i.test(name) ? name : `${name} components`;
 }
 
-export function libraryTitle({ name, previews }: Pick<LibraryFacts, "name" | "previews">): string {
-  return previews
-    ? `${libraryComponents(name)}: ${plural(previews, "live preview")}`
-    : libraryComponents(name);
+export function libraryTitle({
+  name,
+  previews,
+  items,
+}: Pick<LibraryFacts, "name" | "previews" | "items">): string {
+  const components = libraryComponents(name);
+  if (previews) return `${components}: ${plural(previews, "live preview")}`;
+  return items ? `${components} and install commands` : components;
 }
 
 /** The library's own words as far as they fit, then what there is to see here. */
-export function libraryDescription({ name, description, licence, previews }: LibraryFacts): string {
+export function libraryDescription(library: LibraryFacts): string {
+  const { name, description, licence, previews, items } = library;
   const facts = [
-    previews ? `${plural(previews, "live preview")}.` : "",
+    previews
+      ? `${plural(previews, "live preview")}.`
+      : items
+        ? `${items.toLocaleString("en")} ${items === 1 ? "item" : "items"} to install.`
+        : "",
     licence ? `Licence: ${licence}.` : "No licence stated.",
   ]
     .filter(Boolean)
@@ -40,11 +49,3 @@ export function libraryDescription({ name, description, licence, previews }: Lib
 }
 
 const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-
-/** As many whole sentences as fit in `max`, or the text cut at a word when that is less than half. */
-function wholeSentences(text: string, max: number): string {
-  const full = /[.!?…]$/.test(text) ? text : `${text}.`;
-  if (full.length <= max) return full;
-  const whole = full.slice(0, max + 1).match(/^.*[.!?](?=\s)/s)?.[0] ?? "";
-  return whole.length > max / 2 ? whole : capText(full, max);
-}

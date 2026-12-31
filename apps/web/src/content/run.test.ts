@@ -49,7 +49,7 @@ describe("the run on /design", () => {
   });
 
   test("ships the app, which loads nothing else and carries its licences", () => {
-    const app = readFileSync(join(PUBLIC, RUN.build), "utf8");
+    const app = readFileSync(join(PUBLIC, `${RUN.build}.html`), "utf8");
     expect(Buffer.byteLength(app)).toBeLessThan(1_300_000);
     expect(app).toContain("Copyright (c) 2022 Umami Software, Inc.");
     // The page's own tags. The app also shows a `<script src>` as text, for people to copy.

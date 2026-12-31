@@ -28,12 +28,14 @@ import {
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
-function factsOf({ entry: e, componentType, typeLabel, compareCount }: ComponentDetail) {
+function factsOf(detail: ComponentDetail) {
+  const { entry: e, library, componentType, typeLabel, shown, compareCount } = detail;
   return {
     title: e.title,
     library: e.library,
-    licence: e.licence,
+    licence: library?.licenceClass === "not-stated" ? null : e.licence,
     type: componentType === "other" ? null : typeLabel,
+    shown,
     installable: Boolean(e.install),
     hasSource: Boolean(e.sourceFile),
     others: compareCount,
@@ -71,7 +73,7 @@ export const Route = createFileRoute("/c/$lib/$")({
     });
     return {
       ...head,
-      links: [...head.links, ...(e ? preloadPreview(e) : [])],
+      links: [...head.links, ...(detail?.shown ? preloadPreview(detail.entry) : [])],
       scripts: [
         jsonLdScript(
           breadcrumbJsonLd(
@@ -240,6 +242,8 @@ function ComponentDetailPage() {
               to="/compare/$type"
               params={{ type: componentType }}
               search={{ pick: e.id }}
+              // The same page as without the pick: nothing more for a crawler.
+              rel="nofollow"
               data-tip={`Side by side: ${midSentence(label)} in every library`}
               className={button("secondary", "md", "w-full")}
             >
@@ -248,7 +252,7 @@ function ComponentDetailPage() {
             </Link>
           )}
         </div>
-        <ComponentView entry={e} />
+        <ComponentView key={e.id} entry={e} opensOn={detail.shown ? "preview" : "code"} />
       </div>
 
       <section
@@ -258,9 +262,9 @@ function ComponentDetailPage() {
         <div>
           <GroupHeading id="about">About</GroupHeading>
           <p className="max-w-2xl text-ui leading-relaxed text-fg-muted">
-            {componentAbout(factsOf(detail), detail.description)} Rendered from {e.library}&apos;s
-            own source in its default styling. Copied code keeps a header with the library, author,
-            licence and source.
+            {componentAbout(factsOf(detail), detail.description)}
+            {detail.shown && ` Rendered from ${e.library}'s own source in its default styling.`}{" "}
+            Copied code keeps a header with the library, author, licence and source.
           </p>
           {library?.homepage && (
             <a
@@ -301,6 +305,7 @@ function ComponentDetailPage() {
                   to="/compare/$type"
                   params={{ type: componentType }}
                   search={{ pick: e.id }}
+                  rel="nofollow"
                   className={cn(quietLink, "shrink-0 text-ui")}
                 >
                   Compare all

@@ -1,3 +1,4 @@
+import { midSentence } from "@cc/core";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   AiLook,
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
     const meta = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: PROMISE,
+      title: `${site.SITE_NAME}: ${midSentence(PROMISE)}`,
       description: DESCRIPTION,
     });
     return {

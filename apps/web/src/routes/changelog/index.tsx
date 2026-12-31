@@ -3,9 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Markdown } from "../../components/docs/DocArticle.tsx";
 import { CHANGELOG, CHANGELOG_TAGS, formatChangelogDate } from "../../content/changelog.ts";
 import { renderMarkdown } from "../../lib/markdown.ts";
-import { seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import blogStylesheet from "../../styles/blog.css?url";
+
+const DESCRIPTION = `What's new in ${site.SITE_NAME}: the MCP server, the design workflow, teardowns and the catalog.`;
 
 export const Route = createFileRoute("/changelog/")({
   head: () => {
@@ -13,7 +15,7 @@ export const Route = createFileRoute("/changelog/")({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
       title: "Changelog",
-      description: `What's new in ${site.SITE_NAME}: the MCP server, the design workflow, teardowns and the catalog.`,
+      description: DESCRIPTION,
       path: "/changelog",
     });
     return {
@@ -27,6 +29,17 @@ export const Route = createFileRoute("/changelog/")({
           title: `${site.SITE_NAME} changelog`,
           href: "/changelog/rss.xml",
         },
+      ],
+      scripts: [
+        jsonLdScript([
+          webPageJsonLd(site.SITE_URL, {
+            type: "CollectionPage",
+            name: `${site.SITE_NAME} changelog`,
+            path: "/changelog",
+            description: DESCRIPTION,
+          }),
+          breadcrumbJsonLd(site.SITE_URL, [{ name: "Changelog", path: "/changelog" }]),
+        ]),
       ],
     };
   },

@@ -7,9 +7,10 @@ import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { SectionCard } from "../../components/sections/SectionCard.tsx";
 import { Unbroken } from "../../components/Unbroken.tsx";
+import { sectionDescription, sectionTitle } from "../../lib/section-copy.ts";
 import { fetchSection } from "../../lib/sections.functions.ts";
 import { EXTRACTABILITY_LABELS, fileLines, KIND_NAMES, specLabel } from "../../lib/sections.ts";
-import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
+import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo, webPageJsonLd } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { shortUrl } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
@@ -27,15 +28,30 @@ export const Route = createFileRoute("/sections/$slug")({
     const s = loaderData?.section;
     const name = s?.name ?? humanizeSlug(params.slug);
     const path = `/sections/${params.slug}`;
+    const description = s && sectionDescription(s);
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: s ? `${name}, from ${s.site.name}` : name,
-        description: s?.whyItWorks,
+        title: s ? sectionTitle(s) : name,
+        description,
         path,
       }),
       scripts: [
+        ...(s
+          ? [
+              jsonLdScript(
+                webPageJsonLd(site.SITE_URL, {
+                  type: "TechArticle",
+                  name,
+                  path,
+                  description,
+                  image: canonicalUrl(site.SITE_URL, s.image),
+                  about: { "@type": "WebSite", name: s.site.name, url: s.site.url },
+                }),
+              ),
+            ]
+          : []),
         jsonLdScript(
           breadcrumbJsonLd(site.SITE_URL, [
             { name: "Sections", path: "/sections" },
