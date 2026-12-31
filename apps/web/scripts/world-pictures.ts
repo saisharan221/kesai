@@ -133,7 +133,7 @@ const FIRST: readonly Picture[] = [
     file: "opening",
     ...{ w: 1920, h: 1688, ratio: 1.25, quality: 62 },
     // It ends in the page by its mask (world.css): a fade in the picture would come out in bands.
-    still: { view: "high", fade: [0.001, 0.001], shore: 9000 },
+    still: { view: "high" },
     app: [352, 800, 1216, 720],
     stage: [832, 1900, 816, 768],
   },
@@ -143,30 +143,30 @@ const FIRST: readonly Picture[] = [
     ...{ w: 720, h: 300, ratio: 2, quality: 66 },
     still: {
       view: "high",
-      fade: [0.001, 40],
+      fade: 40,
       edge: [1500, 60, -1 / 200],
-      shore: 9000,
-      high: { x: 360, y: 120, ahead: 1280, right: 380, tilt: 0.82, away: 3000 },
+      high: { x: 360, y: 96, ahead: 1210, right: 330, tilt: 0.9, away: 3300 },
     },
     app: [0, 300, 720, 100],
     stage: [0, 400, 720, 100],
   },
 ];
 
-/** A study: the whole section, and for a phone what comes out of it, through a hole in the page. */
+/** A study: the whole section, and for a phone what comes out of it. They end in the page by their
+    mask too (studied.css). */
 const CLOSER = (id: string): readonly Picture[] => [
   {
     file: `island-${id}`,
-    ...{ w: 1600, h: 1040, ratio: 1.2, quality: 70 },
-    still: { view: "study", fade: [90, 1], shore: 912 },
+    ...{ w: 1600, h: 1136, ratio: 1.2, quality: 70 },
+    still: { view: "study" },
     app: [192, -500, 1216, 10],
-    stage: [672, 96, 816, 768],
+    stage: [704, 96, 784, 768],
   },
   {
     file: `island-${id}-phone`,
     ...{ w: 430, h: 554, ratio: 2.2, quality: 68 },
-    still: { view: "part", fade: [0.001, 0.001], edge: [900, -38, 1 / 240], shore: 484 },
-    app: [0, 0, 430, 10],
+    still: { view: "part" },
+    app: [0, -500, 430, 10],
     stage: [-105, 284, 640, 0],
   },
 ];

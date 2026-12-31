@@ -13,7 +13,7 @@ export interface View {
   w: number;
   h: number;
   ratio: number;
-  still: Pick<Still, "view" | "fade" | "edge" | "shore" | "high">;
+  still: Pick<Still, "view" | "fade" | "edge" | "high">;
   /** Where the app on the first screen begins, and where a study lies: left, top, width, height. */
   app: readonly [number, number, number, number];
   stage: readonly [number, number, number, number];

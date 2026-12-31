@@ -10,9 +10,6 @@ export interface Program {
 /** A part of the world: left, top, width, height. */
 export type Box = readonly [number, number, number, number];
 
-/** Between no heights at all. */
-export const NOWHERE = [1e6, -1e6] as const;
-
 /** WebGL2 with one triangle that covers the canvas, or null where that isn't there or slow. */
 export function openCanvas(canvas: HTMLCanvasElement, keep: boolean) {
   const gl = canvas.getContext("webgl2", {
@@ -56,9 +53,8 @@ export function program(gl: WebGL2RenderingContext, fragment: string): Program |
   return null;
 }
 
-/** Surveys the ground of a part of the world into the texture of this unit, or of two parts that are
-    as wide as each other, one below the other. Returns the parts it really covers, and how much of
-    the texture is the first one's. */
+/** Surveys the ground of a part of the world into the texture of this unit. Returns the part it
+    really covers. */
 export function surveyor(gl: WebGL2RenderingContext, survey: Program, unit = 0) {
   const map = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0 + unit);
@@ -72,46 +68,25 @@ export function surveyor(gl: WebGL2RenderingContext, survey: Program, unit = 0) 
     gl.texParameteri(gl.TEXTURE_2D, name, value);
   const target = gl.createFramebuffer();
   return (
-    parts: readonly Box[],
+    [x, y, width, height]: Box,
     cell: number,
-    {
-      edge = [0, 0, 0],
-      shore = 0,
-      whole = NOWHERE,
-    }: {
-      edge?: readonly [number, number, number];
-      shore?: number;
-      whole?: readonly [number, number];
-    },
-  ): { boxes: Box[]; split: number } => {
-    const w = Math.ceil((parts[0]?.[2] ?? 0) / cell);
-    const rows = parts.map(([, , , height]) => Math.ceil(height / cell));
-    const all = rows.reduce((sum, h) => sum + h, 0);
+    edge: readonly [number, number, number] = [0, 0, 0],
+  ): Box => {
+    const [w, h] = [Math.ceil(width / cell), Math.ceil(height / cell)];
+    const box: Box = [x, y, w * cell, h * cell];
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, map);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, all, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, target);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, map, 0);
+    gl.viewport(0, 0, w, h);
     gl.useProgram(survey.p);
     gl.uniform1f(survey.at("uCell"), cell);
     gl.uniform3f(survey.at("uEdge"), ...edge);
-    gl.uniform1f(survey.at("uShore"), shore);
-    gl.uniform2f(survey.at("uWhole"), ...whole);
-    let from = 0;
-    const boxes = parts.map(([x, y], i): Box => {
-      const h = rows[i] ?? 0;
-      gl.viewport(0, from, w, h);
-      // The shader counts from the bottom of the texture, not of its part of it.
-      gl.uniform4f(survey.at("uBox"), x, y - from * cell, w * cell, h * cell);
-      gl.enable(gl.SCISSOR_TEST);
-      gl.scissor(0, from, w, h);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.disable(gl.SCISSOR_TEST);
-      from += h;
-      return [x, y, w * cell, h * cell];
-    });
+    gl.uniform4f(survey.at("uBox"), ...box);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return { boxes, split: (rows[0] ?? 0) / all };
+    return box;
   };
 }
 

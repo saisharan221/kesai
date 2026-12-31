@@ -3,7 +3,7 @@
 // the screen the visitor looks at, and from there it flies on to the ones they pick.
 import { bitmap } from "../bitmap.ts";
 import { STUDIES } from "../studies.ts";
-import { animate, type Box, density, NOWHERE, openCanvas, program, surveyor } from "./gl.ts";
+import { animate, type Box, density, openCanvas, program, surveyor } from "./gl.ts";
 import { ATLAS, CLOSE, HIGH, PIECES, PLATES, place } from "./places.ts";
 import { CUT, SEEN, SURVEY } from "./shaders.ts";
 
@@ -22,7 +22,7 @@ export interface WorldOptions {
   app: HTMLElement;
   /** Where the chosen study shall lie: its middle, and about as wide. */
   stage: HTMLElement;
-  /** What is said about the studies. Above the stage it stands on the page, which is whole there. */
+  /** What is said about the studies. Above the stage it stands on the page, not on the landscape. */
   words?: HTMLElement;
   /** Which study the visitor sees first. */
   at: number;
@@ -39,14 +39,12 @@ export interface Still {
   ratio: number;
   /** The first screen, a study, or only a part of it: a phone shows no more. */
   view: "high" | "study" | "part";
-  /** Over how much of it the picture ends in the page, above and below (px). */
-  fade: readonly [number, number];
+  /** Over how much of it the picture ends in the page below (px), if not by a mask. */
+  fade?: number;
   /** Where the pictures of the screens are. */
   media: string;
   /** Where the page's own sheet ends, if not where it does on a larger screen (CUT in shaders.ts). */
   edge?: readonly [number, number, number];
-  /** Where it goes on below the landscape (px from the top). */
-  shore?: number;
   /** Another camera. */
   high?: Partial<typeof HIGH> & { x?: number; y?: number; scale?: number };
 }
@@ -63,11 +61,11 @@ const SPARE = 120;
 /** The page's own sheet: how far it reaches beside its words, how far above the app its edge turns
     left, and over how much of the page that takes. */
 const EDGE = { right: 840, low: -110, turns: 640, room: 150, ends: 560, margin: 72 };
-/** Below the studies the page goes on: how far below them its edge is, and how much around it is
-    surveyed. */
-const SHORE = { below: 48, around: 304 };
-/** Where words stand on it: it goes on behind the lower end of the app, and ends this far below them. */
-const WHOLE = { behind: 120, below: 88 };
+/** Below the studies the landscape ends in the page, over this much of it (px). */
+const ENDS = 260;
+/** Where the words are above the stage it ends behind the lower end of the app, comes back below them,
+    and ends again this far below the stage. */
+const GAP = { behind: 48, over: 200, below: 200 };
 /** Where on the first screen the camera looks: between the page's edge and the window's, and between
     the top of the page and the app. */
 const LOOKS = { across: 0.46, down: 0.445 };
@@ -98,7 +96,7 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   if (!gl) return null;
   const [land, cut, seen] = [program(gl, SURVEY), program(gl, CUT), program(gl, SEEN)];
   if (!land || !cut || !seen) return null;
-  const world = surveyor(gl, land, 0)([LAND], CELL, {});
+  const world = surveyor(gl, land, 0)(LAND, CELL);
   const surveyPage = surveyor(gl, cut, 1);
   const high = { ...HIGH, ...opt.still?.high };
 
@@ -144,10 +142,12 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
 
   // ---------- Where everything is on the page ----------
   let size = { w: 0, h: 0, dpr: 1 };
-  let page = { top: 0, height: 0 };
+  let page = { top: 0, height: 0, ends: 0 };
+  /** Between which heights of the page there is no landscape. */
+  let gap = { from: 1e6, to: -1e6 };
   let corner = { x: 0, y: 0 };
   let stage = { x: 0, y: 0, scale: 1 };
-  let cutOut: ReturnType<typeof surveyPage> = { boxes: [], split: 1 };
+  let cutOut: Box = [0, 0, 1, 1];
   let surveyed = "";
   let detail = 1;
   const measure = () => {
@@ -157,61 +157,51 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     if (p.width === 0 || p.height === 0) return;
     const h = opt.still ? p.height : Math.min(window.innerHeight + 2 * SPARE, p.height);
     size = { w: p.width, h, dpr: opt.still?.ratio ?? density(p.width, h, detail) };
-    page = { top: p.top + window.scrollY, height: p.height };
     corner = { x: a.left - p.left, y: a.top - p.top };
     stage = {
       x: s.left + s.width / 2 - p.left,
       y: s.top + s.height / 2 - p.top,
       scale: s.width / ACROSS,
     };
+    const words = opt.words?.getBoundingClientRect();
+    const above = words !== undefined && words.bottom <= s.top;
+    page = {
+      top: p.top + window.scrollY,
+      height: p.height,
+      ends: above ? s.bottom - p.top + GAP.below : p.height,
+    };
+    gap = above
+      ? { from: a.bottom - p.top - GAP.behind - GAP.over, to: words.bottom - p.top + GAP.over }
+      : { from: 1e6, to: -1e6 };
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(size.w * size.dpr);
     canvas.height = Math.round(h * size.dpr);
     const { margin } = EDGE;
-    const x = -corner.x - margin;
-    const w = p.width + 2 * margin;
-    const end = p.height - corner.y;
-    const box: Box = [x, -corner.y - margin, w, corner.y + EDGE.ends + 2 * margin];
+    const box: Box = [
+      -corner.x - margin,
+      -corner.y - margin,
+      p.width + 2 * margin,
+      corner.y + EDGE.ends + 2 * margin,
+    ];
     const edge = opt.still?.edge ?? [
       Math.min(EDGE.right, a.width - EDGE.room),
       EDGE.low,
       1 / EDGE.turns,
     ];
-    const shore = (opt.still?.shore ?? s.bottom - p.top + SHORE.below) - corner.y;
-    const words = opt.words?.getBoundingClientRect();
-    const whole =
-      words && words.bottom <= s.top
-        ? ([a.height - WHOLE.behind, words.bottom - a.top + WHOLE.below] as const)
-        : NOWHERE;
-    const from = Math.min(shore - SHORE.around, end - margin, whole[0] - SHORE.around);
-    const low: Box = [x, from, w, end + margin - from];
-    if ([...box, ...edge, ...low, ...whole].join() === surveyed) return;
-    surveyed = [...box, ...edge, ...low, ...whole].join();
-    const cell = Math.max(1, Math.sqrt((w * (box[3] + low[3])) / 2_400_000));
-    cutOut = surveyPage([box, low], cell, { edge, shore, whole });
+    if ([...box, ...edge].join() === surveyed) return;
+    surveyed = [...box, ...edge].join();
+    cutOut = surveyPage(box, Math.max(1, Math.sqrt((box[2] * box[3]) / 2_400_000)), edge);
   };
 
   const at = Object.fromEntries(
     [
-      ...[
-        "uMap",
-        "uCut",
-        "uAtlas",
-        "uScreen0",
-        "uScreen1",
-        "uScreen2",
-        "uBox",
-        "uCutBox",
-        "uCutLow",
-        "uSplit",
-        "uRes",
-      ],
+      ...["uMap", "uCut", "uAtlas", "uScreen0", "uScreen1", "uScreen2", "uBox", "uCutBox", "uRes"],
       ...["uCentre", "uCorner", "uDpr", "uFocal", "uT", "uDay", "uOpen", "uEye", "uRight", "uUp"],
       ...[
         "uAhead",
         "uFog",
         "uEnd",
-        "uTop",
+        "uGap",
         "uCutUp",
         "uPieces",
         "uPiece",
@@ -299,11 +289,8 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     set.unit("uCut", 1);
     set.unit("uAtlas", 2);
     for (let i = 0; i < STUDIES.length; i++) set.unit(`uScreen${i}`, 3 + i);
-    const none: Box = [0, 0, 1, 1];
-    gl.uniform4f(at.uBox ?? null, ...(world.boxes[0] ?? none));
-    gl.uniform4f(at.uCutBox ?? null, ...(cutOut.boxes[0] ?? none));
-    gl.uniform4f(at.uCutLow ?? null, ...(cutOut.boxes[1] ?? none));
-    set.one("uSplit", cutOut.split);
+    gl.uniform4f(at.uBox ?? null, ...world);
+    gl.uniform4f(at.uCutBox ?? null, ...cutOut);
     set.two("uRes", size.w, size.h);
     set.two("uCentre", centre.x, centre.y);
     set.two("uCorner", corner.x, corner.y - top);
@@ -317,8 +304,8 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     set.three("uUp", around(0, -lc, ls));
     set.three("uAhead", ahead);
     set.two("uFog", away * mix(1.02, 1.16, down), away * mix(1.62, 1.62, down));
-    set.two("uEnd", page.height - top, opt.still?.fade[1] ?? 1);
-    set.two("uTop", opt.still ? 0 : -1e4, opt.still?.fade[0] ?? 1);
+    set.two("uEnd", page.ends - top, opt.still ? (opt.still.fade ?? 0.001) : ENDS);
+    set.three("uGap", [gap.from - top, gap.to - top, GAP.over]);
     const cut = PIECES[cutUp.screen];
     if (cut) {
       const { pieces, out } = cut;

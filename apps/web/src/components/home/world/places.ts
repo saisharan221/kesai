@@ -86,18 +86,6 @@ export const PIECES = STUDIES.map(({ part, pieces, out, look }, i) => {
 });
 export const MOST_PIECES = Math.max(...PIECES.map((s) => s.pieces.length));
 
-/** Rocks between them: ahead, right, two radii, turn, height. */
-const ROCKS = [
-  [-430, 910, 70, 50, 0.4, 1.3],
-  [730, -680, 74, 46, -0.3, 1.26],
-  [1950, -520, 76, 50, 0.4, 1.28],
-  [3200, -810, 90, 60, 0, 1.3],
-  [1170, -1690, 120, 80, 0.3, 1.32],
-  [2470, -1820, 120, 90, -0.3, 1.32],
-  [4290, -990, 130, 90, 0.2, 1.34],
-  [1120, 2730, 110, 80, 0.2, 1.34],
-] as const;
-
 const glsl = (n: number) => (Number.isInteger(n) ? `${n}.` : n.toFixed(4));
 
 /** The same as GLSL, for shaders.ts. */
@@ -105,8 +93,3 @@ export const PLATES_GLSL = `const int PLATES = ${PLATES.length};
 const vec4 PLATE[PLATES] = vec4[PLATES](${PLATES.map(
   (p) => `vec4(${[p.x, p.y, p.w, p.h].map(glsl).join(", ")})`,
 ).join(", ")});`;
-
-export const ROCKS_GLSL = ROCKS.map(([ahead, right, a, b, turn, height]) => {
-  const { x, y } = place(ahead, right);
-  return `h += ${glsl(height)} * hill(q, ${[x, y, a, b, turn].map(glsl).join(", ")});`;
-}).join("\n  ");

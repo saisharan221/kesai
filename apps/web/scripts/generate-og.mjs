@@ -113,8 +113,6 @@ async function mainCard(browser) {
       ...{ w: 1200, h: 630, ratio: 2 },
       still: {
         view: "high",
-        fade: [0.001, 0.001],
-        shore: 9000,
         edge: [480, -20, 0.0033],
         high: { x: 884, y: 330, ahead: 1520, right: 520, tilt: 0.78, away: 2560 },
       },

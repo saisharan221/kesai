@@ -12,12 +12,24 @@
   height: 128.8vw;
   margin: 0 calc(var(--frame-x) * -1);
 }
+/* Each of them ends in the page, as softly as the landscape itself does. */
 .studied-pictures {
+  --above: 4rem;
+  --below: 5rem;
   position: absolute;
   z-index: -1;
   inset: 0;
-  /* The page goes on where a picture ends. */
-  mask-image: linear-gradient(transparent, #000 1rem calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.16) calc(var(--above) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--above) * 0.5),
+    rgb(0 0 0 / 0.84) calc(var(--above) * 0.75),
+    #000 var(--above) calc(100% - var(--below)),
+    rgb(0 0 0 / 0.84) calc(100% - var(--below) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--below) * 0.5),
+    rgb(0 0 0 / 0.16) calc(100% - var(--below) * 0.25),
+    transparent
+  );
 }
 .studied-pictures > div {
   position: absolute;
@@ -61,11 +73,15 @@
   .studied-frame {
     padding-block: 2.5rem 5.25rem;
   }
-  /* Far enough below the words for the edge the page has there (WHOLE in world.ts). */
+  /* The landscape comes back between the words and the stage (GAP in world.ts). */
   .studied-stage {
     width: 40rem;
     height: 34rem;
     margin: 10.5rem auto 0;
+  }
+  .studied-pictures {
+    --above: 7rem;
+    --below: 10rem;
   }
   .world:not([data-world="still"]) .studied-pictures {
     display: none;
@@ -91,12 +107,12 @@
 }
 @media (min-width: 64rem) {
   .studied-frame {
-    min-height: 67rem;
+    min-height: 70rem;
     grid-template-columns: 22.5rem minmax(0, 1fr);
     grid-template-rows: 1fr auto 1fr;
     column-gap: 2.5rem;
-    /* Below it the page closes again. */
-    padding-block: 0 9rem;
+    /* Below the island the landscape ends in the page (ENDS in world.ts). */
+    padding-block: 0 12rem;
   }
   .studied-head {
     grid-row: 1;
@@ -122,21 +138,21 @@
   .world[data-world="still"] .studied-list {
     margin: 2.75rem 0 0 -0.875rem;
   }
-  /* A little out of the frame: the island's shore needs room beside the words. */
+  /* A little out of the frame: the island needs room beside the words. */
   .studied-stage,
   .world[data-world="still"] .studied-stage {
     grid-row: 1 / -1;
     grid-column: 2;
     width: auto;
     height: auto;
-    margin: 5rem -5rem 5rem 5rem;
+    margin: 5rem -5rem 5rem 7rem;
   }
   /* The picture is of the whole section, from edge to edge (scripts/world-pictures.ts). */
   .studied-pictures {
-    inset: -6rem auto -11rem calc(-30rem - (100vw - min(100vw - 2 * var(--frame-x), 76rem)) / 2);
+    --above: 11rem;
+    --below: 16rem;
+    inset: -6rem auto -17rem calc(-32rem - (100vw - min(100vw - 2 * var(--frame-x), 76rem)) / 2);
     width: 100vw;
-    /* On a wide screen its upper edge is out of the frame, and with it the picture's own fade. */
-    mask-image: linear-gradient(transparent, #000 11rem calc(100% - 1.5rem), transparent);
   }
   .studied-pictures img {
     object-position: 50% 100%;

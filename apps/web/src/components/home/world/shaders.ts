@@ -4,7 +4,7 @@
 // of paper, one above the other, with cut edges, shadows and light, and the screens lying on them.
 // Places on the ground are in its own units and up is towards the camera; places on the page are in
 // its pixels, from the upper left corner of the app the first screen shows.
-import { MOST_PIECES, PLATES_GLSL, ROCKS_GLSL } from "./places.ts";
+import { MOST_PIECES, PLATES_GLSL } from "./places.ts";
 
 export const VERTEX = `#version 300 es
 in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
@@ -22,12 +22,6 @@ float fbm(vec2 p, int n){
   mat2 m = mat2(.8, .6, -.6, .8);
   for (int i = 0; i < 6; i++) { if (i >= n) break; s += a * (noise(p) - .5); p = m * p * 2.03 + 7.1; a *= .5; }
   return s;
-}
-float hill(vec2 p, float x, float y, float rx, float ry, float turn){
-  p -= vec2(x, y);
-  float s = sin(turn), k = cos(turn);
-  p = mat2(k, -s, s, k) * p / vec2(rx, ry);
-  return exp(-dot(p, p));
 }
 `;
 
@@ -50,8 +44,6 @@ uniform vec4 uBox;     // the part to survey: left, top, width, height
 uniform float uCell;   // how much of it one texel covers
 uniform vec3 uEdge;    // how far the page reaches beside its words, from where on its edge turns
                        // left, and one over how far that takes: downwards, or upwards under 0
-uniform float uShore;  // where the page goes on again, below the landscape
-uniform vec2 uWhole;   // between which heights it is whole all the way across, for words to stand on
 out vec4 o;            // height, its slope across and down, how much light there is
 
 ${NOISE}
@@ -67,7 +59,7 @@ ${light}
   o = vec4(h, vec2(dFdx(h), dFdy(h)) / uCell, light);
 }`;
 
-/** The landscape: land around every screen, as far as it takes to lie on it, and some rocks. */
+/** The landscape: land around every screen, as far as it takes to lie on it. */
 export const SURVEY = SURVEYS(
   `  vec2 q = p + vec2(fbm(p*.0052 + 3., 4), fbm(p*.0052 + 19., 4)) * 120.;
   float h = -.98;
@@ -75,11 +67,12 @@ export const SURVEY = SURVEYS(
     float d = box(q - PLATE[i].xy, PLATE[i].zw + 6., 60.);
     h = max(h, -.98 + 1.46 * exp(-max(d, 0.) / 106.) + max(-d, 0.) * .01);
   }
-  ${ROCKS_GLSL}
   float near = smoothstep(-.62, .05, h);
   h += fbm(p*.0060 + 40., 3) * .34;
   h += fbm(p*.0150 + 11., 3) * .52 * near;
   h += fbm(p*.0520 + 5., 2) * .05 * near;
+  // Chance leaves a pinhole beside two of the screens the page looks at closely: they are filled.
+  h += .06 * exp(-length(p - vec2(286., 354.)) / 16.) + .16 * exp(-length(p - vec2(785., -1820.)) / 30.);
   for (int i = 0; i < PLATES; i++) h = max(h, .12 - max(box(p - PLATE[i].xy, PLATE[i].zw, 14.) - 8., 0.) * .02);
   return h;`,
   `  for (int i = 0; i < PLATES; i++)
@@ -87,16 +80,13 @@ export const SURVEY = SURVEYS(
 );
 
 /** The page: whole on the left, where its words stand. It ends beside them, and behind the app; on a
-    phone it ends above them. On a tablet it is whole around the words of the studies too, and below
-    the studies it goes on. */
+    phone it ends above them. */
 export const CUT = SURVEYS(
   `  vec2 q = p + vec2(fbm(p*.0052 + 3., 4), fbm(p*.0052 + 19., 4)) * 150.;
   float u = clamp((q.y - uEdge.y) * uEdge.z, 0., 1.);
   float x = uEdge.x + 26. * sin(q.y * .0135 + 2.6) - 1750. * u * u * (3. - 2. * u);
   float steep = 1750. * 6. * u * (1. - u) * uEdge.z;
   float d = (x - q.x) / sqrt(1. + steep * steep);
-  d = max(d, q.y - uShore - 34. * sin(q.x * .0052 + 1.2) - 20. * sin(q.x * .0129));
-  d = max(d, min(q.y - uWhole.x, uWhole.y - q.y) + 16. * sin(q.x * .0104 + 4.1));
   float h = -.98 + (d < 0. ? .98 * exp(d / 74.) : min(.98 + d * .011, 2.6));
   float near = smoothstep(-.62, .05, h);
   h += fbm(p*.0060 + 40., 3) * .34 * smoothstep(-.96, -.7, h);
@@ -109,14 +99,13 @@ export const CUT = SURVEYS(
 export const SEEN = `#version 300 es
 precision highp float;
 uniform sampler2D uMap, uCut, uAtlas, uScreen0, uScreen1, uScreen2;
-uniform vec4 uBox, uCutBox, uCutLow;         // what the surveys cover: the land, the page, where it goes on
-uniform float uSplit;                        // how much of the page's survey is the first part
+uniform vec4 uBox, uCutBox;                  // what the surveys cover: the land, the page
 uniform vec2 uRes, uCentre, uCorner;         // the canvas; where on it the camera looks; the app's corner on it
 uniform float uDpr, uFocal, uT, uDay, uOpen;
 uniform vec3 uEye, uRight, uUp, uAhead;      // the camera, and its three directions
 uniform vec2 uFog;                           // how far out the landscape starts to be lost, and is
 uniform vec2 uEnd;                           // where on the canvas it ends in the page, and over how much
-uniform vec2 uTop;                           // the same at the upper end
+uniform vec3 uGap;                           // between which heights it is gone, and over how much it goes
 uniform int uCutUp, uPieces;                 // which screen has pieces cut out of it, and how many
 uniform vec4 uPiece[${MOST_PIECES}];                     // each one's middle, from that of the screen, and half its size
 uniform float uOn[${MOST_PIECES}];                       // how far each has come out: 0 is level with the screen
@@ -156,15 +145,11 @@ vec4 ground(vec2 p){
   return s;
 }
 vec4 page(vec2 p){
-  bool low = p.y > uCutLow.y + 4.;
-  vec4 b = low ? uCutLow : uCutBox;
-  vec2 uv = clamp((p - b.xy) / b.zw, .001, .999);
-  uv.y = low ? mix(uSplit, 1., uv.y) : uv.y * uSplit;
-  vec4 s = texture(uCut, uv);
+  vec4 s = texture(uCut, (p - uCutBox.xy) / uCutBox.zw);
   s.x += breath(p);
   return s;
 }
-bool on_page(vec2 p, vec4 b){ return all(greaterThan(p, b.xy)) && all(lessThan(p, b.xy + b.zw)); }
+bool on_page(vec2 p){ return all(greaterThan(p, uCutBox.xy)) && all(lessThan(p, uCutBox.xy + uCutBox.zw)); }
 // The page opens from the middle outward: every sheet draws back to its own edge, the upper ones first.
 float drawn(int i){
   float x = clamp((uOpen - float(i) * .034) / .72, 0., 1.);
@@ -301,7 +286,7 @@ vec3 without_pieces(int i, vec3 ray, vec2 p, vec2 across, vec2 down, vec3 tone){
 
 // The page itself, seen from straight above. Returns how much light it leaves what lies below it.
 float cut(vec2 p){
-  if (!on_page(p, uCutBox) && !on_page(p, uCutLow)) return 1.;
+  if (!on_page(p)) return 1.;
   vec4 g = page(p);
   if (g.x > drawn(SHEETS - 2) - .02) {
     for (int i = 0; i < SHEETS - 1; i++) {
@@ -343,7 +328,8 @@ void main(){
   vec3 ray = uAhead * uFocal + uRight * (s.x - uCentre.x) - uUp * (s.y - uCentre.y);
   #define AT(up) at_height(ray, up)
   vec2 here = AT(0.), across = dFdx(here), down = dFdy(here);
-  float seen = smoothstep(0., uEnd.y, uEnd.x - s.y) * smoothstep(0., uTop.y, s.y - uTop.x);
+  float seen = smoothstep(0., uEnd.y, uEnd.x - s.y);
+  seen *= max(1. - smoothstep(0., uGap.z, s.y - uGap.x), 1. - smoothstep(0., uGap.z, uGap.y - s.y));
   if (seen <= 0.) return;
 
   float shade = cut(s - uCorner);
@@ -430,4 +416,6 @@ void main(){
   c = above + through * clear * c;
   vec3 straight = c.a > 0. ? c.rgb / c.a : vec3(0.);
   o = vec4(pow(straight, vec3(1. / 2.2)), 1.) * c.a * seen;
+  // Where it is lost in the page so slowly, a little chance hides the steps between two tones.
+  o += (fract(52.983 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) - .5) / 255. * step(o.a, .999);
 }`;
