@@ -1,5 +1,5 @@
 import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/core";
-import { button, card, chip, cn, Icon } from "@cc/ui";
+import { button, card, chip, cn, Icon, iconButton } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
@@ -123,13 +123,11 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   };
   // Large libraries render in steps so the first paint stays light.
   const previewPages = useProgressive(l.slug);
-  const itemPages = useProgressive(l.slug);
   const shownPreviews = previews.slice(0, previewPages.limit);
-  const shownItems = items.slice(0, itemPages.limit);
   const meta: [string, string | null][] = [
     ["Source", l.adapterLabel],
     ["Framework", capital(l.framework)],
-    ["Licence", l.licence],
+    ["Licence", l.licenceClass === "not-stated" ? "Not stated" : l.licence],
     ["Pricing", capital(l.pricing)],
     ["Author", l.author],
     ["GitHub stars", l.stars ? compactNumber(l.stars) : null],
@@ -271,57 +269,117 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
         </section>
       )}
 
-      {items.length > 0 && (
-        <section className="mt-20" aria-labelledby="items">
-          <GroupHeading
-            id="items"
-            count={l.itemCount > items.length ? `${items.length} of ${l.itemCount}` : items.length}
-          >
-            Registry items
-          </GroupHeading>
-          <div className="overflow-x-auto rounded-card bg-surface shadow-tile">
-            <table className="w-full text-left text-sm">
-              <thead className="text-meta text-fg-subtle">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Item</th>
-                  <th className="px-5 py-3 font-medium">Type</th>
-                  <th className="px-5 py-3 font-medium max-md:hidden">Install</th>
-                  <th className="px-5 py-3 text-right font-medium">Files</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {shownItems.map((item) => (
-                  <tr key={item.id}>
-                    <td className="px-5 py-3">
-                      <span className="block font-medium text-fg">{item.title}</span>
-                      <span className="block font-mono text-meta text-fg-subtle">{item.name}</span>
-                    </td>
-                    <td className="px-5 py-3 text-fg-muted">
-                      {item.componentType && item.componentType !== "other"
-                        ? typeLabel(item.componentType)
-                        : "Other"}
-                    </td>
-                    <td className="max-w-[22rem] truncate px-5 py-3 font-mono text-meta text-fg-muted max-md:hidden">
-                      {item.installCmd ?? "None"}
-                    </td>
-                    <td className="px-5 py-3 text-right text-fg-muted tabular-nums">
-                      {item.fileCount}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ShowMore
-            shown={shownItems.length}
-            total={items.length}
-            noun="items"
-            onMore={itemPages.more}
-            onAll={itemPages.all}
-          />
-        </section>
-      )}
+      {items.length > 0 && <RegistryItems library={l} items={items} />}
     </div>
+  );
+}
+
+/** The start of an install command, up to its last word. */
+const leadOf = (command: string) => command.slice(0, command.lastIndexOf(" ") + 1);
+
+/** What the library's registry lists, each with the command that installs it. */
+function RegistryItems({
+  library: l,
+  items,
+}: {
+  library: LibraryDetail["library"];
+  items: LibraryDetail["items"];
+}) {
+  const pages = useProgressive(l.slug);
+  const shown = items.slice(0, pages.limit);
+  const { copied, copy } = useCopied();
+  // The commands of a library start the same: that is said once, above them.
+  const leads = new Set(items.flatMap((i) => (i.installCmd ? [leadOf(i.installCmd)] : [])));
+  const lead = leads.size === 1 ? [...leads].join("") : "";
+
+  const copyInstall = async (item: LibraryDetail["items"][number]) => {
+    if (!item.installCmd) return;
+    if (!(await copy(item.id, item.installCmd, "Install command copied"))) return;
+    track("copy_part", { part: item.id, placement: "library" });
+    if (POSTHOG_ENABLED) {
+      posthog.capture("component_install_copied", {
+        lib: l.slug,
+        item: item.name,
+        adapter: l.adapter,
+      });
+    }
+  };
+
+  return (
+    <section className="mt-20" aria-labelledby="items">
+      <GroupHeading
+        id="items"
+        count={
+          l.itemCount > items.length
+            ? `${items.length} of ${l.itemCount.toLocaleString("en")}`
+            : items.length
+        }
+      >
+        Registry items
+      </GroupHeading>
+      <div className="rounded-card bg-surface shadow-tile">
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="text-meta text-fg-subtle">
+            <tr className="*:py-3 *:align-baseline *:font-medium">
+              <th className="pr-4 pl-5 md:w-2/5">Item</th>
+              <th className="w-40 px-4 max-md:hidden">Type</th>
+              <th className="max-md:w-19 max-md:pr-5 max-md:text-right md:pl-4">
+                Install
+                {lead && (
+                  <span className="max-md:hidden">
+                    {" "}
+                    with <code className="ml-0.5 font-mono font-normal">{lead.trim()}</code>
+                  </span>
+                )}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {shown.map((item) => (
+              <tr key={item.id} className="align-top *:py-3.5 md:*:align-baseline">
+                <td className="pr-4 pl-5 [overflow-wrap:anywhere]">
+                  <span className="block font-medium text-fg">{item.title}</span>
+                  {/* On a wide screen it stands at the end of the command. */}
+                  <span className="block font-mono text-meta text-fg-subtle md:hidden">
+                    {item.name}
+                  </span>
+                </td>
+                <td className="px-4 text-fg-muted max-md:hidden">
+                  {item.componentType && item.componentType !== "other"
+                    ? typeLabel(item.componentType)
+                    : "Other"}
+                </td>
+                <td className="pr-2.5 md:pl-4">
+                  <div className="flex items-start justify-end gap-3">
+                    <code className="min-w-0 flex-1 font-mono text-meta text-fg-muted [overflow-wrap:anywhere] max-md:hidden">
+                      {item.installCmd?.slice(lead.length) ?? "None"}
+                    </code>
+                    {item.installCmd && (
+                      <button
+                        type="button"
+                        aria-label={`Copy the install command of ${item.title}`}
+                        data-tip="Copy install command"
+                        className={iconButton("ghost", "sm", "tip-end -my-1.5")}
+                        onClick={() => copyInstall(item)}
+                      >
+                        <Icon name={copied === item.id ? "check" : "copy"} size={14} />
+                      </button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ShowMore
+        shown={shown.length}
+        total={items.length}
+        noun="items"
+        onMore={pages.more}
+        onAll={pages.all}
+      />
+    </section>
   );
 }
 

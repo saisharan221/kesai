@@ -145,7 +145,6 @@ describe("libraryPage", () => {
     componentType: null,
     role: null,
     installCmd: null,
-    fileCount: 1,
   });
 
   it("shows the components with a preview and names the others", () => {

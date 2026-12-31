@@ -164,7 +164,6 @@ export interface LibraryItemRow {
   componentType: string | null;
   role: string | null;
   installCmd: string | null;
-  fileCount: number;
 }
 
 export interface ComparePageData {
@@ -595,7 +594,6 @@ export function getLibraryDetail(slug: string): Promise<LibraryDetail | null> {
           componentType: i.componentType,
           role: i.role,
           installCmd: i.installCmd,
-          fileCount: i.fileCount,
         })),
         compareTypes: sets
           .filter((s) => types.has(s.type))
