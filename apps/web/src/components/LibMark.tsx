@@ -30,6 +30,7 @@ export function LibMark({
       <img
         src={logo}
         alt=""
+        aria-hidden="true"
         width={size === "lg" ? 64 : 36}
         height={size === "lg" ? 64 : 36}
         loading="lazy"

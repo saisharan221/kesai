@@ -156,6 +156,9 @@ function PostCard({
           srcSet={blogImageSrcSet(post.image.url, 360)}
           sizes="16rem"
           alt=""
+          aria-hidden="true"
+          width={360}
+          height={225}
           loading="lazy"
           decoding="async"
           draggable={false}

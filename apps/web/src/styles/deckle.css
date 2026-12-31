@@ -307,6 +307,7 @@
 }
 .dk-art img {
   display: block;
+  width: auto;
   max-width: 100%;
   max-height: 11.75rem;
   box-shadow:

@@ -8,23 +8,12 @@
 import { mkdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { PIXELS } from "../src/components/home/examples/deckle/data.ts";
 
 const from = createRequire(new URL("../../../tools/sites/package.json", import.meta.url));
 const { chromium } = from("playwright") as typeof import("playwright");
 const sharp = from("sharp") as typeof import("sharp").default;
 const OUT = fileURLToPath(new URL("../public/media/home/prints/", import.meta.url));
-
-/** In the order the shader draws them; the size is the picture's, in pixels. */
-const PRINTS = [
-  { id: "first-light", w: 400, h: 560 },
-  { id: "low-tide", w: 560, h: 400 },
-  { id: "canyon", w: 360, h: 540 },
-  { id: "undergrowth", w: 400, h: 560 },
-  { id: "moonrise", w: 400, h: 400 },
-  { id: "dunes", w: 600, h: 450 },
-  { id: "swell", w: 400, h: 500 },
-  { id: "koi", w: 400, h: 400 },
-] as const;
 
 /** The colours of every print's sheets, from the uppermost down. */
 const PAPERS = [
@@ -179,7 +168,7 @@ const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"
 try {
   const page = await browser.newPage();
   page.on("console", (m) => m.type() === "error" && console.error(m.text()));
-  for (const [i, { id, w, h }] of PRINTS.entries()) {
+  for (const [i, [id, { w, h }]] of Object.entries(PIXELS).entries()) {
     const url = await page.evaluate(
       ({ shader, print, width, height }) => {
         const canvas = document.createElement("canvas");

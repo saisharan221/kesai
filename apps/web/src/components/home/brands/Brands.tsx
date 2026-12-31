@@ -129,7 +129,7 @@ export function Brands() {
 
 /** The page where it can't run: the same part, in no theme of its own. */
 const Picture = ({ of: { look } }: { of: Brand }) => (
-  <img src={`/media/home/part-${look}.webp`} alt="" />
+  <img src={`/media/home/part-${look}.webp`} alt="" aria-hidden="true" width={1498} height={699} />
 );
 
 /** The two tears beside the sheet under the pointer give way to it. */

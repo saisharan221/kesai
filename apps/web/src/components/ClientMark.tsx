@@ -36,6 +36,7 @@ export function ClientMark({
       <img
         src={src}
         alt=""
+        aria-hidden="true"
         width={size}
         height={size}
         loading="lazy"

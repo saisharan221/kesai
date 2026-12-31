@@ -15,6 +15,18 @@ export const PRINTS = {
 } as const;
 export type PrintId = keyof typeof PRINTS;
 
+/** The size of each one's file, in pixels, in the order the script draws them. */
+export const PIXELS: Record<PrintId, { w: number; h: number }> = {
+  "first-light": { w: 400, h: 560 },
+  "low-tide": { w: 560, h: 400 },
+  canyon: { w: 360, h: 540 },
+  undergrowth: { w: 400, h: 560 },
+  moonrise: { w: 400, h: 400 },
+  dunes: { w: 600, h: 450 },
+  swell: { w: 400, h: 500 },
+  koi: { w: 400, h: 400 },
+};
+
 /** What each size costs, in euros. The sizes are in cm, across by up. */
 const PRICES = {
   "50 × 70": 48,

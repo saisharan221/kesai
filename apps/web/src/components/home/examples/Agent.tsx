@@ -35,6 +35,7 @@ export function Agent({
                 key={s.id}
                 src={`/media/home/logo-${s.id}.webp`}
                 alt=""
+                aria-hidden="true"
                 width={22}
                 height={22}
                 data-capture={s.capture}

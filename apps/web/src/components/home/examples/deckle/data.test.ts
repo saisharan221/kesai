@@ -7,6 +7,7 @@ import {
   euros,
   measure,
   ORDERS,
+  PIXELS,
   PLACED,
   PRINTED,
   SHEET,
@@ -16,6 +17,16 @@ import {
 } from "./data.ts";
 
 const boxes = PLACED.map((p) => ({ ...p, ...measure(p.size) }));
+
+test("the pictures are as large as the page says", async () => {
+  for (const [id, { w, h }] of Object.entries(PIXELS)) {
+    const file = new URL(`../../../../../public/media/home/prints/${id}.webp`, import.meta.url);
+    // A lossy WebP has its width and height at byte 26, in 14 bits each.
+    const head = new DataView(await Bun.file(file).arrayBuffer());
+    const size = [head.getUint16(26, true) & 0x3fff, head.getUint16(28, true) & 0x3fff];
+    expect(size, id).toEqual([w, h]);
+  }
+});
 
 test("every print lies on the sheet, with white paper around it", () => {
   for (const [i, a] of boxes.entries()) {

@@ -56,10 +56,18 @@ function Opening() {
     <div className="world-picture" aria-hidden="true">
       {(["dark", "light"] as const).map((theme) => (
         <picture key={theme} className={`only-${theme}`}>
-          <source media="(min-width: 48rem)" srcSet={`/media/home/opening-${theme}.webp`} />
+          <source
+            media="(min-width: 48rem)"
+            srcSet={`/media/home/opening-${theme}.webp`}
+            width={2400}
+            height={2110}
+          />
           <img
             src={`/media/home/opening-${theme}-phone.webp`}
             alt=""
+            aria-hidden="true"
+            width={1440}
+            height={600}
             loading="lazy"
             decoding="async"
             draggable={false}

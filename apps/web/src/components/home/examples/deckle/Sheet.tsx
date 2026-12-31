@@ -3,6 +3,7 @@
 import { type CSSProperties, type MouseEvent, useEffect } from "react";
 import { reduceMotion } from "../../../../lib/motion.ts";
 import { done, measure, PLACED, PRINTS, SHEET } from "./data.ts";
+import { Print } from "./Print.tsx";
 
 /** The bar glides on by this much (cm) in this time (ms, as in deckle.css), without a stop between. */
 const STEP = { cm: 3, ms: 1500 };
@@ -92,13 +93,11 @@ export function Sheet({
             <div className="dk-ink">
               <div>
                 {places.map((p) => (
-                  <img
+                  <Print
                     key={p.id}
-                    loading="lazy"
-                    src={`/media/home/prints/${p.print}.webp`}
-                    alt=""
+                    of={p.print}
                     style={p.style}
-                    data-up={p.order === chosen || undefined}
+                    up={p.order === chosen}
                     draggable={false}
                   />
                 ))}

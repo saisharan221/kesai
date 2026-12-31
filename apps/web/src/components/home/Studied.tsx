@@ -55,6 +55,7 @@ export function Studied() {
                 <img
                   src={`/media/home/logo-${s.id}.webp`}
                   alt=""
+                  aria-hidden="true"
                   width={40}
                   height={40}
                   loading="lazy"
@@ -80,10 +81,15 @@ function Pictures({ at, all }: { at: number; all: boolean }) {
               <source
                 media="(min-width: 30rem)"
                 srcSet={`/media/home/island-${s.id}-${theme}.webp`}
+                width={1920}
+                height={1363}
               />
               <img
                 src={`/media/home/island-${s.id}-${theme}-phone.webp`}
                 alt=""
+                aria-hidden="true"
+                width={946}
+                height={1219}
                 loading="lazy"
                 decoding="async"
                 draggable={false}

@@ -99,7 +99,13 @@ export function Receipt() {
             onClick={() => print(n)}
           >
             <span>
-              <img src={`/media/home/logo-${p.id}.webp`} alt="" width={30} height={30} />
+              <img
+                src={`/media/home/logo-${p.id}.webp`}
+                alt=""
+                aria-hidden="true"
+                width={30}
+                height={30}
+              />
             </span>
           </button>
         ))}
@@ -111,6 +117,7 @@ export function Receipt() {
           className="printer-still"
           src={pictureOf(papers.id)}
           alt=""
+          aria-hidden="true"
           width={RECEIPT_W}
           height={papers.h}
           loading="lazy"

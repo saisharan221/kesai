@@ -1,6 +1,7 @@
 // What to pack next: an order's prints lead, its number and its buyer stay small.
 import type { CSSProperties } from "react";
 import { contents, ORDERS, type State, stateOf } from "./data.ts";
+import { Print } from "./Print.tsx";
 
 const SAYS: Record<State, string> = {
   packed: "Packed",
@@ -41,13 +42,7 @@ export function Orders({
               data-chosen={order.id === chosen || undefined}
               style={{ "--i": i } as CSSProperties}
             >
-              <img
-                loading="lazy"
-                src={`/media/home/prints/${items[0]?.print}.webp`}
-                alt=""
-                width={36}
-                height={36}
-              />
+              {items[0] && <Print of={items[0].print} />}
               <div className="dk-order-name">
                 <button
                   type="button"

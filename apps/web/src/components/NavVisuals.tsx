@@ -14,6 +14,7 @@ function LibMark({ logo, size = 16 }: { logo: string; size?: number }) {
     <img
       src={`/media/libraries/${logo}.webp`}
       alt=""
+      aria-hidden="true"
       width={size}
       height={size}
       decoding="async"

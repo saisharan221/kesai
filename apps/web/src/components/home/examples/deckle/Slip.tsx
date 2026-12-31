@@ -2,6 +2,7 @@
 // foot, which is printed once the order is packed.
 import { Icon } from "@cc/ui";
 import { box, contents, euros, type Order, type State } from "./data.ts";
+import { Print } from "./Print.tsx";
 
 /** The bars of its label, from its number: the same for the same order. */
 const bars = (id: string) =>
@@ -16,7 +17,7 @@ export function Slip({ order, state, onPack }: { order: Order; state: State; onP
     <section aria-label="Packing slip" className="dk-part dk-slip ex-part" data-lands={2}>
       <div className="dk-art" key={order.id} data-pile={pile.length}>
         {pile.map((p) => (
-          <img key={p.x} loading="lazy" src={`/media/home/prints/${p.print}.webp`} alt="" />
+          <Print key={p.x} of={p.print} />
         ))}
       </div>
       <div className="dk-about">

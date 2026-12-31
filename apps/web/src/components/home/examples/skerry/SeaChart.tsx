@@ -32,10 +32,18 @@ export function SeaChart({
     <div className="sk-sea" aria-hidden="true">
       {(["dark", "light"] as const).map((theme) => (
         <picture key={theme} className={`only-${theme}`}>
-          <source media={WHOLE} srcSet={`/media/home/sea-${theme}.webp`} />
+          <source
+            media={WHOLE}
+            srcSet={`/media/home/sea-${theme}.webp`}
+            width={2400}
+            height={1440}
+          />
           <img
             src={`/media/home/sea-${theme}-phone.webp`}
             alt=""
+            aria-hidden="true"
+            width={1008}
+            height={1134}
             loading="lazy"
             decoding="async"
             draggable={false}
