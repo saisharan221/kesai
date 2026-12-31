@@ -4,6 +4,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { useCopied } from "../../components/mcp-ui.ts";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
@@ -201,6 +202,7 @@ function ComponentTypePage() {
         )}
       </div>
 
+      <h2 className="sr-only">Live previews</h2>
       <div className="frame mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {shown.slice(0, pages.limit).map((e, i) => (
           <div key={e.id} className="lazy-cell [contain-intrinsic-size:auto_280px]">
@@ -224,32 +226,32 @@ function ComponentTypePage() {
         </p>
       )}
 
-      <section className="frame mt-28 max-w-3xl text-sm leading-relaxed text-fg-muted">
-        <h2 className="mb-3 text-lg font-semibold tracking-[-0.02em] text-fg">
-          About {label.toLowerCase()} components
-        </h2>
-        <p>
-          {plural(page.previewCount, `${label.toLowerCase()} component`)} from{" "}
-          {plural(page.libraryCount, "library", "libraries")}, each rendered from its own source in
-          its default styling.
-          {primitives.length
-            ? ` ${primitives.map((p) => `${p.count} build on ${p.name}`).join(", ")}.`
-            : ""}{" "}
-          {page.compareCount > 0 && (
-            <>
-              See them{" "}
-              <Link
-                to="/compare/$type"
-                params={{ type: page.type }}
-                className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
-              >
-                side by side on the compare page
-              </Link>
-              .
-            </>
-          )}
-        </p>
-        {type === "badge" && <BadgeSelectionGuide />}
+      <section className="frame mt-24" aria-labelledby="about">
+        <GroupHeading id="about">About {label.toLowerCase()} components</GroupHeading>
+        <div className="max-w-2xl text-ui leading-relaxed text-fg-muted">
+          <p>
+            {plural(page.previewCount, `${label.toLowerCase()} component`)} from{" "}
+            {plural(page.libraryCount, "library", "libraries")}, each rendered from its own source
+            in its default styling.
+            {primitives.length
+              ? ` ${primitives.map((p) => `${p.count} build on ${p.name}`).join(", ")}.`
+              : ""}{" "}
+            {page.compareCount > 0 && (
+              <>
+                See them{" "}
+                <Link
+                  to="/compare/$type"
+                  params={{ type: page.type }}
+                  className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                >
+                  side by side on the compare page
+                </Link>
+                .
+              </>
+            )}
+          </p>
+          {type === "badge" && <BadgeSelectionGuide />}
+        </div>
       </section>
     </>
   );
