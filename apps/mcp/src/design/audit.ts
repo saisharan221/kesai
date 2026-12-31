@@ -1119,11 +1119,13 @@ const SOURCE = String.raw`(() => {
   // Headings: level skips, rhythm, stragglers; polish details -------------------------------------
   let skipped = 0, rhythm = 0, stragglers = 0, prevLevel = 0;
   const headEx = [];
-  for (const h of visible.filter((el) => /^H[1-6]$/.test(el.tagName))) {
+  // The levels are for who listens to the page: a heading hidden from sight alone is one of them.
+  const heard = (el) => rects.has(el) || (unseen.has(el) && !el.closest("[aria-hidden=true]"));
+  for (const h of all.slice(0, MAX).filter((el) => /^H[1-6]$/.test(el.tagName) && heard(el))) {
     const lvl = Number(h.tagName[1]);
     if (prevLevel && lvl > prevLevel + 1) { skipped++; ex2(headEx, at(h) + " skipped H" + prevLevel + "→H" + lvl); }
     prevLevel = lvl;
-    if (lvl <= 3) {
+    if (lvl <= 3 && rects.has(h)) {
       const prevEl = h.previousElementSibling, nextEl = h.nextElementSibling, hr = rects.get(h);
       if (prevEl && nextEl && rects.has(prevEl) && rects.has(nextEl)) {
         const above = hr.top - rects.get(prevEl).bottom, below = rects.get(nextEl).top - hr.bottom;

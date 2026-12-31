@@ -628,6 +628,14 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     });
   });
 
+  test("a heading hidden from sight alone is a level in the outline, one hidden from everybody isn't", () => {
+    // Real Chromium: h1, an sr-only h2 and two h3 cards; then h2, an aria-hidden sr-only h3 and an h4.
+    const { headings } = JSON.parse(audit("heading-levels", "desktop"));
+    expect(headings.skipped).toBe(1);
+    expect(headings.examples).toHaveLength(1);
+    expect(headings.examples[0]).toEndWith("skipped H2→H4");
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
