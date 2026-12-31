@@ -169,6 +169,7 @@ function SectionPage() {
           alt={`${s.name}, as shipped on ${s.site.name}`}
           width={s.imageWidth}
           height={s.imageHeight}
+          fetchPriority="high"
           decoding="async"
           className="mt-8 h-auto w-full rounded-card bg-stage shadow-tile"
         />

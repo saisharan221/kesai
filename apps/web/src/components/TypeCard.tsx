@@ -3,9 +3,11 @@
 import { midSentence } from "@cc/core";
 import { cn } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import type { Collage } from "../lib/catalog.server.ts";
 import { onPlainPage, picturePlacement, whiten } from "../lib/collage.ts";
 import { PreviewPicture } from "./PreviewPicture.tsx";
+import { ThemedPicture } from "./ThemedPicture.tsx";
 
 export interface TypeCardProps {
   type: string;
@@ -15,7 +17,8 @@ export interface TypeCardProps {
   collage: Collage;
   /** Where the card leads: the type's compare page (default) or its components page. */
   to?: "compare" | "components";
-  eager?: boolean;
+  /** Its pictures are among the ones the page opens on. */
+  opening?: boolean;
 }
 
 const GRID: Record<Collage["layout"], string> = {
@@ -32,7 +35,7 @@ export function TypeCard({
   fact,
   collage: { layout, tiles, closeUp },
   to = "compare",
-  eager = false,
+  opening = false,
 }: TypeCardProps) {
   const [first] = tiles;
   return (
@@ -48,13 +51,13 @@ export function TypeCard({
             {label}
           </span>
         ) : layout === "single" ? (
-          <Crop tile={first} label={label} eager={eager} />
+          <Crop tile={first} label={label} opening={opening} />
         ) : layout === "whole" ? (
           <PreviewPicture
             picture={{ ...first.picture, size: null }}
             alt={`${first.library} ${midSentence(label)}`}
             closeUp={closeUp}
-            eager={eager}
+            opening={opening}
             className="size-full"
           />
         ) : (
@@ -65,7 +68,7 @@ export function TypeCard({
                 picture={t.picture}
                 alt={`${t.library} ${midSentence(label)}`}
                 zoom={1}
-                eager={eager}
+                opening={opening}
               />
             ))}
           </div>
@@ -83,31 +86,30 @@ export function TypeCard({
 function Crop({
   tile,
   label,
-  eager,
+  opening,
 }: {
   tile: Collage["tiles"][number];
   label: string;
-  eager: boolean;
+  opening: boolean;
 }) {
   const { light, dark, size, tone } = tile.picture;
   const at = size ? picturePlacement(size, 28) : null;
-  const filter = onPlainPage(tone) ? whiten(tone) : undefined;
-  return ([light, dark] as const).map((src, i) => (
-    <img
-      key={src}
-      src={src}
+  const plain = onPlainPage(tone);
+  return (
+    <ThemedPicture
+      light={light}
+      dark={dark}
+      opening={opening}
       alt={`${tile.library} ${midSentence(label)}`}
-      loading="lazy"
-      fetchPriority={eager ? "high" : "auto"}
       decoding="async"
       width={1280}
       height={800}
       draggable={false}
       className={cn(
-        "absolute h-auto max-w-none text-transparent select-none",
-        i === 0 ? "dark:hidden" : "hidden mix-blend-lighten dark:block",
+        "absolute h-auto max-w-none text-transparent select-none dark:mix-blend-lighten",
+        plain && "[filter:var(--whiten)] dark:[filter:none]",
       )}
-      style={{ ...at, ...(i === 0 && { filter }) }}
+      style={{ ...at, ...(plain && { "--whiten": whiten(tone) }) } as CSSProperties}
     />
-  ));
+  );
 }

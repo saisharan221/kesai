@@ -23,17 +23,15 @@ describe("preview theme", () => {
   });
 
   test("sends both captures while the theme is unknown, and one once it is", () => {
-    expect(stagePictures({ thumbs }, "desktop", undefined).map((p) => p.src)).toEqual([
-      "l.webp",
-      "d.webp",
-    ]);
-    expect(stagePictures({ thumbs }, "desktop", "dark")).toEqual([
-      { src: "d.webp", className: "" },
-    ]);
-    expect(stagePictures({ thumbs }, "phone", undefined).map((p) => p.src)).toEqual(["p.webp"]);
+    expect(stagePictures({ thumbs }, "desktop", undefined)).toEqual({
+      light: "l.webp",
+      dark: "d.webp",
+    });
+    expect(stagePictures({ thumbs }, "desktop", "dark")).toEqual({ light: "d.webp", dark: null });
+    expect(stagePictures({ thumbs }, "phone", undefined)).toEqual({ light: "p.webp", dark: null });
     expect(
       stagePictures({ thumbs: { light: "", dark: "", phone: "" } }, "desktop", "light"),
-    ).toEqual([]);
+    ).toBeNull();
   });
 
   test("paints the stage in the preview's own colour", () => {

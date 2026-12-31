@@ -9,6 +9,7 @@ import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
 import { track } from "../../lib/track.ts";
 import { useCopied } from "../mcp-ui.ts";
 import { Tabs } from "../Tabs.tsx";
+import { screen, ThemedPicture } from "../ThemedPicture.tsx";
 import { useScene, useStartNearby, useTried } from "../useScene.ts";
 
 /** The width the app is laid out at, and the stage width from which it is large enough to use. */
@@ -98,19 +99,14 @@ function App({ result }: { result: SkillResult }) {
   }, [loads]);
   return (
     <div ref={box} className="skill-app">
-      {(["dark", "light"] as const).map((theme) => (
-        <picture key={theme} className={theme === "dark" ? "only-dark" : "only-light"}>
-          <source media="(max-width: 39.99rem)" srcSet={`${result.picture}-${theme}-phone.webp`} />
-          <img
-            src={`${result.picture}-${theme}.webp`}
-            alt={result.alt}
-            width={APP_WIDTH}
-            height={979}
-            decoding="async"
-            loading="lazy"
-          />
-        </picture>
-      ))}
+      <ThemedPicture
+        {...screen(result.picture)}
+        opening={result === FIRST}
+        alt={result.alt}
+        width={APP_WIDTH}
+        height={979}
+        decoding="async"
+      />
       {scene.src && (
         <iframe
           ref={scene.frame}

@@ -30,6 +30,7 @@ import { copyText, toast } from "../lib/store.ts";
 import { track } from "../lib/track.ts";
 import { creditOf, LiveCue, loadSourceFiles, previewSrc, useStalled } from "./CompareGrid.tsx";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
+import { ThemedPicture } from "./ThemedPicture.tsx";
 import { useSystemTheme } from "./useSystemTheme.ts";
 
 type Tab = "preview" | "code";
@@ -287,25 +288,21 @@ export function ComponentView({
           )}
           style={{ ...tone.style, ...stage }}
         >
-          {pictures.map((p) => (
-            <img
-              key={p.src}
-              src={p.src}
+          {pictures && (
+            <ThemedPicture
+              {...pictures}
+              opening
               alt={`${e.library} ${e.title}`}
-              // Lazy, so the hidden theme's picture is never downloaded; first in line all the same.
-              loading="lazy"
-              fetchPriority="high"
               decoding="async"
               // Desktop captures; the ratio holds their place before they load.
               {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
               className={cn(
                 "stage-picture pointer-events-none absolute max-w-none text-transparent transition-opacity duration-300",
                 ready ? "opacity-0" : "opacity-100",
-                p.className,
               )}
             />
-          ))}
-          {!src && !pictures.length && (
+          )}
+          {!src && !pictures && (
             <p className="absolute inset-0 flex items-center justify-center text-sm text-fg-subtle">
               No live preview for this component yet.
             </p>

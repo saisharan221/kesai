@@ -7,7 +7,7 @@ import { createFileRoute, Link, type SearchSchemaInput, useNavigate } from "@tan
 import { MEASURED, TELLS_PATH, tellAnchor } from "../components/tells/groups.ts";
 import { type Measure, TellsCatalogue } from "../components/tells/TellsCatalogue.tsx";
 import { OG_IMAGES } from "../lib/og-images.ts";
-import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
+import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo, webPageJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
 interface TellsSearch {
@@ -39,6 +39,12 @@ export const Route = createFileRoute("/design_/tells")({
     }),
     scripts: [
       jsonLdScript([
+        webPageJsonLd(site.SITE_URL, {
+          type: "TechArticle",
+          name: TITLE,
+          path: TELLS_PATH,
+          description: DESCRIPTION,
+        }),
         breadcrumbJsonLd(site.SITE_URL, [
           { name: "How it works", path: "/design" },
           { name: "AI slop signs", path: TELLS_PATH },

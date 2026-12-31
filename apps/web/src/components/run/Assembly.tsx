@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { RUN, RUN_PARTS } from "../../content/run.ts";
 import { DEMO_SANDBOX } from "../../lib/kit-demo.ts";
 import { reduceMotion } from "../../lib/motion.ts";
+import { screen, ThemedPicture } from "../ThemedPicture.tsx";
 import { useOnceSeen } from "../useOnceSeen.ts";
 import { useScene, useStartNearby, useTried } from "../useScene.ts";
 
@@ -79,22 +80,14 @@ export function Assembly() {
         data-live={live || undefined}
       >
         <div className="run-app">
-          {(["dark", "light"] as const).map((theme) => (
-            <picture key={theme} className={theme === "dark" ? "only-dark" : "only-light"}>
-              <source
-                media="(max-width: 39.99rem)"
-                srcSet={`/media/run/built-${theme}-phone.webp`}
-              />
-              <img
-                src={`/media/run/built-${theme}.webp`}
-                alt="Kelpline's dashboard: five numbers with their change, a bar chart of the last 30 days, top pages and a map of visitors by country"
-                width={1280}
-                height={979}
-                decoding="async"
-                loading="lazy"
-              />
-            </picture>
-          ))}
+          <ThemedPicture
+            {...screen("/media/run/built")}
+            opening
+            alt="Kelpline's dashboard: five numbers with their change, a bar chart of the last 30 days, top pages and a map of visitors by country"
+            width={1280}
+            height={979}
+            decoding="async"
+          />
         </div>
         <div aria-hidden="true">
           {RUN_PARTS.map(({ id }) => (

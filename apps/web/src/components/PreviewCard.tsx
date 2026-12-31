@@ -14,11 +14,11 @@ import { PreviewPicture } from "./PreviewPicture.tsx";
 export function PreviewCard({
   entry: e,
   showLibrary = true,
-  eager = false,
+  opening = false,
 }: {
   entry: CompareEntry;
   showLibrary?: boolean;
-  eager?: boolean;
+  opening?: boolean;
 }) {
   const { copied, copy } = useCopied();
 
@@ -53,7 +53,7 @@ export function PreviewCard({
             <PreviewPicture
               picture={picture}
               alt={`${e.library} ${e.title}`}
-              eager={eager}
+              opening={opening}
               className="size-full"
             />
           ) : (

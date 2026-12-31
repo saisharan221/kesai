@@ -162,7 +162,7 @@ function FrontGroup({ group, eager }: { group: SectionGroup; eager: boolean }) {
             key={s.slug}
             className={cn("min-w-0", i > 1 && "max-sm:hidden", i > 2 && "lg:hidden")}
           >
-            <SectionCard section={s} eager={eager} />
+            <SectionCard section={s} eager={eager} opening={eager && i === 0} />
           </li>
         ))}
       </ul>
@@ -178,7 +178,7 @@ function AllOfAKind({ group }: { group: SectionGroup }) {
       <ul className={cn(GRID, "mt-8")}>
         {shown.map((s, i) => (
           <li key={s.slug} className="min-w-0">
-            <SectionCard section={s} eager={i < 3} />
+            <SectionCard section={s} eager={i < 3} opening={i === 0} />
           </li>
         ))}
       </ul>

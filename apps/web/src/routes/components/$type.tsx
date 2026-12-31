@@ -206,7 +206,7 @@ function ComponentTypePage() {
       <div className="frame mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {shown.slice(0, pages.limit).map((e, i) => (
           <div key={e.id} className="lazy-cell [contain-intrinsic-size:auto_280px]">
-            <PreviewCard entry={e} eager={i < 8} />
+            <PreviewCard entry={e} opening={i === 0} />
           </div>
         ))}
       </div>

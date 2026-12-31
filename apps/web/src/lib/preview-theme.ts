@@ -24,22 +24,16 @@ export function liveMode(
   return followsSystemTheme(entry.lib) ? system : (heldMode(entry, picked) ?? page);
 }
 
-/** The captures to put on a stage, each with the class that shows it in its theme. */
+/** The captures to put on a stage: one for each theme, or one that stands in for both. */
 export function stagePictures(
   { thumbs }: Pick<CompareEntry, "thumbs">,
   view: CompareView,
   held: PreviewMode | undefined,
-): { src: string; className: string }[] {
-  const pictures =
-    view === "phone"
-      ? [{ src: thumbs.phone, className: "" }]
-      : held
-        ? [{ src: thumbs[held], className: "" }]
-        : [
-            { src: thumbs.light, className: "dark:hidden" },
-            { src: thumbs.dark, className: "hidden dark:block" },
-          ];
-  return pictures.filter((p) => p.src);
+): { light: string; dark: string | null } | null {
+  const only = view === "phone" ? thumbs.phone : held && thumbs[held];
+  if (only !== undefined) return only ? { light: only, dark: null } : null;
+  const light = thumbs.light || thumbs.dark;
+  return light ? { light, dark: thumbs.light ? thumbs.dark || null : null } : null;
 }
 
 /** The preview's own page colour behind it, so the capture and the frame blend into the stage. */

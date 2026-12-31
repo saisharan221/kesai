@@ -8,9 +8,12 @@ import { Unbroken } from "../Unbroken.tsx";
 export function SectionCard({
   section,
   eager = false,
+  opening = false,
 }: {
   section: SectionCardData;
   eager?: boolean;
+  /** The picture its page opens on. */
+  opening?: boolean;
 }) {
   return (
     <Link
@@ -25,6 +28,7 @@ export function SectionCard({
           width={800}
           height={500}
           loading={eager ? "eager" : "lazy"}
+          fetchPriority={opening ? "high" : undefined}
           decoding="async"
           draggable={false}
           className="aspect-[16/10] w-full rounded-card bg-stage object-cover object-top"

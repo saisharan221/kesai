@@ -5,10 +5,11 @@ type SiteTheme = "dark" | "light";
 
 /**
  * Applies the theme before first paint (rendered as an inline <head> script): the stored choice,
- * else the system's on a first visit (light when the OS asks for light; dark otherwise).
+ * else the system's on a first visit (light when the OS asks for light; dark otherwise). It also
+ * keeps `data-own-theme` on the page while that isn't the system's theme, for `ThemedPicture`.
  */
 export const THEME_BOOT_SCRIPT =
-  '(function(){var t=null;try{t=localStorage.getItem("cc:theme")}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light"})()';
+  '(function(){var d=document.documentElement.dataset,m=matchMedia("(prefers-color-scheme: light)"),t=null;try{t=localStorage.getItem("cc:theme")}catch(e){}if(t==="light"||(t!=="dark"&&m.matches))d.theme="light";function own(){if((d.theme==="light")!==m.matches)d.ownTheme="";else delete d.ownTheme}own();m.addEventListener("change",own);addEventListener("cc:theme",own)})()';
 
 /** Dark is the default; the choice is stored and re-applied before paint on the next visit. */
 export function ThemeToggle() {
