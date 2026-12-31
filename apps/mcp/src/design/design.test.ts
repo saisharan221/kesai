@@ -592,6 +592,22 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     ]);
   });
 
+  test("names, rows and empty states are read the way somebody using the page meets them", () => {
+    // Real Chromium. Buttons: one named by a heading, one by its picture's alt, one by its svg's
+    // title, one by nothing, a chip with a count, and two below the fold in a section with
+    // content-visibility: auto, whose text the browser hands out only once it has painted it. Links:
+    // a card, and a sentence on two lines.
+    const { buttons, read } = JSON.parse(audit("list-names", "desktop"));
+    expect(buttons.unnamed).toBe(1);
+    expect(buttons.long).toEqual(["Click here to get started with importing your contacts"]);
+    // Counts in a sidebar, keys in a menu and a button at the end of its line aren't values; the
+    // two facts are, far from their labels.
+    expect(read.labelGap).toMatchObject({ rows: 2, wide: 2 });
+    expect(read.labelGap.examples.join(" ")).toMatch(/after "Licence".*after "Author"/);
+    // Faint rows behind an empty state show what will be there. A member in the list is one.
+    expect(read.emptyClaims).toEqual({ n: 1, examples: ['p "No members yet." beside 1 items'] });
+  });
+
   test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
     // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
     // 247px of text, and a right-edge tooltip that pushes the page 60px wide.

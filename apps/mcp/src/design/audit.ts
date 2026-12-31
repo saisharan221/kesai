@@ -17,6 +17,15 @@ const SOURCE = String.raw`(() => {
   }
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
+  // What the browser skips until it nears the screen (content-visibility: auto) has no innerText, so
+  // the page is measured as it is for somebody who has scrolled through it.
+  const SHOW = "data-kesai-show", showAll = document.createElement("style");
+  const skippedEls = Array.from(document.querySelectorAll("body *")).slice(0, 8000).filter((el) => getComputedStyle(el).contentVisibility === "auto");
+  if (skippedEls.length) {
+    showAll.textContent = "[" + SHOW + "]{content-visibility:visible!important}";
+    (document.head || root).appendChild(showAll);
+    for (const el of skippedEls) el.setAttribute(SHOW, "");
+  }
   const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
   const scopeEl = (scopeSel && document.querySelector(scopeSel)) || document.body;
   const MAX_EX = Math.min(20, Math.max(3, Number(globalThis.__kesaiAuditMaxExamples) || 8));
@@ -482,13 +491,20 @@ const SOURCE = String.raw`(() => {
     return !!(rgba(s.backgroundColor) || px(s.borderTopWidth) >= 1) && px(s.paddingLeft) >= 8 && s.display !== "inline";
   });
   let maxWords = 0, unnamed = 0, pairs = 0; const long = [];
-  const label = (b) => clip(b.getAttribute("aria-label") || b.innerText || b.value || b.title, 60);
+  // The name a screen reader says: another element's text, its own, or that of a picture in it.
+  const named = (b) => (b.getAttribute("aria-labelledby") || "").split(/\s+/).map((id) => { const n = id && document.getElementById(id); return n ? n.textContent : ""; }).join(" ").trim();
+  const pictured = (b) => Array.from(b.querySelectorAll("img[alt],[role=img][aria-label],svg > title")).map((k) => k.getAttribute("alt") || k.getAttribute("aria-label") || k.textContent).join(" ").trim();
+  const label = (b) => clip(named(b) || b.getAttribute("aria-label") || b.innerText || b.value || pictured(b) || b.title, 60);
+  // A card that is one control (a link to a page, a plan to pick) holds lines of text, not a label.
+  const isCard = (b) => rects.get(b).height >= 64 && new Set(Array.from(b.querySelectorAll("*")).filter((k) => rects.has(k) && directText(k)).map((k) => Math.round(rects.get(k).top))).size > 1;
   for (const b of btns) {
-    // Key hints (⌘ K) aren't words of the label.
-    let shown = b.innerText || b.value || "";
-    for (const k of b.querySelectorAll("kbd")) shown = shown.replace(k.innerText, " ");
-    const l = label(b), vis = clip(shown, 80);
+    const l = label(b);
     if (!l) { unnamed++; continue; }
+    if (isCard(b)) continue;
+    // Key hints (⌘ K) and the count on a chip aren't words of the label.
+    let shown = b.innerText || b.value || "";
+    for (const k of b.querySelectorAll("*")) if (k.tagName === "KBD" || /^\d[\d,.]*[kKmM+]?$/.test(directText(k))) shown = shown.replace(k.innerText, " ");
+    const vis = clip(shown, 80);
     const n = vis ? vis.split(" ").length : 0;
     maxWords = Math.max(maxWords, n);
     if (n > 4 || /[.!]$/.test(vis)) { if (long.length < 4) long.push(l); }
@@ -1148,7 +1164,7 @@ const SOURCE = String.raw`(() => {
     if (t.length >= 24 && words(t).length >= 4 && !COMPARE.test(t) && !el.closest("nav,header,footer,table,[role=grid],[role=navigation],button,a,option,select,code,pre,[aria-hidden=true]")) { const k = t.toLowerCase(), prev = reps.get(k); if (!prev) reps.set(k, [el]); else if (!prev.some((q) => q.contains(el) || el.contains(q))) prev.push(el); }
     if (t.length <= 80 && EMPTY.test(t)) {
       const box = el.closest("section,article,[role=region],[role=tabpanel],dialog,aside") || (el.parentElement && el.parentElement.parentElement);
-      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && clip(q.innerText, 4)).length : 0;
+      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && !q.closest("[aria-hidden=true]") && clip(q.innerText, 4)).length : 0;
       if (rows) { emptyLies++; ex(emptyEx, desc(el) + " beside " + rows + " items"); }
     }
     if (/blur\(/.test(st(el).filter) && st(el).backgroundImage !== "none" && rects.get(el).width >= 80) { blurFill++; ex(mediaEx, "blurred backdrop " + desc(el)); }
@@ -1178,12 +1194,14 @@ const SOURCE = String.raw`(() => {
   });
   for (const [k, els] of repeated) ex(repEx, els.length + "x " + JSON.stringify(k.slice(0, 50)));
   // Label columns: rows of label + value whose columns line up (2+ rows), with a wide gap between.
+  // The entries of a menu, with their counts or keys at the far edge, are none.
+  const MENU = "nav,[role=navigation],[role=menu],[role=listbox]", CTRL = "input,select,textarea,button,[role=button],[role=switch],kbd";
   const gapCands = [], gapCols = new Map();
   for (const row of visible) {
     const kids = Array.from(row.children).filter((c) => rects.has(c));
     if (kids.length !== 2 || !(row.tagName === "TR" || /flex|grid/.test(st(row).display))) continue;
     const a = kids[0], b = kids[1], ra = rects.get(a), rb = rects.get(b), lt = clip(a.innerText, 40);
-    if (!lt || lt.length > 32 || directText(row) || a.getAttribute("aria-hidden") === "true" || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
+    if (!lt || lt.length > 32 || directText(row) || a.getAttribute("aria-hidden") === "true" || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.matches(CTRL) || b.querySelector(CTRL) || row.closest(MENU)) continue;
     const rg = document.createRange(); rg.selectNodeContents(a);
     const key = Math.round(ra.left) + ":" + Math.round(rb.left);
     gapCands.push({ gap: Math.round(rb.left - rg.getBoundingClientRect().right), w: rects.get(row).width, lt, key }); bump(gapCols, key);
@@ -1438,7 +1456,7 @@ const SOURCE = String.raw`(() => {
   const claimEmpty = [], claimCounts = [];
   for (const el of visible) { const t = directText(el); if (!t || t.length > 80) continue; if (EMPTY.test(t) && claimEmpty.length < 6) claimEmpty.push(clip(t, 80)); const m = t.match(/\b(\d[\d,]*)\s+(comparisons?|libraries|components?|parts?|kits?|sites?|teardowns?|items?|results?|previews?|patterns?)\b/i); if (m && claimCounts.length < 12) claimCounts.push([Number(m[1].replace(/,/g, "")), m[2].toLowerCase()]); }
   const claimItems = qMain.querySelectorAll("li,tbody tr,article,[role=listitem],[role=row]").length;
-  pseudoOff.remove();
+  pseudoOff.remove(); showAll.remove(); for (const el of skippedEls) el.removeAttribute(SHOW);
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
     v: VERSION, shareUnit:"permille", url: cleanUrl, title: document.title.slice(0, 80),
