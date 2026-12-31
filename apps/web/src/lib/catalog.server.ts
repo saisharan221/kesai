@@ -1,4 +1,4 @@
-// Catalog reads from Supabase Postgres (`app` schema) via `readDb()`. With no DATABASE_URL /
+// Catalog reads from Supabase Postgres (`app` schema) via `readCatalogue()`. With no DATABASE_URL /
 // HYPERDRIVE binding (local dev, CI, previews) they return empty data; a failing query throws.
 import { buildPreviewUrl } from "@cc/config";
 import {
@@ -58,7 +58,7 @@ import {
   type PreviewPicture,
   pickForCollage,
 } from "./collage.ts";
-import { isDbConfigured, orWithout, readDb } from "./db.server.ts";
+import { isDbConfigured, orWithout, readCatalogue } from "./db.server.ts";
 import { MIN_COMPARED_LIBRARIES, MIN_INDEXABLE_TYPE_PREVIEWS } from "./indexing.ts";
 import { EMPTY_FACETS, type LibraryFacets } from "./library-filters.ts";
 import { MAX_SHORTLIST } from "./limits.ts";
@@ -482,7 +482,7 @@ function onePerLibrary(entries: CompareEntry[], max: number): CompareEntry[] {
 
 export function listCompareSets(): Promise<CompareSetSummary[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
-  return readDb("listCompareSets", [], async (db) =>
+  return readCatalogue("listCompareSets", [], async (db) =>
     rankSets((await readSets(db)).map(toSetSummary)),
   );
 }
@@ -490,7 +490,7 @@ export function listCompareSets(): Promise<CompareSetSummary[]> {
 export function getComparePageData(type: string): Promise<ComparePageData | null> {
   if (!isDbConfigured()) return Promise.resolve(null);
   return comparePageCache.getOrLoad(type, () =>
-    readDb("getComparePageData", null, async (db) => {
+    readCatalogue("getComparePageData", null, async (db) => {
       const sets = await readSets(db);
       const set = sets.find((s) => s.type === type);
       const entries = (
@@ -519,7 +519,7 @@ export function listLibraries(filters: LibraryFilters = {}): Promise<LibrarySumm
     filters.limit ?? 1000,
   ]);
   return librariesListCache.getOrLoad(key, () =>
-    readDb("listLibraries", [], async (db) => {
+    readCatalogue("listLibraries", [], async (db) => {
       const conditions = [];
       const q = filters.q?.trim();
       if (q) {
@@ -565,7 +565,7 @@ function withDistinctTitles(
 export function getLibraryDetail(slug: string): Promise<LibraryDetail | null> {
   if (!isDbConfigured()) return Promise.resolve(null);
   return libraryDetailCache.getOrLoad(slug, () =>
-    readDb("getLibraryDetail", null, async (db) => {
+    readCatalogue("getLibraryDetail", null, async (db) => {
       const [lib] = await db.select().from(libraries).where(eq(libraries.slug, slug)).limit(1);
       if (!lib) return null;
       const [previewRows, itemRows, sets] = await Promise.all([
@@ -609,7 +609,7 @@ export function getLibraryDetail(slug: string): Promise<LibraryDetail | null> {
 export function getComponentDetail(lib: string, item: string): Promise<ComponentDetail | null> {
   if (!isDbConfigured()) return Promise.resolve(null);
   return componentDetailCache.getOrLoad(`${lib}/${item}`, () =>
-    readDb("getComponentDetail", null, async (db) => {
+    readCatalogue("getComponentDetail", null, async (db) => {
       const [row] = await db
         .select({ preview: previews, library: libraries })
         .from(previews)
@@ -672,7 +672,7 @@ export function getPreviewsByIds(ids: readonly string[]): Promise<CompareEntry[]
     MAX_SHORTLIST,
   );
   if (!clean.length) return Promise.resolve([]);
-  return readDb("getPreviewsByIds", [], (db) => entriesByIds(db, clean));
+  return readCatalogue("getPreviewsByIds", [], (db) => entriesByIds(db, clean));
 }
 
 const SEARCH_LIMIT = 20;
@@ -709,7 +709,7 @@ function searchCatalogUncached(term: string, max: number): Promise<SearchHit[]> 
         ? ["date-range-picker", "date-picker"]
         : [synonym];
   const lower = term.toLowerCase();
-  return readDb("searchCatalog", [], async (db) => {
+  return readCatalogue("searchCatalog", [], async (db) => {
     const [sets, libRows, previewRows] = await Promise.all([
       readSets(db),
       db
@@ -845,7 +845,7 @@ function balanceHits(hits: SearchHit[], max: number): SearchHit[] {
 export function getSitemapEntries(): Promise<SitemapEntry[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
   return sitemapCache.getOrLoad("sitemap", () =>
-    readDb("getSitemapEntries", [], async (db) => {
+    readCatalogue("getSitemapEntries", [], async (db) => {
       const [setRows, libRows, previewRows] = await Promise.all([
         readSets(db),
         db
@@ -916,7 +916,7 @@ export function getSitemapEntries(): Promise<SitemapEntry[]> {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Chrome, landing and browse queries. Each runs inside ONE `withDb()` connection (via `readDb`),
+// Chrome, landing and browse queries. Each runs inside ONE `withDb()` connection (via `readCatalogue`),
 // fanning out with `Promise.all`, and reads only the narrow columns it needs.
 
 /** A component type as a picture: a few libraries' versions, arranged to suit their shape. */
@@ -1098,7 +1098,7 @@ export const EMPTY_ROOT_SHELL: RootShellData = {
 export function getRootShellData(): Promise<RootShellData> {
   if (!isDbConfigured()) return Promise.resolve(EMPTY_ROOT_SHELL);
   return rootShellCache.getOrLoad("shell", () =>
-    readDb("getRootShellData", EMPTY_ROOT_SHELL, async (db) => {
+    readCatalogue("getRootShellData", EMPTY_ROOT_SHELL, async (db) => {
       const [[previewTotals], sets, topLibs, typeRows, bySource, byLicence] = await Promise.all([
         db
           .select({
@@ -1246,7 +1246,7 @@ export async function getLibraryFacets(): Promise<LibraryFacets> {
 export function listComponentTypes(): Promise<ComponentTypeSummary[]> {
   if (!isDbConfigured()) return Promise.resolve([]);
   return componentTypesCache.getOrLoad("component-types", () =>
-    readDb("listComponentTypes", [], async (db) => {
+    readCatalogue("listComponentTypes", [], async (db) => {
       const [typeRows, itemRows, setRows, libs, samples] = await Promise.all([
         db
           .select({
@@ -1319,7 +1319,7 @@ export async function getComponentTypePageData(
 ): Promise<ComponentTypePageData | null> {
   if (!type || type === "other" || !isDbConfigured()) return null;
   return componentTypePageCache.getOrLoad(type, () =>
-    readDb("getComponentTypePageData", null, async (db) => {
+    readCatalogue("getComponentTypePageData", null, async (db) => {
       const [rawEntries, [totals], [itemTotal], sets] = await Promise.all([
         entriesOfType(db, type, TYPE_PAGE_LIMIT),
         db
