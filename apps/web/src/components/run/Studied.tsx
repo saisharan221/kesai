@@ -1,5 +1,5 @@
 // Step one: the screen it learned from, and Kesai's notes on why that screen works. Pick a note and
-// the camera goes to the place it is about.
+// the camera goes to the place it is about, and that piece of the screen comes forward.
 import { type CSSProperties, useId, useState } from "react";
 import { RUN_NOTES, type RunNote } from "../../content/run.ts";
 
@@ -43,7 +43,15 @@ export function Studied() {
             className={theme === "dark" ? "only-dark" : "only-light"}
           />
         ))}
-        <span className="run-camera-box" aria-hidden="true" />
+        {RUN_NOTES.map((n) => (
+          <span
+            key={n.id}
+            className="run-near"
+            data-open={n.id === at.id || undefined}
+            style={place(n)}
+            aria-hidden="true"
+          />
+        ))}
       </div>
       <ul className="run-notes">
         {RUN_NOTES.map((n) => {

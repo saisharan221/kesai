@@ -25,7 +25,8 @@ export const RUN_PROMPT = [
 
 /** A place on the picture of Umami's screen (public/media/run/umami-*.webp), in its own pixels. */
 export type Box = readonly [x: number, y: number, width: number, height: number];
-/** Where the camera stands: its top left corner and how much of the screen it takes in. */
+/** Where the camera stands: its top left corner and how much of the screen it takes in. Its sides
+    never go through a line of text. */
 export type View = readonly [x: number, y: number, width: number];
 
 export interface RunNote {
@@ -45,23 +46,23 @@ export const RUN_NOTES: readonly RunNote[] = [
     name: "One jump in size",
     note: "KPI numbers at 36px against 14px everything else: one jump in scale, no in-between sizes.",
     box: [280, 221, 1136, 138],
-    view: [252, 60, 1188],
-    phone: [716, 196, 452],
+    view: [249, 47, 1198],
+    phone: [262, 213, 436],
   },
   {
     id: "direction",
     name: "Direction before number",
     note: "Deltas are small tinted pills, green up and red down, so direction reads before the number.",
-    box: [295, 306, 538, 44],
-    view: [282, 214, 580],
-    phone: [286, 216, 316],
+    box: [295, 310, 538, 37],
+    view: [272, 214, 580],
+    phone: [286, 212, 316],
   },
   {
     id: "share",
     name: "Count, then share",
     note: "Tables pair a bold count with a muted percentage split by a hairline, both right-aligned.",
     box: [712, 1032, 112, 288],
-    view: [470, 940, 560],
+    view: [226, 896, 640],
     phone: [566, 1016, 316],
   },
   {
@@ -69,7 +70,7 @@ export const RUN_NOTES: readonly RunNote[] = [
     name: "Icons on items only",
     note: "Sidebar groups (Traffic, Behavior, Growth) use bold 14px labels with no icons, items carry the icons.",
     box: [18, 364, 222, 268],
-    view: [0, 326, 460],
+    view: [0, 125, 718],
     phone: [0, 348, 300],
   },
 ];
@@ -81,7 +82,8 @@ export interface RunPart {
   /** One thing Kesai fixed in it, in plain words, and the fix's `check` in kit.json. */
   fixed: string;
   check: string;
-  /** The piece of it the list shows: a place on public/media/run/parts-*.webp, 1216 across. */
+  /** The piece of it the list shows: a place on public/media/run/parts-*.webp, 1216 across, that
+      cuts through no line of text. */
   detail: readonly [x: number, y: number, width: number];
 }
 
@@ -99,7 +101,7 @@ export const RUN_PARTS: readonly RunPart[] = [
     name: "Pages table",
     fixed: "Rows have headers a screen reader can use",
     check: "rows-are-a-table",
-    detail: [597, 654, 182],
+    detail: [593, 652, 150],
   },
   {
     id: "umami/world-map",
@@ -120,7 +122,7 @@ export const RUN_PARTS: readonly RunPart[] = [
     name: "Date filter",
     fixed: "The control and its list have names",
     check: "trigger-named",
-    detail: [981, 41, 182],
+    detail: [976, 73.4, 191],
   },
   {
     id: "umami/website-switcher",
@@ -134,7 +136,7 @@ export const RUN_PARTS: readonly RunPart[] = [
     name: "Date range",
     fixed: "Escape closes it, and focus goes back",
     check: "escape-closes",
-    detail: [764, 262, 182],
+    detail: [757, 252.7, 190],
   },
 ];
 

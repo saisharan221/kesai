@@ -4,7 +4,7 @@
 // of paper, one above the other, with cut edges, shadows and light, and the screens lying on them.
 // Places on the ground are in its own units and up is towards the camera; places on the page are in
 // its pixels, from the upper left corner of the app the first screen shows.
-import { PLATES_GLSL, ROCKS_GLSL } from "./places.ts";
+import { MOST_PIECES, PLATES_GLSL, ROCKS_GLSL } from "./places.ts";
 
 export const VERTEX = `#version 300 es
 in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
@@ -35,6 +35,7 @@ const SHAPES = `
 ${PLATES_GLSL}
 const float RISE = 16.;                      // of a screen above the land
 const float ROUND = 12.;                     // its corners
+const float SLOT = 24.;                      // how deep the page's own paper is cut, below a piece of it
 const vec2 LIGHT = vec2(.56, .83);           // the way the light travels
 // How far a point is outside a box with round corners, from its middle; under 0 inside.
 float box(vec2 p, vec2 size, float r){
@@ -116,9 +117,11 @@ uniform vec3 uEye, uRight, uUp, uAhead;      // the camera, and its three direct
 uniform vec2 uFog;                           // how far out the landscape starts to be lost, and is
 uniform vec2 uEnd;                           // where on the canvas it ends in the page, and over how much
 uniform vec2 uTop;                           // the same at the upper end
-uniform vec4 uLens;                          // the lens on its screen: middle, half size
-uniform vec3 uGlass;                         // how much of it is there, how high it hovers, its zoom
-uniform int uUnder;                          // which screen it lies on
+uniform int uCutUp, uPieces;                 // which screen has pieces cut out of it, and how many
+uniform vec4 uPiece[${MOST_PIECES}];                     // each one's middle, from that of the screen, and half its size
+uniform float uOn[${MOST_PIECES}];                       // how far each has come out: 0 is level with the screen
+uniform vec4 uOut;                           // how high they come, how large, how far they turn, how round they are
+uniform vec4 uAround;                        // all of them: their middle, and half their size
 uniform vec2 uRead[3];                       // screens being read: which, and how far each is picked up for that
 uniform vec3 uGrid;                          // the atlas: screens side by side, and the inner part of a cell
 uniform vec2 uShown;                         // how far the small pictures and the large ones are there
@@ -144,6 +147,8 @@ vec2 out_of(vec2 p, vec2 size, float r){
   return normalize(vec2(box(p + e.xy, size, r) - box(p - e.xy, size, r),
                         box(p + e.yx, size, r) - box(p - e.yx, size, r)) + 1e-5);
 }
+// Where a ray from the camera is at that height.
+vec2 at_height(vec3 ray, float up){ return uEye.xy + ray.xy * ((up - uEye.z) / min(ray.z, -1e-3)); }
 float breath(vec2 p){ return .011 * sin(p.x * .013 + uT * .55) * sin(p.y * .011 - uT * .42 + 1.7); }
 vec4 ground(vec2 p){
   vec4 s = texture(uMap, (p - uBox.xy) / uBox.zw);
@@ -182,6 +187,11 @@ vec3 screen(int i, vec2 at, vec2 across, vec2 down){
     c = mix(c, large, uShown.y);
   }
   return pow(c, vec3(2.2));
+}
+
+// The light on a screen: a little more of it at the corner it comes from.
+vec3 lit(vec3 tone, vec2 at, vec2 size){
+  return tone * 1.08 + rgb(120., 150., 235.) * .022 * exp(-length((at + size) / size) * 1.1);
 }
 
 float left = 1.;                             // how much still shows through
@@ -231,6 +241,64 @@ void picked_up(vec3 ray, vec2 here){
   dim = dark;
 }
 
+// Pieces of a screen come out of it, and their far sides turn up to the reader. Those in front first.
+void pieces_of(int i, vec3 ray){
+  for (int k = 0; k < uPieces; k++) {
+    float on = uOn[k], a = uOut.z * on, large = 1. + (uOut.y - 1.) * on, high = uOut.x * on;
+    if (on <= .002) continue;
+    vec2 size = uPiece[k].zw * large;
+    float round = uOut.w * large;
+    vec3 u = vec3(1., 0., 0.), v = vec3(0., cos(a), -sin(a)), n = vec3(0., sin(a), cos(a));
+    vec3 at = vec3(PLATE[i].xy + uPiece[k].xy, RISE + high);
+    vec2 p = on_plate(ray, at, u, v, n);
+    if (box(p, size, round) > 40.) continue;
+    vec2 across = on_plate(ray + uRight / uDpr, at, u, v, n) - p, down = on_plate(ray - uUp / uDpr, at, u, v, n) - p;
+    float d = box(p, size, round);
+    vec2 o = out_of(p, size, round);
+    float px = length(vec2(dot(o, across), dot(o, down)));
+    float cover = clamp(.5 - d / px, 0., 1.);
+    if (cover > 0.) {
+      vec2 there = uPiece[k].xy + p / large;
+      vec3 tone = screen(i, there, across / large, down / large);
+      if (uDay < .5) {
+        tone = lit(tone, there, PLATE[i].zw) + (tone * .5 + .004) * on;
+        tone += smoothstep(1.6 * px + 1., .3, -d) * on * .10 * (.35 + max(dot(o, -LIGHT), 0.));
+      }
+      add(tone, cover);
+    }
+    // Its side, as far as it is out.
+    float side = clamp(.5 - box(on_plate(ray, at - n * min(high, 9.), u, v, n), size, round) / px, 0., 1.);
+    if (side > 0.) add(uDay > .5 ? rgb(196., 207., 232.) : rgb(44., 48., 62.), side);
+  }
+}
+// What is left of the screen where they were: a slot, cut through it into the paper below, and their
+// shadows.
+vec3 without_pieces(int i, vec3 ray, vec2 p, vec2 across, vec2 down, vec3 tone){
+  float dark = 1.;
+  for (int k = 0; k < uPieces; k++) {
+    float on = uOn[k];
+    if (on <= .002) continue;
+    vec2 size = uPiece[k].zw, q = p - uPiece[k].xy;
+    float d = box(q, size, uOut.w);
+    float high = uOut.x * on, soft = 5. + high * .5;
+    dark *= 1. - (uDay > .5 ? .30 : .55) * on * smoothstep(soft, -soft, box(q - LIGHT * high * .9, size, uOut.w));
+    if (d > 2.) continue;
+    vec2 o = out_of(q, size, uOut.w);
+    float px = length(vec2(dot(o, across), dot(o, down)));
+    float open = clamp(.5 - d / px, 0., 1.);
+    if (open <= 0.) continue;
+    vec2 down_there = at_height(ray, RISE - SLOT) - PLATE[i].xy - uPiece[k].xy;
+    float sun = smoothstep(7., -7., box(down_there - LIGHT * SLOT, size, uOut.w));
+    vec3 slot = uDay > .5 ? mix(rgb(150., 180., 243.), rgb(196., 214., 250.), sun) : mix(rgb(11., 16., 42.), rgb(24., 38., 104.), sun);
+    for (int j = 4; j > 0; j--) {
+      float wall = box(at_height(ray, RISE - SLOT * float(j) / 4.) - PLATE[i].xy - uPiece[k].xy, size, uOut.w);
+      slot = mix(slot, sheet(.13 + float(j - 1) * .19), clamp(.5 + wall / px, 0., 1.));
+    }
+    tone = mix(tone, slot, open);
+  }
+  return tone * dark;
+}
+
 // The page itself, seen from straight above. Returns how much light it leaves what lies below it.
 float cut(vec2 p){
   if (!on_page(p, uCutBox) && !on_page(p, uCutLow)) return 1.;
@@ -273,14 +341,13 @@ void main(){
   vec2 s = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   o = vec4(0.);
   vec3 ray = uAhead * uFocal + uRight * (s.x - uCentre.x) - uUp * (s.y - uCentre.y);
-  float k = 1. / min(ray.z, -1e-3);
-  #define AT(up) (uEye.xy + ray.xy * (((up) - uEye.z) * k))
+  #define AT(up) at_height(ray, up)
   vec2 here = AT(0.), across = dFdx(here), down = dFdy(here);
   float seen = smoothstep(0., uEnd.y, uEnd.x - s.y) * smoothstep(0., uTop.y, s.y - uTop.x);
   if (seen <= 0.) return;
 
   float shade = cut(s - uCorner);
-  float far = length(ray) * abs(uEye.z * k);
+  float far = length(ray) * uEye.z / max(-ray.z, 1e-3);
   float clear = ray.z > -1. ? 0. : 1. - smoothstep(uFog.x, uFog.y, far);
   vec4 above = c;                            // the page is never lost in the distance
   float through = left;
@@ -300,34 +367,18 @@ void main(){
   if (left > 0. && d < 90. && !read(i)) {
     vec2 size = PLATE[i].zw;
     vec2 p = AT(RISE) - PLATE[i].xy;
-    if (i == uUnder && uGlass.x > 0.) {      // the glass: what lies under it, larger, bent at its rim
-      vec2 l = AT(RISE + uGlass.y) - PLATE[i].xy - uLens.xy;
-      float r = min(uLens.w, 26.), e = box(l, uLens.zw, r);
-      vec2 n = out_of(l, uLens.zw, r);
-      float px = length(vec2(dot(n, across), dot(n, down)));
-      float cover = clamp(.5 - e / px, 0., 1.) * uGlass.x;
-      if (cover > 0.) {
-        float t = clamp(1. + e / 7., 0., 1.), lit = max(dot(n, -LIGHT), 0.);
-        vec3 tone = screen(i, uLens.xy + l / uGlass.z + n * t * t * 9., across / uGlass.z, down / uGlass.z);
-        if (uDay > .5) tone = mix(tone, rgb(150., 176., 236.), t * t * .42) + smoothstep(.75, 1., t) * lit * .5;
-        else tone = tone * 1.3 + .007 + t * lit * .10 + smoothstep(.74, 1., t) * (.09 + .55 * lit * lit);
-        add(tone, cover);
-      }
-    }
+    bool cut_up = i == uCutUp && box(p - uAround.xy, uAround.zw, 0.) < 120.;
+    if (cut_up) pieces_of(i, ray);
     vec2 n = out_of(p, size, ROUND);
     float px = length(vec2(dot(n, across), dot(n, down)));
     float cover = clamp(.5 - d / px, 0., 1.);
     if (cover > 0.) {
       vec3 tone = screen(i, p, across, down);
       if (uDay < .5) {
-        tone = tone * 1.08 + rgb(120., 150., 235.) * .022 * exp(-length((p + size) / size) * 1.1);
+        tone = lit(tone, p, size);
         tone += smoothstep(1.6 * px + 1.2, .4, -d) * .10 * (.35 + max(dot(n, -LIGHT), 0.));
       }
-      if (i == uUnder) {                     // the shadow of the glass
-        float under = box(p - uLens.xy - LIGHT * uGlass.y * .9, uLens.zw, min(uLens.w, 26.));
-        float soft = 8. + uGlass.y * .5;
-        tone *= 1. - (uDay > .5 ? .34 : .55) * uGlass.x * smoothstep(soft, -soft, under);
-      }
+      if (cut_up) tone = without_pieces(i, ray, p, across, down, tone);
       add(tone, cover);
     }
     // Its side, down to the land.

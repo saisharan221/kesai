@@ -371,11 +371,17 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
-.run-camera {
+.run-camera,
+.run-near {
   --vx: var(--phone-x);
   --vy: var(--phone-y);
   --vw: var(--phone-w);
-  --glide: 760ms var(--ease-hero);
+}
+.run-camera {
+  --screen: url("/media/run/umami-dark.webp");
+  --back: rgb(9 9 11 / 0.5);
+  --near:
+    0 0 0 1px rgb(255 255 255 / 0.1), 2px 4px 8px rgb(0 0 0 / 0.35), 10px 22px 48px rgb(0 0 0 / 0.6);
   position: relative;
   overflow: hidden;
   container-type: inline-size;
@@ -383,7 +389,13 @@
   margin-inline: calc(var(--frame-x) * -0.6);
   border-radius: 22px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
+}
+:root[data-theme="light"] .run-camera {
+  --screen: url("/media/run/umami-light.webp");
+  --back: rgb(232 237 247 / 0.66);
+  --near:
+    0 0 0 1px rgb(24 44 108 / 0.07), 2px 4px 8px rgb(28 50 128 / 0.1),
+    10px 22px 48px rgb(28 50 128 / 0.22);
 }
 .run-camera img {
   position: absolute;
@@ -396,18 +408,31 @@
     translate(calc(var(--vx) / 1440 * -100cqw), calc(var(--vy) / 1440 * -100cqw));
   transform-origin: 0 0;
 }
-.run-camera-box {
+/* All of it steps back but the piece a note is about. Each piece has its place where the camera
+   stands while its note is open. */
+.run-camera::after {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  background: var(--back);
+  content: "";
+}
+.run-near {
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--by) - var(--vy)) / var(--vw) * 100cqw);
+  left: calc((var(--bx) - var(--vx)) / var(--vw) * 100cqw);
   width: calc(var(--bw) / var(--vw) * 100cqw);
   height: calc(var(--bh) / var(--vw) * 100cqw);
-  border-radius: 10px;
-  box-shadow: 0 0 0 2.5px var(--accent);
-  transform: translate(
-    calc((var(--bx) - var(--vx)) / var(--vw) * 100cqw),
-    calc((var(--by) - var(--vy)) / var(--vw) * 100cqw)
-  );
+  border-radius: 8px;
+  background:
+    var(--screen) calc(var(--bx) / (1440 - var(--bw)) * 100%)
+    calc(var(--by) / (1480 - var(--bh)) * 100%) / calc(1440 / var(--bw) * 100%) auto no-repeat;
+  opacity: 0;
+}
+.run-near[data-open] {
+  box-shadow: var(--near);
+  opacity: 1;
+  scale: min(1.06, 1 + 18 / var(--bw));
 }
 .run-notes button {
   width: 100%;
@@ -445,11 +470,14 @@
   opacity: 1;
 }
 @media (min-width: 40rem) {
-  .run-camera {
+  .run-camera,
+  .run-near {
     --vx: var(--wide-x);
     --vy: var(--wide-y);
     --vw: var(--wide-w);
-    aspect-ratio: 4 / 3;
+  }
+  .run-camera {
+    aspect-ratio: 11 / 8;
     margin-inline: 0;
     border-radius: var(--radius-stage);
   }
@@ -587,7 +615,7 @@
   display: grid;
   width: calc(136 / 390 * 100%);
   place-items: center;
-  background: color-mix(in oklab, var(--danger) 20%, var(--surface));
+  background: color-mix(in oklab, var(--warn) 24%, var(--surface));
   color: var(--fg);
   font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
   font-weight: 650;
@@ -718,14 +746,21 @@
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* First the piece steps back, then the camera moves, then the next one comes forward. */
   .run-camera img {
-    transition: transform var(--glide);
+    transition: transform 700ms var(--ease-hero) 140ms;
   }
-  .run-camera-box {
+  .run-near {
     transition:
-      transform var(--glide),
-      width var(--glide),
-      height var(--glide);
+      scale 180ms ease-in,
+      box-shadow 180ms ease-in,
+      opacity 180ms ease-in;
+  }
+  .run-near[data-open] {
+    transition:
+      scale 480ms var(--ease-out) 640ms,
+      box-shadow 480ms var(--ease-out) 640ms,
+      opacity 160ms ease-out 620ms;
   }
   .run-note {
     transition:

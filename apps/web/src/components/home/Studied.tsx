@@ -1,6 +1,7 @@
 // "It studies real products first": by here the camera has come down to the landscape (home/world),
-// to one of three real screens. Picking another flies there, and a lens lies on what the agent took
-// from it. Once the section is in view it calls at all three by itself, until the visitor picks one.
+// to one of three real screens. Picking another flies there, and what the agent took from it comes
+// out of the screen. Once the section is in view it calls at all three by itself, until the visitor
+// picks one.
 import { useEffect, useState } from "react";
 import { Choice } from "../Choice.tsx";
 import { useNear, useOnScreen } from "./examples/useOnScreen.ts";

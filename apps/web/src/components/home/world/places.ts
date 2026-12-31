@@ -57,17 +57,34 @@ export const PLATES = SCREENS.map(({ ahead, right, scale }) => ({
   h: (SCREEN.h * scale) / 2,
 }));
 
-/** The lens over each study, from the middle of its screen. */
-export const LENSES = STUDIES.map(({ part, lens }, i) => {
+/** What comes out of the three screens: each piece's middle, from that of its screen, and half its
+    size. Then the middle and half the size of all of them (`around`), how far to the right and down
+    the `first` one is, and what a phone looks at. */
+export const PIECES = STUDIES.map(({ part, pieces, out, look }, i) => {
   const scale = (SCREENS[i]?.scale ?? 1) * (SCREEN.w / part.w);
+  const at = (x: number, y: number) => ({
+    x: (x - part.x - part.w / 2) * scale,
+    y: (y - part.y - part.h / 2) * scale,
+  });
+  const [left, top] = [0, 1].map((n) => Math.min(...pieces.map((p) => p[n] as number)));
+  const [right, bottom] = [0, 1].map((n) =>
+    Math.max(...pieces.map((p) => (p[n] as number) + (p[n + 2] as number))),
+  );
+  const [a, b] = [at(left as number, top as number), at(right as number, bottom as number)];
+  const cut = pieces.map(([x, y, w, h]) => ({
+    ...at(x + w / 2, y + h / 2),
+    w: (w * scale) / 2,
+    h: (h * scale) / 2,
+  }));
   return {
-    x: (lens.x - part.x - part.w / 2) * scale,
-    y: (lens.y - part.y - part.h / 2) * scale,
-    w: (lens.w * scale * lens.zoom) / 2,
-    h: (lens.h * scale * lens.zoom) / 2,
-    zoom: lens.zoom,
+    pieces: cut,
+    around: [(a.x + b.x) / 2, (a.y + b.y) / 2, (b.x - a.x) / 2, (b.y - a.y) / 2] as const,
+    first: Math.min(...cut.map((p) => p.x + p.y)),
+    out: { ...out, round: out.round * scale },
+    look: at(look[0], look[1]),
   };
 });
+export const MOST_PIECES = Math.max(...PIECES.map((s) => s.pieces.length));
 
 /** Rocks between them: ahead, right, two radii, turn, height. */
 const ROCKS = [

@@ -4,7 +4,7 @@
 import { bitmap } from "../bitmap.ts";
 import { STUDIES } from "../studies.ts";
 import { animate, type Box, density, NOWHERE, openCanvas, program, surveyor } from "./gl.ts";
-import { ATLAS, CLOSE, HIGH, LENSES, PLATES, place } from "./places.ts";
+import { ATLAS, CLOSE, HIGH, PIECES, PLATES, place } from "./places.ts";
 import { CUT, SEEN, SURVEY } from "./shaders.ts";
 
 export interface World {
@@ -37,8 +37,8 @@ export interface WorldOptions {
 export interface Still {
   /** Pixels for each of the page's. */
   ratio: number;
-  /** The first screen, a study, or only the lens on it: a phone shows no more. */
-  view: "high" | "study" | "lens";
+  /** The first screen, a study, or only a part of it: a phone shows no more. */
+  view: "high" | "study" | "part";
   /** Over how much of it the picture ends in the page, above and below (px). */
   fade: readonly [number, number];
   /** Where the pictures of the screens are. */
@@ -76,8 +76,9 @@ const LOOKS = { across: 0.46, down: 0.445 };
 const DESCENT = { from: 0.06, to: 0.97, slower: 0.8 };
 /** How fast the camera follows (per second) and how much it climbs while it flies. */
 const FLIGHT = { pace: 3, climb: 0.34 };
-/** The lens hovers this high; it comes from further up, and is lifted off before a flight. */
-const LENS = { hover: 26, from: 150, stiff: 120, damp: 17, near: 150 };
+/** What comes out of a screen, or is picked up: how fast, and from how near the camera is. One piece
+    follows the other, by so much for each unit it is further away (s). */
+const LIFT = { stiff: 120, damp: 17, near: 150, wave: 0.0011 };
 /** How far the camera moves with the visitor's hand (radians). */
 const SWAY = { turn: 0.045, tilt: 0.03 };
 /** How long the page takes to open (ms). */
@@ -211,9 +212,12 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
         "uFog",
         "uEnd",
         "uTop",
-        "uLens",
-        "uGlass",
-        "uUnder",
+        "uCutUp",
+        "uPieces",
+        "uPiece",
+        "uOn",
+        "uOut",
+        "uAround",
         "uRead",
         "uGrid",
         "uShown",
@@ -231,14 +235,20 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
   const start = PLATES[opt.at] ?? PLATES[0];
   if (!start) return null;
   const camera = { x: start.x, y: start.y, vx: 0, vy: 0, climb: 0 };
-  const under = LENSES[opt.at];
-  if (opt.still?.view === "lens" && under) {
-    camera.x += under.x;
-    camera.y += under.y;
+  if (opt.still?.view === "part") {
+    camera.x += PIECES[opt.at]?.look.x ?? 0;
+    camera.y += PIECES[opt.at]?.look.y ?? 0;
   }
   const hand = { x: 0, y: 0, toX: 0, toY: 0 };
   const closer = opt.still !== undefined && opt.still.view !== "high";
-  const lens = { under: opt.at, on: closer ? 1 : 0, v: 0 };
+  /** The screen that has pieces cut out of it, for how long it has (s), and how far each is out. */
+  const cutUp = { screen: opt.at, for: 0, up: [] as { on: number; v: number }[] };
+  const cutFrom = (screen: number, on = 0) => {
+    cutUp.screen = screen;
+    cutUp.for = 0;
+    cutUp.up = (PIECES[screen]?.pieces ?? []).map(() => ({ on, v: 0 }));
+  };
+  cutFrom(opt.at, closer ? 1 : 0);
   /** The screens the agent reads; while one is put back, the next is already picked up. */
   const reads = Array.from({ length: 3 }, () => ({ screen: 0, up: false, on: 0, v: 0 }));
   let going = opt.at;
@@ -283,7 +293,6 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     const around = (x: number, y: number, z: number) =>
       [x * tc - y * ts, x * ts + y * tc, z] as const;
     const ahead = around(0, -ls, -lc);
-    const glass = LENSES[lens.under] ?? LENSES[0];
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.useProgram(seen.p);
     set.unit("uMap", 0);
@@ -310,13 +319,22 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     set.two("uFog", away * mix(1.02, 1.16, down), away * mix(1.62, 1.62, down));
     set.two("uEnd", page.height - top, opt.still?.fade[1] ?? 1);
     set.two("uTop", opt.still ? 0 : -1e4, opt.still?.fade[0] ?? 1);
-    if (glass) gl.uniform4f(at.uLens ?? null, glass.x, glass.y, glass.w, glass.h);
-    set.three("uGlass", [
-      within(lens.on * 1.6),
-      LENS.hover + Math.max(-0.12, 1 - lens.on) * LENS.from,
-      glass?.zoom ?? 1,
-    ]);
-    set.unit("uUnder", lens.under);
+    const cut = PIECES[cutUp.screen];
+    if (cut) {
+      const { pieces, out } = cut;
+      gl.uniform4fv(
+        at.uPiece ?? null,
+        pieces.flatMap((q) => [q.x, q.y, q.w, q.h]),
+      );
+      gl.uniform1fv(
+        at.uOn ?? null,
+        cutUp.up.map((u) => u.on),
+      );
+      gl.uniform4f(at.uOut ?? null, out.high, out.larger, out.turn, out.round);
+      gl.uniform4f(at.uAround ?? null, ...cut.around);
+      set.unit("uPieces", cutUp.up.some((u) => u.on > 0.002) ? pieces.length : 0);
+    }
+    set.unit("uCutUp", cutUp.screen);
     gl.uniform2fv(
       at.uRead ?? null,
       reads.flatMap((r) => [r.screen, r.on]),
@@ -353,7 +371,7 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     open = Math.min(1, open + dt / OPENS);
     const to = PLATES[going] ?? start;
     // A spring that arrives without swinging past it, so another choice can come in mid-flight.
-    const near = Math.hypot(to.x - camera.x, to.y - camera.y) < LENS.near;
+    const near = Math.hypot(to.x - camera.x, to.y - camera.y) < LIFT.near;
     const w = FLIGHT.pace;
     for (let i = 0; i < 4; i++) {
       const h = s / 4;
@@ -365,15 +383,20 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     const speed = Math.hypot(camera.vx, camera.vy);
     const climb = FLIGHT.climb * Math.min(1, speed / 1100);
     camera.climb += (climb - camera.climb) * (1 - Math.exp(-s * 5));
-    // The lens: off its screen first, and down on the next one when that is near.
-    if (lens.on < 0.03 && lens.under !== going) lens.under = going;
-    const set = lens.under === going && near && down > 0.93 ? 1 : 0;
+    // The pieces go back into one screen before they come out of the next, when that is near.
+    if (cutUp.screen !== going && cutUp.up.every((u) => u.on < 0.03)) cutFrom(going);
+    const comes = cutUp.screen === going && near && down > 0.93;
+    cutUp.for = comes ? cutUp.for + s : 0;
+    const { pieces, first } = PIECES[cutUp.screen] ?? { pieces: [], first: 0 };
     for (let i = 0; i < 4; i++) {
       const h = s / 4;
-      lens.v += ((set - lens.on) * LENS.stiff - LENS.damp * lens.v) * h;
-      lens.on += lens.v * h;
+      for (const [k, u] of cutUp.up.entries()) {
+        const after = ((pieces[k]?.x ?? 0) + (pieces[k]?.y ?? 0) - first) * LIFT.wave;
+        u.v += (((comes && cutUp.for >= after ? 1 : 0) - u.on) * LIFT.stiff - LIFT.damp * u.v) * h;
+        u.on = Math.max(0, u.on + u.v * h);
+      }
       for (const r of reads) {
-        r.v += (((r.up ? 1 : 0) - r.on) * LENS.stiff - LENS.damp * r.v) * h;
+        r.v += (((r.up ? 1 : 0) - r.on) * LIFT.stiff - LIFT.damp * r.v) * h;
         r.on = Math.max(0, r.on + r.v * h);
       }
     }
@@ -383,7 +406,7 @@ export function startWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World 
     const moves =
       open < 1 ||
       speed > 2 ||
-      Math.abs(lens.v) + Math.max(...reads.map((r) => Math.abs(r.v))) > 0.01 ||
+      Math.max(...[...cutUp.up, ...reads].map((u) => Math.abs(u.v))) > 0.005 ||
       Math.abs(hand.toX - hand.x) + Math.abs(hand.toY - hand.y) > 0.004;
     if (moves) busy(80);
     scrolled();

@@ -153,7 +153,7 @@ const FIRST: readonly Picture[] = [
   },
 ];
 
-/** A study: the whole section, and for a phone what the lens lies on, through a hole in the page. */
+/** A study: the whole section, and for a phone what comes out of it, through a hole in the page. */
 const CLOSER = (id: string): readonly Picture[] => [
   {
     file: `island-${id}`,
@@ -165,7 +165,7 @@ const CLOSER = (id: string): readonly Picture[] => [
   {
     file: `island-${id}-phone`,
     ...{ w: 430, h: 554, ratio: 2.2, quality: 68 },
-    still: { view: "lens", fade: [0.001, 0.001], edge: [900, -38, 1 / 240], shore: 484 },
+    still: { view: "part", fade: [0.001, 0.001], edge: [900, -38, 1 / 240], shore: 484 },
     app: [0, 0, 430, 10],
     stage: [-105, 284, 640, 0],
   },
