@@ -656,6 +656,10 @@
     inset 0 0 0 1px rgb(94 132 250), inset 1px 2px 0 2.5px rgb(66 98 214),
     inset 3px 5px 0 5px rgb(38 60 158), inset 5px 9px 0 7px rgb(22 36 104),
     inset 10px 20px 22px rgb(3 5 16 / 0.85);
+  --wall-top: 16px;
+  --wall-right: 2px;
+  --wall-bottom: 1px;
+  --wall-left: 12px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.25rem;
@@ -707,7 +711,8 @@
     grid-template-columns: minmax(0, 1fr) 33rem;
     align-items: center;
     gap: 4rem;
-    padding: 5rem 3.5rem;
+    padding: calc(var(--wall-top) + 4.5rem) calc(var(--wall-right) + 3rem)
+      calc(var(--wall-bottom) + 4.5rem) calc(var(--wall-left) + 3rem);
   }
 }
 

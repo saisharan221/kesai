@@ -354,7 +354,8 @@
   display: grid;
   grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
   align-items: center;
-  padding-inline: 1.125rem;
+  padding: var(--wall-top) calc(var(--wall-right) + 0.875rem) var(--wall-bottom)
+    calc(var(--wall-left) + 0.875rem);
   border-radius: 18px;
   background: var(--deep);
   box-shadow: var(--walls);

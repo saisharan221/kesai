@@ -85,13 +85,15 @@
   color: var(--fg);
 }
 .socket {
+  position: relative;
   display: flex;
   width: var(--socket);
   height: var(--socket);
   align-items: center;
   justify-content: center;
-  gap: 4%;
+  gap: calc(var(--socket) * 0.04);
   margin-top: 1.25rem;
+  padding: var(--wall-top) var(--wall-right) var(--wall-bottom) var(--wall-left);
   border-radius: 31%;
   background: var(--deep);
   box-shadow: var(--walls);
@@ -101,8 +103,8 @@
 }
 /* The two holes are the mark. */
 .socket > i {
-  width: 18.75%;
-  height: 37.5%;
+  width: calc(var(--socket) * 0.1875);
+  height: calc(var(--socket) * 0.375);
   border-radius: 99px;
   background: var(--hole);
   box-shadow: var(--hole-walls);
@@ -115,8 +117,10 @@
 .plug-field:not([data-live]) [data-in] .socket::before,
 .plug-field:not([data-live]) .socket-one::before {
   position: absolute;
+  inset: 0;
   width: calc(var(--socket) * 0.79);
   height: calc(var(--socket) * 0.81);
+  margin: auto;
   border-radius: calc(var(--socket) * 0.22);
   background: var(--cap);
   box-shadow:
@@ -126,14 +130,16 @@
 }
 
 /* ---------- The line ---------- */
+/* There is as much of its floor above and below the key as beside it. */
 .plug-line {
+  --room: 0.75rem;
   display: flex;
   max-width: 50rem;
-  min-height: 5.75rem;
   align-items: center;
   gap: 1.5rem;
   margin: 12rem auto 0;
-  padding: 0.75rem 0.75rem 0.75rem 2rem;
+  padding: calc(var(--wall-top) + var(--room)) calc(var(--wall-right) + var(--room))
+    calc(var(--wall-bottom) + var(--room)) 2rem;
   border-radius: 30px;
   background: var(--deep);
   box-shadow: var(--walls);
@@ -163,14 +169,27 @@
   font-family: var(--font-mono);
   font-size: 0.9375rem;
 }
-/* It lies in a hole already, so its own is only a shadow. */
+/* It lies in a hole already, so its own is only a shadow. Its place is where the cap is seen, which
+   stands a little above it (.keycap). */
 .plug-key {
   --deep: rgb(2 4 14 / 0.4);
   --walls: none;
-  width: 7.5rem;
-  height: 4.25rem;
+  width: 6.875rem;
+  height: 3.625rem;
+  padding: 0;
   font-size: 1rem;
   font-weight: 600;
+  translate: 1px 3px;
+}
+.plug-key::before {
+  inset: -5px;
+}
+.plug-key:focus-visible {
+  outline: none;
+}
+.plug-key:focus-visible > span {
+  outline: 2px solid rgb(var(--on-blue));
+  outline-offset: 3px;
 }
 :root[data-theme="light"] .plug-key {
   --deep: rgb(14 30 92 / 0.4);
@@ -231,7 +250,6 @@
     margin: 2.25rem auto 0;
   }
   .plug-line {
-    min-height: 6rem;
     margin-top: 7.75rem;
   }
 }
@@ -249,7 +267,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 1.25rem;
-    padding: 1.75rem 0.75rem 0.75rem;
+    padding-top: calc(var(--wall-top) + 1.25rem);
+    padding-left: calc(var(--wall-left) + var(--room));
   }
   .plug-what {
     min-height: 4.75rem;
