@@ -1,0 +1,59 @@
+{
+  "checks": 3,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 1,
+      "warn": 3,
+      "pass": 71,
+      "skipped": 17,
+      "exitCode": 1
+    },
+    "findings": [
+      {
+        "id": "min-text-size",
+        "status": "fail",
+        "measured": "1 characters under the 13px floor (12px button.btn > span.badge [1295,18 24×20] \"0\")"
+      },
+      {
+        "id": "subtitle-stack",
+        "status": "warn",
+        "measured": "1 headings with 2+ subtexts, 0 restating (h1.display-5)"
+      },
+      {
+        "id": "targets",
+        "status": "warn",
+        "measured": "3 controls under 44px on phone (56×40 button.navbar-toggler \"Toggle navigation\", 48×38 input#inputQuantity \"Quantity\", 140×38 button.btn \"Add to cart\")"
+      },
+      {
+        "id": "headings",
+        "status": "warn",
+        "measured": "1 skipped levels"
+      }
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 79,
+      "skipped": 13,
+      "exitCode": 0
+    },
+    "findings": [
+      {
+        "id": "contrast",
+        "status": "pass",
+        "measured": "3 grey text on tinted backgrounds (9/16 text elements measured)",
+        "exception": "the text is navy #171d36 on tan #db8b4c, measured 6.17 to 1, not grey"
+      },
+      {
+        "id": "polish-blobs",
+        "status": "pass",
+        "measured": "3 organic blob shapes",
+        "exception": "these are the straight-edged bag flap clip paths, not organic blobs"
+      }
+    ]
+  }
+}

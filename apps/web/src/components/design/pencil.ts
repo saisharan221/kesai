@@ -1,6 +1,4 @@
-// The blue pencil: the hand-drawn loops and strikes that mark tells on /design. Paths are plain
-// functions of a box, so the same mark works over a screenshot (its pixels) or live layout (CSS px).
-import type { CSSProperties } from "react";
+// The blue pencil: the hand-drawn loop that marks a tell in the /design game.
 
 export interface Box {
   x: number;
@@ -25,10 +23,3 @@ export function loopPath({ x, y, w, h }: Box, padX = 12, padY = 7): string {
     `C${p(-0.05, 0.82)} ${p(-0.03, 0.2)} ${p(0.34, 0)}`,
   ].join(" ");
 }
-
-/** A strike through a line of text. */
-export const strikePath = ({ x, y, w, h }: Box): string =>
-  `M${n(x - 4)} ${n(y + h * 0.58)} C${n(x + w * 0.3)} ${n(y + h * 0.36)} ${n(x + w * 0.65)} ${n(y + h * 0.72)} ${n(x + w + 5)} ${n(y + h * 0.46)}`;
-
-/** Position in the drawing order (design.css staggers on it). */
-export const drawOrder = (i: number) => ({ "--i": i }) as CSSProperties;

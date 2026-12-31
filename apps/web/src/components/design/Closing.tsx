@@ -1,15 +1,15 @@
-// The close: what the agent gets, in three lines with the real screens it studies, then the one
-// action. The full loop, the design-skill question and this page's own score sit behind disclosures.
+// The close: how the redesigns were made, behind disclosures, then the one action.
 import { CHECK_COUNT, WORKFLOW } from "@cc/core/design-playbook";
-import { cn, Icon } from "@cc/ui";
+import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { DOGFOOD } from "../../content/design-bench.ts";
-import type { DesignReference } from "../../lib/sites.server.ts";
+import { SITES, SITES_DATE, SITES_RUN } from "../../content/design-sites.ts";
+import { site } from "../../lib/site.ts";
 import { HeroAgent } from "../landing/HeroAgent.tsx";
 import { useCopied } from "../landing/mcp-ui.ts";
 
-const ASK = "Build the analytics dashboard. Make it not look AI-generated.";
+const ASK = "Redesign this page with Kesai. Keep the facts.";
 
 function More({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,86 +27,38 @@ function More({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** A reference in the current theme: its dark capture on dark pages, when it has one. */
-function Screen({ r }: { r: DesignReference }) {
-  const shot = (src: string, className?: string) => (
-    <img
-      src={src}
-      alt={`${r.site.name}, ${r.title}`}
-      width={r.width}
-      height={r.height}
-      loading="lazy"
-      decoding="async"
-      data-kesai-specimen=""
-      className={cn(
-        "aspect-[16/10] w-full rounded-tile object-cover object-top shadow-tile",
-        className,
-      )}
-    />
-  );
-  if (!r.imageDark) return shot(r.image);
+export function HowItWorked() {
   return (
-    <>
-      {shot(r.image, "dark:hidden")}
-      {shot(r.imageDark, "hidden dark:block")}
-    </>
-  );
-}
-
-export function AgentGets({ refs, total }: { refs: DesignReference[]; total: number }) {
-  return (
-    <section className="frame py-16 md:py-24" aria-labelledby="gets-title">
+    <section
+      className="frame grid gap-x-16 gap-y-8 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
+      aria-labelledby="how-title"
+    >
       <h2
-        id="gets-title"
-        className="max-w-[16ch] text-[clamp(2.25rem,4.8vw,4rem)] leading-none font-semibold tracking-[-0.05em]"
+        id="how-title"
+        className="max-w-[12ch] text-[clamp(2.25rem,4.8vw,4rem)] leading-none font-semibold tracking-[-0.05em]"
       >
-        What your agent gets
+        How we made these
       </h2>
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="min-w-0">
-          {refs.length > 0 && (
-            <ul className="grid grid-cols-2 gap-4">
-              {refs.map((r, i) => (
-                <li key={r.id} className={i === 0 ? "col-span-2" : "min-w-0"}>
-                  <Screen r={r} />
-                  <p className="mt-2 text-base text-fg-muted">{r.site.name}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <dl className="flex flex-col gap-8 text-lg leading-relaxed lg:justify-between lg:gap-10 lg:pb-8">
-          <div>
-            <dt className="text-3xl leading-tight font-semibold tracking-[-0.04em]">
-              {total > 0 ? `${total} real product screens` : "Real product screens"}
-            </dt>
-            <dd className="mt-2 text-fg-muted">
-              Shipped products, with measured type, spacing and radius, and notes on why each works.
-              Agents study them. They never ship them.
-            </dd>
-          </div>
-          <div>
-            <dt className="text-3xl leading-tight font-semibold tracking-[-0.04em]">
-              Components that fit
-            </dt>
-            <dd className="mt-2 text-fg-muted">
-              Open-source parts matched to each screen, compared by size and licence, with the
-              source.
-            </dd>
-          </div>
-          <div>
-            <dt className="text-3xl leading-tight font-semibold tracking-[-0.04em]">
-              {CHECK_COUNT} checks
-            </dt>
-            <dd className="mt-2 text-fg-muted">
-              Run on the rendered page at every size and theme. Each finding names the element and
-              the fix.
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div className="mt-14">
-        <More title={`The full workflow, ${WORKFLOW.length} steps`}>
+      <div className="border-b border-line">
+        <More title={`The ${SITES.length} redesigns`}>
+          <p>
+            Each site began as a free, open-source template, filled in for a business we made up. On{" "}
+            {SITES_DATE}, Claude Opus 5.6 with only the Kesai MCP got one prompt per site: redesign
+            it, keep the facts. We published what came back.
+          </p>
+          <p className="mt-3">
+            The failed counts are Kesai's own, from the agent's first check and its last. Agents can
+            declare an exception with a reason, and some did. We didn't run the same prompts without
+            Kesai, so this shows what it does, not how much of it is the model.
+          </p>
+          <a
+            href={`https://github.com/${site.GITHUB_REPO}/${SITES_RUN}`}
+            className="mt-3 inline-flex min-h-11 items-center text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
+          >
+            Prompts, pages and checks
+          </a>
+        </More>
+        <More title={`What the agent does, in ${WORKFLOW.length} steps`}>
           <ol className="grid list-decimal gap-x-10 gap-y-1 pl-6 sm:grid-cols-2">
             {WORKFLOW.map((s) => (
               <li key={s.id}>{s.title.replace(/: check_design$/, "")}</li>
@@ -115,15 +67,16 @@ export function AgentGets({ refs, total }: { refs: DesignReference[]; total: num
         </More>
         <More title="I already use a design skill">
           <p>
-            Keep it. A skill puts rules in your agent's context. Kesai adds real screens to work
-            from and a check on the page it renders.
+            Keep it. A skill puts rules in your agent's context. Kesai adds screens from shipped
+            products to work from, and {CHECK_COUNT} checks on the page it renders.
           </p>
         </More>
         <More title="Does this page pass?">
           <p>
             {DOGFOOD.summary.fail === 0 ? "Yes" : "Not yet"}. {DOGFOOD.summary.fail} failed and{" "}
             {DOGFOOD.summary.warn} advisory warnings on {DOGFOOD.date}, at 1440, 768 and 390px wide,
-            light and dark. Passing means no measured faults. It does not mean good.
+            light and dark. We declared one exception: five accent colours, because each band takes
+            its site's own. Passing means no measured faults. It does not mean good.
           </p>
           <pre className="mt-3 overflow-x-auto rounded-item bg-stage p-4 font-mono text-meta text-fg">
             <code>{DOGFOOD.command}</code>
@@ -134,7 +87,7 @@ export function AgentGets({ refs, total }: { refs: DesignReference[]; total: num
   );
 }
 
-export function Closing({ githubRepo }: { githubRepo: string }) {
+export function Closing() {
   const { copied, copy } = useCopied();
   const link =
     "inline-flex min-h-11 items-center underline decoration-accent-fg/50 underline-offset-4 hover:decoration-accent-fg";
@@ -174,7 +127,7 @@ export function Closing({ githubRepo }: { githubRepo: string }) {
           <a href="/auth.md" className={link}>
             Higher limits
           </a>
-          <a href={`https://github.com/${githubRepo}`} className={link}>
+          <a href={`https://github.com/${site.GITHUB_REPO}`} className={link}>
             Source on GitHub
           </a>
         </nav>

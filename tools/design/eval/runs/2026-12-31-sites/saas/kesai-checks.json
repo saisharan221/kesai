@@ -1,0 +1,83 @@
+{
+  "checks": 3,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 4,
+      "warn": 6,
+      "pass": 65,
+      "skipped": 17,
+      "exitCode": 1
+    },
+    "findings": [
+      {
+        "id": "subtitle-stack",
+        "status": "fail",
+        "measured": "2 subtexts restate their heading (h3.font-alt \"One-screen rota\", h3.font-alt \"Payroll export\")"
+      },
+      {
+        "id": "purple-gradient",
+        "status": "fail",
+        "measured": "purple/blue gradient (indigo, violet)"
+      },
+      {
+        "id": "gradient-text",
+        "status": "fail",
+        "measured": "4 gradient text"
+      },
+      {
+        "id": "contrast",
+        "status": "fail",
+        "measured": "2 of 18 text nodes below contrast (\"Shift scheduling for cafés a\" 4.4:1, \"Build next week’s rota in on\" 4.4:1) (18/22 text elements measured)"
+      },
+      {
+        "id": "hype-copy",
+        "status": "warn",
+        "measured": "1 slogan pair"
+      },
+      {
+        "id": "shape-system",
+        "status": "warn",
+        "measured": "mixed shape families: 2 sharp (0–2px) and 3 round (≥12px/pill) controls/containers"
+      },
+      {
+        "id": "type-scale",
+        "status": "warn",
+        "measured": "7 sizes (14/16/20/28/32/56/80px), 4 weights, 3 families"
+      },
+      {
+        "id": "apca-contrast",
+        "status": "warn",
+        "measured": "1 text node below APCA Lc 45/30 (\"© Rotaboard 2026. All Rights\" Lc 35 at 14px)"
+      },
+      {
+        "id": "vertical-rhythm",
+        "status": "warn",
+        "measured": "section gaps almost match (368px vs 372px)"
+      },
+      {
+        "id": "headings",
+        "status": "warn",
+        "measured": "1 skipped levels"
+      }
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 79,
+      "skipped": 13,
+      "exitCode": 0
+    },
+    "findings": [
+      {
+        "id": "visual-appeal",
+        "status": "pass",
+        "measured": "0 visuals; 0/2 sections visual",
+        "exception": "the visual is a working rota built in HTML, which the audit does not count because it only counts images, SVG and canvas"
+      }
+    ]
+  }
+}

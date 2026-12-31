@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart - pgstow</title>
+<meta name="description" content="pgstow backs up a Postgres database to S3-compatible storage. This page takes you from install to a restored backup.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103a34'/%3E%3Cpath d='M8 10v12c0 2 3.6 3.5 8 3.5s8-1.500 8-3.500V10' fill='%23ffd24a'/%3E%3Cellipse cx='16' cy='10' rx='8' ry='3.500' fill='%23fff1c2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/spline-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Spline Sans and Spline Sans Mono, SIL Open Font License 1.1 */
+@font-face { font-family: "Spline Sans"; src: url(fonts/spline-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url(fonts/spline-sans-mono.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --ink: #14312c;
+  --muted: #4b635d;
+  --paper: #ffffff;
+  --tint: #edf3f1;
+  --tint-strong: #dce8e4;
+  --rule: #d3dfdb;
+  --hold: #103a34;       /* code and diagram panels */
+  --hold-raised: #1b4b43;
+  --on-hold: #eaf4f1;
+  --on-hold-muted: #a9c9c1;
+  --yours: #ffd24a;      /* only ever marks a value the reader replaces */
+  --radius: 10px;
+  --sans: "Spline Sans", system-ui, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #1d7a6b; outline-offset: 2px; }
+.hold :focus-visible { outline-color: var(--yours); }
+button { font: inherit; color: inherit; cursor: pointer; }
+code, pre, kbd { font-family: var(--mono); font-size: 15px; }
+p code { font-size: .92em; font-weight: 500; overflow-wrap: anywhere; }
+.keep { white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 10px 16px; min-height: 48px; background: var(--hold); color: #fff; border-radius: var(--radius); }
+.skip:focus { top: 12px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.top-in { max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; }
+.brand { font: 600 21px/1 var(--mono); letter-spacing: -.02em; text-decoration: none; }
+.search-btn { margin-left: auto; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: var(--radius); background: var(--tint); font-size: 16px; }
+.search-btn:hover { background: var(--tint-strong); }
+.search-btn svg { flex: none; }
+.search-btn kbd { font-size: 14px; color: var(--muted); margin-left: 48px; }
+
+/* Shell */
+.shell { max-width: 1120px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 64px; }
+.side { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto; margin-left: -12px; padding: 48px 0 32px; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side a { display: block; padding: 8px 12px; border-radius: var(--radius); text-decoration: none; font-size: 16px; line-height: 1.5; }
+.side a:hover { background: var(--tint); }
+.pages > li > a { font-weight: 600; }
+.side .outline { margin: 0 0 8px 12px; }
+.side .outline a { color: var(--muted); }
+.side .outline a[aria-current] { background: var(--tint-strong); color: var(--ink); font-weight: 500; }
+.jump { display: none; }
+
+/* Article */
+main { padding: 48px 0 0; min-width: 0; }
+h1, h2 { text-wrap: balance; letter-spacing: -.025em; }
+h1 { margin: 0 0 16px; font-size: 52px; line-height: 1.05; font-weight: 600; }
+h2 { margin: 0 0 16px; font-size: 32px; line-height: 1.2; font-weight: 600; }
+main p { margin: 0 0 16px; max-width: 62ch; text-wrap: pretty; }
+main section { margin-top: 64px; }
+main section > :last-child { margin-bottom: 0; }
+
+/* Route: database to bucket to restored database */
+.route { margin: 32px 0; padding: 32px; background: var(--hold); color: var(--on-hold); border-radius: var(--radius); }
+.route ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: start; }
+.stop { text-align: center; }
+.stop svg { display: block; margin: 0 auto 12px; }
+.stop b { display: block; font: 500 16px/1.4 var(--mono); color: var(--yours); }
+.stop span { font-size: 15px; color: var(--on-hold-muted); }
+.leg { padding: 0 12px; }
+.leg a { display: block; text-align: center; font: 500 15px/1.4 var(--mono); color: #fff; padding: 2px 0 8px; text-decoration-color: var(--on-hold-muted); }
+.leg svg { display: block; width: 100%; height: 12px; }
+.route figcaption { margin-top: 24px; font-size: 15px; color: var(--on-hold-muted); }
+.route figcaption b, .yours { color: var(--yours); font-weight: 500; }
+
+/* Code */
+.code { margin: 0 0 24px; background: var(--hold); color: var(--on-hold); border-radius: var(--radius); }
+.copy { float: right; margin: 10px 10px 4px 12px; min-width: 80px; height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius); background: var(--on-hold); color: var(--hold); font-size: 15px; font-weight: 500; }
+.copy:hover { background: #fff; }
+.code pre { margin: 0; padding: 19px 20px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+.code .ln .yours { white-space: nowrap; }
+.code .ln .url { white-space: inherit; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.pair .code { margin: 0; }
+h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.5; font-weight: 600; }
+
+/* Notes */
+.note { margin: 0 0 24px; padding: 20px; border-radius: var(--radius); background: var(--tint); }
+.note strong { display: block; font-weight: 600; }
+.note p { margin: 0; }
+.note.warn { background: #fcebe4; color: #5c2210; }
+
+/* Config table */
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; line-height: 1.5; }
+th { font-weight: 600; }
+th, td { padding: 14px 16px 14px 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 500; white-space: nowrap; }
+td .yes { font-weight: 600; }
+td .no { color: var(--muted); }
+
+.next { display: inline-flex; align-items: center; gap: 12px; margin-top: 64px; min-height: 48px; padding: 0 20px; border-radius: var(--radius); background: var(--tint-strong); text-decoration: none; font-weight: 500; }
+.next:hover { background: var(--rule); }
+footer { max-width: 1120px; margin: 0 auto; padding: 64px 32px 40px; font-size: 15px; color: var(--muted); }
+footer p { margin: 0; }
+
+/* Dialogs */
+dialog { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 120px); margin: 80px auto auto; padding: 24px; border: 0; border-radius: var(--radius); color: var(--ink); background: var(--paper); box-shadow: 0 24px 64px rgb(8 32 28 / .3); }
+dialog::backdrop { background: rgb(10 36 32 / .55); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.dlg-head h2 { margin: 0; font-size: 21px; }
+.close { height: 44px; padding: 0 14px; margin-right: -14px; border: 0; background: none; border-radius: var(--radius); font-size: 16px; }
+.close:hover { background: var(--tint); }
+#mkdocs-search-query { width: 100%; height: 48px; padding: 0 16px; border: 1px solid #708a83; border-radius: var(--radius); font: inherit; color: inherit; background: var(--paper); }
+#mkdocs-search-results.idle { display: none; }
+#mkdocs-search-results { margin-top: 16px; }
+#mkdocs-search-results h3 { margin: 0; font-size: 17px; font-weight: 600; }
+#mkdocs-search-results article { padding: 10px 0; }
+#mkdocs-search-results p { margin: 0; color: var(--muted); font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+dl.keys { display: grid; grid-template-columns: 120px 1fr; gap: 12px 16px; margin: 0; }
+dl.keys dd { margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  html { scroll-padding-top: 80px; }
+  .shell { display: block; }
+  .side { position: static; max-height: none; overflow: visible; margin: 0; padding: 12px 0 0; }
+  .pages { display: flex; flex-wrap: wrap; gap: 4px; }
+  .side .pages a { padding: 10px 12px; }
+  .side .pages > li > a[aria-current] { background: var(--tint-strong); }
+  .side .outline { display: none; }
+  .jump { display: block; margin-top: 12px; background: var(--tint); border-radius: var(--radius); }
+  .jump summary { padding: 11px 16px; font-size: 16px; font-weight: 500; cursor: pointer; }
+  .jump ul { padding: 0 4px 8px; }
+  .jump a { padding: 10px 12px; }
+  .jump a:hover { background: var(--tint-strong); }
+  main { padding-top: 32px; }
+}
+@media (max-width: 640px) {
+  .top-in, .shell { padding-left: 20px; padding-right: 20px; }
+  .search-btn kbd { display: none; }
+  .search-btn { padding-right: 16px; }
+  h1 { font-size: 42px; }
+  h2 { font-size: 28px; }
+  main section { margin-top: 56px; }
+  .next { margin-top: 56px; }
+  footer { padding: 56px 20px 32px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .code pre { padding: 19px 16px; }
+
+  .route { padding: 24px 20px; }
+  .route ol { display: block; }
+  .stop { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: center; text-align: left; }
+  .stop svg { grid-row: 1 / 3; margin: 0; }
+  .stop b { align-self: end; }
+  .stop span { align-self: start; }
+  .leg { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: center; padding: 4px 0; }
+  .leg a { grid-column: 2; grid-row: 1; text-align: left; padding: 11px 0; }
+  .leg svg { grid-column: 1; grid-row: 1; width: 44px; margin: 0 6px; transform: rotate(90deg); }
+
+  table, tbody, tr, tbody th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  tbody tr:last-child { border-bottom: 0; }
+  tbody th, td { padding: 0; border: 0; }
+  td:last-child { grid-column: 1 / -1; margin-top: 4px; }
+  td .lbl { position: static; width: auto; height: auto; clip-path: none; }
+}
+@media print { .top, .side, .copy, .next { display: none; } .shell { display: block; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#quickstart">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">pgstow</a>
+    <button class="search-btn" type="button" id="open-search" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.500" cy="7.500" r="5.500"/><path d="m12 12 4 4"/></svg>
+      Search <kbd id="search-key">Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Documentation">
+    <ul class="pages">
+      <li><a href="index.html" aria-current="page">Quickstart</a>
+        <ul class="outline" id="outline">
+          <li><a href="#install">Install</a></li>
+          <li><a href="#make-your-first-backup">Make your first backup</a></li>
+          <li><a href="#run-it-on-a-schedule">Run it on a schedule</a></li>
+          <li><a href="#restore-a-backup">Restore a backup</a></li>
+          <li><a href="#config-file">Config file</a></li>
+        </ul>
+      </li>
+      <li><a href="configuration.html">Configuration</a></li>
+      <li><a href="commands.html">Commands</a></li>
+    </ul>
+    <details class="jump">
+      <summary>On this page</summary>
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#make-your-first-backup">Make your first backup</a></li>
+        <li><a href="#run-it-on-a-schedule">Run it on a schedule</a></li>
+        <li><a href="#restore-a-backup">Restore a backup</a></li>
+        <li><a href="#config-file">Config file</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <main>
+    <h1 id="quickstart">Quickstart</h1>
+    <p>pgstow backs up a Postgres database to S3-compatible storage. It is an open-source command-line tool. This page takes you from install to a restored backup.</p>
+
+    <figure class="route hold">
+      <ol>
+        <li class="stop">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 13v30c0 5 9 8 20 8s20-3 20-8V13" fill="#2f6a5f"/><ellipse cx="28" cy="13" rx="20" ry="8" fill="#a9c9c1"/><path d="M8 28c0 5 9 8 20 8s20-3 20-8" fill="none" stroke="#103a34" stroke-width="2.500"/></svg>
+          <b>shop</b><span>your database</span>
+        </li>
+        <li class="leg">
+          <a href="#make-your-first-backup">pgstow backup</a>
+          <svg viewBox="0 0 120 12" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#a9c9c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-400 6H118M113 1l5 5-5 5"/></svg>
+        </li>
+        <li class="stop">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M7 14l6 33c.6 3 7 5 15 5s14.400-2 15-5l6-33" fill="#2f6a5f"/><ellipse cx="28" cy="13" rx="21" ry="8" fill="#a9c9c1"/><path d="M15 12v5c0 2 5.800 3.500 13 3.500S41 19 41 17v-5" fill="#103a34"/><ellipse cx="28" cy="11.500" rx="13" ry="4" fill="#eaf4f1"/></svg>
+          <b>acme-backups</b><span>your bucket</span>
+        </li>
+        <li class="leg">
+          <a href="#restore-a-backup">pgstow restore</a>
+          <svg viewBox="0 0 120 12" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#a9c9c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-400 6H118M113 1l5 5-5 5"/></svg>
+        </li>
+        <li class="stop">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 13v30c0 5 9 8 20 8s20-3 20-8V13" fill="#2f6a5f"/><ellipse cx="28" cy="13" rx="20" ry="8" fill="#a9c9c1"/><path d="M8 28c0 5 9 8 20 8s20-3 20-8" fill="none" stroke="#103a34" stroke-width="2.500"/></svg>
+          <b>shop_restored</b><span>a new database</span>
+        </li>
+      </ol>
+      <figcaption>Anything in <b>yellow</b> on this page is an example. Use your own value.</figcaption>
+    </figure>
+
+    <p>You need a Postgres database you can connect to, a bucket, and an access key that can read and write objects in it.</p>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <div class="pair">
+        <div><h3>Debian or Ubuntu</h3><div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">sudo apt install pgstow</span></code></pre></div></div>
+        <div><h3>macOS</h3><div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">brew install pgstow</span></code></pre></div></div>
+      </div>
+      <p>Check that it runs:</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">pgstow version</span></code></pre></div>
+    </section>
+
+    <section aria-labelledby="make-your-first-backup">
+      <h2 id="make-your-first-backup">Make your first backup</h2>
+      <p>Put your credentials in the environment. pgstow never writes them to the config file.</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">export AWS_ACCESS_KEY_ID=<wbr>"<span class="yours">your-key-id</span>"
+</span><span class="ln">export AWS_SECRET_ACCESS_KEY=<wbr>"<span class="yours">your-secret-key</span>"
+</span><span class="ln">export SHOP_DATABASE_URL=<wbr>"<span class="yours url">postgres://<wbr>user:password<wbr>@localhost:5432/shop</span>"</span></code></pre></div>
+      <p>Save this as <code>pgstow.toml</code>:</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">[storage]
+</span><span class="ln">bucket = "<span class="yours">acme-backups</span>"
+</span><span class="ln">region = "<span class="yours">eu-west-1</span>"
+</span><span class="ln">
+</span><span class="ln">[databases.<span class="yours">shop</span>]
+</span><span class="ln">url = "${SHOP_DATABASE_URL}"</span></code></pre></div>
+      <p>Then run the backup:</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">pgstow backup <span class="yours">shop</span></span></code></pre></div>
+      <aside class="note"><p><strong>Note</strong> Roles and passwords live outside a single database, so they are not in the backup. Save them with <code>pg_dumpall <span class="keep">--globals-only</span></code>.</p></aside>
+    </section>
+
+    <section aria-labelledby="run-it-on-a-schedule">
+      <h2 id="run-it-on-a-schedule">Run it on a schedule</h2>
+      <p>pgstow has no background process. Use the scheduler you already have. With cron, every night at 02:15:</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln"><span class="yours">15 2 * * *</span> pgstow backup --all --quiet</span></code></pre></div>
+    </section>
+
+    <section aria-labelledby="restore-a-backup">
+      <h2 id="restore-a-backup">Restore a backup</h2>
+      <p>List the backups, then restore one into a new, empty database:</p>
+      <div class="code hold"><button class="copy" type="button">Copy</button><pre><code><span class="ln">pgstow list <span class="yours">shop</span>
+</span><span class="ln">createdb <span class="yours">shop_restored</span>
+</span><span class="ln">pgstow restore <span class="yours">shop</span> --latest --to "<span class="yours">$RESTORE_URL</span>"</span></code></pre></div>
+      <aside class="note warn"><p><strong>Warning</strong> pgstow refuses to restore into a database that already has tables unless you pass <code class="keep">--clean</code>, which drops them first.</p></aside>
+    </section>
+
+    <section aria-labelledby="config-file">
+      <h2 id="config-file">Config file</h2>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Key</th><th scope="col" role="columnheader">Required</th><th scope="col" role="columnheader">What it does</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><code>storage.bucket</code></th><td role="cell"><span class="yes"><span class="lbl vh">Required: </span>yes</span></td><td role="cell">The bucket to store backups in. It has to exist already.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><code>storage.region</code></th><td role="cell"><span class="no"><span class="lbl vh">Required: </span>no</span></td><td role="cell">The bucket's region. Defaults to <code class="keep">us-east-1</code>.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><code>storage.endpoint</code></th><td role="cell"><span class="no"><span class="lbl vh">Required: </span>no</span></td><td role="cell">The full URL of your provider's S3 API, if it isn't AWS.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><code>databases.NAME.url</code></th><td role="cell"><span class="yes"><span class="lbl vh">Required: </span>yes</span></td><td role="cell">A Postgres connection URL.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><code>retention.daily</code></th><td role="cell"><span class="no"><span class="lbl vh">Required: </span>no</span></td><td role="cell">How many daily backups to keep. Keeps all of them by default.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <a class="next" rel="next" href="configuration.html">Next: Configuration
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h14M10 1l5 5-5 5"/></svg>
+    </a>
+  </main>
+</div>
+
+<footer><p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p></footer>
+
+<dialog id="search" aria-labelledby="search-title">
+  <div class="dlg-head"><h2 id="search-title">Search</h2><button class="close" type="button">Close</button></div>
+  <input type="search" id="mkdocs-search-query" aria-label="Search these documents" autocomplete="off" spellcheck="false" autofocus>
+  <div id="mkdocs-search-results" class="idle" aria-live="polite" data-no-results-text="No results found"></div>
+</dialog>
+
+<dialog id="keys" aria-labelledby="keys-title">
+  <div class="dlg-head"><h2 id="keys-title">Keyboard shortcuts</h2><button class="close" type="button">Close</button></div>
+  <dl class="keys">
+    <dt><kbd>s</kbd></dt><dd>Search</dd>
+    <dt><kbd>n</kbd></dt><dd>Next page</dd>
+    <dt><kbd>?</kbd></dt><dd>Open this help</dd>
+  </dl>
+</dialog>
+<div class="vh" role="status" id="status"></div>
+
+<script>
+var base_url = ".";
+var min_search_length;
+(function () {
+  var search = document.getElementById("search"), keys = document.getElementById("keys");
+  var query = document.getElementById("mkdocs-search-query"), results = document.getElementById("mkdocs-search-results");
+  var status = document.getElementById("status");
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("search-key").textContent = "\u2318K";
+
+  function open(dialog) {
+    [search, keys].forEach(function (d) { if (d !== dialog && d.open) d.close(); });
+    if (!dialog.open) dialog.showModal();
+  }
+  function idle() { results.classList.toggle("idle", query.value.trim().length < 3); }
+
+  document.getElementById("open-search").addEventListener("click", function () { open(search); });
+  query.addEventListener("input", function () { idle(); if (window.doSearch) window.doSearch(); });
+  results.addEventListener("click", function (e) { if (e.target.closest("a")) search.close(); });
+  [search, keys].forEach(function (d) {
+    d.querySelector(".close").addEventListener("click", function () { d.close(); });
+    d.addEventListener("click", function (e) {
+      var r = d.getBoundingClientRect();
+      if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+    });
+  });
+  if (/[?&]q=[^&]/.test(location.search)) { open(search); results.classList.remove("idle"); }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(search); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === "s") { e.preventDefault(); open(search); }
+    else if (e.key === "?") open(keys);
+    else if (e.key === "n") location.href = document.querySelector("a[rel=next]").href;
+  });
+
+  // Copy, with a fallback for pages opened from disk or over plain http
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var done = document.execCommand("copy"); t.remove();
+      done ? ok() : fail();
+    });
+  }
+  document.querySelectorAll(".copy").forEach(function (b) {
+    var timer;
+    b.setAttribute("aria-label", "Copy: " + b.nextElementSibling.textContent.split("\n")[0]);
+    b.addEventListener("click", function () {
+      function say(word) {
+        b.textContent = word; status.textContent = word;
+        clearTimeout(timer);
+        timer = setTimeout(function () { b.textContent = "Copy"; status.textContent = ""; }, 1800);
+      }
+      copyText(b.closest(".code").querySelector("code").textContent).then(function () { say("Copied"); }, function () { say("Failed"); });
+    });
+  });
+
+  // Mark the section being read
+  var links = [].slice.call(document.querySelectorAll("#outline a"));
+  var heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  var queued = false;
+  function mark() {
+    queued = false;
+    var at = -1;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 160) at = i; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) at = heads.length - 1;
+    links.forEach(function (a, i) { i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+  document.querySelectorAll(".jump a").forEach(function (a) { a.addEventListener("click", function () { a.closest("details").open = false; }); });
+})();
+</script>
+<script src="search/main.js"></script>
+</body>
+</html>

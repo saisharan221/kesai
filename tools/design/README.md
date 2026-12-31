@@ -16,7 +16,7 @@ DATABASE_URL=… bun run mcp get_design_playbook '{"pattern":"settings"}'   # th
 DATABASE_URL=… bun run mcp check_design '{"pattern":"settings"}' --render page.html
 bun run judge-set eval/runs/<date> baseline kesai <outDir>   # blind A/B screenshots for a judge
 bun run human-set eval/runs/<date> baseline kesai <setDir> <keyFile>   # blind set for people; key kept apart
-bun run publish-builds eval/runs/<date> baseline kesai       # builds → kesai.dev/design (fonts inlined)
+bun run sites <runDir> <site>...                     # before and after pictures → kesai.dev/design
 ```
 
 - `check` exits 1 when any check fails, so it can gate a PR (`--json` for machine output).
@@ -29,9 +29,8 @@ bun run publish-builds eval/runs/<date> baseline kesai       # builds → kesai.
 - `mcp` calls the MCP tools in-process, as a connected agent would, against a database with the
   published site teardowns (no OAuth). `--render` adds the audits and console errors of a page, so
   `check_design` resolves references exactly as the hosted server does. Benchmark agents use it.
-- `publish-builds` copies a run's builds to the web app for /design's live frames. It changes only
-  font delivery: Google Fonts links become inline, subset data URIs. A test checks the rest is
-  byte for byte.
+- `sites` photographs `<site>/{before,after}/index.html`. `eval/runs/2026-12-31-sites` says how those
+  sites were made.
 
 Calibration screens use invented companies and data; keep it that way (no real customers,
 no screenshots of other people's work).

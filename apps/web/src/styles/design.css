@@ -1,47 +1,36 @@
-/* /design. Linked by that route only. Two things live here: the before/after split in the hero and
-   the blue pencil that circles tells (in the hero and in the game). Colours are the site's tokens;
-   the pencil is the accent. */
+/* /design. Linked by that route only: the before and after pages, and the pencil in the game. */
 
-@property --split {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 54.5%;
-}
-
-/* The split is one number. Wide screens cut left to right; phones cut top to bottom, so each build
-   keeps its full width there. */
-.proof {
-  --split: 46%;
-  --stage-h: calc(100vw * 680 / 390);
-}
-.proof-after {
-  clip-path: inset(var(--split) 0 0 0);
-}
-.proof-line {
-  top: var(--split);
-  left: 0;
-  right: 0;
+/* Both pages in a pair start at their top. Where scroll-driven animation exists, they move to their
+   end as the pair crosses the screen, so the whole redesign goes by without a click. */
+.site-page {
+  container-type: size;
+  aspect-ratio: 9 / 17;
 }
 @media (min-width: 40rem) {
-  .proof {
-    --split: 54.5%;
-    --stage-h: clamp(32rem, 54vw, 64rem);
-    --shot-w: 116%;
-  }
-  .proof-after {
-    clip-path: inset(0 0 0 var(--split));
-  }
-  .proof-line {
-    top: 0;
-    bottom: 0;
-    left: var(--split);
-    right: auto;
+  .site-page {
+    aspect-ratio: 10 / 9;
   }
 }
-
-@media (min-width: 64rem) {
-  .proof {
-    --shot-w: 100%;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .site-page {
+      view-timeline: --pair block;
+    }
+    .site-page img {
+      animation: page-scroll linear both;
+      animation-timeline: --pair;
+      animation-range: cover 56% cover 90%;
+    }
+    @media (min-width: 40rem) {
+      .site-page img {
+        animation-range: cover 48% cover 92%;
+      }
+    }
+  }
+}
+@keyframes page-scroll {
+  to {
+    transform: translateY(min(0px, calc(100cqh - 100%)));
   }
 }
 
@@ -52,29 +41,13 @@
   stroke-linejoin: round;
 }
 
-/* On load: the whole AI build, its tells circled one by one, then the line sweeps across to the
-   With Kesai build. CSS only, so it plays before the page hydrates; it stops the moment someone
-   takes the handle. Without motion the page starts at the end state. */
 @media (prefers-reduced-motion: no-preference) {
-  .proof:not([data-held]) {
-    animation: proof-sweep 1.4s cubic-bezier(0.7, 0, 0.2, 1) 2.1s backwards;
-  }
   .pencil[data-draw] {
     stroke-dasharray: 1;
     animation: pencil-draw 0.5s cubic-bezier(0.3, 0, 0.3, 1) backwards;
-    animation-delay: calc(0.35s + var(--i, 0) * 0.32s);
-  }
-  .pencil-note {
-    animation: fade-in 0.25s ease-out backwards;
-    animation-delay: calc(0.65s + var(--i, 0) * 0.32s);
   }
   .tell-miss {
     animation: tell-miss 0.35s ease-out;
-  }
-}
-@keyframes proof-sweep {
-  from {
-    --split: 100%;
   }
 }
 @keyframes pencil-draw {

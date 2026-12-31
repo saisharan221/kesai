@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rotaboard is shift scheduling software for cafés and restaurants. £3 per person per month, with a 30-day free trial and no card needed.">
+  <meta name="author" content="Rotaboard">
+  <meta name="theme-color" content="#cfe8b9">
+  <title>Rotaboard: shift scheduling for cafés and restaurants</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314301f'/%3E%3Cg fill='%23cfe8b9'%3E%3Crect x='6' y='7' width='13' height='5' rx='2'/%3E%3Crect x='6' y='20' width='11' height='5' rx='2'/%3E%3C/g%3E%3Crect x='11' y='13.5' width='15' height='5' rx='2' fill='%23ff7d47'/%3E%3C/svg%3E">
+  <style>
+    @font-face {
+      font-family: "Familjen Grotesk";
+      src: url("assets/fonts/familjen-grotesk.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    :root {
+      --ink: #14301f;
+      --ink-soft: #3f5747;
+      --pistachio: #cfe8b9;
+      --tile: #bfdea5;
+      --pale: #eff7e8;
+      --line: #dbe6d3;
+      --swap: #ff7d47;      /* only ever marks the shift being swapped */
+      --r-control: 10px;
+      --r-box: 20px;
+      --gap: 128px;
+      --ease: cubic-bezier(.23, 1, .32, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, table { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    b, strong { font-weight: 600; }
+    h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    .checks {
+      background: repeating-conic-gradient(var(--tile) 0 25%, var(--pistachio) 0 50%) 50% 0 / 96px 96px;
+    }
+
+    /* Header */
+    .top { background: var(--pistachio); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
+    .logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 20px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
+    .logo svg { width: 32px; height: 32px; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; border-radius: var(--r-control); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
+      border: 0; border-radius: var(--r-control); background: var(--ink); color: #fff;
+      font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, transform .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    @media (hover: hover) {
+      nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+      .btn:hover { background: #24503a; }
+      .btn.swap:hover { background: #ff945f; }
+    }
+
+    /* Hero */
+    .hero { position: relative; background: var(--pistachio); padding: 48px 0 0; }
+    .hero .wrap { position: relative; }
+    .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 48px; align-items: end; }
+    h1 { font-size: 88px; line-height: .95; letter-spacing: -.035em; max-width: 9.5em; }
+    .hero-copy p { font-size: 20px; line-height: 1.4; margin-bottom: 24px; text-wrap: pretty; }
+    .floor { position: absolute; inset: auto 0 0; height: 384px; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 16px; margin-top: 48px; padding-bottom: 72px; }
+
+    .board, .phone { background: #fff; border-radius: var(--r-box); padding: 24px; }
+    .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+    .bar h2 { white-space: nowrap; }
+    .bar h2, .phone h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+    .note { font-size: 14px; color: var(--ink-soft); }
+    .board table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .board th { text-align: left; font-weight: 600; }
+    .board thead th { font-size: 16px; padding: 0 4px 8px; }
+    .board thead td { width: 72px; }
+    .board tbody th, .board tbody td { height: 60px; border-top: 1px solid var(--line); }
+    .board td { padding: 0 4px; }
+    .shift {
+      display: flex; align-items: center; min-height: 44px; padding: 0 8px; white-space: nowrap;
+      background: var(--pistachio); border-radius: var(--r-control); font-size: 16px; font-variant-numeric: tabular-nums;
+    }
+    .board td .shift { justify-content: center; padding: 0; }
+    .shift.moving { background: var(--swap); font-weight: 600; position: relative; z-index: 1; }
+    .days { display: none; }
+
+    .phone { display: flex; flex-direction: column; background: var(--ink); color: #fff; }
+    .phone .note { color: #c4d6ca; margin-top: 4px; }
+    .phone ul { margin: 16px -12px; }
+    .phone li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: center; min-height: 56px; padding: 0 12px; border-top: 1px solid #35523f; font-variant-numeric: tabular-nums; }
+    .phone li.moving { background: var(--swap); color: var(--ink); font-weight: 600; border-radius: var(--r-control); border-color: transparent; }
+    .phone li.moving + li { border-color: transparent; }
+    .swapped .phone li.moving { background: none; color: #c4d6ca; font-weight: 400; text-decoration: line-through; }
+    .phone .btn { margin-top: auto; width: 100%; }
+    .btn.swap { background: var(--swap); color: var(--ink); }
+
+    /* Features */
+    .features { padding: var(--gap) 0; }
+    .features > .wrap > h2, .pricing h2 { font-size: 56px; line-height: 1; letter-spacing: -.035em; }
+    .panels { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; margin-top: 48px; }
+    .panel { border-radius: var(--r-box); padding: 40px; }
+    .panel h3 { font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+    .panel p { font-size: 20px; line-height: 1.4; margin-top: 12px; max-width: 30em; text-wrap: pretty; }
+    .build { background: var(--pale); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .slots b { display: block; margin-bottom: 8px; }
+    .slots .shift { margin-bottom: 8px; min-height: 80px; font-size: 16px; justify-content: space-between; gap: 8px; padding: 0 16px; }
+    .slots .open { background: none; box-shadow: inset 0 0 0 2px var(--ink); }
+    .swapcard { background: var(--swap); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+    .names { font-size: 88px; line-height: 1; letter-spacing: -.035em; font-weight: 600; }
+    .names s { display: block; font-weight: 400; text-decoration-thickness: 4px; }
+    .names span { display: block; }
+    .swapcard .when { font-size: 20px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+    .payroll { grid-column: 1 / -1; background: var(--ink); color: #fff; display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
+    .payroll .note { color: #c4d6ca; margin: 8px 0 0 80px; }
+    .payroll li:not(.note) { display: grid; grid-template-columns: 64px minmax(0, 1fr) 88px; gap: 16px; align-items: center; min-height: 56px; }
+    .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .bars i { font-style: normal; font-size: 16px; height: 40px; border-radius: var(--r-control); background: #1f4230; display: grid; place-items: center; color: var(--ink); }
+    .bars .on { background: var(--pistachio); }
+    .bars .moving { background: var(--swap); font-weight: 600; }
+    .total { text-align: right; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Pricing */
+    .pricing { padding: 96px 0; }
+    .pricing .wrap { display: grid; }
+    .ticket { justify-self: center; width: min(768px, 100%); background: #fff; border-radius: var(--r-box); padding: 56px; display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; }
+    .ticket h2 { display: contents; }
+    .ticket .big { font-size: 264px; line-height: .8; letter-spacing: -.015em; font-weight: 600; }
+    .ticket .per { font-size: 56px; line-height: 1; letter-spacing: -.035em; align-self: end; }
+    .ticket .big { grid-row: 1 / 3; }
+    .ticket p { font-size: 20px; line-height: 1.4; align-self: start; margin-top: -32px; }
+    footer { background: var(--ink); color: #c4d6ca; padding: 40px 0; font-size: 14px; }
+
+    @media (min-width: 1161px) and (max-width: 1319px) {
+      .board td .shift { font-size: 14px; }
+    }
+    @media (max-width: 1160px) {
+      h1, .names { font-size: 72px; }
+      .hero-copy { grid-template-columns: minmax(0, 1fr) 320px; }
+      .demo { grid-template-columns: 1fr; }
+      .phone { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 48px; }
+      .phone ul { grid-column: 2; grid-row: 1 / 4; margin-block: 0; }
+      .phone .btn { margin-top: 24px; align-self: end; }
+      .phone li:first-child { border-color: transparent; }
+      .payroll { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      :root { --gap: 80px; }
+      .hero { padding-top: 24px; }
+      .hero-copy { grid-template-columns: 1fr; gap: 24px; }
+      .hero-copy p { max-width: 34em; }
+      .board table { display: none; }
+      .days { display: block; }
+      .days li { display: grid; grid-template-columns: 40px 1fr 1fr; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
+      .days .shift { justify-content: space-between; }
+      .panels { grid-template-columns: 1fr; }
+      .ticket .big { font-size: 208px; }
+      .ticket .per, .features > .wrap > h2 { font-size: 44px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 32px); }
+      .top .wrap { min-height: 64px; }
+      .top .btn { display: none; }
+      nav { gap: 0; margin-right: -12px; }
+      h1 { font-size: 48px; }
+      .hero-copy .btn { width: 100%; }
+      .demo { margin-top: 32px; padding-bottom: 40px; gap: 8px; }
+      .board, .phone { padding: 16px; }
+      .bar { margin-bottom: 8px; }
+      .phone { display: block; }
+      .phone .btn { margin-top: 0; }
+      .days li { grid-template-columns: 36px 1fr 1fr; gap: 4px; }
+      .days .shift { flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.2; min-height: 44px; }
+      .phone ul { margin: 12px -12px; }
+      .panel { padding: 24px; }
+      .panel h3, .bar h2, .phone h2 { font-size: 28px; }
+      .names { font-size: 48px; }
+      .build, .swapcard { gap: 32px; }
+      .slots { gap: 8px; }
+      .slots .shift { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: 0 8px; min-height: 56px; line-height: 1.3; }
+      .panels { margin-top: 32px; }
+      .payroll { gap: 24px; }
+      .payroll li:not(.note) { grid-template-columns: 1fr auto; gap: 4px 16px; padding: 8px 0; }
+      .payroll .note { margin-left: 0; }
+      .payroll .bars { grid-column: 1 / -1; grid-row: 2; }
+      .pricing { padding: 48px 0; }
+      .ticket { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
+      .ticket .big { grid-row: auto; }
+      .ticket p { margin-top: 0; }
+    }
+    @media (max-width: 379px) {
+      .days .shift, .bars i { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body id="page-top">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#page-top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14301f"/><g fill="#cfe8b9"><rect x="6" y="7" width="13" height="5" rx="2"/><rect x="6" y="20" width="11" height="5" rx="2"/></g><rect x="11" y="13.5" width="15" height="5" rx="2" fill="#ff7d47"/></svg>
+        Rotaboard
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn" href="#pricing">Free trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="floor checks" data-signature aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Next week’s rota, on one screen.</h1>
+          <div>
+            <p>Shift scheduling for cafés and restaurants. Build the rota, let staff swap shifts from their phones, and export the hours to payroll.</p>
+            <a class="btn" href="#pricing">30-day free trial</a>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="board">
+            <div class="bar"><h2>Next week</h2><span class="note" id="status" role="status">Sample rota</span></div>
+            <table aria-label="Sample rota for next week">
+              <thead><tr><td></td><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Priya</th><td><span class="shift">07:00–15:00</span></td><td></td><td><span class="shift">07:00–15:00</span></td><td></td><td></td><td><span class="shift">11:00–19:00</span></td><td></td></tr>
+            <tr><th scope="row">Tom</th><td><span class="shift">11:00–19:00</span></td><td></td><td></td><td data-slot="Tom"></td><td><span class="shift">07:00–15:00</span></td><td></td><td></td></tr>
+            <tr><th scope="row">Aisha</th><td></td><td><span class="shift">07:00–15:00</span></td><td></td><td><span class="shift">11:00–19:00</span></td><td></td><td></td><td><span class="shift">11:00–19:00</span></td></tr>
+            <tr><th scope="row">Jake</th><td></td><td><span class="shift">11:00–19:00</span></td><td></td><td data-slot="Jake"><span class="shift moving" id="moving">07:00–15:00</span></td><td></td><td><span class="shift">07:00–15:00</span></td><td></td></tr>
+            <tr><th scope="row">Marta</th><td></td><td></td><td><span class="shift">11:00–19:00</span></td><td></td><td><span class="shift">11:00–19:00</span></td><td></td><td><span class="shift">07:00–15:00</span></td></tr>
+              </tbody>
+            </table>
+            <ul class="days" aria-label="Sample rota for next week">
+            <li><b>Mon</b><span class="shift"><strong>Priya</strong> 07:00–15:00</span><span class="shift"><strong>Tom</strong> 11:00–19:00</span></li>
+            <li><b>Tue</b><span class="shift"><strong>Aisha</strong> 07:00–15:00</span><span class="shift"><strong>Jake</strong> 11:00–19:00</span></li>
+            <li><b>Wed</b><span class="shift"><strong>Priya</strong> 07:00–15:00</span><span class="shift"><strong>Marta</strong> 11:00–19:00</span></li>
+            <li><b>Thu</b><span class="shift moving"><strong data-who>Jake</strong> 07:00–15:00</span><span class="shift"><strong>Aisha</strong> 11:00–19:00</span></li>
+            <li><b>Fri</b><span class="shift"><strong>Tom</strong> 07:00–15:00</span><span class="shift"><strong>Marta</strong> 11:00–19:00</span></li>
+            <li><b>Sat</b><span class="shift"><strong>Jake</strong> 07:00–15:00</span><span class="shift"><strong>Priya</strong> 11:00–19:00</span></li>
+            <li><b>Sun</b><span class="shift"><strong>Marta</strong> 07:00–15:00</span><span class="shift"><strong>Aisha</strong> 11:00–19:00</span></li>
+            </ul>
+          </div>
+          <div class="phone">
+            <h2>Jake’s phone</h2>
+            <p class="note" id="phone-note">Try it: swap Thursday</p>
+            <ul>
+              <li><span>Tue</span><span>11:00–19:00</span></li>
+              <li class="moving"><span>Thu</span><span>07:00–15:00</span></li>
+              <li><span>Sat</span><span>07:00–15:00</span></li>
+            </ul>
+            <button class="btn swap" type="button" id="swap">Swap with Tom</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <h2>Made for cafés and restaurants</h2>
+        <div class="panels">
+          <div class="panel build">
+            <h3>Managers build next week’s rota in a single screen</h3>
+            <div class="slots" role="img" aria-label="Sample: Friday and Saturday are filled, and Sunday’s late shift is still open">
+              <div><b>Fri</b><span class="shift"><strong>Tom</strong> 07:00</span><span class="shift"><strong>Marta</strong> 11:00</span></div>
+              <div><b>Sat</b><span class="shift"><strong>Jake</strong> 07:00</span><span class="shift"><strong>Priya</strong> 11:00</span></div>
+              <div><b>Sun</b><span class="shift"><strong>Marta</strong> 07:00</span><span class="shift open"><strong>Open</strong> 11:00</span></div>
+            </div>
+          </div>
+          <div class="panel swapcard">
+            <div>
+              <h3>Staff swap shifts from their own phones</h3>
+              <p>When a shift is swapped, the rota updates itself.</p>
+            </div>
+            <div>
+              <div class="when">Thu 07:00–15:00</div>
+              <div class="names"><s>Jake</s><span>Tom</span></div>
+            </div>
+          </div>
+          <div class="panel payroll">
+            <h3>At the end of the week, export the hours to payroll</h3>
+            <ul aria-label="Hours from the sample rota">
+            <li data-person="Priya"><span class="who">Priya</span><span class="bars" aria-hidden="true"><i class="on">Mon</i><i class=""></i><i class="on">Wed</i><i class=""></i><i class=""></i><i class="on">Sat</i><i class=""></i></span><span class="total"><span data-hours>24</span> hours</span></li>
+            <li data-person="Tom"><span class="who">Tom</span><span class="bars" aria-hidden="true"><i class="on">Mon</i><i class=""></i><i class=""></i><i class=""></i><i class="on">Fri</i><i class=""></i><i class=""></i></span><span class="total"><span data-hours>16</span> hours</span></li>
+            <li data-person="Aisha"><span class="who">Aisha</span><span class="bars" aria-hidden="true"><i class=""></i><i class="on">Tue</i><i class=""></i><i class="on">Thu</i><i class=""></i><i class=""></i><i class="on">Sun</i></span><span class="total"><span data-hours>24</span> hours</span></li>
+            <li data-person="Jake"><span class="who">Jake</span><span class="bars" aria-hidden="true"><i class=""></i><i class="on">Tue</i><i class=""></i><i class="on moving">Thu</i><i class=""></i><i class="on">Sat</i><i class=""></i></span><span class="total"><span data-hours>24</span> hours</span></li>
+            <li data-person="Marta"><span class="who">Marta</span><span class="bars" aria-hidden="true"><i class=""></i><i class=""></i><i class="on">Wed</i><i class=""></i><i class="on">Fri</i><i class=""></i><i class="on">Sun</i></span><span class="total"><span data-hours>24</span> hours</span></li>
+              <li class="note">Hours from the sample rota</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing checks" id="pricing">
+      <div class="wrap">
+        <div class="ticket">
+          <h2><span class="big">£3</span> <span class="per">per person per month</span></h2>
+          <p>30-day free trial.<br>No card needed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© Rotaboard 2026. All Rights Reserved.</div></footer>
+
+  <script>
+    (function () {
+      var button = document.getElementById('swap');
+      var block = document.getElementById('moving');
+      var status = document.getElementById('status');
+      var note = document.getElementById('phone-note');
+      var still = matchMedia('(prefers-reduced-motion: reduce)');
+      var swapped = false;
+
+      function thursday(name) { return document.querySelector('[data-person="' + name + '"] .bars i:nth-child(4)'); }
+      function setHours(name, works) {
+        var cell = thursday(name);
+        cell.className = works ? 'on moving' : '';
+        cell.textContent = works ? 'Thu' : '';
+        var days = cell.parentNode.querySelectorAll('.on').length;
+        document.querySelector('[data-person="' + name + '"] [data-hours]').textContent = days * 8;
+      }
+
+      button.addEventListener('click', function () {
+        swapped = !swapped;
+        var owner = swapped ? 'Tom' : 'Jake';
+        var from = block.getBoundingClientRect();
+        document.querySelector('[data-slot="' + owner + '"]').appendChild(block);
+        var to = block.getBoundingClientRect();
+        if (!still.matches && block.animate && to.height) {
+          block.animate([{ transform: 'translateY(' + (from.top - to.top) + 'px)' }, { transform: 'none' }],
+            { duration: 600, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+        }
+        document.querySelector('[data-who]').textContent = owner;
+        document.body.classList.toggle('swapped', swapped);
+        setHours('Tom', swapped);
+        setHours('Jake', !swapped);
+        status.textContent = swapped ? 'Thu: Jake swapped with Tom' : 'Sample rota';
+        note.textContent = swapped ? 'Thursday is now Tom’s' : 'Try it: swap Thursday';
+        button.textContent = swapped ? 'Undo the swap' : 'Swap with Tom';
+      });
+    })();
+  </script>
+</body>
+</html>

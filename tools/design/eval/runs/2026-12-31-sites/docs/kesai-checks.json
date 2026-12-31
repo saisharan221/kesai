@@ -1,0 +1,34 @@
+{
+  "checks": 5,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 4,
+      "warn": 8,
+      "pass": 64
+    },
+    "findings": [
+      "✗ **Readable sizes, nothing shrunk to fit** (`min-text-size`) — 441 characters under the 13px floor (12px div.row > div.col-md-9 > pre:nth-of-type(1) > code.hljs [403,326 964×42] \"sudo apt install pgstow\") [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "✗ **Text contrast ≥ 4.5:1 (3:1 large)** (`contrast`) — 10 of 78 text nodes below contrast (\"Quickstart\" 2.6:1, \"Install\" 2.6:1) (78/85 text elements measured) [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "✗ **No horizontal overflow** (`overflow`) — page scrolls sideways at 390px (3px too wide) [phone 390×844 light]",
+      "✗ **Nothing covers or collides with content** (`overlap`) — 4 overlapping card/control pairs [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "! **Main job visible at rest** (`primary-action`) — no filled call to action in the first viewport [desktop 1440×900 light]",
+      "! **One heading, at most one subtext** (`subtitle-stack`) — 5 headings with 2+ subtexts, 1 restating (h1#quickstart \"Quickstart\", h2#install \"Install\", h2#make-your-first-backup \"Make your first backup\") [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "! **Text earns its place** (`text-economy`) — 1 paragraphs wider than ~90 characters per line [desktop 1440×900 light]",
+      "! **Visual focal point and media balance** (`visual-appeal`) — 0 visuals; 0/1 sections visual [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "! **Type details** (`type-details`) — 5 text blocks touching the viewport edge [phone 390×844 light]",
+      "! **Section gaps share a rhythm** (`vertical-rhythm`) — section gaps almost match (32px vs 36px) [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]",
+      "! **Readable line length** (`line-length`) — 1 text blocks over 75ch, widest 90ch [desktop 1440×900 light]",
+      "! **Commands have Copy** (`copy-command`) — 1 without a Copy button [desktop 1440×900 light; tablet 820×1180 light; phone 390×844 light]"
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 81
+    },
+    "findings": []
+  }
+}

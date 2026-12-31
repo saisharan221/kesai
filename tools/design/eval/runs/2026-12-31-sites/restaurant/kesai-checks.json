@@ -1,0 +1,76 @@
+{
+  "checks": 3,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 3,
+      "warn": 7,
+      "pass": 65,
+      "skipped": 17,
+      "exitCode": 1
+    },
+    "findings": [
+      {
+        "id": "min-text-size",
+        "status": "fail",
+        "measured": "19 characters under the 13px floor (12.8px div.intro > div.intro-text > div.intro-button > a.btn [271,747 185×69] \"Book: 020 7946 0134\")"
+      },
+      {
+        "id": "contrast",
+        "status": "fail",
+        "measured": "2 of 40 text nodes below contrast (\"Thursday\" 1.6:1, \"5.30pm to 10.30pm\" 1.6:1) (40/47 text elements measured)"
+      },
+      {
+        "id": "label-gap",
+        "status": "fail",
+        "measured": "4 of 5 label rows with a gap up to 186px before the value"
+      },
+      {
+        "id": "subtitle-stack",
+        "status": "warn",
+        "measured": "0 headings with 2+ subtexts, 1 restating (h2.section-heading \"HANDMADE PASTA EVERY MORNING\")"
+      },
+      {
+        "id": "type-scale",
+        "status": "warn",
+        "measured": "9 sizes (12.8/14/14.4/16/17.6/19.2/32/48/80px), 4 weights, 2 families"
+      },
+      {
+        "id": "type-details",
+        "status": "warn",
+        "measured": "Title Case on most headings/buttons"
+      },
+      {
+        "id": "apca-contrast",
+        "status": "warn",
+        "measured": "2 text nodes below APCA Lc 45/30 (\"Thursday\" Lc 25 at 17.6px, \"5.30pm to 10.30pm\" Lc 25 at 17.6px)"
+      },
+      {
+        "id": "vertical-rhythm",
+        "status": "warn",
+        "measured": "section gaps almost match (264px vs 268px)"
+      },
+      {
+        "id": "heading-breaks",
+        "status": "warn",
+        "measured": "1 heading with nothing after"
+      },
+      {
+        "id": "polish-caps",
+        "status": "warn",
+        "measured": "22% of text in caps"
+      }
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "pass": 78,
+      "skipped": 14,
+      "exitCode": 0
+    },
+    "findings": []
+  }
+}

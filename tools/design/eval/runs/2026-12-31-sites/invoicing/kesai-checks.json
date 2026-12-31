@@ -1,0 +1,80 @@
+{
+  "checks": 3,
+  "first": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 1,
+      "warn": 3,
+      "pass": 71,
+      "skipped": 17,
+      "exitCode": 1
+    },
+    "findings": [
+      {
+        "id": "contrast",
+        "status": "fail",
+        "measured": "4 of 24 text nodes below contrast (\"Features\" 4.3:1, \"Pricing\" 4.3:1) (24/26 text elements measured)"
+      },
+      {
+        "id": "visual-appeal",
+        "status": "warn",
+        "measured": "0 visuals; 0/3 sections visual"
+      },
+      {
+        "id": "vertical-rhythm",
+        "status": "warn",
+        "measured": "section gaps almost match (180px vs 200px, 284px vs 300px)"
+      },
+      {
+        "id": "headings",
+        "status": "warn",
+        "measured": "1 skipped levels; 3 headings closer to the section above"
+      }
+    ]
+  },
+  "last": {
+    "playbook": "2026-12-08.v3.13",
+    "summary": {
+      "fail": 0,
+      "warn": 3,
+      "pass": 79,
+      "skipped": 10,
+      "exitCode": 0
+    },
+    "findings": [
+      {
+        "id": "type-scale",
+        "status": "warn",
+        "measured": "8 sizes (13/16/18/20/32/34/43.7/44px), 4 weights, 1 families; off your scale: 32/34/43.7/44px"
+      },
+      {
+        "id": "vertical-rhythm",
+        "status": "warn",
+        "measured": "section gaps almost match (144px vs 160px, 160px vs 168px)"
+      },
+      {
+        "id": "spec-type",
+        "status": "warn",
+        "measured": "2 off-spec sizes (34/43.7px) = 11% of text; spec 13/16/18/20/22/28/40/56/60/76/80/172.8px"
+      },
+      {
+        "id": "accent-count",
+        "status": "pass",
+        "measured": "4 accents (blue, yellow, green, red)",
+        "exception": "yellow is the one brand colour, pink and green only mark late and paid invoices"
+      },
+      {
+        "id": "contrast",
+        "status": "pass",
+        "measured": "42 grey text on tinted backgrounds (108/108 text elements measured)",
+        "exception": "every text element measures above 4.5 to 1, the soft text is a tint of the ink"
+      },
+      {
+        "id": "label-gap",
+        "status": "pass",
+        "measured": "3 of 3 label rows with a gap up to 343px before the value",
+        "exception": "these are invoice lines with the amount in a right-aligned column, as on any invoice"
+      }
+    ]
+  }
+}
