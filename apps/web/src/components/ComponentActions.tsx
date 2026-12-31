@@ -89,7 +89,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
   const star = (
     <button
       type="button"
-      className={iconButton("secondary", e.install ? "md" : "lg", cn(picked && "text-star"))}
+      className={iconButton("secondary", "lg", cn(picked && "text-star"))}
       aria-pressed={picked}
       aria-label={picked ? "Remove from shortlist" : "Shortlist"}
       data-tip={picked ? "Shortlisted" : "Shortlist"}
@@ -109,10 +109,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
     <div className="flex flex-col gap-3">
       {e.install && (
         <div className="flex items-center gap-2">
-          <code
-            className="min-w-0 flex-1 truncate rounded-full bg-surface-2 px-4 py-3 font-mono text-meta text-fg-muted"
-            title={e.install}
-          >
+          <code className="min-w-0 flex-1 rounded-tile bg-surface-2 px-4 py-3 font-mono text-meta leading-relaxed break-words text-fg-muted">
             {e.install}
           </code>
           {star}

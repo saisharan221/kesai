@@ -1,7 +1,7 @@
 // Browse hub: component types grouped the way people look for them, most-searched first, each a
 // visual collage of real previews. The group chip for the section in view stays lit.
 import { groupTypes, plural, TYPE_GROUPS, typeLabel } from "@cc/core";
-import { chip, chipCount } from "@cc/ui";
+import { chip, chipCount, cn, quietLink } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
@@ -158,7 +158,7 @@ function ComponentsHub() {
                         <Link
                           to="/compare/$type"
                           params={{ type: t.type }}
-                          className="tap ml-1 self-start text-meta text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg"
+                          className={cn(quietLink, "ml-1 self-start text-meta")}
                         >
                           Compare {plural(t.libraryCount, "library", "libraries")}
                         </Link>

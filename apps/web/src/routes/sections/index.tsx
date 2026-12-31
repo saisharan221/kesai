@@ -1,6 +1,6 @@
 // `/sections`: a few landing-page sections of every kind. `/sections?kind=hero` is a page of its
 // own, with all of that kind.
-import { button, chip, chipCount, cn } from "@cc/ui";
+import { button, chip, chipCount, cn, quietLink } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useRef } from "react";
 import { GroupHeading } from "../../components/GroupHeading.tsx";
@@ -148,7 +148,7 @@ function FrontGroup({ group, eager }: { group: SectionGroup; eager: boolean }) {
             to="/sections"
             search={{ kind: group.kind }}
             aria-label={`See all ${group.count} ${KIND_NAMES[group.kind].many}`}
-            className="tap shrink-0 text-ui text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg"
+            className={cn(quietLink, "shrink-0 text-ui")}
           >
             See all {group.count}
           </Link>

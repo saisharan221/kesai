@@ -1,9 +1,11 @@
 import { factsLine, humanizeSlug } from "@cc/core";
-import { button, card, Icon } from "@cc/ui";
+import { button, card, cn, Icon, quietLink } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink, LibMark } from "../../components/CompareGrid.tsx";
 import { ComponentActions } from "../../components/ComponentActions.tsx";
 import { ComponentView } from "../../components/ComponentView.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
 import { fetchComponentDetail } from "../../lib/catalog.functions.ts";
 import type { ComponentDetail } from "../../lib/catalog.server.ts";
@@ -152,18 +154,24 @@ function ComponentDetailPage() {
     ? e.facts.packages
         .map((x) => `${x}${e.facts.versions[x] ? `@${e.facts.versions[x]}` : ""}`)
         .join(", ")
-    : "None";
-  const meta: [string, string | null][] = [
-    ["Library", e.library],
+    : null;
+  // What the line under the name says already (licence, base, files) isn't said here again.
+  const meta: [string, ReactNode][] = [
+    [
+      "Type",
+      componentType === "other" ? (
+        label
+      ) : (
+        <Link to="/components/$type" params={{ type: componentType }} className={quietLink}>
+          {label}
+        </Link>
+      ),
+    ],
     ["Author", e.author],
-    ["Type", label],
-    ["Registry item", e.item],
-    ["Licence", e.licence],
     ["Source", e.adapterLabel],
+    ["Registry item", e.item],
     ["Packages", packages],
-    ["Built on", e.facts.primitives.join(", ") || null],
-    ["Engine", e.facts.engines.join(", ") || null],
-    ["Files", e.facts.filesAdded ? String(e.facts.filesAdded) : null],
+    ["Engine", e.facts.engines.join(", ")],
     ["Preview size", e.sizeKB ? `${e.sizeKB} KB gzipped` : null],
   ];
   const comparable = compareCount > 0 && componentType !== "other";
@@ -219,28 +227,12 @@ function ComponentDetailPage() {
               {e.library}
             </Link>
             <h1 className="list-title mt-3">{e.title}</h1>
-            <p className="mt-3 flex flex-wrap gap-x-4 text-sm text-fg-subtle">
-              {componentType !== "other" ? (
-                <Link
-                  to="/components/$type"
-                  params={{ type: componentType }}
-                  className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-accent"
-                  data-tip={`All ${label.toLowerCase()} components`}
-                >
-                  {label}
-                </Link>
-              ) : (
-                <span>{label}</span>
-              )}
-              <span>{e.adapterLabel}</span>
-              <span>{e.licence}</span>
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-muted">
+              {[e.licence, ...factsLine(e)].map((part) => (
+                <span key={part}>{part}</span>
+              ))}
             </p>
           </div>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-meta text-fg-muted">
-            {factsLine(e).map((part) => (
-              <span key={part}>{part}</span>
-            ))}
-          </p>
           <ComponentActions entry={e} />
           {comparable && (
             <Link
@@ -263,9 +255,7 @@ function ComponentDetailPage() {
         aria-labelledby="about"
       >
         <div>
-          <h2 id="about" className="mb-4 text-2xl font-semibold tracking-[-0.03em]">
-            About
-          </h2>
+          <GroupHeading id="about">About</GroupHeading>
           <p className="max-w-2xl text-ui leading-relaxed text-fg-muted">
             {componentAbout(factsOf(detail), detail.description)} Rendered from {e.library}&apos;s
             own source in its default styling. Copied code keeps a header with the library, author,
@@ -290,7 +280,7 @@ function ComponentDetailPage() {
           )}
         >
           {meta
-            .filter((m): m is [string, string] => Boolean(m[1]))
+            .filter(([, v]) => Boolean(v))
             .map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="text-fg-subtle">{k}</dt>
@@ -302,22 +292,23 @@ function ComponentDetailPage() {
 
       {sameType.length > 0 && (
         <section className="mt-24" aria-labelledby="same-type">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h2 id="same-type" className="text-2xl font-semibold tracking-[-0.03em]">
-              Same type from other libraries
-            </h2>
-            {comparable && (
-              <Link
-                to="/compare/$type"
-                params={{ type: componentType }}
-                search={{ pick: e.id }}
-                className={button("ghost", "sm")}
-              >
-                Compare all
-                <Icon name="arrowRight" size={14} />
-              </Link>
-            )}
-          </div>
+          <GroupHeading
+            id="same-type"
+            more={
+              comparable && (
+                <Link
+                  to="/compare/$type"
+                  params={{ type: componentType }}
+                  search={{ pick: e.id }}
+                  className={cn(quietLink, "shrink-0 text-ui")}
+                >
+                  Compare all
+                </Link>
+              )
+            }
+          >
+            Same type from other libraries
+          </GroupHeading>
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-3">
             {sameType.map((o) => (
               <PreviewCard key={o.id} entry={o} />
@@ -327,15 +318,20 @@ function ComponentDetailPage() {
       )}
       {others.length > 0 && (
         <section className="mt-20" aria-labelledby="more">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h2 id="more" className="text-2xl font-semibold tracking-[-0.03em]">
-              More from {e.library}
-            </h2>
-            <Link to="/libraries/$slug" params={{ slug: e.lib }} className={button("ghost", "sm")}>
-              See all
-              <Icon name="arrowRight" size={14} />
-            </Link>
-          </div>
+          <GroupHeading
+            id="more"
+            more={
+              <Link
+                to="/libraries/$slug"
+                params={{ slug: e.lib }}
+                className={cn(quietLink, "shrink-0 text-ui")}
+              >
+                See all
+              </Link>
+            }
+          >
+            More from {e.library}
+          </GroupHeading>
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-3">
             {others.map((o) => (
               <PreviewCard key={o.id} entry={o} showLibrary={false} />

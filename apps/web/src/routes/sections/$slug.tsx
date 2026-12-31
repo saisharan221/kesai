@@ -1,9 +1,10 @@
 import { humanizeSlug } from "@cc/core";
 import type { SectionSource } from "@cc/core/sections";
-import { button, Icon, iconButton } from "@cc/ui";
+import { button, cn, Icon, iconButton, quietLink } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { SectionCard } from "../../components/sections/SectionCard.tsx";
 import { Unbroken } from "../../components/Unbroken.tsx";
 import { fetchSection } from "../../lib/sections.functions.ts";
@@ -244,19 +245,21 @@ function SectionPage() {
 
         {more.length > 0 && (
           <section aria-labelledby="more-sections" className="mt-24">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="more-sections" className="text-xl font-semibold tracking-[-0.025em]">
-                More {KIND_NAMES[s.kind].many}
-              </h2>
-              <Link
-                to="/sections"
-                search={{ kind: s.kind }}
-                className="text-meta font-medium text-fg-muted hover:text-fg"
-              >
-                See all
-              </Link>
-            </div>
-            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+            <GroupHeading
+              id="more-sections"
+              more={
+                <Link
+                  to="/sections"
+                  search={{ kind: s.kind }}
+                  className={cn(quietLink, "shrink-0 text-ui")}
+                >
+                  See all
+                </Link>
+              }
+            >
+              More {KIND_NAMES[s.kind].many}
+            </GroupHeading>
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
               {more.map((m) => (
                 <li key={m.slug} className="min-w-0">
                   <SectionCard section={m} />

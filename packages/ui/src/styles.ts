@@ -61,6 +61,10 @@ export function toggle(pressed: boolean, size: ButtonSize = "md", extra?: string
   );
 }
 
+/** A quiet way on, beside a heading or under a card ("See all 103"). */
+export const quietLink =
+  "tap text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg";
+
 /** Space between buttons that sit together. Generous on purpose. */
 export const buttonRow = "flex flex-wrap items-center gap-3";
 
