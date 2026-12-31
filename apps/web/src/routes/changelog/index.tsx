@@ -51,9 +51,7 @@ function ChangelogPage() {
   return (
     <div className="frame pt-16 pb-28">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] leading-none font-medium tracking-[-0.045em] text-fg">
-          Changelog
-        </h1>
+        <h1 className="section-title text-fg">Changelog</h1>
         <a href="/changelog/rss.xml" className="text-caption text-fg-muted hover:text-fg">
           RSS feed
         </a>

@@ -3,9 +3,10 @@
 // sections with their component types, then the pages about Kesai, Connect, theme and account at the
 // bottom. The landing and about pages keep the website header; phones keep the header and its drawer.
 import { cn, Icon } from "@cc/ui";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { CatalogNavType } from "../lib/catalog.server.ts";
 import { openConsentManager } from "../lib/consent.ts";
+import { useKeepInView } from "../lib/keep-in-view.ts";
 import type { LibraryFacets } from "../lib/library-filters.ts";
 import {
   BROWSE,
@@ -60,16 +61,7 @@ export function AppSidebar({
         ? "components"
         : null;
 
-  // Keep the current type in view inside the sidebar (never scrolls the page).
-  useEffect(() => {
-    const box = scrollRef.current;
-    const link = box?.querySelector<HTMLElement>('ul [aria-current="page"]');
-    if (!box || !link) return;
-    const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-    if (top < box.scrollTop || top + link.offsetHeight > box.scrollTop + box.clientHeight) {
-      box.scrollTop = top - box.clientHeight / 2;
-    }
-  }, [pathname]);
+  useKeepInView(scrollRef, pathname);
 
   return (
     <aside
@@ -108,7 +100,7 @@ export function AppSidebar({
 
       <div
         ref={scrollRef}
-        className="mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6 [scrollbar-width:thin]"
+        className="runs-out mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 [scrollbar-width:thin]"
       >
         {mode && (
           <nav aria-label={mode === "compare" ? "Compared types" : "Component types"}>

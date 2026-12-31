@@ -108,7 +108,7 @@ function SearchPage() {
 
   return (
     <div className="frame pt-14 pb-10">
-      <h1 className="text-4xl leading-[1.05] font-medium tracking-[-0.04em] break-words sm:text-5xl">
+      <h1 className="section-title break-words">
         {q ? `Results for “${q}”` : "Search the catalog"}
       </h1>
 

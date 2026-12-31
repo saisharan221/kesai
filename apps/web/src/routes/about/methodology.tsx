@@ -77,9 +77,7 @@ function MethodologyPage() {
       </nav>
 
       <article className="max-w-[42rem] text-base leading-relaxed text-fg-muted">
-        <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-fg">
-          How previews are made
-        </h1>
+        <h1 className="section-title text-fg">How previews are made</h1>
         <p className="mt-6 text-lg text-fg">
           Every preview on {site.SITE_NAME} is built from a library's published code and checked by
           a machine before it's shown. Nothing is hand-ranked.

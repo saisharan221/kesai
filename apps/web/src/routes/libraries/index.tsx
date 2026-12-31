@@ -2,7 +2,8 @@ import { ADAPTER_LABELS, compactNumber } from "@cc/core";
 import { chip, chipCount, cn, Icon, input, segment, segmented } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { LibMark, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
+import { LibMark } from "../../components/CompareGrid.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { fetchLibraries } from "../../lib/catalog.functions.ts";
 import type { LibrarySummary } from "../../lib/catalog.server.ts";
 import { MIN_INDEXABLE_LIBRARY_PREVIEWS } from "../../lib/indexing.ts";
@@ -199,9 +200,7 @@ function LibrariesIndex() {
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
-      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Libraries
-      </h1>
+      <h1 className="list-title">Libraries</h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         {libraries.length
           ? `${libraries.length} open-source UI libraries, ${withPreviews} with live previews.`
@@ -278,7 +277,7 @@ function LibrariesIndex() {
               </fieldset>
             </div>
             <fieldset
-              className="-mx-[var(--frame-x)] flex min-w-0 gap-2 overflow-x-auto px-[var(--frame-x)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:hidden"
+              className="flex min-w-0 gap-2 max-sm:chip-row sm:flex-wrap lg:hidden"
               aria-label="Filter by source and licence"
             >
               <button

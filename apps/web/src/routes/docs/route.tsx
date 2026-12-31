@@ -71,7 +71,7 @@ function DocsLayout() {
         >
           Kesai MCP docs
         </Link>
-        <div className="mt-6 hidden lg:block">
+        <div className="-mx-3 mt-6 hidden lg:block">
           <DocsNav />
         </div>
         {/* Phones: the article leads; the full nav is one tap away. Re-keyed per page so it closes. */}

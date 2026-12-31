@@ -127,9 +127,7 @@ function ComponentDetailPage() {
           ]}
           current={humanizeSlug(item.split("/").pop() ?? item)}
         />
-        <h1 className="text-4xl font-medium tracking-[-0.04em]">
-          {humanizeSlug(item.split("/").pop() ?? item)}
-        </h1>
+        <h1 className="list-title">{humanizeSlug(item.split("/").pop() ?? item)}</h1>
         <div className="hairline mt-10 rounded-stage p-8">
           <p className="max-w-2xl text-fg-muted">
             The preview, install command and credits for{" "}
@@ -220,9 +218,7 @@ function ComponentDetailPage() {
               <LibMark name={e.library} logo={e.logo} size="sm" />
               {e.library}
             </Link>
-            <h1 className="mt-3 text-4xl leading-[1.05] font-medium tracking-[-0.04em]">
-              {e.title}
-            </h1>
+            <h1 className="list-title mt-3">{e.title}</h1>
             <p className="mt-3 flex flex-wrap gap-x-4 text-sm text-fg-subtle">
               {componentType !== "other" ? (
                 <Link

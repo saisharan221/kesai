@@ -172,9 +172,7 @@ function PatternPage() {
         current={label}
       />
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-        <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">
-          {title(label, teardowns.length)}
-        </h1>
+        <h1 className="list-title">{title(label, teardowns.length)}</h1>
         <Link
           to="/compare/$type"
           params={{ type }}

@@ -134,7 +134,7 @@ function PartPage() {
         current={part.label}
       />
       <div className="flex max-w-5xl min-w-0 flex-col gap-8">
-        <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{part.label}</h1>
+        <h1 className="list-title">{part.label}</h1>
         <PartHero key={part.key} part={part} screen={screen} siteName={s.name} />
         <PartFacts
           key={`facts-${part.key}`}

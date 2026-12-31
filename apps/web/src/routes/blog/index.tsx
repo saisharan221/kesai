@@ -108,9 +108,7 @@ function BlogIndexPage() {
     <div className="frame pt-14 pb-4 sm:pt-20">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="min-w-0 max-w-2xl">
-          <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em]">
-            {TITLE}
-          </h1>
+          <h1 className="section-title">{TITLE}</h1>
           <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">
             {BLOG_DESCRIPTION}
           </p>
@@ -158,12 +156,13 @@ function BlogIndexPage() {
 
 function CategoryChips({ data }: { data: BlogIndexData }) {
   return (
-    <nav aria-label="Categories" className="-mx-[var(--frame-x)] mt-10">
-      <ul className="flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:[mask-image:none]">
+    <nav aria-label="Categories" className="mt-10">
+      <ul className="flex gap-2 max-sm:chip-row sm:flex-wrap">
         <li>
           <Link
             to="/blog"
             search={{}}
+            activeOptions={{ exact: true }}
             className={chip(!data.activeCategory)}
             aria-current={!data.activeCategory ? "page" : undefined}
           >

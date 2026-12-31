@@ -25,7 +25,7 @@ function Unsubscribe() {
   return (
     <div className="frame flex min-h-[60vh] items-center py-20">
       <div className="max-w-md">
-        <h1 className="text-4xl leading-tight font-medium tracking-[-0.04em] text-fg">
+        <h1 className="list-title text-fg">
           {done ? "You're unsubscribed" : "Unsubscribe from Kesai updates?"}
         </h1>
         <p className="mt-4 text-base text-fg-muted">

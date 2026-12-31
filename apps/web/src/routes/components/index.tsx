@@ -3,9 +3,11 @@
 import { groupTypes, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { button, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { GroupHeading } from "../../components/GroupHeading.tsx";
 import { TypeCard } from "../../components/TypeCard.tsx";
 import { fetchComponentTypes } from "../../lib/catalog.functions.ts";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
 import {
   breadcrumbJsonLd,
   encodePathSegment,
@@ -14,6 +16,7 @@ import {
   seo,
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+import { useActiveId } from "../../lib/use-active-id.ts";
 
 export const Route = createFileRoute("/components/")({
   loader: () => fetchComponentTypes(),
@@ -64,37 +67,17 @@ function ComponentsHub() {
   }));
   const previewTotal = types.reduce((n, t) => n + t.previewCount, 0);
   const libraryTotal = Math.max(0, ...types.map((t) => t.libraryCount));
-  const [active, setActive] = useState(grouped[0]?.group.id ?? "");
-
-  useEffect(() => {
-    const sections = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-    if (!sections.length || typeof IntersectionObserver !== "function") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        const id = (hit?.target as HTMLElement | undefined)?.dataset.group;
-        if (id) setActive(id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    for (const s of sections) io.observe(s);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document
-      .querySelector(`[data-group-link="${CSS.escape(active)}"]`)
-      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [active]);
+  const active = useActiveId(
+    grouped.map(({ group }) => group.id),
+    "-30% 0px -60% 0px",
+  );
+  const groups = useRef<HTMLDivElement>(null);
+  useKeepInView(groups, active, "smooth");
 
   return (
     <>
       <div className="frame pt-12 lg:pt-10">
-        <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:text-4xl">
-          Components
-        </h1>
+        <h1 className="list-title">Components</h1>
         {types.length > 0 && (
           <p className="mt-3 flex flex-wrap gap-x-5 text-ui text-fg-muted">
             <span>
@@ -139,22 +122,23 @@ function ComponentsHub() {
             className="sticky top-14 z-30 mt-8 bg-bg/85 py-3 backdrop-blur-xl lg:hidden"
             aria-label="Component groups"
           >
-            <div className="frame flex gap-2 overflow-x-auto [scrollbar-width:none]">
-              {grouped.map(({ group, items }) => {
-                const on = group.id === active;
-                return (
-                  <a
-                    key={group.id}
-                    href={`#${group.id}`}
-                    data-group-link={group.id}
-                    className={chip(on)}
-                    aria-current={on ? "true" : undefined}
-                  >
-                    {group.label}
-                    <span className={chipCount(on)}>{items.length}</span>
-                  </a>
-                );
-              })}
+            <div className="frame">
+              <div ref={groups} className="chip-row">
+                {grouped.map(({ group, items }) => {
+                  const on = group.id === active;
+                  return (
+                    <a
+                      key={group.id}
+                      href={`#${group.id}`}
+                      className={chip(on)}
+                      aria-current={on ? "true" : undefined}
+                    >
+                      {group.label}
+                      <span className={chipCount(on)}>{items.length}</span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </nav>
           <div className="frame mt-10 space-y-24">
@@ -162,19 +146,12 @@ function ComponentsHub() {
               <section
                 key={group.id}
                 id={group.id}
-                data-group={group.id}
                 className="scroll-mt-[calc(var(--header-h)+5rem)]"
                 aria-labelledby={`g-${group.id}`}
               >
-                <h2
-                  id={`g-${group.id}`}
-                  className="mb-10 flex items-baseline gap-3 text-3xl font-semibold tracking-[-0.04em] lg:mb-6 lg:text-xl lg:tracking-[-0.02em]"
-                >
+                <GroupHeading id={`g-${group.id}`} count={items.length}>
                   {group.label}
-                  <span className="font-mono text-meta font-normal tracking-normal text-fg-subtle tabular-nums">
-                    {items.length}
-                  </span>
-                </h2>
+                </GroupHeading>
                 <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
                   {items.map((t, ti) => (
                     <div key={t.type} className="flex min-w-0 flex-col gap-3">

@@ -15,7 +15,7 @@ function StatusPage({
 }) {
   return (
     <div className="frame pt-14 pb-16 lg:pt-10">
-      <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{title}</h1>
+      <h1 className="list-title">{title}</h1>
       <p className="mt-4 max-w-2xl text-ui text-fg-muted">{line}</p>
       <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>
     </div>

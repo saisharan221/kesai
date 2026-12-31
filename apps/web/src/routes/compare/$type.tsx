@@ -26,6 +26,7 @@ import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
 import { comparisonFacts, comparisonMetadata } from "../../lib/compare-metadata.ts";
 import { MIN_COMPARED_LIBRARIES } from "../../lib/indexing.ts";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { POSTHOG_ENABLED, posthog } from "../../lib/posthog.ts";
 import { preloadPreview } from "../../lib/preload.ts";
 import {
@@ -150,19 +151,10 @@ function switcherTypes(
 /** One-click jump between compared types; the current one stays centred in view. */
 function TypeSwitcher({ current, types }: { current: string; types: SwitcherType[] }) {
   const railRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const rail = railRef.current;
-    const pill = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !pill) return;
-    // Scroll the rail only (scrollIntoView would also move the page).
-    rail.scrollLeft = pill.offsetLeft - rail.clientWidth / 2 + pill.offsetWidth / 2;
-  }, [current]);
+  useKeepInView(railRef, current);
   return (
-    <nav aria-label="Compared component types" className="-mx-[var(--frame-x)] mt-8 lg:hidden">
-      <div
-        ref={railRef}
-        className="relative flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-      >
+    <nav aria-label="Compared component types" className="mt-8 lg:hidden">
+      <div ref={railRef} className="chip-row">
         {types.map((t) => {
           const on = t.type === current;
           return (
@@ -296,9 +288,7 @@ function CompareType() {
           current={label}
         />
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
-            {label}
-          </h1>
+          <h1 className="list-title">{label}</h1>
           {entries.length > 0 && (
             <button
               type="button"

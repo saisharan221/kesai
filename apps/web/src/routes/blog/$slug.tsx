@@ -168,9 +168,7 @@ function Article({ post }: { post: BlogPostDetail }) {
           current={post.title}
         />
         <CategoryPills categories={post.categories} max={3} className="mt-10" />
-        <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-fg">
-          {post.title}
-        </h1>
+        <h1 className="section-title mt-4 text-fg">{post.title}</h1>
         {post.excerpt && (
           <p className="mt-5 text-lg leading-relaxed text-fg-muted sm:text-xl sm:leading-relaxed">
             {post.excerpt}

@@ -45,10 +45,8 @@ function Shortlist() {
     [navigate],
   );
   return (
-    <div className="frame pt-14">
-      <h1 className="mb-10 text-5xl leading-none font-medium tracking-[-0.045em]">
-        {list ? "Shared shortlist" : "Your shortlist"}
-      </h1>
+    <div className="frame pt-14 lg:pt-10">
+      <h1 className="list-title mb-8">{list ? "Shared shortlist" : "Your shortlist"}</h1>
       {list ? (
         <PublicShortlistView slug={list} />
       ) : (

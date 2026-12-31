@@ -110,6 +110,7 @@ function FilterRow({
       <Link
         to="/libraries"
         search={(prev: Record<string, unknown>) => ({ ...prev, ...search })}
+        activeOptions={{ exact: true }}
         replace
         resetScroll={false}
         aria-current={on ? "true" : undefined}

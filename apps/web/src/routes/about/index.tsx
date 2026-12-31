@@ -58,11 +58,9 @@ function AboutPage() {
   const repo = REPO_PATTERN.test(data.githubRepo ?? "") ? data.githubRepo : DEFAULT_REPO;
   const updated = utcDate(data.updatedAt);
   return (
-    <article className="frame max-w-3xl pt-14 pb-20 sm:pt-20">
-      <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.042em]">
-        About {site.SITE_NAME}
-      </h1>
-      <p className="mt-6 max-w-2xl text-xl leading-relaxed text-pretty text-fg">
+    <article className="frame pt-14 pb-20 sm:pt-20">
+      <h1 className="section-title">About {site.SITE_NAME}</h1>
+      <p className="mt-6 mb-16 max-w-2xl text-xl leading-relaxed text-pretty text-fg sm:mb-20">
         Ask a coding agent for a dashboard and it draws one from memory, so it looks like everyone
         else&apos;s. {site.SITE_NAME} gives it something real to build with.
       </p>
@@ -150,11 +148,11 @@ function AboutPage() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-14">
-      <h2 className="text-2xl font-semibold tracking-[-0.03em] text-fg">{title}</h2>
-      <div className="mt-4 max-w-2xl space-y-4 text-base leading-relaxed text-fg-muted">
-        {children}
-      </div>
+    <section className="grid gap-x-12 gap-y-4 border-t border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,42rem)]">
+      <h2 className="max-w-xs text-2xl leading-tight font-medium tracking-[-0.03em] text-balance text-fg">
+        {title}
+      </h2>
+      <div className="space-y-4 text-base leading-relaxed text-fg-muted">{children}</div>
     </section>
   );
 }

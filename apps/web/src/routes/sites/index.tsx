@@ -128,9 +128,7 @@ function SitesIndex() {
 
   return (
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
-      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Teardowns
-      </h1>
+      <h1 className="list-title">Teardowns</h1>
       <p className="mt-4 text-lg text-fg-muted lg:mt-3 lg:text-ui">
         Real open-source products, taken apart into parts your agent can install.
       </p>

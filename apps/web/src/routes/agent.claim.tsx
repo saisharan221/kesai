@@ -95,9 +95,7 @@ function AgentClaimPage() {
 
   return (
     <div className="frame max-w-xl pt-14 pb-20">
-      <h1 className="text-4xl leading-tight font-medium tracking-[-0.04em]">
-        Confirm agent registration
-      </h1>
+      <h1 className="list-title">Confirm agent registration</h1>
       <p className="mt-3 text-sm text-[var(--fg-muted)]">
         Link this agent to your {site.SITE_NAME} account so it stays signed in.
       </p>

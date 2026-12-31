@@ -140,7 +140,7 @@ export function PartFacts({
               {proof.map((p) => (
                 <li key={p.label} data-tip={p.tip} className="inline-flex items-baseline gap-2">
                   <span className="text-fg-muted">{p.label}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-fg tabular-nums">
+                  <span className="inline-flex items-baseline gap-1 font-medium text-fg tabular-nums">
                     {p.pass !== undefined && (
                       <Icon
                         name={p.pass ? "check" : "x"}

@@ -46,7 +46,7 @@ export function Reader() {
           aria-label={nameOf(file.path)}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll area needs the keyboard too
           tabIndex={0}
-          className="skill-page"
+          className="skill-page runs-out"
         >
           {/* A copy of the file, so Kesai's own check leaves it out: it isn't the page's text. */}
           <div className="skill-text" data-kesai-reproduction={nameOf(file.path)}>

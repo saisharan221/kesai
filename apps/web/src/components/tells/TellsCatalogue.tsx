@@ -7,6 +7,7 @@ import { TELLS, type Tell } from "@cc/core/design-playbook";
 import { chip, chipCount, cn, Icon, iconButton, input } from "@cc/ui";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import { SPECIMENS } from "../../content/tell-specimens.ts";
+import { useKeepInView } from "../../lib/keep-in-view.ts";
 import { useActiveId } from "../../lib/use-active-id.ts";
 import { useCopied } from "../mcp-ui.ts";
 import { EXAMPLES } from "./examples/index.ts";
@@ -55,12 +56,15 @@ export function TellsCatalogue({
   const active = useActiveId(ids, "-25% 0px -65% 0px");
   const activeGroup = shown.find((t) => tellAnchor(t.id) === active)?.group ?? groups[0]?.id;
   const filtered = shown.length < TELLS.length;
+  const index = useRef<HTMLElement>(null);
+  useKeepInView(index, active, "smooth");
 
   return (
     <div className="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
       <nav
+        ref={index}
         aria-label="Signs"
-        className="hidden lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto lg:pb-6"
+        className="runs-out hidden [scrollbar-width:none] lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto"
       >
         <ul className="flex flex-col gap-6">
           {groups.map((g) => (
@@ -225,27 +229,18 @@ function GroupChips({
   active: Tell["group"] | undefined;
 }) {
   const row = useRef<HTMLDivElement>(null);
-  // Keep the current category's chip in view without moving the page.
-  useEffect(() => {
-    const r = row.current;
-    const el = r?.querySelector<HTMLElement>(`[data-group="${active}"]`);
-    if (!r || !el) return;
-    const left = el.offsetLeft - r.offsetLeft;
-    if (left < r.scrollLeft || left + el.offsetWidth > r.scrollLeft + r.clientWidth)
-      r.scrollTo({ left: Math.max(0, left - 16) });
-  }, [active]);
+  useKeepInView(row, active, "smooth");
   if (groups.length < 2) return null;
   return (
     <nav
       aria-label="Categories"
-      className="sticky top-[var(--header-h)] z-30 -mx-1 mt-8 bg-bg py-3 lg:hidden"
+      className="sticky top-[var(--header-h)] z-30 mt-8 bg-bg py-3 lg:hidden"
     >
-      <div ref={row} className="flex gap-2 overflow-x-auto px-1 [scrollbar-width:none]">
+      <div ref={row} className="chip-row">
         {groups.map((g) => (
           <a
             key={g.id}
             href={`#group-${g.id}`}
-            data-group={g.id}
             aria-current={g.id === active ? "location" : undefined}
             className={chip(g.id === active)}
           >

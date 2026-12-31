@@ -2,14 +2,9 @@ import { compactNumber, domainOf, humanizeSlug, repoUrl, typeLabel } from "@cc/c
 import { Badge, button, card, chip, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import {
-  Breadcrumbs,
-  crumbLink,
-  LibMark,
-  ShowMore,
-  useProgressive,
-} from "../../components/CompareGrid.tsx";
+import { Breadcrumbs, crumbLink, LibMark } from "../../components/CompareGrid.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchLibraryDetail } from "../../lib/catalog.functions.ts";
 import type { LibraryDetail } from "../../lib/catalog.server.ts";
@@ -88,9 +83,7 @@ function LibraryDetailPage() {
     return (
       <div className="frame pt-14">
         <Breadcrumb name={humanizeSlug(slug)} />
-        <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">
-          {humanizeSlug(slug)}
-        </h1>
+        <h1 className="list-title">{humanizeSlug(slug)}</h1>
         <div className="hairline mt-10 rounded-stage p-8">
           <p className="max-w-2xl text-fg-muted">
             Library details aren&apos;t available on this deployment (no database configured).
@@ -105,6 +98,8 @@ function LibraryDetailPage() {
 
   return <LibraryDetailView detail={detail} />;
 }
+
+const capital = (word: string | null) => word && word.charAt(0).toUpperCase() + word.slice(1);
 
 function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   const { library: l, previews, items, compareTypes } = detail;
@@ -137,9 +132,9 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   const shownItems = items.slice(0, itemPages.limit);
   const meta: [string, string | null][] = [
     ["Source", l.adapterLabel],
-    ["Framework", l.framework ? l.framework.charAt(0).toUpperCase() + l.framework.slice(1) : null],
+    ["Framework", capital(l.framework)],
     ["Licence", l.licence],
-    ["Pricing", l.pricing],
+    ["Pricing", capital(l.pricing)],
     ["Author", l.author],
     ["GitHub stars", l.stars ? compactNumber(l.stars) : null],
     ["Registry items", l.itemCount ? l.itemCount.toLocaleString("en") : null],
@@ -148,10 +143,10 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   return (
     <div className="frame pt-12">
       <Breadcrumb name={l.name} />
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-7">
+      <div className="flex flex-col gap-6 md:flex-row md:flex-wrap md:items-center md:gap-x-7">
         <LibMark name={l.name} logo={l.logo} size="lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{l.name}</h1>
+        <div className="min-w-0 flex-1 md:basis-64">
+          <h1 className="list-title">{l.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Badge
               className={

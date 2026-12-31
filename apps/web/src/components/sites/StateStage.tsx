@@ -242,7 +242,7 @@ export function StateStage({
           role="tablist"
           aria-label="States"
           onKeyDown={onKeyDown}
-          className="-mx-(--frame-x) flex min-w-0 gap-2 overflow-x-auto px-(--frame-x) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="flex min-w-0 gap-2 max-sm:chip-row sm:flex-wrap"
         >
           {list.map((s) => tab(s.state, stateLabel(s.state)))}
           {!live && recording && tab(KEYBOARD, "Keyboard")}

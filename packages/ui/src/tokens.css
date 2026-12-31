@@ -268,11 +268,19 @@
     box-shadow: var(--shadow-lift);
   }
 
+  /* A page's heading: one under the site's header, and one in the catalogue, where the list under
+     it is what somebody came for. */
   .section-title {
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
-    line-height: 1;
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+    line-height: 1.04;
     font-weight: 500;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.043em;
+  }
+  .list-title {
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
 }
 

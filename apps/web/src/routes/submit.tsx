@@ -104,9 +104,9 @@ function SubmitPage() {
   };
 
   return (
-    <div className="frame max-w-3xl pt-14">
-      <h1 className="text-5xl leading-none font-medium tracking-[-0.045em]">{copy.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-fg-muted">{copy.body}</p>
+    <div className="frame pt-14 lg:pt-10">
+      <h1 className="list-title">{copy.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">{copy.body}</p>
 
       <SegmentedControl
         className="mt-8"
@@ -123,7 +123,7 @@ function SubmitPage() {
       />
 
       {status.state === "done" ? (
-        <div className="mt-8 rounded-stage bg-surface p-8 shadow-tile">
+        <div className="mt-8 max-w-3xl rounded-stage bg-surface p-8 shadow-tile">
           <h2 className="text-xl font-semibold tracking-[-0.025em]">Thanks, we&apos;ve got it</h2>
           <p className="mt-2 text-fg-muted">
             Requests are reviewed by hand. We&apos;ll follow up through the repository if we need
@@ -144,7 +144,7 @@ function SubmitPage() {
         </div>
       ) : (
         <form
-          className="mt-8 space-y-6 rounded-stage bg-surface p-6 shadow-tile sm:p-8"
+          className="mt-8 max-w-3xl space-y-6 rounded-stage bg-surface p-6 shadow-tile sm:p-8"
           onSubmit={onSubmit}
           noValidate
           toolname="submit_library_request"

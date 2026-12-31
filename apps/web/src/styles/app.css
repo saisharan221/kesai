@@ -49,6 +49,60 @@
   content-visibility: auto;
 }
 
+/* A row of chips that scrolls sideways: it goes to the screen's edges and runs out there. */
+@utility chip-row {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: -0.25rem calc(var(--frame-x) * -1);
+  overflow-x: auto;
+  padding: 0.25rem var(--frame-x);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--frame-x),
+    #000 calc(100% - var(--frame-x)),
+    transparent
+  );
+  scrollbar-width: none;
+}
+
+/* A box that scrolls: at its edges the text runs out rather than being cut through a line. The lower
+   fade is the last thing in the box, so at the end nothing lies under it; the upper one is there
+   once something has gone up under it. */
+.runs-out::after,
+.runs-out::before {
+  position: sticky;
+  display: block;
+  background: linear-gradient(to top, var(--ground, var(--bg)) 30%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.runs-out::after {
+  bottom: 0;
+  height: 3rem;
+}
+.runs-out::before {
+  top: 0;
+  z-index: 1;
+  height: 2.5rem;
+  margin-bottom: -2.5rem;
+  opacity: 0;
+  rotate: 180deg;
+}
+@supports (animation-timeline: scroll()) {
+  .runs-out::before {
+    animation: runs-out-above linear both;
+    animation-timeline: scroll();
+    animation-range: 0 2rem;
+  }
+}
+@keyframes runs-out-above {
+  to {
+    opacity: 1;
+  }
+}
+
 /* A preview's stage and the picture on it (geometry in lib/stage.ts): the whole page where there is
    room for it, and close up on the component where the stage is a phone's. */
 .stage-room {

@@ -153,7 +153,7 @@ function ProductHeader({ page }: { page: SitePage }) {
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div className="flex min-w-0 items-center gap-3">
           <SiteLogo name={s.name} logo={s.logo} size={24} />
-          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{s.name}</h1>
+          <h1 className="list-title">{s.name}</h1>
         </div>
         <div className={buttonRow}>
           {t && (
@@ -203,7 +203,7 @@ function SitePageView() {
   if (!page) {
     return (
       <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
-        <h1 className="text-4xl font-medium tracking-[-0.035em]">{humanizeSlug(slug)}</h1>
+        <h1 className="list-title">{humanizeSlug(slug)}</h1>
         <div className="hairline mt-10 flex flex-col items-start gap-4 rounded-stage p-8">
           <p className="max-w-2xl text-fg-muted">
             {dbConfigured

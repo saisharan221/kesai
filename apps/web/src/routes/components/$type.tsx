@@ -3,8 +3,9 @@ import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { BadgeSelectionGuide } from "../../components/BadgeSelectionGuide.tsx";
-import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
+import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
+import { ShowMore, useProgressive } from "../../components/ShowMore.tsx";
 import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
 import { pictureOf } from "../../lib/collage.ts";
@@ -123,7 +124,7 @@ function ComponentTypePage() {
     return (
       <div className="frame pt-12 lg:pt-10">
         <Breadcrumb label={label} />
-        <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{label}</h1>
+        <h1 className="list-title">{label}</h1>
         <div className="hairline mt-10 rounded-stage p-8">
           <h2 className="text-xl font-semibold tracking-[-0.025em]">No previews yet</h2>
           <p className="mt-2 max-w-2xl text-fg-muted">
@@ -148,7 +149,7 @@ function ComponentTypePage() {
         <Breadcrumb label={label} />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0">
-            <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{label}</h1>
+            <h1 className="list-title">{label}</h1>
             <p className="mt-3 max-w-xl text-ui text-fg-muted lg:hidden">
               Every live {label.toLowerCase()} preview in the catalog.
               {page.compareCount > 0 && (
