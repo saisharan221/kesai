@@ -1,5 +1,5 @@
-// Cards and metadata for the `/blog` pages: the featured lead, grid cards (with a typographic
-// header when a post has no image), category pills and the author, date and reading-time line.
+// Cards and metadata for the `/blog` pages: the featured lead, grid cards, category pills and the
+// author, date and reading-time line. A post without a picture is its words alone.
 import { button, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import {
@@ -10,7 +10,7 @@ import {
   resolveBlogAuthors,
   splitAuthorNames,
 } from "../lib/blog.ts";
-import type { BlogAuthor, BlogPostSummary, BlogTerm } from "../lib/wordpress.server.ts";
+import type { BlogAuthor, BlogImage, BlogPostSummary, BlogTerm } from "../lib/wordpress.server.ts";
 
 export function RssIcon({ size = 14, className }: { size?: number; className?: string }) {
   return (
@@ -63,6 +63,7 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
       <img
         src={author.avatarUrl}
         alt=""
+        aria-hidden="true"
         width={size}
         height={size}
         loading="lazy"
@@ -75,11 +76,11 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
   const names = splitAuthorNames(author.name);
   if (names.length > 1) {
     return (
-      <span aria-hidden="true" className="flex shrink-0 items-center -space-x-1.5">
+      <span aria-hidden="true" className="flex shrink-0 items-center gap-1">
         {names.slice(0, 3).map((name) => (
           <span
             key={name}
-            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-meta font-semibold text-fg-muted ring-2 ring-canvas"
+            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-meta font-semibold text-fg-muted"
             style={{ width: size, height: size }}
           >
             {name.charAt(0).toUpperCase()}
@@ -107,6 +108,17 @@ export function resolvePostAuthors(
   return [];
 }
 
+/** When a post came out and how long it takes to read. */
+function PostTiming({ post }: { post: Pick<BlogPostSummary, "publishedAt" | "readingMinutes"> }) {
+  const date = formatBlogDate(post.publishedAt);
+  return (
+    <>
+      {date && <time dateTime={post.publishedAt}>{date}</time>}
+      <span>{post.readingMinutes} min read</span>
+    </>
+  );
+}
+
 /** The author, the date and the reading time, set apart by space. */
 export function PostMeta({
   post,
@@ -117,7 +129,6 @@ export function PostMeta({
   avatar?: number;
   className?: string;
 }) {
-  const date = formatBlogDate(post.publishedAt);
   const authors = resolvePostAuthors(post);
   const byline = authors.length > 0 ? formatAuthorByline(authors) : (post.author?.name ?? "");
   const avatarAuthor: BlogAuthor | null =
@@ -135,25 +146,22 @@ export function PostMeta({
           <span className="truncate font-medium text-fg-muted">{byline}</span>
         </span>
       )}
-      {date && <time dateTime={post.publishedAt}>{date}</time>}
-      <span>{post.readingMinutes} min read</span>
+      <PostTiming post={post} />
     </div>
   );
 }
 
-/** Image header for a card, or a quiet typographic header when the post has no image. */
 function CardMedia({
-  post,
+  image,
   width,
   eager = false,
   className,
 }: {
-  post: BlogPostSummary;
+  image: BlogImage;
   width: number;
   eager?: boolean;
   className?: string;
 }) {
-  const image = post.featuredImage;
   return (
     <div
       className={cn(
@@ -162,39 +170,22 @@ function CardMedia({
         className,
       )}
     >
-      {image ? (
-        <img
-          src={blogImageUrl(image.url, width)}
-          srcSet={blogImageSrcSet(image.url, width)}
-          alt={image.alt}
-          width={image.width ?? undefined}
-          height={image.height ?? undefined}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          {...(eager ? { fetchPriority: "high" as const } : {})}
-          className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 flex flex-col justify-end p-5"
-          style={{
-            background:
-              "radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 60%), radial-gradient(90% 80% at 0% 100%, color-mix(in oklab, var(--sky-c) 16%, transparent), transparent 55%), var(--surface-2)",
-          }}
-        >
-          <span className="text-meta text-fg-subtle">
-            {post.categories[0]?.name ?? "Kesai blog"}
-          </span>
-          <span className="mt-1.5 line-clamp-2 text-lg leading-snug font-semibold tracking-[-0.02em] text-fg/90">
-            {post.title}
-          </span>
-        </div>
-      )}
+      <img
+        src={blogImageUrl(image.url, width)}
+        srcSet={blogImageSrcSet(image.url, width)}
+        alt={image.alt}
+        width={image.width ?? undefined}
+        height={image.height ?? undefined}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        {...(eager ? { fetchPriority: "high" as const } : {})}
+        className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+      />
     </div>
   );
 }
 
+/** A post in a row of posts. Who wrote it is on the post itself. */
 export function BlogCard({
   post,
   headingLevel = 2,
@@ -205,10 +196,9 @@ export function BlogCard({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="group relative flex min-w-0 flex-col">
-      <CardMedia post={post} width={640} />
-      <div className="mt-4 flex min-w-0 flex-1 flex-col">
-        <CategoryPills categories={post.categories} />
-        <Heading className="mt-2.5 text-lg leading-snug font-semibold tracking-[-0.02em] text-fg">
+      {post.featuredImage && <CardMedia image={post.featuredImage} width={640} className="mb-4" />}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Heading className="text-lg leading-snug font-semibold tracking-[-0.02em] text-fg">
           <Link
             to="/blog/$slug"
             params={{ slug: post.slug }}
@@ -222,39 +212,67 @@ export function BlogCard({
         {post.excerpt && (
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-fg-muted">{post.excerpt}</p>
         )}
-        <PostMeta post={post} className="mt-auto pt-4" avatar={20} />
+        <div className="mt-auto flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-meta text-fg-subtle">
+          <PostTiming post={post} />
+          <CategoryPills categories={post.categories} max={1} />
+        </div>
       </div>
     </article>
   );
 }
 
+/** The latest post: beside its picture, or with the title on one side and the summary on the other. */
 export function FeaturedPost({ post }: { post: BlogPostSummary }) {
-  return (
-    <article className="group relative grid min-w-0 gap-6 rounded-stage bg-surface p-3 shadow-tile transition-[background-color,box-shadow] duration-200 hover:shadow-lift md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center md:gap-10 md:p-4">
-      <CardMedia post={post} width={760} eager className="rounded-card" />
-      <div className="flex min-w-0 flex-col px-2 pb-3 md:px-0 md:py-4 md:pr-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex h-6 items-center rounded-full bg-primary px-2.5 text-meta font-semibold text-primary-fg">
-            Latest
-          </span>
-          <CategoryPills categories={post.categories} />
-        </div>
-        <h2 className="mt-4 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-fg">
-          <Link
-            to="/blog/$slug"
-            params={{ slug: post.slug }}
-            className="after:absolute after:inset-0 after:rounded-stage after:content-[''] focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-accent"
-          >
-            {post.title}
-          </Link>
-        </h2>
-        {post.excerpt && (
-          <p className="mt-4 line-clamp-4 text-base leading-relaxed text-fg-muted">
-            {post.excerpt}
-          </p>
-        )}
-        <PostMeta post={post} className="mt-6" avatar={24} />
+  const title = (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="inline-flex h-6 items-center rounded-full bg-primary px-2.5 text-meta font-semibold text-primary-fg">
+          Latest
+        </span>
+        <CategoryPills categories={post.categories} />
       </div>
+      <h2 className="mt-4 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-balance text-fg">
+        <Link
+          to="/blog/$slug"
+          params={{ slug: post.slug }}
+          className="after:absolute after:inset-0 after:rounded-stage after:content-[''] focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-accent"
+        >
+          {post.title}
+        </Link>
+      </h2>
+    </div>
+  );
+  const summary = (
+    <div className="flex flex-col">
+      {post.excerpt && (
+        <p className="line-clamp-4 text-base leading-relaxed text-fg-muted">{post.excerpt}</p>
+      )}
+      <PostMeta post={post} className="mt-6" avatar={24} />
+    </div>
+  );
+  return (
+    <article
+      className={cn(
+        "group relative grid min-w-0 rounded-stage bg-surface shadow-tile transition-[background-color,box-shadow] duration-200 hover:shadow-lift md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]",
+        post.featuredImage
+          ? "gap-6 p-3 md:items-center md:gap-10 md:p-4"
+          : "gap-5 p-6 sm:p-8 md:items-end md:gap-16 md:p-10",
+      )}
+    >
+      {post.featuredImage ? (
+        <>
+          <CardMedia image={post.featuredImage} width={760} eager className="rounded-card" />
+          <div className="flex min-w-0 flex-col gap-4 px-2 pb-3 md:px-0 md:py-4 md:pr-6">
+            {title}
+            {summary}
+          </div>
+        </>
+      ) : (
+        <>
+          {title}
+          {summary}
+        </>
+      )}
     </article>
   );
 }
