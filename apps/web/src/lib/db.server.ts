@@ -53,13 +53,20 @@ export async function readDb<T>(
  * Read from the catalogue, which is the same for everyone and refreshed once a week. Each query goes
  * out in one trip, together with the others that don't wait for it, and Hyperdrive may answer it
  * from a minute ago. What somebody has just saved is read with `readDb`.
+ *
+ * Should that fail, it reads once more on a new connection, the slower way, before giving up.
  */
-export function readCatalogue<T>(
+export async function readCatalogue<T>(
   label: string,
   none: T,
   read: (db: Database) => Promise<T>,
 ): Promise<T> {
-  return readDb(label, none, read, { oneTrip: true });
+  try {
+    return (await withDb(read, { oneTrip: true })) ?? none;
+  } catch (error) {
+    console.error(`[db] ${label} failed, reading again`, error);
+    return readDb(label, none, read);
+  }
 }
 
 /** For what a page can do without: it answers with less, and neither browser nor edge keeps that. */
