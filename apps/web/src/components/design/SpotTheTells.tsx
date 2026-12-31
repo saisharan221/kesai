@@ -128,7 +128,7 @@ export function SpotTheTells() {
     <section id="tells" className="frame scroll-mt-16 py-16 md:py-24" aria-labelledby="tells-title">
       <h2
         id="tells-title"
-        className="text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.055em]"
+        className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em]"
       >
         Spot the tells
       </h2>
@@ -140,7 +140,7 @@ export function SpotTheTells() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12">
         <div className="max-lg:sticky max-lg:top-[calc(var(--header-h)-0.5rem)] max-lg:z-20 max-lg:-mx-5 max-lg:bg-bg max-lg:px-5 max-lg:pt-5 max-lg:pb-3">
           <div className="flex items-start gap-5 lg:block">
-            <p className="shrink-0 text-5xl leading-none font-semibold tracking-[-0.06em] lg:text-8xl">
+            <p className="shrink-0 text-5xl leading-none font-medium tracking-[-0.05em] lg:text-6xl">
               {found.length}
               <span className="text-fg-subtle">/{TOTAL}</span>
             </p>
@@ -238,7 +238,7 @@ export function SpotTheTells() {
       {done ? (
         <div className="mt-10 border-t border-line pt-8">
           <div className="flex flex-wrap items-center justify-between gap-6">
-            <p className="text-3xl leading-tight font-semibold tracking-[-0.04em]">
+            <p className="text-3xl leading-tight font-medium tracking-[-0.04em]">
               You spotted {found.length} of {TOTAL}.
             </p>
             <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto">

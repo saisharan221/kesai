@@ -8,6 +8,11 @@ import { RESCORED, SITES, siteShots } from "./design-sites.ts";
 
 const PUBLIC = join(import.meta.dir, "../../public");
 const RUN = join(import.meta.dir, "../../../../tools/design/eval/runs/2026-12-31-slop");
+/** Page → arm → each failed check with what it measured. */
+const scores: Record<string, Record<string, Record<string, string>>> = JSON.parse(
+  readFileSync(join(RUN, "rescore.json"), "utf8"),
+);
+const count = (failed?: Record<string, string>) => (failed ? Object.keys(failed).length : NaN);
 
 describe("/design content", () => {
   test("every specimen ships with the page", () => {
@@ -27,8 +32,11 @@ describe("/design content", () => {
       for (const arm of ["before", "after"] as const)
         for (const src of Object.values(siteShots(site.id, arm)))
           expect(existsSync(join(PUBLIC, src))).toBe(true);
-      const run = JSON.parse(readFileSync(join(RUN, site.id, "after/kesai-checks.json"), "utf8"));
-      expect(site.failed).toEqual([run.first.summary.fail, run.last.summary.fail]);
+      const { before, opus } = scores[site.id] ?? {};
+      expect(site.failed).toEqual([count(before), count(opus)]);
+      const measured = Object.values(before ?? {}).join(" ");
+      for (const n of site.flagged.match(/\d+/g) ?? [])
+        expect(measured).toMatch(new RegExp(`\\b${n} `));
       expect(readFileSync(join(RUN, site.id, "before/prompt-1.txt"), "utf8")).toContain(
         site.prompt,
       );
@@ -36,11 +44,8 @@ describe("/design content", () => {
   });
 
   test("the like-for-like scores are the ones in the run", () => {
-    const pages: Record<string, string[]>[] = Object.values(
-      JSON.parse(readFileSync(join(RUN, "rescore.json"), "utf8")),
-    );
     for (const [arm, range] of Object.entries(RESCORED)) {
-      const failed = pages.map((p) => p[arm]?.length ?? Number.NaN);
+      const failed = Object.values(scores).map((p) => count(p[arm]));
       expect([Math.min(...failed), Math.max(...failed)]).toEqual([...range]);
     }
   });

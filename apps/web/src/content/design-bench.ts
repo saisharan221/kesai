@@ -67,8 +67,7 @@ export const DOGFOOD = {
     "bun run check https://kesai.dev/design \\",
     "  --page --mode website --pattern landing --theme-key cc:theme \\",
     "  --themes light,dark \\",
-    "  --viewports desktop,768x1024,phone --ui-tokens \\",
-    '  --exception "accent-count: each band takes the colour of the page it shows"',
+    "  --viewports desktop,768x1024,phone --ui-tokens",
   ].join("\n"),
-  summary: { fail: 0, warn: 3 },
+  summary: { fail: 0, warn: 2 },
 };

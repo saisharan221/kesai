@@ -9,7 +9,8 @@ import { site } from "../../lib/site.ts";
 import { HeroAgent } from "../landing/HeroAgent.tsx";
 import { useCopied } from "../landing/mcp-ui.ts";
 
-const ASK = "This page looks vibe coded. Redesign it with Kesai.";
+const ASK =
+  "This page looks vibe coded. Pick the closest shipped product in Kesai, follow its design, and rebuild this with real components.";
 
 function More({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -35,31 +36,33 @@ export function HowItWorked() {
     >
       <h2
         id="how-title"
-        className="max-w-[12ch] text-[clamp(2.25rem,4.8vw,4rem)] leading-none font-semibold tracking-[-0.05em]"
+        className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em]"
       >
         How we made these
       </h2>
       <div className="border-b border-line">
-        <More title={`The ${SITES.length} redesigns`}>
+        <More title={`The ${SITES.length} pages`}>
           <p>
             On {SITES_DATE}, Claude Haiku 5.5 built each page from four lazy prompts: what it is,{" "}
             <q>make it pop more!!</q>, more widgets, more emoji. We asked for this look on purpose.
             The products and their numbers are made up.
           </p>
           <p className="mt-3">
-            Then Claude Opus 5.6, with only the Kesai MCP, got one prompt per page: redesign it. We
-            published what came back.
+            Then Claude Opus 5.6, with only the Kesai MCP, got one prompt per page: pick the closest
+            shipped product in Kesai, follow its design, and build with real open-source components
+            under your own name and colour. We published what came back.
           </p>
           <p className="mt-3">
-            The counts above are Kesai's own, from the agent's first check and its last. Agents can
-            declare an exception with a reason, and some did.
+            That prompt matters. Our first one only said to redesign the page with Kesai. Claude
+            searched a little, took no component code, and gave all {SITES.length} its own house
+            style. We also asked for a second product on the server dashboard, because its first
+            pick was the same as the sales one.
           </p>
           <p className="mt-3">
-            Opus is a stronger model than Haiku, so we gave Haiku the same prompt and Kesai too.
-            Then we scored every page the same way, with no exceptions. The slop failed{" "}
-            {RESCORED.before.join(" to ")} checks a page, Opus's redesigns{" "}
-            {RESCORED.opus.join(" to ")} and Haiku's {RESCORED.haiku.join(" to ")}. We didn't run
-            either without Kesai.
+            Opus is a stronger model than Haiku, so we gave Haiku the same prompt and Kesai too, and
+            scored every page the same way. The slop failed {RESCORED.before.join(" to ")} checks a
+            page, Opus's rebuilds {RESCORED.opus.join(" to ")} and Haiku's{" "}
+            {RESCORED.haiku.join(" to ")}. We didn't run either without Kesai.
           </p>
           <a
             href={`https://github.com/${site.GITHUB_REPO}/${SITES_RUN}`}
@@ -85,8 +88,7 @@ export function HowItWorked() {
           <p>
             {DOGFOOD.summary.fail === 0 ? "Yes" : "Not yet"}. {DOGFOOD.summary.fail} failed and{" "}
             {DOGFOOD.summary.warn} advisory warnings on {DOGFOOD.date}, at 1440, 768 and 390px wide,
-            light and dark. We declared one exception: five accent colours, because each band takes
-            its site's own. Passing means no measured faults. It does not mean good.
+            light and dark. Passing means no measured faults. It does not mean good.
           </p>
           <pre className="mt-3 overflow-x-auto rounded-item bg-stage p-4 font-mono text-meta text-fg">
             <code>{DOGFOOD.command}</code>
@@ -100,13 +102,13 @@ export function HowItWorked() {
 export function Closing() {
   const { copied, copy } = useCopied();
   const link =
-    "inline-flex min-h-11 items-center underline decoration-accent-fg/50 underline-offset-4 hover:decoration-accent-fg";
+    "inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 hover:decoration-fg";
   return (
-    <section className="bg-accent text-accent-fg" aria-labelledby="add-title">
-      <div className="frame py-16 md:py-24">
+    <section aria-labelledby="add-title">
+      <div className="frame pb-20 md:pb-32">
         <h2
           id="add-title"
-          className="text-[clamp(3rem,7.7vw,6.75rem)] leading-[0.95] font-semibold tracking-[-0.06em]"
+          className="text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] font-medium tracking-[-0.045em]"
         >
           Add Kesai to your agent
         </h2>
@@ -116,13 +118,13 @@ export function Closing() {
           more={null}
           reveal={false}
           frosted={false}
-          className="mt-10 sm:w-full lg:w-[52rem]"
+          className="mt-8 sm:w-full lg:w-[52rem]"
         />
-        <p className="mt-6 text-lg leading-relaxed">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
           Free, no sign-in or API key. Then ask: <q>{ASK}</q>{" "}
           <button
             type="button"
-            className="inline-flex h-11 items-center gap-2 rounded-full px-4 align-middle text-base font-medium transition-colors hover:bg-accent-fg/15 sm:h-9"
+            className="inline-flex h-11 items-center gap-2 rounded-full px-4 align-middle text-base font-medium transition-colors text-fg hover:bg-stage sm:h-9"
             onClick={() => copy("ask", ASK, "Prompt copied")}
             aria-label="Copy the example prompt"
           >

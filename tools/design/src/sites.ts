@@ -48,12 +48,21 @@ const shoot = async (id: string, arm: string, view: "desktop" | "phone") => {
     }
     scrollTo({ top: 0, behavior: "instant" });
   });
+  // Some pages redraw themselves every few seconds and fade the new parts in. Finish every fade as it
+  // starts, so none is caught half blank. Playwright's `animations: "disabled"` leaves them blank.
+  await page.evaluate(() => {
+    const settle = () => {
+      for (const a of document.getAnimations())
+        if (Number.isFinite(Number(a.effect?.getComputedTiming().endTime))) a.finish();
+      requestAnimationFrame(settle);
+    };
+    settle();
+  });
   await page.waitForTimeout(900);
   const { width } = VIEWPORTS[view];
   const full = await page.evaluate(() => document.documentElement.scrollHeight);
   const height = Math.min(full, TALLEST);
   const png = await page.screenshot({
-    animations: "disabled",
     fullPage: true,
     clip: { x: 0, y: 0, width, height },
   });

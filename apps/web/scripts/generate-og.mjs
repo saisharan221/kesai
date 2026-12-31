@@ -30,7 +30,6 @@ const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
 const ASSET_DIR = path.resolve(__dirname, "og-assets");
 const WALL_PATH = path.join(ASSET_DIR, "hero-wall.jpg");
 /** --accent in the light theme (packages/ui). */
-const COBALT = "oklch(0.53 0.22 265)";
 
 function findFontFile(pkgFragment, filename) {
   const candidates = [
@@ -216,18 +215,18 @@ function designCard() {
     /* html */ `
     <div class="band"></div>
     <div class="brand" style="left:24px; top:40px">
-      <svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true" fill="#fff">
+      <svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true" fill="#111216">
         <rect x="2" y="3" width="9" height="18" rx="4.5" />
         <rect x="13" y="3" width="9" height="18" rx="4.5" opacity="0.6" />
       </svg>
-      <span class="wordmark" style="font-size:72px; color:#fff">Kesai</span>
+      <span class="wordmark" style="font-size:72px; color:#111216">Kesai</span>
     </div>
     ${side("before", 24, site.failed[0])}
     ${side("after", 608, site.failed[1])}`,
     /* css */ `
-      .band { position: absolute; inset: 0; background: ${COBALT}; }
-      .label { position: absolute; top: 134px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: #fff; }
-      .side { position: absolute; top: 190px; bottom: 0; width: 568px; overflow: hidden; border-radius: 20px 20px 0 0; }
+      .band { position: absolute; inset: 0; background: #f9fafc; }
+      .label { position: absolute; top: 134px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: #111216; }
+      .side { position: absolute; top: 190px; bottom: 0; width: 568px; overflow: hidden; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px #d5d8df; }
       .side img { position: absolute; inset: 0; width: 100%; }
     `,
   );
