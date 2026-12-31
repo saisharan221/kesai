@@ -45,6 +45,7 @@ import { useCopied } from "./mcp-ui.ts";
 import { ShortlistToggle } from "./ShortlistButton.tsx";
 import { ShowMore, useProgressive } from "./ShowMore.tsx";
 import { useDocumentTheme } from "./sites/useDocumentTheme.ts";
+import { ThemedPicture } from "./ThemedPicture.tsx";
 import { encodeTheme, type PreviewTheme } from "./ThemePopover.tsx";
 import { useSystemTheme } from "./useSystemTheme.ts";
 import { ViewMenu } from "./ViewMenu.tsx";
@@ -938,14 +939,11 @@ function Tile({
             aria-hidden="true"
             className="stage-room transition-[height] duration-300 ease-out motion-reduce:transition-none"
           />
-          {pictures.map((p) => (
-            <img
-              key={p.src}
-              src={p.src}
+          {pictures && (
+            <ThemedPicture
+              {...pictures}
+              opening={index === 0}
               alt={`${e.library} ${what}`}
-              // Lazy even at the top: the hidden theme's picture is then never downloaded.
-              loading="lazy"
-              fetchPriority={index < 4 ? "high" : "auto"}
               decoding="async"
               // Desktop cards are 2× captures; the intrinsic size reserves their ratio before load.
               {...(view === "desktop" ? { width: 1280, height: 800 } : {})}
@@ -953,12 +951,11 @@ function Tile({
               className={cn(
                 "stage-picture pointer-events-none absolute h-auto max-w-none text-transparent select-none transition-opacity duration-300",
                 ready ? "opacity-0" : "opacity-100",
-                p.className,
               )}
             />
-          ))}
+          )}
         </div>
-        {!pictures.length && !live && (
+        {!pictures && !live && (
           <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
             Preview loads on hover
           </span>

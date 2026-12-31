@@ -268,7 +268,7 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {shownPreviews.map((p, i) => (
               <div key={p.id} className="lazy-cell [contain-intrinsic-size:auto_320px]">
-                <PreviewCard entry={p} showLibrary={false} eager={i < 3} />
+                <PreviewCard entry={p} showLibrary={false} opening={i === 0} />
               </div>
             ))}
           </div>

@@ -122,6 +122,8 @@
 }
 
 @custom-variant dark (&:where(:root:not([data-theme="light"]) *));
+/* Whoever picked the theme their system isn't in (THEME_BOOT_SCRIPT sets it). */
+@custom-variant own-theme (&:where(:root[data-own-theme] *));
 /* Where a finger has to hit it: a touch screen, or a window no wider than one. 44px there. */
 @custom-variant touch {
   @media (pointer: coarse), (width <= 48rem) {

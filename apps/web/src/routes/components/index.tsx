@@ -152,7 +152,7 @@ function ComponentsHub() {
                         fact={plural(t.previewCount, "preview")}
                         collage={t.collage}
                         to="components"
-                        eager={gi === 0 && ti < 3}
+                        opening={gi === 0 && ti < 2}
                       />
                       {t.hasCompare && (
                         <Link

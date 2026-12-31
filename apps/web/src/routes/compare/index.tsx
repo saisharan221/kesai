@@ -161,7 +161,7 @@ function CompareIndex() {
                     label={s.label}
                     fact={plural(s.libraryCount, "library", "libraries")}
                     collage={s.collage}
-                    eager={i < 4}
+                    opening={i < 2}
                   />
                 ))}
               </div>

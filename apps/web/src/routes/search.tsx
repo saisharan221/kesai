@@ -156,7 +156,7 @@ function SearchPage() {
           <Section title="Components">
             <div className={CARDS}>
               {data.components.map((e, i) => (
-                <PreviewCard key={e.id} entry={e} eager={!data.sets.length && i < 4} />
+                <PreviewCard key={e.id} entry={e} opening={!data.sets.length && i === 0} />
               ))}
             </div>
           </Section>
@@ -259,7 +259,7 @@ function Types({ sets }: { sets: CompareHubSet[] }) {
           label={s.label}
           fact={plural(s.libraryCount, "library", "libraries")}
           collage={s.collage}
-          eager={i < 4}
+          opening={i < 2}
         />
       ))}
     </div>
