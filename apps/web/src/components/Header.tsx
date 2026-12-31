@@ -332,7 +332,7 @@ export function Header({
   return (
     <header
       className={cn(
-        "site-header sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-xl backdrop-saturate-150",
+        "site-header sticky top-0 z-40 border-b border-line/60 bg-bg/94 backdrop-blur-xl",
         className,
       )}
     >
