@@ -1,7 +1,7 @@
 import { describe, expect, it, mock } from "bun:test";
 
 // broadcast.server.ts reaches Postgres through db.server.ts, which imports the Workers runtime.
-mock.module("cloudflare:workers", () => ({ env: {} }));
+mock.module("cloudflare:workers", () => ({ env: {}, waitUntil: () => {} }));
 
 const { dryRunProvider, inSegment, resendProvider, unsubscribeToken, verifyUnsubscribe } =
   await import("./broadcast.server.ts");

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, mock, spyOn, test } from "bun:test";
 
 // The Workers runtime, and a request to answer.
-mock.module("cloudflare:workers", () => ({ env: {} }));
+mock.module("cloudflare:workers", () => ({ env: {}, waitUntil: () => {} }));
 const headers = new Map<string, string>();
 const start = await import("@tanstack/react-start/server");
 mock.module("@tanstack/react-start/server", () => ({
